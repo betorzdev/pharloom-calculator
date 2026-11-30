@@ -2,6 +2,44 @@
    language and screen, and the first render. Shares SS.app with js/app.js (see there). */
 (() => {
   'use strict';
+  /* A script that fails to load (a network hiccup, an extension, a stale cache) leaves the page
+     half built. Before starting, check that each one registered what it should: PARTS is one entry
+     per script in index.html (test/boot.test.js fails if the page gains one this list lacks), with
+     a path under SS that its file defines. If something is missing, reload once (a sessionStorage
+     flag, so it never loops); if it's still missing, boot as before and tell the counter once. */
+  const PARTS = [
+    ['js/i18n.js', 'i18n'], ['js/data.js', 'data'], ['js/journal.js', 'journal'], ['js/journal-rooms.js', 'journalRooms'],
+    ['js/enemies.js', 'enemies'], ['js/enemy-damage.js', 'enemyDamage'], ['js/phases.js', 'phases'],
+    ['js/gauntlets.js', 'gauntlets'], ['js/collectibles.js', 'collectibles'], ['js/map.js', 'map'], ['js/graph.js', 'graph'],
+    ['js/rooms.js', 'rooms'], ['js/map-paint.js', 'mapPaint'], ['js/benches.js', 'benches'], ['js/completion.js', 'completion'],
+    ['js/changes.js', 'changes'], ['js/hero.js', 'hero'], ['js/crest-slots.js', 'crestSlots'], ['js/engine.js', 'engine'],
+    ['js/stagger.js', 'stagger'], ['js/fight.js', 'fight'], ['js/codec.js', 'codec'], ['js/saves.js', 'saves'],
+    ['js/quests.js', 'quests'], ['js/acts.js', 'acts'], ['js/how.js', 'how'], ['js/spots.js', 'spots'],
+    ['js/people.js', 'people'], ['js/requires.js', 'requires'], ['js/map-fixes.js', 'mapFixes'], ['js/mark-fit.js', 'markFit'],
+    ['js/savefile.js', 'savefile'], ['js/live.js', 'live'], ['js/app.js', 'app'],
+    ['js/app-saves.js', 'app.activeSlot'], ['js/app-home.js', 'app.screens.home'], ['js/app-game.js', 'app.screens.game'],
+    ['js/app-progress.js', 'app.freeMark'], ['js/app-tools.js', 'app.adoptBuild'], ['js/app-journal.js', 'app.screens.journal'],
+    ['js/app-fight.js', 'app.gauntletName'], ['js/app-map.js', 'app.mapHas'], ['js/app-map-admin.js', 'app.mapFixes'],
+    ['js/app-hornet.js', 'app.hornet'], ['js/knight-moves.js', 'KNIGHT'], ['js/app-sister.js', 'app.sister'],
+  ];
+  const missing = PARTS.filter(([, path]) => {
+    let o = globalThis.SS;
+    for (const k of path.split('.')) o = o == null ? undefined : o[k];
+    return o == null;
+  }).map(([file]) => file);
+  if (!missing.length) {
+    try { sessionStorage.removeItem('pharloom.reloaded'); } catch (e) { /* no storage */ }
+  } else {
+    const FLAG = 'pharloom.reloaded';
+    let again = false;
+    try { again = !!sessionStorage.getItem(FLAG); } catch (e) { again = true; }   // no storage: never reload
+    if (!again) {
+      try { sessionStorage.setItem(FLAG, '1'); location.reload(); return; } catch (e) { /* boot as it is */ }
+    } else {
+      const A = globalThis.SS && globalThis.SS.app;
+      if (A && A.track) A.track('error', { part: 'boot', msg: ('missing ' + missing.join(' ')).slice(0, 64), at: missing[0] });
+    }
+  }
   const SS = globalThis.SS;
   const I = SS.i18n;
   const App = SS.app;
