@@ -189,6 +189,20 @@
     return { ok: true, pd, sd };
   }
 
+  /* What the `import-bad` event says about a file that couldn't be read, with nothing that
+     identifies it: why (the reader's `unreadable` / `notSave`, or `io` when the browser couldn't
+     read the bytes), the lowercased extension (`none` without one, `odd` if it isn't a plain
+     short word) and what the name looks like: a profile (user#.dat), a restore point
+     (restoreData#.dat), `shared` (shared.dat) or `other`. The name itself never leaves. */
+  function importProps(name, why) {
+    const n = typeof name === 'string' ? name.trim() : '';
+    const m = /\.([^.\\/]*)$/.exec(n);
+    const ext = !m || !m[1] ? 'none' : /^[a-z0-9]{1,6}$/i.test(m[1]) ? m[1].toLowerCase() : 'odd';
+    const kind = /^user\d+\.dat$/i.test(n) ? 'user' : /^restoredata\d*\.dat$/i.test(n) ? 'restore'
+      : /^shared\.dat$/i.test(n) ? 'shared' : 'other';
+    return { why: why === 'unreadable' || why === 'notSave' || why === 'io' ? why : 'unreadable', ext, kind };
+  }
+
   // A restore point's label: its number, the day it was written (yyyy/mm/dd) and the event.
   const restoreOf = (j) => ({
     number: Number.isInteger(j.number) ? j.number : null,
@@ -746,6 +760,6 @@
     ...parse((snap || {})['pharloom.meta']) });
 
   SS.savefile = { ENDINGS, EMPTY, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, meta, game, toSnapshot, snapOf, gameOf, metaOf, HERE_KEYS: [...HERE_KEYS], LIGHTS: LIGHTS.map(pinKey), MAP_AREAS: MAP_FLAGS.map((f) => f.slice(3, -3)),
-    HELD: HELD.map((x) => x.id), POSTING: ['read', ...POSTING, 'house'], SENTINEL: ['read', 'woke', 'met', 'ready', 'clave', 'pieces'] };
+    HELD: HELD.map((x) => x.id), POSTING: ['read', ...POSTING, 'house'], SENTINEL: ['read', 'woke', 'met', 'ready', 'clave', 'pieces'], importProps };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.savefile;
 })();

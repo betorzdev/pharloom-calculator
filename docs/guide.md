@@ -70,7 +70,15 @@ Where the browser can (Chrome and Edge: File System Access), an imported profile
 game**: the site keeps a link to the file and catches up each time the game writes it. After a
 reload the browser asks for permission again, and a notice above the screen says so. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
-saves, so there the file is read once through the plain file dialog and isn't followed. **Clear**
+saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
+Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
+never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
+profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
+`.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
+never followed (no «Keep in sync» switch: the game likely writes a new file each time). Its folder
+structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
+the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
+`container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
 
 **Your game on your phone.** A phone has no save file (it's on the computer, or a console), so the
@@ -1313,7 +1321,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), and the
