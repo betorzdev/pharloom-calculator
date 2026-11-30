@@ -20416,6 +20416,10 @@
    "Breakable Wall": [
     60.65,
     39.49
+   ],
+   "Collectable Item Pickup Locket": [
+    18.81,
+    16.25
    ]
   },
   "bone_11": {

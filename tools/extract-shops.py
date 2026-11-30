@@ -147,7 +147,11 @@ def main(game, cache):
         if cache:
             pickle.dump((shops, machines), open(cache, 'wb'))
     tools, pieces = site()
-    of = lambda kind, check: [i for i, p in enumerate(pieces) if p[0] == kind and p[2] == check]
+    # A piece whose check is that one, or takes it among others (['any', …]: the Memory Locket of
+    # Volatile Flintbeetles, the wish or its Act 3 pickup in Bone_10, tools/gen-spots.js MOVED).
+    # Found by the update's rehearsal (30-Nov-2026): matched as equal only, it fell back to a thing.
+    takes = lambda c, check: c == check or (c[0] == 'any' and check in c[1:])
+    of = lambda kind, check: [i for i, p in enumerate(pieces) if p[0] == kind and takes(p[2], check)]
 
     def gives(entry, flag=None, quest=None):
         """What a ShopItem's savedItem, or a Quest's rewardItem, is on the site: { tool } or
