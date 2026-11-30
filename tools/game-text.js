@@ -13,6 +13,9 @@ const path = require('path');
 
 const DUMP = 'https://raw.githubusercontent.com/stradivari96/silksong-translator/'
   + '2750f966a7161d6289ee138907d92296da1a09f6/src/all_text.json';
+/* The game's patch that commit is: npm run refresh stops when the installed game is another one,
+   until the pin moves (DUMP and PATCH together) or the dump is made from the game (tools/extract-text.py). */
+const PATCH = '1.0.30000';
 const FILE = path.join(__dirname, '..', 'kb', 'data', 'all_text.json');
 const JS = (f) => path.join(__dirname, '..', 'js', f);
 
@@ -143,7 +146,7 @@ function audit(dump) {
   return bad;
 }
 
-module.exports = { load, norm };
+module.exports = { load, norm, PATCH, FILE };
 if (require.main !== module) return;
 
 (async () => {

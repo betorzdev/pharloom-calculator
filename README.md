@@ -152,6 +152,7 @@ there the save is imported, not followed.
 npm run text -- "Straight Pin" # the game's own text, in every language it ships
 npm run kb                     # downloads the wiki's wikitext into kb/data/raw/
 npm run data                   # regenerates js/data.js, enemies, journal, collectibles, gauntlets, how
+npm run refresh                # all the data again after a game patch, in order (kb/README.md)
 npm run collectibles           # the completionist's dictionary, pinned (the save's fields)
 npm run art                    # the game's sprites from the wiki; npm run icons, its icons
 npm run pages                  # one page per search, in each language, sitemap.xml, robots.txt and CNAME
@@ -183,6 +184,7 @@ What's read from the installed game (each script's header says how):
 | `tools/extract-quests.py` | `js/quests.js` | The wishes' rules: what opens Act 3, which comes first |
 | `tools/extract-wish-icons.py` | `assets/icons/wishes/`, `assets/icons/tasks/` | Each type of wish's emblem, and the pictures the pane «Tasks» draws by each wish and main objective |
 | `tools/extract-shops.py` | `js/shop.js` | What each vendor sells, for how much, and what each wish gives |
+| `tools/extract-text.py` | `kb/data/all_text.json` | The game's text dump, when the translator's hasn't caught up with a patch |
 
 `npm run data` then joins the shops into `js/how.js`: how to get each thing of the 100%.
 

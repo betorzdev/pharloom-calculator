@@ -384,7 +384,8 @@ the wiki templates; the approach doesn't.
 (`{ EN: { key: text }, ES: … }`), **11 languages** (DE, EN, ES, FR, IT, JA, KO, PT, RU, ZH, ZH_TW),
 **5,597 English keys**, Spanish complete but for 50 keys. The TextAssets are decrypted with **the
 same AES key as the saves** (`decrypt_textassets.py` in that repo), so a dump can be made from
-the game's files if the repo ever stops. It's pinned by commit as today (`Patch 1.0.30000`, 7
+the game's files if the repo ever stops (done on 30 November 2026: `tools/extract-text.py`, which
+reproduces the pinned dump byte for byte; `npm run refresh -- --text=game`). It's pinned by commit as today (`Patch 1.0.30000`, 7
 April 2026), and the repo keeps a `changelog.json` **per patch, key by key**, which is exactly
 what's needed to know when a name moved.
 
@@ -1964,6 +1965,47 @@ Found on the way: Songclave's giver mark was named «Doncella de la Capilla» (p
 «Enclave Caretaker» object under the Chapel Maid's title); the wish it offers names the Caretaker,
 and so does the mark now (tools/gen-spots.js GIVER_NAME). The card that shows them is the next step
 (design/119), then the wiring.
+
+**The update rehearsed** (30 November 2026, before Sea of Sorrow on 11 December: Albert's call, with
+the traffic tripled since the date was set). §8 asked for "a re-fetch, not a rewrite"; now it's one
+command, `npm run refresh` (`tools/refresh.js`; the order and why in `kb/README.md`, "After a game
+patch"): the text dump, the wiki, the completionist, the 23 extractors that read the game, the art,
+the marks' sizes, `npm run data` and the pages. Run whole on 1.0.30000 with the game installed: 58
+minutes (the scenes 16, the combat scans 10, the Journal's rooms 7.5, the art 6.5, the people 6),
+and what came out against what's committed:
+- **Identical**: every `js/` file, `kb/data/game/` but two, the map's sheets, every picture but the
+  eleven below, the pages.
+- **`wanted.json` and `pickups.json`** were behind: #150 (18 October) gave the Volatile Flintbeetles'
+  Memory Locket its Bone_10 pickup as a check, and the scenes weren't read again after it. Now
+  pickups.json places «Collectable Item Pickup Locket»; nothing else moves. The run now catches this
+  itself: it says so when `npm run data` changes wanted.json after the scenes were read.
+- **`js/shop.js` lost a join, fixed**: the same #150 made that Locket's check `any(the wish, the
+  pickup)`, and `tools/extract-shops.py` joined a wish's reward to a piece by an equal check only, so
+  run again it gave «Rock Rollers» a thing instead of piece 44, and the Map lost the Locket's mark at
+  the Wishwall. It takes a check inside an `any` now (as gen-spots' `takes`); shop.js is as committed.
+- **Eleven WebP pictures** (eight people's heads, two task icons, the rosary bead) came out a few
+  levels apart (at most 17 of 255, a handful of pixels), from another Pillow and libwebp (13.0.0
+  here): the encoder, not the data. Left as committed.
+- **The wiki, fetched again** (`wiki`, 266 of 670 pages changed since October): it already carries
+  Sea of Sorrow's pre-release pages (Pharloom Bay, the Bay Hermit Crab, Dustpillo with `dlc = sea of
+  sorrow` and every field TBD). `tools/gen-data.js` broke on Dustpillo (no `{{Localisation}}`); it
+  leaves out such a Tool now, said, until the game's text has its name. Then `tools/gen-journal.js`
+  stops on Lace's kills, written "2 / 1" where they were "1/2" (spaces, and the order swapped): a
+  wiki edit to read and decide on, left for the release week. The fetched wiki wasn't kept.
+- **The wiki's pictures** (`wiki-art`) can't be fetched: 403 on `Special:FilePath`, as on 24
+  October. The step is optional: the run goes on with the pictures there.
+- **The text's plan B**: the translator hasn't a commit since May. `tools/extract-text.py` makes the
+  dump from the game's own TextAssets (resources.assets, 405 sheets, the saves' AES key) and
+  reproduces the pinned `all_text.json` byte for byte; `npm run refresh -- --text=game` uses it, and
+  the run stops while the game's patch isn't the pin's (`tools/game-text.js` PATCH).
+- **A save from the next patch**: `test/future-save.test.js` makes each of the author's saves into
+  one (a higher version, unknown fields, new scenes visited and mapped, new sceneData rooms, a new
+  Tool, Crest, wish, relic and Journal entry, Hornet resting at a new bench in a new Crest, the
+  cocoon in a new room) and runs it through the import, the 100%, the Acts, the Map's view and pins,
+  "Since last time" and the build: nothing thrown, and the 100%, the things had and the Journal as
+  before. The screens, driven in headless Chrome with three such saves, show no console errors.
+  Seen there: wearing an unknown Crest, Your game draws the Hunter's (the build has no Crest), and
+  resting at an unknown bench, no area name and the default bench; harmless until the refresh.
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about

@@ -40,6 +40,7 @@ the work up reads it first, then the step it's on.
 | 1 | **The shell**: header, screen bar (desktop and phone), the screen's frame and title, footer and About, the atmosphere | **Built** (28 Sep) | [`04-shell-variants.html`](04-shell-variants.html) |
 | 2 | **The components**: the four buttons, choose-one, on/off, search, lists and rows, tags, notices, empty states, the toast | **Built** (28 Sep) | [`05-components-variants.html`](05-components-variants.html) |
 | 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html` |
+| 3b | Game Pass in Saves' import view: a fourth system tab, the picker without its filter there, the error's hint | **Built** (30 Nov; Albert chose 1A, 2C, 3C) | `125-gamepass-import-variants.html` (kept out of the repo) |
 | 4 | Inventory (`game`) | **Built** (28 Sep; purse, masks and silk 11 Oct; Free mode's start 13 Oct; third round 13 Oct; the materials and the lent Tools 14 Oct; the review's round 14 Oct; the Silkeater 18 Oct) | [`07-inventory-variants.html`](07-inventory-variants.html), `29-inventory-variants.html`, `42-free-mode-start-variants.html`, `43-inventory-round3-variants.html`, `49-inventory-materials-variants.html`, `51-lent-tools-variants.html`, `62-inventory-variants.html`, `91-silkeater-variants.html` |
 | 5 | Progress (`progress`) | **Built** (28 Sep; two tabs 11 Oct; at first sight, the leftovers and the steps in the game's words 13 Oct; the 100%'s look and a Tasks tab 14 Oct; the task's picture on the road, Tasks' pins to the Map and the main objectives' head 15 Oct; each wish's state from the save 15 Oct; the road's one list 15 Oct; the road to Act 2 as the whole route 16 Oct; Act 3's too 16 Oct; the guide's too 16 Oct; the road to Act 2 fixed, with the Phantom's way beside it, 16 Oct; the Silk and Soul step lighter, 21 Oct; Tasks as the three Wishwalls 21 Oct; every closed row's pictures 22 Oct; a pin per group, here and on the Inventory and the Journal, 22 Oct; the wishes for points open in place, 24 Oct; Tasks' people as rows, 24 Oct; Act 3's road to the end, 25 Oct; why a wish isn't posted yet, 31 Oct; a guide, not lore, 31 Oct; the bar's second round open) | [`10-progress-variants.html`](10-progress-variants.html), `75-progress-100-variants.html`, `78-task-pins-variants.html`, `79-road-task-variants.html`, `80-main-objectives-emblem-variants.html`, `81-task-states-variants.html`, `82-road-list-variants.html`, `83-road-route-variants.html`, `84-road-route-act3-variants.html`, `90c-act2-road-variants.html`, `103-silk-soul-step-variants.html`, `104-tasks-variants.html`, `104b-tasks-look-variants.html`, `105-progress-strip-variants.html`, `106-group-pins-variants.html`, `97-road-points-links-variants.html`, `110-tasks-givers-variants.html`, `111-act3-road-variants.html`, `117-tasks-why-variants.html`, `118-guide-not-lore-variants.html` |
 | 6 | Map (`map`) | **Built** (28 Sep; the selector 11 Oct; Passages, the wishes and objectives 11 Oct; the groups 12 Oct; its ground 14 Oct; counts, names and the card 14 Oct; the marks' size 14 Oct; a room's parts not mapped 14 Oct; what you already have 15 Oct; the Journal's enemies, every room 16 Oct; the switches' contents 16 Oct; the save checks 16 Oct; their leftovers 16 Oct; the way out of a pin's focus 24 Oct; the Act filter 24 Oct; the focus's long name 24 Oct; the switches off 24 Oct; the givers' figures 25 Oct; the Act filter's «All» 25 Oct; the legend's groups 30 Oct; a guide, not lore, 31 Oct; the card, 31 Oct; the done tick, 31 Oct) | [`12-map-variants.html`](12-map-variants.html), `50-map-ground-variants.html`, `64-map-variants.html`, `70-mark-size-variants.html`, `74-map-parts-variants.html`, `77-map-had-variants.html`, `87-map-contents-variants.html`, `86-map-save-checks-variants.html`, `89-map-leftovers-variants.html`, `96-map-pin-exit-variants.html`, `98-map-act-filter-variants.html`, `107-focus-name-variants.html`, `109-legend-contrast-variants.html`, `108-giver-figures-variants.html`, `112-act-filter-variants.html`, `113-map-legend-groups-variants.html`, `118-guide-not-lore-variants.html`, `119-map-card-variants.html`, `120-map-tick-variants.html` |
@@ -52,6 +53,7 @@ the work up reads it first, then the step it's on.
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
 | 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html` (kept out of the repo) |
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
+| 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2824,3 +2826,47 @@ lines. From 11 December it says «Sea of Sorrow ya ha salido» / "Sea of Sorrow 
 site is catching up; `SEA.on` in `js/app.js` goes false by hand once the site covers it. Its name
 stays in English in both languages (no Spanish in any source yet). A plain link to the wiki's
 page; no Footworn event (the two sites keep the same set).
+
+## Step 1f · Your game on your phone
+
+### What there was (30 November 2026)
+
+Footworn, 4 October to 30 November: phones are about a fifth of visitors but open 1.6 screens a
+visit against 5 on a computer, and iOS has no save imports at all (Android 17): the save is on the
+computer (or a console), so on a phone the site is a dead end. On a computer people keep it open
+while they play, a save loaded (72%), the Map (35% of screens), Progress and the Journal.
+
+### Measured first
+
+On the author's 94 saves: the slot's keys (`toSnapshot`) are 6.6 to 196 KB, 2 to 24.5 KB
+deflated, 9 codes of version 40 at most; as a link they'd fit, as one code no. Packed against the
+site's own data (every list as one bit per thing, the Journal's kills as short numbers, the rest as
+JSON, deflated) the same game is 400 to 1,500 bytes, and as decimal digits in the code's numeric mode
+(7 bytes, 17 digits) one code of version 14 to 29 at the lowest correction; read back by zxing from a
+screenshot at 3 px a module. Several codes would need a scanner in the page (iOS has no
+`BarcodeDetector`) and a relay a server, so neither.
+
+### The options (drawn in `124-phone-handoff-variants.html`, the real page with Save 4)
+
+1 · where it starts on the computer, **A** a square button with a QR code's drawing left of the
+header's profile, B one more item in the profile's row on Profiles, C a plaque under Your 100%, D a
+menu under Share; 2 · what opens, **A** a pause-menu plate under it, B a pane over the dimmed screen;
+3 · on the phone, **A** straight in, B pick the profile first; 4 · the copy, **A** says it's from the
+computer and when, B nothing. Asked without a page: the payload (**A** packed against the data, B
+the whole slot as a link, C several codes), the library (**A** Nayuki's, vendored, B our own), a
+relay (**A** none), and Free mode (**A** only profiles imported from a save).
+
+### Decision (30 November 2026)
+
+A in every row. The header's button on every screen, only with a profile imported from a save and
+only on a computer, and the profile's row on Profiles too; the plate under it has the code on a bone
+plate, Copy link and when the game saved. The phone takes the game from the hash and clears it at
+once, puts it back in the profile it went to before (the game's id) or the first empty one, asks
+only when all four hold other games, and opens Your game with a toast; the copy's row says «From
+your PC», when, and to scan again to update, and the header's profile carries a small phone. A code
+from another version of the site's data (the fingerprint) asks to reload the computer's page and
+scan again. Footworn hears `phone-open`, `phone-copy`, `phone-arrive` (`result`, `via`) and
+`phone-pick` (Albert, 30 Nov: to know whether it's used and whether it works; the sister gets them if
+it's ever ported). `js/handoff.js`, `js/app-handoff.js`, `js/vendor/qrcodegen.js`; docs/guide.md,
+Profiles. To try by hand: the iOS and Android cameras reading the code off a monitor.
+

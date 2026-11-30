@@ -158,4 +158,5 @@ From the study (`design/00-study.md`) and the wiki's damage page:
 - **The game selects with white on grey, with no selection hue**: don't invent one from
   Hornet's red (`design/02-silksong.md` §3).
 - **Silksong is still patched, and Sea of Sorrow (a free expansion) is due in 2026**: every
-  generated file has to be regenerable in one command.
+  generated file has to be regenerable in one command, `npm run refresh` (`kb/README.md`, "After a
+  game patch"); a new generator or extractor goes into its steps.

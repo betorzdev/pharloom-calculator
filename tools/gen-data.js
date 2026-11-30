@@ -156,7 +156,19 @@ function infobox(title) {
   const get = (k) => f[k + suffix];
   const locs = W.localisations(W.page(direct));
   const loc = direct === title ? locs[0] : locs[locs.length - 1];
+  if (!loc || !loc.code) fail(`${title}: no {{Localisation}} with a CODEname, so no key into the game's text`);
   return { get, code: loc.code };
+}
+
+/* A Tool the wiki lists before the game has it (Sea of Sorrow's, read on 30-Nov-2026: Dustpillo's
+   page, `dlc = sea of sorrow`, every field TBD and no {{Localisation}}): left out, said, until its
+   page has a CODEname whose name the game's text carries. Any other Tool without one stops the run. */
+function unreleased(title) {
+  if (Object.values(TWINS).includes(title)) return false;   // a twin's block is its twin's page's (infobox)
+  const f = W.fields(W.templates(W.page(title), 'SS Infobox Tool')[0] || '');
+  if (!W.plain(f.dlc || '')) return false;
+  const loc = W.localisations(W.page(title))[0];
+  return !loc || !loc.code || !N.text(loc.code + '_NAME', true);
 }
 
 const perLevel = (s) => {
@@ -180,7 +192,11 @@ function refill(s) {
 }
 
 function buildTools(rows) {
-  const tools = toolList();
+  const tools = toolList().filter(({ title }) => {
+    if (!unreleased(title)) return true;
+    console.log(`  ${title}: an expansion's Tool the game doesn't have yet (no key in its text): left out`);
+    return false;
+  });
   const titles = new Set(tools.map((t) => t.title));
   const used = new Set();
   const out = tools.map(({ title, color }) => {
