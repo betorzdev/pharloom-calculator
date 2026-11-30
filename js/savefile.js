@@ -189,6 +189,20 @@
     return { ok: true, pd, sd };
   }
 
+  /* What the `import-bad` event says about a file that couldn't be read, with nothing that
+     identifies it: why (the reader's `unreadable` / `notSave`, or `io` when the browser couldn't
+     read the bytes), the lowercased extension (`none` without one, `odd` if it isn't a plain
+     short word) and what the name looks like: a profile (user#.dat), a restore point
+     (restoreData#.dat), `shared` (shared.dat) or `other`. The name itself never leaves. */
+  function importProps(name, why) {
+    const n = typeof name === 'string' ? name.trim() : '';
+    const m = /\.([^.\\/]*)$/.exec(n);
+    const ext = !m || !m[1] ? 'none' : /^[a-z0-9]{1,6}$/i.test(m[1]) ? m[1].toLowerCase() : 'odd';
+    const kind = /^user\d+\.dat$/i.test(n) ? 'user' : /^restoredata\d*\.dat$/i.test(n) ? 'restore'
+      : /^shared\.dat$/i.test(n) ? 'shared' : 'other';
+    return { why: why === 'unreadable' || why === 'notSave' || why === 'io' ? why : 'unreadable', ext, kind };
+  }
+
   // A restore point's label: its number, the day it was written (yyyy/mm/dd) and the event.
   const restoreOf = (j) => ({
     number: Number.isInteger(j.number) ? j.number : null,
@@ -613,17 +627,21 @@
   const TASK_AT = new Map();
   SP.TASKS.forEach((x, i) => { const k = taskKey(x); TASK_AT.set(k, [...(TASK_AT.get(k) || []), i]); });
   function toSnapshot(pd, sd = null, saved = null) {
-    const g = game(pd, sd);
+    return snapOf(game(pd, sd), { ...meta(pd), saved: Number.isFinite(saved) && saved > 0 ? saved : null });
+  }
+  /* A game (game()'s or gameOf()'s: the lists by their places in today's data) and its profile
+     (meta() and when it was saved) → the slot's keys. js/handoff.js makes a slot with it from the
+     game a phone is handed. */
+  function snapOf(g, m) {
     const progress = { ...g, pieces: g.pieces.map((i) => pieceKey(CO.PIECES[i])), wishes: g.wishes.map((i) => pieceKey(CO.WISHES[i])),
       extras: [...new Set(g.extras.map((i) => pieceKey(SP.EXTRAS[i])))], lostExtras: [...new Set(g.lostExtras.map((i) => pieceKey(SP.EXTRAS[i])))], tasks: [...new Set(g.tasks.map((i) => taskKey(SP.TASKS[i])))], elsewhere: [...new Set(g.elsewhere.map((i) => taskKey(SP.TASKS[i])))],
       foundNow: g.foundNow.map(foundKey), needs: g.needs.map((i) => JSON.stringify(RQ.CHECKS[i])) };
     for (const k of [...OWNED, 'journal']) delete progress[k];
-    const m = meta(pd);
     return {
       'pharloom.owned': JSON.stringify(Object.fromEntries(OWNED.map((k) => [k, g[k]]))),
       'pharloom.journal': JSON.stringify(g.journal),
       'pharloom.progress': JSON.stringify(progress),
-      'pharloom.meta': JSON.stringify({ ...m, saved: Number.isFinite(saved) && saved > 0 ? saved : null }),
+      'pharloom.meta': JSON.stringify(m),
     };
   }
   const EMPTY = Object.freeze({ tools: [], gaveBack: [], crests: [], skills: [], arts: [], journal: {}, masks: 0, spools: 0, hearts: 0,
@@ -741,6 +759,7 @@
   const metaOf = (snap) => ({ version: '', time: 0, completion: 0, rosaries: 0, shards: 0, steel: false, dead: false, saved: null,
     ...parse((snap || {})['pharloom.meta']) });
 
-  SS.savefile = { ENDINGS, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, meta, game, toSnapshot, gameOf, metaOf };
+  SS.savefile = { ENDINGS, EMPTY, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, meta, game, toSnapshot, snapOf, gameOf, metaOf, HERE_KEYS: [...HERE_KEYS], LIGHTS: LIGHTS.map(pinKey), MAP_AREAS: MAP_FLAGS.map((f) => f.slice(3, -3)),
+    HELD: HELD.map((x) => x.id), POSTING: ['read', ...POSTING, 'house'], SENTINEL: ['read', 'woke', 'met', 'ready', 'clave', 'pieces'], importProps };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.savefile;
 })();

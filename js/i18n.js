@@ -76,6 +76,10 @@
     saveImport:     { es: 'Importar datos de guardado', en: 'Import Save Data' },   // PS4_SAVE_IMPORT_LABEL without its «PS4™»
     saveImportShort:{ es: 'Importar', en: 'Import' },   // the same, on a phone
     saveImportBad:  { es: 'No se pueden leer los datos: busca user1.dat, user2.dat…', en: 'Save cannot be read: look for user1.dat, user2.dat…' },   // PROFILE_CORRUPTED, and where to look
+    saveImportHint: { es: 'Elige un perfil (user1.dat…) de la carpeta con el número, no shared.dat ni una copia .bak.',
+                      en: 'Pick a profile (user1.dat…) from the folder with the number, not shared.dat or a .bak copy.' },   // no game text
+    saveImportHintGp: { es: 'Elige el archivo de nombre largo y sin extensión, no container.1.',
+                      en: 'Pick the file with a long name and no extension, not container.1.' },   // no game text
     saveClear:      { es: 'Borrar', en: 'Clear' },
     saveClearAsk:   { es: '¿Borrar el perfil?', en: 'Clear Profile?' },   // PROFILE_CLEAR_PROMPT
     saveClearNote:  { es: 'Solo aquí: tu archivo guardado del juego no cambia.', en: 'Only here: your game\'s save file doesn\'t change.' },   // the file as SAVE_CORRUPTED_TITLE calls it
@@ -92,9 +96,30 @@
     impTitle:       { es: 'Importar al Perfil {n}', en: 'Import into Profile {n}' },
     impLead:        { es: 'Trae tu partida real: la web lee el archivo guardado del juego y rellena este perfil con lo que llevas: herramientas, blasones, mejoras, el Diario y el 100 %.',
                       en: 'Bring your real game: the site reads the game\'s save file and fills this profile with what you carry: Tools, Crests, upgrades, the Journal and the 100%.' },
-    impMobile:      { es: 'Tus archivos guardados están en el ordenador donde juegas: abre esta web allí, o pásate el archivo a este dispositivo.',
-                      en: 'Your save files are on the computer you play on: open this site there, or move the file to this device.' },
+    impMobile:      { es: 'Tus archivos guardados están en el ordenador donde juegas: abre esta web allí, importa tu partida y escanea su código con el móvil, o pásate el archivo a este dispositivo.',
+                      en: 'Your save files are on the computer you play on: open this site there, import your game and scan its code with your phone, or move the file to this device.' },
     impOs:          { es: 'Tu sistema', en: 'Your system' },
+    /* Your game on your phone (js/app-handoff.js): the computer shows a QR code, the phone keeps the
+       game. No game text for any of it (the game knows no phones): written for context, a profile
+       and a game in the game's words, as above. */
+    handoff:        { es: 'Tu partida en el móvil', en: 'Your game on your phone' },
+    handoffShort:   { es: 'En el móvil', en: 'On your phone' },
+    handoffScan:    { es: 'Apunta la cámara del móvil al código', en: 'Point your phone\'s camera at it' },
+    handoffCopy:    { es: 'Copiar enlace', en: 'Copy link' },
+    handoffSaved:   { es: 'guardado el {when}', en: 'saved {when}' },
+    handoffMaking:  { es: 'Preparando el código…', en: 'Making the code…' },
+    handoffNoCode:  { es: 'No se ha podido preparar el código', en: 'The code couldn\'t be made' },
+    handoffCodeAlt: { es: 'Código QR con tu partida', en: 'QR code with your game' },
+    handoffClose:   { es: 'Cerrar', en: 'Close' },
+    handoffFrom:    { es: 'Desde tu PC', en: 'From your PC' },
+    handoffUpdate:  { es: 'Para ponerla al día, escanea otra vez el código del PC', en: 'To bring it up to date, scan the code on your PC again' },
+    handoffArrived: { es: 'Tu partida, desde tu PC · {name}', en: 'Your game, from your PC · {name}' },
+    handoffUpdated: { es: 'Tu partida, al día desde tu PC · {name}', en: 'Your game, up to date from your PC · {name}' },
+    handoffStale:   { es: 'Este código es de otra versión de la web: recárgala en el PC y escanéalo otra vez', en: 'This code is from another version of the site: reload it on your PC and scan again' },
+    handoffBad:     { es: 'No se puede leer este código: escanéalo otra vez', en: 'This code can\'t be read: scan it again' },
+    handoffOld:     { es: 'Este navegador no puede leer el código: actualízalo o prueba con otro', en: 'This browser can\'t read the code: update it or try another one' },
+    handoffAsk:     { es: 'Los cuatro perfiles tienen otras partidas. ¿Cuál sustituye?', en: 'All four profiles hold other games. Which one does it replace?' },
+    cancel:         { es: 'Cancelar', en: 'Cancel' },   // CTRL_CANCEL
     impStep1:       { es: 'Copia la carpeta de los archivos guardados', en: 'Copy the save files folder' },
     impStep2:       { es: 'Abre el selector y pega la carpeta', en: 'Open the picker and paste the folder' },
     impStep3:       { es: 'Entra en la carpeta de tu cuenta y elige el archivo', en: 'Go into your account\'s folder and pick the file' },
@@ -106,6 +131,8 @@
                       en: 'Press "Choose file", then {k1}, paste the path and press {k2}.' },
     impFiles:       { es: 'Dentro hay una carpeta con un número (tu cuenta de Steam) o «default». Cada perfil del juego es un archivo: el primero es user1.dat, el segundo user2.dat, y así. En Restore_Points están sus guardados automáticos (restoreData): también se pueden importar.',
                       en: 'Inside there\'s a folder named with a number (your Steam account) or "default". Each of the game\'s profiles is a file: the first is user1.dat, the second user2.dat, and so on. Restore_Points holds their auto saves (restoreData): those can be imported too.' },
+    impFilesGp:     { es: 'Abre la carpeta con el número largo y, dentro, cada una hasta dar con un archivo de nombre largo y sin extensión: es un perfil. container.1 no lo es.',
+                      en: 'Open the folder with the long number, then each one inside it until you find a file with a long name and no extension: that\'s a profile. container.1 isn\'t.' },   // no game text
     impCopy:        { es: 'Copiar', en: 'Copy' },
     impCopied:      { es: 'Copiada', en: 'Copied' },
     impEnter:       { es: 'Intro', en: 'Enter' },
@@ -1024,8 +1051,8 @@
                       en: 'This site uses no cookies and no trackers.' },
     footPrivLocal:  { es: 'Lo que marcas (perfiles, herramientas y blasones, diario, progreso, preferencias) se guarda solo en este navegador, con una copia de cada archivo guardado que importas; si pones «Seguir al juego», también el acceso a tu archivo guardado.',
                       en: 'What you mark (profiles, Tools and Crests, journal, progress, preferences) is kept only in this browser, with a copy of each save file you import; if you turn on "Follow the game", so is the access to your save file.' },
-    footPrivSaves:  { es: 'Tus archivos guardados se leen aquí mismo y no se suben a ningún sitio.',
-                      en: 'Your save files are read right here and never uploaded anywhere.' },   // the files as SAVE_CORRUPTED_TITLE and PS4_SAVE_IMPORT_RESULT_SUCCESS call them
+    footPrivSaves:  { es: 'Tus archivos guardados se leen aquí mismo y no se suben a ningún sitio; el código que lleva tu partida al móvil la lleva en el propio enlace, que no llega a ningún servidor.',
+                      en: 'Your save files are read right here and never uploaded anywhere; the code that takes your game to your phone carries it in the link itself, which reaches no server.' },   // the files as SAVE_CORRUPTED_TITLE and PS4_SAVE_IMPORT_RESULT_SUCCESS call them
     footPrivCount:  { es: 'Las visitas se cuentan con {gc}: páginas, desde dónde llegas, navegador y sistema, ancho de pantalla, idioma, país, qué pantallas abres y qué botones y enlaces pulsas. Con una partida cargada, esos eventos llevan además su porcentaje de progreso y su acto. El dueño las ve como recuentos por día y, las de hoy, una a una con la hora al minuto. No guarda tu IP ni usa cookies.',
                       en: 'Visits are counted with {gc}: pages, where you came from, browser and system, screen width, language, country, which screens you open and which buttons and links you press. With a save loaded, those events also carry its completion percentage and its Act. The owner sees them as daily counts and, for today only, one by one with the time to the minute. It keeps no IP and uses no cookies.' },
     footPrivHost:   { es: 'La web está alojada en {gh}, que guarda registros técnicos de cada visita.',
