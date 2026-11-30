@@ -1251,14 +1251,14 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
 - Save files are read in the browser; nothing is uploaded.
-- **Donations**: a plain link to [Ko-fi](https://ko-fi.com/betorzdev), "Donate to keep it up to
-  date" in the header after Share ("Ko-fi" alone on a phone), a line in the footer and the end of
+- **Donations**: a plain link to [Ko-fi](https://ko-fi.com/betorzdev), "Donate to keep the site up
+  to date" in the header after Share ("Ko-fi" alone on a phone), a line in the footer and the end of
   the About block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`; design/94b).
   A flea from the caravan (the game's own picture) perches on every screen's frame by its top-right
   corner, a link to Ko-fi too: it hops once when a screen is arrived at and on hover, never with
   reduced motion; on hover it shows the link's name beside it, on the frame's line (`renderPerch`
   in `js/app.js`; design/99). On Your game the flea comes down to a small plaque under Your 100%
-  ("Donate", the game's word, and "to keep it up to date") on the first visit after a save is read
+  ("Donate", the game's word, and "to keep the site up to date") on the first visit after a save is read
   (the import leaves `pharloom.fresh` in the session; leaving Your game spends it) and on every
   visit from Act 3 or once at 100%; the frame has no flea there then (`askHtml` in `js/app.js`;
   design/121). Never Ko-fi's widget: it loads third-party scripts,

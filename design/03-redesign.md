@@ -2790,10 +2790,10 @@ header's whole link.
 ### Decision (30 November 2026)
 
 B, A, Albert's own words, and A. A small plaque under Your 100% with the flea, «Donar» / "Donate"
-(the game's word) and «para mantenerla al día» / "to keep it up to date" under it (`askHtml` in
+(the game's word) and «para mantener la web al día» / "to keep the site up to date" under it (`askHtml` in
 `js/app.js`). It shows on the first visit to Your game after an import (the import leaves
 `pharloom.fresh` in the session, which the reload carries; leaving Your game spends it) and on every
 visit from Act 3 or once at 100%; there the frame has no flea, it came down. The header's link is
-«Donar para mantenerla al día» / "Donate to keep it up to date" ("Ko-fi" on a phone), with no flea,
-and so is the frame's plaque; the footer says «Dona en Ko-fi para mantenerla al día». Its clicks are
+«Donar para mantener la web al día» / "Donate to keep the site up to date" ("Ko-fi" on a phone), with no flea,
+and so is the frame's plaque; the footer says «Dona en Ko-fi para mantener la web al día». Its clicks are
 `support` with `at: 'ask'`.
