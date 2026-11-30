@@ -16,7 +16,7 @@ plan (`design/00-study.md` §9).
 | `game/gating.json` | What decides whether each thing the save keeps per room can be had: the flags a way's own components set instead of its bool, the other lock of a door, what the game takes away (Act 3, a flag), what only Steel Soul or the normal game has, what only the demo has or the scenes never switch on, and the doors a key opens: `tools/extract-gating.py` from the same scene bundles (needs the game installed; committed). `tools/gen-spots.js` and `tools/gen-gauntlets.js` read it |
 | `game/entrances.json` | Every TransitionPoint (a door, an edge, a drop) by the scene it leads into, with its place in its own scene: `tools/extract-entrances.py` from the same scene bundles (needs the game installed; committed). `tools/map-point.js` puts what's inside an interior at its door |
 | `game/wanted.json` | The scene objects a save's checks name, whose place the extractor keeps: `node tools/spots-wanted.js`, run before the extractor |
-| `all_text.json` | The game's text dump, downloaded by `npm run text` (not committed; `.gitignore`) |
+| `all_text.json` | The game's text dump, downloaded by `npm run text` (not committed; `.gitignore`), or made from the game by `tools/extract-text.py` (below) |
 | `art/` | The sprites `npm run palette` measures for `design/02-silksong.md` (not committed: Team Cherry's art) |
 
 ## From here to the site
@@ -38,12 +38,53 @@ Shared by them: `tools/wiki.js` (pages, templates, `{{Localisation}}`, tables wi
 `tools/gating.js` (`game/gating.json`, checked against `game/pickups.json`) and
 `tools/emit.js` (the output files).
 
-**After a game patch, run the scene extractors**, `tools/extract-pickups.py`,
-`tools/extract-gating.py` and `tools/extract-entrances.py` (about ten minutes each; the first two
-take `--cache=<file>` to keep a scan for the runs that follow), then `npm run data`. Each writes the
-game's version it read (`patch`), and `npm run data` stops with a message while they differ:
-`tools/gating.js`, which goes first, for pickups.json and gating.json, before any generator runs;
-`tools/map-point.js` for entrances.json. One patch's checks are never joined to another's places.
+## After a game patch: `npm run refresh`
+
+One command brings every generated file to the installed game's patch (`tools/refresh.js`, its
+header has the options): the text dump, the wiki, the completionist's dictionary, the
+extractors that read the game's files (`tools/extract-*.py`), the wiki's art, the Map marks'
+sizes, `npm run data` and `npm run pages`, in the order their inputs ask for
+(`npm run refresh -- --list` prints each step with what it reads and writes). It needs the game
+installed (Steam's folder is found by itself; else `--game=<dir>`) and a Python with UnityPy:
+
+```sh
+uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy Pillow dnfile dncil pycryptodome
+npm run refresh                          # about an hour; --python=<file> for another venv
+```
+
+The order, and why:
+
+1. `text`, `wiki`, `completionist`: the network sources (`--offline` skips them).
+2. `wiki-data`: `js/data.js`, `enemies.js`, `journal.js`, `collectibles.js` first, since the
+   extractors read them (Crests' slots, the Journal's keys, the enemies' health, the save names).
+3. `wanted`, then `scenes`: `tools/spots-wanted.js` lists the objects the save checks name, which
+   `tools/extract-pickups.py` places; then `extract-gating.py` and `extract-entrances.py`, which
+   must be of the same patch (each writes `patch`; `tools/gating.js` and `tools/map-point.js`
+   stop `npm run data` while they differ: one patch's checks are never joined to another's places).
+4. `map` (reads pickups.json), `graph` (reads `js/map.js`), `journal-rooms` (reads the map and the
+   graph), `quests` (the graph, the map, the dump), `shops` (`js/collectibles.js`), `people`,
+   `wishes` (and the hunts), `combat` (hero, stagger, phases, enemy damage).
+5. `wiki-art`, `game-art` (the Crests read the icons' sizes; the benches the wiki's bench art),
+   `marks` (`tools/fit-marks.py` measures every picture a mark shows).
+6. `data` and `pages`; then it checks the one loop in the chain: if `npm run data` changed
+   `wanted.json`, the scenes were read with an old list, and it says to run again `--from=wanted`.
+
+A step that stops is the run doing its job on a new patch (a Tool the wiki's tables don't know, a
+fix a mark can't follow): fix what it says, then `npm run refresh -- --from=<step>`; `--cache=<dir>`
+keeps the slow scans of that patch (under `<dir>/<patch>/`) so the rerun is quick. When it ends,
+read the diff, run `npm test` and `npm run text -- --audit`, and `npm run check-pack` on new saves.
+Left out on purpose: `extract-battles.py` (prints, writes nothing), `extract-knight.py` (Hollow
+Knight's), `site-icons.py` and `measure-palette.py` (the site's own look, not the game's data).
+
+**The text dump's plan B.** The dump is pinned to the translator's commit for 1.0.30000
+(`tools/game-text.js` `DUMP` and `PATCH`), and the run stops when the game is another patch. If
+stradivari96/silksong-translator has the new patch, move the pin and delete `all_text.json`; if
+not, `npm run refresh -- --text=game` makes the dump from the game with `tools/extract-text.py`
+(the same TextAssets, cipher and shape the translator uses). On 1.0.30000 it reproduces the
+pinned `all_text.json` byte for byte (11 languages, 5,597 English keys).
+
+**Rehearsed on 30 November 2026** (1.0.30000, before Sea of Sorrow): see `design/00-study.md`
+§9, "The update rehearsed", for what ran, how long each step took and what came out different.
 
 ## Source and reliability
 

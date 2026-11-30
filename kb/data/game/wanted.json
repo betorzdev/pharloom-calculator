@@ -232,7 +232,8 @@
   "Black_Thread_Core"
  ],
  "bone_10": [
-  "Breakable Wall"
+  "Breakable Wall",
+  "Collectable Item Pickup Locket"
  ],
  "bone_11": [
   "rosary_string_small",
