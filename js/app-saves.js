@@ -183,8 +183,8 @@
     // On Game Pass: the long-numbered folders, the profile (a long name, no extension) and container.1, which isn't one.
     const gp = sys.files === 'gp';
     const files = gp
-      ? `<li translate="no">${DIR_ICON}000900000A41DEC7_0000…</li><li translate="no">${DIR_ICON}B5ADFB775E8C…</li>`
-        + `<li translate="no" class="is-pick">${FILE_ICON}9E33B4E5BB3546AD…</li><li translate="no" class="is-bak">${FILE_ICON}container.1</li>`
+      ? `<li translate="no">${DIR_ICON}000900000000…</li><li translate="no">${DIR_ICON}3E7A91C0D4B2…</li>`
+        + `<li translate="no" class="is-pick">${FILE_ICON}7F1C02A9E8D35B64…</li><li translate="no" class="is-bak">${FILE_ICON}container.1</li>`
       : `<li translate="no">${DIR_ICON}123456789</li>`
         + [1, 2, 3, 4].map((k) => `<li translate="no">${FILE_ICON}user${k}.dat</li>`).join('')
         + `<li translate="no">${DIR_ICON}Restore_Points1</li>`;
