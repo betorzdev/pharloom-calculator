@@ -16,11 +16,12 @@
     ['js/stagger.js', 'stagger'], ['js/fight.js', 'fight'], ['js/codec.js', 'codec'], ['js/saves.js', 'saves'],
     ['js/quests.js', 'quests'], ['js/acts.js', 'acts'], ['js/how.js', 'how'], ['js/spots.js', 'spots'],
     ['js/people.js', 'people'], ['js/requires.js', 'requires'], ['js/map-fixes.js', 'mapFixes'], ['js/mark-fit.js', 'markFit'],
-    ['js/savefile.js', 'savefile'], ['js/live.js', 'live'], ['js/app.js', 'app'],
+    ['js/savefile.js', 'savefile'], ['js/live.js', 'live'], ['js/handoff.js', 'handoff'], ['js/app.js', 'app'],
     ['js/app-saves.js', 'app.activeSlot'], ['js/app-home.js', 'app.screens.home'], ['js/app-game.js', 'app.screens.game'],
     ['js/app-progress.js', 'app.freeMark'], ['js/app-tools.js', 'app.adoptBuild'], ['js/app-journal.js', 'app.screens.journal'],
     ['js/app-fight.js', 'app.gauntletName'], ['js/app-map.js', 'app.mapHas'], ['js/app-map-admin.js', 'app.mapFixes'],
     ['js/app-hornet.js', 'app.hornet'], ['js/knight-moves.js', 'KNIGHT'], ['js/app-sister.js', 'app.sister'],
+    ['js/app-handoff.js', 'app.handoffMark'],
   ];
   const missing = PARTS.filter(([, path]) => {
     let o = globalThis.SS;
