@@ -52,8 +52,11 @@
   /* The link with the game (js/live.js): the linked slots ({ n: file name }), and the active
      slot's watcher and what it says: '' (not linked), 'live', 'paused' or 'lost'. */
   const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null };
-  const pickSave = () => showOpenFilePicker({ id: 'ss-save', multiple: false,
-    types: [{ description: 'Hollow Knight: Silksong', accept: { 'application/octet-stream': ['.dat'], 'application/json': ['.json'] } }] });
+  /* The game's file picker. Game Pass keeps a profile as a file with a long name and no extension
+     (see SYSTEMS below), which a .dat/.json filter hides, so on that tab it takes any file. */
+  const pickSave = (any = false) => any ? showOpenFilePicker({ id: 'ss-gamepass', multiple: false })
+    : showOpenFilePicker({ id: 'ss-save', multiple: false,
+      types: [{ description: 'Hollow Knight: Silksong', accept: { 'application/octet-stream': ['.dat'], 'application/json': ['.json'] } }] });
 
   /* ── What a slot carries ─────────────────────────────────────────────── */
   const num = (n) => App.NF[0].format(n);
@@ -150,6 +153,14 @@
     win:   { name: 'Windows', dir: '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong', how: 'impHowWin', keys: [] },
     mac:   { name: 'macOS', dir: '~/Library/Application Support/unity.Team-Cherry.Silksong', how: 'impHowMac', keys: ['⇧⌘G'] },
     linux: { name: 'Linux', dir: '~/.config/unity3d/Team Cherry/Hollow Knight Silksong', how: 'impHowLinux', keys: ['Ctrl+L'] },
+    /* Game Pass for PC (Microsoft Store build). From community reports, NOT checked here (no Game Pass
+       save to hand): Steam thread 1030300/598537454201523913 (Sep 2025) gives the package
+       TeamCherry.HollowKnightSilksong_y4jvztpgccj42 (the suffix may differ) and, under wgs\<id>\<folder>,
+       container.<n> plus one file with a long hex name and no extension; copying that one renamed to
+       user1.dat is said to work (and once reported "cannot be read"), so it is read as it is, with no
+       change to js/savefile.js. The Xbox GDK likely writes a new GUID-named file on each save, so it is
+       imported once and never followed (readFile). Chosen by hand: detectOs never returns it. */
+    gp:    { name: 'Game Pass', dir: '%LOCALAPPDATA%\\Packages\\TeamCherry.HollowKnightSilksong_y4jvztpgccj42\\SystemAppData\\wgs', how: 'impHowWin', keys: [], files: 'gp' },
   };
   const ua = () => { try { return ((navigator.userAgentData && navigator.userAgentData.platform) || '') + ' ' + navigator.userAgent; } catch (e) { return ''; } };
   const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(ua());
@@ -167,11 +178,16 @@
     const how = esc(t(sys.how, { k1: '\u0001', k2: '\u0002' }))
       .replace('\u0001', keys[0] || kbd(t('impEnter'))).replace('\u0002', kbd(t('impEnter')));
     const tabs = Object.entries(SYSTEMS).map(([id, x]) =>
-      `<button type="button" data-act="importOs" data-value="${id}" aria-pressed="${id === imp.os}">${x.name}</button>`).join('');
+      `<button type="button"${NT} data-act="importOs" data-value="${id}" aria-pressed="${id === imp.os}">${x.name}</button>`).join('');
     // What's in the folder: the account's folder, and in it the profiles and the restore points.
-    const files = `<li translate="no">${DIR_ICON}123456789</li>`
-      + [1, 2, 3, 4].map((k) => `<li translate="no">${FILE_ICON}user${k}.dat</li>`).join('')
-      + `<li translate="no">${DIR_ICON}Restore_Points1</li>`;
+    // On Game Pass: the long-numbered folders, the profile (a long name, no extension) and container.1, which isn't one.
+    const gp = sys.files === 'gp';
+    const files = gp
+      ? `<li translate="no">${DIR_ICON}000900000A41DEC7_0000…</li><li translate="no">${DIR_ICON}B5ADFB775E8C…</li>`
+        + `<li translate="no" class="is-pick">${FILE_ICON}9E33B4E5BB3546AD…</li><li translate="no" class="is-bak">${FILE_ICON}container.1</li>`
+      : `<li translate="no">${DIR_ICON}123456789</li>`
+        + [1, 2, 3, 4].map((k) => `<li translate="no">${FILE_ICON}user${k}.dat</li>`).join('')
+        + `<li translate="no">${DIR_ICON}Restore_Points1</li>`;
     return `<ol class="imp-steps">
       <li class="imp-step" style="--i:0">
         <span class="imp-num" aria-hidden="true">1</span>
@@ -196,7 +212,7 @@
         <div class="imp-step-body">
           <h3 class="imp-step-title">${esc(t('impStep3'))}</h3>
           <ul class="imp-files" aria-hidden="true">${files}</ul>
-          <p class="imp-text">${esc(t('impFiles'))}</p>
+          <p class="imp-text">${esc(t(gp ? 'impFilesGp' : 'impFiles'))}</p>
         </div>
       </li>
     </ol>`;
@@ -242,6 +258,7 @@
       return `<div class="imp-still">
           <img class="imp-figure is-fallen" src="${ART.corpse}" alt="" width="92" height="108">
           <p class="imp-err" role="alert">${esc(t('saveImportBad'))}</p>
+          <p class="imp-hint">${esc(t(SYSTEMS[imp.os].files === 'gp' ? 'saveImportHintGp' : 'saveImportHint'))}</p>
           ${choose('impOther', true)}
         </div>`;
     }
@@ -403,9 +420,11 @@
     importCopy() { copyPath(); },
     // With a handle where the browser gives one (the slot can then follow the file), with the hidden input where it doesn't.
     async importPick() {
+      const any = SYSTEMS[imp.os].files === 'gp';
+      picker.accept = any ? '' : '.dat,.json';
       if (!L.canLive()) { picker.value = ''; picker.click(); return; }
       let h;
-      try { [h] = await pickSave(); } catch (e) {
+      try { [h] = await pickSave(any); } catch (e) {
         if (!e || e.name !== 'AbortError') { picker.value = ''; picker.click(); }
         return;
       }
@@ -547,6 +566,8 @@
     try { file = await h.getFile(); } catch (e) { imp.state = 'error'; imp.file = null; paintDrop(); track('import-bad', F.importProps('', 'io')); return; }
     readFile(file, h);
   }
+  // A Game Pass profile is imported once, never followed: its file has no extension and, as far as is known, is replaced by a new one on each save.
+  const noFollow = (file) => SYSTEMS[imp.os].files === 'gp' || F.importProps(file.name, 'x').ext === 'none';
   function readFile(file, handle = null) {
     if (!imp.n) return;
     imp.state = 'reading'; imp.file = null; imp.sync = true;
@@ -557,7 +578,7 @@
       if (!r.ok) { imp.state = 'error'; paintDrop(); track('import-bad', F.importProps(file.name, r.error)); return; }
       // A restore point isn't the game's live file: it can be imported, not followed.
       imp.file = { name: file.name, snap: F.toSnapshot(r.pd, r.sd, file.lastModified), meta: F.meta(r.pd), raw: rawOf(r, file),
-        restore: r.restore || null, handle: r.restore ? null : handle, stamp: L.stampOf(file) };
+        restore: r.restore || null, handle: r.restore || noFollow(file) ? null : handle, stamp: L.stampOf(file) };
       imp.state = 'ready';
       paintDrop();
       track('import-read');

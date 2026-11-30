@@ -76,6 +76,10 @@
     saveImport:     { es: 'Importar datos de guardado', en: 'Import Save Data' },   // PS4_SAVE_IMPORT_LABEL without its «PS4™»
     saveImportShort:{ es: 'Importar', en: 'Import' },   // the same, on a phone
     saveImportBad:  { es: 'No se pueden leer los datos: busca user1.dat, user2.dat…', en: 'Save cannot be read: look for user1.dat, user2.dat…' },   // PROFILE_CORRUPTED, and where to look
+    saveImportHint: { es: 'Elige un perfil (user1.dat…) de la carpeta con el número, no shared.dat ni una copia .bak.',
+                      en: 'Pick a profile (user1.dat…) from the folder with the number, not shared.dat or a .bak copy.' },   // no game text
+    saveImportHintGp: { es: 'Elige el archivo de nombre largo y sin extensión, no container.1.',
+                      en: 'Pick the file with a long name and no extension, not container.1.' },   // no game text
     saveClear:      { es: 'Borrar', en: 'Clear' },
     saveClearAsk:   { es: '¿Borrar el perfil?', en: 'Clear Profile?' },   // PROFILE_CLEAR_PROMPT
     saveClearNote:  { es: 'Solo aquí: tu archivo guardado del juego no cambia.', en: 'Only here: your game\'s save file doesn\'t change.' },   // the file as SAVE_CORRUPTED_TITLE calls it
@@ -106,6 +110,8 @@
                       en: 'Press "Choose file", then {k1}, paste the path and press {k2}.' },
     impFiles:       { es: 'Dentro hay una carpeta con un número (tu cuenta de Steam) o «default». Cada perfil del juego es un archivo: el primero es user1.dat, el segundo user2.dat, y así. En Restore_Points están sus guardados automáticos (restoreData): también se pueden importar.',
                       en: 'Inside there\'s a folder named with a number (your Steam account) or "default". Each of the game\'s profiles is a file: the first is user1.dat, the second user2.dat, and so on. Restore_Points holds their auto saves (restoreData): those can be imported too.' },
+    impFilesGp:     { es: 'Abre la carpeta con el número largo y, dentro, cada una hasta dar con un archivo de nombre largo y sin extensión: es un perfil. container.1 no lo es.',
+                      en: 'Open the folder with the long number, then each one inside it until you find a file with a long name and no extension: that\'s a profile. container.1 isn\'t.' },   // no game text
     impCopy:        { es: 'Copiar', en: 'Copy' },
     impCopied:      { es: 'Copiada', en: 'Copied' },
     impEnter:       { es: 'Intro', en: 'Enter' },

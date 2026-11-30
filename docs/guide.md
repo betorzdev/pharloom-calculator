@@ -70,7 +70,15 @@ Where the browser can (Chrome and Edge: File System Access), an imported profile
 game**: the site keeps a link to the file and catches up each time the game writes it. After a
 reload the browser asks for permission again, and a notice above the screen says so. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
-saves, so there the file is read once through the plain file dialog and isn't followed. **Clear**
+saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
+Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
+never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
+profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
+`.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
+never followed (no «Keep in sync» switch: the game likely writes a new file each time). Its folder
+structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
+the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
+`container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
 
 ### Your game
