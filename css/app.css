@@ -381,7 +381,8 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 }
 /* Its name, on hover or focus: a small plaque left of it, on the frame's line (38px down the
    perch), so it clears every screen's controls (they start under the line) and the title's
-   plaque (centred); in front of all of them. Shorter under 1100px, where the title comes closer. */
+   plaque (centred); in front of all of them. Its word, «Donar»,
+   is as short as "Ko-fi" since design/121, so it says it at every width. */
 .support-say {
   position: absolute; z-index: 5; top: 38px; right: calc(100% + var(--sp-1)); translate: 0 -50%;
   padding: var(--sp-1) var(--sp-3); border: 1px solid color-mix(in oklab, var(--filigree) 55%, transparent); background: var(--inv-bg);
@@ -389,10 +390,6 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
 }
 .support-perch:is(:hover, :focus-visible) .support-say { opacity: 1; }
-@media (max-width: 1099px) {
-  .support-say .support-long { display: none; }
-  .support-say .support-short { display: inline; }
-}
 /* Smaller where the screen bar comes closer to the frame (the Inventory's second row, under 900px). */
 @media (max-width: 899px) {
   .support-perch { top: calc(var(--frame-inset) - 24px); }
