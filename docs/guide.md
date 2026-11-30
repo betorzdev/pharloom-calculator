@@ -70,7 +70,15 @@ Where the browser can (Chrome and Edge: File System Access), an imported profile
 game**: the site keeps a link to the file and catches up each time the game writes it. After a
 reload the browser asks for permission again, and a notice above the screen says so. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
-saves, so there the file is read once through the plain file dialog and isn't followed. **Clear**
+saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
+Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
+never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
+profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
+`.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
+never followed (no «Keep in sync» switch: the game likely writes a new file each time). Its folder
+structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
+the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
+`container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
 
 ### Your game
@@ -1276,7 +1284,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), and the plain ones: `share`, `save-import`, `save-sync`...). With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), and the plain ones: `share`, `save-import`, `save-sync`...). With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own
 record of what it stores is at footworn.betorzdev.workers.dev/privacy. That fits the AEPD's exemption for audience measurement ("Guía uso de
 cookies para herramientas de medición de audiencia", January 2024), whose one condition that

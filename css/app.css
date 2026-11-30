@@ -996,6 +996,7 @@ kbd {
   display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3);
   border: 1px solid var(--line); font-family: var(--font-num); font-size: var(--fs-xs); color: var(--ink);
 }
+.imp-files li.is-pick { border-color: var(--line-ctl); color: var(--ink-strong); }
 .imp-files li.is-bak { color: var(--muted); border-style: dashed; text-decoration: line-through; text-decoration-color: var(--muted); }
 .imp-ficon { flex-shrink: 0; color: var(--label); }
 
@@ -1024,6 +1025,7 @@ kbd {
 .imp-drop.is-drag .imp-or, .imp-drop.is-drag .imp-still .btn { visibility: hidden; }
 .imp-or { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 .imp-err { margin: 0; max-width: 30ch; font-size: var(--fs-md); color: var(--ink); text-wrap: balance; }
+.imp-hint { margin: 0; max-width: 34ch; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); text-wrap: balance; }
 .imp-private { margin: 0; padding: 0 var(--sp-6) var(--sp-4); font-size: var(--fs-xs); color: var(--muted); text-align: center; text-wrap: balance; }
 
 .imp-found {
