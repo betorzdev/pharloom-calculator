@@ -61,7 +61,9 @@ function alsoBy(raw) {
       note: N.text('NOTE_' + x, true) || undefined,
     };
     if (/^\d+$/.test(kills)) e.kills = Number(kills);
-    else if (/^1\/2$/.test(kills)) { e.kills = 2; e.killsSkipped = 1; }   // Lace: once in the Cradle if the Deep Docks fight was skipped
+    // Lace: once in the Cradle if the Deep Docks fight was skipped. The wiki wrote it "1/2" and,
+    // since late November 2026, "2 / 1": either order, either spacing, means the same.
+    else if (/^(?:1\s*\/\s*2|2\s*\/\s*1)$/.test(kills)) { e.kills = 2; e.killsSkipped = 1; }
     else if (/^Entry$/.test(kills)) { e.kills = null; e.inspect = true; }   // Void Tendrils: a lore tablet
     else fail(`${page}: kills "${kills}"`);
     if (/Not required for Hunter's Memento/.test(note)) e.optional = true;
