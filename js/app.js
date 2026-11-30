@@ -367,6 +367,26 @@
     if (subGame) { subGame.hidden = prefs.view !== 'home' && prefs.view !== 'game'; subGame.setAttribute('aria-label', t('navHome')); }
     paintNavNums();
   }
+  /* Sea of Sorrow, Silksong's free expansion (design/03-redesign.md, step 1e): at the right of the
+     tabs, in the bar that stays on top, on every screen and in Free mode, a medallion cut from its
+     announcement's art (Hornet in the golden window) with its name and date, what it means for the
+     site on hover; under 1100px a row of its own under the tabs, both lines. From its release it
+     says it's out and the site is catching up, until the site covers it and `on` goes false by
+     hand. A plain link to the wiki's page, where the site's numbers come from. */
+  const SEA = { on: true, name: 'Sea of Sorrow', out: new Date(2026, 11, 11), href: 'https://hollowknight.wiki/w/Sea_of_Sorrow' };
+  function seaHtml() {
+    const out = Date.now() >= SEA.out.getTime();
+    const name = `<span${NT}>${esc(SEA.name)}</span>`;
+    return `<a class="sos" href="${SEA.href}" target="_blank" rel="noopener">
+        <img class="sos-m" src="assets/sea-of-sorrow/medal.webp" alt="" width="96" height="96">
+        <span class="sos-x"><span class="sos-t">${t(out ? 'seaOut' : 'seaSoon', { name })}</span><span class="sos-s">${esc(t(out ? 'seaOutWhy' : 'seaSoonWhy'))}</span></span></a>`;
+  }
+  function renderSea() {
+    for (const n of document.querySelectorAll('.sos-wrap')) n.remove();
+    if (!SEA.on) return;
+    el.nav.insertAdjacentHTML('beforeend', `<div class="sos-wrap">${seaHtml()}</div>`);
+    el.nav.insertAdjacentHTML('afterend', `<div class="sos-wrap">${seaHtml()}</div>`);
+  }
   // The figures on the bar: only with a save, empty in free mode.
   function paintNavNums() {
     const g = App.game ? App.game() : null, m = g && App.gameMeta ? App.gameMeta() : null;
@@ -485,6 +505,7 @@
     safely('about', renderAbout);
     safely('colophon', renderColophon);
     safely('nav', renderNav);
+    safely('sea', renderSea);
     renderScreens();                        // each screen on its own (safely, above)
     safely('banner', renderBanner);
     showScreen();

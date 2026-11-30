@@ -1251,6 +1251,13 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
 - Save files are read in the browser; nothing is uploaded.
+- **Sea of Sorrow** (Silksong's free expansion, out 11 December 2026): at the right of the tabs, on
+  every screen and in Free mode, a round medallion cut from its announcement's art with its name and
+  date, and on hover that the map, the 100% and the Journal will be updated once it's out; under
+  1100 px a row of its own under the tabs with both lines (`renderSea` in `js/app.js`,
+  `assets/sea-of-sorrow/medal.webp`; design/03-redesign.md, step 1e). From its release it says it's
+  out and the site is catching up, until `SEA.on` goes false by hand once the site covers it. A
+  plain link to the wiki's page.
 - **Donations**: a plain link to [Ko-fi](https://ko-fi.com/betorzdev), "Donate" in the header after
   Share (what for in its hover text) ("Ko-fi" alone on a phone), a line in the footer and the end of
   the About block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`; design/94b).
