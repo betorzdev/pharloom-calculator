@@ -19,9 +19,9 @@
     share:          { es: 'Compartir', en: 'Share' },
     shareHint:      { es: 'Copia el enlace a la web', en: 'Copy the link to the site' },
     // The donation link after Share (design/94b): the full label on a wide screen, Ko-fi alone on a phone.
-    // Its words say what the money is for (design/03-redesign.md, step 1d, third round; written for context).
-    support:        { es: 'Donar para mantener la web al día', en: 'Donate to keep the site up to date' },
-    supportHint:    { es: 'Donar en Ko-fi', en: 'Donate on Ko-fi' },
+    // Short, the game's own word; what the money is for goes in its hint (design/03-redesign.md, step 1d, third round).
+    support:        { es: 'Donar', en: 'Donate' },   // DONATE
+    supportHint:    { es: 'Donar en Ko-fi para mantener la web al día', en: 'Donate on Ko-fi to keep the site up to date' },
     // The ask under Your 100% (js/app.js, askHtml): the game's own word, then what it's for.
     supportAsk:     { es: 'Donar', en: 'Donate' },   // DONATE
     supportWhy:     { es: 'para mantener la web al día', en: 'to keep the site up to date' },

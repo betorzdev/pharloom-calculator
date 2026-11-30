@@ -2794,6 +2794,7 @@ B, A, Albert's own words, and A. A small plaque under Your 100% with the flea, �
 `js/app.js`). It shows on the first visit to Your game after an import (the import leaves
 `pharloom.fresh` in the session, which the reload carries; leaving Your game spends it) and on every
 visit from Act 3 or once at 100%; there the frame has no flea, it came down. The header's link is
-«Donar para mantener la web al día» / "Donate to keep the site up to date" ("Ko-fi" on a phone), with no flea,
-and so is the frame's plaque; the footer says «Dona en Ko-fi para mantener la web al día». Its clicks are
+«Donar» / "Donate" ("Ko-fi" on a phone), with no flea, and so is the frame's plaque, what for in
+their hover text («Donar en Ko-fi para mantener la web al día»; Albert found the long label ugly,
+`123-kofi-label-variants.html`); the footer says «Dona en Ko-fi para mantener la web al día». Its clicks are
 `support` with `at: 'ask'`.
