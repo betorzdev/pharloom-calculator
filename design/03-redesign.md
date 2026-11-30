@@ -50,7 +50,7 @@ the work up reads it first, then the step it's on.
 | 6c | The Map's people: everyone in the world and every place that sells | **Built** (11 Oct) | `30-map-people-variants.html` (kept out of the repo) |
 | 6b | The Map's admin mode (`#view=map&admin=1`): the panel, adding, the save check, hide and delete, the marks | **Built** (11 Oct) | `30-map-admin-variants.html` (kept out of the repo) |
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
-| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html` (kept out of the repo) |
+| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html` (kept out of the repo) |
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
@@ -2771,6 +2771,34 @@ plaque left of it, on the frame's line, in front of everything and clear of ever
 (Albert: the first drawing's label hid behind the Map's zoom bar); "Ko-fi" under 1100px, none on a
 phone. No new strings. Its clicks are `support` with `at: 'frame'`, and a Ko-fi link outside the
 header, the frame, the footer and the About block counts as `other` instead of `about`.
+
+### Third round: clicks, no donations (30 November 2026)
+
+Footworn, 18 October to 30 November: 82 `support` clicks on both sites (about 60 people once
+Albert's own and repeats are out), 3.7 to 3.9% of visitors, and no donation. Of Pharloom's, 36 from
+the frame's flea, 7 from the header, none from the footer or the FAQ; those who click have a save
+loaded and are mostly past 75%, several at 93 to 100% in Act 3. At Ko-fi's usual 1 to 3% that is one
+donation expected at most: the volume is the main cause, but the flea always asks in the same place
+and never says what the money is for. `121-kofi-ask-variants.html` (the real site in a frame, its
+storage in memory, four real saves) drew: 1 · the ask on Your game, **A** the frame's flea come down
+to the bench beside Hornet under the game's own prompt, B a small framed line with the flea under
+Your 100%, C a plaque between filigree rules there; 2 · when, **A** the first visit after a save is
+read and always from Act 3 or at 100%, B always with a save, C only from Act 3 or at 100%; 3 · the
+words, **A** «Donar» (`DONATE`) with «mantiene el mapa al día» under it, B a coffee for the next
+patch, C «Mantén el mapa al día»; 4 · which flea goes, **A** the header's, B the frame's, C the
+header's whole link.
+
+### Decision (30 November 2026)
+
+B, A, Albert's own words, and A. A small plaque under Your 100% with the flea, «Donar» / "Donate"
+(the game's word) and «para mantener la web al día» / "to keep the site up to date" under it (`askHtml` in
+`js/app.js`). It shows on the first visit to Your game after an import (the import leaves
+`pharloom.fresh` in the session, which the reload carries; leaving Your game spends it) and on every
+visit from Act 3 or once at 100%; there the frame has no flea, it came down. The header's link is
+«Donar» / "Donate" ("Ko-fi" on a phone), with no flea, and so is the frame's plaque, what for in
+their hover text («Donar en Ko-fi para mantener la web al día»; Albert found the long label ugly,
+`123-kofi-label-variants.html`); the footer says «Dona en Ko-fi para mantener la web al día». Its clicks are
+`support` with `at: 'ask'`.
 
 ## Step 1e · Sea of Sorrow's notice
 
