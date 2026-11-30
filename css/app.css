@@ -1109,6 +1109,59 @@ kbd {
   .mh-save.is-live .mh-live-dot { animation: live-breathe 2.4s var(--ease-fade) infinite alternate; }
 }
 @keyframes live-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+/* Your game on your phone (js/app-handoff.js; design/03-redesign.md, the phone hand-off). On a
+   computer, a square button with a QR code's drawing left of the header's profile, and the plate it
+   opens under it: a pause-menu panel, the code on a bone plate (dark modules on light: what every
+   camera reads), Copy link and when the game saved. The same plate under the profile's row item. */
+.masthead .mh-end { grid-column: 3; grid-row: 2; justify-self: end; position: relative; display: flex; align-items: center; gap: var(--sp-3); }
+.masthead:has(.ho-plate) { position: relative; z-index: 40; }
+.ho-glyph { display: block; width: var(--sp-4); height: var(--sp-4); }
+.ho-btn { display: grid; place-items: center; width: var(--ctl-sm); height: var(--ctl-sm); border: 1px solid var(--line-ctl); color: var(--ink-2); transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.ho-btn:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--ink-strong); border-color: var(--accent-line); }
+.ho-plate {
+  position: absolute; z-index: 60; top: calc(100% + var(--sp-2)); right: 0; display: grid; justify-items: center; gap: var(--sp-2);
+  width: max-content; padding: var(--sp-4) var(--sp-6); background: var(--scene-bg); border: 1px solid var(--line-panel); box-shadow: var(--shadow-lg);
+  text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-weight: 400; white-space: normal;
+}
+.ho-plate .bk, .ho-dialog .bk { --frame-corner: var(--sp-6); }
+.ho-h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-strong); text-align: center; }
+.ho-qr { display: grid; place-items: center; min-width: calc(var(--sp-16) * 5); min-height: calc(var(--sp-16) * 5); line-height: 0; }
+.ho-qr svg { display: block; box-shadow: 0 0 0 1px var(--line-panel); }
+.ho-qr-bg { fill: var(--ink-strong); }
+.ho-qr-on { fill: var(--scene-bg); }
+.ho-wait { font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
+.ho-cap { display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-xs); color: var(--ink-2); }
+.ho-cam { flex: none; }
+.ho-foot { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); width: 100%; margin: 0; padding-top: var(--sp-2); border-top: 1px solid var(--line-row); font-size: var(--fs-xs); color: var(--muted); }
+.ho-foot .text-btn { font-size: var(--fs-xs); }
+.ho-when { font-family: var(--font-num); }
+.ho-close { position: absolute; top: var(--sp-2); right: var(--sp-2); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); color: var(--muted); }
+.ho-close:is(:hover, :focus-visible) { color: var(--ink-strong); }
+.save-foot { position: relative; }
+.save-foot > .ho-plate { top: calc(100% - var(--sp-2)); }
+.save-act.is-phone .save-ico { width: var(--sp-4); height: var(--sp-4); }
+/* On the phone: a copy says so (the row's line, a small phone by the header's profile). */
+.ho-phone { display: inline-block; width: var(--sp-2); height: var(--sp-3); margin-right: var(--sp-1); vertical-align: -1px; color: var(--ink-2); }
+.mh-save-fig .ho-phone { display: none; }
+.ho-from .save-link-t { font-family: var(--font-body); }
+.ho-from-how { color: var(--muted); }
+/* All four profiles full: which one it replaces. */
+.ho-dialog { width: min(calc(100vw - var(--sp-6)), calc(var(--sp-16) * 6)); padding: var(--sp-6) var(--sp-4) var(--sp-4); background: var(--scene-bg); color: var(--ink); border: 1px solid var(--line-panel); box-shadow: var(--shadow-lg); overflow: visible; }
+.ho-dialog::backdrop { background: color-mix(in oklab, var(--scene-floor) 70%, transparent); }
+.ho-dialog .ho-h { font-size: var(--fs-sm); text-transform: none; letter-spacing: var(--track-label); line-height: 1.4; }
+.ho-picks { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0; padding: 0; list-style: none; }
+.ho-pick { display: flex; align-items: center; gap: var(--sp-4); width: 100%; min-height: var(--ctl); padding: var(--sp-2) var(--sp-4); border: 1px solid var(--line-ctl); color: var(--ink-2); text-align: left; }
+.ho-pick b { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-xl); color: var(--ink-strong); }
+.ho-pick span { font-size: var(--fs-sm); }
+.ho-pick:is(:hover, :focus-visible) { border-color: var(--accent-line); background: var(--picked); color: var(--ink-strong); }
+.ho-ask-acts { display: flex; justify-content: center; margin: 0; }
+@media (max-width: 699px) {
+  .ho-btn, .save-act.is-phone { display: none; }
+  /* The header's profile is the figure and a short word there: the phone sits by Hornet, taking no width. */
+  .mh-save-fig .ho-phone { display: block; position: absolute; left: calc(var(--sp-1) * -1); bottom: 0; margin: 0; }
+}
+/* Where the row's menu goes under the game, the copy's two lines stand right, over its items. */
+@media (max-width: 899px) { .save-foot > .ho-from { flex-direction: column; align-items: flex-end; text-align: right; } }
 @media (max-width: 899px) {
   /* A slot takes the whole row, and a full one's menu (or free mode's note) goes under it. */
   .save .save-main { grid-column: 1 / -1; }

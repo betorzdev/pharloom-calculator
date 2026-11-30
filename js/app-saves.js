@@ -109,7 +109,7 @@
         <button type="button" class="text-btn" data-act="liveUnlink" data-value="${n}">${esc(t('liveUnlink'))}</button>
       </span>` : '';
     const confirm = clearing === n ? ask('saveClearAsk', 'saveClear', n, 'saveClearNote')
-      : `${linked ? '' : followBtn(n)}${importBtn(n)}<button type="button" class="save-act is-clear" data-act="saveClear" data-value="${n}">
+      : `${App.handoffAct ? App.handoffAct(n, slot.snap) : ''}${linked ? '' : followBtn(n)}${importBtn(n)}<button type="button" class="save-act is-clear" data-act="saveClear" data-value="${n}">
           ${FLEURS}${ICON_CLEAR}<span class="save-act-t">${esc(t('saveClear'))}</span></button>`;
     return `<li class="save${slot.active ? ' is-active' : ''}${s.m.dead ? ' is-dead' : ''}" data-slot="${n}">
       <button type="button" class="save-main" data-act="savePick" data-value="${n}"${slot.active ? ' aria-current="true"' : ''}
@@ -120,7 +120,7 @@
         <span class="save-nail"><img src="${ART.needle(s.g.needle)}" alt="" width="80" height="600"><span${NT}>${esc(needleName(s.g.needle))}</span></span>
         <span class="save-facts">${act}${facts}</span>
       </button>
-      <span class="save-foot">${linked}${confirm}</span>
+      <span class="save-foot">${App.handoffFrom ? App.handoffFrom(slot.snap) : ''}${linked}${confirm}</span>
     </li>`;
   }
 
@@ -778,8 +778,10 @@
     const st = lv ? t('liveState_' + lv.state) : '';
     const liveHtml = lv ? `<span class="mh-live" aria-hidden="true"><i class="mh-live-dot"></i><span class="mh-live-t">${esc(st)}</span></span>` : '';
     const title = lv ? t('liveFollows', { file: lv.name }) + ' · ' + st : t('saveBtnHint');
+    // A copy handed over from the computer (js/app-handoff.js): a small phone by its name.
+    const phone = n && App.handoffMark ? App.handoffMark() : '';
     return `<a class="mh-save${lv ? ' is-' + lv.state : ''}" href="${here(App.hashFor('saves'))}" data-act="view" data-value="saves"${prefs.view === 'saves' ? ' aria-current="page"' : ''}
-      aria-label="${esc(label + (lv ? ', ' + st : ''))}" title="${esc(title)}"><span class="mh-save-fig"><span class="mh-save-light" aria-hidden="true"></span><img src="${ART.resting}" alt=""></span><span class="mh-save-lbl">${FLEURS}${esc(label)}${liveHtml}</span><span class="mh-save-short" aria-hidden="true">${esc(n ? label : t('savesTitle'))}</span></a>`;
+      aria-label="${esc(label + (lv ? ', ' + st : ''))}" title="${esc(title)}"><span class="mh-save-fig"><span class="mh-save-light" aria-hidden="true"></span><img src="${ART.resting}" alt="">${phone}</span><span class="mh-save-lbl">${FLEURS}${phone}${esc(label)}${liveHtml}</span><span class="mh-save-short" aria-hidden="true">${esc(n ? label : t('savesTitle'))}</span></a>`;
   };
   Object.assign(App, { activeSlot, liveStart, refreshSlots, isDesktop, bookDone, bookTotal });
 })();
