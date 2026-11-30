@@ -572,6 +572,30 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .nav-num:empty { display: none; }
 /* The two groups: your game, then the tools after a thin rule. */
 .nav-sep { width: 1px; height: 1.4em; align-self: center; background: var(--line-ctl); }
+/* Sea of Sorrow's notice (js/app.js, renderSea; design/03-redesign.md, step 1e): at the right of the
+   tabs, its meaning on hover in a small plaque under it; under 1100px the copy under the bar shows
+   instead, a row of its own with both lines. */
+.sos-wrap { display: flex; justify-content: center; }
+.nav > .sos-wrap { margin-left: auto; align-self: center; }
+.shell > .sos-wrap { display: none; }
+.sos { display: inline-flex; align-items: center; gap: var(--sp-3); color: var(--ink); text-decoration: none; }
+.sos-m { flex: none; width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in oklab, var(--filigree) 55%, transparent), 0 0 var(--sp-4) color-mix(in oklab, var(--spotlight) 22%, transparent); }
+.sos-x { position: relative; display: grid; gap: 2px; text-align: left; }
+.sos-t { font-family: var(--font-display); font-size: var(--fs-sm); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink-strong); white-space: nowrap; }
+.sos-s { font-size: var(--fs-2xs); color: var(--muted); letter-spacing: 0.02em; }
+.nav .sos-s {
+  position: absolute; z-index: 5; top: calc(100% + var(--sp-2)); right: 0; padding: var(--sp-1) var(--sp-2);
+  border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
+}
+.sos:is(:hover, :focus-visible) .sos-s { opacity: 1; }
+.sos:is(:hover, :focus-visible) .sos-t { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1099px) {
+  .nav > .sos-wrap { display: none; }
+  .shell > .sos-wrap { display: flex; }
+  .sos-m { width: 40px; height: 40px; }
+}
+@media (max-width: 699px) { .sos-t { font-size: var(--fs-xs); } }
 /* The phone's fold (js/app.js, renderNav): the Build tab and the second rows only show there. */
 .nav-tools, .nav-sub { display: none; }
 

@@ -51,6 +51,7 @@ the work up reads it first, then the step it's on.
 | 6b | The Map's admin mode (`#view=map&admin=1`): the panel, adding, the save check, hide and delete, the marks | **Built** (11 Oct) | `30-map-admin-variants.html` (kept out of the repo) |
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
 | 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html` (kept out of the repo) |
+| 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2771,3 +2772,27 @@ plaque left of it, on the frame's line, in front of everything and clear of ever
 phone. No new strings. Its clicks are `support` with `at: 'frame'`, and a Ko-fi link outside the
 header, the frame, the footer and the About block counts as `other` instead of `about`.
 
+## Step 1e · Sea of Sorrow's notice
+
+### The options (30 November 2026)
+
+Team Cherry dated Sea of Sorrow, the free expansion, for 11 December 2026 (Cherry Time, 27 Nov).
+Albert asked for a "coming soon" on the site and chose its words first: the name and the date, and
+that the map, the 100% and the Journal will be updated once it's out; from the release, that it's
+out and the site is catching up, until the site covers it. Albert brought the announcement's art
+(Hornet against a golden round window between teal waves): a round medallion cut from it is what
+identifies it at a glance. `122-sos-notice-variants.html` drew: 1 · where, **A** on the frame's
+top line at the left, as the flea at the right, B a band between the tabs and the screen with the
+art faint behind; 2 · the look, **A** the medallion, B words between two filigree waves. Albert:
+not on the frame, outside every screen's card and seen from every tab. The second round, the
+medallion fixed: **A** at the right of the tabs, B the band.
+
+### Decision (30 November 2026)
+
+A: the medallion and «Sea of Sorrow · 11 de diciembre» / "Sea of Sorrow · 11 December" at the right
+of the tabs, in the bar that stays on top, on every screen and in Free mode; what it means for the
+site on hover, in a small plaque under it; under 1100px a row of its own under the tabs with both
+lines. From 11 December it says «Sea of Sorrow ya ha salido» / "Sea of Sorrow is out" and that the
+site is catching up; `SEA.on` in `js/app.js` goes false by hand once the site covers it. Its name
+stays in English in both languages (no Spanish in any source yet). A plain link to the wiki's
+page; no Footworn event (the two sites keep the same set).
