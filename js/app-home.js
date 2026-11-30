@@ -251,6 +251,7 @@
         <a class="hm-pct" href="${App.here(App.hashFor('progress'))}" data-act="view" data-value="progress">
           <span class="hm-fig-k">${esc(t('homeCompletion'))}</span><b>${num(c.total)}<span class="u">${esc(pctSpace().trim() || '%')}</span></b>
           <span class="hm-pct-go">${esc(t(done ? 'homeAllParts' : 'homeGoProgress'))}</span></a>
+        ${App.askHtml ? App.askHtml() : ''}
       </div>${sinceHtml()}`;
   }
 

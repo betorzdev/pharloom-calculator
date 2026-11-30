@@ -194,9 +194,6 @@
     el.masthead.classList.toggle('is-lang-open', langOpen);
     // In the page's order the sister's link, the language and Share, the title and the save: the
     // keyboard walks the header left to right, and a phone's second row in its own order (css).
-    // The flea on the donation link hops once, when the page opens; repainted later, it stays still.
-    const hop = !fleaSettled;
-    fleaSettled = true;
     el.masthead.innerHTML = `
       ${App.sister ? App.sister.linkHtml() : ''}
       <div class="mh-tools">
@@ -205,7 +202,7 @@
           <ul class="lang-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.map(langItem).join('')}</ul>
         </div>
         <button type="button" class="text-btn mh-link" data-act="share" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
-        <a class="text-btn mh-link mh-support" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}" aria-label="${esc(t('support'))}"><span class="support-long">${esc(t('support'))}</span><span class="support-short">Ko-fi</span><img class="support-flea${hop ? ' is-hop' : ''}" src="${FLEA}" alt="" width="30" height="31"></a>
+        <a class="text-btn mh-link mh-support" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}" aria-label="${esc(t('support'))}"><span class="support-long">${esc(t('support'))}</span><span class="support-short">Ko-fi</span></a>
       </div>
       <a class="brand" href="${here(hashFor('home'))}" data-act="view" data-value="home" title="${esc(t('goHome'))}">
         ${CROWN}
@@ -274,15 +271,33 @@
 
   // Where donations go: a plain link, never Ko-fi's widget (it loads third-party scripts; docs/guide.md, "Privacy").
   const KOFI = 'https://ko-fi.com/betorzdev';
-  /* The flea from the caravan (design/03-redesign.md, step 1d, second round): on the header's link,
-     as the Knight on the sister's, and on every screen's frame by its top-right corner, a plain link
-     to Ko-fi as well. Each hops once (the header's when the page opens, the frame's when a screen is
-     arrived at) and on hover; still otherwise (css/app.css, .support-perch). */
+  /* The flea from the caravan (design/03-redesign.md, step 1d, second and third rounds): on every
+     screen's frame by its top-right corner, a plain link to Ko-fi. It hops once when a screen is
+     arrived at and on hover; still otherwise (css/app.css, .support-perch). The header's link has
+     no flea since the third round (its clicks were a sixth of the frame's). */
   const FLEA = 'assets/icons/pieces/flea.webp';
-  let fleaSettled = false, perchView = null;
+  let perchView = null;
+  /* The ask (third round): the flea comes down from the frame to a line under Your 100%, on the
+     first visit to Your game after a save is read (the import sets FRESH_KEY, which the reload
+     carries; leaving Your game spends it) and on every visit from Act 3 or once at 100%, when
+     those who click are. Where it shows, the frame has no flea: it came down. */
+  const FRESH_KEY = 'pharloom.fresh';
+  let fresh = false;
+  try { if (sessionStorage.getItem(FRESH_KEY)) { sessionStorage.removeItem(FRESH_KEY); fresh = true; } } catch (e) { /* no ask for the import */ }
+  // An import that enters without reloading (it follows the file) says so here instead.
+  App.freshSave = () => { fresh = true; };
+  function asking() {
+    if (prefs.view !== 'home') return false;
+    const pr = progressProps();
+    return !!pr && (fresh || pr.act >= 3 || pr.pct >= 100);
+  }
+  App.askHtml = () => (asking() ? `<a class="hm-ask" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
+      <img src="${FLEA}" alt="" width="64" height="65"><span class="hm-ask-t"><b>${esc(t('supportAsk'))}</b><span>${esc(t('supportWhy'))}</span></span></a>` : '');
   function renderPerch() {
     const sec = screenOf(prefs.view);
-    if (!sec || sec.querySelector(':scope > .support-perch')) return;
+    if (!sec) return;
+    if (asking()) { const old = sec.querySelector(':scope > .support-perch'); if (old) old.remove(); return; }
+    if (sec.querySelector(':scope > .support-perch')) return;
     const hop = perchView !== prefs.view;
     perchView = prefs.view;
     sec.insertAdjacentHTML('beforeend', `<a class="support-perch${hop ? ' is-hop' : ''}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}" aria-label="${esc(t('support'))}">
@@ -486,6 +501,8 @@
     if (TOOLS.includes(prefs.view)) prefs.tool = prefs.view;
     // Nor is the Map's full screen: leaving the Map leaves it (js/app-map.js).
     if (prefs.view !== was && App.mapFullOff) App.mapFullOff();
+    // Leaving Your game spends the ask that came with an import (renderPerch, above).
+    if (was === 'home' && prefs.view !== 'home') fresh = false;
     /* Nor is a screen's modal (the Journal's entry, which also stops drawing it off its screen):
        «See on the map» changes screens through the history API, which fires no hashchange, and a
        modal left open in a hidden screen keeps the rest of the page inert (the Map's card
@@ -567,10 +584,11 @@
   document.addEventListener('click', (ev) => {
     if (langOpen && !ev.target.closest('.langsel')) langMenu(false);
     /* The donation link, wherever it is: `at` says which (header, frame: the flea on the screen's
-       frame, footer, about: the About block's answer), and `other` one placed nowhere of those. */
+       frame, ask: the line under Your 100%, footer, about: the About block's answer), and `other`
+       one placed nowhere of those. */
     const kofi = ev.target.closest(`a[href="${KOFI}"]`);
     if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.support-perch') ? 'frame'
-      : kofi.closest('#colophon') ? 'footer' : kofi.closest('#about') ? 'about' : 'other' });
+      : kofi.closest('.hm-ask') ? 'ask' : kofi.closest('#colophon') ? 'footer' : kofi.closest('#about') ? 'about' : 'other' });
     const node = ev.target.closest('[data-act]');
     if (!node) return;
     if (node.tagName === 'A' && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.button)) return;

@@ -426,6 +426,8 @@
       if (f.handle && imp.sync) rec = await link(n, f.handle, f.name, f.stamp, true);
       else if (live.links[n] != null) { await L.links.drop(n); delete live.links[n]; }
       if (S.read(store).active !== n) S.select(store, n);
+      // Your game asks for a donation on the visit this import lands on (js/app.js, askHtml).
+      if (rec) { if (App.freshSave) App.freshSave(); } else try { sessionStorage.setItem('pharloom.fresh', '1'); } catch (e) { /* no ask this time */ }
       leave(0, rec ? () => enterHere(rec) : null);
     },
     // Following a slot that follows nothing: the file is picked, the slot takes it in at once, and follows it from then on.
