@@ -19,8 +19,18 @@
     share:          { es: 'Compartir', en: 'Share' },
     shareHint:      { es: 'Copia el enlace a la web', en: 'Copy the link to the site' },
     // The donation link after Share (design/94b): the full label on a wide screen, Ko-fi alone on a phone.
-    support:        { es: 'Apoya la web', en: 'Support the site' },
-    supportHint:    { es: 'Donar en Ko-fi', en: 'Donate on Ko-fi' },
+    // Short, the game's own word; what the money is for goes in its hint (design/03-redesign.md, step 1d, third round).
+    support:        { es: 'Donar', en: 'Donate' },   // DONATE
+    supportHint:    { es: 'Donar en Ko-fi para mantener la web al día', en: 'Donate on Ko-fi to keep the site up to date' },
+    // The ask under Your 100% (js/app.js, askHtml): the game's own word, then what it's for.
+    supportAsk:     { es: 'Donar', en: 'Donate' },   // DONATE
+    supportWhy:     { es: 'para mantener la web al día', en: 'to keep the site up to date' },
+    // Sea of Sorrow, Silksong's free expansion (js/app.js, renderSea): its name has no Spanish in any
+    // source yet (the game's text predates it), so it stays in English; the rest written for context.
+    seaSoon:        { es: '{name} · 11 de diciembre', en: '{name} · 11 December' },
+    seaSoonWhy:     { es: 'El mapa, el 100 % y el Diario se pondrán al día cuando salga', en: 'The map, the 100% and the Journal will be updated once it\'s out' },
+    seaOut:         { es: '{name} ya ha salido', en: '{name} is out' },
+    seaOutWhy:      { es: 'La web se está poniendo al día: el mapa, el 100 % y el Diario', en: 'The site is catching up: the map, the 100% and the Journal' },
     // The sister site's link (js/app-sister.js): the game's title, as it's sold in both languages; its
     // hint names the sister in each, as that site calls itself (its own title; «Amuletos» is Hollow
     // Knight's Spanish for Charms, PANE_CHARMS there).
@@ -1001,7 +1011,7 @@
                       en: 'Data from {wiki}, under {lic}; game texts from its official translation.' },
     footMade:       { es: 'Hecho por Albert. ¿Un número mal, una traducción rara o un fallo? Escribe a {mail}.',
                       en: 'Made by Albert. A wrong number, an odd translation or a bug? Write to {mail}.' },
-    footSupport:    { es: '¿Te es útil? Puedes apoyarla en {kofi}.', en: 'Is it useful to you? You can support it on {kofi}.' },
+    footSupport:    { es: '¿Te es útil? Dona en {kofi} para mantener la web al día.', en: 'Is it useful to you? Donate on {kofi} to keep the site up to date.' },
     // The privacy notice under it, folded (docs/guide.md, "Privacy"). No game source: written for context.
     footPrivacy:    { es: 'Privacidad', en: 'Privacy' },
     // The legal notice, folded beside it (LSSI art. 10; docs/guide.md, "Privacy"): who runs the site, now that it takes donations.
