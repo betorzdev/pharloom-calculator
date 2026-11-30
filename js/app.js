@@ -93,6 +93,8 @@
       if (/^lang=/.test(pair)) lang = pair.slice(5);
       else if (/^view=/.test(pair)) view = pair.slice(5);
       else if (pair === 'admin=1') admin = true;
+      // A game handed from the computer (js/handoff.js: #n= from its QR code, #g= from its link) is js/app-handoff.js's.
+      else if (/^[ng]=/.test(pair)) continue;
       else if (pair) keep.push(pair);
     }
     return { build: keep.join('&'), lang: ['es', 'en'].includes(lang) ? lang : null, view: VIEWS.includes(view) ? view : null, admin };
@@ -208,7 +210,7 @@
         ${CROWN}
         <p class="title">${esc(t('title'))}</p>
       </a>
-      ${App.saveLink ? App.saveLink() : ''}`;
+      ${App.handoffWrap ? App.handoffWrap(App.saveLink ? App.saveLink() : '') : App.saveLink ? App.saveLink() : ''}`;
   }
 
   /* The language's list, open or closed without repainting the header (the focus would be lost).

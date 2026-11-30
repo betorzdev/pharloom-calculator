@@ -53,6 +53,7 @@ the work up reads it first, then the step it's on.
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
 | 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html` (kept out of the repo) |
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
+| 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2825,3 +2826,47 @@ lines. From 11 December it says «Sea of Sorrow ya ha salido» / "Sea of Sorrow 
 site is catching up; `SEA.on` in `js/app.js` goes false by hand once the site covers it. Its name
 stays in English in both languages (no Spanish in any source yet). A plain link to the wiki's
 page; no Footworn event (the two sites keep the same set).
+
+## Step 1f · Your game on your phone
+
+### What there was (30 November 2026)
+
+Footworn, 4 October to 30 November: phones are about a fifth of visitors but open 1.6 screens a
+visit against 5 on a computer, and iOS has no save imports at all (Android 17): the save is on the
+computer (or a console), so on a phone the site is a dead end. On a computer people keep it open
+while they play, a save loaded (72%), the Map (35% of screens), Progress and the Journal.
+
+### Measured first
+
+On the author's 94 saves: the slot's keys (`toSnapshot`) are 6.6 to 196 KB, 2 to 24.5 KB
+deflated, 9 codes of version 40 at most; as a link they'd fit, as one code no. Packed against the
+site's own data (every list as one bit per thing, the Journal's kills as short numbers, the rest as
+JSON, deflated) the same game is 400 to 1,500 bytes, and as decimal digits in the code's numeric mode
+(7 bytes, 17 digits) one code of version 14 to 29 at the lowest correction; read back by zxing from a
+screenshot at 3 px a module. Several codes would need a scanner in the page (iOS has no
+`BarcodeDetector`) and a relay a server, so neither.
+
+### The options (drawn in `124-phone-handoff-variants.html`, the real page with Save 4)
+
+1 · where it starts on the computer, **A** a square button with a QR code's drawing left of the
+header's profile, B one more item in the profile's row on Profiles, C a plaque under Your 100%, D a
+menu under Share; 2 · what opens, **A** a pause-menu plate under it, B a pane over the dimmed screen;
+3 · on the phone, **A** straight in, B pick the profile first; 4 · the copy, **A** says it's from the
+computer and when, B nothing. Asked without a page: the payload (**A** packed against the data, B
+the whole slot as a link, C several codes), the library (**A** Nayuki's, vendored, B our own), a
+relay (**A** none), and Free mode (**A** only profiles imported from a save).
+
+### Decision (30 November 2026)
+
+A in every row. The header's button on every screen, only with a profile imported from a save and
+only on a computer, and the profile's row on Profiles too; the plate under it has the code on a bone
+plate, Copy link and when the game saved. The phone takes the game from the hash and clears it at
+once, puts it back in the profile it went to before (the game's id) or the first empty one, asks
+only when all four hold other games, and opens Your game with a toast; the copy's row says «From
+your PC», when, and to scan again to update, and the header's profile carries a small phone. A code
+from another version of the site's data (the fingerprint) asks to reload the computer's page and
+scan again. Footworn hears `phone-open`, `phone-copy`, `phone-arrive` (`result`, `via`) and
+`phone-pick` (Albert, 30 Nov: to know whether it's used and whether it works; the sister gets them if
+it's ever ported). `js/handoff.js`, `js/app-handoff.js`, `js/vendor/qrcodegen.js`; docs/guide.md,
+Profiles. To try by hand: the iOS and Android cameras reading the code off a monitor.
+

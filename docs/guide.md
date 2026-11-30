@@ -81,6 +81,37 @@ the site can't read, the message adds a line that follows the tab shown: on Game
 `container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
 
+**Your game on your phone.** A phone has no save file (it's on the computer, or a console), so the
+computer hands it the game the site read, in one QR code (`js/handoff.js`, `js/app-handoff.js`;
+design/03-redesign.md, the phone hand-off). On a computer, with a profile imported from a save (not
+Free mode, not a copy handed over), a square button with a QR code's drawing sits left of the
+header's profile on every screen, and the profile's row on Profiles has **On your phone** too. Either
+opens a pause-menu plate: the code on a bone plate, **Copy link** (the same game as a link, to send
+yourself by mail or chat) and when the game saved; Esc, the cross or a tap outside closes it. The
+code is drawn when the plate opens (Project Nayuki's QR Code generator, MIT, vendored in
+`js/vendor/qrcodegen.js` and loaded only then), and drawn again when the profile changes while it's
+open (the live link read a new save).
+
+What travels is the profile's game as the site reads it (`gameOf`), packed against the site's own
+data: every list the data has (pieces, ways, wishes, checks, rooms, Tools, Crests, quests, bosses,
+gauntlets…) as one bit per thing, the Journal's kills as short numbers, the rest as JSON, deflated
+behind a fingerprint of those lists and the game's id. On the author's 94 saves that's 400 to 1,500
+bytes, a code of version 14 to 29 at the lowest correction (3 px a module, about 400 px on screen).
+The rooms the Map doesn't have in any case (memories, cutscenes) stay behind: the site never reads
+them. The code leads to the site online (`https://pharloomcalculator.com/`, or `/es/` in Spanish),
+also when the computer opens it over `file://`; the game goes in the address's hash (`#n=` and
+digits from the code, `#g=` and base64url from a copied link), which the browser never sends to any
+server, and the phone takes it and clears it before anything else reads the address.
+
+On the phone the game goes back to the profile it went to before (its id: four bytes kept in this
+computer's `pharloom.device` and the profile's number), read again there as a followed save is
+(what changed shows as "since last time"); else into the first empty profile; with four other games
+there, it asks which one it replaces. The page then opens Your game and the toast says so. The
+profile's row says it's a copy («From your PC» and when the game saved, and to scan the code again
+to bring it up to date) and the header's profile has a small phone. A code made by a page of another
+version of the site (its data's fingerprint differs) asks to reload the site on the computer and scan
+again; a broken one, to scan again; a browser without `DecompressionStream`, to update.
+
 ### Your game
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
@@ -1243,6 +1274,8 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   the Tasks tab.
 - **Fonts**: Cinzel, Spectral and Patrick Hand SC, under the
   [SIL Open Font License 1.1](../assets/fonts/OFL.txt).
+- **The QR code**: [Project Nayuki's QR Code generator](https://www.nayuki.io/page/qr-code-generator-library)
+  (MIT), vendored in `js/vendor/qrcodegen.js` with its licence at the top.
 - **Code**: MIT ([`LICENSE`](../LICENSE)). It covers only the code, not any of the above.
 
 If you hold rights over something here and want it removed, open an issue or write to
@@ -1255,10 +1288,14 @@ cookie banner: what it keeps on the device is strictly necessary for the service
 for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 
 - `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences).
-- `sessionStorage`: `pharloom.cleared` and `pharloom.entered`, for the screen transitions.
+- `sessionStorage`: `pharloom.cleared` and `pharloom.entered`, for the screen transitions, and
+  `pharloom.handoff`, where a handed game went, through the reload.
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
-- Save files are read in the browser; nothing is uploaded.
+- Save files are read in the browser; nothing is uploaded. The game handed to a phone travels in
+  the link's hash, which no server receives (GitHub Pages and Footworn see only the path).
+- `pharloom.device`: four random bytes, this computer's half of a handed game's id, so the phone
+  puts the same game back in the same profile; it never leaves the device but inside that code.
 - **Sea of Sorrow** (Silksong's free expansion, out 11 December 2026): at the right of the tabs, on
   every screen and in Free mode, a round medallion cut from its announcement's art with its name and
   date, and on hover that the map, the 100% and the Journal will be updated once it's out; under
@@ -1284,7 +1321,12 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), and the plain ones: `share`, `save-import`, `save-sync`...). With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
+version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
+`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), and the
+plain ones: `share`, `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
+`phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own
 record of what it stores is at footworn.betorzdev.workers.dev/privacy. That fits the AEPD's exemption for audience measurement ("Guía uso de
 cookies para herramientas de medición de audiencia", January 2024), whose one condition that
