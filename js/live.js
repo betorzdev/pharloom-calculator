@@ -35,8 +35,11 @@
      the game keeps its saves there, so on Linux the file is read once through the plain file input,
      which has no such rule, and isn't followed. */
   const linux = () => { try { return /Linux|X11/i.test(navigator.userAgent) && !/Android|CrOS/i.test(navigator.userAgent); } catch (e) { return false; } };
+  /* Phones and tablets (Chrome Android has the picker since M132, iPad says Mac but has touch) never
+     follow: the copy a phone imports never changes, so a link would only ask for permission again. */
+  const handheld = () => { try { const u = navigator.userAgent + ' ' + ((navigator.userAgentData && navigator.userAgentData.platform) || ''); return /Android|iPhone|iPad|iPod|Mobile/i.test(u) || (/Mac/i.test(u) && navigator.maxTouchPoints > 1); } catch (e) { return false; } };
   function canLive() {
-    try { return 'showOpenFilePicker' in window && 'indexedDB' in window && topLevel() && !linux(); } catch (e) { return false; }
+    try { return 'showOpenFilePicker' in window && 'indexedDB' in window && topLevel() && !linux() && !handheld(); } catch (e) { return false; }
   }
 
   /* ── The handles and the saves, in IndexedDB ──────────────────────────
@@ -95,6 +98,12 @@
   });
   // links.all(): the slots that are linked, as { n: name }.
   const links = { ...table(LINKS), all: () => every(LINKS, (v) => (v && v.name) || '') };
+  // dropHandheld(): on a phone or tablet, forget any link stored before (silently).
+  async function dropHandheld() {
+    if (!handheld() || !('indexedDB' in window)) return;
+    const all = await links.all();
+    for (const n of Object.keys(all)) await links.drop(isNaN(+n) ? n : +n);
+  }
   const games = { ...table(GAMES), all: () => every(GAMES, (v) => v) };
 
   const stampOf = (file) => ({ lastModified: file.lastModified, size: file.size });
@@ -184,5 +193,5 @@
     };
   }
 
-  SS.live = { MS, canLive, links, games, fileSource, watch, stampOf, sameStamp };
+  SS.live = { MS, canLive, dropHandheld, links, games, fileSource, watch, stampOf, sameStamp };
 })();
