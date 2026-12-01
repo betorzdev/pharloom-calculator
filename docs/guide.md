@@ -52,8 +52,10 @@ leaves him blank while it comes). With reduced motion he only stands. He's decor
 Four profiles, as the game's profile screen («Select Profile»), and **Free mode** (nobody's game: where the site
 starts, a New Game you mark by hand, and builds to try). The site speaks the game's words here: a slot is a profile, a playthrough a game, the file a
 save file. A profile only comes from the game's save file: **Import Save Data** opens a view that
-says where each system keeps its save files (the folder to copy and how to paste it into the file
-picker) and takes the file by dragging it in or with the picker. It shows what it read (masks,
+says, in few words, where each system keeps its save files: three steps, the folder to copy (with its
+Copy), the keys that paste it into the file picker in a row («Choose file» › Ctrl+V › Enter; on
+macOS ⇧⌘G first, on Linux Ctrl+L), and the files you'll see («One file per game profile», the
+`Restore_Points` folder labelled with the game's «Auto Saves»). It takes the file by dragging it in or with the picker. It shows what it read (masks,
 Needle, time, completion, rosaries, the Act, the Journal, the Tools) before anything is written.
 Any of the game's files works: `user1.dat` to `user4.dat`, the copies from before a patch
 (`user1_1.0.29242.dat`) and the game's **auto saves** in `Restore_Points#/restoreData#.dat`, which
@@ -66,8 +68,14 @@ need to import the file again. Only a profile imported before that copy existed 
 be imported once more. A slot that keeps no copy still has its bought maps' marks: they come from
 the `Has<Area>Map` flags it always kept.
 
-Where the browser can (Chrome and Edge: File System Access), an imported profile can **follow the
-game**: the site keeps a link to the file and catches up each time the game writes it. Chrome takes
+Where the browser can (Chrome, Edge and Opera on Windows or macOS: File System Access), an imported profile can **follow the
+game**: the site keeps a link to the file and catches up each time the game writes it. Under «Choose
+file», before a file is picked, a small picture says what that gives: Hornet resting at her bench, the
+turning arrows, the profile, and «Profile 2 updates itself every time you rest at a bench» (the
+game's own «resting at a bench»); the file's preview then has a single on/off, «Update it at every
+bench». In a browser that can't (Firefox, Safari, any browser on Linux) the picture is greyed and
+says where it works, as tags: «Only in Chrome, Edge, Opera on Windows, macOS», with «Not on Linux»
+above it there. Not on a phone, and not on the Game Pass tab. Chrome takes
 the permission to read it back after a reload, 5 minutes with the page in the background or the
 site's last tab closed, so the link pauses and a notice above the screen says so: its button asks
 again, and so does **Import** on that profile (refused, the import opens as usual). The notice tells
@@ -87,7 +95,7 @@ Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, ch
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
 `.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
-never followed (no «Keep in sync» switch: the game likely writes a new file each time). Its folder
+never followed (no bench picture nor on/off: the game likely writes a new file each time). Its folder
 structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
 the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
 `container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**

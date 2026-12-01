@@ -94,8 +94,6 @@
     /* Importing a profile from the game's save file; its restore points are the game's auto saves
        (RESTORE_SAVE_SELECTION_TITLE). No game text for the rest: written for context. */
     impTitle:       { es: 'Importar al Perfil {n}', en: 'Import into Profile {n}' },
-    impLead:        { es: 'Trae tu partida real: la web lee el archivo guardado del juego y rellena este perfil con lo que llevas: herramientas, blasones, mejoras, el Diario y el 100 %.',
-                      en: 'Bring your real game: the site reads the game\'s save file and fills this profile with what you carry: Tools, Crests, upgrades, the Journal and the 100%.' },
     impMobile:      { es: 'Tus archivos guardados están en el ordenador donde juegas: abre esta web allí, importa tu partida y escanea su código con el móvil, o pásate el archivo a este dispositivo.',
                       en: 'Your save files are on the computer you play on: open this site there, import your game and scan its code with your phone, or move the file to this device.' },
     impOs:          { es: 'Tu sistema', en: 'Your system' },
@@ -120,17 +118,12 @@
     handoffOld:     { es: 'Este navegador no puede leer el código: actualízalo o prueba con otro', en: 'This browser can\'t read the code: update it or try another one' },
     handoffAsk:     { es: 'Los cuatro perfiles tienen otras partidas. ¿Cuál sustituye?', en: 'All four profiles hold other games. Which one does it replace?' },
     cancel:         { es: 'Cancelar', en: 'Cancel' },   // CTRL_CANCEL
-    impStep1:       { es: 'Copia la carpeta de los archivos guardados', en: 'Copy the save files folder' },
-    impStep2:       { es: 'Abre el selector y pega la carpeta', en: 'Open the picker and paste the folder' },
-    impStep3:       { es: 'Entra en la carpeta de tu cuenta y elige el archivo', en: 'Go into your account\'s folder and pick the file' },
-    impHowWin:      { es: 'Pulsa «Seleccionar archivo», pega la ruta en la casilla del nombre y pulsa {k1}.',
-                      en: 'Press "Choose file", paste the path into the file name box and press {k1}.' },
-    impHowMac:      { es: 'Pulsa «Seleccionar archivo», luego {k1}, pega la ruta y pulsa {k2}.',
-                      en: 'Press "Choose file", then {k1}, paste the path and press {k2}.' },
-    impHowLinux:    { es: 'Pulsa «Seleccionar archivo», luego {k1}, pega la ruta y pulsa {k2}.',
-                      en: 'Press "Choose file", then {k1}, paste the path and press {k2}.' },
-    impFiles:       { es: 'Dentro hay una carpeta con un número (tu cuenta de Steam) o «default». Cada perfil del juego es un archivo: el primero es user1.dat, el segundo user2.dat, y así. En Restore_Points están sus guardados automáticos (restoreData): también se pueden importar.',
-                      en: 'Inside there\'s a folder named with a number (your Steam account) or "default". Each of the game\'s profiles is a file: the first is user1.dat, the second user2.dat, and so on. Restore_Points holds their auto saves (restoreData): those can be imported too.' },
+    /* The steps say it in few words (design/121): the keys go in a row, not in a sentence. */
+    impStep1:       { es: 'Copia la carpeta', en: 'Copy the folder' },
+    impStep2:       { es: 'Pégala en el selector', en: 'Paste it in the picker' },
+    impStep3:       { es: 'Elige el archivo de tu perfil', en: 'Pick your profile\'s file' },
+    impFiles:       { es: 'Un archivo por perfil del juego.', en: 'One file per game profile.' },
+    impAuto:        { es: 'Guardados automáticos', en: 'Auto Saves' },   // RESTORE_SAVE_SELECTION_TITLE
     impFilesGp:     { es: 'Abre la carpeta con el número largo y, dentro, cada una hasta dar con un archivo de nombre largo y sin extensión: es un perfil. container.1 no lo es.',
                       en: 'Open the folder with the long number, then each one inside it until you find a file with a long name and no extension: that\'s a profile. container.1 isn\'t.' },   // no game text
     impCopy:        { es: 'Copiar', en: 'Copy' },
@@ -142,17 +135,19 @@
     impOr:          { es: 'o', en: 'or' },
     impChoose:      { es: 'Seleccionar archivo', en: 'Choose file' },
     impOther:       { es: 'Elegir otro archivo', en: 'Choose another file' },
-    impPrivate:     { es: 'Se lee aquí, en tu navegador: no se envía a ningún sitio y tu archivo guardado del juego no cambia.',
-                      en: 'It\'s read here, in your browser: it isn\'t sent anywhere and your game\'s save file doesn\'t change.' },
+    impPrivate:     { es: 'Se lee en tu navegador: no se envía ni se cambia.', en: 'Read in your browser: never sent, never changed.' },
     impTime:        { es: '{h} h {m} min', en: '{h} h {m} min' },
     impVersion:     { es: 'Guardada con la versión {v}', en: 'Saved with version {v}' },
     impRestore:     { es: 'Guardado automático del {date}', en: 'Auto save of {date}' },   // RESTORE_SAVE_SELECTION_TITLE, in the singular
     impReplace:     { es: 'Sustituirá lo que tiene ahora el Perfil {n}.', en: 'It will replace what Profile {n} holds now.' },
-    impSync:        { es: 'Mantener sincronizada con el juego', en: 'Keep in sync with the game' },
-    impSyncOn:      { es: 'Activado', en: 'On' },
-    impSyncOff:     { es: 'Desactivado', en: 'Off' },
-    impSyncNote:    { es: 'Se pone al día cada vez que el juego guarda, mientras la web esté abierta en este navegador.',
-                      en: 'It catches up every time the game saves, while the site is open in this browser.' },
+    /* Following the game, said by what it gives: «rest at a bench» is the game's (EQUIP_BENCH_MSG:
+       «while resting at a bench» / «mientras descansas en un banco»); the rest written for context.
+       Browsers and systems are names, not translated. */
+    impSync:        { es: 'Ponerlo al día en cada banco', en: 'Update it at every bench' },
+    impBench:       { es: 'El Perfil {n} se pone al día solo cada vez que descansas en un banco', en: 'Profile {n} updates itself every time you rest at a bench' },   // its «rest at a bench» is EQUIP_BENCH_MSG's
+    impOnlyIn:      { es: 'Solo en', en: 'Only in' },
+    impOnOs:        { es: 'en', en: 'on' },
+    impNotLinux:    { es: 'No en Linux', en: 'Not on Linux' },
 
     /* Following the game's file (js/live.js). No game text: written for context. */
     liveFollow:     { es: 'Seguir al juego', en: 'Follow the game' },
