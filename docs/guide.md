@@ -73,7 +73,14 @@ site's last tab closed, so the link pauses and a notice above the screen says so
 again, and so does **Import** on that profile (refused, the import opens as usual). The notice tells
 the player to choose «Permitir en todas las visitas» ("Allow on every visit"), after which the browser
 stops asking; and when the permission is back without a click (chosen so before, or given in another
-tab), coming back to the tab resumes the link by itself. Not on
+tab), coming back to the tab resumes the link by itself. A file
+missing for a moment (the game, or Steam Cloud, replacing it as it saves) changes nothing: only
+after about 10 s of misses in a row does the header say «file missing», with a notice to find it,
+and the site still looks for it every 12 s and on coming back to the tab, following it again (and
+taking it in) once it's there. Two tabs on the same profile stay in step: one takes the new save
+in and the other repaints; if another tab enters another profile (or clears this one), this one
+reloads into it, as entering a game does. A save that comes in while the page is hidden (you're
+in the game) keeps its notice («what changed») until you come back to it. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
 saves, so there the file is read once through the plain file dialog and isn't followed. Nor on phones and tablets (an iPad posing as a Mac included): the copy a phone imports never changes, so the file is read once and any link stored there is dropped silently. **Game Pass** (the
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
