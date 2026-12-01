@@ -395,10 +395,13 @@
       if (S.read(store).active === n) { App.go('home', true); return; }
       if (S.select(store, n)) leave(n);
     },
-    saveImport(node) {
+    async saveImport(node) {
       if (!store) { toast(t('savesNoStorage')); return; }
+      const n = Number(node.dataset.value);
+      // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
+      if (n === live.n && live.state === 'paused' && live.watcher && await live.watcher.resume()) return;
       track('import-open');
-      Object.assign(imp, { n: Number(node.dataset.value), state: 'idle', file: null, fresh: true, copied: 0 });
+      Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
       clearing = 0;
       if (prefs.view !== 'saves') App.go('saves'); else render();
@@ -775,7 +778,8 @@
     return ok;
   }
   async function liveStart(given = null) {
-    if (!store || !L.canLive()) return;
+    if (!store) return;
+    if (!L.canLive()) { L.dropHandheld(); return; }
     live.links = await L.links.all();
     live.ready = true;
     const n = activeSlot();

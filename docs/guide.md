@@ -67,10 +67,15 @@ be imported once more. A slot that keeps no copy still has its bought maps' mark
 the `Has<Area>Map` flags it always kept.
 
 Where the browser can (Chrome and Edge: File System Access), an imported profile can **follow the
-game**: the site keeps a link to the file and catches up each time the game writes it. After a
-reload the browser asks for permission again, and a notice above the screen says so. Not on
+game**: the site keeps a link to the file and catches up each time the game writes it. Chrome takes
+the permission to read it back after a reload, 5 minutes with the page in the background or the
+site's last tab closed, so the link pauses and a notice above the screen says so: its button asks
+again, and so does **Import** on that profile (refused, the import opens as usual). The notice tells
+the player to choose «Permitir en todas las visitas» ("Allow on every visit"), after which the browser
+stops asking; and when the permission is back without a click (chosen so before, or given in another
+tab), coming back to the tab resumes the link by itself. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
-saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
+saves, so there the file is read once through the plain file dialog and isn't followed. Nor on phones and tablets (an iPad posing as a Mac included): the copy a phone imports never changes, so the file is read once and any link stored there is dropped silently. **Game Pass** (the
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
