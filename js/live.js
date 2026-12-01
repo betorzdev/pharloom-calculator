@@ -16,11 +16,17 @@
                            (and at once on coming back to it) and reports what it finds. The file
                            is the first source (fileSource); our own mod's socket will be a second
                            one with the same shape.
-   The permission to read the file doesn't survive a reload (checked on Windows, Chrome 154:
-   'prompt' after a reload, 'granted' after a click): the watcher starts paused, and resume()
-   asks again, which only works from a click. Nor does the picker's grant reach the copy read
-   back from IndexedDB, even on the same page: whoever stores a handle asks on the stored copy,
-   in the click, and hands that copy to the watcher (js/app-saves.js, link()). */
+   The permission to read the file is short-lived: Chrome takes it back once the page has been
+   5 minutes in the background (another tab or the window minimised, which is how one plays) or
+   its site's last tab closes, and after 16 h at most; after a reload it's 'prompt' (checked on
+   Windows, Chrome 154). The next request on a kept handle offers "Allow on every visit", and once
+   chosen the grant stays: queryPermission says 'granted' on later visits (Chrome's blog, "Persistent
+   permissions for the File System Access API"). So the watcher starts from queryPermission, paused
+   without it; resume() asks again, which only works from a click; and while paused, coming back to
+   the tab or the window asks queryPermission again (no prompt without a click) and goes on if it's
+   'granted' (given in another tab, or for every visit). Nor does the picker's grant reach the copy
+   read back from IndexedDB, even on the same page: whoever stores a handle asks on the stored
+   copy, in the click, and hands that copy to the watcher (js/app-saves.js, link()). */
 (() => {
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
@@ -141,7 +147,8 @@
 
   /* ── The watcher ──────────────────────────────────────────────────────
      watch({ source, since, onData(data, stamp), onState(state) }) → { resume(), stop(), check() }.
-     state: 'live' | 'paused' | 'lost'. onData is awaited before the next check, and whatever it
+     state: 'live' | 'paused' | 'lost'; paused goes back to live by itself when the permission
+     comes back (wake). onData is awaited before the next check, and whatever it
      does with the stamp is its business: the watcher only remembers it to compare. */
   function watch({ source, since = null, onData, onState }) {
     let state = '', timer = 0, busy = false, stopped = false;
@@ -170,7 +177,12 @@
       timer = setInterval(check, MS);
       check();
     }
-    const wake = () => { if (state === 'live') check(); };
+    // Back on the tab: a read at once if live; if paused, a look at the permission (asking needs a click).
+    const wake = () => {
+      if (state === 'live') { check(); return; }
+      if (state !== 'paused' || document.visibilityState === 'hidden') return;
+      source.permission().then((p) => { if (!stopped && state === 'paused' && p === 'granted') run(); });
+    };
     document.addEventListener('visibilitychange', wake);
     window.addEventListener('focus', wake);
     source.permission().then((p) => { if (!stopped) { if (p === 'granted') run(); else set('paused'); } });
