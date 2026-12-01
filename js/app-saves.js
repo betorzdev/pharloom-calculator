@@ -399,7 +399,7 @@
       if (!store) { toast(t('savesNoStorage')); return; }
       const n = Number(node.dataset.value);
       // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
-      if (n === live.n && live.state === 'paused' && live.watcher && await live.watcher.resume()) return;
+      if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
       track('import-open');
       Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
