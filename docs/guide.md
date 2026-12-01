@@ -75,7 +75,7 @@ the player to choose «Permitir en todas las visitas» ("Allow on every visit"),
 stops asking; and when the permission is back without a click (chosen so before, or given in another
 tab), coming back to the tab resumes the link by itself. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
-saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
+saves, so there the file is read once through the plain file dialog and isn't followed. Nor on phones and tablets (an iPad posing as a Mac included): the copy a phone imports never changes, so the file is read once and any link stored there is dropped silently. **Game Pass** (the
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the

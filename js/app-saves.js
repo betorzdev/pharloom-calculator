@@ -750,7 +750,8 @@
   }
   let synced = false;
   async function liveStart(given = null) {
-    if (!store || !L.canLive()) return;
+    if (!store) return;
+    if (!L.canLive()) { L.dropHandheld(); return; }
     live.links = await L.links.all();
     live.ready = true;
     const n = activeSlot();
