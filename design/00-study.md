@@ -2674,3 +2674,16 @@ gives or sells, and hiding them would hide what's missable (Loddie and Lumble le
 Mottled Skarr when killed, Pebb when Bone Bottom's shop closes). (30 October 2026, Albert's: the
 vendors' shop marks now follow the save; their wares keep their own marks, moved where the game
 moves them, so nothing missable hides. The Vendors note above.)
+
+**The live link, sturdier** (1 December 2026, Albert's review of the live sync). A file missing
+for one tick (the game or Steam Cloud replacing it as it saves) no longer drops the link for good:
+`js/live.js watch` says 'lost' only once the misses in a row span 10 s, keeps looking every 12 s
+and on coming back to the tab, and is 'live' again (taking the file in) when it's back
+(`test/live.test.js`, fake source and timers). Two tabs on the same profile: the one that takes
+the save in writes localStorage, and the other repaints on its `storage` event (pharloom.* only,
+its preferences aside); if the other tab entered another profile or cleared this one
+(`pharloom.saves`' active slot changed), this one reloads, as entering a game does, so it never
+shows two games mixed. A save that comes in while the page is hidden keeps its notice until the
+page shows again (the latest save's, as `App.gainedLine` reads it then). Checked over file:// in
+headless Chrome at 1440 and 390 with a stand-in handle and Restore_Points1's 45% → 55% → 59%;
+not yet with the game running and Steam Cloud on.

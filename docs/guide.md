@@ -68,7 +68,14 @@ the `Has<Area>Map` flags it always kept.
 
 Where the browser can (Chrome and Edge: File System Access), an imported profile can **follow the
 game**: the site keeps a link to the file and catches up each time the game writes it. After a
-reload the browser asks for permission again, and a notice above the screen says so. Not on
+reload the browser asks for permission again, and a notice above the screen says so. A file
+missing for a moment (the game, or Steam Cloud, replacing it as it saves) changes nothing: only
+after about 10 s of misses in a row does the header say «file missing», with a notice to find it,
+and the site still looks for it every 12 s and on coming back to the tab, following it again (and
+taking it in) once it's there. Two tabs on the same profile stay in step: one takes the new save
+in and the other repaints; if another tab enters another profile (or clears this one), this one
+reloads into it, as entering a game does. A save that comes in while the page is hidden (you're
+in the game) keeps its notice («what changed») until you come back to it. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
 saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
