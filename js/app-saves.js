@@ -747,7 +747,33 @@
   function stopLive() {
     if (live.watcher) live.watcher.stop();
     Object.assign(live, { n: 0, name: '', state: '', watcher: null });
+    held = false;
   }
+  /* What changed is told to whoever is looking: a save that comes in while the page is hidden
+     (the player is in the game) keeps its notice until the page shows again. It's the latest
+     save's, as App.gainedLine reads it then (pharloom.prev is the save before that one). */
+  let held = false;
+  const gainedToast = () => toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !held) return;
+    held = false;
+    if (live.n && activeSlot() === live.n) gainedToast();
+  });
+  /* Another tab of the site writes the same localStorage (the same game followed twice: the
+     first tab to read the file takes it in, and this one's S.sync then finds nothing new). Its
+     pharloom.* keys repaint this page; its preferences (screen, language) stay its own. If the
+     other tab entered another game (or cleared this one), the page reloads, as entering a game
+     does here: every screen reads the new slot from scratch, never a mix of two. hollow.* is the
+     sister site's and isn't looked at. */
+  let repaint = 0;
+  const activeIn = (v) => S.read({ getItem: () => v }).active;
+  window.addEventListener('storage', (e) => {
+    if (!store || e.storageArea !== store) return;
+    if (e.key != null && (!e.key.startsWith('pharloom.') || e.key === 'pharloom.prefs')) return;
+    if (e.key == null || (e.key === S.SAVES_KEY && activeIn(e.oldValue) !== activeIn(e.newValue))) { location.reload(); return; }
+    clearTimeout(repaint);
+    repaint = setTimeout(render, 50);
+  });
   let synced = false;
   async function liveStart(given = null) {
     if (!store) return;
@@ -769,7 +795,7 @@
         await L.links.put(n, { ...rec, stamp });
         if (!changed || activeSlot() !== n) return;
         render();
-        if (changed === 'game') toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
+        if (changed === 'game') { if (document.hidden) held = true; else gainedToast(); }
         if (!synced) { synced = true; track('save-sync'); }
       },
       onState(s) { live.state = s; render(); },
