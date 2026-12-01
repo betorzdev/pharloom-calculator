@@ -1714,6 +1714,17 @@ Dexerto, Nintendo Life, allthings.how, gameshorizon; no Game8 or IGN page came u
   watcher, Restore_Points1's Act 2 early (31%) → Act 2 late (61%) → Act 3 (69%), each unwrapped
   to the user.dat it holds. Progress repainted each time with no reload (step 1 with 22 things
   left → 3 → the endings), and Your game's line too (9 of 31 → 28 of 31 → gone in Act 3).
+- **The live link's pause** (1 December 2026, Albert's live-sync review). Chrome takes the read
+  permission back after 5 minutes with the page in the background, when the site's last tab closes,
+  and after 16 h at most; the next request on a kept handle offers «Permitir en todas las visitas»
+  ("Allow on every visit", its es label; es-419 «Permitir en cada visita»), which then lasts. Footworn
+  showed linked players coming back and re-importing before any sync (83 of 102, median 19 s after
+  load) instead of pressing the paused notice's Resume. So the notice names that option, Import on
+  the paused profile asks for the permission from its click (refused: the import as before), and the
+  watcher re-queries on coming back to the tab and goes on when it's granted. Checked over file:// in
+  headless Chrome (1440 and 390, es and en) with a stand-in handle whose permission the harness sets:
+  the notice's text, Import refused then allowed, focus and visibilitychange resuming with no ask. The
+  real Chrome prompt and its revocation can't be shown headless: those rest on Chrome's own posts.
 - Fixed on the way: Trail's End's line printed «({n} de {of})» raw (the count comes after it).
 
 **Progress's leftovers** (13 October, design/03-redesign.md step 5). The endings: CompletedEndings
