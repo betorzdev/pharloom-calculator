@@ -475,7 +475,9 @@
     },
     async liveResume() {
       if (!live.watcher) return;
-      if (!(await live.watcher.resume())) toast(t('liveResumeNo'));
+      const ok = await live.watcher.resume();
+      track('live-resume', { result: ok ? 'ok' : 'no', at: liveEver ? 'mid' : 'start' });
+      if (!ok) toast(t('liveResumeNo'));
     },
     liveRelink() {
       App.go('saves');
@@ -746,6 +748,16 @@
     Object.assign(live, { n: 0, name: '', state: '', watcher: null });
   }
   let synced = false;
+  /* For the live-pause and live-resume events: when this watcher went live (0 until it does,
+     so a page that starts paused never reports a drop) and whether it ever has. */
+  let liveAt = 0, liveEver = false;
+  const afterBucket = (ms) => { const m = ms / 60000; return m < 5 ? '<5' : m < 15 ? '5-15' : m < 60 ? '15-60' : '60+'; };
+  function trackLiveState(s) {
+    if (s === 'live') { liveAt = Date.now(); liveEver = true; return; }
+    if (!liveAt) return;
+    track('live-pause', { state: s, after: afterBucket(Date.now() - liveAt), hidden: document.hidden ? '1' : '0' });
+    liveAt = 0;
+  }
   async function liveStart(given = null) {
     if (!store || !L.canLive()) return;
     live.links = await L.links.all();
@@ -755,6 +767,7 @@
     if (!rec || !rec.handle) { if (prefs.view === 'saves') render(); return; }
     let stamp = rec.stamp || null;
     Object.assign(live, { n, name: rec.name || rec.handle.name, state: '' });
+    liveAt = 0; liveEver = false;
     live.watcher = L.watch({
       source: L.fileSource(rec.handle, parseSave),
       since: stamp,
@@ -768,7 +781,7 @@
         if (changed === 'game') toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
         if (!synced) { synced = true; track('save-sync'); }
       },
-      onState(s) { live.state = s; render(); },
+      onState(s) { live.state = s; trackLiveState(s); render(); },
     });
   }
   // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.
