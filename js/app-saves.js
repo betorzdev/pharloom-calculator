@@ -399,7 +399,7 @@
       if (!store) { toast(t('savesNoStorage')); return; }
       const n = Number(node.dataset.value);
       // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
-      if (n === live.n && live.state === 'paused' && live.watcher && await live.watcher.resume()) return;
+      if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
       track('import-open');
       Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
@@ -478,7 +478,7 @@
     },
     async liveResume() {
       if (!live.watcher) return;
-      if (!(await live.watcher.resume())) toast(t('liveResumeNo'));
+      if (!(await tryResume('banner'))) toast(t('liveResumeNo'));
     },
     liveRelink() {
       App.go('saves');
@@ -775,6 +775,34 @@
     repaint = setTimeout(render, 50);
   });
   let synced = false;
+  /* For the live-pause and live-resume events: when this watcher went live (0 until it does,
+     so a page that starts paused never reports a drop), whether it ever has, the state before
+     this one, and which click is asking to resume (empty: the watcher went on by itself). */
+  let liveAt = 0, liveEver = false, liveWas = '', resumeVia = '';
+  const afterBucket = (ms) => { const m = ms / 60000; return m < 5 ? '<5' : m < 15 ? '5-15' : m < 60 ? '15-60' : '60+'; };
+  const resumeAt = () => (liveEver ? 'mid' : 'start');
+  function trackLiveState(s) {
+    const was = liveWas;
+    liveWas = s;
+    if (s === 'live') {
+      // Paused and now live again, whichever way (the notice's button, Import, or the permission coming back).
+      if (was === 'paused') track('live-resume', { result: 'ok', at: resumeAt(), via: resumeVia || 'auto' });
+      liveAt = Date.now(); liveEver = true;
+      return;
+    }
+    if (!liveAt) return;
+    track('live-pause', { state: s, after: afterBucket(Date.now() - liveAt), hidden: document.hidden ? '1' : '0' });
+    liveAt = 0;
+  }
+  // A click asking for the permission again: the one place a refusal is seen (a success shows as paused to live).
+  async function tryResume(via) {
+    if (!live.watcher) return false;
+    resumeVia = via;
+    const ok = await live.watcher.resume();
+    resumeVia = '';
+    if (!ok) track('live-resume', { result: 'no', at: resumeAt(), via });
+    return ok;
+  }
   async function liveStart(given = null) {
     if (!store) return;
     if (!L.canLive()) { L.dropHandheld(); return; }
@@ -785,6 +813,7 @@
     if (!rec || !rec.handle) { if (prefs.view === 'saves') render(); return; }
     let stamp = rec.stamp || null;
     Object.assign(live, { n, name: rec.name || rec.handle.name, state: '' });
+    liveAt = 0; liveEver = false; liveWas = ''; resumeVia = '';
     live.watcher = L.watch({
       source: L.fileSource(rec.handle, parseSave),
       since: stamp,
@@ -798,7 +827,7 @@
         if (changed === 'game') { if (document.hidden) held = true; else gainedToast(); }
         if (!synced) { synced = true; track('save-sync'); }
       },
-      onState(s) { live.state = s; render(); },
+      onState(s) { live.state = s; trackLiveState(s); render(); },
     });
   }
   // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.
