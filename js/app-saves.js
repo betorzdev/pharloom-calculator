@@ -416,10 +416,13 @@
       if (S.read(store).active === n) { App.go('home', true); return; }
       if (S.select(store, n)) leave(n);
     },
-    saveImport(node) {
+    async saveImport(node) {
       if (!store) { toast(t('savesNoStorage')); return; }
+      const n = Number(node.dataset.value);
+      // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
+      if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
       track('import-open');
-      Object.assign(imp, { n: Number(node.dataset.value), state: 'idle', file: null, fresh: true, copied: 0 });
+      Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
       clearing = 0;
       if (prefs.view !== 'saves') App.go('saves'); else render();
@@ -495,7 +498,7 @@
     },
     async liveResume() {
       if (!live.watcher) return;
-      if (!(await live.watcher.resume())) toast(t('liveResumeNo'));
+      if (!(await tryResume('banner'))) toast(t('liveResumeNo'));
     },
     liveRelink() {
       App.go('saves');
@@ -764,10 +767,65 @@
   function stopLive() {
     if (live.watcher) live.watcher.stop();
     Object.assign(live, { n: 0, name: '', state: '', watcher: null });
+    held = false;
   }
+  /* What changed is told to whoever is looking: a save that comes in while the page is hidden
+     (the player is in the game) keeps its notice until the page shows again. It's the latest
+     save's, as App.gainedLine reads it then (pharloom.prev is the save before that one). */
+  let held = false;
+  const gainedToast = () => toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !held) return;
+    held = false;
+    if (live.n && activeSlot() === live.n) gainedToast();
+  });
+  /* Another tab of the site writes the same localStorage (the same game followed twice: the
+     first tab to read the file takes it in, and this one's S.sync then finds nothing new). Its
+     pharloom.* keys repaint this page; its preferences (screen, language) stay its own. If the
+     other tab entered another game (or cleared this one), the page reloads, as entering a game
+     does here: every screen reads the new slot from scratch, never a mix of two. hollow.* is the
+     sister site's and isn't looked at. */
+  let repaint = 0;
+  const activeIn = (v) => S.read({ getItem: () => v }).active;
+  window.addEventListener('storage', (e) => {
+    if (!store || e.storageArea !== store) return;
+    if (e.key != null && (!e.key.startsWith('pharloom.') || e.key === 'pharloom.prefs')) return;
+    if (e.key == null || (e.key === S.SAVES_KEY && activeIn(e.oldValue) !== activeIn(e.newValue))) { location.reload(); return; }
+    clearTimeout(repaint);
+    repaint = setTimeout(render, 50);
+  });
   let synced = false;
+  /* For the live-pause and live-resume events: when this watcher went live (0 until it does,
+     so a page that starts paused never reports a drop), whether it ever has, the state before
+     this one, and which click is asking to resume (empty: the watcher went on by itself). */
+  let liveAt = 0, liveEver = false, liveWas = '', resumeVia = '';
+  const afterBucket = (ms) => { const m = ms / 60000; return m < 5 ? '<5' : m < 15 ? '5-15' : m < 60 ? '15-60' : '60+'; };
+  const resumeAt = () => (liveEver ? 'mid' : 'start');
+  function trackLiveState(s) {
+    const was = liveWas;
+    liveWas = s;
+    if (s === 'live') {
+      // Paused and now live again, whichever way (the notice's button, Import, or the permission coming back).
+      if (was === 'paused') track('live-resume', { result: 'ok', at: resumeAt(), via: resumeVia || 'auto' });
+      liveAt = Date.now(); liveEver = true;
+      return;
+    }
+    if (!liveAt) return;
+    track('live-pause', { state: s, after: afterBucket(Date.now() - liveAt), hidden: document.hidden ? '1' : '0' });
+    liveAt = 0;
+  }
+  // A click asking for the permission again: the one place a refusal is seen (a success shows as paused to live).
+  async function tryResume(via) {
+    if (!live.watcher) return false;
+    resumeVia = via;
+    const ok = await live.watcher.resume();
+    resumeVia = '';
+    if (!ok) track('live-resume', { result: 'no', at: resumeAt(), via });
+    return ok;
+  }
   async function liveStart(given = null) {
-    if (!store || !L.canLive()) return;
+    if (!store) return;
+    if (!L.canLive()) { L.dropHandheld(); return; }
     live.links = await L.links.all();
     live.ready = true;
     const n = activeSlot();
@@ -775,6 +833,7 @@
     if (!rec || !rec.handle) { if (prefs.view === 'saves') render(); return; }
     let stamp = rec.stamp || null;
     Object.assign(live, { n, name: rec.name || rec.handle.name, state: '' });
+    liveAt = 0; liveEver = false; liveWas = ''; resumeVia = '';
     live.watcher = L.watch({
       source: L.fileSource(rec.handle, parseSave),
       since: stamp,
@@ -785,10 +844,10 @@
         await L.links.put(n, { ...rec, stamp });
         if (!changed || activeSlot() !== n) return;
         render();
-        if (changed === 'game') toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
+        if (changed === 'game') { if (document.hidden) held = true; else gainedToast(); }
         if (!synced) { synced = true; track('save-sync'); }
       },
-      onState(s) { live.state = s; render(); },
+      onState(s) { live.state = s; trackLiveState(s); render(); },
     });
   }
   // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.

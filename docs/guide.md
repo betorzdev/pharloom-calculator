@@ -75,10 +75,22 @@ turning arrows, the profile, and «Profile 2 updates itself every time you rest 
 game's own «resting at a bench»); the file's preview then has a single on/off, «Update it at every
 bench». In a browser that can't (Firefox, Safari, any browser on Linux) the picture is greyed and
 says where it works, as tags: «Only in Chrome, Edge, Opera on Windows, macOS», with «Not on Linux»
-above it there. Not on a phone, and not on the Game Pass tab. After a
-reload the browser asks for permission again, and a notice above the screen says so. Not on
+above it there. Not on a phone, and not on the Game Pass tab. Chrome takes
+the permission to read it back after a reload, 5 minutes with the page in the background or the
+site's last tab closed, so the link pauses and a notice above the screen says so: its button asks
+again, and so does **Import** on that profile (refused, the import opens as usual). The notice tells
+the player to choose «Permitir en todas las visitas» ("Allow on every visit"), after which the browser
+stops asking; and when the permission is back without a click (chosen so before, or given in another
+tab), coming back to the tab resumes the link by itself. A file
+missing for a moment (the game, or Steam Cloud, replacing it as it saves) changes nothing: only
+after about 10 s of misses in a row does the header say «file missing», with a notice to find it,
+and the site still looks for it every 12 s and on coming back to the tab, following it again (and
+taking it in) once it's there. Two tabs on the same profile stay in step: one takes the new save
+in and the other repaints; if another tab enters another profile (or clears this one), this one
+reloads into it, as entering a game does. A save that comes in while the page is hidden (you're
+in the game) keeps its notice («what changed») until you come back to it. Not on
 Linux: Chrome's picker refuses `~/.config` («it contains system files»), where the game keeps its
-saves, so there the file is read once through the plain file dialog and isn't followed. **Game Pass** (the
+saves, so there the file is read once through the plain file dialog and isn't followed. Nor on phones and tablets (an iPad posing as a Mac included): the copy a phone imports never changes, so the file is read once and any link stored there is dropped silently. **Game Pass** (the
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
@@ -1332,7 +1344,7 @@ language, country and the site's events (`screen` with `view` and `lang`, `lang`
 `part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
-`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), and the
+`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
 plain ones: `share`, `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own
