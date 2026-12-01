@@ -148,11 +148,13 @@
      Where each system keeps the game's saves (the wiki's Save Data (Silksong); the Linux one
      checked on the author's machine), and how its file picker takes a pasted folder: Windows
      expands %USERPROFILE% in the name box, macOS opens "Go to folder" with ⇧⌘G and GTK/KDE the
-     location bar with Ctrl+L. Folders and keys aren't translated: they're what's on the disk. */
+     location bar with Ctrl+L. keys: what to press after «Choose file», the paste among them, shown
+     in a row (design/121: the steps say it with keys, not sentences). Folders and keys aren't
+     translated: they're what's on the disk. */
   const SYSTEMS = {
-    win:   { name: 'Windows', dir: '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong', how: 'impHowWin', keys: [] },
-    mac:   { name: 'macOS', dir: '~/Library/Application Support/unity.Team-Cherry.Silksong', how: 'impHowMac', keys: ['⇧⌘G'] },
-    linux: { name: 'Linux', dir: '~/.config/unity3d/Team Cherry/Hollow Knight Silksong', how: 'impHowLinux', keys: ['Ctrl+L'] },
+    win:   { name: 'Windows', dir: '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong', keys: ['Ctrl+V'] },
+    mac:   { name: 'macOS', dir: '~/Library/Application Support/unity.Team-Cherry.Silksong', keys: ['⇧⌘G', '⌘V'] },
+    linux: { name: 'Linux', dir: '~/.config/unity3d/Team Cherry/Hollow Knight Silksong', keys: ['Ctrl+L', 'Ctrl+V'] },
     /* Game Pass for PC (Microsoft Store build). From community reports, NOT checked here (no Game Pass
        save to hand): Steam thread 1030300/598537454201523913 (Sep 2025) gives the package
        TeamCherry.HollowKnightSilksong_y4jvztpgccj42 (the suffix may differ) and, under wgs\<id>\<folder>,
@@ -160,7 +162,7 @@
        user1.dat is said to work (and once reported "cannot be read"), so it is read as it is, with no
        change to js/savefile.js. The Xbox GDK likely writes a new GUID-named file on each save, so it is
        imported once and never followed (readFile). Chosen by hand: detectOs never returns it. */
-    gp:    { name: 'Game Pass', dir: '%LOCALAPPDATA%\\Packages\\TeamCherry.HollowKnightSilksong_y4jvztpgccj42\\SystemAppData\\wgs', how: 'impHowWin', keys: [], files: 'gp' },
+    gp:    { name: 'Game Pass', dir: '%LOCALAPPDATA%\\Packages\\TeamCherry.HollowKnightSilksong_y4jvztpgccj42\\SystemAppData\\wgs', keys: ['Ctrl+V'], files: 'gp' },
   };
   const ua = () => { try { return ((navigator.userAgentData && navigator.userAgentData.platform) || '') + ' ' + navigator.userAgent; } catch (e) { return ''; } };
   const isMobile = () => /Android|iPhone|iPad|iPod|Mobile/i.test(ua());
@@ -168,15 +170,15 @@
   const isDesktop = () => { try { return !isMobile() && !(/Mac/i.test(ua()) && navigator.maxTouchPoints > 1); } catch (e) { return false; } };
 
   const kbd = (k) => `<kbd translate="no">${esc(k)}</kbd>`;
+  const NEXT = '<svg class="imp-next" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 1.5 L6.5 5 L3 8.5"/></svg>';
   const FILE_ICON = '<svg class="imp-ficon" width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M1 1 H9 L13 5 V17 H1 Z"/><path d="M9 1 V5 H13"/></svg>';
   const DIR_ICON = '<svg class="imp-ficon" width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M1 2 H6 L7.5 3.5 H15 V13 H1 Z"/></svg>';
   const BACK = '<svg class="ic" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 L3.5 6 L8 10.5"/></svg>';
 
   function steps() {
     const sys = SYSTEMS[imp.os];
-    const keys = sys.keys.map(kbd);
-    const how = esc(t(sys.how, { k1: '\u0001', k2: '\u0002' }))
-      .replace('\u0001', keys[0] || kbd(t('impEnter'))).replace('\u0002', kbd(t('impEnter')));
+    // «Choose file» as a small plate of the button, then the keys and Enter.
+    const how = [`<span class="imp-plate">${esc(t('impChoose'))}</span>`, ...sys.keys.map(kbd), kbd(t('impEnter'))].join(NEXT);
     const tabs = Object.entries(SYSTEMS).map(([id, x]) =>
       `<button type="button"${NT} data-act="importOs" data-value="${id}" aria-pressed="${id === imp.os}">${x.name}</button>`).join('');
     // What's in the folder: the account's folder, and in it the profiles and the restore points.
@@ -187,7 +189,7 @@
         + `<li translate="no" class="is-pick">${FILE_ICON}7F1C02A9E8D35B64…</li><li translate="no" class="is-bak">${FILE_ICON}container.1</li>`
       : `<li translate="no">${DIR_ICON}123456789</li>`
         + [1, 2, 3, 4].map((k) => `<li translate="no">${FILE_ICON}user${k}.dat</li>`).join('')
-        + `<li translate="no">${DIR_ICON}Restore_Points1</li>`;
+        + `<li>${DIR_ICON}<span translate="no">Restore_Points1</span><span class="imp-sub">${esc(t('impAuto'))}</span></li>`;
     return `<ol class="imp-steps">
       <li class="imp-step" style="--i:0">
         <span class="imp-num" aria-hidden="true">1</span>
@@ -204,7 +206,7 @@
         <span class="imp-num" aria-hidden="true">2</span>
         <div class="imp-step-body">
           <h3 class="imp-step-title">${esc(t('impStep2'))}</h3>
-          <p class="imp-text">${how}</p>
+          <p class="imp-keys">${how}</p>
         </div>
       </li>
       <li class="imp-step" style="--i:2">
@@ -266,15 +268,34 @@
         <img class="imp-figure" src="${ART.idle}" alt="" width="186" height="216">
         <p class="imp-drop-title">${esc(t(imp.state === 'reading' ? 'impReading' : 'impDrop'))}</p>
         <p class="imp-drop-drag" aria-hidden="true">${esc(t('impDropping'))}</p>
-        ${imp.state === 'reading' ? '' : `<p class="imp-or">${esc(t('impOr'))}</p>${choose('impChoose', true)}`}
+        ${imp.state === 'reading' ? '' : `<p class="imp-or">${esc(t('impOr'))}</p>${choose('impChoose', true)}${bench()}`}
       </div>`;
   }
-  // Following the game: what it is, and its value on the site's on/off box. A press switches it.
+  /* Following the game, shown before a file (design/121): Hornet resting at her bench, the turning
+     arrows, the profile, and one line. Where this browser can't follow the file (js/live.js
+     canLive(): Firefox, Safari, any browser on Linux), the picture greyed and where it can, as
+     tags. Not on a phone, nor on the Game Pass tab (its file is never followed). */
+  // Bone Bottom's bench (js/benches.js: 210 × 139, its seat at row 78) with Hornet resting on it (ART.resting: 207 × 186, her hem at 154): a box of 210 × 215.
+  const REST = `<span class="imp-rest" aria-hidden="true"><img src="assets/benches/bone-bottom.png" alt="" style="left:0;top:35.35%;width:100%"><img src="${ART.resting}" alt="" style="left:0.71%;top:0;width:98.57%"></span>`;
+  function bench() {
+    if (!isDesktop() || SYSTEMS[imp.os].files === 'gp') return '';
+    const off = !L.canLive();
+    const tag = (s) => `<span class="tag" translate="no">${s}</span>`;
+    const prof = esc(t('saveSlot', { n: '\u0001' })).replace('\u0001', `<b>${imp.n}</b>`);
+    const where = off ? `<div class="imp-where">
+        ${detectOs() === 'linux' ? `<span class="imp-where-row"><span class="save-k">${esc(t('impNotLinux'))}</span></span>` : ''}
+        <span class="imp-where-row"><span class="save-k">${esc(t('impOnlyIn'))}</span>${tag('Chrome')}${tag('Edge')}${tag('Opera')}<span class="save-k">${esc(t('impOnOs'))}</span>${tag('Windows')}${tag('macOS')}</span>
+      </div>` : '';
+    return `<div class="imp-bench${off ? ' is-off' : ''}">
+        <div class="imp-bench-pic">${REST}<span class="imp-bench-flow" aria-hidden="true">${ICON_FOLLOW}</span><span class="imp-bench-prof" aria-hidden="true">${prof}</span></div>
+        <p class="imp-bench-t">${esc(t('impBench', { n: imp.n }))}</p>
+        ${where}
+      </div>`;
+  }
+  // Following the game: one line on the site's on/off box (what it gives is drawn before the file, bench()). A press switches it.
   const syncOpt = () => `<div class="imp-sync">
-      <span class="imp-sync-k" id="imp-sync-k">${esc(t('impSync'))}</span>
-      <button type="button" class="check imp-sync-v" role="switch" aria-checked="${imp.sync}" aria-labelledby="imp-sync-k"
-        data-act="importSync"><span class="check-box" aria-hidden="true">${App.tick}</span><span class="imp-sync-t">${esc(t(imp.sync ? 'impSyncOn' : 'impSyncOff'))}</span></button>
-      <p class="imp-sync-note">${esc(t('impSyncNote'))}</p>
+      <button type="button" class="check imp-sync-v" role="switch" aria-checked="${imp.sync}"
+        data-act="importSync"><span class="check-box" aria-hidden="true">${App.tick}</span><span class="imp-sync-t">${esc(t('impSync'))}</span></button>
     </div>`;
   const drop = () => `<div class="imp-drop" data-state="${imp.state}">
       <div class="imp-light" aria-hidden="true"></div>
@@ -294,7 +315,7 @@
     imp.fresh = false;
     return `<div class="saves-body imp${fresh ? ' is-fresh' : ''}">${brackets}
       <div class="imp-bar"><button type="button" class="text-btn imp-back" data-act="importClose">${BACK}${esc(t('savesTitle'))}</button></div>
-      ${screenHead(esc(t('impTitle', { n: imp.n })), `<p class="saves-note">${esc(t('impLead'))}</p>`)}
+      ${screenHead(esc(t('impTitle', { n: imp.n })))}
       ${isMobile() ? `<p class="imp-mobile">${esc(t('impMobile'))}</p>` : ''}
       <div class="imp-grid">${steps()}${drop()}</div>
     </div>`;
@@ -395,10 +416,13 @@
       if (S.read(store).active === n) { App.go('home', true); return; }
       if (S.select(store, n)) leave(n);
     },
-    saveImport(node) {
+    async saveImport(node) {
       if (!store) { toast(t('savesNoStorage')); return; }
+      const n = Number(node.dataset.value);
+      // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
+      if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
       track('import-open');
-      Object.assign(imp, { n: Number(node.dataset.value), state: 'idle', file: null, fresh: true, copied: 0 });
+      Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
       clearing = 0;
       if (prefs.view !== 'saves') App.go('saves'); else render();
@@ -433,7 +457,6 @@
     importSync(node) {
       imp.sync = !imp.sync;
       node.setAttribute('aria-checked', String(imp.sync));
-      node.querySelector('.imp-sync-t').textContent = t(imp.sync ? 'impSyncOn' : 'impSyncOff');
     },
     async importDo() {
       const n = imp.n, f = imp.file;
@@ -475,7 +498,7 @@
     },
     async liveResume() {
       if (!live.watcher) return;
-      if (!(await live.watcher.resume())) toast(t('liveResumeNo'));
+      if (!(await tryResume('banner'))) toast(t('liveResumeNo'));
     },
     liveRelink() {
       App.go('saves');
@@ -744,10 +767,65 @@
   function stopLive() {
     if (live.watcher) live.watcher.stop();
     Object.assign(live, { n: 0, name: '', state: '', watcher: null });
+    held = false;
   }
+  /* What changed is told to whoever is looking: a save that comes in while the page is hidden
+     (the player is in the game) keeps its notice until the page shows again. It's the latest
+     save's, as App.gainedLine reads it then (pharloom.prev is the save before that one). */
+  let held = false;
+  const gainedToast = () => toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !held) return;
+    held = false;
+    if (live.n && activeSlot() === live.n) gainedToast();
+  });
+  /* Another tab of the site writes the same localStorage (the same game followed twice: the
+     first tab to read the file takes it in, and this one's S.sync then finds nothing new). Its
+     pharloom.* keys repaint this page; its preferences (screen, language) stay its own. If the
+     other tab entered another game (or cleared this one), the page reloads, as entering a game
+     does here: every screen reads the new slot from scratch, never a mix of two. hollow.* is the
+     sister site's and isn't looked at. */
+  let repaint = 0;
+  const activeIn = (v) => S.read({ getItem: () => v }).active;
+  window.addEventListener('storage', (e) => {
+    if (!store || e.storageArea !== store) return;
+    if (e.key != null && (!e.key.startsWith('pharloom.') || e.key === 'pharloom.prefs')) return;
+    if (e.key == null || (e.key === S.SAVES_KEY && activeIn(e.oldValue) !== activeIn(e.newValue))) { location.reload(); return; }
+    clearTimeout(repaint);
+    repaint = setTimeout(render, 50);
+  });
   let synced = false;
+  /* For the live-pause and live-resume events: when this watcher went live (0 until it does,
+     so a page that starts paused never reports a drop), whether it ever has, the state before
+     this one, and which click is asking to resume (empty: the watcher went on by itself). */
+  let liveAt = 0, liveEver = false, liveWas = '', resumeVia = '';
+  const afterBucket = (ms) => { const m = ms / 60000; return m < 5 ? '<5' : m < 15 ? '5-15' : m < 60 ? '15-60' : '60+'; };
+  const resumeAt = () => (liveEver ? 'mid' : 'start');
+  function trackLiveState(s) {
+    const was = liveWas;
+    liveWas = s;
+    if (s === 'live') {
+      // Paused and now live again, whichever way (the notice's button, Import, or the permission coming back).
+      if (was === 'paused') track('live-resume', { result: 'ok', at: resumeAt(), via: resumeVia || 'auto' });
+      liveAt = Date.now(); liveEver = true;
+      return;
+    }
+    if (!liveAt) return;
+    track('live-pause', { state: s, after: afterBucket(Date.now() - liveAt), hidden: document.hidden ? '1' : '0' });
+    liveAt = 0;
+  }
+  // A click asking for the permission again: the one place a refusal is seen (a success shows as paused to live).
+  async function tryResume(via) {
+    if (!live.watcher) return false;
+    resumeVia = via;
+    const ok = await live.watcher.resume();
+    resumeVia = '';
+    if (!ok) track('live-resume', { result: 'no', at: resumeAt(), via });
+    return ok;
+  }
   async function liveStart(given = null) {
-    if (!store || !L.canLive()) return;
+    if (!store) return;
+    if (!L.canLive()) { L.dropHandheld(); return; }
     live.links = await L.links.all();
     live.ready = true;
     const n = activeSlot();
@@ -755,6 +833,7 @@
     if (!rec || !rec.handle) { if (prefs.view === 'saves') render(); return; }
     let stamp = rec.stamp || null;
     Object.assign(live, { n, name: rec.name || rec.handle.name, state: '' });
+    liveAt = 0; liveEver = false; liveWas = ''; resumeVia = '';
     live.watcher = L.watch({
       source: L.fileSource(rec.handle, parseSave),
       since: stamp,
@@ -765,10 +844,10 @@
         await L.links.put(n, { ...rec, stamp });
         if (!changed || activeSlot() !== n) return;
         render();
-        if (changed === 'game') toast((App.gainedLine && App.gainedLine()) || t('liveUpdated'));
+        if (changed === 'game') { if (document.hidden) held = true; else gainedToast(); }
         if (!synced) { synced = true; track('save-sync'); }
       },
-      onState(s) { live.state = s; render(); },
+      onState(s) { live.state = s; trackLiveState(s); render(); },
     });
   }
   // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.
