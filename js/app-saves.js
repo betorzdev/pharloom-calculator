@@ -421,11 +421,12 @@
       const n = Number(node.dataset.value);
       // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
       if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
-      track('import-open');
       Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
       clearing = 0;
       if (prefs.view !== 'saves') App.go('saves'); else render();
+      // After the move: from Your game, App.go sends the `screen` of the saves first, as it happens.
+      track('import-open');
       if (el.saves.getBoundingClientRect().top < 0) el.saves.scrollIntoView({ block: 'start' });
       focusIn('.screen-title');
     },
