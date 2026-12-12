@@ -30,6 +30,9 @@
     sisterHint:     { es: 'Calculadora de Hallownest: tu partida de Hollow Knight, el 112 %, el mapa y los amuletos', en: 'Hallownest Calculator: your Hollow Knight save, the 112%, the map and the Charms' },
     // Sea of Sorrow: its name as the game's text.
     sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
+    sosWith:        { es: 'Con {name}', en: 'With {name}' },   // under the site's title
+    sosWithHint:    { es: 'Abre el Mapa en la Bahía y sus islas', en: 'Opens the Map on the Bay and its islands' },
+    sosHas:         { es: 'La Bahía y sus islas en el Mapa, sus {n} entradas del Diario y el camino al {max}', en: 'The Bay and its islands on the Map, its {n} Journal entries and the road to {max}' },
     sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
                       en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
     sosStaleBook:   { es: 'Tu partida se importó antes de que el Diario de la web tuviera las entradas de {name}. Vuelve a importarla para que cuenten.',

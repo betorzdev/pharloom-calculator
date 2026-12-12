@@ -206,10 +206,13 @@
         <button type="button" class="text-btn mh-link" data-act="share" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
         <a class="text-btn mh-link mh-support" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">${esc(t('support'))}</a>
       </div>
-      <a class="brand" href="${here(hashFor('home'))}" data-act="view" data-value="home" title="${esc(t('goHome'))}">
-        ${CROWN}
-        <p class="title">${esc(t('title'))}</p>
-      </a>
+      <div class="brand">
+        <a class="brand-home" href="${here(hashFor('home'))}" data-act="view" data-value="home" title="${esc(t('goHome'))}">
+          ${CROWN}
+          <p class="title">${esc(t('title'))}</p>
+        </a>
+        <a class="mh-sea" href="${seaPage()}" data-act="sea" title="${esc(t('sosWithHint'))}"><img src="assets/sea-of-sorrow/compass.webp" alt="" width="46" height="46"><span${NT}>${esc(t('sosWith', { name: t('sosName') }))}</span></a>
+      </div>
       ${App.handoffWrap ? App.handoffWrap(App.saveLink ? App.saveLink() : '') : App.saveLink ? App.saveLink() : ''}`;
   }
 
@@ -255,6 +258,9 @@
     aboutLinks = true;
     for (const a of el.about.querySelectorAll('a[data-page]')) a.setAttribute('href', a.getAttribute('href').replace(/\.\/$/, '') + 'index.html');
   }
+  // Sea of Sorrow's page in the language (tools/pages-text.js, `sos`): where its links lead with no
+  // script or in a new tab; pressed, they open the Map here (js/app-map.js, actions.sea).
+  const seaPage = () => (prefs.lang === 'es' ? 'es/' : '') + 'sea-of-sorrow/' + (location.protocol === 'file:' ? 'index.html' : '');
   /* The same page in the other language, when it exists (phase 8 writes each page in both,
      and its hreflang links say where): choosing a language goes there. Without one, or inside
      a frame, the language changes in place. */
@@ -630,6 +636,6 @@
   window.addEventListener('hashchange', onHistory);
 
   Object.assign(App, { t, pick, KEY, PAGE_LANG, PAGE_VIEW, $, el, hoverable, VIEWS, TOOLS, NT, esc, load, save, rebuildNF, pctSpace,
-    prefs, loadPrefs, savePrefs, splitHash, hashFor, here, persist, navNow, applyNav, writeUrl, navTo, track,
+    prefs, loadPrefs, savePrefs, splitHash, hashFor, here, seaPage, persist, navNow, applyNav, writeUrl, navTo, track,
     brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
 })();

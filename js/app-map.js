@@ -1621,8 +1621,8 @@
       if (!!el._away !== away) { el._away = away; el.classList.toggle('is-away', away); }
     }
   }
-  /* Sea of Sorrow's page (tools/pages-text.js, <html data-area="sea">) opens the Map on the Bay and its
-     islands, once: its button, or coming out of the whole window, fits the whole map as on any other. */
+  /* Sea of Sorrow's page (tools/pages-text.js, <html data-area="sea">), the line under the site's title
+     and the front page's band (actions.sea) open the Map on the Bay and its islands, once: its button, or coming out of the whole window, fits the whole map as on any other. */
   let opensOn = document.documentElement.dataset.area || '';
   function firstView(r) {
     const sea = opensOn === 'sea';
@@ -2578,6 +2578,11 @@
       prefs.mapOpen = open; savePrefs(); redraw();
     },
     mapGame() { prefs.mapGame = !prefs.mapGame; savePrefs(); render(); },
+    sea(node) {
+      App.track('sea', { at: node.closest('#masthead') ? 'header' : 'home' });
+      opensOn = 'sea'; vb = null;
+      if (prefs.view === 'map') { applyView(); window.scrollTo({ top: 0 }); } else App.go('map', true);
+    },
     mapZoom(node) { if (vb) zoomAt(node.dataset.value === 'in' ? 1 / 1.4 : 1.4, vb.x + vb.w / 2, vb.y + vb.h / 2); },
     // The large map, a choice (prefs.mapBig), as the sibling's: refitted and brought under the bar.
     mapBig() {
