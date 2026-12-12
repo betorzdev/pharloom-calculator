@@ -24,7 +24,7 @@
   const SS = globalThis.SS;
   const J = SS.journal;
   const App = SS.app;
-  const { t, pick, esc, NT, brackets, screenHead, prefs, savePrefs, render, actions } = App;
+  const { t, pick, esc, NT, brackets, screenHead, sosNote, prefs, savePrefs, render, actions } = App;
 
   const num = (n) => App.NF[0].format(n);
   const portrait = (id) => `assets/icons/journal/${id}.webp`;
@@ -209,7 +209,7 @@
        closes it for good. */
     if (prefs.view !== 'journal') picked = null;
     const current = picked ? list.find((x) => x.e.id === picked) || null : null;
-    sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}
+    sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}${sosNote('journal')}
       ${g ? `<div class="hj-hero">${memento}${hunts(list, g)}</div>` : ''}
       ${tools}
       ${shelf(list, g)}

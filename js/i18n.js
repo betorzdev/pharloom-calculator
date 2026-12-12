@@ -28,6 +28,13 @@
     // Knight's Spanish for Charms, PANE_CHARMS there).
     sister:         { es: 'Hollow Knight', en: 'Hollow Knight' },
     sisterHint:     { es: 'Calculadora de Hallownest: tu partida de Hollow Knight, el 112 %, el mapa y los amuletos', en: 'Hallownest Calculator: your Hollow Knight save, the 112%, the map and the Charms' },
+    // Sea of Sorrow, still being added on the Map and the Journal (js/app.js, sosNote): its name as the game's text.
+    sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
+    sosMap:         { es: '{name}: sus Herramientas, su Blasón y sus deseos aún no están en el Mapa. Los estamos añadiendo.', en: '{name}: its Tools, its Crest and its wishes aren\'t on the Map yet. We\'re adding them.' },
+    sosJournal:     { es: '{name}: sus entradas aún no están en el Diario. Las estamos añadiendo.', en: '{name}: its entries aren\'t in the Journal yet. We\'re adding them.' },
+    sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
+                      en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
+    sosClose:       { es: 'Cerrar', en: 'Close' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },
     docTitle:       { es: 'Tu partida de Silksong: el 100 %, el mapa y las herramientas · Calculadora de Telalejana', en: 'Silksong save tracker, 100% checklist, map and Tools · Pharloom Calculator' },

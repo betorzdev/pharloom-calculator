@@ -57,6 +57,7 @@ the work up reads it first, then the step it's on.
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
+| 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2971,3 +2972,28 @@ The islands' open-air rooms are drawn filled, fading at their edges: that is the
 (their full sprites are the open air around the island, with the same material, renderer and tint
 rules as every other room).
 
+## Step 1h · Sea of Sorrow being added
+
+12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)
+before its islands and its Journal entries: Albert asked for something that says the DLC's part is
+being added, in a notice box with a × and the expansion's medallion (step 1e's art).
+`129-sos-in-progress-variants.html` drew: 1 · where, **A** only on the screens that lack something
+(the Map, the Journal), each saying what, B the same line on every screen; 2 · the look, **A** the
+information notice (`.banner.is-hint`, the live link's) with the medallion and a × that closes it
+for good in this browser, B the medallion and a line under the title, C the box alone. The text,
+asked without a page, **A** what's missing, with no date: «Mar del Pesar: sus islas y lo que hay en
+ellas aún no están en el Mapa. Las estamos añadiendo.» (the Journal's, «sus entradas aún no están en
+el Diario»). Albert's choice: 1A, 2A, text A.
+With the islands on the Map (step 6d), its text names what's left: «sus Herramientas, su Blasón y sus
+deseos aún no están en el Mapa. Los estamos añadiendo.»
+
+Built: `js/app.js` `sosNote(view)` under the Map's and the Journal's title, `SOS_NOTE.on` to drop it
+once phase 2 is in; the × stores `pharloom.sosNote`, removes both and sends `sos-close` with `view`.
+The name is the game's (`UI_MENU_EXTRA_SOS`).
+
+**A save kept before it** (same day): the published site read 1.1 saves without the expansion's
+Tools and Crest, and keeps no file to read them again, so such a profile showed 100% where the game
+says 106%. `130-reimport-variants.html` drew where to ask for the import again: **A** the notice
+above every screen, the live link's (`.banner.is-hint`, its button importing into that profile), B
+only on Your game under its title. Albert's choice: A. Only a profile with no `seafarerUp` (written by
+every import since) whose game figure is above the site's gets it.

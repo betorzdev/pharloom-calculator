@@ -71,6 +71,18 @@ test("a game goes into a slot's four keys and comes back whole; a damaged key fa
   assert.deepEqual(F.gameOf(null).journal, {});
 });
 
+test('every import writes seafarerUp, the mark of a slot read since the site knew Sea of Sorrow', () => {
+  // js/app-saves.js staleSos: a slot without it was kept before (12-Dec-2026), and a 1.1 save in it lacks the DLC's Tools and Crest.
+  for (const up of [true, false]) {
+    const snap = F.toSnapshot({ ...BASE, upgradedSeafarerCrest: up }, null, 1700000000000);
+    assert.equal(JSON.parse(snap['pharloom.progress']).seafarerUp, up);
+  }
+  const old = F.toSnapshot({ ...BASE }, null, 1700000000000);
+  const p = JSON.parse(old['pharloom.progress']);
+  delete p.seafarerUp;
+  assert.equal(F.gameOf({ ...old, 'pharloom.progress': JSON.stringify(p) }).seafarerUp, false, 'read as false all the same');
+});
+
 test('what posts Final Audience: the Second Sentinel woken and met, Songclave\'s level, the Cogheart Pieces held', () => {
   // GameManager.TimePasses (js/app-progress.js OPENS): read so the Tasks tab can say what's missing.
   const pd = { ...BASE, wokeSongChevalier: true, songChevalierEncounters: 1, songChevalierQuestReady: false, enclaveLevel: 2,
