@@ -58,7 +58,7 @@
   const M = SS.map, R = SS.rooms, CO = SS.collectibles, D = SS.data, SP = SS.spots, J = SS.journal, QU = SS.quests, HW = SS.how;
   const PE = SS.people || { PEOPLE: [], TRADE: [] };
   const App = SS.app;
-  const { t, pick, esc, NT, brackets, screenHead, prefs, savePrefs, render, actions } = App;
+  const { t, pick, esc, NT, brackets, screenHead, sosNote, prefs, savePrefs, render, actions } = App;
 
   const num = (n) => App.NF[0].format(n);
   const FOE = new Map(SS.enemies.FOES.map((f) => [f.id, f]));
@@ -1319,7 +1319,7 @@
         <button type="button" class="mp-full" data-act="mapFull" aria-pressed="${full}" aria-label="${esc(t('mapFullScreen'))}" title="${fsTitle}">${full ? FULL_OUT : FULL_IN}</button></div>`;
     const search = focusSet ? focusBar() : `<div class="mp-find"><label class="search">${App.lens}<input type="search" data-change="mapFind" placeholder="${esc(t(matchMedia('(max-width: 599px)').matches ? 'mapFindShort' : 'mapFind'))}" aria-label="${esc(t('mapFind'))}" autocomplete="off"></label>
         <ul class="mp-found" hidden></ul></div>`;
-    sec.innerHTML = `<div class="mp${big ? ' is-big' : ''}${full ? ' is-full' : ''}">${brackets}${screenHead(esc(t('navMap')))}
+    sec.innerHTML = `<div class="mp${big ? ' is-big' : ''}${full ? ' is-full' : ''}">${brackets}${screenHead(esc(t('navMap')))}${sosNote('map')}
       <div class="mp-stage">
         <div class="mp-view">
           <canvas class="mp-canvas" aria-hidden="true"></canvas>
