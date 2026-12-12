@@ -312,6 +312,9 @@ with a build opens it in Free mode; if you were in a save, the page goes to Free
 
 ### Journal
 
+While Sea of Sorrow's entries aren't in yet, a notice under the title says so, with the expansion's
+medallion; its × closes it for good in this browser, on the Map too (`pharloom.sosNote`).
+
 The Hunter's Journal. On top, the count for Nuu's Hunter's Memento as a ring (230 required, 231
 in Steel Soul; the bright arc is what's complete, the dim one what you've seen), and beside it the
 four entries you're missing closest to your bench, with how many kills to
@@ -461,6 +464,9 @@ full, as leaving a bench, and no Bind): "7 × Cogfly" against Lace, "12 × Strai
 and 8 × Silkspear" against something bigger.
 
 ### Map
+
+While Sea of Sorrow's islands aren't on it yet, a notice under the title says so, with the
+expansion's medallion; its × closes it for good in this browser, on the Journal too (`pharloom.sosNote`).
 
 The map fills the screen. Drag it to move it; the wheel, a pinch or a double click zoom where you
 point, + and − at the middle, and ⤢ opens it large, the window's whole width (⤡ back). Close up
@@ -1338,7 +1344,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `sos-close` with `view` (`map` or `journal`: where Sea of Sorrow's notice was closed), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the

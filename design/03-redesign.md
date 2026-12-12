@@ -56,6 +56,7 @@ the work up reads it first, then the step it's on.
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov), gone 12 Dec (its place went to the donation's ask, step 1d) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
+| 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2925,3 +2926,20 @@ data (Tools from js/collectibles.js COUNTED, 56; the Crests 7 and the evolution)
 107 %», the ring to 107, the bar without the Tools' half notch (56 of 107 is no half), and the Crests'
 row with «Navegante, evolución 2» (its art, Seafarer_v2's). All 93 of Albert's saves match the
 game's figure (npm run check-pack), the six of 1.1.33339 at 100 to 106.
+
+## Step 1h · Sea of Sorrow being added
+
+12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)
+before its islands and its Journal entries: Albert asked for something that says the DLC's part is
+being added, in a notice box with a × and the expansion's medallion (step 1e's art).
+`129-sos-in-progress-variants.html` drew: 1 · where, **A** only on the screens that lack something
+(the Map, the Journal), each saying what, B the same line on every screen; 2 · the look, **A** the
+information notice (`.banner.is-hint`, the live link's) with the medallion and a × that closes it
+for good in this browser, B the medallion and a line under the title, C the box alone. The text,
+asked without a page, **A** what's missing, with no date: «Mar del Pesar: sus islas y lo que hay en
+ellas aún no están en el Mapa. Las estamos añadiendo.» (the Journal's, «sus entradas aún no están en
+el Diario»). Albert's choice: 1A, 2A, text A.
+
+Built: `js/app.js` `sosNote(view)` under the Map's and the Journal's title, `SOS_NOTE.on` to drop it
+once phase 2 is in; the × stores `pharloom.sosNote`, removes both and sends `sos-close` with `view`.
+The name is the game's (`UI_MENU_EXTRA_SOS`).

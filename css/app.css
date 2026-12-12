@@ -315,6 +315,14 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .banner.is-run { --lv: var(--cond); }
 .banner.is-hint { --lv: var(--ink-strong); }
 #banner:not(:empty) { display: flex; flex-direction: column; gap: var(--sp-2); }
+/* Sea of Sorrow, still being added (js/app.js, sosNote; design/03-redesign.md, step 1h): the
+   information notice under the Map's and the Journal's title, with the expansion's medallion and a ×. */
+.sos-note { flex-wrap: nowrap; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.sos-note .banner-text { flex: 1 1 auto; }
+.sos-note-m {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--filigree) 55%, transparent), 0 0 var(--sp-4) color-mix(in oklab, var(--spotlight) 22%, transparent);
+}
 /* Empty (App.emptyHtml): centred under a short rule with its diamond, in the secondary ink, with
    the action that solves it when there is one. */
 .empty {

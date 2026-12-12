@@ -22,7 +22,7 @@
   const pick = (v) => I.pick(v);
 
   // Every key starts with pharloom.: the Hollow Knight site shares this origin (CLAUDE.md).
-  const KEY = { prefs: 'pharloom.prefs' };
+  const KEY = { prefs: 'pharloom.prefs', sosNote: 'pharloom.sosNote' };
   /* The page's own language: es/index.html will be the Spanish copy, with its own address so
      that search engines index the Spanish too. Read before setLang() rewrites <html lang>. */
   const PAGE_LANG = document.documentElement.lang === 'es' ? 'es' : 'en';
@@ -549,6 +549,19 @@
     }, hold);
   }
 
+  /* Sea of Sorrow, still being added (design/03-redesign.md, step 1h): on the screens that still
+     lack it, the Map and the Journal, a notice with its medallion saying what's missing, and a ×
+     that closes it for good in this browser (pharloom.sosNote). SOS_NOTE.on goes false, and the
+     notice with it, once the DLC's islands and entries are in. */
+  const SOS_NOTE = { on: true, key: KEY.sosNote, text: { map: 'sosMap', journal: 'sosJournal' } };
+  const sosNote = (v) => {
+    if (!SOS_NOTE.on || !SOS_NOTE.text[v] || load(SOS_NOTE.key)) return '';
+    const name = `<b${NT}>${esc(t('sosName'))}</b>`;
+    return `<div class="banner is-hint sos-note"><img class="sos-note-m" src="assets/sea-of-sorrow/medal.webp" alt="" width="96" height="96">
+      <span class="banner-text">${t(SOS_NOTE.text[v], { name })}</span>
+      <button type="button" class="icon-btn" data-act="sosClose" aria-label="${esc(t('sosClose'))}" title="${esc(t('sosClose'))}">${cross}</button></div>`;
+  };
+
   /* ── Actions ─────────────────────────────────────────────────────────── */
   /* What each data-act does. Here, the header's and the bar's; each screen's script adds its
      own with Object.assign(actions, …). */
@@ -579,6 +592,14 @@
     view(node) { go(node.dataset.value, !node.closest('#nav, .masthead')); },
     // The About block's button (tools/pages.js): up to the screen it's about.
     aboutUp() { const m = document.querySelector('.screens'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    sosClose() {
+      save(SOS_NOTE.key, '1');
+      track('sos-close', { view: prefs.view });
+      for (const n of document.querySelectorAll('.sos-note')) n.remove();
+      // The focus was on the ×, now gone: the screen's title takes it.
+      const h = screenOf(prefs.view).querySelector('.screen-title');
+      if (h) h.focus({ preventScroll: true });
+    },
     aboutFold() { aboutOpen = true; renderAbout(); const h = el.about.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } },
   };
   // The language's list is a dropdown: a tap anywhere else closes it (and still does what it was for).
@@ -630,5 +651,5 @@
 
   Object.assign(App, { t, pick, KEY, PAGE_LANG, PAGE_VIEW, $, el, hoverable, VIEWS, TOOLS, NT, esc, load, save, rebuildNF, pctSpace,
     prefs, loadPrefs, savePrefs, splitHash, hashFor, here, persist, navNow, applyNav, writeUrl, navTo, track,
-    brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
+    brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, sosNote, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
 })();
