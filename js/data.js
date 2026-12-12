@@ -22,7 +22,8 @@
      attacks      a Crest's slashes when they aren't one hit at 1x the Needle (the Architect's
                   drills, the Witch's whip): { slash, down, run }, each hits [×Needle, times],
                   charged (held) and onHit (only when it lands); read from the Crest's page.
-     MODIFIERS    add = into (1 + Σ), mul = after it; to = 'needle' or 'skill'.
+     MODIFIERS    add = into (1 + Σ), mul = after it; to = 'needle' or 'skill'; strike: only a
+                  Needle Strike's.
      ITEMS        art: the folder of its picture when not items/; max: how many can be held or had;
                   had / of: how a save says it was had, one check or one per piece (js/savefile.js). */
 (() => {
@@ -191,12 +192,14 @@
         key: 'CREST_SEAFARER_DESC',
       },
       slots: { skill: 1, red: [1, 1], blue: [1, 1], yellow: [1, 1] },
+      strike: { hits: [[[3, 6]], [[5, 6]], [[7, 6]], [[9, 6]], [[12, 6]]], minHits: 5 },
       expansion: true,
       evolved: {
         es: 'Ensartas a los enemigos y continúas con tajos desgarradores. Enlaza para potenciar los desgarramientos temporalmente.',
         en: 'Skewer enemies and follow up with rending cuts. Bind to temporarily empower rends.',
         key: 'CREST_SEAFARER_V2_DESC',
       },
+      rend: { hits: [[1, 1]], charged: [[1, 1], [0.333, 3]] },
     },
   ];
 
@@ -377,7 +380,18 @@
         key: 'BAY_TOOL_SALTPILO_DESC',
       },
       expansion: true,
-      refill: null,
+      refill: { shards: 8 },
+      ammo: [5, 6, 7, 8, 10],
+      attacks: [
+        { scale: 'kit', hits: [[[6, 1]], [[10, 1]], [[13, 1]], [[17, 1]], [[20, 1]]] },
+        {
+          id: 'cloud',
+          name: { es: 'nube', en: 'cloud' },
+          scale: 'kit',
+          bonus: true,
+          hits: [[[2, 5]], [[3, 5]], [[4, 5]], [[6, 5]], [[7, 5]]],
+        },
+      ],
     },
     {
       id: 'conchcutter',
@@ -664,6 +678,7 @@
       expansion: true,
       ammo: null,
       refill: null,
+      attacks: [{ scale: 'kit', hits: [[[2, 1]], [[2, 1]], [[2, 1]], [[3, 1]], [[3, 1]]] }],
     },
     {
       id: 'druids-eye',
@@ -939,6 +954,7 @@
         key: 'SALT_SATCHEL_DESC',
       },
       expansion: true,
+      attacks: [{ scale: 'kit', bonus: true, hits: [[[1, 1]], [[2, 1]], [[2, 1]], [[3, 1]], [[3, 1]]] }],
     },
     {
       id: 'wispfire-lantern',
@@ -1388,6 +1404,7 @@
     { to: 'needle', add: 0.25, id: 'beast-fury', crest: 'beast' },
     { to: 'needle', add: 0.5, id: 'flintslate', tool: 'flintslate' },
     { to: 'needle', add: 0.25, id: 'barbed-bracelet', tool: 'barbed-bracelet' },
+    { to: 'needle', add: 0.2, id: 'salt-satchel', tool: 'salt-satchel', strike: true },
     { to: 'skill', add: 0.4, id: 'shaman', crest: 'shaman' },
     { to: 'skill', add: 0.25, id: 'volt-filament', tool: 'volt-filament' },
   ];
@@ -1913,6 +1930,60 @@
         key: 'INV_DESC_CRAW_SUMMONS',
       },
       had: ['any', ['held', 'Craw Summons'], ['flag', 'OpenedCrowSummonsDoor']],
+    },
+    {
+      id: 'researchers-key',
+      key: 'INV_NAME_BAY_LAB_KEY',
+      name: { es: 'Llave de investigador', en: 'Researcher\'s Key', key: 'INV_NAME_BAY_LAB_KEY' },
+      desc: {
+        es: 'Llave de hierro lastrada. Abre la trampilla del laboratorio inferior de Gamorga.',
+        en: 'Weighted iron key. Opens the trapdoor to Gamorga\'s lower laboratory.',
+        key: 'INV_DESC_BAY_LAB_KEY',
+      },
+      had: ['any', ['held', 'Bay Island Lab Key'], ['bool', 'Bay_Island_Lab', 'Collectable Item Pickup']],
+    },
+    {
+      id: 'brig-key',
+      key: 'INV_NAME_FORT_CELL_KEY',
+      name: { es: 'Llave del calabozo', en: 'Brig Key', key: 'INV_NAME_FORT_CELL_KEY' },
+      desc: {
+        es: 'Llave de hierro oxidada que abre el calabozo de la fortaleza de los saqueadores.',
+        en: 'Rusted iron key that unlocks the brig in the Scourer\'s Fort.',
+        key: 'INV_DESC_FORT_CELL_KEY',
+      },
+      had: ['any', ['held', 'Fort Cell Key'], ['flag', 'collectedFortCellKey']],
+    },
+    {
+      id: 'bedchamber-key',
+      key: 'INV_NAME_MANSION_BEDROOM_KEY',
+      name: { es: 'Llave de alcoba', en: 'Bedchamber Key', key: 'INV_NAME_MANSION_BEDROOM_KEY' },
+      desc: {
+        es: 'Llave antigua de cuidada factura. Abre la alcoba principal de la Mansión Rompesal.',
+        en: 'Fine old key of intricate make. Unlocks the master bedchamber in Saltbreak Manor.',
+        key: 'INV_DESC_MANSION_BEDROOM_KEY',
+      },
+      had: ['any', ['held', 'Mansion Bedroom Key'], ['flag', 'BayMansionAttendantGaveKey']],
+    },
+    {
+      id: 'pearl-cluster',
+      key: 'INV_NAME_COIN_SET_PEARL',
+      name: { es: 'Racimo de perlas', en: 'Pearl Cluster', key: 'INV_NAME_COIN_SET_PEARL' },
+      desc: {
+        es: 'Montículo de perlas encostradas procedente de la boca de una almeja antigua. Se puede romper en rosarios individuales para comerciar.',
+        en: 'Crusted pearl mound from the mouth of an ancient clam. Can be broken into individual rosaries and used to trade.',
+        key: 'INV_DESC_COIN_SET_PEARL',
+      },
+    },
+    {
+      id: 'reelers-memento',
+      key: 'INV_NAME_MEMENTO_REELBUG',
+      name: { es: 'Recuerdo de faenante', en: 'Reeler\'s Memento', key: 'INV_NAME_MEMENTO_REELBUG' },
+      desc: {
+        es: 'Emblema de hierro con gancho que honra a una faenante de gran renombre.',
+        en: 'Hooked iron emblem celebrating a reeler of great renown.',
+        key: 'INV_DESC_MEMENTO_REELBUG',
+      },
+      art: 'extras',
     },
   ];
 

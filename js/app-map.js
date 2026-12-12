@@ -103,7 +103,8 @@
   const pieceIcon = (k, p) => `assets/icons/${p && HEART_ICON[p[2][1]] ? 'pieces/' + HEART_ICON[p[2][1]] : PIECE_ICON[k] || 'items/' + k}.webp`;
   const RELICS = ['bone-scroll', 'weaver-effigy', 'choral-commandment', 'rune-harp', 'psalm-cylinder', 'arcane-egg'];
   const MEMENTO_ICON = { 'Grey Memento': 'grey-memento', 'Memento Garmond': 'heros-memento', 'Memento Surface': 'surface-memento',
-    'Hunter Memento': 'hunters-memento', 'Crowman Memento': 'craw-memento', 'Sprintmaster Memento': 'sprintmaster-memento', 'Memento Seth': 'guardians-memento' };
+    'Hunter Memento': 'hunters-memento', 'Crowman Memento': 'craw-memento', 'Sprintmaster Memento': 'sprintmaster-memento', 'Memento Seth': 'guardians-memento',
+    'Reelbug Memento': 'reelers-memento' };
   const SPAWN_ICON = { NAME_RHINO: 'rhinogrund', NAME_ROSARY_PILGRIM: 'covetous-pilgrim', NAME_SHELL_FOSSIL_MIMIC: 'shardillard', NAME_BLACK_THREAD_CORE: 'void-mass' };
 
   /* Each layer: its id, its name and its picture in the selector under the map, the game's own
@@ -537,6 +538,7 @@
      it, the challenge that awards it, the speed run, the way through the chapel. */
   const howExtra = (h) => (h.kind === 'boss' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
     : h.kind === 'challenge' ? t('howChallenge', { npc: pick(h.who) }) : h.kind === 'speed' ? t('mapSpeedPrize')
+      : h.kind === 'reelbugs' ? t('mapReelPrize', { npc: pick(h.who), n: num(h.n) })
       : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) }) : '');
   // Nothing left to do with a mark: had, or taken away.
   const closed = (m, g) => !!g && (m.got || !!m.lost);

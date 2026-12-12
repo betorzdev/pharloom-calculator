@@ -399,3 +399,21 @@ test("Free mode's older builds move in silently: the Crest worn's, its Vesticres
   assert.deepEqual(E.seat({ crest: 'witch', vest: { yellow: true, blue: true }, tools: ['compass', 'straight-pin', 'claw-mirror', 'druids-eye', 'multibinder', 'barbed-bracelet'] }),
     { own: ['straight-pin', 'claw-mirror', 'druids-eye', 'multibinder'], vest: { yellow: 'compass', blue: null } });
 });
+
+test("the Seafarer and the Salt Satchel: the game's own figures (tools/gen-data.js GAME_FIGURES, REND)", () => {
+  const c = (o) => E.compute(E.normalize({ crest: 'seafarer', needle: 4, kit: 4, pouch: 4, ...o }));
+  const plain = c({});
+  // Six hits of 12, the rend one slash and, charged, three lag hits of a third more.
+  assert.deepEqual([plain.strike.each, plain.strike.minHits], [[12, 12, 12, 12, 12, 12], 5]);
+  assert.deepEqual([plain.needle.rend.total, plain.needle.rend.charged], [21, 42]);
+  // The Satchel: +0.2 in the same sum, on the Needle Strike only (12 x 1.2 = 14.4; with Flintslate on, x 1.7 = 20.4).
+  const salt = c({ tools: ['salt-satchel'] });
+  assert.equal(salt.strike.each[0], 14);
+  assert.equal(salt.needle.attacks[0].total, plain.needle.attacks[0].total);
+  assert.equal(c({ tools: ['salt-satchel', 'flintslate'], flint: true }).strike.each[0], 20);
+  // Her Bind: three of one mask, 0.67 s each; four with the Multibinder; the Injector Band on the 0.5 s.
+  assert.deepEqual(plain.health.bind, { heals: 3, parts: [1, 1, 1], seconds: 2.01 });
+  assert.deepEqual(c({ tools: ['multibinder'] }).health.bind, { heals: 4, parts: [1, 1, 1, 1], seconds: 2.68 });
+  assert.equal(c({ tools: ['injector-band'] }).health.bind.seconds, 1.41);
+  assert.deepEqual(c({ crest: 'hunter', tools: ['multibinder'] }).health.bind, { heals: 4, parts: [2, 2], seconds: 1.94 });
+});

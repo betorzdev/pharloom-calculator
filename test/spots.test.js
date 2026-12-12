@@ -10,6 +10,7 @@ require('../js/map.js');
 require('../js/graph.js');
 const CO = require('../js/collectibles.js');
 const SP = require('../js/spots.js');
+const HW = require('../js/how.js');
 const R = require('../js/rooms.js');
 const Q = require('../js/quests.js');
 const F = require('../js/savefile.js');
@@ -19,10 +20,10 @@ const onMap = (scene) => !!(scene && R.roomOf(scene));
 
 test('every piece, Tool, Crest, Silk Skill, ability and the Everbloom has a room on the map', () => {
   CO.PIECES.forEach((p, i) => assert.ok(onMap(SP.AT.pieces[i]), `piece ${i} (${p[0]}) has no room`));
-  // Sea of Sorrow's Tools and Crest get their room with the site's Bay (design/00-study.md §9).
-  const sea = (list, id) => !!((SS.data[list] || []).find((x) => x.id === id) || {}).expansion;
-  for (const ids of CO.COUNTED) if (!sea('TOOLS', ids[0])) assert.ok(onMap(SP.AT.tools[ids[0]]), `Tool ${ids[0]} has no room`);
-  for (const cat of ['crests', 'skills', 'arts']) for (const id of Object.keys(CO.WHERE[cat])) if (!(cat === 'crests' && sea('CRESTS', id))) assert.ok(onMap(SP.AT[cat][id]), `${cat} ${id} has no room`);
+  // Two of Sea of Sorrow's Tools wait for their source (tools/gen-how.js PENDING: a wish, Squill's shop).
+  const pending = (id) => ['salt-satchel', 'trextant'].includes(id) && !HW.HOW.tools[id].length;
+  for (const ids of CO.COUNTED) if (!pending(ids[0])) assert.ok(onMap(SP.AT.tools[ids[0]]), `Tool ${ids[0]} has no room`);
+  for (const cat of ['crests', 'skills', 'arts']) for (const id of Object.keys(CO.WHERE[cat])) assert.ok(onMap(SP.AT[cat][id]), `${cat} ${id} has no room`);
   assert.ok(onMap(SP.AT.everbloom));
 });
 
@@ -97,9 +98,17 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   // After them, only the maps and what came after them, the ways kept in playerData (a flag each) and,
   // the doors a key opens no mark had (kb/data/game/gating.json receptacles: Ward_01's) and, last of
   // all, what the completionist's list lacks of the game's own: Dock_01's two rosary strings, Bay_Fort_04's and Under_20's Silkeaters.
-  const tail = SP.EXTRAS.length - SP.EXTRAS.slice().reverse().findIndex((x) => !['rosary-cache', 'silkeater'].includes(x[0]));
+  // And after those, Sea of Sorrow's ten (tools/gen-spots.js SEA_EXTRAS).
+  const end = SP.EXTRAS.length - 10;
+  assert.deepEqual(SP.EXTRAS.slice(end).map((x) => [x[0], x[2][x[2].length - 1], x[3]].join(' ')), [
+    'bone-scroll Bone Record Bay Fort Bay_Fort_07', 'psalm-cylinder Psalm Cylinder Bay Kelp Caves Bay_Cave_07',
+    'choral-commandment Seal Chit Bay Mansion Basement Bay_Mansion_Basement', 'key Collectable Item Pickup Bay_Island_Lab',
+    'key collectedFortCellKey Bay_Island_Test', 'key BayMansionAttendantGaveKey Bay_Mansion_Interior', 'keyitem hasLavaLure Bay_Mansion_Interior',
+    'keyitem HasLocketLure Bay_Mansion_Interior_top', 'memento Reelbug Memento Bay_Mansion_Interior', 'rosaries Collectable Item Pickup Bay_Cave_05']);
+  for (let i = end; i < SP.EXTRAS.length; i++) assert.ok(SP.XY['extra:' + i], `extra:${i} at its own point`);
+  const tail = end - SP.EXTRAS.slice(0, end).reverse().findIndex((x) => !['rosary-cache', 'silkeater'].includes(x[0]));
   const ids = (c) => (c[0] === 'any' ? ids(c[1]) : c[1] + ' ' + c[2]);
-  assert.deepEqual(SP.EXTRAS.slice(tail).map((x) => x[0] + ' ' + ids(x[2])),
+  assert.deepEqual(SP.EXTRAS.slice(tail, end).map((x) => x[0] + ' ' + ids(x[2])),
     ['rosary-cache Dock_01 rosary_string_medium', 'rosary-cache Dock_01 rosary_string_small_half', 'silkeater Bay_Fort_04 Silk Grub Large Cocoon',
       'silkeater Under_20 Silk Grub Large Cocoon']);
   const last = tail - SP.EXTRAS.slice(0, tail).reverse().findIndex((x) => !(x[0] === 'lock'));

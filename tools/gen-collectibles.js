@@ -298,12 +298,29 @@ for (const [k, fix] of Object.entries(WHERE_AREA)) {
     w[1] = area;
   }
 }
-/* Sea of Sorrow's Tools have no Act or area yet: the completionist doesn't list them, and where
-   the game hands each over is the Map's work (its pickups and shops, for the expansion's areas). */
-const expansionTool = new Set(D.TOOLS.filter((t) => t.expansion).map((t) => t.id));
-for (const [k, want] of [['tools', Object.keys(TOOLS).filter((id) => !expansionTool.has(id)).length], ['crests', 6], ['skills', 6], ['arts', 9]]) {
+/* Sea of Sorrow's, which the completionist doesn't list: where the game hands each over (read in its
+   scenes, 12-Dec-2026; the way and the room are tools/gen-how.js HAND's and tools/gen-spots.js
+   HAND's). The Act is the Bay's, 2, as every mark of it (tools/gen-spots.js): none of them waits for
+   Act 3 (no blackThreadWorld test on its giver, its pickup or its wish). Should the completionist
+   list one, the run stops: its own goes first.
+     saltpillo      lies in Bay_Fort_11        linecaster   Saltservant Scratch's, Bay_Mansion_Interior
+     deep-pearl     Plasmidia's, Bay_Cave_10   salt-satchel the wish of Pharloom Bay's Wishwall (Bay_01)
+     trextant       Squill sells it, Bay_Shop  seafarer     the shrine of Bay_Fort_08 */
+const WHERE_SEA = {
+  tools: { saltpillo: [2, 'BAY_LOCATION_FORT'], linecaster: [2, 'BAY_LOCATION_MANSION'], 'deep-pearl': [2, 'BAY_DEEPCAVE'],
+    'salt-satchel': [2, 'PHARLOOM_BAY'], trextant: [2, 'PHARLOOM_BAY'] },
+  crests: { seafarer: [2, 'BAY_LOCATION_FORT'] },
+};
+for (const [k, fix] of Object.entries(WHERE_SEA)) {
+  for (const [id, at] of Object.entries(fix)) {
+    if (WHERE[k][id]) fail(`WHERE_SEA: the completionist lists ${k} ${id} now (${WHERE[k][id].join(', ')}): the fix goes`);
+    if (!D[k.toUpperCase()].some((x) => x.id === id && x.expansion)) fail(`WHERE_SEA: ${k} ${id} isn't the expansion's`);
+    WHERE[k][id] = at;
+  }
+}
+for (const [k, want] of [['tools', Object.keys(TOOLS).length], ['crests', 7], ['skills', 6], ['arts', 9]]) {
   const got = Object.keys(WHERE[k]).length;
-  if (got < want) fail(`WHERE.${k}: ${got} of ${want} (${(k === 'tools' ? Object.keys(TOOLS) : []).filter((id) => !WHERE.tools[id] && !expansionTool.has(id)).join(', ')})`);
+  if (got < want) fail(`WHERE.${k}: ${got} of ${want} (${(k === 'tools' ? Object.keys(TOOLS) : []).filter((id) => !WHERE.tools[id]).join(', ')})`);
 }
 const n = (k) => PIECES.filter((p) => p[0] === k).length;
 // The wiki's counts (design/00-study.md §3.5).
@@ -339,6 +356,7 @@ const PURSE_SRC = [
   ['frayed-rosary-string', 'Rosary_Set_Frayed', 'Frayed Rosary String'], ['rosary-string', 'Rosary_Set_Small', 'Rosary String'],
   ['rosary-necklace', 'Rosary_Set_Medium', 'Rosary Necklace'], ['heavy-rosary-necklace', 'Rosary_Set_Large', 'Heavy Rosary Necklace'],
   ['pale-rosary-necklace', 'Rosary_Set_Huge_White', 'Pale Rosary Necklace'],
+  ['pearl-cluster', 'Rosary_Set_Huge_Pearl', 'Pearl Cluster'],   // Sea of Sorrow's
 ];
 const WL = require('./wiki.js');
 const assets = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kb', 'data', 'game', 'pickups.json'), 'utf8')).items;

@@ -151,6 +151,13 @@ For Crests whose [[Needle Strike|Needle Strikes]] deal more than one hit, the to
 | 10 (50)
 | 13 (65)
 |-
+! style="text-align: left;" |{{SS CP Icon Mini|Sea of Sorrow}} [[Seafarer Crest|Seafarer]] (5-6 hits)
+|3 (15-18)
+|5 (25-30)
+|7 (35-42)
+|9 (45-54)
+|12 (60-72)
+|-
 ! style="text-align:left" | [[Shaman Crest|Shaman]]
 | 12
 | 21
