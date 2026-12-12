@@ -112,3 +112,26 @@ test('a page per boss, in each language: it opens Combat on that boss, and the c
     assert.ok(!/[áéíóúñ¿¡«»]/i.test(x.en.replace(/Hunter's Journal says: "[^"]*"/, '')), `${b.id}: ${x.en}`);
   }
 });
+
+/* The expansion's page says figures and names in prose: each is the site's own data. */
+test("Sea of Sorrow's page says what the data says", () => {
+  for (const f of ['data', 'enemies', 'collectibles', 'journal', 'completion', 'shop', 'map', 'rooms', 'spots']) require(`../js/${f}.js`);
+  const { data, collectibles: C, journal, completion, shop, spots } = globalThis.SS;
+  const page = PAGES.find((p) => p.id === 'sos');
+  for (const lang of P.LANGS) {
+    const body = page.body.map((x) => x[lang]).join(' '), faq = page.faq.map((f) => f.a[lang]);
+    const [start, islands, maps, bosses, counts] = faq;
+    const has = (text, name) => assert.ok(text.toLowerCase().includes(name[lang].toLowerCase()), `${lang}: ${name[lang]}`);
+    for (const t of data.TOOLS.filter((x) => x.expansion)) has(body, t.name);
+    has(body, data.CRESTS.find((c) => c.id === 'seafarer').name);
+    for (const [id, name] of Object.entries(C.AREAS)) if (/^BAY_LOCATION|^BAY_DEEPCAVE$|^AREA_PIRATE_FLAGSHIP$|^PHARLOOM_BAY$/.test(id)) has(body, name);
+    assert.ok(body.includes(`${journal.BOOK.filter((e) => e.expansion).length} `), `${lang}: the Journal's entries`);
+    // The Boatbug's fares, each beside its island (but the raft's, no island of the map).
+    for (const b of shop.BOAT) if (C.AREAS[b.name]) assert.ok(islands.toLowerCase().includes(`${C.AREAS[b.name][lang].toLowerCase()} (${b.price})`), `${lang}: ${b.name} (${b.price})`);
+    for (const x of shop.SHOP) if (x.vendor === 'squill' && /Map$/.test(x.item)) assert.ok(maps.includes(`(${x.price}`), `${lang}: ${x.item}`);
+    const foes = spots.BOSSES.filter((b) => /^bay_/i.test(b[1]));
+    assert.strictEqual(foes.length, 5);
+    assert.ok(start && bosses && counts.includes(String(completion.MAX)), lang);
+  }
+  for (const lang of P.LANGS) assert.match(read(P.file(page, lang)), /<html lang="(en|es)" data-view="map" data-area="sea">/);
+});

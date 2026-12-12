@@ -161,8 +161,8 @@ function build(html, page, lang) {
   const depth = rel(page, lang).split('/').length - 1;
   const other = lang === 'en' ? 'es' : 'en';
   const swaps = [
-    [/<html lang="[a-z]+"( data-view="[a-z]+")?( data-foe="[a-z0-9-]+")?>/,
-      `<html lang="${lang}"${page.view ? ` data-view="${page.view}"` : ''}${page.foe ? ` data-foe="${page.foe}"` : ''}>`],
+    [/<html lang="[a-z]+"( data-view="[a-z]+")?( data-foe="[a-z0-9-]+")?( data-area="[a-z]+")?>/,
+      `<html lang="${lang}"${page.view ? ` data-view="${page.view}"` : ''}${page.foe ? ` data-foe="${page.foe}"` : ''}${page.area ? ` data-area="${page.area}"` : ''}>`],
     [/(<meta charset="utf-8">\n)(<base href="[^"]*">\n)?/, (m, meta) => meta + (depth ? `<base href="${'../'.repeat(depth)}">\n` : '')],
     [/<title>[^<]*<\/title>/, `<title>${attr(fullTitle(page, lang))}</title>`],
     [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${attr(page.description[lang])}">`],

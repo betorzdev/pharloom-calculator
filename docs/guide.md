@@ -1273,8 +1273,11 @@ the Silk Hearts).
 ### Pages
 
 The site is one page, and each search it answers has an address of its own, in each language:
-the save analyzer, the 100% checklist, the map, the Hunter's Journal, the Tools and Crests
-calculator (`save-analyzer/`, `es/analizador-partida/`…). Each is the
+the save analyzer, the 100% checklist, the map, Sea of Sorrow, the Hunter's Journal, the Tools and
+Crests calculator (`save-analyzer/`, `es/analizador-partida/`…). Sea of Sorrow's (`sea-of-sorrow/`)
+opens the Map on Pharloom Bay and its islands (`<html data-area="sea">`) and answers how to start it,
+how to reach each island, its maps, its bosses and what it counts; its Spanish page says both «Mar del
+Pesar» and the English name, the one people search for. Each is the
 whole site opened on its screen, with its own title, description and a short text with
 questions, and `sitemap.xml` lists them. `npm run pages` writes them from `index.html` and
 `tools/pages-text.js`, with `robots.txt` and `CNAME` (the site lives at `pharloomcalculator.com`:
