@@ -318,6 +318,9 @@
                           (the game's SetDeathRespawn, "Death Respawn Marker"), where she wakes standing
        marker             that marker's name (respawnMarkerName: "RestBench", "Death Respawn Marker"…),
                           by which the game finds it in the scene: js/rooms.js restPoint puts her there
+       moored             where the Seaswimmer is moored (BaySubmersibleLocation, Sea of Sorrow), a place
+                          of js/rooms.js MOORINGS: Hornet's, when she rests inside it (sceneIn). 0: the
+                          save has none, or a slot kept before it was read
        build              what she wears (buildOf): { crest, hunterStage, tools, skill, skills, vest, seats, unlocked },
                           or null (skills: every Silk Skill worn, the Shaman's three; skill the first);
                           cursed: true when she wears the Cursed Crest (CurrentCrestID "Cursed")
@@ -458,6 +461,7 @@
       bench: typeof pd.respawnScene === 'string' && /^[\w ()-]{1,64}$/.test(pd.respawnScene) ? pd.respawnScene : '',
       rested: pd.respawnType === 1,
       marker: typeof pd.respawnMarkerName === 'string' && /^[\w ()-]{1,64}$/.test(pd.respawnMarkerName) ? pd.respawnMarkerName : '',
+      moored: Math.max(0, int(pd.BaySubmersibleLocation)),
       area: typeof pd.currentArea === 'string' && /^[A-Z_]{1,32}$/.test(pd.currentArea) ? pd.currentArea : '',
       build: buildOf(pd) || {},
       silkshot: WEBSHOT[Object.keys(WEBSHOT).find((n) => (tools.get(n) || {}).IsUnlocked === true)] || '',
@@ -663,7 +667,7 @@
     };
   }
   const EMPTY = Object.freeze({ tools: [], gaveBack: [], crests: [], skills: [], arts: [], journal: {}, masks: 0, spools: 0, hearts: 0,
-    needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', area: '', build: {},
+    needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', moored: 0, area: '', build: {},
     quests: [], taken: [], carried: {}, bellshrines: [], bells: [], lastJudge: false, phantom: false, caravan: 0, caravanFlags: [], caravanRead: false, doubleJump: false, laceTower: false,
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
     visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], comingRead: false,

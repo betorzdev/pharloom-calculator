@@ -93,7 +93,7 @@ const STEPS = [
   { id: 'wiki-art', net: true, optional: true, reads: 'the wiki\'s files, js/data.js, journal.js', writes: 'assets/ (hud, needles, benches…), assets/icons/',
     run: () => [node('tools/fetch-art.js'), node('tools/fetch-icons.js')] },
   { id: 'game-art', game: true, reads: 'the atlases, js/data.js, journal.js, assets/icons/, assets/benches/',
-    writes: 'assets/crests/, js/crest-slots.js, assets/icons/tools|crests (the expansion\'s), assets/icons/items|skills-inv|wishes|tasks/, assets/journal/, assets/map/pins|icons/, assets/hornet/, js/benches.js',
+    writes: 'assets/crests/, js/crest-slots.js, assets/icons/tools|crests (the expansion\'s), assets/icons/items|skills-inv|wishes|tasks/, assets/journal/, assets/map/pins|icons/, assets/hornet/, js/benches.js, assets/benches/ (those the wiki\'s files don\'t give)',
     run: () => ['extract-crests', 'extract-item-icons', 'extract-tool-icons', 'extract-journal-art', 'extract-map-pins', 'extract-map-icons',
       'extract-wish-icons', 'extract-hornet', 'extract-benches'].map((x) => py(`tools/${x}.py`)) },
   { id: 'marks', reads: 'every picture a Map mark shows, js/crest-slots.js', writes: 'assets/icons/extras/rosary-bead.webp, js/mark-fit.js',

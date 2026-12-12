@@ -228,7 +228,14 @@
      C, A), and the 100% as one figure into Progress. Under it what changed since the previous save,
      short. What another tab owns isn't repeated here. */
   const areaId = (a) => a.toLowerCase().replace(/_/g, '-');
-  const homeOf = (g) => (g.bench && SS.rooms.areaOf(g.bench)) || g.area;
+  /* Where she rests, by the scene she's in (js/rooms.js sceneIn: inside the Seaswimmer, where it's
+     moored): its area, whose light and map these are; a place the Map doesn't draw (Hatchery Rock,
+     the Reelers' Raft), by its own name (placeOf), with the light and map of the one beside it,
+     if any. */
+  const homeOf = (g) => {
+    const at = SS.rooms.sceneIn(g);
+    return SS.rooms.areaOf(SS.rooms.mapScene(at)) || (SS.rooms.placeOf(at) ? '' : g.area);
+  };
   /* The area's colours, on .hm: the whole screen is lit by them, its frame included (css/app.css,
      .hm:has(.hm-scene); design/03-redesign.md, step 3, one light). */
   const lightOf = (g) => {
@@ -256,7 +263,7 @@
     const c = CP.count(g);
     const h = Math.floor(m.time / 3600), min = Math.floor((m.time % 3600) / 60);
     const home = homeOf(g);
-    const areaName = home && CO.AREAS[home] ? pick(CO.AREAS[home]) : '';
+    const place = SS.rooms.placeOf(SS.rooms.sceneIn(g)) || CO.AREAS[home], areaName = place ? pick(place) : '';
     const inside = g.area && g.area !== home && CO.AREAS[g.area] ? pick(CO.AREAS[g.area]) : '';
     const steel = m.steel ? ` · <span${NT}>${esc(t(m.dead ? 'saveDefeated' : 'steelSoul'))}</span>` : '';
     const sub = [inside ? `<span${NT}>${esc(inside)}</span>` : '', steel.replace(/^ · /, ''), esc(t('impTime', { h: num(h), m: num(min) }))].filter(Boolean).join(' · ');

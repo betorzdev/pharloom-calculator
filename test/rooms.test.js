@@ -218,8 +218,9 @@ test('from every bench, on foot, the rest of Pharloom: the Cradle by the Cogwork
   /* The open sea's islands have no door to the rest: their benches by the Seaswimmer's stops, open.
      The Dauntilus's, by its end: the escape, and the shore where the Seaswimmer waits. */
   const stops = [...M.PINS, ...R.SEA].filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
-  const sea = (s) => (M.ZONES[(R.roomOf(s) || {}).area] || {}).name;
-  assert.deepEqual(benches.filter((s) => !R.walk(s, sea(s) ? stops : []).has('Bonetown')).map((s) => R.roomOf(s).area), []);
+  const sea = (s) => !R.roomOf(s) || (M.ZONES[R.roomOf(s).area] || {}).name;   // or on no map: the raft, the Seaswimmer…
+  // (Out on the open water she's between two islands, through no door the graph knows.)
+  assert.deepEqual(benches.filter((s) => s !== 'bay_open_sea' && !R.walk(s, sea(s) ? stops : []).has('Bonetown')), []);
 });
 
 test('the open sea: the Boatbug from the Bay and back, then the Seaswimmer from any stop to any other', () => {
@@ -248,6 +249,50 @@ test('the open sea: the Boatbug from the Bay and back, then the Seaswimmer from 
   assert.strictEqual(R.steps('Bay_01', 'Bay_Ship_01', sub), null);
   assert.strictEqual(R.steps('Bay_01', 'Bay_Ship_01', all), 2);
   assert.ok(R.path('Bay_Ship_01', 'Bay_01', all).includes('bay_treasure_island'));
+});
+
+test('inside the Seaswimmer, Hornet is where it\'s moored: the game\'s thirteen places, and none', () => {
+  const CO = require('../js/collectibles.js');
+  const inside = (moored) => ({ bench: 'Bay_Submersible', rested: true, marker: 'RestBench', moored, area: 'BAY_FORT' });
+  // BaySubTravelLocations (the save's BaySubmersibleLocation) → the scene, and the area its card names.
+  const PLACES = [null, ['Bay_01', 'Bahía de Telalejana'], ['Bay_Island_Twins', 'Islas Gemelas'], ['Bay_Island_Tavern', 'La Concha Salada'],
+    ['Bay_Island_Clam', 'Cala Mordialmeja'], ['Bay_Island_Test', 'Arrecife Punzante'], ['Bay_Fort_01', 'Fortaleza de los saqueadores'], ['Bay_Island', 'Gamorga'],
+    ['Bay_Island_Basement_03', 'Gamorga'], ['Bay_Mansion', 'Mansión Rompesal'], ['Bay_Cave_01', 'Profundidades Ahogadas'], ['Bay_Armada', null],
+    ['Bay_Island_Pillars', 'Los pilares'], ['Bay_Treasure_Island', null]];
+  assert.deepEqual(R.MOORINGS, PLACES.map((p) => p && p[0]));
+  for (const [i, p] of PLACES.entries()) {
+    if (!p || !p[1]) continue;
+    const g = inside(i), at = R.sceneIn(g), point = R.restPoint(g, M.PINS);
+    assert.strictEqual(at, p[0] + '_sub');
+    // The game's own point for it, in that island's drawing and by the Seaswimmer's stop there.
+    const r = M.ROOMS[at];
+    assert.deepEqual([point.x, point.y, r[2], r[3]], [r[0], r[1], 0, 0], at);
+    assert.strictEqual(r[4], R.roomOf(p[0]).area, at);
+    const stop = M.PINS.find((q) => q[0] === 'seaswimmer' && R.areaOf(q[3]) === R.areaOf(at));
+    assert.ok(stop, `${at}: no stop in its area`);
+    if (i !== 8) assert.ok(Math.hypot(stop[1] - point.x, stop[2] - point.y) < (i === 1 ? 90 : 12), `${at}: far from its stop`);   // the Bay's stop is set by hand, east of the mooring
+    assert.strictEqual(CO.AREAS[R.areaOf(at)].es, p[1], at);
+    assert.strictEqual(R.placeOf(at), null);
+    assert.strictEqual(R.steps(at, p[0], []), 0, `${at}: not walked from its scene`);
+    assert.ok(R.walk(at, []).size > 1, `${at}: leads nowhere`);
+  }
+  // Hatchery Rock has no place on the game's map: by the Dauntilus, on its deck where one boards from there; on the last shore, no Hornet.
+  assert.strictEqual(R.sceneIn(inside(11)), 'Bay_Armada');
+  assert.deepEqual(R.restPoint(inside(11), M.PINS), R.restPoint({ bench: 'Bay_Ship_01', rested: false, marker: 'Death Respawn Marker Entry' }, M.PINS));
+  assert.strictEqual(R.roomOf(R.mapScene('Bay_Armada')).scene, 'Bay_Ship_01');
+  assert.strictEqual(R.steps('Bay_Armada', 'Bay_Ship_01', []), 1);
+  assert.strictEqual(R.sceneIn(inside(13)), 'Bay_Treasure_Island');
+  assert.strictEqual(R.restPoint(inside(13), M.PINS), null);
+  for (const s of ['Bay_Armada', 'Bay_Treasure_Island']) assert.strictEqual(R.placeOf(s).es, 'Roca Eclosión');
+  // None, a place of a patch to come, a slot kept before it was read: as it was, nowhere; and no bench, no scene.
+  for (const n of [0, 14, 99, undefined]) {
+    assert.strictEqual(R.sceneIn(inside(n)), 'Bay_Submersible');
+    assert.strictEqual(R.restPoint(inside(n), M.PINS), null);
+    assert.strictEqual(R.areaOf(R.sceneIn(inside(n))), null);
+  }
+  for (const g of [null, {}, { bench: '' }]) { assert.strictEqual(R.sceneIn(g), ''); assert.strictEqual(R.restPoint(g, M.PINS), null); }
+  // It's moored somewhere in every save that has it: resting anywhere else, that bench.
+  assert.strictEqual(R.sceneIn({ ...inside(6), bench: 'Bonetown' }), 'Bonetown');
 });
 
 test('where each Journal entry is: the game\'s own placements, each scene in one of the game\'s areas', () => {

@@ -2143,6 +2143,12 @@ Bay_Treasure_Island), and its stop goes with `upgradedSeafarerCrest`. js/rooms.j
 have it, so a bench on any island reaches the rest; js/savefile.js lit carries the four checks no pin
 says. Not placed: Bay Saltpilo (in no stock), Reelers' Raft and Hatchery Rock (no room on the map;
 told on the Boatbug's and the Dauntilus's cards).
+**Resting inside the Seaswimmer** (`Bay_Submersible`, on no map) the game draws Hornet where it's
+moored: `GameMap.GetSceneName` takes the scene of `BaySubmersibleLocation` (thirteen places,
+`FastTravelScenes`) with `_sub` after it, an empty point its map has at eleven of them
+(`tools/extract-map.py` MOORED → `js/map.js` ROOMS). Hatchery Rock's two have none, and the game
+shows no Hornet there. `js/rooms.js` `sceneIn` is the one answer to "where is she", for the Map, Your
+game, the nearest and the steps; moored at `Bay_Armada` the site puts her on the Dauntilus's deck (`BESIDE`).
 
 **Found by a search** (12 December 2026, Albert's choice: publish what's done now, the fishing and the
 rest as they're ready). The pages' titles and texts name the expansion and the 107%, and it has its own
