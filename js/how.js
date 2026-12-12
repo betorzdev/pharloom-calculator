@@ -66,6 +66,8 @@
       en: 'Mottled Skarr',
       key: 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB',
     },
+    squill: { es: 'Escila', en: 'Squill', key: 'BAY_SHOPKEEP_MAIN' },
+    boatbug: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
   };
 
   const HOW = {
@@ -241,7 +243,7 @@
       linecaster: [],
       'salt-satchel': [],
       'deep-pearl': [],
-      trextant: [],
+      trextant: [{ kind: 'shop', vendor: 'squill', price: 350, item: 'Bay Treasure Tracker' }],
     },
     crests: {
       reaper: [{ kind: 'found' }],
@@ -319,6 +321,11 @@
           after: [30],
         },
       ],
+      '38': [
+        { kind: 'shop', vendor: 'mort', price: 150, item: 'Pilgrims Rest Crest Socket Unlocker' },
+        { kind: 'shop', vendor: 'grindle', price: 250, item: 'Grindle Crest Socket', act: 3 },
+      ],
+      '42': [{ kind: 'shop', vendor: 'frey', price: 330, item: 'Bellhart Crest Socket' }],
       '99': [{ kind: 'npc', npc: 'plinney' }],
       '100': [{ kind: 'shop', vendor: 'plinney', price: 0, item: 'Nail Upgrade', paleOil: 1 }],
       '101': [
@@ -355,6 +362,7 @@
           },
         },
       ],
+      '121': [{ kind: 'shop', vendor: 'squill', price: 320, item: 'Bay Memory Locket' }],
     },
     everbloom: [{ kind: 'wish', wish: 16, quest: 'Black Thread Pt5 Heart' }],
   };

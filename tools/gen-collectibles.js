@@ -212,6 +212,15 @@ for (const [flag, key, kind, act, area] of [
   const desc = N.text(key.startsWith('INV_NAME_') ? key.replace('INV_NAME_', 'INV_DESC_') : key.replace(/_NAME$/, '_DESC'));
   PIECES.push([kind, act, ['flag', flag], area, N.text(key), desc]);
 }
+/* Sea of Sorrow's three Memory Lockets (1.1.33339), which the completionist doesn't have, read in
+   the game's files, after the rest so that no index moves: the one Squill sells in Pharloom Bay
+   (shopitems.bundle «Bay Memory Locket», the flag its purchase sets), the one that lies in
+   Bay_Fort_Sub, in Scourer's Fort, and Reeler's Rite's, which the guest of Saltbreak Manor gives
+   (Quest «Bay Linecaster» rewardItem). Act 2, as every area of the Bay (js/spots.js AREA_ACT). */
+for (const [c, area] of [
+  [['flag', 'PurchasedBayMemoryLocket'], 'PHARLOOM_BAY'], [['bool', 'Bay_Fort_Sub', 'BayFortMemoryLocket'], 'BAY_LOCATION_FORT'],
+  [['quest', 'Bay Linecaster'], 'BAY_LOCATION_MANSION'],
+]) PIECES.push(['memory-locket', 2, c, area]);
 
 /* ── The Wishes (the pane «Tareas»): the main objectives and the wishes by type, as the
    completionist lists them, each with the game's own name. The name is looked up by its English
@@ -306,8 +315,8 @@ for (const [k, want] of [['tools', Object.keys(TOOLS).filter((id) => !expansionT
   if (got < want) fail(`WHERE.${k}: ${got} of ${want} (${(k === 'tools' ? Object.keys(TOOLS) : []).filter((id) => !WHERE.tools[id] && !expansionTool.has(id)).join(', ')})`);
 }
 const n = (k) => PIECES.filter((p) => p[0] === k).length;
-// The wiki's counts (design/00-study.md §3.5).
-for (const [k, want] of [['mask-shard', 20], ['spool-fragment', 18], ['memory-locket', 20], ['craftmetal', 8], ['pale-oil', 3], ['flea', 30],
+// The wiki's counts (design/00-study.md §3.5); the Memory Lockets, its 20 and Sea of Sorrow's three.
+for (const [k, want] of [['mask-shard', 20], ['spool-fragment', 18], ['memory-locket', 23], ['craftmetal', 8], ['pale-oil', 3], ['flea', 30],
   ['needle', 4], ['tool-pouch', 4], ['crafting-kit', 4], ['silk-heart', 3]]) {
   if (n(k) !== want) fail(`${n(k)} ${k}, the wiki says ${want}`);
 }

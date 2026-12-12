@@ -41,8 +41,8 @@ test('the extras, bosses, people and Bellshrines are all on the map, with a chec
   assert.equal(SP.BELLS.length, Q.BELLSHRINES.length + 1);   // the Songclave's sixth is the Map's only
   for (const [, scene] of SP.BELLS) assert.ok(onMap(scene), scene);
   for (const k of Object.keys(Q.LOCKS)) assert.ok(SP.KEYS[k] && SP.KEYS[k].es && SP.KEYS[k].en, k);
-  assert.equal(Object.keys(SP.MAPS).length, 28);
-  for (const area of Object.values(SP.MAPS)) assert.ok(CO.AREAS[area], area);
+  assert.equal(Object.keys(SP.MAPS).length, 34);
+  for (const area of Object.values(SP.MAPS).flat()) assert.ok(CO.AREAS[area], area);
 });
 
 test('each boss fight is a mark of its own: the first fight by its name, the second ones in their arenas', () => {
@@ -120,7 +120,7 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   assert.ok(n('lever') > 50 && n('gate') > 20 && n('lock') > 10 && n('silkwall') >= 2, 'the scenes gave fewer than they did');
 });
 
-test('each area map is a mark where it\'s had, by its flag: Shakra\'s spot in its area, or where it lies', () => {
+test('each area map is a mark where it\'s had, by its flag: Shakra\'s spot in its area, Squill\'s shop, or where it lies', () => {
   const maps = SP.EXTRAS.filter((x) => x[0] === 'map');
   assert.deepEqual([...new Set(maps.map((x) => x[2][1]))].sort(), Object.keys(SP.MAPS).map((a) => 'Has' + a + 'Map').sort());
   for (const [, act, check, scene, name, how] of maps) {
@@ -128,11 +128,15 @@ test('each area map is a mark where it\'s had, by its flag: Shakra\'s spot in it
     // No Act of its own but the Cradle's two, and the two lying where only Act 3 goes (the Abyss's, Verdania's).
     assert.equal(act, check[1] === 'HasCradleMap' ? (how.found ? 3 : 2) : ['HasAbyssMap', 'HasCloverMap'].includes(check[1]) ? 3 : null, check[1]);
     assert.ok(name && name.es && name.en && name.key, check[1]);
-    assert.ok(how.found || ((how.shop === 'shakra' || how.machine) && how.price > 0), check[1]);
+    assert.ok(how.found || ((['shakra', 'squill'].includes(how.shop) || how.machine) && how.price > 0), check[1]);
     // Bought where Shakra sits in the map's own area (the Mosslands' from her first spot, in the Marrow).
-    if (how.shop) assert.ok(SP.VENDORS.shakra.includes(scene) && (R.areaOf(scene) === SP.MAPS[check[1].slice(3, -3)] || check[1] === 'HasMossGrottoMap'), `${check[1]} at ${scene}`);
+    if (how.shop === 'shakra') assert.ok(SP.VENDORS.shakra.includes(scene) && (R.areaOf(scene) === SP.MAPS[check[1].slice(3, -3)] || check[1] === 'HasMossGrottoMap'), `${check[1]} at ${scene}`);
   }
-  assert.equal(new Set(maps.filter((x) => x[5].found || x[5].machine).map((x) => x[2][1])).size, 14);
+  assert.equal(new Set(maps.filter((x) => x[5].found || x[5].machine).map((x) => x[2][1])).size, 18);
+  // Sea of Sorrow's: the Bay's and the islands' from Squill, the other four lying in their own areas.
+  assert.deepEqual(maps.filter((x) => /^Has(Bay|BlueIsland)/.test(x[2][1])).map((x) => [x[2][1], x[3], x[5].shop ? x[5].price : 'found']), [
+    ['HasBayTownMap', 'bay_shop', 80], ['HasBaySeaMap', 'bay_shop', 120], ['HasBlueIslandMap', 'bay_island_lab', 'found'],
+    ['HasBayFortMap', 'bay_fort_11', 'found'], ['HasBayGalleonMap', 'bay_ship_01', 'found'], ['HasBayKelpForestMap', 'bay_cave_08', 'found']]);
   // The Citadel's map machines sell theirs (70 rosaries, the Grand Gate's 40): not found.
   const sold = (flag) => maps.filter((x) => x[2][1] === flag).map((x) => x[5].machine && x[5].price);
   assert.deepEqual(sold('HasHallsMap'), [70, 70]);
@@ -141,7 +145,7 @@ test('each area map is a mark where it\'s had, by its flag: Shakra\'s spot in it
   // found free in Tube_Hub, by the broken machine, only in Act 3.
   const cradle = maps.filter((x) => x[2][1] === 'HasCradleMap').map((x) => [x[1], x[3], x[5]]);
   assert.deepEqual(cradle, [[2, 'cradle_02', { machine: true, price: 70, gone: 'act3' }], [3, 'tube_hub', { found: true }]]);
-  assert.equal(new Set(maps.filter((x) => x[5].shop).map((x) => x[2][1])).size, 14);
+  assert.equal(new Set(maps.filter((x) => x[5].shop === 'shakra').map((x) => x[2][1])).size, 14);
   // Albert's case: the Weavenest Atla Map lies in Weavenest Atla.
   const weave = maps.find((x) => x[2][1] === 'HasWeavehomeMap');
   assert.ok(weave[5].found && R.areaOf(weave[3]) === 'WEAVE_PRIME' && weave[4].en === 'Weavenest Atla Map', JSON.stringify(weave));

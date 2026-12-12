@@ -441,7 +441,6 @@
     // Inside the Rosaries' and Shell Shards' sets, the strings and bundles by the game's item for them.
     mapLayer_strings:  { es: 'Ristra de rosarios', en: 'Rosary String' },   // INV_NAME_COIN_SET_S
     mapLayer_bundles:  { es: 'Manojo de fragmentos', en: 'Shard Bundle' },   // INV_NAME_SHARD_POUCH
-    mapMapShakra:   { es: '{npc} lo vende por {price} rosarios desde que la ves en esta zona.', en: '{npc} sells it for {price} rosaries once you\'ve seen her in this area.' },   // {npc}: MAPPER_MAIN
     mapMapMachine:  { es: 'Máquina de mapas: {price} rosarios', en: 'Map machine: {price} rosaries' },   // the machine's own prompt, CITADEL_MAP_PROMPT, says what it is; written for context (design/118, 8 A)
     // The keys, key items, lifts, loose rosaries, small cocoons and hidden corners: the game names
     // none of these groups, so written for context (each key and item carries its own game name).
@@ -471,6 +470,15 @@
     mapNotMet:      { es: 'Aún no os habéis visto', en: 'Not met yet' },
     mapTrade_couriers: { es: 'Ofrecen deseos de entrega.', en: 'Offer delivery wishes.' },   // the wish type: TYPE_COURIER_TITLE
     mapTrade_druid:    { es: 'Cambia bayas musgosas por rosarios.', en: 'Trades Mossberries for rosaries.' },
+    // The Boatbug (BAY_BOATBUG_MAIN), who sails from Pharloom Bay until Hornet has the Seaswimmer, then only catches Flinn (BOATBUG_GAME_*).
+    mapTrade_boatbug: { es: 'Lleva a las islas por entre {a} y {b} rosarios.', en: 'Sails to the islands for {a} to {b} rosaries.' },
+    mapTrade_boatbugCell: { es: 'En el calabozo: vuelve a la bahía al abrirlo.', en: 'In the brig: back in the Bay once it\'s opened.' },   // the brig, «el calabozo»: INV_DESC_FORT_CELL_KEY
+    mapTrade_boatbugBack: { es: 'Paga rosarios por capturar aletines.', en: 'Pays rosaries for catching Flinn.' },
+    // How one of the sea's islands is reached: {place} BAY_LOCATION_*, {wish} QUEST «Bugs Adrift», {swim} BAY_SUBMERSIBLE.
+    mapSeaRaft:    { es: 'A la {place}, por {n}, solo con «{wish}» en marcha.', en: '{place}, for {n}, only while {wish} is on.' },
+    mapSeaSpy:     { es: 'Se descubre con el catalejo de otra isla.', en: 'Found through another island\'s spyglass.' },   // «catalejo», "spyglass": BOATBUG_DISCOVERED_FORT
+    mapSeaLever:   { es: 'Consigue el Nadamarino', en: 'Acquire the Seaswimmer' },   // BAY_GET_SUB_DESC
+    mapSeaFrom:    { es: 'Se llega por {place}, parada del {swim}.', en: 'Reached by {place}, a stop of the {swim}.' },
     mapCocoonNote:  { es: 'Donde caíste por última vez: tus rosarios te esperan ahí.', en: 'Where you last fell: your rosaries wait there.' },
     mapUnmapped:    { es: 'Aún no tienes su mapa', en: 'You don\'t have its map yet' },
     mapAreaRooms:   { es: '{n} de {m} salas visitadas', en: '{n} of {m} rooms visited' },

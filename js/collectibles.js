@@ -760,6 +760,9 @@
         key: 'SQ_MELODY_CONDUCTOR_DESC',
       },
     ],
+    ['memory-locket', 2, ['flag', 'PurchasedBayMemoryLocket'], 'PHARLOOM_BAY'],
+    ['memory-locket', 2, ['bool', 'Bay_Fort_Sub', 'BayFortMemoryLocket'], 'BAY_LOCATION_FORT'],
+    ['memory-locket', 2, ['quest', 'Bay Linecaster'], 'BAY_LOCATION_MANSION'],
   ];
 
   const WISH_TYPES = [

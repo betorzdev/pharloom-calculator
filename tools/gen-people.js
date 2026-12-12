@@ -63,15 +63,20 @@ const ELSEWHERE = {
   BB_SHOPKEEP: 'shop', BELLHART_SHOPKEEP: 'shop', PILGRIM_REST_SHOP: 'shop', FORGEDAUGHTER: 'shop', GRINDLE: 'shop',
   CITY_MERCHANT: 'shop', ANT_MERCHANT: 'shop', ARCHITECT: 'shop',
   COURIERS_SHOP: 'trader', COURIER_SHORT: 'trader', COURIER_TALL: 'trader', MOSSCREEP: 'trader', HH_BARTENDER: 'trader',
+  BAY_SHOPKEEP: 'shop', BAY_BOATBUG: 'trader', BAY_TAVERN_BARTENDER: 'trader',
 };
 /* Who buys or sells outside the game's ShopOwners, on the Map as shops: the Couriers' wishes (a
    SimpleQuestsShopOwner, in Bellhart only), the Moss Druid (Mossberries for rosaries,
    MOSSCREEP_TRADE_BERRY) and Creige (HH_BARTENDER_DRINK_PROMPT, «¿Comprar una bebida?»). Styx
    and Crull and Benjin were looked at and aren't: Styx grows morsels for Hornet, and nothing in
-   the dump has the Dust Traders sell. Scrounge buys the relics and keeps her layer. Where they are
+   the dump has the Dust Traders sell. In Sea of Sorrow, the Boatbug (the travel to the islands, js/shop.js BOAT;
+   at: in Pharloom Bay, and in the brig of Scourer's Fort, where she's held later; her other spots are
+   where she waits to take Hornet back) and Gurly, who
+   pours as Creige does (the same prompt, in The Salty Shell). Scrounge buys the relics and keeps her layer. Where they are
    now, as the vendors': SHOPS below. */
 const TRADERS = { couriers: { keys: ['COURIERS_SHOP'], note: 'couriers' }, druid: { keys: ['MOSSCREEP'], note: 'druid' },
-  creige: { keys: ['HH_BARTENDER'], note: 'creige' } };
+  creige: { keys: ['HH_BARTENDER'], note: 'creige' },
+  boatbug: { keys: ['BAY_BOATBUG'], note: 'boatbug', at: ['bay_01', 'bay_fort_11'] }, gurly: { keys: ['BAY_TAVERN_BARTENDER'], note: 'gurly' } };
 // The troupe's camp, by CaravanTroupeLocation (js/rooms.js pinsOn follows it for the camp's bench).
 const CAMP = [['CaravanTroupeLocation', 0, 'bone_10'], ['CaravanTroupeLocation', 1, 'greymoor_08_caravan'],
   ['CaravanTroupeLocation', 2, 'coral_judge_arena'], ['CaravanTroupeLocation', 3, 'aqueduct_05_caravan']];
@@ -318,7 +323,10 @@ const JUBILANA = {
        TestGameObjectActivator turns on once My Missing Courier and My Missing Brother are both done.
    Nothing switches the Forge Daughter (Room_Forge's _NPCs; the Forge Conversation Manager only
    sets who talks), Grindle (Coral_42's Thief NPC Shop), the Moss Druid (Mosstown_02c's NPC Scene)
-   or Creige (Halfway_01's _NPCs): always there (ALWAYS). The Twelfth Architect goes for good
+   or Creige (Halfway_01's _NPCs): always there (ALWAYS), as Squill in her shop (Bay_Shop, with
+   the pirates gone or not) and Gurly. The Boatbug's object in Bay_01 goes once the Seaswimmer is
+   had (Bay Boatbug Shop, UnlockedBaySubmersible); she's in the fort's brig once the Drowned Depths
+   are entered (Bay_Fort_11's Cell States, visitedKelpCaves) and back once it's opened (BoatbugReturned). The Twelfth Architect goes for good
    (js/spots.js LEFT, ArchitectLeft). */
 const SHOPS = {
   pebb: { key: 'BB_SHOPKEEP', here: { bonetown: all(NOT_ACT3, not(flag('skullKingInvaded')),
@@ -327,8 +335,10 @@ const SHOPS = {
   'mottled-skarr': { key: 'ANT_MERCHANT', here: { ant_merchant: not(flag('antMerchantKilled')) } },
   frey: { key: 'BELLHART_SHOPKEEP', here: { belltown: flag('spinnerDefeated') } },
   couriers: { key: 'COURIERS_SHOP', trade: true, here: { belltown: all(['quest', 'Save Courier Short'], ['quest', 'Save Courier Tall']) } },
+  boatbug: { key: 'BAY_BOATBUG', trade: true, here: { bay_01: any(not(flag('UnlockedBaySubmersible')), flag('BoatbugReturned')),
+    bay_fort_11: all(flag('visitedKelpCaves'), not(flag('BoatbugReturned'))) } },
 };
-const ALWAYS = new Set(['forge-daughter', 'grindle', 'druid', 'creige']);
+const ALWAYS = new Set(['forge-daughter', 'grindle', 'druid', 'creige', 'squill', 'gurly']);
 // The fields Shakra's rules read that her scenes' objects don't (the template's, and the property
 // CaravanInGreymoor): tools/extract-people.py reads only the scenes.
 const SHAKRA_READS = new Set(['blackThreadWorld', 'CaravanTroupeLocation', 'hasDoubleJump', 'MapperLeftDustpens',
@@ -452,7 +462,7 @@ const idOf = (key) => key.toLowerCase().replace(/_/g, '-');
   // The other shops: each vendor and trader read (SHOPS, ALWAYS, js/spots.js LEFT), every one of their spots and only those.
   for (const [id, s] of Object.entries(SHOPS)) {
     if (!(s.trade ? TRADERS[id] && TRADERS[id].keys[0] === s.key : SP.VENDORS[id])) fail(`SHOPS: ${id} is no ${s.trade ? 'trader' : 'vendor'} of ${s.key}`);
-    const want = (s.trade ? spotsOf(s.key).map((sp) => sp[0]) : SP.VENDORS[id]).map((sc) => sc.toLowerCase()).sort();
+    const want = (s.trade ? spotsOf(s.key).map((sp) => sp[0]).filter((sc) => !TRADERS[id].at || TRADERS[id].at.includes(sc)) : SP.VENDORS[id]).map((sc) => sc.toLowerCase()).sort();
     if (JSON.stringify(want) !== JSON.stringify(Object.keys(s.here).sort())) fail(`SHOPS.${id} (${Object.keys(s.here)}) isn't their spots (${want})`);
     check(s.key, { here: s.here });
     HERE[id] = s.here;
@@ -465,9 +475,9 @@ const idOf = (key) => key.toLowerCase().replace(/_/g, '-');
     const key = t.keys[0], h = HAND[key] || {};
     check(key, h);
     used(h);
-    const spots = t.keys.flatMap((k) => place(k));
+    const spots = t.keys.flatMap((k) => place(k)).filter(([sc]) => !t.at || t.at.includes(sc));
     if (!spots.length) fail(`${id}: no room on the map`);
-    TRADE.push({ id, name: titleOf(key), note: t.note, spots: spots.slice(0, 1) });
+    TRADE.push({ id, name: titleOf(key), note: t.note, spots: t.at ? spots : spots.slice(0, 1) });
   }
   /* Who gives a thing of the 100% (js/spots.js PEOPLE, ELSEWHERE 'person'), by their npc id: their
      figure, which the Map draws with the herald on it (design/03-redesign.md, step 6, round 108, C);

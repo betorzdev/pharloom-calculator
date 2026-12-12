@@ -82,7 +82,7 @@ const NPC_KEYS = {
   lumble: 'DICE_PILGRIM_MAIN', mooshka: 'FLEAMASTER_MAIN', sherma: 'SHERMA_MAIN', grishkin: 'FLEAMEMBER_SHORT_MAIN',
   cardinius: 'LIBRARIAN_RELIC_MAIN',
   'forge-daughter': 'FORGEDAUGHTER_SUPER+FORGEDAUGHTER_MAIN+FORGEDAUGHTER_SUB',
-  'mottled-skarr': 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB',
+  'mottled-skarr': 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB', squill: 'BAY_SHOPKEEP_MAIN', boatbug: 'BAY_BOATBUG_MAIN',
 };
 
 /* A boss page with several fights (js/enemies.js FOES of one page): the one that gives it. */
@@ -407,6 +407,8 @@ function pieceWays(i, check) {
   return fail(`PIECES[${i}]: no way for the check ${JSON.stringify(check)}`);
 }
 CO.PIECES.forEach((p, i) => { if (COUNTS.has(p[0])) HOW.pieces[i] = pieceWays(i, p[2]); });
+// Not counted, the Memory Lockets a shop sells (Mort's, Frey's, Squill's): who and for how much.
+CO.PIECES.forEach((p, i) => { if (p[0] === 'memory-locket' && S.SHOP.some((x) => x.piece === i)) HOW.pieces[i] = pieceWays(i, p[2]); });
 /* A melody learned from someone (Albert's choice, 21-Oct-2026): the Vaultkeeper's, which Cardinius
    plays once he has the Sacred Cylinder that lies in library_10 (Library_08's «Librarian Scene/
    Librarian», FSM «Dialogue», the only one setting HasMelodyLibrarian; read on 21-Oct-2026): its

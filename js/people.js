@@ -68,23 +68,6 @@
       },
     },
     {
-      id: 'bay-boatbug',
-      name: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
-      art: 'people/bay-boatbug',
-      spots: [
-        ['bay_01', 2408.2, 898.9],
-        ['bay_fort_01', 3207, 885.8],
-        ['bay_fort_11', 3412.8, 809.7],
-        ['bay_island', 3283.5, 275],
-        ['bay_island_clam', 2828.2, 1042.3],
-        ['bay_island_pillars', 2861.5, 306.3],
-        ['bay_island_tavern', 2853.8, 518.6],
-        ['bay_island_test', 2699.4, 1229],
-        ['bay_island_twins', 2804.4, 747],
-        ['bay_mansion', 2803.9, 1482.9],
-      ],
-    },
-    {
       id: 'bay-brig-bug',
       name: { es: 'Garp', en: 'Garp', key: 'BAY_BRIG_BUG_MAIN' },
       art: 'people/bay-brig-bug',
@@ -131,12 +114,6 @@
       name: { es: 'Meego', en: 'Meego', key: 'BAY_SMEEBUG_MAIN' },
       art: 'people/bay-smeebug',
       spots: [['bay_fort_12', 3305, 667.2]],
-    },
-    {
-      id: 'bay-tavern-bartender',
-      name: { es: 'Gurly', en: 'Gurly', key: 'BAY_TAVERN_BARTENDER_MAIN' },
-      art: 'people/bay-tavern-bartender',
-      spots: [['bay_island_tavern_interior', 2888.9, 514.2]],
     },
     {
       id: 'bay-tavern-dice',
@@ -949,6 +926,18 @@
       note: 'creige',
       spots: [['halfway_01']],
     },
+    {
+      id: 'boatbug',
+      name: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
+      note: 'boatbug',
+      spots: [['bay_01', 2408.2, 898.9], ['bay_fort_11', 3412.8, 809.7]],
+    },
+    {
+      id: 'gurly',
+      name: { es: 'Gurly', en: 'Gurly', key: 'BAY_TAVERN_BARTENDER_MAIN' },
+      note: 'gurly',
+      spots: [['bay_island_tavern_interior', 2888.9, 514.2]],
+    },
   ];
 
   const HERE = {
@@ -1188,6 +1177,10 @@
     'mottled-skarr': { ant_merchant: ['not', ['flag', 'antMerchantKilled']] },
     frey: { belltown: ['flag', 'spinnerDefeated'] },
     couriers: { belltown: ['all', ['quest', 'Save Courier Short'], ['quest', 'Save Courier Tall']] },
+    boatbug: {
+      bay_01: ['any', ['not', ['flag', 'UnlockedBaySubmersible']], ['flag', 'BoatbugReturned']],
+      bay_fort_11: ['all', ['flag', 'visitedKelpCaves'], ['not', ['flag', 'BoatbugReturned']]],
+    },
   };
 
   const GIVERS = {
