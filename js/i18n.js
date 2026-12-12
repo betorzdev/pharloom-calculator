@@ -32,6 +32,8 @@
     sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
     sosMap:         { es: '{name}: sus islas y lo que hay en ellas aún no están en el Mapa. Las estamos añadiendo.', en: '{name}: its islands and what\'s on them aren\'t on the Map yet. We\'re adding them.' },
     sosJournal:     { es: '{name}: sus entradas aún no están en el Diario. Las estamos añadiendo.', en: '{name}: its entries aren\'t in the Journal yet. We\'re adding them.' },
+    sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
+                      en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
     sosClose:       { es: 'Cerrar', en: 'Close' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },

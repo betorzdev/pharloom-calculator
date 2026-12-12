@@ -2943,3 +2943,10 @@ el Diario»). Albert's choice: 1A, 2A, text A.
 Built: `js/app.js` `sosNote(view)` under the Map's and the Journal's title, `SOS_NOTE.on` to drop it
 once phase 2 is in; the × stores `pharloom.sosNote`, removes both and sends `sos-close` with `view`.
 The name is the game's (`UI_MENU_EXTRA_SOS`).
+
+**A save kept before it** (same day): the published site read 1.1 saves without the expansion's
+Tools and Crest, and keeps no file to read them again, so such a profile showed 100% where the game
+says 106%. `130-reimport-variants.html` drew where to ask for the import again: **A** the notice
+above every screen, the live link's (`.banner.is-hint`, its button importing into that profile), B
+only on Your game under its title. Albert's choice: A. Only a profile with no `seafarerUp` (written by
+every import since) whose game figure is above the site's gets it.
