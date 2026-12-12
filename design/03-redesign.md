@@ -57,7 +57,7 @@ the work up reads it first, then the step it's on.
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
-| 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo) |
+| 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
 
 ## Step 1 · The shell
 
@@ -2989,7 +2989,7 @@ deseos aún no están en el Mapa. Los estamos añadiendo.»
 
 Built: `js/app.js` `sosNote(view)` under the Map's and the Journal's title, `SOS_NOTE.on` to drop it
 once phase 2 is in; the × stores `pharloom.sosNote`, removes both and sends `sos-close` with `view`.
-The name is the game's (`UI_MENU_EXTRA_SOS`).
+The name is the game's (`UI_MENU_EXTRA_SOS`). Taken out with phase 2 in, the code too.
 
 **A save kept before it** (same day): the published site read 1.1 saves without the expansion's
 Tools and Crest, and keeps no file to read them again, so such a profile showed 100% where the game

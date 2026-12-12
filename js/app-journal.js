@@ -25,7 +25,7 @@
   const SS = globalThis.SS;
   const J = SS.journal;
   const App = SS.app;
-  const { t, pick, esc, NT, brackets, screenHead, sosNote, prefs, savePrefs, render, actions } = App;
+  const { t, pick, esc, NT, brackets, screenHead, prefs, savePrefs, render, actions } = App;
 
   const num = (n) => App.NF[0].format(n);
   const portrait = (id) => `assets/icons/journal/${id}.webp`;
@@ -218,7 +218,7 @@
     if (prefs.view !== 'journal') picked = null;
     // One the save's game hasn't (Sea of Sorrow's, with a 1.0 save) opens from its boss's card on the Map all the same.
     const current = picked ? list.find((x) => x.e.id === picked) || (NAME.has(picked) ? { e: NAME.get(picked), kills: 0, state: 'unseen' } : null) : null;
-    sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}${sosNote('journal')}
+    sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}
       ${g ? `<div class="hj-hero">${memento}${hunts(list, g)}</div>` : ''}
       ${tools}
       ${shelf(list, g)}
