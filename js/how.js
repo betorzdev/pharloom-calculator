@@ -68,6 +68,7 @@
     },
     squill: { es: 'Escila', en: 'Squill', key: 'BAY_SHOPKEEP_MAIN' },
     boatbug: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
+    scratch: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
   };
 
   const HOW = {
@@ -239,10 +240,10 @@
       ],
       'silkspeed-anklets': [{ kind: 'found' }],
       'thiefs-mark': [{ kind: 'shop', vendor: 'grindle', price: 350, item: 'Grindle Thief Charm' }],
-      saltpillo: [],
-      linecaster: [],
+      saltpillo: [{ kind: 'found' }],
+      linecaster: [{ kind: 'npc', npc: 'scratch' }],
       'salt-satchel': [],
-      'deep-pearl': [],
+      'deep-pearl': [{ kind: 'found' }],
       trextant: [{ kind: 'shop', vendor: 'squill', price: 350, item: 'Bay Treasure Tracker' }],
     },
     crests: {
@@ -252,7 +253,7 @@
       witch: [{ kind: 'wish', wish: 27, quest: 'Doctor Curse Cure', after: [25] }],
       architect: [{ kind: 'found' }],
       shaman: [{ kind: 'found' }],
-      seafarer: [],
+      seafarer: [{ kind: 'found' }],
     },
     skills: {
       silkspear: [{ kind: 'found' }],

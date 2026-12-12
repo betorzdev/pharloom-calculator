@@ -113,9 +113,10 @@
       <button type="button" class="text-btn pg-how-btn" data-act="pgMore" aria-expanded="false" aria-controls="${id}">${esc(t('pgHowMore', { n: num(more.length) }))}</button></span>`;
   }
   /* A thing of the 100% lying in a room (its way 'found', or none) says so (design/41, 4 A): with
-     no line under its name it looked like missing data. */
+     no line under its name it looked like missing data. An empty list of ways is one the site
+     doesn't know yet (tools/gen-how.js PENDING): nothing is said. */
   const isFound = (x) => !x.got && !x.how && !(x.more || []).length && 'ways' in x
-    && (!x.ways || !x.ways.length || (CP.wayOf(x.ways, marking ? null : cur, {}, x.mark).way || {}).kind === 'found');
+    && (!x.ways || (CP.wayOf(x.ways, marking ? null : cur, {}, x.mark).way || {}).kind === 'found');
   function row(x, g) {
     const { name, got, act, area, color, sub = [], mark, icon, more = [] } = x;
     const later = g && !got && act > g.act;
@@ -214,7 +215,8 @@
       skills: named(D.SKILLS, CP.SKILLS, CO.WHERE.skills, 'skills').sort(byAct),
       // The Crests and the Seafarer's evolution, its own point of the game's % (design/03-redesign.md, step 1g, 1 A).
       crests: [...named(D.CRESTS, CP.CRESTS, CO.WHERE.crests, 'crests'), { name: t('crestEvolved', { crest: pick(D.CRESTS.find((x) => x.id === 'seafarer').name), n: num(2) }),
-        got: !!g && !!g.seafarerUp, ...where(CO.WHERE.crests, 'seafarer'), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort(byAct),
+        // Its shrine is the end of Sea of Sorrow, at Hatchery Rock, which the game's map doesn't draw: said by its wish.
+        got: !!g && !!g.seafarerUp, act: CO.WHERE.crests.seafarer[0], area: null, sub: [t('pgHatchery')], how: t('howWish', { wish: pick(SS.quests.CHAIN['Bay Final Treasure Final'].name) }), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort((a, b) => a.act - b.act || !a.area - !b.area || byAct(a, b)),
       masks: pieces('mask-shard').sort(byAct),
       needle: pieces('needle', (k) => pick(D.NEEDLES[k + 1].name)),
       hearts: pieces('silk-heart').sort(byAct),

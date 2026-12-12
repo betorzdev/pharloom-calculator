@@ -246,7 +246,8 @@ In a save the Inventory shows what the game saved, and changes only as you play.
 
 The game's Crest screen («Blasón»), laid out as the game's pane. On top, the figures as the game's
 HUD: the Needle at its level with the slash large beside it (each attack, for the Crests that
-split them); damage per second, the Wanderer's critical hit and the Needle Strike; and Hornet as
+split them); damage per second, the Wanderer's critical hit, the Seafarer's rend (pointing at it, what
+one deals with a Bind's charge once she's evolved) and the Needle Strike; and Hornet as
 the HUD shows her, her masks drawn, the spool with her silk, and what a Bind heals (in a window
 too narrow for one row, she goes on a row of her own under the rest). Pointing at a figure shows
 how it's made. Under them the levels as the game's upgrade pips, − and + either side
@@ -604,7 +605,7 @@ leaves those off.
 - **Collectibles**: Memory Lockets, Lost Fleas, the Old Hearts, the Melodies and the Everbloom
   (on at first), then, off at first, the relics, one switch for the six (Bone Scrolls, Weaver
   Effigies, Choral Commandments, Rune Harps, Psalm Cylinders, the Arcane Egg) whose round caret
-  opens them one by one, Mementos (the seven found somewhere: the Heart Memento is whichever Old
+  opens them one by one, Mementos (the eight found somewhere: the Heart Memento is whichever Old
   Heart The Old Hearts doesn't take, so it has no mark) and the Bellhome's furnishings (the five
   bought at Frey, and the Materium, Farsight and Crawbell built there once found, at the
   Bellhome's door: their Key items marks are where each lies). Their cards say how each is had: who
@@ -912,7 +913,11 @@ island alone. Here they are all on the one map, in the black east of Pharloom, e
 own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
-map» work there as anywhere. How each is reached is on its card and its stop's: the Boatbug and her
+map» work there as anywhere. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
+marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
+the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at
+Hatchery Rock, which the game's map doesn't draw: Progress says the wish that ends there.
+How each is reached is on its card and its stop's: the Boatbug and her
 fare, until your game has the Seaswimmer (free, by the lever in Gamorga's basement), the island
 whose spyglass finds it, and in Needs what else puts it within reach (the Lightning Bulb for
 Gamorga, Abersham driven off The Salty Shell for The Pillars, Meego's wish for the Drowned Depths,

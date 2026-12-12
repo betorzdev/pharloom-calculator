@@ -236,6 +236,9 @@
     ctAtt_slash:    { es: 'Tajo', en: 'Slash' },
     ctAtt_down:     { es: 'Tajo hacia abajo', en: 'Down-slash' },
     ctAtt_run:      { es: 'Tajo en carrera', en: 'Run-slash' },
+    ctRend:         { es: 'Desgarramiento', en: 'Rend' },   // the Seafarer's follow-up, as CREST_SEAFARER_V2_DESC calls it
+    ctRendUp:       { es: '{n} con una carga de Enlazar, con el blasón mejorado', en: '{n} with a Bind\'s charge, once the Crest is upgraded' },
+    ctCloud:        { es: '{name}: {hits}', en: '{name}: {hits}' },   // a Tool's second damage: the Saltpillo's cloud
     ctBracket:      { es: '{base} × {x}', en: '{base} × {x}' },
     ctCrit:         { es: 'Golpe crítico', en: 'Critical hit' },
     ctCritChance:   { es: '{p} % de los golpes', en: '{p}% of hits' },
@@ -457,6 +460,7 @@
     mapHiddenNote:  { es: '{n} en esta sala', en: '{n} in this room' },
     // Eva's rewards: {npc} CREST_UPG_SHRINE_MAIN, {crest} CREST_HUNTER_NAME, {vest} UI_MSG_TITLE_EXTRASLOT_NAME.
     mapExtra_eva:   { es: 'Lo que da {npc}', en: 'What {npc} gives' },
+    pgHatchery:     { es: 'Roca Eclosión', en: 'Hatchery Rock' },   // BAY_LOCATION_ARMADA: no area of the Map's
     crestEvolved:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },   // the Seafarer's: the game names it as the Crest
     mapEvaHunter:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },
     mapEvaYellow:   { es: '{vest}: ranura amarilla', en: '{vest}: yellow slot' },
@@ -529,6 +533,8 @@
     mapCardinius:   { es: 'Guardián de las Bóvedas Cardinius', en: 'Vaultkeeper Cardinius' },   // LIBRARIAN_RELIC_SUPER+LIBRARIAN_RELIC_MAIN
     // How an extra is had when no one sells it (js/spots.js EXTRAS more.how).
     mapSpeedPrize:  { es: 'Premio de un reto de velocidad', en: 'A speed challenge\'s prize' },
+    // Scratch's rewards for the reelbugs, «bichos capturables» (COLLECTION_HEADING_REELBUGS, QUEST_ROD_DESC).
+    mapReelPrize:   { es: 'Premio de {npc} por entregarle {n} especies de bichos capturables', en: '{npc}\'s reward for {n} species of reelbug' },
     mapThroughChapel: { es: 'Por la {place}, tras «{wish}»', en: 'Through the {place}, after "{wish}"' },
     // An objective's steps the game pins on one point (js/spots.js STEPS).
     mapSteps:       { es: 'Pasos: {list}', en: 'Steps: {list}' },

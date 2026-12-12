@@ -98,6 +98,8 @@ const HAND = {
     // Each Crest's own shrine (Crest Get Shrine), by its chapel's area (the completionist's): the
     // Reaper's in Greymoor, the Wanderer's by Bonegrave, the Architect's in the Underworks, the
     // Shaman's with the Snail Shamans in Moss Grotto.
+    // The Seafarer's at the top of Scourer's Fort, where the wish Strength of the Sea ends.
+    seafarer: ['Seafarer', 'bay_fort_08'],
     reaper: ['Reaper', 'greymoor_20c'], wanderer: ['Wanderer', 'chapel_wanderer'],
     architect: ['Toolmaster', 'under_20'], shaman: ['Spell', 'tut_04'],
   },
@@ -135,7 +137,8 @@ const PEOPLE_OBJ = {
   eva: 'Crest Upgrade Shrine', pinstress: 'Pinstress Interior NPC', loddie: 'Ladybug Craft Pickup', lumble: 'Dice Pilgrim',
   mooshka: 'Caravan Troupe Leader Fleatopia NPC', scrounge: 'Relic Dealer NPC',
 };
-const PEOPLE_ROOM = { plinney: 'Belltown_Room_pinsmith', jubilana: 'song_enclave' };
+const PEOPLE_ROOM = { plinney: 'Belltown_Room_pinsmith', jubilana: 'song_enclave',
+  scratch: 'Bay_Mansion_Interior' };   // Sea of Sorrow's, of Saltbreak Manor (his point: WHO)
 // The 34 area maps (js/savefile.js MAP_FLAGS, Has<X>Map) → the area each draws (js/collectibles.js
 // AREAS), by the game's map names (its Areas page and the flags' own words); Sea of Sorrow's six as
 // the game's own zones have them (js/map.js ZONES' bool and name), the Undersea's one map of six islands.
@@ -476,6 +479,7 @@ const RELIC_KIND = { 'Bone Scrolls': 'bone-scroll', 'Weaver Effigies': 'weaver-e
 const CACHE_KIND = { 'Rosary Caches': 'rosary-cache', 'Shell Shard Caches': 'shard-cache', 'Breakable Walls': 'wall' };
 const SPAWN_KIND = { Rhinogrunds: 'NAME_RHINO', 'Covetous Pilgrims': 'NAME_ROSARY_PILGRIM', Shardillards: 'NAME_SHELL_FOSSIL_MIMIC',
   'Void Masses': 'NAME_BLACK_THREAD_CORE' };
+const RELIC_LAYERS = new Set(Object.values(RELIC_KIND));
 const EXTRAS = [];
 const roomOfCheck = (c) => {
   const s = R.sceneOf(c);
@@ -757,6 +761,7 @@ function arenaDropping(scene, id) {
 {
   const had = new Set(EXTRAS.map((x) => JSON.stringify(x[2]).toLowerCase()));
   for (const [id, save, cur] of CO.PURSE) {
+    if (id === 'pearl-cluster') continue;   // Sea of Sorrow's, after the rest (SEA_EXTRAS)
     const item = D.ITEMS.find((x) => x.id === id) || fail(`no item ${id}`);
     for (const [scene, bid, x, y] of (P.lying || fail('pickups.json has no lying: run tools/extract-pickups.py again'))[save] || []) {
       const c = ['bool', scene, bid], k = JSON.stringify(c).toLowerCase();
@@ -1078,6 +1083,45 @@ for (const [id, save, scene, comp, check] of GIVEN_PURSE) {
   }
   const want = ['Dock_01 rosary_string_medium', 'Dock_01 rosary_string_small_half', 'Bay_Fort_04 Silk Grub Large Cocoon', 'Under_20 Silk Grub Large Cocoon'];
   if (JSON.stringify(added) !== JSON.stringify(want)) fail(`the game's own caches and Silkeaters the completionist lacks are now ${added.join(', ') || 'none'}: read them again`);
+}
+
+/* Sea of Sorrow's things the completionist doesn't list, in the layers the base game's have, last of
+   all (so no index js/map-fixes.js keys moves; read in the game's scenes, 12-Dec-2026, 1.1.33339).
+   Each [layer, the item's save name, the scene, its name's key, the check (null: the pickup's own
+   bool), { what its card takes }]; the place is where pickups.json has it lying, or Saltservant
+   Scratch, who hands over the Bedchamber Key, the Lava Lure and the Memento for the reelbugs brought
+   to him («Give Key?» at 36 kinds, the Lava Lure at 22, the Memento with every one). The Lifeblood
+   Lure is the «Mansion Locket» in the bedchamber that key opens (no item asset of its own: HasLocketLure
+   is what its pickup sets). A Relic by its name, as the base game's. None has an Act of its own: its
+   room's, as the open sea's other marks. */
+const SEA_EXTRAS = [
+  ['bone-scroll', 'Bone Record Bay Fort', 'Bay_Fort_07'],
+  ['psalm-cylinder', 'Psalm Cylinder Bay Kelp Caves', 'Bay_Cave_07'],
+  ['choral-commandment', 'Seal Chit Bay Mansion Basement', 'Bay_Mansion_Basement'],
+  ['key', 'Bay Island Lab Key', 'Bay_Island_Lab', 'INV_NAME_BAY_LAB_KEY', null, { icon: 'bay_lab_key' }],
+  ['key', 'Fort Cell Key', 'Bay_Island_Test', 'INV_NAME_FORT_CELL_KEY', ['flag', 'collectedFortCellKey'], { icon: 'i_fort_cell_key' }],
+  ['key', 'Mansion Bedroom Key', 'Bay_Mansion_Interior', 'INV_NAME_MANSION_BEDROOM_KEY', ['flag', 'BayMansionAttendantGaveKey'], { icon: 'bay_mansion_key' }],
+  ['keyitem', null, 'Bay_Mansion_Interior', 'INV_NAME_LAVA_LURE', ['flag', 'hasLavaLure'], { icon: 'i_catchers_net_lure_duo' }],
+  ['keyitem', null, 'Bay_Mansion_Interior_top', 'INV_NAME_LOCKET_LURE', ['flag', 'HasLocketLure'], { icon: 'i_catchers_net_lure_trio' }, [410.44, 84.73]],
+  ['memento', 'Reelbug Memento', 'Bay_Mansion_Interior', 'INV_NAME_MEMENTO_REELBUG'],
+  ['rosaries', 'Rosary_Set_Huge_Pearl', 'Bay_Cave_05', 'INV_NAME_COIN_SET_PEARL', null, { item: 'pearl-cluster' }],
+];
+{
+  for (const [kind, save, scene, text, check, more, at] of SEA_EXTRAS) {
+    const name = text ? N.text(text) : undefined;
+    if (save && EXTRAS.some((x) => (x[2][0] === 'relic' || x[2][0] === 'memento') && x[2][1] === save)) fail(`SEA_EXTRAS: the completionist lists ${save} now: its row goes`);
+    if (more && more.icon && !fs.existsSync(path.join(__dirname, '..', 'assets', 'map', 'icons', more.icon + '.webp'))) fail(`assets/map/icons/${more.icon}.webp is missing`);
+    if (!onMap(scene)) fail(`SEA_EXTRAS: ${scene} isn't on the map`);
+    const lie = ((save && P.lying[save]) || []).find(([s]) => s === scene);
+    // Scratch hands it over: where he stands, as the game has the thing given there (the Lava Lure, the Linecaster's).
+    const by = ((P.items[save || 'Linecaster'] || {}).at || []).find(([s, , obj]) => s.toLowerCase() === scene.toLowerCase() && obj === 'Bay Mansion Attendant');
+    const own = lie ? [lie[2], lie[3]] : at || (by && [by[3], by[4]]);
+    if (!own) fail(`SEA_EXTRAS: ${save || text} neither lies in ${scene} nor is Scratch's there`);
+    SCENE_AT.set(EXTRAS.length, own);
+    const c = check || (RELIC_LAYERS.has(kind) ? ['relic', save] : kind === 'memento' ? ['memento', save] : lie ? ['bool', scene, lie[1]] : fail(`SEA_EXTRAS: ${save || text} has no check`));
+    if (kind === 'key') keyMark(save, null);
+    EXTRAS.push([kind, null, c, scene, name, ...(more ? [more] : [])]);
+  }
 }
 
 /* A door a key opens takes its key's Act when every mark of that key has one (the key's marks, above:
@@ -1566,7 +1610,7 @@ const PP = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kb', 'data', '
 const WHO = { grindle: 'GRINDLE', pebb: 'BB_SHOPKEEP', frey: 'BELLHART_SHOPKEEP', mort: 'PILGRIM_REST_SHOP', 'twelfth-architect': 'ARCHITECT',
   jubilana: 'CITY_MERCHANT', shakra: 'MAPPER', plinney: 'PINSMITH', eva: 'CREST_UPG_SHRINE', pinstress: 'PINSTRESS', loddie: 'LADYBUG_LARGE',
   lumble: 'DICE_PILGRIM', mooshka: 'FLEAMASTER', 'forge-daughter': 'FORGEDAUGHTER', 'mottled-skarr': 'ANT_MERCHANT', scrounge: 'BELLHART_RELICDEALER',
-  squill: 'BAY_SHOPKEEP' };
+  squill: 'BAY_SHOPKEEP', scratch: 'BAY_MANSION_ATTENDANT' };
 // Who offers the wishes of each room js/quests.js FROM names (one mark per room): the Couriers in
 // Bellhart, the Bartender at the Halfway House (Nuu's is the Journal's), the Caretaker in the Songclave…
 // Fleatopia's Mr Mushroom (Aqueduct_05) has nobody of his in the room (null): the wish is taken at
@@ -2357,7 +2401,7 @@ const STEPS = [], GOAL_ACT = {};
    first), needs (what else the shop waits for: NEEDS below) }. Then HOW: the ones a fight drops, a
    person gives or a challenge awards (read in their scenes, design/00-study.md, 21 Oct): more.how
    { kind: 'boss', foe } | { kind: 'npc' | 'challenge', who } | { kind: 'speed' } (the Weavenest's
-   timed run in the Far Fields) | { kind: 'chapel', place, wish } (Shellwood's Weaver Effigy, reached
+   timed run in the Far Fields) | { kind: 'reelbugs', who, n } (Scratch's, for n species) | { kind: 'chapel', place, wish } (Shellwood's Weaver Effigy, reached
    through the Chapel of the Witch after Rite of Rebirth: wiki Weaver Effigy). */
 {
   // What Frey's furnishings wait for that the site names (js/shop.js needs): the Bellhome entered, a
@@ -2384,6 +2428,10 @@ const STEPS = [], GOAL_ACT = {};
     'Memento Seth': { kind: 'challenge', who: N.text('SETH_NPC_MAIN') },   // Aqueduct_05_festival: once SethJoinedFleatopia, his scores beaten
     'Hunter Memento': { kind: 'npc', who: N.text('HUNTER_FAN_MAIN') },     // Halfway_01: Nuu, the Journal complete
     'Sprintmaster Memento': { kind: 'challenge', who: N.text('SPEEDMASTER_SUPER+SPEEDMASTER_MAIN') },   // his last race
+    // Scratch's, for the species of reelbug brought to him (Bay_Mansion_Interior «Give Lure», «Give Key?», «Completed Boards?»).
+    hasLavaLure: { kind: 'reelbugs', who: N.text('BAY_MANSION_ATTENDANT_MAIN'), n: 22 },
+    BayMansionAttendantGaveKey: { kind: 'reelbugs', who: N.text('BAY_MANSION_ATTENDANT_MAIN'), n: 36 },
+    'Reelbug Memento': { kind: 'reelbugs', who: N.text('BAY_MANSION_ATTENDANT_MAIN'), n: 60 },   // every one
     'Weaver Record Sprint_Challenge': { kind: 'speed' },               // Bone_East_Weavehome: it rises once the run is won
     'Weaver Totem Witch': { kind: 'chapel', place: N.text('CHAPEL_WITCH_SUPER+CHAPEL_WITCH_MAIN'), wish: witch },   // Shellwood_25
   };

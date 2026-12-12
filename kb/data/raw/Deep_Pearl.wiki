@@ -11,7 +11,7 @@ Shields the bearer against some damage and can be recharged by repeatedly hittin
 <b>Deep Pearl</b> is a {{CrestSlot|Blue|1}} in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. It grants a shield over [[Hornet (Silksong)|Hornet]]'s rightmost Mask, which recharges as she hits enemies.
 
 == Usefulness ==
-Protects Hornet from {{Damage|1}} worth of damage. Recharges after hitting enemies 7 times. The progress resets when Hornet takes damage.
+Protects Hornet from {{Damage|1}} worth of damage. Recharges after hitting enemies 7 times or resting at a bench. The progress resets when Hornet takes damage.
 == How to Acquire ==
 Award for defeating [[Plasmidia]] in the [[Drowned Depths]].
 {{Gallery
@@ -21,6 +21,36 @@ Award for defeating [[Plasmidia]] in the [[Drowned Depths]].
 
 == Gallery ==
 {{Gallery
+}}
+
+{{Localisation
+|DEname = Tiefenperle
+|DEmeaning = Depths Pearl
+|ESname = Perla profunda
+|ESmeaning = Deep Pearl
+|FRname = Perle naturelle des fonds marins
+|FRmeaning = 
+|ITname = Perla abissale
+|ITmeaning = 
+|JAname = 深みの真珠
+|JAromanised = 
+|JAmeaning = 
+|KOname = 심해 진주
+|KOromanised = 
+|KOmeaning = 
+|PTname = Pérola Profunda
+|PTmeaning = Deep Pearl
+|RUname = Глубинная жемчужина
+|RUromanised = Glubinnaya zhemchuzhina
+|RUmeaning = Deep Pearl
+|TWname = 深海珍珠
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 深海珍珠
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = DEEP_PEARL
+|CODEmeaning = 
 }}
 
 {{Refs|hr=SS}}

@@ -2115,6 +2115,33 @@ have it, so a bench on any island reaches the rest; js/savefile.js lit carries t
 says. Not placed: Bay Saltpilo (in no stock), Reelers' Raft and Hatchery Rock (no room on the map;
 told on the Boatbug's and the Dauntilus's cards).
 
+**Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
+is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
+Act 3:
+- **Saltpillo** lies in Bay_Fort_11. **Linecaster**: Saltservant Scratch (Bay_Mansion_Interior) gives
+  it on taking Reeler's Rite, not at its end. **Deep Pearl**: left by Plasmidia in Bay_Cave_10, who
+  only rises to the Linecaster with the Lifeblood Lure, past the lock of Scratch's Bedchamber Key (36
+  kinds of reelbug). **Seafarer**: the shrine of Bay_Fort_08. tools/gen-how.js HAND, tools/gen-spots.js
+  HAND, tools/gen-collectibles.js WHERE_SEA, tools/gen-requires.js HAND.
+- **Salt Satchel** (the wish Retrieve Fishing Hooks) and **Trextant** (Squill, Bay_Shop, 350
+  rosaries) get their way and mark by themselves once js/collectibles.js WISHES and js/shop.js SHOP
+  have their source: gen-how's PENDING names the two, and any other without a way stops the run.
+- **The evolution** has no mark: its shrine is at Hatchery Rock (bay_treasure_island), no room of
+  the map. Progress names its wish (Sea of Sorrow) and the place.
+- **Ten marks the completionist's list lacks** (gen-spots SEA_EXTRAS, last of the extras): three
+  Relics, three keys, the two lures, Reeler's Memento and the Pearl Cluster (a purse item now, 480
+  rosaries; the keys join the Inventory). Left for their own work: the wishes' things (Lodestone,
+  Groll Plume, Lightning Bulb, the squib jigs, the eggs), the keepsakes (Bright Shells, the Lookout's,
+  Scourer's Flag) and the Brig's lock (it keeps BoatbugReturned: the Boatbug's).
+- **Figures from the game's files** where the wiki has none (tools/extract-tools.py DAMAGE, its header
+  says how the game's code uses each; gen-data.js GAME_FIGURES, which checks the ammo and refill rules
+  against every base red Tool): the Saltpillo's uses, refill, burst and cloud; the Salt Satchel's +20%
+  on the Needle Strike, in the modifiers' sum, and its tick; the Seafarer's Bind (3 x 1 mask, 2.01 s)
+  and rends (1x; charged 1x + 3 x 0.333). From the wiki: her Needle Strike, the Linecaster's damage.
+  Not given: the Deep Pearl's and the Trextant's, said by their own text (the Pearl's shield comes
+  back after 7 needle hits or a bench; whether it takes a two-mask hit whole wasn't read), and how
+  fast a rend follows.
+
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
 two weeks of September 2026).
