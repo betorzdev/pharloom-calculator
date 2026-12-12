@@ -34,6 +34,8 @@
     sosJournal:     { es: '{name}: sus entradas aún no están en el Diario. Las estamos añadiendo.', en: '{name}: its entries aren\'t in the Journal yet. We\'re adding them.' },
     sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
                       en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
+    sosStaleBook:   { es: 'Tu partida se importó antes de que el Diario de la web tuviera las entradas de {name}. Vuelve a importarla para que cuenten.',
+      en: 'Your game was imported before the site\'s Journal had {name}\'s entries. Import it again so they count.' },
     sosClose:       { es: 'Cerrar', en: 'Close' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },

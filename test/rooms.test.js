@@ -256,26 +256,27 @@ test('where each Journal entry is: the game\'s own placements, each scene in one
   assert.strictEqual(R.areaOf('song_enclave'), 'ENCLAVE');
 });
 
-test('every Journal entry has a place, the 29 the game makes at run time too, and a way there', () => {
+test('every Journal entry has a place, the 33 the game makes at run time too, and a way there', () => {
   const JR = require('../js/journal-rooms.js');
   const J = require('../js/journal.js');
   const CO = require('../js/collectibles.js');
   const HOW = globalThis.SS.journalHow, LOADS = globalThis.SS.journalLoads;
-  // All 237: 208 placed, 29 by what names or spawns them (tools/extract-journal-rooms.py RUNTIME).
+  // All 265: 232 placed, 33 by what names or spawns them (tools/extract-journal-rooms.py RUNTIME).
   assert.deepEqual(J.BOOK.filter((e) => !(JR[e.key] || []).length).map((e) => e.key), []);
-  assert.strictEqual(Object.keys(HOW).length, 29);
+  assert.strictEqual(Object.keys(HOW).length, 33);
   for (const [k, how] of Object.entries(HOW)) assert.ok(['record', 'spawn', 'duel'].includes(how), `${k}: ${how}`);
   // Every one is reached from the first room with every station open, so "nearest" has an answer.
   const lit = M.PINS.filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
   const w = R.walk('Tut_01', lit);
+  // All but Captain Blueblood, whose entry is had at Hatchery Rock, where the voyage goes and no door does.
   const off = Object.keys(HOW).filter((k) => !JR[k].some(([s]) => w.has(R.graphScene(s))));
-  assert.deepEqual(off, []);
+  assert.deepEqual(off, ['NAME_PIRATE_BOSS']);
   // So is every placed one, a memory by the room it's entered from (its lower-case name too); the
   // Red Memory, which no door reaches, by the room that loads it (the Wingmoulds', Tut_04).
   assert.strictEqual(R.graphScene('memory_coral_tower'), 'Coral_Tower_01');
   assert.deepEqual(JR.NAME_WHITE_PALACE_FLY.map(([s]) => s), ['Tut_04']);
   const lost = J.BOOK.filter((e) => !JR[e.key].some(([s]) => w.has(R.graphScene(s)))).map((e) => e.key);
-  assert.deepEqual(lost, []);
+  assert.deepEqual(lost, ['NAME_PIRATE_BOSS']);
   const areas = (k) => new Set(JR[k].map(([s]) => R.areaOf(s)).filter(Boolean));
   // Checked against the wiki (kb/data/raw/): the Muckmaggots only where their waters are on
   // (Sinner's Road, Bilewater, Putrified Ducts, Wisp Thicket; Dust_09 is the Exhaust Organ, inside

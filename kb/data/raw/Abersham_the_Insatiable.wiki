@@ -1,0 +1,71 @@
+{{WIP}}
+
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Boss
+| image1 = B Abersham the Insatiable.png
+| location = [[The Pillars]]
+| drops = [[Groll Plume]]
+| health = {{MissingInfo}}
+| damage_modifiers = {{MissingInfo}}
+| numbers_required = 1
+}}
+
+{{Quote
+|Hr = Journal
+|Massive flighted scavenger. Legendary amongst the bugs of Pharloom Bay for its boldness, ferocity, and apparently endless hunger.<hr/>
+This feared king savaged baybugs for an uncontested age. Having faced his fury that dominance is obvious. Who within these waters could have possibly stood against him?
+}}
+
+<b>Abersham the Insatiable</b> is a [[Bosses (Silksong)|boss]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>.
+
+== Background ==
+{{MissingInfo}}
+
+== In-game Events ==
+{{MissingInfo}}
+
+== Behaviour and Tactics ==
+{{AttackDisclaimer}}
+{{MissingInfo}}
+
+== Location ==
+
+== Gallery ==
+{{Gallery
+
+}}
+
+{{Localisation
+|DEname = Abersham der Unersättliche
+|DEmeaning = Abersham the Insatiable (masculine)
+|ESname = Abersham el Insaciable
+|ESmeaning = Abersham the Insatiable
+|FRname = Abersham L’Insatiable
+|FRmeaning = 
+|ITname = Abersham il Vorace
+|ITmeaning = 
+|JAname = 強欲なるアベルシャム
+|JAromanised = 
+|JAmeaning = 
+|KOname = 끝없는 욕망의 애버샴
+|KOromanised = 
+|KOmeaning = 
+|PTname = Abersham, o Insaciável
+|PTmeaning = 
+|RUname = Абершам Ненасытный
+|RUromanised = 
+|RUmeaning = 
+|TWname = 貪食者阿伯沙姆
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 贪食者阿伯沙姆
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = GULL_BOSS
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

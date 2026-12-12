@@ -182,10 +182,15 @@ const EVERBLOOM = 'Tut_04';
 // arena in the High Halls (Hang_17b, where the Reserve Bind it gives lies: Hang_07 and the Choral
 // Chambers are where it wanders); the Bell Eater, called to any Bellway in Act 3, at Bellhart's,
 // under which the Bell Beast gives the Beastling Call once it's beaten.
+const GAME_FOES = require('./journal-game.js').FOES;
 const BOSS_ROOM = { 'raging-conchfly': 'Coral_27', 'moss-mother-ruined-chapel': 'Tut_03', 'lace-the-cradle': 'Song_Tower_01', 'moss-mother-weavenest-atla': 'Weave_03',
   'moss-mother-act-3-moss-grotto': 'Tut_02', 'savage-beastfly-far-fields': 'Bone_East_08',
   lace: 'Bone_East_12', 'savage-beastfly-chapel-of-the-beast': 'Ant_19', 'skull-tyrant': 'Bone_15', moorwing: 'greymoor_08_boss',
-  'second-sentinel': 'Hang_17b', 'bell-eater': 'Belltown_basement' };
+  'second-sentinel': 'Hang_17b', 'bell-eater': 'Belltown_basement',
+  // Sea of Sorrow's (read in the scenes, 12-Dec-2026): Abersham at his nest, The Pillars (his Boss
+  // Scene and wiki page; in The Salty Shell he only attacks the tavern till he's driven off), and
+  // Captain Blueblood in Pharloom Bay's assault (bay_01_boss, Battle Scene's fourth wave).
+  'abersham-the-insatiable': 'Bay_Island_Pillars', 'captain-blueblood': 'bay_01_boss' };
 /* The fights the completionist folds into its boss's entry (its check is the first fight's), each
    with what the save keeps once it's won, read in the scene that fights it (11-Oct-2026): the
    flag Song_Tower_01's boss scene tests, Weave_03's Boss Scene bool, the flag the Far Fields
@@ -204,6 +209,15 @@ const BOSS_MORE = [
   ['moss-mother-act-3-moss-grotto', ['any', ['all', ['not', ['bool', 'Weave_03', 'Boss Scene']], ['kills', 'Mossbone Mother', 2]],
     ['kills', 'Mossbone Mother', 4]], 3],
   ['savage-beastfly-far-fields', ['flag', 'defeatedBoneFlyerGiantGolemScene'], 2],
+  /* Sea of Sorrow's bosses (12-Dec-2026), which the completionist hasn't: the flag each one's scene
+     sets and tests, read in it; Plasmalax keeps only blueWhale_encountered, so his Journal's kill.
+     Act 2, the Bay's rooms' first (ROOM_ACT). Captain Blueblood's second fight, at Hatchery Rock
+     (bay_treasure_island), has no room on the Map: no mark. */
+  ['abersham-the-insatiable', ['flag', 'defeatedBayGull'], 2],
+  ['captain-blueblood', ['flag', 'defeatedBayTownAssault'], 2],
+  ['dreadclaw', ['flag', 'defeatedKelpPirateCrew'], 2],
+  ['plasmalax', ['kills', 'Blueblood Whale', 1], 2],
+  ['plasmidia', ['flag', 'defeatedBlueAngel'], 2],
 ];
 /* A boss whose Act the completionist has wrong: the Summoned Saviour, Steel Soul's, is Act 3 there,
    but its wish (A Vassal Lost) is taken in Act 2 and the author's Steel Soul game beat it then
@@ -262,7 +276,9 @@ const arena = (foe) => {
   if (BOSS_ROOM[foe]) {
     // A room by hand has to be one where the game has its entry (or something naming its record).
     const room = (s) => (R.roomOf(s) || {}).scene;
-    const has = [...rooms.map(([s]) => s), ...((e && P.records[e.key]) || []).map(([s]) => s)].map(room);
+    // Or where its foe of that health stands, when that fight gives no entry (Captain Blueblood flees).
+    const has = [...rooms.map(([s]) => s), ...((e && P.records[e.key]) || []).map(([s]) => s),
+      ...((e && GAME_FOES[e.key]) || []).flatMap((x) => x.scenes)].map(room);
     if (!has.includes(room(BOSS_ROOM[foe]))) fail(`${foe}: BOSS_ROOM's ${BOSS_ROOM[foe]} isn't among the rooms of its Journal entry: read it again`);
     return BOSS_ROOM[foe];
   }
@@ -1578,7 +1594,10 @@ const inScene = (scene, x, y) => {
 // A boss where it is in its arena: the first enemy carrying its Journal record there, else what names
 // it. One waiting just off its scene (the Widow above, Groal under the swamp) comes in where it waits:
 // its point is brought to the scene's edge. One at the scene's origin is parked: not used.
-const foeAt = (foe, scene) => recordAt(bookOf(foe), scene);
+const foeAt = (foe, scene) => {
+  const at = FOE_POINT[foe];
+  return at && lower(at[0]) === lower(scene) ? toMap(hostOf(scene), at[1], at[2]) : recordAt(bookOf(foe), scene);
+};
 /* A Journal entry's enemy in a scene: the first carrying its record there, else what names it. When
    only something parked at the scene's origin names it, the scene's one arena (its BattleScene's
    point, pickups.json battles): Weave_03's pair of Moss Mothers, whose EnemyDeathEffects carry no
@@ -1598,6 +1617,10 @@ const foeAt = (foe, scene) => recordAt(bookOf(foe), scene);
        from the arena it shares with the Fourth Chorus (its Home Point at (80.8, 14.7)) than the
        middle is.
    A record in a scene the Map can't place (Lost Lace's cocoon) is placed below (BOSS_PIN). */
+/* Two of Sea of Sorrow's bosses whose record nothing in their room carries (read in the scenes,
+   12-Dec-2026): Captain Blueblood in the Bay's assault (he flees; his object), and Plasmidia, whose
+   record her Extract sequence gives (her object). */
+const FOE_POINT = { 'captain-blueblood': ['bay_01_boss', 124.78, 11.96], plasmidia: ['Bay_Cave_10', 35, 17.28] };
 const BOSS_KEYS = new Set(BOSSES.map(([foe, , , , more]) => (bookOf((more && more.of) || foe) || {}).key).filter(Boolean));
 const recordAt = (e, scene) => {
   const host = hostOf(scene);   // a boss scene's room (toMap)
@@ -1748,14 +1771,15 @@ for (const [foe, scene, , , more] of BOSSES) put2('boss:' + foe, foeAt((more && 
 // room the Map gives the entry (js/app-map.js, its first room on the map).
 for (const e of J.BOOK) {
   const scene = ((SS.journalRooms[e.key] || []).map(([s]) => s)).find(onMap);
-  if (scene) put2('journal:' + e.id, recordAt(e, scene));
+  if (scene) put2('journal:' + e.id, foeOf.has(e.id) ? foeAt(e.id, scene) : recordAt(e, scene));
 }
 const flat = (c) => (c[0] === 'any' || c[0] === 'all' ? c.slice(1).flatMap(flat) : [c]);
 for (const g of SS.gauntlets.GAUNTLETS) {
   const all = P.battles[lower(g.scene)] || [];
   const named = flat(g.done).map((c) => all.find((b) => (c[0] === 'bool' && lower(c[1]) === lower(g.scene) && b[0] === c[2]) || (c[0] === 'flag' && b[3] === c[1]))).find(Boolean);
   const b = named || (all.length === 1 ? all[0] : null);
-  put2('gaunt:' + g.id, b && inScene(g.scene, b[1], b[2]) ? toMap(g.scene, b[1], b[2]) : null);
+  const host = hostOf(g.scene);   // a boss scene's room (bay_01_boss)
+  put2('gaunt:' + g.id, b && inScene(host, b[1], b[2]) ? toMap(host, b[1], b[2]) : null);
 }
 // Whatever stands at a vendor who moves in Act 3 (SHOP_ACT3): its ':act3' point, theirs there.
 {
@@ -2019,8 +2043,6 @@ const TASKS = [], HUNTS = {}, ASKS = {};
     const ask = ((Q.CHAIN[q] || {}).asks || []).find((a) => a.kind === 'item') || fail(`the hunt ${q} asks for no item in js/quests.js`);
     const at = [];
     for (const [key, scenes] of Object.entries(es)) {
-      // An enemy of Sea of Sorrow's only (in the Bay's rooms alone) waits for the site's Journal of it.
-      if (!J.BOOK.some((e) => e.key === key) && Object.keys(scenes).every((sc) => /^bay_/i.test(sc))) continue;
       if (!J.BOOK.some((e) => e.key === key)) fail(`the hunt ${q}: no Journal entry ${key}`);
       const rooms = new Map((SS.journalRooms[key] || []).map(([s]) => [lower(s), s]));
       for (const [s, [count]] of Object.entries(scenes)) {

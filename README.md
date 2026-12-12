@@ -71,9 +71,9 @@ figure on 92 real saves.
 <td valign="top">
 
 ### Hunter's Journal
-The **236 entries** by area or in the Journal's order, each in a ring that fills with its kills,
-and the ones missing closest to your bench. The count works as Nuu's: 230 for the Hunter's
-Memento (231 in Steel Soul).
+The **264 entries** (Sea of Sorrow's 28 among them) by area or in the Journal's order, each in a ring that fills with its kills,
+and the ones missing closest to your bench. The count works as Nuu's: 258 for the Hunter's
+Memento (259 in Steel Soul; 230 and 231 for a save from before 1.1).
 
 </td>
 <td valign="top">

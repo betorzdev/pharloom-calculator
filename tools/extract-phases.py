@@ -71,8 +71,12 @@ SCENE_KEY = {
     ('library_13', 'Trobbio'): 'NAME_TROBBIO', ('library_13', 'Tormented Trobbio'): 'NAME_TORMENTED_TROBBIO',
     'organ_01': 'NAME_PHANTOM', 'bellway_centipede_arena': 'NAME_GIANT_CENTIPEDE',
     'dock_09': 'NAME_DOCK_GUARD_THROWER', 'belltown_08': 'NAME_WISP_PYRE_EFFIGY',
+    # Sea of Sorrow's (12-Dec-2026): the Captain at Hatchery Rock and Plasmidia.
+    ('bay_01_boss', 'Bay Pirate Boss'): 'NAME_PIRATE_BOSS', ('bay_treasure_island', 'Bay Pirate Boss'): 'NAME_PIRATE_BOSS',
+    ('bay_cave_10', 'Blue Angel'): 'NAME_BLUEBLOOD_ANGEL',
 }
-SCENE_FOE = {'bone_east_12': 'lace', 'song_tower_01': 'lace-the-cradle', 'coral_27': 'raging-conchfly', 'coral_11': 'great-conchfly'}
+SCENE_FOE = {'bone_east_12': 'lace', 'song_tower_01': 'lace-the-cradle', 'coral_27': 'raging-conchfly', 'coral_11': 'great-conchfly',
+             'bay_01_boss': 'captain-blueblood', 'bay_treasure_island': 'captain-blueblood-hatchery-rock'}
 # The fights broken in pieces, each with a health of its own in its FSM: by scene, the FSMs in the
 # order the fight breaks them (Father of the Flame's lanterns, then its core).
 PIECES = {'belltown_08': ['wisp_brazier_arm', 'Take Damage']}

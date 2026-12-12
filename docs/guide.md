@@ -12,7 +12,7 @@ and the arrows walk it. **Share** copies the site's address, nothing more: no sc
 language. The screen bar has six screens in a row, in the order the site matters: Your game, Map,
 Progress, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion and Journal the entries Nuu counts
-(`63%`, `120/230`); in Free mode the bar only has the names. On a phone the six don't fit, so
+(`63%`, `120/258`); in Free mode the bar only has the names. On a phone the six don't fit, so
 Inventory folds under Your game: while you're in either, a second row under the bar switches
 between the two.
 
@@ -117,6 +117,9 @@ none of its Tools or its Crest, and the site doesn't keep the file to read them 
 game's own completion is above the site's, a notice above every screen («Mar del Pesar») says so,
 with both figures, and its **Import** button imports the save again into that profile; it goes once
 that's done (`js/app-saves.js`, `staleSos`; such a slot has no `seafarerUp`, which every import since writes).
+The same notice, about the Journal, shows on a 1.1 profile read before the site had the expansion's
+entries (`staleBook`: no `book` in its profile): until it's imported again those show as not seen and
+its count is short of them. A profile whose save the site keeps is read again by itself at the next visit.
 
 What travels is the profile's game as the site reads it (`gameOf`), packed against the site's own
 data: every list the data has (pieces, ways, wishes, checks, rooms, Tools, Crests, quests, bosses,
@@ -321,10 +324,13 @@ with a build opens it in Free mode; if you were in a save, the page goes to Free
 While Sea of Sorrow's entries aren't in yet, a notice under the title says so, with the expansion's
 medallion; its × closes it for good in this browser, on the Map too (`pharloom.sosNote`).
 
-The Hunter's Journal. On top, the count for Nuu's Hunter's Memento as a ring (230 required, 231
-in Steel Soul; the bright arc is what's complete, the dim one what you've seen), and beside it the
+The Hunter's Journal. On top, the count for Nuu's Hunter's Memento as a ring (258 required, 259
+in Steel Soul, Sea of Sorrow's 28 included, as the game asks since 1.1; the bright arc is what's complete, the dim one what you've seen), and beside it the
 four entries you're missing closest to your bench, with how many kills to
-go. Under it, the 236 portraits (237 in Steel Soul) **by area**, the areas with the most missing
+go. A save from before 1.1 has the Journal of its own game, by the version it carries: 236 entries and
+230 (231) to do, without the expansion's. A game that got the Memento then and went on to 1.1 keeps it,
+and its ring says «Completado» / "Completed" over the new count instead of the Memento's name. With no
+save, or one whose version isn't known, the Journal is today's. Under it, the 264 portraits (265 in Steel Soul) **by area**, the areas with the most missing
 first and each with its count (6/20) and a small round pin, which opens the Map on the rooms of
 that area where its entries not yet complete are met, or **in the Journal's order**; entries with no
 place go last, under "Elsewhere". Beside the search, two choices in words under their labels: **Show** "What's
@@ -344,16 +350,17 @@ is dimmed, and each room's card says when it has them: Act 3 only, gone when Act
 only in a gauntlet's waves), the description, and under the Hunter's symbol the Hunter's note once complete, or the
 game's «Defeat 11 more to complete the hunter's notes.» (the Void Tendrils has no kills: it says «Completed by inspecting its rune-scroll.» instead). An entry is complete when the save lists it
 with its kills done: the game writes them even for the entries it completes another way, and on
-the saves where Nuu has given the Memento the site counts all 230. In Free mode, the whole
+the saves where Nuu has given the Memento the site counts all 230 of the base game's. In Free mode, the whole
 Journal.
 
 **Where**: each entry says the places it's found, the most first, from the game's own files: for
-208 of the 237, the areas its enemies are placed in; for the other 29, which the game makes as you
+232 of the 265, the areas its enemies are placed in; for the other 33, which the game makes as you
 play, the rooms of what makes them: a boss's arena, the waters where the Muckmaggots are on, each
 Sandcarver's pit, the cocoons and corpses that let Gloomsacs, Winged Lifeseeds and Shellwood Gnats
 out, the Void Mass's cores, and for Shakra and Garmond & Zaza the room of their duel. Lost Lace's
 arena and the Bell Eater's aren't on the map, so they count as the rooms that take you there: the
-Abyss's dive, and every Bellway station. In a save, also the nearest one from your bench,
+Abyss's dive, and every Bellway station. The Reelers' Raft and Hatchery Rock, where Captain Blueblood's
+entry is had, aren't on it either: named, with no pin. In a save, also the nearest one from your bench,
 and with no entry picked the pane lists what's missing closest, with the kills each still needs;
 tap one to read it. Nearness goes by the game's doors, the Cogwork Core's lift to the Cradle and
 the stations you've opened; Verdania, the Mist and the caravan by the ways the game decides as you
@@ -452,13 +459,13 @@ the Wisp and the Winged Lifeseed have no health or modifiers there and die to th
 their card says so. The Muckmaggots, the Sandcarver and the Void Tendrils can't be hit that way
 (the water, the sand pits and an entry completed from a rune-scroll), so they aren't in it.
 
-**Enemy gauntlets**: the other half of the screen, the game's 49 arenas of waves, each named by
+**Enemy gauntlets**: the other half of the screen, the game's 56 arenas of waves, each named by
 its place or its area, with its reward (the game's name for it, when it gives something the game
 names; when the wiki says none but the arena drops a pickup once won, that one: the Whispering
 Vaults' second, the Acolytes', drops a Heavy Rosary Necklace). For each wave, its enemies with their health, your slash's damage against each and how
 many kill it; for the whole arena, its health and the quickest way through, silk and loads
 carried from wave to wave (an estimate: each enemy's damage at your Needle's level). In a save,
-a tick on each one you've cleared and how many of the 49; a gauntlet cleared also shows in
+a tick on each one you've cleared and how many of the 56; a gauntlet cleared also shows in
 "Since the previous save". Most are read from the arena's own flag in the save; the bosses'
 from the boss defeated, and a few that save nothing from what the fight leaves (the lava
 challenge's flag, the Vintage Nectar picked up, Sherma's wish). The four Coral Tower floors
@@ -1158,7 +1165,7 @@ completion, and what each is for is here, not on the page:
   area the wiki gives it;
 - the abilities outside the 100% (Beastling Call and Elegy of the Deep under Act 3, where the Map
   has them);
-- the 49 enemy gauntlets, named as Combat names them.
+- the 56 enemy gauntlets, named as Combat names them.
 
 **Tasks** («Tareas», the game's pane), the third tab (its card: the pause menu's Wishes tab and how
 many are done): the 21 main objectives and the 53 wishes, 74 in all, laid out as where you take
@@ -1312,8 +1319,9 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   `tools/extract-benches.py` (`js/benches.js`); their pictures are the wiki's
   (`assets/benches/`, `npm run art`).
 - **Sprites and icons**: Hornet, the masks, the spool, the five Needles, the benches (`npm run art`) and the
-  inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's 237
-  portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project.
+  inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's
+  portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project;
+  Sea of Sorrow's 28 portraits come from the installed game (`tools/extract-journal-art.py`).
 - **The map**: the pieces of the game's own map screen and their rules, extracted from the
   installed game's files by `tools/extract-map.py` (`assets/map/pieces.webp`, `pieces-hd.webp`,
   `js/map.js`), shown as the Hollow Knight site shows its map, as a fan project.

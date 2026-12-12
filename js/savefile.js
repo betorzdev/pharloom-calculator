@@ -633,8 +633,9 @@
   const taskKey = (x) => x[0] + ' ' + x[3] + ' ' + JSON.stringify(x[2]);
   const TASK_AT = new Map();
   SP.TASKS.forEach((x, i) => { const k = taskKey(x); TASK_AT.set(k, [...(TASK_AT.get(k) || []), i]); });
+  // meta.book: how many Journal entries the site read then (js/app-saves.js staleBook: a slot kept before Sea of Sorrow's has none).
   function toSnapshot(pd, sd = null, saved = null) {
-    return snapOf(game(pd, sd), { ...meta(pd), saved: Number.isFinite(saved) && saved > 0 ? saved : null });
+    return snapOf(game(pd, sd), { ...meta(pd), book: Object.keys(CO.JOURNAL).length, saved: Number.isFinite(saved) && saved > 0 ? saved : null });
   }
   /* A game (game()'s or gameOf()'s: the lists by their places in today's data) and its profile
      (meta() and when it was saved) → the slot's keys. js/handoff.js makes a slot with it from the

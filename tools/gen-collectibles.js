@@ -102,6 +102,14 @@ for (const it of load('huntersJournal.ts')) {
   const id = bookByName.get(norm(it.name)) || fail(`no Journal entry named ${it.name}`);
   JOURNAL[id] = it.parsingInfo.internalId;
 }
+// The entries the completionist doesn't list yet (Sea of Sorrow's 28, 12-Dec-2026): their save names
+// from the game's own records (kb/data/game/journal.json, tools/extract-journal.py), by key; and the
+// ones it lists, checked against them.
+const RECORD = require('./journal-game.js').BY_KEY;
+for (const e of J.BOOK) {
+  if (!JOURNAL[e.id]) JOURNAL[e.id] = RECORD.get(e.key).save;
+  else if (JOURNAL[e.id] !== RECORD.get(e.key).save) fail(`${e.name.en}: the completionist's save name is ${JOURNAL[e.id]}, the game's ${RECORD.get(e.key).save}`);
+}
 const lost = J.BOOK.filter((e) => !JOURNAL[e.id]).map((e) => e.id);
 if (lost.length) fail(`Journal entries with no save name: ${lost.join(', ')}`);
 

@@ -135,18 +135,18 @@ const PAGES = [
   {
     id: 'journal', view: 'journal', slug: { es: 'diario-de-caza', en: 'hunters-journal' },
     link: { es: 'Diario de caza', en: 'Hunter\'s Journal' },
-    title: { es: 'Diario de caza de Silksong: las 236 entradas y qué te falta', en: 'Silksong Hunter\'s Journal: all 236 entries and what\'s left' },
+    title: { es: 'Diario de caza de Silksong: las 264 entradas y qué te falta', en: 'Silksong Hunter\'s Journal: all 264 entries and what\'s left' },
     description: {
-      es: 'Las 236 entradas del Diario de caza de Hollow Knight: Silksong, con los textos y las notas del juego, cuántos enemigos te faltan para cada una y para el Recuerdo de cazadora.',
-      en: 'The 236 entries of Hollow Knight: Silksong\'s Hunter\'s Journal, with the game\'s texts and notes, how many kills each one still needs, and how far you are from the Hunter\'s Memento.',
+      es: 'Las 264 entradas del Diario de caza de Hollow Knight: Silksong, con los textos y las notas del juego, cuántos enemigos te faltan para cada una y para el Recuerdo de cazadora.',
+      en: 'The 264 entries of Hollow Knight: Silksong\'s Hunter\'s Journal, with the game\'s texts and notes, how many kills each one still needs, and how far you are from the Hunter\'s Memento.',
     },
     body: [
-      { es: 'El Diario de caza como el del juego: cada entrada con su retrato, su descripción y, cuando la completas, sus notas de caza, y cuántos enemigos te faltan para cada una. Nuu da el Recuerdo de cazadora al completar las 230 necesarias (231 en Alma de acero): seis son opcionales.',
-        en: 'The Hunter\'s Journal as the game\'s: each entry with its portrait, its description and, once you complete it, the hunter\'s notes, and how many kills each one still needs. Nuu gives the Hunter\'s Memento for the 230 required ones (231 in Steel Soul): six are optional.' },
+      { es: 'El Diario de caza como el del juego: cada entrada con su retrato, su descripción y, cuando la completas, sus notas de caza, y cuántos enemigos te faltan para cada una. Nuu da el Recuerdo de cazadora al completar las 258 necesarias (259 en Alma de acero), las 28 de Mar del Pesar incluidas: seis son opcionales. En una partida de antes de la versión 1.1, 230 (231).',
+        en: 'The Hunter\'s Journal as the game\'s: each entry with its portrait, its description and, once you complete it, the hunter\'s notes, and how many kills each one still needs. Nuu gives the Hunter\'s Memento for the 258 required ones (259 in Steel Soul), Sea of Sorrow\'s 28 included: six are optional. In a game from before version 1.1, 230 (231).' },
     ],
     faq: [
       { q: { es: '¿Cuántas entradas tiene el Diario de caza?', en: 'How many entries does the Hunter\'s Journal have?' },
-        a: { es: '236 en el modo Clásico y 237 en Alma de acero. Para el Recuerdo de cazadora hacen falta 230 (231): seis son opcionales.', en: '236 in Classic and 237 in Steel Soul. The Hunter\'s Memento needs 230 (231): six are optional.' } },
+        a: { es: '264 en el modo Clásico y 265 en Alma de acero, con las 28 de Mar del Pesar. Para el Recuerdo de cazadora hacen falta 258 (259): seis son opcionales.', en: '264 in Classic and 265 in Steel Soul, with Sea of Sorrow\'s 28. The Hunter\'s Memento needs 258 (259): six are optional.' } },
       FREE,
     ],
   },
@@ -179,8 +179,8 @@ const PAGES = [
       en: 'How many hits each enemy and boss of Hollow Knight: Silksong takes with your build, through its own modifiers at your level, black-threaded in Act 3, and the enemy gauntlets.',
     },
     body: [
-      { es: 'En Silksong cada enemigo recibe distinto daño según el nivel de lo que le golpea: por eso los golpes para matarlo son una pregunta por enemigo. Elige uno de los 262 de la wiki, o uno de los 49 desafíos de enemigos, y la web te da el daño de cada uno de tus ataques contra él, cuántos hacen falta y la forma más rápida de acabar, con tus herramientas y tu seda. Y al revés: cuántos golpes de cada ataque suyo te matan.',
-        en: 'In Silksong each enemy takes different damage depending on the level of what hits it: so hits to kill it is a question per enemy. Pick one of the wiki\'s 262, or one of the 49 enemy gauntlets, and the site gives you each of your attacks\' damage against it, how many it takes and the quickest way through, with your Tools and your silk. And the other way: how many hits of each of its attacks kill you.' },
+      { es: 'En Silksong cada enemigo recibe distinto daño según el nivel de lo que le golpea: por eso los golpes para matarlo son una pregunta por enemigo. Elige uno de los 292, o uno de los 56 desafíos de enemigos, y la web te da el daño de cada uno de tus ataques contra él, cuántos hacen falta y la forma más rápida de acabar, con tus herramientas y tu seda. Y al revés: cuántos golpes de cada ataque suyo te matan.',
+        en: 'In Silksong each enemy takes different damage depending on the level of what hits it: so hits to kill it is a question per enemy. Pick one of the 292, or one of the 56 enemy gauntlets, and the site gives you each of your attacks\' damage against it, how many it takes and the quickest way through, with your Tools and your silk. And the other way: how many hits of each of its attacks kill you.' },
     ],
     faq: [
       { q: { es: '¿Por qué el mismo tajo hace distinto daño a cada enemigo?', en: 'Why does the same slash deal different damage to each enemy?' },

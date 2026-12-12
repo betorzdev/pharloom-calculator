@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* tools/gen-gauntlets.js — generates js/gauntlets.js: the 49 enemy gauntlets, each with its area,
+/* tools/gen-gauntlets.js: generates js/gauntlets.js: the 56 enemy gauntlets (the wiki's 49 and
+   seven of Sea of Sorrow's, from the game: SEA, below), each with its area,
    its place, its reward and its waves.
      node tools/gen-gauntlets.js       (npm run data runs it with the other generators)
    Offline: it reads kb/data/raw/ (npm run kb) and the game's text dump.
@@ -23,6 +24,8 @@ const { names } = require('./names.js');
 const { write } = require('./emit.js');
 require('../js/enemies.js');
 require('../js/collectibles.js');
+require('../js/journal-rooms.js');
+require('../js/map.js');
 const EN = globalThis.SS.enemies;
 const CO = globalThis.SS.collectibles;
 
@@ -183,6 +186,34 @@ const ACT = {
   'underworks-1': 2, 'underworks-2': 2, 'underworks-3': 2, verdania: 3, 'whispering-vaults-1': 2,
   'whispering-vaults-2': 2, 'whiteward-1': 2, unravelled: 2,
 };
+/* Sea of Sorrow's, which the wiki's page hasn't (12-Dec-2026): the BattleScenes of its rooms with
+   something of the save's to say they're won, their waves as tools/extract-battles.py lists them and
+   the enemies under each wave by their Journal record (patch 1.1.33339, read the same day). In the
+   Fort's first (Bay_Fort_04), the two crews of the cannons are its first two waves. Act 2, as the
+   Bay's rooms (js/spots.js ROOM_ACT). Left out, since the save keeps nothing that tells them:
+   Bay_Fort_12's (on the way out of the Fort) and Hatchery Rock's two (bay_armada, off the map); and the
+   Reelers' Raft's (bay_raft, off the map). The run stops if the wiki lists them, so they're its then. */
+const SEA = [
+  { id: 'captain-blueblood', scene: 'bay_01_boss', done: ['flag', 'defeatedBayTownAssault'],
+    unused: { 'scourer-hookswain': 1, 'scourer-cannoneer': 1 },   // under its switched off «Unused», in no wave
+    waves: [{ 'scourer-hookswain': 1, 'scourer-rigfly': 1 }, { 'scourer-cannoneer': 2 }, { 'scourer-cannoneer': 1, 'scourer-rigfly': 1 }, { 'captain-blueblood': 1 }] },
+  { id: 'scourers-fort-1', scene: 'Bay_Fort_04', done: ['flag', 'Bay_Fort_04_completedBattle'],
+    waves: [{ 'scourer-hookswain': 1, 'scourer-rigfly': 1 }, { 'scourer-cannoneer': 2 }, { 'scourer-hookswain': 2, 'scourer-rigfly': 1 },
+      { 'scourer-hookswain': 1, 'scourer-rigfly': 1, 'scourer-cannoneer': 1 }] },
+  { id: 'scourers-fort-2', scene: 'Bay_Fort_08', done: ['flag', 'bayFort08_battleCompleted'],
+    waves: [{ 'scourer-hookswain': 2 }, { 'scourer-hookswain': 1, 'scourer-cannoneer': 1 }, { 'scourer-bosun': 1 }] },
+  { id: 'sharpshoal-reef', scene: 'Bay_Island_Test', done: ['flag', 'bayCrashedAirshipBattleCompleted'],
+    waves: [{ 'scourer-cannoneer': 1, 'scourer-rigfly': 1 }, { 'scourer-breacher': 1 }, { 'scourer-pinchclaw': 1 }, { 'scourer-cannoneer': 1 },
+      { 'scourer-breacher': 1 }, { 'scourer-pinchclaw': 1 }, { 'scourer-rigfly': 2 }, { 'scourer-breacher': 1 }] },
+  { id: 'the-dauntilus-1', scene: 'Bay_Ship_06', done: ['bool', 'Bay_Ship_06', 'Battle Scene'],
+    waves: [{ 'scourer-hookswain': 1, 'scourer-cannoneer': 1 }, { 'scourer-rigfly': 1, 'scourer-pinchclaw': 1 }, { 'scourer-breacher': 1 },
+      { 'scourer-hookswain': 1, 'scourer-pinchclaw': 1 }, { 'scourer-breacher': 1 }, { 'scourer-hookswain': 1, 'scourer-rigfly': 1, 'scourer-cannoneer': 1 }] },
+  { id: 'the-dauntilus-2', scene: 'Bay_Ship_08', done: ['bool', 'Bay_Ship_08', 'Battle Scene'],
+    waves: [{ 'scourer-rigfly': 1, 'scourer-cannoneer': 1 }, { 'scourer-breacher': 1 }, { 'scourer-hookswain': 1, 'scourer-rigfly': 1 },
+      { 'scourer-breacher': 2 }, { 'scourer-cannoneer': 1, 'scourer-pinchclaw': 1 }, { 'scourer-breacher': 1 }] },
+  { id: 'dreadclaw', scene: 'Bay_Cave_11', done: ['flag', 'defeatedKelpPirateCrew'],
+    waves: [{ 'scourer-hookswain': 1, 'scourer-rigfly': 1, 'scourer-cannoneer': 1 }, { 'scourer-rigfly': 1, 'scourer-pinchclaw': 1 }, { 'scourer-cannoneer': 1 }, { dreadclaw: 1 }] },
+];
 const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(silksong\)$/, '').trim();
 
 (async () => {
@@ -260,9 +291,26 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
   }
   if (out.length !== 49) fail(`${out.length} gauntlets, the wiki says 49`);
   for (const id of [...Object.keys(DONE), ...Object.keys(SCENE), ...Object.keys(ACT)]) if (!out.some((g) => g.id === id)) fail(`"${id}" isn't one of the wiki's`);
+  require('../js/rooms.js');
+  for (const g of SEA) {
+    if (out.some((x) => x.id === g.id)) fail(`the wiki lists ${g.id} now: SEA's goes`);
+    const b = arenaOf(g.scene, g.done);
+    // Every wave's enemies against the scan's count for that arena (js/journal-rooms.js WHEN).
+    const n = {};
+    for (const w of g.waves) for (const [f, k] of Object.entries(w)) n[f] = (n[f] || 0) + k;
+    for (const [f, k] of Object.entries(n)) {
+      const foe = EN.FOES.find((x) => x.id === f) || fail(`${g.id}: no enemy ${f}`);
+      const when = ((globalThis.SS.journalWhen || {})[foe.key] || {})[g.scene];
+      const read = when && when.filter((x) => x[2]).reduce((t, x) => t + x[1], 0);
+      if (read != null && read !== k + ((g.unused || {})[f] || 0)) fail(`${g.id}: ${k} ${f}, the game's arena has ${read}`);
+    }
+    out.push({ id: g.id, area: globalThis.SS.rooms.areaOf(g.scene) || fail(`${g.id}: ${g.scene} has no area`),
+      reward: (b && droppedBy(g.scene, g.done, D)) || undefined, waves: g.waves.map((w) => Object.entries(w)),
+      done: g.done, scene: g.scene, act: 2, expansion: true });
+  }
   const size = write(OUT, `js/gauntlets.js — the enemy gauntlets: an arena's waves, each an enemy and how many.
    GENERATED by tools/gen-gauntlets.js from kb/data/raw/ (hollowknight.wiki's "Enemy Gauntlets
-   (Silksong)" and its subpages) and the game's text: not edited by hand. Change the generator and
+   (Silksong)" and its subpages), Sea of Sorrow's from the game's files, and the game's text: not edited by hand. Change the generator and
    run npm run data.
 
      id        the wiki's subpage, as a slug          area    js/collectibles.js's AREAS id
@@ -272,6 +320,7 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
      done      how a save says it's cleared, as js/collectibles.js's conditions (js/savefile.js)
      scene     the game's scene it's fought in (js/rooms.js places it on the map)
      act       the first Act it can be fought in
+     expansion Sea of Sorrow's, from the game's scenes (tools/gen-gauntlets.js SEA), not the wiki
      gone      when it can't be fought any more: { gauntlet: the other of its pair, once that one's
                done } or 'act3' (the game swaps its arena out when Act 3 begins); none: always there`,
   'gauntlets', [['GAUNTLETS', out]]);

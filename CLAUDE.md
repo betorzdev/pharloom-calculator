@@ -131,8 +131,9 @@ From the study (`design/00-study.md`) and the wiki's damage page:
   4 each); the spool from 9 to 18 (18 fragments, 2 each), 21 with the Spool Extender.
 - **Completion is 100%, half of it Tools** (51), and 7 points are Act 3's: 93% is the most a
   game shows before it. The Journal, bosses and Wishes don't count.
-- **The Journal has 236 entries (237 in Steel Soul), and Nuu's reward needs 230 (231)**: six are
-  optional. The save stores kills per entry directly.
+- **The Journal has 264 entries (265 in Steel Soul), and Nuu's reward needs 258 (259)**: six are
+  optional, and Sea of Sorrow's 28 count. A save of 1.0 has none of those: 236 (237), 230 (231), by
+  its version (`js/completion.js` `inBook`). The save stores kills per entry directly.
 - **There is no Godhome**: no boss rush, no rematches. The Elegy memories close once won.
 - **The wiki disagrees with itself in places** (Silk Heart timing, Longclaw's range, the Witch's
   Needle Strike hits): take the damage page's number and note the other.

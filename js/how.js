@@ -240,7 +240,7 @@
       saltpillo: [],
       linecaster: [],
       'salt-satchel': [],
-      'deep-pearl': [],
+      'deep-pearl': [{ kind: 'boss', foe: 'plasmidia' }],
       trextant: [],
     },
     crests: {

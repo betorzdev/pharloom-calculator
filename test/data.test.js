@@ -121,7 +121,8 @@ test('the enemies: 201 standard rows and 61 boss rows, five modifiers each, join
 });
 
 test('the enemies the tables lack, from the game: Wisp and Winged Lifeseed, one hit, no modifiers', () => {
-  const game = E.FOES.filter((f) => f.src === 'game');
+  const sea = new Set(J.BOOK.filter((e) => e.expansion).map((e) => e.key));
+  const game = E.FOES.filter((f) => f.src === 'game' && !sea.has(f.key));
   assert.deepEqual(game.map((f) => f.key), ['NAME_WISP', 'NAME_LIFEBLOOD_FLY']);
   for (const f of game) {
     assert.equal(f.hp, 1, f.id);
@@ -134,15 +135,29 @@ test('the enemies the tables lack, from the game: Wisp and Winged Lifeseed, one 
   const EG = require('../js/engine.js');
   assert.equal(EG.compute({ needle: 0 }, { foe: game[0] }).needle.attacks[0].uses, 1);
   // Every Journal entry has a row but those with no health in the game: the Muckmaggots, the
-  // Sandcarver and the Void Tendrils.
+  // Sandcarver and the Void Tendrils; of Sea of Sorrow's, the Saltspores and the Flinnskipper.
   const rows = new Set(E.FOES.map((f) => f.key));
-  assert.deepEqual(J.BOOK.filter((e) => !rows.has(e.key)).map((e) => e.key), ['NAME_MAGGOTS', 'NAME_SAND_CENTIPEDE', 'NAME_ABYSS_TENDRIL']);
+  assert.deepEqual(J.BOOK.filter((e) => !rows.has(e.key)).map((e) => e.key), ['NAME_MAGGOTS', 'NAME_SAND_CENTIPEDE', 'NAME_SALTSPORE', 'NAME_FLYING_REELBUG', 'NAME_ABYSS_TENDRIL']);
 });
 
-test('the Journal: 236 entries (237 in Steel Soul), 230 needed for Nuu\'s reward, six optional', () => {
-  assert.equal(J.BOOK.filter((e) => !e.steel).length, 236);
-  assert.equal(J.BOOK.length, 237);
-  assert.deepEqual(J.REQUIRED, { classic: 230, steel: 231 });
+test("Sea of Sorrow's enemies and bosses, from the game: five modifiers each, the Captain's two fights", () => {
+  const sea = new Set(J.BOOK.filter((e) => e.expansion).map((e) => e.key));
+  const rows = E.FOES.filter((f) => sea.has(f.key));
+  assert.equal(rows.length, 28, '26 entries with health, the Groll and the Captain twice');
+  for (const f of rows) {
+    assert.equal(f.mods.length, 5, f.id);
+    assert.ok(f.hp > 0 && (!f.bt || f.bt >= f.hp), f.id);
+  }
+  assert.deepEqual(rows.filter((f) => f.boss).map((f) => [f.id, f.hp]), [['abersham-the-insatiable', 1000], ['captain-blueblood', 400],
+    ['captain-blueblood-hatchery-rock', 1600], ['dreadclaw', 1100], ['plasmalax', 950], ['plasmidia', 1750]]);
+});
+
+test('the Journal: 264 entries (265 in Steel Soul), 28 of them Sea of Sorrow\'s, 258 needed for Nuu\'s reward, six optional', () => {
+  assert.equal(J.BOOK.filter((e) => !e.steel).length, 264);
+  assert.equal(J.BOOK.length, 265);
+  assert.equal(J.BOOK.filter((e) => e.expansion).length, 28);
+  assert.deepEqual(J.BOOK.map((e) => e.n), J.BOOK.map((e, i) => i + 1));
+  assert.deepEqual(J.REQUIRED, { classic: 258, steel: 259 });
   assert.deepEqual(J.BOOK.filter((e) => e.optional).map((e) => e.id),
     ['flintbeetle', 'palestag', 'shakra', 'garmond-and-zaza', 'lost-garmond', 'lost-lace']);
   assert.equal(J.BOOK[0].id, 'mossgrub');
@@ -159,10 +174,11 @@ test("the save's pieces and areas: every piece's area is one of the game's, and 
   assert.equal(CO.AREAS.CORAL_STEPS.es, 'Escalones Ajados');
 });
 
-test('the 49 enemy gauntlets: every wave\'s enemies are in js/enemies.js, every area is the game\'s, each says how it\'s cleared', () => {
+test('the 56 enemy gauntlets (the wiki\'s 49, seven of Sea of Sorrow\'s): every wave\'s enemies are in js/enemies.js, every area is the game\'s, each says how it\'s cleared', () => {
   const G = require('../js/gauntlets.js').GAUNTLETS;
   const CO = require('../js/collectibles.js');
-  assert.equal(G.length, 49);
+  assert.equal(G.filter((g) => !g.expansion).length, 49);
+  assert.equal(G.filter((g) => g.expansion).length, 7);
   const ids = new Set(E.FOES.map((f) => f.id));
   for (const g of G) {
     assert.ok(g.waves.length > 0, g.id);
@@ -193,7 +209,7 @@ test('each boss\'s phases, from the game, against the wiki\'s phase labels', () 
     'bell-beast': [1, 3], 'bell-eater': [2, 3], 'forebrothers-signis-and-gron': [2, 4], 'clover-dancers': [1, 2], 'cogwork-dancers': [0, 4], 'crust-king-khann': [2, 3],
     'grand-mother-silk': [5, 6], 'gurr-the-outcast': [2, 3], 'lace': [2, 3], 'last-judge': [2, 3],
     'lost-lace': [0, 4], 'moss-mother': [0, 2], 'palestag': [0, 2], 'pinstress': [0, 2],
-    'plasmified-zango': [0, 5], 'savage-beastfly': [2, 3], 'second-sentinel': [0, 2],
+    'plasmidia': [2, 4], 'plasmified-zango': [0, 5], 'savage-beastfly': [2, 3], 'second-sentinel': [0, 2],
     'shrine-guardian-seth': [2, 3], 'sister-splinter': [2, 3], 'skarrsinger-karmelita': [2, 3],
     'summoned-saviour': [0, 3], 'voltvyrm': [0, 3],
   };
@@ -206,14 +222,14 @@ test('each boss\'s phases, from the game, against the wiki\'s phase labels', () 
     if (want) assert.deepEqual(got, want, page);
     else { assert.equal(got[1], got[0], `${page}: ${got[0]} phases on the wiki, ${got[1]} from the game`); if (wiki) same++; }
   }
-  assert.equal(same, 15);   // with Father of the Flame's two bars and Phantom's rage
+  assert.equal(same, 16);   // with Father of the Flame's two bars, Phantom's rage and Plasmalax's two
   // Every boss in js/phases.js is one of js/enemies.js, and every page MORE names is one the loop
   // above reads (a page renamed away would leave its line unchecked).
   for (const id of Object.keys(P)) assert.ok(E.FOES.some((f) => f.id === id && f.boss), id);
   for (const page of Object.keys(MORE)) assert.ok(E.ATTACKS[page], `${page} isn't a page with attacks`);
   // A boss with phases whose page has no attack list can't be set against the wiki: known ones only.
   const unchecked = [...new Set(Object.keys(P).map((id) => E.FOES.find((f) => f.id === id).page))].filter((pg) => !E.ATTACKS[pg]).sort();
-  assert.deepEqual(unchecked, []);
+  assert.deepEqual(unchecked, ['abersham-the-insatiable', 'captain-blueblood', 'dreadclaw']);   // no attacks on their pages yet (12-Dec-2026)
 });
 
 test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its shape, and the wiki\'s {{damage}} for the same enemies', () => {
@@ -222,16 +238,15 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
   const path = require('path');
   const W = require('../tools/wiki.js');
   const journal = new Set(J.BOOK.map((e) => e.key));
-  // Sea of Sorrow's 25 enemies come with the site's Journal of them (design/00-study.md §9): each one
-  // a record of the game's, with its drawing.
-  const sea = Object.keys(DMG.BY_KEY).filter((k) => !journal.has(k));
-  assert.equal(sea.length, 25);
-  for (const k of sea) assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'journal', 'art', k.toLowerCase() + '.webp')), `${k}: no record's drawing`);
-  const keys = Object.keys(DMG.BY_KEY).filter((k) => journal.has(k));
+  assert.deepEqual(Object.keys(DMG.BY_KEY).filter((k) => !journal.has(k)), []);
+  // Sea of Sorrow's: 25 of its 28.
+  const sea = new Set(J.BOOK.filter((e) => e.expansion).map((e) => e.key));
+  assert.equal(Object.keys(DMG.BY_KEY).filter((k) => sea.has(k)).length, 25);
+  const keys = Object.keys(DMG.BY_KEY).filter((k) => !sea.has(k));
   assert.equal(keys.length, 220);
   assert.equal(DMG.BARBED, 2);   // the Gameplay settings' barbedWireDamageTakenMultiplier
   const masks = (l) => Array.isArray(l) && l.length && l.every((m, i) => Number.isInteger(m) && m >= 1 && m <= 4 && (!i || m > l[i - 1]));
-  for (const k of keys) {
+  for (const k of Object.keys(DMG.BY_KEY)) {
     const d = DMG.BY_KEY[k];
     assert.ok(journal.has(k), `${k} is no Journal entry`);
     assert.ok(d.body || d.attacks, k);
@@ -293,8 +308,10 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
   // their fight, a prefab or their corpse) added 18, all agreeing. Of the 45 bosses, 43 agree.
   // December 2026: the wiki took the {{damage|1}} off Pondcatcher, Shardillard and Splinterbark (166 → 163;
   // contact 105 → 103): the game's figures for them didn't move.
-  assert.equal(agree.max, 163);
+  // And Plasmalax, of the two of Sea of Sorrow's whose pages give any (12-Dec-2026).
+  assert.equal(agree.max, 164);
   assert.deepEqual(differ.max.sort(), [
+    'NAME_BLUEBLOOD_ANGEL',             // Plasmidia: wiki 3 (Entranced), game 2: no hitbox of 3 is read
     'NAME_BONE_CIRCLER_VICIOUS',        // wiki 1, game 2: its Attack Circle (the summoned one's)
     'NAME_CORAL_CONCH_DRILLER_GIANT',   // boss: wiki 1, game 2 (its body and drill)
     'NAME_LIGHTBEARER',                 // wiki 1, game 2: its globe's Pop Damager
@@ -302,7 +319,7 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
     'NAME_SLAB_FLY_MID',                // wiki 1, game 1 and 2 (placed with both)
     'NAME_SONG_THREADED_HUSK',          // wiki 1, game 2
   ]);
-  assert.equal(agree.contact, 103);
+  assert.equal(agree.contact, 104);   // with one of Sea of Sorrow's two
   // Bosses whose wiki gives 1 and 2 on contact (by phase); the game places them at 2. First Sinner
   // and Widow: a {{damage|2}} in the same sentence as "contact" is another attack's (the wiki
   // says contact is 1; Widow's debris "on contact").

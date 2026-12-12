@@ -2053,6 +2053,19 @@ completion past 100% and the refresh first, then all the expansion's content, sp
   key literals in the source's strings (`tools/js-lex.js`, no parser) and its `EXTRAS[N]` cites in
   comments; a key whose mark vanished stops both files, naming file, line and key.
 
+**The Journal's new entries** (phase 2, feat/bay-journal, 12-Dec-2026). 28, read from the game
+(`tools/extract-journal.py` → `kb/data/game/journal.json`), since the wiki's table had none: their
+order (200 to 231, so later numbers moved), kills, texts, portraits and enemies. **All 28 are
+required**, and nothing in the game tests for the expansion (`PlayerData.JournalIsCompleted`,
+Nuu's FSMs): 1.1 asks 258 (259 in Steel Soul) for the Memento and True Hunter, where 1.0 asked 230
+(231); who had it keeps it. So the count goes by the save's version (`js/completion.js` `inBook`):
+a 1.0 save has the Journal of 1.0. In the author's six 1.1 saves, 230 to 248 of 258. Health and
+modifiers for 26 (the Saltspores and the Flinnskipper have none to kill), checked by reading the
+base game's the same way: they agree with the wiki's. Five bosses on the Map (Abersham, Captain
+Blueblood in the Bay, Dreadclaw, Plasmalax, Plasmidia) and seven gauntlets, each with its save
+check; the Captain's second fight (Hatchery Rock) and the arenas that save nothing have no mark.
+The wiki gives attacks for Plasmalax and Plasmidia only.
+
 Phase 2 (all of Sea of Sorrow's content, through /orchestrate): the open sea's map (a design
 round first), the Bay's wishes and people, the Journal's new entries, the Tools' and Crest's ways,
 rooms and Acts, Squill's shop, the Bay's travel (the Boatbug, the submersible's map).

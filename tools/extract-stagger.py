@@ -47,11 +47,14 @@ SCENE_FOES = {
     'organ_01': ['phantom'], 'shadow_18': ['groal-the-great'], 'slab_10b': ['first-sinner'],
     'bone_east_12': ['lace'], 'song_tower_01': ['lace-the-cradle'], 'coral_33': ['lost-garmond'],
     'library_09': ['garmond-and-zaza'], 'tut_03': ['moss-mother-ruined-chapel'], 'tut_02': ['moss-mother-act-3-moss-grotto'], 'weave_03': ['moss-mother-weavenest-atla'],
+    # Sea of Sorrow's whose object names no record (12-Dec-2026): the Captain's two fights, Plasmidia.
+    'bay_01_boss': ['captain-blueblood'], 'bay_treasure_island': ['captain-blueblood-hatchery-rock'], 'bay_cave_10': ['plasmidia'],
 }
 # The fights of two bosses at once, each staggering on its own: by scene, each object's part.
 PARTS = {'dock_09': ('forebrothers-signis-and-gron', {'Dock Guard Slasher': 'signis', 'Dock Guard Thrower': 'gron'})}
 # Helpers with a Stun Control that aren't a boss of the site (Shakra's spar with the Mapper).
-SKIP = {('greymoor_08_mapper', 'Mapper Spar NPC')}
+# And Abersham at The Salty Shell, which he only attacks: his fight is at The Pillars.
+SKIP = {('greymoor_08_mapper', 'Mapper Spar NPC'), ('bay_island_tavern', 'Bay Gull Huge')}
 
 # Hornet's attacks: the Crest's moveset folder in the Hero prefab, by the site's Crest id.
 MOVESET = {'Default': 'hunter', 'Scythe': 'reaper', 'Wanderer': 'wanderer', 'Warrior': 'beast', 'Witch': 'witch',

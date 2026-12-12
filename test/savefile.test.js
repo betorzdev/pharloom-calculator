@@ -83,6 +83,27 @@ test('every import writes seafarerUp, the mark of a slot read since the site kne
   assert.equal(F.gameOf({ ...old, 'pharloom.progress': JSON.stringify(p) }).seafarerUp, false, 'read as false all the same');
 });
 
+test("the Journal counts what the save's own game asks for: 230 on 1.0, 258 since 1.1, one more in Steel Soul", () => {
+  const CP = require('../js/completion.js'), J = require('../js/journal.js'), CO = require('../js/collectibles.js');
+  const need = (version, steel) => CP.bookNeed({ version, steel });
+  assert.deepEqual([need('1.0.28650', false), need('1.0.30000', true), need('1.1.33339', false), need('1.1.33339', true)], [230, 231, 258, 259]);
+  // No version known (no save, or a slot with a damaged profile): the game's as it is today.
+  assert.deepEqual([CP.bookNeed(null), need('', false), need('1.10.1', false)], [258, 258, 258]);
+  assert.deepEqual(J.REQUIRED, { classic: need('', false), steel: need('', true) });
+  const list = J.BOOK.map((e) => ({ Name: CO.JOURNAL[e.id], Record: { Kills: e.kills || 1 } }));
+  const full = (version, keep) => F.toSnapshot({ ...BASE, version, EnemyJournalKillData: { list: list.filter((x, i) => keep(J.BOOK[i])) } }, null, 1700000000000);
+  const count = (s) => { const m = F.metaOf(s); return [CP.bookDone(F.gameOf(s).journal, m), CP.bookNeed(m)]; };
+  assert.deepEqual(count(full('1.0.30000', (e) => !e.expansion)), [230, 230]);
+  assert.deepEqual(count(full('1.1.33339', (e) => !e.expansion)), [230, 258], 'the Memento of 1.0 in 1.1: its entries still to do');
+  assert.deepEqual(count(full('1.1.33339', () => true)), [258, 258]);
+  // A slot kept by the site before it had the 28 (no book in its profile): read whole, no error, short of them.
+  const was = full('1.1.33339', (e) => !e.expansion), m = JSON.parse(was['pharloom.meta']);
+  assert.equal(m.book, J.BOOK.length, 'every import writes how many entries it read (js/app-saves.js staleBook)');
+  delete m.book;
+  const old = { ...was, 'pharloom.meta': JSON.stringify(m) };
+  assert.deepEqual([count(old), F.metaOf(old).book], [[230, 258], undefined]);
+});
+
 test('what posts Final Audience: the Second Sentinel woken and met, Songclave\'s level, the Cogheart Pieces held', () => {
   // GameManager.TimePasses (js/app-progress.js OPENS): read so the Tasks tab can say what's missing.
   const pd = { ...BASE, wokeSongChevalier: true, songChevalierEncounters: 1, songChevalierQuestReady: false, enclaveLevel: 2,
