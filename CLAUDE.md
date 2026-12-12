@@ -153,6 +153,7 @@ From the study (`design/00-study.md`) and the wiki's damage page:
 - **A mark the Map places wrong is fixed in `js/map-fixes.js`** (moved or hidden; never added:
   the save couldn't follow it), with the Map's admin mode (`#view=map&admin=1`, saved by
   `npm run admin`, `tools/admin.js`), never in the generated data: the file isn't generated, but `npm run data` rekeys its index keys (`extra:N`, `task:N`, `pin:N`…) when a list shifts (`tools/follow-fixes.js`) and stops if a mark can't be followed; `npm test` flags a fix gone stale.
+- **A hand-written key that names a mark by its place in a list** (`extra:N`, `task:N`, `piece:N`, `pin:N`, `shop:<id>:N`: the rows of `tools/gen-requires.js` HAND, EVENTS…) follows the mark the same way, in the same pass as `js/map-fixes.js` (one pairing, `tools/follow-fixes.js`): the generators rewrite only the key literals in its strings (and `EXTRAS[N]`-style cites in its comments), never the rest of the file, and stop, naming file, line and key, if a mark vanished. A new hand file keyed by index has to go through `follow-fixes.js` too (add it to `run()`), never be rekeyed by hand.
 - **Six wiki pages carry a `CODEname` that isn't their Journal key** (`CORAL_GOOMBA` for
   `NAME_CORAL_GOOMBAS`); `tools/names.js` falls back to the title.
 - **The game selects with white on grey, with no selection hue**: don't invent one from

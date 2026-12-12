@@ -653,7 +653,12 @@ function areaReqs(area) {
     + `${Object.keys(WISHES).length} wishes (${n(WISHES)}), ${Object.keys(ASKS).length} asking things (${n(ASKS)}), ${CHECKS.length} checks; ${dropped} repeated or their area's, dropped; ${(size / 1024).toFixed(0)} KB`);
 })().catch((e) => fail(e.stack || e.message));
 
-/* HAND: each mark's own requirements no structured source gives (its room past an ability, a fight
+/* Keys by index ('piece:7', 'extra:1050', 'pin:94', 'shop:jubilana:2'…, here and in EVENTS) are
+   kept in step by tools/follow-fixes.js: the generators that rewrite a list call it, and it rewrites
+   those key literals (and `EXTRAS[N]` cites in comments) to where their marks are now, or stops,
+   naming the key. Never rekey them by hand after a patch; this file is otherwise untouched.
+
+   HAND: each mark's own requirements no structured source gives (its room past an ability, a fight
    first, a key's door), from the Map requirements audit (31-Oct-2026), one row per mark with its
    sources in a comment (kb/data/raw/ pages, js/ files, kb/data/game/ files). */
 const HAND = {

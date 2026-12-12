@@ -121,7 +121,7 @@ test('follow: run() rekeys the fixes file for a regenerated list and leaves the 
   neu.EXTRAS.splice(first, 0, ['wall', 0, ['bool', 'Fake_01', 'x'], 'Fake_01']);
   neu.XY = Object.fromEntries(Object.entries(was.XY).map(([k, v]) => [/^extra:\d+$/.test(k) && Number(k.slice(6)) >= first ? 'extra:' + (Number(k.slice(6)) + 1) : k, v]));
   const log = console.log; console.log = () => {};
-  try { FF.run('spots', neu, { fixesFile: file }); } finally { console.log = log; }
+  try { FF.run('spots', neu, { fixesFile: file, requiresFile: null }); } finally { console.log = log; }
   const out = require(file);
   delete require.cache[file];
   assert.equal(Object.keys(out.FIXES.moved).length, 2);
@@ -134,7 +134,7 @@ test('follow: run() rekeys the fixes file for a regenerated list and leaves the 
   gone.EXTRAS.splice(first, 1);
   fs.writeFileSync(file, text);
   const before = text;
-  assert.throws(() => FF.run('spots', gone, { fixesFile: file }), /extra:\d+: the mark is gone/);
+  assert.throws(() => FF.run('spots', gone, { fixesFile: file, requiresFile: null }), /extra:\d+: the mark is gone/);
   assert.equal(fs.readFileSync(file, 'utf8'), before);
   fs.rmSync(dir, { recursive: true });
 });
