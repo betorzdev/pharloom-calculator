@@ -103,7 +103,7 @@ test('a Journal entry is complete when listed with its kills; one with no count 
   assert.equal(CP.journalDone(mg, { mossgrub: 25 }), true);
 });
 
-test('93% is the most before Act 3: its 7 points, as the wiki names them', () => {
+test('93% is the most before Act 3: its 7 points, as the wiki names them; with Sea of Sorrow, 7 more', () => {
   // Every thing of the 100% whose Act is 1 or 2, counted as the game counts it.
   const upTo2 = (ids, where) => ids.filter((id) => where[id] && where[id][0] <= 2);
   const pieces = (kind) => CO.PIECES.filter((p) => p[0] === kind && p[1] <= 2).length;
@@ -113,7 +113,10 @@ test('93% is the most before Act 3: its 7 points, as the wiki names them', () =>
     masks: Math.floor(pieces('mask-shard') / 4), spools: Math.floor(pieces('spool-fragment') / 2), hearts: pieces('silk-heart'),
     needle: pieces('needle'), kit: pieces('crafting-kit'), pouch: pieces('tool-pouch'), everbloom: CO.WHERE.everbloom[0] <= 2,
   };
-  assert.equal(CP.count(g).total, 93);
+  const sea = (list, id) => !!SS.data[list].find((x) => x.id === id).expansion;
+  assert.equal(CP.count({ ...g, tools: g.tools.filter((id) => !sea('TOOLS', id)), crests: g.crests.filter((id) => !sea('CRESTS', id)) }).total, 93);
+  // Sea of Sorrow's five Tools, its Crest and the evolution wait for no Act 3: the Bay's Act, 2.
+  assert.equal(CP.count({ ...g, seafarerUp: true }).total, 100);
   // A mask, the Pale Steel Needle, the Pin Badge, Pale Nails, the Shaman Crest, Silk Soar and the Everbloom.
   assert.deepEqual([g.masks, g.needle, g.tools.includes('pin-badge'), g.skills.includes('pale-nails'), g.crests.includes('shaman'),
     g.arts.includes('silk-soar'), g.everbloom], [4, 3, false, false, false, false, false]);
@@ -129,11 +132,9 @@ test("every thing of the 100% says the area it is in (the Everbloom is a wish's)
 test('every thing the 100% tab groups by Act has one of the three, split as the wiki splits it', () => {
   // The Progress tab heads each list by Act (js/app-progress.js things()): none may be missing or 0.
   const isAct = (a) => [1, 2, 3].includes(a);
-  // Sea of Sorrow's Tools and Crest get their Act with the site's Bay (design/00-study.md §9).
-  const sea = (list, id) => !!((SS.data[list] || []).find((x) => x.id === id) || {}).expansion;
-  for (const ids of CO.COUNTED) if (!sea('TOOLS', ids[0])) assert.ok(CO.WHERE.tools[ids[0]] && isAct(CO.WHERE.tools[ids[0]][0]), `tools ${ids[0]}`);
+  for (const ids of CO.COUNTED) assert.ok(CO.WHERE.tools[ids[0]] && isAct(CO.WHERE.tools[ids[0]][0]), `tools ${ids[0]}`);
   for (const [k, ids] of [['crests', CP.CRESTS], ['skills', CP.SKILLS], ['arts', CP.ARTS]]) {
-    for (const id of ids) if (!(k === 'crests' && sea('CRESTS', id))) assert.ok(CO.WHERE[k][id] && isAct(CO.WHERE[k][id][0]), `${k} ${id}`);
+    for (const id of ids) assert.ok(CO.WHERE[k][id] && isAct(CO.WHERE[k][id][0]), `${k} ${id}`);
   }
   assert.ok(CO.WHERE.everbloom && isAct(CO.WHERE.everbloom[0]), 'everbloom');
   // Every piece (the 100%'s and the ones beyond it: Memory Lockets, Craftmetal, fleas…) and every wish.

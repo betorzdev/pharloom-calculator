@@ -83,6 +83,8 @@ const NPC_KEYS = {
   cardinius: 'LIBRARIAN_RELIC_MAIN',
   'forge-daughter': 'FORGEDAUGHTER_SUPER+FORGEDAUGHTER_MAIN+FORGEDAUGHTER_SUB',
   'mottled-skarr': 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB',
+  // Sea of Sorrow's: the one of Saltbreak Manor, whom the wiki calls by the whole title.
+  scratch: 'BAY_MANSION_ATTENDANT_MAIN',
 };
 
 /* A boss page with several fights (js/enemies.js FOES of one page): the one that gives it. */
@@ -157,9 +159,17 @@ const HAND = {
     'barbed-bracelet': [{ kind: 'found' }], 'dead-bugs-purse': [{ kind: 'found' }], 'silkspeed-anklets': [{ kind: 'found' }],
     'magnetite-dice': [{ kind: 'challenge', npc: 'lumble' }, { kind: 'found', act: 2, when: WHEN['magnetite-dice'] }],  // Tools: 5 wins; then by his corpse
     tacks: [{ kind: 'found', act: 3 }],  // completionist: on the hut's floor in Act 3
+    /* Sea of Sorrow's (read in the game's scenes, 12-Dec-2026). The Saltpillo lies in Bay_Fort_11.
+       Scratch gives the Linecaster on taking Reeler's Rite, not at its end («Bay Mansion Attendant»,
+       «Get Linecaster»). The Deep Pearl is what Plasmidia leaves (Bay_Cave_10, «Boss Scene/Pickup
+       Return»): her fight once js/enemies.js has her, as found where it lies until then. The Salt
+       Satchel's way is its wish's (SHOP's REWARDS) and the Trextant's Squill's (SHOP): PENDING. */
+    saltpillo: [{ kind: 'found' }], linecaster: [{ kind: 'npc', npc: 'scratch' }],
+    'deep-pearl': [E.FOES.some((f) => f.boss && f.id === 'plasmidia') ? { kind: 'boss', foe: 'plasmidia' } : { kind: 'found' }],
   },
   crests: {
     reaper: [{ kind: 'found' }], wanderer: [{ kind: 'found' }], architect: [{ kind: 'found' }], shaman: [{ kind: 'found' }],
+    seafarer: [{ kind: 'found' }],  // bound at Bay_Fort_08's shrine («Crest Get Shrine»), atop Scourer's Fort
   },
   skills: {
     silkspear: [{ kind: 'found' }], 'thread-storm': [{ kind: 'found' }], sharpdart: [{ kind: 'found' }], 'pale-nails': [{ kind: 'found' }],
@@ -169,6 +179,9 @@ const HAND = {
     sylphsong: [{ kind: 'npc', npc: 'eva' }], 'needle-strike': [{ kind: 'npc', npc: 'pinstress' }],
   },
 };
+/* Sea of Sorrow's Tools whose way is a source of the game's the site doesn't read yet: said, and had
+   from it once it does (the wish in js/collectibles.js WISHES, the seller in js/shop.js SHOP). */
+const PENDING = { 'salt-satchel': 'the wish Retrieve Fishing Hooks', trextant: "Squill's shop, Bay_Shop" };
 /* The Everbloom: the White Lady gives it in the Red Memory, at the end of The Old Hearts. */
 const EVERBLOOM_QUEST = 'Black Thread Pt5 Heart';
 
@@ -445,9 +458,7 @@ HOW.everbloom = [wish(EVERBLOOM_QUEST)];
 const allWays = [];
 for (const cat of ['tools', 'crests', 'skills', 'arts', 'pieces']) {
   for (const [id, ways] of Object.entries(HOW[cat])) {
-    // Sea of Sorrow's Tools and Crest may have none yet: their wishes, shop and finds come with the
-    // site's Bay (design/00-study.md §9).
-    if (!ways.length && ((D[cat.toUpperCase()] || []).find((x) => x.id === id) || {}).expansion) { console.log(`  ${cat}.${id}: Sea of Sorrow's, no way yet`); continue; }
+    if (!ways.length && cat === 'tools' && PENDING[id]) { console.log(`  ${cat}.${id}: no way until the site has ${PENDING[id]}`); continue; }
     if (!ways.length) fail(`${cat}.${id}: no way to get it`);
     ways.forEach((w) => allWays.push([cat + '.' + id, w]));
   }

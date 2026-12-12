@@ -508,6 +508,11 @@
       'spider-strings': [2, 'ENCLAVE'],
       'silkspeed-anklets': [1, 'WILDS'],
       'thiefs-mark': [2, 'CORAL_STEPS'],
+      saltpillo: [2, 'BAY_LOCATION_FORT'],
+      linecaster: [2, 'BAY_LOCATION_MANSION'],
+      'deep-pearl': [2, 'BAY_DEEPCAVE'],
+      'salt-satchel': [2, 'PHARLOOM_BAY'],
+      trextant: [2, 'PHARLOOM_BAY'],
     },
     crests: {
       reaper: [1, 'GREYMOOR'],
@@ -516,6 +521,7 @@
       witch: [2, 'GREYMOOR'],
       architect: [2, 'UNDERSTORE'],
       shaman: [3, 'MOSSCAVE'],
+      seafarer: [2, 'BAY_LOCATION_FORT'],
     },
     skills: {
       silkspear: [1, 'MOSSCAVE'],
@@ -788,6 +794,7 @@
     ['rosary-necklace', 'Rosary_Set_Medium', 'rosaries', 120, 20],
     ['heavy-rosary-necklace', 'Rosary_Set_Large', 'rosaries', 220, 7],
     ['pale-rosary-necklace', 'Rosary_Set_Huge_White', 'rosaries', 340, 2],
+    ['pearl-cluster', 'Rosary_Set_Huge_Pearl', 'rosaries', 480, 1],
   ];
 
   const WISHES = [

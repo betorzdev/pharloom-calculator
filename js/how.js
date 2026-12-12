@@ -66,6 +66,7 @@
       en: 'Mottled Skarr',
       key: 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB',
     },
+    scratch: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
   };
 
   const HOW = {
@@ -237,10 +238,10 @@
       ],
       'silkspeed-anklets': [{ kind: 'found' }],
       'thiefs-mark': [{ kind: 'shop', vendor: 'grindle', price: 350, item: 'Grindle Thief Charm' }],
-      saltpillo: [],
-      linecaster: [],
+      saltpillo: [{ kind: 'found' }],
+      linecaster: [{ kind: 'npc', npc: 'scratch' }],
       'salt-satchel': [],
-      'deep-pearl': [],
+      'deep-pearl': [{ kind: 'found' }],
       trextant: [],
     },
     crests: {
@@ -250,7 +251,7 @@
       witch: [{ kind: 'wish', wish: 27, quest: 'Doctor Curse Cure', after: [25] }],
       architect: [{ kind: 'found' }],
       shaman: [{ kind: 'found' }],
-      seafarer: [],
+      seafarer: [{ kind: 'found' }],
     },
     skills: {
       silkspear: [{ kind: 'found' }],

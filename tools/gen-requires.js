@@ -349,6 +349,7 @@ const KEY_REFS = {
   apostate: () => ({ name: HW.KEYS.apostate.name, to: KEY_MARK('INV_NAME_SLAB_KEY_C'), check: ['flag', 'HasSlabKeyC'] }),
   'diving-bell': () => ({ name: ITEM('diving-bell-key').name, to: KEY_MARK('INV_NAME_DOCK_KEY'), check: ITEM('diving-bell-key').had }),
   bellhome: () => ({ name: ITEM('bellhome-key').name, to: KEY_MARK('INV_NAME_BELL_HOUSE_KEY'), check: ITEM('bellhome-key').had }),
+  bedchamber: () => ({ name: ITEM('bedchamber-key').name, to: KEY_MARK('INV_NAME_MANSION_BEDROOM_KEY'), check: ITEM('bedchamber-key').had }),
   'craw-summons': () => ({ name: ITEM('craw-summons').name, to: null, check: ITEM('craw-summons').had }),
 };
 // A Simple Key's door (js/quests.js LOCKS, js/spots.js EXTRAS lock): the one in a thing's area, open or a key held.
@@ -496,7 +497,7 @@ function deriveMarks() {
   }
   for (const [key, ways, need] of things) {
     const w = ways[0], refs = [];
-    if (!w) continue;   // Sea of Sorrow's Tools and Crest: no way yet (js/how.js)
+    if (!w) continue;   // the two of Sea of Sorrow's whose source the site doesn't read yet (tools/gen-how.js PENDING)
     if (w.kind === 'wish') refs.push('wish:' + w.quest);
     if (w.kind === 'boss' && SP.BOSSES.some((b) => b[0] === w.foe)) refs.push('boss:' + w.foe);
     if (w.kind === 'shop') {
@@ -1439,4 +1440,18 @@ const HAND = {
   'extra:1448': ['art:needolin', 'ev:vest-yellow'],
   // Hunter, evolution 3: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
   'extra:1449': ['art:needolin', 'ev:vest-blue'],
+  /* Sea of Sorrow's, read in the game's scenes (1.1.33339, 12-Dec-2026: kb/README.md); getting to
+     each island is its area's, not here. */
+  // Deep Pearl: Bay_Cave_10 «Surface Water Region Control»: Plasmidia only rises to the Linecaster cast with the Lifeblood Lure (LinecasterToolState 2)
+  'tools:deep-pearl': ['tool:linecaster', 'extra:1471'],
+  // Psalm Cylinder of the Drowned Depths: Bay_Cave_07, a snag only the Linecaster pulls out («Collectable Item Pickup Snag»)
+  'extra:1465': ['tool:linecaster'],
+  // Brig Key: Bay_Island_Test «airship states»: there once upgradedSeafarerCrest, which Sea of Sorrow's end gives (and Abersham chased from the Salty Shell, bayHugeGullChasedFromTavern); Brig_Key.wiki
+  'extra:1468': ['wish:Bay Final Treasure Final'],
+  // Bedchamber Key and Lava Lure: Scratch's, for 36 and 22 kinds of reelbug brought to him (Bay_Mansion_Interior «Give Key?»); Reeler's Memento for every one
+  'extra:1469': ['tool:linecaster'],
+  'extra:1470': ['tool:linecaster'],
+  'extra:1472': ['tool:linecaster'],
+  // Lifeblood Lure: Bay_Mansion_Interior_top, past the lock the Bedchamber Key opens (bay_mansion_key_gate)
+  'extra:1471': ['key:bedchamber'],
 };

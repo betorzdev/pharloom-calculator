@@ -42,38 +42,72 @@ The <b>Seafarer Crest</b> is a [[Crests|Crest]] introduced in <i>[[Sea of Sorrow
 
 It is obtained by unlocking a new part of the [[Undersea]] by solving the puzzle given in {{MissingInfo}}.
 
-The Seafarer's Crest consists of the previously explained skewer ability, a custom down-slash and a custom [[Bind]].
+Upon claiming the [[Crests|Crest]], the <i>[[Strength of the Sea]]</i> [[objective]] will be completed.
 
-The downslash sends you directly downwards. Hitting pogoable hazards or enemies sends you upwards like every other pogo.
+This [[Crests|Crest]] is upgradable by defeating the second [[Captain Blueblood]] fight, and binding his strength after talking to him. 
 
-The [[Bind|bind]] functions the same, giving three masks of healing, except it heals one at a time, instead of instantly healing {{Damage|3}}.
+== Attacks ==
 
-Upon claiming the [[Crests|crest]], the <i>[[Strength of the Sea]]</i> [[objective]] will be completed.
+* Neutral slash: [[Hornet]] stabs forward. If the attack connects and does not kill the enemy, Hornet momentarily grapples onto the attacked enemy, not getting contact damage. While grappled, a second slash (known as a rend) can be performed, repelling Hornet backwards.
+* Down-slash: Hornet stabs straight downward with a narrow hitbox.
+* Up-slash: Hornet stabs upwards, with a hitbox as narrow as the one of down-slash.
+* [[Swift Step|Run-slash]]: Hornet performs a tiny jump and slashes forward. Attacking after this happens will function as a rend of the neutral slash.
+* [[Needle Strike]]: Hornet makes a small dash forward, and performs a wide and large flurry of slashes.
 
-This [[Crests|crest]] is upgradeable by defeating the second [[Captain Blueblood]] fight, and binding his strength after talking to him. 
+== Mechanics ==
 
-The crest now has a new ability of gaining three charges of the crest's ability after [[Bind|Binding]]. 
+A regular [[Bind]] is replaced with three faster Binds, healing 1 mask each. 
 
-These Charges increase the damage of the extra [[Needle]] strike dealt when skewered onto an enemy, each time this attack is preformed one charge is spent.
-
-Upon taking damage all three charges are lost.
-
-None of the other functions of the [[Crest]] are changed.
-
+=== Evolved Seafarer Crest ===
+After being evolved, the crest allows [[Hornet]] to gain 3 charges upon [[Bind]]ing. Each charge allows a single rend to deal more damage.
+* Up to 3 charges can be stored, even if the Bind is performed multiple times, or the [[Multibinder]] is in use.
+* All charges are removed if Hornet takes damage, or rests at a [[Bench (Silksong)|Bench]]. A successful block of the [[Magnetite Dice]] will prevent this charge loss.
+* Binding while Hornet is infested with [[Muckmaggot]]s will only grant 2 charges, unless the Multibinder is equipped.
 
 == Usefulness ==
-* The grappling of the neutral slash can allow Hornet deal two consecutive strikes, including to airborne enemies.
-* The follow up cut launches Hornet backward, incentivizing hit-and-run tactic, and can be useful when trying to sneak in damage between enemy attacks.
+* The grappling of the neutral slash can allow Hornet to deal two consecutive strikes, including to airborne enemies.
+* The follow-up cut launches Hornet backward, incentivizing a hit-and-run tactic, and can be useful when trying to sneak in damage between enemy attacks.
 * Bind can be interrupted with movement, allowing Hornet to move out of harm's way and save any remaining silk.
 * Weaknesses:
 ** Hornet is vulnerable to attacks while grappled, making timing important.
-** The follow up cannot trigger if the initial strike is blocked, or has landed on non-enemy targets such as walls.
-** Bind is rather slow.
-** The down-slash has short range which can result in Hornet falling on top of enemies if she is too far when initiating the attack, and the thin shape can make it difficult to hit small fast-moving targets.
+** The follow-up cannot trigger if the initial strike is blocked, or has landed on non-enemy targets such as walls.
+** The Bind is rather slow.
+** The down-slash has short range, which can result in Hornet falling on top of enemies if she is too far when initiating the attack, and the thin shape can make it difficult to hit small fast-moving targets.
 
 
 == Synergies ==
+* [[Multibinder]] makes it heal four masks in the form of {{Damage|1}} + {{Damage|1}} + {{Damage|1}} + {{Damage|1}}. Additionally, this makes [[Claw Mirror|Claw Mirror/s]] do four total explosions, for a total of around 250 damage (as opposed to the raw damage it should deal, 268, due to the extra damage ticks after each explosion not having time to take effect, as they do not stack).
 
-* [[Multibinder]] makes it heal four masks, in the form of {{Damage|1}} + {{Damage|1}} + {{Damage|1}} + {{Damage|1}}. Additionally, that makes [[Claw Mirror|Claw Mirror/s]] do four total explosions, for a total of around 250 damage (as opposed to the raw damage it should deal, 268, due to the extra damage ticks after each explosion not having time to take effect, as they don't stack).
+{{Localisation
+|DEname = Seefahrer
+|DEmeaning = Seafarer
+|ESname = Navegante
+|ESmeaning = Seafarer
+|FRname = Marinier
+|FRmeaning = 
+|ITname = Navigante
+|ITmeaning = 
+|JAname = 航海者
+|JAromanised = 
+|JAmeaning = 
+|KOname = 항해자
+|KOromanised = 
+|KOmeaning = 
+|PTname = Marinheira
+|PTmeaning = 
+|RUname = Мореплавательница
+|RUromanised = 
+|RUmeaning = 
+|TWname = 遠航者
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 远航者
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = CREST_SEAFARER
+|CODEmeaning = 
+}}
+
 {{SS Nav Crests}}
+
 [[Category:Sea of Sorrow]]

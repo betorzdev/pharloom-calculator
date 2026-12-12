@@ -38,7 +38,8 @@
      picture each has (assets/icons/extras/, the Map's too): the item ids of js/data.js. */
   const RELICS = ['bone-scroll', 'weaver-effigy', 'choral-commandment', 'rune-harp', 'psalm-cylinder', 'arcane-egg'];
   const MEMENTO_ID = { 'Grey Memento': 'grey-memento', 'Memento Garmond': 'heros-memento', 'Memento Surface': 'surface-memento',
-    'Hunter Memento': 'hunters-memento', 'Crowman Memento': 'craw-memento', 'Sprintmaster Memento': 'sprintmaster-memento', 'Memento Seth': 'guardians-memento' };
+    'Hunter Memento': 'hunters-memento', 'Crowman Memento': 'craw-memento', 'Sprintmaster Memento': 'sprintmaster-memento', 'Memento Seth': 'guardians-memento',
+    'Reelbug Memento': 'reelers-memento' };
   // The EXTRAS entries of each: indices into SP.EXTRAS (a memento is named by its check; the Old Hearts' deposit has no name of its own).
   const extrasOf = (kind) => SP.EXTRAS.map((x, i) => (x[0] === kind ? i : -1)).filter((i) => i >= 0);
   const MEMENTOS = SP.EXTRAS.map((x, i) => (x[0] === 'memento' && MEMENTO_ID[x[2][1]] ? i : -1)).filter((i) => i >= 0);
