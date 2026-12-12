@@ -1,0 +1,74 @@
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Boss
+|image1 = B Dreadclaw.png
+|health = 
+|damage_modifiers = 
+|drops = 
+|location = [[Drowned Depths]]
+|numbers_required = 1
+|theme = 
+|singnum = 
+}}
+{{Quote
+|Hr = Journal
+|Fabled captain of an earlier age, long ago sunk to the depths of the Undersea. Laolas now make their home inside his kelp covered shell..<hr/>
+The bug I faced had descended far from their former fame. Their emptied shell became as much a part of the deep domain as any born within it.
+}}
+
+<b>Dreadclaw</b> is a [[Bosses (Silksong)|boss]] in <i>[[Hollow Knight: Silksong]]</i>. They are found in the [[Drowned Depths]].
+
+== Background ==
+{{MissingInfo}}
+
+== In-game Events ==
+{{MissingInfo}}
+
+== Behaviour and Tactics ==
+{{MissingInfo}}
+
+== [[Needolin]] Dialogue ==
+{{SS Needolin|columns = 2|
+* Where is the way?...
+* So close, we came!
+* Sunk, so deep...
+* We shall find it!
+}}
+
+== Location ==
+{{MissingInfo}}
+
+== Gallery ==
+{{MissingInfo}}
+
+{{Localisation
+|DEname = Grauskralle
+|DEmeaning = Dreadclaw
+|ESname = Garra Pavorosa
+|ESmeaning = Dreaded Claw
+|FRname = Crochemort
+|FRmeaning = 
+|ITname = Tremartiglio
+|ITmeaning = 
+|JAname = 死の爪
+|JAromanised = 
+|JAmeaning = 
+|KOname = 공포발톱
+|KOromanised = 
+|KOmeaning = 
+|PTname = Garrasco
+|PTmeaning = 
+|RUname = Грознокоготь
+|RUromanised = 
+|RUmeaning = 
+|TWname = 恐怖之爪
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 恐怖之爪
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = BAY_PIRATE_KELP
+|CODEmeaning = 
+}}
+
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

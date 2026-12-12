@@ -1,0 +1,73 @@
+{{WIP}}
+
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Boss
+|image1 = B Captain Blueblood.png
+| location = [[Pharloom Bay]]<br>[[Hatchery Rock]]
+|drops = [[Seafarer Crest]] upgrade
+| health = 1600
+| damage_modifiers = {{MissingInfo}}
+| numbers_required = 2
+}}
+{{Quote
+|Hr = Journal
+|Charismatic captain seeking plunder and prizes across the Undersea. Through sheer might, he united the ocean's many scourers under his banner.<hr/>
+Long lived and empowered through sheer strength of will. At heart, his goal was admirable, though his methods were cruel and chaotic. To his end, he proved an impressive opponent.
+}}
+
+<b>Captain Blueblood</b> is a [[Bosses (Silksong)|boss]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. He is the captain of the scourers.
+
+== Background ==
+{{MissingInfo}}
+
+== In-game Events ==
+{{MissingInfo}}
+
+== Behaviour and Tactics ==
+{{AttackDisclaimer}}
+{{MissingInfo}}
+
+== Location ==
+
+== Gallery ==
+{{Gallery
+
+}}
+
+== Achievements ==
+{{Achievement|game=silksong|Marauder}}
+
+{{Localisation
+|DEname = Käpt’n Blaublut
+|DEmeaning = Captain Blueblood<br><small><i>Käpt’n</i> is a colloquial version of <i>Kapitän</i> (captain) often used in the context of seafaring</small>
+|ESname = Capitán Sangreazul
+|ESmeaning = Captain Blueblood
+|FRname = Capitaine Sang-Bleu
+|FRmeaning = Captain Blueblood
+|ITname = Capitano Sangueblu
+|ITmeaning = Captain Blueblood
+|JAname = 青き血の船長
+|JAromanised = 
+|JAmeaning = 
+|KOname = 선장 푸른 피
+|KOromanised = 
+|KOmeaning = 
+|PTname = Capitão Sangrezul
+|PTmeaning = Captain Blueblood
+|RUname = Капитан Синекровных
+|RUromanised = 
+|RUmeaning = 
+|TWname = 藍血船長
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 蓝血船长
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = PIRATE_BOSS
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

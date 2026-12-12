@@ -82,7 +82,9 @@ const NPC_KEYS = {
   lumble: 'DICE_PILGRIM_MAIN', mooshka: 'FLEAMASTER_MAIN', sherma: 'SHERMA_MAIN', grishkin: 'FLEAMEMBER_SHORT_MAIN',
   cardinius: 'LIBRARIAN_RELIC_MAIN',
   'forge-daughter': 'FORGEDAUGHTER_SUPER+FORGEDAUGHTER_MAIN+FORGEDAUGHTER_SUB',
-  'mottled-skarr': 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB',
+  'mottled-skarr': 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB', squill: 'BAY_SHOPKEEP_MAIN', boatbug: 'BAY_BOATBUG_MAIN',
+  // Sea of Sorrow's: the one of Saltbreak Manor, whom the wiki calls by the whole title.
+  scratch: 'BAY_MANSION_ATTENDANT_MAIN',
 };
 
 /* A boss page with several fights (js/enemies.js FOES of one page): the one that gives it. */
@@ -139,8 +141,10 @@ const WHEN = {
    given by Grishkin, the troupe's short member, at the caravan's later stops: his «Behaviour» FSM,
    state «Give Brew» (SetToolUnlocked), in greymoor_08_caravan, coral_judge_arena and
    aqueduct_05_caravan, never in Bone_10 (read on 21-Oct-2026; the wiki: "talking to Grishkin" once
-   the caravan is in Greymoor). Its way is his, not the wish's (HAND below). */
-const NOT_REWARD = { 'flea-brew': 'Save the Fleas' };
+   the caravan is in Greymoor). Its way is his, not the wish's (HAND below). And
+   the wish Sea of Sorrow, whose reward the wiki links to the Seafarer Crest: it's the Crest evolved
+   (upgradedSeafarerCrest), given to who has it already (read on 12-Dec-2026). */
+const NOT_REWARD = { 'flea-brew': 'Save the Fleas', seafarer: 'Bay Final Treasure Final' };
 const HAND = {
   tools: {
     'flea-brew': [{ kind: 'npc', npc: 'grishkin' }],
@@ -157,9 +161,17 @@ const HAND = {
     'barbed-bracelet': [{ kind: 'found' }], 'dead-bugs-purse': [{ kind: 'found' }], 'silkspeed-anklets': [{ kind: 'found' }],
     'magnetite-dice': [{ kind: 'challenge', npc: 'lumble' }, { kind: 'found', act: 2, when: WHEN['magnetite-dice'] }],  // Tools: 5 wins; then by his corpse
     tacks: [{ kind: 'found', act: 3 }],  // completionist: on the hut's floor in Act 3
+    /* Sea of Sorrow's (read in the game's scenes, 12-Dec-2026). The Saltpillo lies in Bay_Fort_11.
+       Scratch gives the Linecaster on taking Reeler's Rite, not at its end («Bay Mansion Attendant»,
+       «Get Linecaster»). The Deep Pearl is what Plasmidia leaves (Bay_Cave_10, «Boss Scene/Pickup
+       Return»): her fight once js/enemies.js has her, as found where it lies until then. The Salt
+       Satchel's way is its wish's (SHOP's REWARDS) and the Trextant's Squill's (SHOP). */
+    saltpillo: [{ kind: 'found' }], linecaster: [{ kind: 'npc', npc: 'scratch' }],
+    'deep-pearl': [E.FOES.some((f) => f.boss && f.id === 'plasmidia') ? { kind: 'boss', foe: 'plasmidia' } : { kind: 'found' }],
   },
   crests: {
     reaper: [{ kind: 'found' }], wanderer: [{ kind: 'found' }], architect: [{ kind: 'found' }], shaman: [{ kind: 'found' }],
+    seafarer: [{ kind: 'found' }],  // bound at Bay_Fort_08's shrine («Crest Get Shrine»), atop Scourer's Fort
   },
   skills: {
     silkspear: [{ kind: 'found' }], 'thread-storm': [{ kind: 'found' }], sharpdart: [{ kind: 'found' }], 'pale-nails': [{ kind: 'found' }],
@@ -407,6 +419,8 @@ function pieceWays(i, check) {
   return fail(`PIECES[${i}]: no way for the check ${JSON.stringify(check)}`);
 }
 CO.PIECES.forEach((p, i) => { if (COUNTS.has(p[0])) HOW.pieces[i] = pieceWays(i, p[2]); });
+// Not counted, the Memory Lockets a shop sells (Mort's, Frey's, Squill's), who and for how much, and a wish's (Reeler's Rite's).
+CO.PIECES.forEach((p, i) => { if (p[0] === 'memory-locket' && (p[2][0] === 'quest' || S.SHOP.some((x) => x.piece === i))) HOW.pieces[i] = pieceWays(i, p[2]); });
 /* A melody learned from someone (Albert's choice, 21-Oct-2026): the Vaultkeeper's, which Cardinius
    plays once he has the Sacred Cylinder that lies in library_10 (Library_08's «Librarian Scene/
    Librarian», FSM «Dialogue», the only one setting HasMelodyLibrarian; read on 21-Oct-2026): its
@@ -445,9 +459,6 @@ HOW.everbloom = [wish(EVERBLOOM_QUEST)];
 const allWays = [];
 for (const cat of ['tools', 'crests', 'skills', 'arts', 'pieces']) {
   for (const [id, ways] of Object.entries(HOW[cat])) {
-    // Sea of Sorrow's Tools and Crest may have none yet: their wishes, shop and finds come with the
-    // site's Bay (design/00-study.md §9).
-    if (!ways.length && ((D[cat.toUpperCase()] || []).find((x) => x.id === id) || {}).expansion) { console.log(`  ${cat}.${id}: Sea of Sorrow's, no way yet`); continue; }
     if (!ways.length) fail(`${cat}.${id}: no way to get it`);
     ways.forEach((w) => allWays.push([cat + '.' + id, w]));
   }

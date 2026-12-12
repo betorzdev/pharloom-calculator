@@ -397,6 +397,34 @@
     lace: 'Lace',
     'grand-mother-silk': 'Silk Boss',
     'lost-lace': 'Lost Lace',
+    squib: 'Prawn',
+    kuttler: 'Squid',
+    saltspore: 'Saltspore',
+    groll: 'Gull Small',
+    'heavy-groll': 'Gull Mid',
+    'abersham-the-insatiable': 'Gull Boss',
+    'gust-clam': 'Clam Air',
+    clambeast: 'Clam Goomba',
+    flinnskipper: 'Flying Reelbug',
+    'hook-hermit': 'Catcher',
+    'harpoon-hermit': 'Catcher Long',
+    'winged-hermit': 'Catcher Fly',
+    'scourer-hookswain': 'Pirate Hookshot',
+    'scourer-rigfly': 'Pirate Hookfly',
+    'scourer-cannoneer': 'Pirate Fly',
+    'scourer-breacher': 'Pirate Cannonball',
+    'scourer-pinchclaw': 'Pirate Crab',
+    'scourer-bosun': 'Pirate Huge',
+    'captain-blueblood': 'Pirate Boss',
+    greensquib: 'Prawn Kelp',
+    laola: 'Jelly Tiny',
+    laomuu: 'Jelly Giant',
+    dreadclaw: 'Pirate Boss Kelp',
+    'creeping-tokk': 'Woodtock Small',
+    'stalking-tokk': 'Woodtock Large',
+    'plasmified-kuttler': 'Squid Blueblood',
+    plasmalax: 'Blueblood Whale',
+    plasmidia: 'Blueblood Angel',
   };
 
   const AREAS = {
@@ -436,6 +464,17 @@
     MEMORY_RED: { es: 'Memoria roja', en: 'Red Memory', key: 'MEMORY_RED' },
     MISTMAZE: { es: 'La Niebla', en: 'The Mist', key: 'DUST_MAZE' },
     MOSSTOWN: { es: 'Hogar Musgoso', en: 'Mosshome', key: 'MOSSTOWN' },
+    PHARLOOM_BAY: { es: 'Bahía de Telalejana', en: 'Pharloom Bay', key: 'PHARLOOM_BAY' },
+    BAY_LOCATION_FORT: { es: 'Fortaleza de los saqueadores', en: 'Scourer\'s Fort', key: 'BAY_LOCATION_FORT' },
+    BAY_LOCATION_BLUEISLAND: { es: 'Gamorga', en: 'Gamorga', key: 'BAY_LOCATION_BLUEISLAND' },
+    BAY_LOCATION_CLAM: { es: 'Cala Mordialmeja', en: 'Clambite Cove', key: 'BAY_LOCATION_CLAM' },
+    BAY_LOCATION_PILLARS: { es: 'Los pilares', en: 'The Pillars', key: 'BAY_LOCATION_PILLARS' },
+    BAY_LOCATION_TAVERN: { es: 'La Concha Salada', en: 'The Salty Shell', key: 'BAY_LOCATION_TAVERN' },
+    BAY_LOCATION_REEF: { es: 'Arrecife Punzante', en: 'Sharpshoal Reef', key: 'BAY_LOCATION_REEF' },
+    BAY_LOCATION_TWINS: { es: 'Islas Gemelas', en: 'Twin Isles', key: 'BAY_LOCATION_TWINS' },
+    BAY_LOCATION_MANSION: { es: 'Mansión Rompesal', en: 'Saltbreak Manor', key: 'BAY_LOCATION_MANSION' },
+    AREA_PIRATE_FLAGSHIP: { es: 'El Bravilus', en: 'The Dauntilus', key: 'AREA_PIRATE_FLAGSHIP' },
+    BAY_DEEPCAVE: { es: 'Profundidades Ahogadas', en: 'Drowned Depths', key: 'BAY_DEEPCAVE' },
   };
 
   const WHERE = {
@@ -497,6 +536,11 @@
       'spider-strings': [2, 'ENCLAVE'],
       'silkspeed-anklets': [1, 'WILDS'],
       'thiefs-mark': [2, 'CORAL_STEPS'],
+      saltpillo: [2, 'BAY_LOCATION_FORT'],
+      linecaster: [2, 'BAY_LOCATION_MANSION'],
+      'deep-pearl': [2, 'BAY_DEEPCAVE'],
+      'salt-satchel': [2, 'PHARLOOM_BAY'],
+      trextant: [2, 'PHARLOOM_BAY'],
     },
     crests: {
       reaper: [1, 'GREYMOOR'],
@@ -505,6 +549,7 @@
       witch: [2, 'GREYMOOR'],
       architect: [2, 'UNDERSTORE'],
       shaman: [3, 'MOSSCAVE'],
+      seafarer: [2, 'BAY_LOCATION_FORT'],
     },
     skills: {
       silkspear: [1, 'MOSSCAVE'],
@@ -749,6 +794,9 @@
         key: 'SQ_MELODY_CONDUCTOR_DESC',
       },
     ],
+    ['memory-locket', 2, ['flag', 'PurchasedBayMemoryLocket'], 'PHARLOOM_BAY'],
+    ['memory-locket', 2, ['bool', 'Bay_Fort_Sub', 'BayFortMemoryLocket'], 'BAY_LOCATION_FORT'],
+    ['memory-locket', 2, ['quest', 'Bay Linecaster'], 'BAY_LOCATION_MANSION'],
   ];
 
   const WISH_TYPES = [
@@ -763,6 +811,7 @@
     { id: 'collect' },
     { id: 'sprint', name: { es: 'Sprint', en: 'Sprint', key: 'TYPE_SPRINT_TITLE' } },
     { id: 'witness', name: { es: 'Testigo', en: 'Witness', key: 'TYPE_HERALD_TITLE' } },
+    { id: 'catch', name: { es: 'Captura', en: 'Catch', key: 'QUEST_TYPE_CATCH_TITLE' } },
     { id: 'steel', name: { es: 'Acero', en: 'Steel', key: 'TYPE_STEELSENTINEL_TITLE' } },
   ];
 
@@ -777,6 +826,7 @@
     ['rosary-necklace', 'Rosary_Set_Medium', 'rosaries', 120, 20],
     ['heavy-rosary-necklace', 'Rosary_Set_Large', 'rosaries', 220, 7],
     ['pale-rosary-necklace', 'Rosary_Set_Huge_White', 'rosaries', 340, 2],
+    ['pearl-cluster', 'Rosary_Set_Huge_Pearl', 'rosaries', 480, 1],
   ];
 
   const WISHES = [
@@ -965,6 +1015,13 @@
       undefined,
     ],
     [
+      'main-objectives',
+      2,
+      ['quest', 'Bay Crest Pt3'],
+      'BAY_LOCATION_FORT',
+      { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
+    ],
+    [
       'wayfarer',
       1,
       ['quest', 'Save the Fleas'],
@@ -1109,6 +1166,27 @@
       undefined,
     ],
     [
+      'wayfarer',
+      2,
+      ['quest', 'Bay Final Treasure Final'],
+      'PHARLOOM_BAY',
+      { es: 'Mar del Pesar', en: 'Sea of Sorrow', key: 'QUEST_BAY_FINAL_TREASURE' },
+    ],
+    [
+      'wayfarer',
+      2,
+      ['quest', 'Obtain Lightning Shield'],
+      'BAY_LOCATION_TAVERN',
+      { es: 'Bichos a la deriva', en: 'Bugs Adrift', key: 'QUEST_OBTAIN_LIGHTNING_SHIELD_NAME' },
+    ],
+    [
+      'wayfarer',
+      3,
+      ['any', ['quest', 'Courier Bay Access Pt2'], ['flag', 'BelltownCouriersOpenedBay']],
+      'BELLHART',
+      { es: 'El mar olvidado', en: 'The Forgotten Sea', key: 'QUEST_COURIER_BAY_ACCESS_TITLE' },
+    ],
+    [
       'gather',
       1,
       ['quest', 'Mossberry Collection 1'],
@@ -1155,6 +1233,20 @@
       'CRAWL',
       { es: 'Alquimia avanzada', en: 'Advanced Alchemy', key: 'QUEST_EXTRACTOR_B2_NAME' },
       undefined,
+    ],
+    [
+      'gather',
+      2,
+      ['quest', 'Bay Gull Eggs'],
+      'PHARLOOM_BAY',
+      { es: 'Recogida de huevos', en: 'Egg Gathering', key: 'QUEST_GULLEGGS_TITLE' },
+    ],
+    [
+      'gather',
+      2,
+      ['quest', 'Retrieve Fishing Hooks'],
+      'PHARLOOM_BAY',
+      { es: 'Recolección de cebos', en: 'Retrieve Squib Jigs', key: 'QUEST_FISHERGEAR_TITLE' },
     ],
     [
       'donate',
@@ -1223,6 +1315,17 @@
         key: 'QUEST_SONGCLAVE_DONATE_2_TITLE',
       },
       undefined,
+    ],
+    [
+      'donate',
+      2,
+      ['quest', 'Bay Donation 1'],
+      'PHARLOOM_BAY',
+      {
+        es: 'Piedad para los saqueados',
+        en: 'Mercy for the Scoured',
+        key: 'QUEST_BAY_DONATE_1_TITLE',
+      },
     ],
     [
       'hunt',
@@ -1329,6 +1432,13 @@
       undefined,
     ],
     [
+      'grand-hunt',
+      2,
+      ['quest', 'Giant Gull Hunt'],
+      'BAY_LOCATION_PILLARS',
+      { es: 'Abersham el Insaciable', en: 'Abersham the Insatiable', key: 'QUEST_GIANT_GULL_TITLE' },
+    ],
+    [
       'delivery',
       2,
       ['quest', 'Courier Delivery Bonebottom'],
@@ -1405,6 +1515,17 @@
       undefined,
     ],
     [
+      'delivery',
+      2,
+      ['quest', 'Courier Delivery Bay'],
+      'PHARLOOM_BAY',
+      {
+        es: 'Suministros para la bahía de Telalejana',
+        en: 'Pharloom Bay Supplies',
+        key: 'QUEST_COURIER_BAY_NAME',
+      },
+    ],
+    [
       'learn',
       1,
       ['quest', 'Journal'],
@@ -1439,6 +1560,13 @@
       'AQUEDUCTS',
       { es: 'Cambio de era', en: 'Passing of the Age', key: 'QUEST_MRMUSHROOM_TITLE' },
       undefined,
+    ],
+    [
+      'catch',
+      2,
+      ['quest', 'Bay Linecaster'],
+      'BAY_LOCATION_MANSION',
+      { es: 'Rito de faenante', en: 'Reeler\'s Rite', key: 'QUEST_ROD_TITLE' },
     ],
     [
       'steel',

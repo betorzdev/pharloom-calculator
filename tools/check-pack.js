@@ -15,7 +15,7 @@
                  of the same game (its folder and profileID, by playTime) than in an earlier one
                  (must: exit code 1 if not)
      journal     once Nuu has given the Hunter's Memento (nuuMementoAwarded), the required
-                 entries complete by their kills are all of them: 230, or 231 in Steel Soul
+                 entries of the base game complete by their kills are all 230, or 231 in Steel Soul
                  (must: exit code 1 if not)
      acts        the road to the next Act (js/acts.js) against the Act the save is in: an Act 2 or
                  3 save has beaten the Last Judge or the Phantom; a save where the Caretaker has
@@ -35,7 +35,7 @@ const CO = require('../js/collectibles.js');
 const F = require('../js/savefile.js');
 const CP = require('../js/completion.js');
 const E = require('../js/engine.js');
-const J = require('../js/journal.js');
+require('../js/journal.js');
 const A = require('../js/acts.js');
 
 const root = process.argv[2];
@@ -91,9 +91,9 @@ for (const file of files) {
   const ok = c.total === game;
   const pd = pieceDiffs(r.pd, g);
   if (r.pd.nuuMementoAwarded === true) {
-    const steel = F.meta(r.pd).steel;
-    const done = J.BOOK.filter((e) => !e.optional && (!e.steel || steel) && CP.journalDone(e, g.journal)).length;
-    const need = J.REQUIRED[steel ? 'steel' : 'classic'];
+    // What Nuu asked for when she gave it: a game that has it from before 1.1 keeps it without Sea of Sorrow's entries.
+    const before = { steel: F.meta(r.pd).steel, version: '1.0' };
+    const done = CP.bookDone(g.journal, before), need = CP.bookNeed(before);
     if (done !== need) pd.push(`journal ${done}≠${need} with the Memento`);
   }
   const road = A.next(g);

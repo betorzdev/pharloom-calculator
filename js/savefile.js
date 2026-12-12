@@ -33,6 +33,7 @@
   const HELD = D.ITEMS.filter((x) => x.had || x.of);
   const GA = SS.gauntlets || require('./gauntlets.js');
   const MAP = SS.map || require('./map.js');
+  const SEA = (SS.rooms || require('./rooms.js')).SEA;
   const QU = SS.quests || require('./quests.js');
   // js/spots.js, the Map's extras and bosses; a page without it reads none.
   const SP = SS.spots || (() => { try { return require('./spots.js'); } catch (e) { return { EXTRAS: [], BOSSES: [] }; } })();
@@ -57,7 +58,8 @@
   const HERE_KEYS = new Set(HERE.map(([k]) => k));
   // The map's pins that light up (a station, a toll bench), by what they are: "bellway Bellway_02".
   const pinKey = (p) => p[0] + ' ' + p[3];
-  const LIGHTS = MAP.PINS.filter((p) => p[4]);
+  // After them, what the open sea's travel needs that no pin says (js/rooms.js SEA).
+  const LIGHTS = [...MAP.PINS.filter((p) => p[4]), ...SEA];
   // Every thing a wish asks to be brought, by its save name (the game's), for «carried».
   const ASKED = [...new Set(Object.values(QU.CHAIN).flatMap((e) => (e.asks || []).filter((a) => a.kind === 'item').map((a) => a.save)))];
 
@@ -357,7 +359,12 @@
                           (defeatedCogworkDancers), clawline (hasHarpoonDash), enclave (visitedEnclave),
                           shakra (ShakraFinalQuestAppear), groal (DefeatedSwampShaman), sherma
                           (metShermaEnclave), ward (visitedWard), balm (shermaQuestActive), clave2
-                          (enclaveDonation2_Available) }; {} in a slot kept before the site read them
+                          (enclaveDonation2_Available), and Sea of Sorrow's, bay saying the slot has
+                          them: couriersMet (BelltownCouriersMet), abyss (visitedAbyss), entered
+                          (bayIntroSequenceCompleted), couriers (BelltownCouriersOpenedBay), sub
+                          (UnlockedBaySubmersible), attack (defeatedBayTownAssault), meego
+                          (smeebugSentQuest), gamorga (DiscoveredLocation_Blue) }; {} in a slot kept
+                          before the site read them
      and what the Map's cards read for what a mark still asks (js/requires.js):
        needs              the indices of js/requires.js CHECKS that hold in this save: a requirement
                           whose check is among them is met, and the card leaves it out; needsRead
@@ -477,7 +484,10 @@
         house: Math.max(0, int(pd.BelltownHouseState)), halfway: pd.citadelHalfwayComplete === true, dancers: pd.defeatedCogworkDancers === true,
         clawline: pd.hasHarpoonDash === true, enclave: pd.visitedEnclave === true, shakra: pd.ShakraFinalQuestAppear === true,
         groal: pd.DefeatedSwampShaman === true, sherma: pd.metShermaEnclave === true, ward: pd.visitedWard === true, balm: pd.shermaQuestActive === true,
-        clave2: pd.enclaveDonation2_Available === true },
+        clave2: pd.enclaveDonation2_Available === true,
+        bay: true, couriersMet: pd.BelltownCouriersMet === true, abyss: pd.visitedAbyss === true, entered: pd.bayIntroSequenceCompleted === true,
+        couriers: pd.BelltownCouriersOpenedBay === true, sub: pd.UnlockedBaySubmersible === true, attack: pd.defeatedBayTownAssault === true,
+        meego: pd.smeebugSentQuest === true, gamorga: pd.DiscoveredLocation_Blue === true },
       // For the Map: the rooms entered and the rooms the game has mapped (scenesMapped: what its
       // map draws, behind what's entered until Hornet sits at a bench or with the Quill), the
       // Quill (hasQuill: without it the game draws nothing it has mapped), mapAllRooms, the areas
@@ -579,12 +589,16 @@
   const scenes = (l) => [...new Set(Array.isArray(l) ? l : [])].filter((x) => typeof x === 'string' && /^[\w ()-]{1,64}$/.test(x)).sort();
   // A point and a size (the cocoon's): four finite numbers, the size above zero, else none.
   const fourNumbers = (a) => (Array.isArray(a) && a.length === 4 && a.every(Number.isFinite) && a[2] > 0 && a[3] > 0 ? a : []);
-  // The 28 maps Shakra sells, as the save flags them (checked on the author's saves).
+  /* The area maps, as the save flags them: the 28 of Pharloom (checked on the author's saves), then
+     Sea of Sorrow's six (1.1.33339, GameMap.mapZoneInfo: Pharloom Bay's, the Undersea's six isles',
+     Gamorga's, Scourer's Fort's, the Dauntilus's, the Drowned Depths'), last so a list kept before
+     reads as it did. Without them the Bay and the islands showed faint for every save. */
   const MAP_FLAGS = Object.freeze(['HasMossGrottoMap', 'HasWildsMap', 'HasBoneforestMap', 'HasDocksMap', 'HasGreymoorMap',
     'HasBellhartMap', 'HasShellwoodMap', 'HasCrawlMap', 'HasHuntersNestMap', 'HasJudgeStepsMap', 'HasDustpensMap', 'HasSlabMap',
     'HasPeakMap', 'HasCitadelUnderstoreMap', 'HasCoralMap', 'HasSwampMap', 'HasCloverMap', 'HasAbyssMap', 'HasHangMap',
     'HasSongGateMap', 'HasHallsMap', 'HasWardMap', 'HasCogMap', 'HasLibraryMap', 'HasCradleMap', 'HasArboriumMap',
-    'HasAqueductMap', 'HasWeavehomeMap']);
+    'HasAqueductMap', 'HasWeavehomeMap',
+    'HasBayTownMap', 'HasBaySeaMap', 'HasBlueIslandMap', 'HasBayFortMap', 'HasBayGalleonMap', 'HasBayKelpForestMap']);
   /* The endings, as the game keeps them seen in playerData.CompletedEndings: its CompletionState
      flags (Assembly-CSharp, read on 28-Sep-2026: Act2Regular 1, Act2Cursed 2, Act2SoulSnare 4,
      Act3Ending 8), in the wiki's order (Endings (Silksong)) and named by the game's text
@@ -629,8 +643,9 @@
   const taskKey = (x) => x[0] + ' ' + x[3] + ' ' + JSON.stringify(x[2]);
   const TASK_AT = new Map();
   SP.TASKS.forEach((x, i) => { const k = taskKey(x); TASK_AT.set(k, [...(TASK_AT.get(k) || []), i]); });
+  // meta.book: how many Journal entries the site read then (js/app-saves.js staleBook: a slot kept before Sea of Sorrow's has none).
   function toSnapshot(pd, sd = null, saved = null) {
-    return snapOf(game(pd, sd), { ...meta(pd), saved: Number.isFinite(saved) && saved > 0 ? saved : null });
+    return snapOf(game(pd, sd), { ...meta(pd), book: Object.keys(CO.JOURNAL).length, saved: Number.isFinite(saved) && saved > 0 ? saved : null });
   }
   /* A game (game()'s or gameOf()'s: the lists by their places in today's data) and its profile
      (meta() and when it was saved) → the slot's keys. js/handoff.js makes a slot with it from the
@@ -758,7 +773,8 @@
     return out;
   }
   // The posting fields that are bools (house is a number).
-  const POSTING = ['relic', 'pavo', 'greeter', 'halfway', 'dancers', 'clawline', 'enclave', 'shakra', 'groal', 'sherma', 'ward', 'balm', 'clave2'];
+  const POSTING = ['relic', 'pavo', 'greeter', 'halfway', 'dancers', 'clawline', 'enclave', 'shakra', 'groal', 'sherma', 'ward', 'balm', 'clave2',
+    'bay', 'couriersMet', 'abyss', 'entered', 'couriers', 'sub', 'attack', 'meego', 'gamorga'];
   const metaOf = (snap) => ({ version: '', time: 0, completion: 0, rosaries: 0, shards: 0, steel: false, dead: false, saved: null,
     ...parse((snap || {})['pharloom.meta']) });
 

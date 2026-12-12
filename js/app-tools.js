@@ -294,6 +294,7 @@
       fig(num(n.speed.dps, 1), t('ctDpsShort'), [t('ctEvery', { s: num(n.speed.interval, 2) }),
         n.speed.brew ? t('ctBrew', { name: pick(TOOL.get('flea-brew').name), d: num(n.speed.brew.dps, 1), s: num(n.speed.brew.interval, 2), l: num(n.speed.brew.lasts) }) : ''].filter(Boolean).join(' · ')),
       n.crit ? fig(num(n.crit.damage), t('ctCrit'), t('ctCritChance', { p: num(n.crit.chance * 100, 1) })) : '',
+      n.rend ? fig(num(n.rend.total), t('ctRend'), t('ctRendUp', { n: num(n.rend.charged) })) : '',
       r.strike ? fig(num(r.strike.total), t('ctStrike'), hitsText(r.strike.each)) : '',
     ].join('');
     // Hornet as the HUD shows her: her masks drawn, the spool with its silk, what a Bind heals.
@@ -319,11 +320,13 @@
     let nums = '';
     if (w.kind === 'skill') {
       const k = r.skills.find((s) => s.id === w.id);
-      nums = `<b>${num(k.total)}</b>${[hitsText(k.each), t('ctSilkCost', { n: num(x.silk) })].filter(Boolean).map((v) => `<span>${esc(v)}</span>`).join('')}`;
+      nums = `<b>${num(k.total)}</b>${[t('ctDamage'), hitsText(k.each), t('ctSilkCost', { n: num(x.silk) })].filter(Boolean).map((v) => `<span>${esc(v)}</span>`).join('')}`;
     } else {
       const worn = r.tools.find((k) => k.id === w.id) || E.compute(E.normalize({ ...st, tools: [...st.tools, w.id] })).tools.find((k) => k.id === w.id);
       const a = worn && worn.attacks[0];
-      const extra = worn ? [a ? hitsText(a.each) : '', worn.ammo ? t(worn.ammo === 1 ? 'ctAmmo1' : 'ctAmmo', { n: num(worn.ammo) }) : '', worn.load ? t('ctLoad', { n: num(worn.load) }) : '',
+      // A second damage of its own (the Saltpillo's cloud), by its name.
+      const more = ((x.attacks || [])[1] || {}).bonus && worn && worn.attacks[1];
+      const extra = worn ? [a ? t('ctDamage') : '', a ? hitsText(a.each) : '', more ? t('ctCloud', { name: pick(x.attacks[1].name), hits: hitsText(more.each) }) : '', worn.ammo ? t(worn.ammo === 1 ? 'ctAmmo1' : 'ctAmmo', { n: num(worn.ammo) }) : '', worn.load ? t('ctLoad', { n: num(worn.load) }) : '',
         worn.refill ? t('ctRefill', { n: num(worn.refill) }) : ''].filter(Boolean) : [];
       nums = (a ? `<b>${num(a.total)}</b>` : '') + extra.map((v) => `<span>${esc(v)}</span>`).join('');
     }

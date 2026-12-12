@@ -6,7 +6,8 @@ What it writes (read on 11-Oct-2026 and 14-Oct-2026, patch 1.0.30000):
       Reunir, Donar…; design/03-redesign.md, step 5, the restructure): each QuestType of
       dataassets_assets_assets/dataassets/questsystem/types.bundle names its title (displayName, the
       TYPE_<X>_TITLE key js/collectibles.js WISH_TYPES carries) and its largeIcon, a Sprite of
-      atlases_assets_assets/sprites/_atlases/wish.spriteatlas.bundle, found by its path id.
+      atlases_assets_assets/sprites/_atlases/wish.spriteatlas.bundle (the Reeler's Rite's, the Catch type of
+      Sea of Sorrow, in inventory_patch.spriteatlas), found by its path id.
       Beside them, board.webp: the pause menu's Wishes tab (Hornet_Inv_pane_icons_0002_wish, in
       _atlases/inventory.spriteatlas.bundle), the emblem of the wishes as a whole.
   assets/icons/tasks/<type>.webp  the picture the pane «Tareas» draws by each wish (design/75, 4 A): its
@@ -19,7 +20,9 @@ What it writes (read on 11-Oct-2026 and 14-Oct-2026, patch 1.0.30000):
       main-citadel-seeker.webp). js/app-progress.js TASK_ICON picks them.
   assets/icons/wishes/wall-<town>.webp  each Wishwall as it stands in its town, the Tasks tab's three
       boards (design/104b, 2 A): Bone Bottom's bonebottom_quest_board (bonetown.spriteatlas), Bellhart's
-      belltown_quest_board_larger (bell.spriteatlas), the Songclave's sc_wishwall (tents.spriteatlas).
+      belltown_quest_board_larger (bell.spriteatlas), the Songclave's sc_wishwall (tents.spriteatlas);
+      Pharloom Bay's is no single picture but a post with its signs, its lamp and its shell for the
+      rosaries (bay.spriteatlas), put together as its scene has them (Sea of Sorrow, 1.1.33339).
       Pilgrim's Rest has a fourth board in the game's files (pilgrimsrestquestboard), with no wish.
   assets/icons/tasks/bar.webp, bar-full.webp, dot.webp, dot-empty.webp  how the pane counts what a
       wish asks for (quest_dot_bar, quest_dot_bar_full, quest_dot_full, quest_dot_empty in
@@ -40,12 +43,14 @@ TYPES = {
     'TYPE_WAYFARER_1_TITLE': 'wayfarer', 'TYPE_GATHER_1_TITLE': 'gather', 'TYPE_DONATE_1_TITLE': 'donate',
     'TYPE_HUNT_1_TITLE': 'hunt', 'TYPE_HUNT_2_TITLE': 'grand-hunt', 'TYPE_COURIER_TITLE': 'delivery',
     'TYPE_JOURNAL_TITLE': 'learn', 'TYPE_SPRINT_TITLE': 'sprint', 'TYPE_HERALD_TITLE': 'witness',
-    'TYPE_STEELSENTINEL_TITLE': 'steel',
+    'TYPE_STEELSENTINEL_TITLE': 'steel', 'QUEST_TYPE_CATCH_TITLE': 'catch',
 }
 BOARD = 'Hornet_Inv_pane_icons_0002_wish'
 # The Wishwalls in their towns: town → (atlas, sprite).
 WALLS = {'bonebottom': ('bonetown', 'bonebottom_quest_board'), 'bellhart': ('bell', 'belltown_quest_board_larger'),
          'songclave': ('tents', 'sc_wishwall')}
+# One made of several sprites: town → (atlas, the scene it stands in, its object there, what of it isn't the board).
+BUILT = {'bay': ('bay', 'bay_01', 'pirate states/post/Quest_Board Bay Variant/wishwall', re.compile(r'Badge|/light/|/Broken/|/Pole Bottom$'))}
 # The pane's counters: sprite → file in assets/icons/tasks.
 METERS = {'quest_dot_bar': 'bar', 'quest_dot_bar_full': 'bar-full', 'quest_dot_full': 'dot', 'quest_dot_empty': 'dot-empty'}
 WALL_MAX = 384
@@ -64,6 +69,67 @@ def save(image, path, size=MAX, lossless=False):
 def sprites_of(*envs):
     return {o.path_id: o for env in envs for o in env.objects if o.type.name == 'Sprite'}
 
+def built(aa, atlases, atlas, scene, root, skip):
+    """The picture of an object of several sprites, each where the scene puts it (back to front by its
+    depth), without those skip matches."""
+    import math
+    from PIL import Image
+    art = sprites_of(UnityPy.load(os.path.join(atlases, atlas + '.spriteatlas.bundle')))
+    objs, trs, drawn = {}, {}, []
+    for o in UnityPy.load(os.path.join(aa, 'scenes_scenes_scenes', scene + '.bundle')).objects:
+        if o.type.name == 'GameObject':
+            objs[o.path_id] = o
+        elif o.type.name == 'Transform':
+            trs[o.path_id] = o.read_typetree()
+        elif o.type.name == 'SpriteRenderer':
+            drawn.append(o.read_typetree())
+    at = {t['m_GameObject']['m_PathID']: t for t in trs.values()}
+    names = {}
+    def name(go):
+        if go not in names:
+            names[go] = objs[go].read_typetree()['m_Name']
+        return names[go]
+    def chain(go):
+        out, t = [], at[go]
+        while t:
+            out.append(t)
+            t = trs.get(t['m_Father']['m_PathID'])
+        return out
+    parts = []
+    for r in drawn:
+        go, sprite = r['m_GameObject']['m_PathID'], art.get(r['m_Sprite']['m_PathID'])
+        if not sprite or not r['m_Enabled']:
+            continue
+        up = chain(go)
+        path = '/'.join(name(t['m_GameObject']['m_PathID']) for t in reversed(up))
+        if not path.startswith(root) or skip.search(path):
+            continue
+        x = y = z = turn = 0.0
+        for t in up:
+            s, p, q = t['m_LocalScale'], t['m_LocalPosition'], t['m_LocalRotation']
+            a = 2 * math.atan2(q['z'], q['w'])
+            x, y = x * s['x'], y * s['y']
+            x, y, z, turn = x * math.cos(a) - y * math.sin(a) + p['x'], x * math.sin(a) + y * math.cos(a) + p['y'], z + p['z'], turn + a
+        parts.append((z, x, y, turn, sprite.read()))
+    if not parts:
+        return None
+    ppu = parts[0][4].m_PixelsToUnits
+    x0, y1 = min(p[1] for p in parts), max(p[2] for p in parts)
+    M = 400   # room around, cropped by save()
+    size = [int((max(p[i] for p in parts) - min(p[i] for p in parts)) * ppu) + 2 * M for i in (1, 2)]
+    out = Image.new('RGBA', size, (0, 0, 0, 0))
+    for _, x, y, turn, s in sorted(parts, key=lambda p: -p[0]):
+        im = s.image.convert('RGBA')
+        # The sprite's pivot, from its own rectangle's corner, at the object's point; turned about it.
+        rect, off, piv = s.m_Rect, s.m_RD.textureRectOffset, s.m_Pivot
+        px, py = piv.x * rect.width - off.x, im.height - (piv.y * rect.height - off.y)
+        side = 2 * max(im.width, im.height) + 8
+        sheet = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+        sheet.paste(im, (round(side / 2 - px), round(side / 2 - py)))
+        sheet = sheet.rotate(math.degrees(turn), Image.BICUBIC)
+        out.alpha_composite(sheet, (round(M + (x - x0) * ppu - side / 2), round(M + (y1 - y) * ppu - side / 2)))
+    return out
+
 def slug(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
@@ -76,7 +142,7 @@ def main(game):
     wish = UnityPy.load(os.path.join(atlases, 'wish.spriteatlas.bundle'))
     # The inventory's atlas and its patch's (Sea of Sorrow's main quests' icons, 1.1.33339).
     inv = UnityPy.load(*[os.path.join(atlases, f) for f in ('inventory.spriteatlas.bundle', 'inventory_patch.spriteatlas.bundle')])
-    large = sprites_of(wish)
+    large = sprites_of(wish, inv)
     small = sprites_of(inv, types, mains)
     here = os.path.dirname(__file__)
     out = os.path.join(here, '..', 'assets', 'icons', 'wishes')
@@ -129,7 +195,12 @@ def main(game):
         if found:
             save(found[0].read().image, os.path.join(out, 'wall-' + town + '.webp'), WALL_MAX)
             done.append('wall-' + town)
-    missing += [v for v in [*TYPES.values(), 'board', *('wall-' + w for w in WALLS)] if v not in done]
+    for town, (atlas, scene, root, skip) in BUILT.items():
+        im = built(aa, atlases, atlas, scene, root, skip)
+        if im:
+            save(im, os.path.join(out, 'wall-' + town + '.webp'), WALL_MAX)
+            done.append('wall-' + town)
+    missing += [v for v in [*TYPES.values(), 'board', *('wall-' + w for w in [*WALLS, *BUILT])] if v not in done]
     missing += ['tasks/' + v for v in ['spacer', *METERS.values()] if v not in panes]
     print(f'{len(done)} pictures → assets/icons/wishes/, {len(panes)} → assets/icons/tasks/'
           + (f'; not found: {", ".join(missing)}' if missing else ''))

@@ -2,7 +2,7 @@
 the game's own files. Needs the game installed and UnityPy, as tools/extract-map.py:
     /tmp/unitypy/bin/python tools/extract-shops.py "<Steam>/steamapps/common/Hollow Knight Silksong" [--cache=<file>]
 
-How the game does it (read on 28-Sep-2026, patch 1.0.30000):
+How the game does it (read on 28-Sep-2026, patch 1.0.30000; Sea of Sorrow's, 1.1.33339, on 12-Dec-2026):
   · dataassets/shopitems.bundle holds every ShopItem (its price in `cost`, or in a CostReference of
     costs.bundle when `costReference` is set, which wins: Frey's Multibinder says 120 and costs
     880; `requiredItem` × `requiredItemAmount` a Craftmetal; `extraAppearConditions` the
@@ -22,6 +22,11 @@ How the game does it (read on 28-Sep-2026, patch 1.0.30000):
     Behaviour", its prompt CITADEL_MAP_PROMPT) whose object variables are a "Map" (the SavedItem it
     gives, the area map's fake collectable) and a "Cost Reference" of costs.bundle (the rosaries it
     takes: "City Map Machine Default" 70, "City Map Machine Song Gate" 40).
+  · The Boatbug's travels in Pharloom Bay (Sea of Sorrow, read on 12-Dec-2026): a BayBoatbugShop on her
+    object, in the Bay (Bay_01) and on each island: `travelLocations`, one field per place, each its
+    name's key, its scene, its Cost (a CostReference) and an AppearCondition (the DiscoveredLocation_*
+    flag that puts it on her list; none: always there). AltCostCondition with no AltCost is when she
+    refuses it: Gamorga without the Lightning Bulb (pickedUpLightningBulb false).
 It joins every Tool to the site's id (js/collectibles.js TOOLS, by the save's name) and every piece
 of the 100% to its js/collectibles.js PIECES entry (by the flag the purchase sets, or by the wish
 that gives it), and stops with an error when one doesn't join.
@@ -39,10 +44,8 @@ VENDOR = {
     'Grindle Stock': 'grindle', 'Bonebottom Peddler Stock': 'pebb', 'Bellhart Stock': 'frey',
     'Pilgrims Rest Stock': 'mort', 'Architect Stock': 'twelfth-architect', 'City Merchant Stock': 'jubilana',
     'Forgedaughter Stock': 'forge-daughter', 'Mapper Stock': 'shakra', 'Ant Merchant': 'mottled-skarr',
+    'Bay Shopkeeper Stock': 'squill',   # Sea of Sorrow's, in Pharloom Bay
 }
-# Sea of Sorrow's (1.1.33339): Squill's in Pharloom Bay (BAY_SHOPKEEP). Left out, said, until the
-# site has the Bay (its Map, its people): its vendor then goes in VENDOR.
-LATER = {'Bay Shopkeeper Stock'}
 # What a bought or rewarded item is, when it isn't a Tool: the piece kinds of js/collectibles.js.
 PIECE_ITEM = {'Heart Piece': 'mask-shard', 'Silk Spool': 'spool-fragment', 'Tool Pouch Pickup': 'tool-pouch',
               'Tool Kit Pickup': 'crafting-kit', 'Crest Socket Unlocker': 'memory-locket', 'Tool Metal': 'craftmetal',
@@ -126,6 +129,29 @@ def owners(aa, cls):
     return out, machines
 
 
+def boat(aa, cls, idx):
+    """The Boatbug's travels: [{name, scene, price, flag?, needs?}], as she lists them in the Bay."""
+    for o in UnityPy.load(os.path.join(aa, 'scenes_scenes_scenes', 'bay_01.bundle')).objects:
+        if o.type.name != 'MonoBehaviour' or cls.get(script(o.get_raw_data())) != 'BayBoatbugShop':
+            continue
+        src = ([ext_name(e) for e in o.assets_file.externals], o.assets_file.name.lower())
+        out = []
+        for d in o.read_typetree()['travelLocations'].values():
+            tests = lambda k: [t for g in (d[k] or {}).get('TestGroups', []) for t in g['Tests']]
+            cost = follow(idx, d['Cost'], src) or fail(f'{d["TargetScene"]}: a travel with no cost')
+            x = {'name': d['DisplayName']['Key'], 'scene': d['TargetScene'], 'price': cost[1]['value']}
+            shown, barred = tests('AppearCondition'), tests('AltCostCondition')
+            if len(shown) > 1 or len(barred) > 1 or any(not t['BoolValue'] for t in shown) or any(t['BoolValue'] for t in barred):
+                fail(f'{d["TargetScene"]}: the conditions of a travel are more than one flag: boat() needs reading again')
+            if shown:
+                x['flag'] = shown[0]['FieldName']
+            if barred:
+                x['needs'] = barred[0]['FieldName']
+            out.append(x)
+        return out
+    fail('no BayBoatbugShop in Bay_01: the Boatbug moved')
+
+
 def site():
     """js/collectibles.js's TOOLS (save name → site id) and PIECES ([kind, act, check] by index)."""
     out = subprocess.run(['node', '-e', "const C=require('./js/collectibles.js');"
@@ -179,14 +205,9 @@ def main(game, cache):
     # The stocks the vendors sell, by their ShopItem path.
     sold = {}   # (file, path id) of a ShopItem → vendor id
     where = {}  # vendor id → scenes
-    later = set()   # LATER's ShopItems: sold, but not listed yet
     for scene, go, src, stock_list, stock in shops:
         lst = follow(idx, stock_list, src)
         if lst:
-            if lst[1]['m_Name'] in LATER:
-                print(f'  {lst[1]["m_Name"]} ({scene}): Sea of Sorrow\'s, left out until the site has its vendor (LATER)')
-                later.update(id(e) for e in (follow(idx, p, lst) for p in lst[1]['shopItems']) if e)
-                continue
             vendor = VENDOR.get(lst[1]['m_Name']) or fail(f'a stock with no vendor: {lst[1]["m_Name"]} ({scene})')
             items = [(lst, p) for p in lst[1]['shopItems']]
         elif stock:
@@ -207,8 +228,6 @@ def main(game, cache):
         if e[0] != 'ShopItem':
             continue
         d = e[1]
-        if id(e) in later:
-            continue
         if id(e) not in sold:
             unsold.append(d['m_Name'])
             continue
@@ -269,17 +288,17 @@ def main(game, cache):
     if not mach:
         fail('no map machine in the scenes: owners() needs reading again')
     mach.sort(key=lambda x: (x['item'], x['scene']))
-    write(where, shop, dict(sorted(rewards.items())), needle, sorted(unsold), mach)
+    write(where, shop, dict(sorted(rewards.items())), needle, sorted(unsold), mach, boat(aa, cls, idx))
 
 
-def write(where, shop, rewards, needle, unsold, machines):
+def write(where, shop, rewards, needle, unsold, machines, travels):
     line = lambda v: json.dumps(v, ensure_ascii=False, separators=(', ', ': '))
     body = lambda xs: ',\n'.join('    ' + line(x) for x in xs)
     rw = ',\n'.join(f'    {json.dumps(k)}: {line(v)}' for k, v in rewards.items())
     vendors = ',\n'.join(f'    {json.dumps(k)}: {line(sorted(v))}' for k, v in sorted(where.items()))
     open(OUT, 'w').write(
         "/* js/shop.js: what each vendor sells and for how much, and what each wish gives, from the\n"
-        "   game's own files (patch 1.0.30000). GENERATED by tools/extract-shops.py: not edited by hand.\n"
+        "   game's own files (patch 1.1.33339). GENERATED by tools/extract-shops.py: not edited by hand.\n"
         "     VENDORS  vendor id → the scenes it sells in (its names: js/how.js NPCS)\n"
         "     SHOP     every item a vendor sells: item (the game's ShopItem), vendor, what it gives (tool:\n"
         "              a site Tool id; piece: an index of js/collectibles.js PIECES; thing: anything\n"
@@ -291,7 +310,10 @@ def write(where, shop, rewards, needle, unsold, machines):
         "     NEEDLE   Plinney's two paid upgrades, in rosaries (costs.bundle)\n"
         "     UNSOLD   ShopItems in no vendor's stock: in the files, not in the game\n"
         "     MACHINES the Citadel's map machines: item (the area map's fake collectable, by the save's\n"
-        "              name), scene, price (rosaries, its Cost Reference in costs.bundle) */\n"
+        "              name), scene, price (rosaries, its Cost Reference in costs.bundle)\n"
+        "     BOAT     the Boatbug's travels from Pharloom Bay: name (its text key), scene, price\n"
+        "              (rosaries), flag (what puts it on her list; none: always there), needs (the\n"
+        "              flag without which she won't go) */\n"
         "(() => {\n  'use strict';\n  const SS = globalThis.SS || (globalThis.SS = {});\n\n"
         f"  const VENDORS = {{\n{vendors},\n  }};\n\n"
         f"  const SHOP = [\n{body(shop)},\n  ];\n\n"
@@ -299,7 +321,8 @@ def write(where, shop, rewards, needle, unsold, machines):
         f"  const NEEDLE = {line(needle)};\n\n"
         f"  const UNSOLD = {line(unsold)};\n\n"
         f"  const MACHINES = [\n{body(machines)},\n  ];\n\n"
-        "  SS.shop = { VENDORS, SHOP, REWARDS, NEEDLE, UNSOLD, MACHINES };\n"
+        f"  const BOAT = [\n{body(travels)},\n  ];\n\n"
+        "  SS.shop = { VENDORS, SHOP, REWARDS, NEEDLE, UNSOLD, MACHINES, BOAT };\n"
         "  if (typeof module !== 'undefined' && module.exports) module.exports = SS.shop;\n})();\n")
     print(f'{len(shop)} items from {len(where)} vendors, {len(rewards)} wish rewards, {len(unsold)} unsold, {len(machines)} map machines → js/shop.js')
 

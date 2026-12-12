@@ -59,6 +59,9 @@ test('an area\'s requirement isn\'t repeated on its marks, nor a mark\'s on itse
   }
 });
 
+// The mark of what a wish asks for, where it lies (js/spots.js TASKS).
+const wishItem = (q) => 'task:' + require('../js/spots.js').TASKS.findIndex((x) => x[0] === 'qitem' && x[1] === q);
+
 test('the Witch Crest: Infestation Operation at Yarnaby, after Rite of Rebirth (the Twisted Bud, Widow, Rite of the Pollip)', () => {
   const has = (list, kind, check) => (list || []).find((r) => r.kind === kind && JSON.stringify(RQ.CHECKS[r.check]) === JSON.stringify(check));
   const op = has(RQ.MARKS['crests:witch'], 'wish', ['quest', 'Doctor Curse Cure']);
@@ -69,7 +72,7 @@ test('the Witch Crest: Infestation Operation at Yarnaby, after Rite of Rebirth (
   assert.ok(has(RQ.WISHES['Doctor Curse Cure'], 'wish', ['quest', 'Wood Witch Curse']), 'Infestation Operation waits for Rite of Rebirth');
   const rite = RQ.WISHES['Wood Witch Curse'];
   const bud = (rite || []).find((r) => r.kind === 'item' && r.name.en === 'Twisted Bud');
-  assert.ok(bud && bud.to === 'task:40' && JSON.stringify(RQ.CHECKS[bud.check]).includes('"Wood Witch Item"'), 'Rite of Rebirth asks the Twisted Bud, where it lies');
+  assert.ok(bud && bud.to === wishItem('Wood Witch Curse') && JSON.stringify(RQ.CHECKS[bud.check]).includes('"Wood Witch Item"'), 'Rite of Rebirth asks the Twisted Bud, where it lies');
   assert.ok(has(rite, 'boss', ['flag', 'spinnerDefeated']), 'and Widow beaten');
   const pollip = has(rite, 'wish', ['quest', 'Shell Flowers']);
   assert.ok(pollip && pollip.to === 'giver:room_witch', 'and Rite of the Pollip done, at Greyroot');
@@ -80,7 +83,7 @@ test('the Witch Crest: Infestation Operation at Yarnaby, after Rite of Rebirth (
 
 test('what a wish asks to be brought, where it lies: Infestation Operation\'s Steel Spines, the Gourmand\'s dishes', () => {
   const spines = (RQ.ASKS['Doctor Curse Cure'] || []).find((r) => r.kind === 'item' && r.name.key === 'ITEM_EXTRACTOR_PINS_NAME');
-  assert.ok(spines && spines.to === 'task:5' && JSON.stringify(RQ.CHECKS[spines.check]).includes('"Extractor Machine Pins"'), 'Infestation Operation asks the Steel Spines, at their mark');
+  assert.ok(spines && spines.to === wishItem('Doctor Curse Cure') && JSON.stringify(RQ.CHECKS[spines.check]).includes('"Extractor Machine Pins"'), 'Infestation Operation asks the Steel Spines, at their mark');
   assert.strictEqual((RQ.ASKS['Great Gourmand'] || []).length, 5, 'the Great Gourmand asks five dishes');
   // Only a thing with a mark of its own: a count dropped by enemies (Crawbug Clearing's Ragpelts) has none.
   assert.ok(!RQ.ASKS['Crow Feathers'], 'Crawbug Clearing\'s Ragpelts lie nowhere');

@@ -192,7 +192,7 @@
         ${rest('')}
         <div class="hm-figs">
           ${fig(t('completion'), unknown)}
-          ${fig(t('homeJournal'), `${unknown}<span class="u">/${num(App.bookTotal(false))}</span>`, true)}
+          ${fig(t('homeJournal'), `${unknown}<span class="u">/${num(SS.completion.bookNeed(null))}</span>`, true)}
           ${fig(t('cat_masks'), unknown)}
           ${fig(t('rosaries'), unknown, true)}
         </div>
@@ -201,6 +201,24 @@
           <button type="button" class="btn btn-primary" data-act="homeImport">${esc(t('homeInviteBtn'))}</button>
         </div>
       </div>`;
+  }
+
+  /* Under it, what the site is without a save (design/03-redesign.md, step 3, the doors): four
+     pictures, each the way into its screen, in its tab's light (--tab-*). The Crest is the one
+     Free mode wears. */
+  function doors() {
+    const pic = (src, i) => `<img class="is-${i}" src="${src}" alt="">`;
+    const large = (id) => `assets/journal/art/${id}.webp`;
+    const door = (view, name, line, art) => `<a class="hm-door" data-tab="${view}" href="${App.here(App.hashFor(view))}" data-act="view" data-value="${view}">
+          <span class="hm-door-art" aria-hidden="true">${art}</span><span class="hm-door-name"${NT}>${esc(t(name))}</span><span class="hm-door-line">${esc(line)}</span></a>`;
+    const w = App.wornNow ? App.wornNow() : null;
+    return `<nav class="hm-doors" aria-label="${esc(t('homeDoors'))}">
+        <div class="hm-doors-row">
+          ${door('map', 'navMap', t('homeDoorMap'), pic('assets/map/door.webp', 1))}
+          ${door('progress', 'navProgress', t('homeDoorProgress', { max: pct(CP.MAX) }), [icon('pieces/silk-heart'), icon('items/mask-shard'), icon('items/spool-fragment'), icon('items/crafting-kit')].map((s, i) => pic(s, i + 1)).join(''))}
+          ${door('journal', 'navJournal', t('homeDoorJournal', { n: num(SS.journal.BOOK.filter((e) => CP.inBook(e, null)).length) }), ['name_song_golem', 'name_spinner_boss', 'name_lace'].map((s, i) => pic(large(s), i + 1)).join(''))}
+          ${door('tools', 'navTools', t('homeDoorCrest'), w ? w.crest : '')}
+        </div></nav>`;
   }
 
   /* A save: the scene where Hornet rests (design/03-redesign.md, step 3, the calm round, A): «Resting
@@ -264,7 +282,7 @@
     if (key !== lastKey) sinceAll = false;
     const enter = sec.hidden || key !== lastKey;
     lastKey = key;
-    sec.innerHTML = `<div class="hm${enter && g ? ' is-enter' : ''}"${lightOf(g)}>${brackets}${screenHead(esc(t('navHome')))}${g ? game(g, m) : invite()}</div>`;
+    sec.innerHTML = `<div class="hm${enter && g ? ' is-enter' : ''}"${lightOf(g)}>${brackets}${screenHead(esc(t('navHome')))}${g ? game(g, m) : invite()}</div>${g ? '' : doors()}`;
     if (g && App.mapAreaPaint) App.mapAreaPaint();
   };
   Object.assign(App.actions, {

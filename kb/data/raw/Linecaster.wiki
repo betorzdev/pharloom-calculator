@@ -57,9 +57,9 @@ When the lure is in a body of water, it will occasionally tug down, and tugs vio
 
 After successfully reeling in a catch, it will land behind Hornet. Caught reelbugs can be picked up and will automatically be put in the [[Linecaster Net]], and can be brought to [[Saltservant Scratch]] to be catalogued and in return small amounts of [[Rosary|Rosaries]].
 
-Rarely and in certain places, Hornet can reel in [[Rosary|Rosaries]], [[Frayed Rosary String]]s, [[Shard Bundle]]s and even [[Beast Shard]]s.{{MissingInfo}}
+Rarely and in certain places, Hornet can reel in [[Rosary|Rosaries]], [[Frayed Rosary String]]s, [[Shard Bundle]]s, [[Beast Shard]]s, and even [[Pristine Core|Pristine Cores]].{{MissingInfo}}
 
-The Linecaster with the Lifeblood Lure is required to begin the fight with [[Plasmidia]] in the [[Drowned Depths]].
+Outside of catching reelbugs, the Linecaster is needed to fish out a [[Psalm Cylinder]] in [[Drowned Depths]], and with the Lifeblood Lure is needed to begin the fight with [[Plasmidia]].
 
 === Lures ===
 Three different lures can be used for the Linecaster, suited for a particular area. They can be swapped while resting on a [[Bench (Silksong)|Bench]] and pressing [[Controls (Silksong)|ATTACK]] (SPRINT on keyboard) when the tool is selected in the inventory.
@@ -70,15 +70,15 @@ A lure cannot be used for a body it is not suited for (e.g Lava Lure cannot be u
 ! style="width: 8rem;" |  Lure 
 ! style="width: 12rem;" | Description
 !  Location
-|-
+|- id="Linecaster Lure"
 | <center>[[File:Linecaster Lure.png|90px]]<br>Linecaster Lure</center>
 | <i>Fashioned to attract water-dwellers of all sorts.</i>
 | Given by [[Saltservant Scratch]] as the inital lure.
-|-
+|- id="Lava Lure"
 | <center>[[File:Lava Lure.png|90px]]<br>Lava Lure</center>
-| <i>Weighted an fortified device for catching creatures in lava lakes.</i>
+| <i>Weighted and fortified device for catching creatures in lava lakes.</i>
 | Given by [[Saltservant Scratch]] after turning in 22 unique reelbugs. 
-|-
+|- id="Lifeblood Lure"
 | <center>[[File:Lifeblood Lure.png|90px]]<br>Lifeblood Lure</center>
 | <i>Gem-set pendant to attract creatures infused with Plasmium.</i>
 | Found in a room of [[Saltbreak Manor]], unlocked by a key given by [[Saltservant Scratch]] after turning in 36 unique reelbugs. 
@@ -97,17 +97,18 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Spindlefin.png|90px]]<br>Spindlefin</center>
 | <i>Common ocean dweller. Swims close to coastlines in small schools, searching for food.</i>
 | rowspan=11 | <i>They swim the vast, dark sea.</i>
-| rowspan=3 |Found in the waters of [[Pharloom Bay]], [[Twin Isles]], [[the Salty Shell]], [[the Pillars]] and [[Scourer's Fort]].
+| rowspan="2" |Found in the waters of [[Pharloom Bay]], [[Twin Isles]], [[The Salty Shell]], [[The Pillars]], and [[Scourer's Fort]].
 |-
 | <center>[[File:Slig.png|90px]]<br>Slig</center>
 | <i>Soft, tentacled creature that floats along ocean currents, feeding on detritus.</i>
 |-
 | <center>[[File:Squibble.png|90px]]<br>Squibble</center>
 | <i>Larval form of a Squib. A more effective swimmer than its parents, but cannot yet emerge from the water.</i>
+|Found in the waters of [[Pharloom Bay]], [[Twin Isles]], [[The Salty Shell]], [[The Pillars]], [[Saltbreak Manor]], and [[Scourer's Fort]].
 |-
 | <center>[[File:Flinnlin.png|90px]]<br>Flinnlin</center>
 | <i>Flighty and fast bug that, upon reaching adulthood, can briefly fly above the water's surface.</i>
-| Found in the waters of [[Saltbreak Manor]].
+| Found in the waters of [[Scourer's Fort]] and [[Saltbreak Manor]].
 |-
 | <center>[[File:Sea Criggle.png|90px]]<br>Sea Criggle</center>
 | <i>Crusty crawler that lives amongst large herds upon Pharloom Bay's shallow reefs.</i>
@@ -118,7 +119,7 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 |-
 | <center>[[File:Cuegong.png|90px]]<br>Cuegong</center>
 | <i>Soft cylindrical creature that can suction nutrients through its dual mouths.</i>
-| Found in the waters of [[Saltbreak Manor]].
+| Found in the waters of [[Saltbreak Manor]], [[The Pillars]].
 |-
 | <center>[[File:Shell Hermit.png|90px]]<br>Shell Hermit</center>
 | <i>Soft crustacean inhabiting a discarded shell for defence. As it grows larger, it will seek out new shells.</i>
@@ -132,7 +133,7 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 |-
 | <center>[[File:Red Grendis.png|90px]]<br>Red Grendis</center>
 | <i>Vibrant swimmer with a thick-plated mask and pointed claws. An effective hunter of smaller seabugs.</i>
-| Found in the waters of [[Clambite Cove]].
+| Found in the waters of [[Clambite Cove]] and [[The Pillars]].
 |-
 | <center>[[File:Plasmified Squibble.png|90px]]<br>Plasmified Squibble</center>
 | <i>Larval form of a Squib, overtaken by Plasmium. It glows faintly with liquid life.</i>
@@ -178,18 +179,20 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Mosspuggle.png|90px]]<br>Mosspuggle</center>
 | <i>Aquatic herbivore that lives its whole life in algae-filled lakes. A relative of the mossy bugs that live above the water.</i>
 | rowspan=2 | <i>In vibrant moss, far from these waters.</i>
-| rowspan=2 | Found in the waters of [[Moss Grotto]] and [[Bonegrave]].
+| Found in the waters of [[Moss Grotto]], [[Bonegrave]] and [[Wormways]].
 |-
 | <center>[[File:Pendralin.png|90px]]<br>Pendralin</center>
 | <i>Larval form of a Pendra that hunts smaller creatures beneath the water before it is large enough to emerge.</i>
+|Found in the waters of [[Moss Grotto]], [[Bonegrave]], [[Wormways]] and [[Memorium]].
 |-
 | <center>[[File:Chask.png|90px]]<br>Chask</center>
 | <i>Bone-plated bug found slowly wriggling through Pharloom's lowlands. Supposedly descended from ancient gargantuans.</i>
 | rowspan=4 | <i>Beneath the bone, in lava lakes.</i> 
-| rowspan=4 | Found in the lavas of [[the Marrow]] and [[Deep Docks]] while using the Lava Lure.
+| Found in the lavas of [[the Marrow]], [[Far Fields]], [[Deep Docks]] and [[Weavenest Atla]] while using the Lava Lure, or in the waters of [[Moss Grotto]] and [[Wormways]].
 |-
 | <center>[[File:Marrowmunda.png|90px]]<br>Marrowmunda</center>
 | <i>Basic boney bug that drifts within lava flows.</i>
+| rowspan="3" |Found in the lavas of [[the Marrow]], [[Deep Docks]] and [[Weavenest Atla]] while using the Lava Lure.
 |-
 | <center>[[File:Borne.png|90px]]<br>Borne</center>
 | <i>Hardy bug that spends most of its life buried in rock, occasionally venturing out to hunt or breed.</i>
@@ -200,10 +203,11 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Gem Chuttle.png|90px]]<br>Gem Chuttle</center>
 | <i>Hard-shelled magma dweller that hunts for and feeds on glittering stones.</i>
 | rowspan=2 | <i>Near steel structures, built to mine blazing stone.</i>
-| rowspan=2 | Found in the lavas of [[Deep Docks]] while using the Lava Lure.
+| Found in the lavas of [[Deep Docks]] and [[Weavenest Atla]] while using the Lava Lure.
 |-
 | <center>[[File:Lavaslig.png|90px]]<br>Lavaslig</center>
 | <i>Infant form of a Lavalug. Scavenges for food around the shores of magma pools.</i>
+|Found in the lavas of [[Deep Docks]] and [[Far Fields]] while using the Lava Lure.
 |-
 | <center>[[File:Skurklin.png|90px]]<br>Skurklin</center>
 | <i>Round, hard-plated creature that nestles in the kingdom's super-heated depths.</i>
@@ -218,13 +222,14 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Greyleaf.png|90px]]<br>Greyleaf</center>
 | <i>Camouflaged bug that hides itself from predators amongst fallen leaves.</i>
 | rowspan=3 | <i>Upon the moors, in still, dark pools.</i>
-| rowspan=3 | Found in the waters of [[Greymoor]].
+| rowspan=2 | Found in the waters of [[Greymoor]].
 |-
 | <center>[[File:Raggle.png|90px]]<br>Raggle</center>
 | <i>Simple lake-dwelling bug that disguises itself as discarded rag.</i>
 |-
 | <center>[[File:Squarb.png|90px]]<br>Squarb</center>
 | <i>Bulky, voracious predator found in Pharloom's midlands. Emits a haunting cry when outside of water.</i>
+| Found in the waters of [[Craw Lake]].
 |-
 | <center>[[File:Ooglig.png|90px]]<br>Ooglig</center>
 | <i>Toxic-skinned hopping bug. Considered a harbinger of ill fortune.</i>
@@ -234,13 +239,14 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Pondpollo.png|90px]]<br>Pondpollo</center>
 | <i>Larval form of a Pond Skipper. Relies on its parents for food.</i>
 | rowspan=3 | <i>It hides within the tangled wood.</i>
-| rowspan=3 | Found in the waters of [[Shellwood]].
+| rowspan="2" | Found in the waters of [[Shellwood]] and [[Memorium]].
 |-
 | <center>[[File:Splinterswim.png|90px]]<br>Splinterswim</center>
 | <i>Brittle lake-dweller that has adapted to disguise itself as a fallen twig.</i>
 |-
 | <center>[[File:Mandara.png|90px]]<br>Mandara</center>
 | <i>Graceful lake-dwelling bug that darts quickly through the waters using its wide fins.</i>
+|Found in the waters of [[Shellwood]].
 |-
 | <center>[[File:Servitor Lis.png|90px]]<br>Servitor Lis</center>
 | <i>Aquatic servant of the Weavers, tasked with searching and purifying natural sources of water.</i>
@@ -258,10 +264,11 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Smelg.png|90px]]<br>Smelg</center>
 | <i>Magma-dwelling crustacean. Leeches metals from its surroundings to fortify its shell.</i>
 | rowspan=2 | <i>In smelting pools buried below the gilded capital.</i>
-| rowspan=2 | Found in the lava of [[Underworks]] while using the Lava Reel.
+| Found in the lava of [[Underworks]] while using the Lava Reel.
 |-
 | <center>[[File:Shardfin.png|90px]]<br>Shardfin</center>
 | <i>Armoured aquatic creature. Born soft-skinned and vulnerable, it girds itself in the fallen shell parts of other beasts before venturing into the magma.</i>
+|Found in the lava of [[Underworks]] and [[Far Fields]] while using the Lava Reel.
 |-
 | <center>[[File:Crust Urchin.png|90px]]<br>Crust Urchin</center>
 | <i>Spine-coated crustbug. Roams and rolls along riverbeds until it finds a place to settle and grow its shell.</i>
@@ -282,16 +289,17 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 |-
 | <center>[[File:Scutter.png|90px]]<br>Scutter</center>
 | <i>Common scuttling bug found on the floors of lakes and ponds.</i>
-| <i>Cast beside the many cages.</i>
-| Found in the waters of [[Greymoor]], [[Wisp Thicket]] and [[the Slab]].
+| rowspan="2" | <i>Cast beside the many cages.</i>
+| Found in the waters of [[Greymoor]], [[Sinner's Road]], [[Shellwood]], [[Wisp Thicket]], [[the Slab]] and [[Memorium]].
 |-
 | <center>[[File:Mucklip.png|90px]]<br>Mucklip</center>
 | <i>Descendant of an ocean-dwelling bug. It has developed a resemblance to Muckmaggots as a form of protection.</i>
-| rowspan=5 | <i>In waters choked by maggots and muck.</i>
-| rowspan=2 | Found in the [[Muckmaggot]]-infested waters of [[Bilewater]].
+| Found in the [[Muckmaggot]]-infested waters of [[Sinner's Road]] and [[Bilewater]].
 |-
 | <center>[[File:Squittle.png|90px]]<br>Squittle</center>
 | <i>Larval form of a Swamp Squit. Most often found near the water's surface due to its buoyancy.</i>
+| rowspan="4" |<i>In waters choked by maggots and muck.</i>
+|Found in the [[Muckmaggot]]-infested waters of [[Bilewater]].
 |-
 | <center>[[File:Morg.png|90px]]<br>Morg</center>
 | <i>Scum-eating bottom feeder of fetid waters.</i>
@@ -303,7 +311,7 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 |-
 | <center>[[File:Golsac.png|90px]]<br>Golsac</center>
 | <i>Cumbersome aquatic creature, resplendent in a gilded shell.</i>
-| Found in the [[Muckmaggot]]-infested waters of [[Bilewater]].
+| Found in the [[Muckmaggot]]-infested waters of [[Bilewater]] and [[Putrified Ducts]].
 |-
 | <center>[[File:Spit Squittle.png|90px]]<br>Spit Squittle</center>
 | <i>Larval form of a Spit Squit, found in stagnant and swampy waters.</i>
@@ -316,13 +324,15 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | <center>[[File:Whitewing.png|90px]]<br>Whitewing</center>
 | <i>Pale-winged aquatic bug that favours clean water.</i>
 | rowspan=3 | <i>Swimming shallow in the purest, palest waters.</i>
-| rowspan=3 | Found in the waters of [[Pale Lake]].
+| Found in the waters of [[Pale Lake]], [[Frontier]], and the pure waters of [[Bilewater]].
 |-
 | <center>[[File:Fleur.png|90px]]<br>Fleur</center>
 | <i>Lithe and graceful swimmer, found only in the purest of waters.</i>
+|Found in the waters of [[Pale Lake]].
 |-
 | <center>[[File:Floonid.png|90px]]<br>Floonid</center>
 | <i>Predatory bug that sucks the innards from smaller creatures until only their shell is left.</i>
+|Found in the waters of [[Pale Lake]], and the pure waters of [[Bilewater]].
 |-
 | <center>[[File:Greenleaf.png|90px]]<br>Greenleaf</center>
 | <i>Pond-dwelling bug that resembles fallen leaves to avoid predators.</i>
@@ -330,8 +340,9 @@ A total of 60 unique reelbugs can be caught throughout the [[Undersea]] and [[Ph
 | Found in the waters of [[Memorium]].
 |}
 [[File:SS Materium footer.png|center|400px]]
+
 == How to Acquire ==
-Given by [[Saltservant Scratch]] in [[Saltbreak Manor]] as apart of the <i>[[Reeler's Rite]]</i> [[Wish]].
+Given by [[Saltservant Scratch]] in [[Saltbreak Manor]] as a part of the <i>[[Reeler's Rite]]</i> [[Wish]].
 {{Gallery
 |Image1=Mapshot SS Saltservant Scratch 01.png!Location in Saltbreak Manor
 }}
@@ -339,7 +350,9 @@ Given by [[Saltservant Scratch]] in [[Saltbreak Manor]] as apart of the <i>[[Ree
 == Trivia ==
 * Pendralins and Greenleafs can appear as reelbugs in [[Lost Verdania]], however they cannot be picked up as they immediately fade away into Silk after being caught.
 * The name of the Lifeblood Lure is only place in <i>[[Hollow Knight: Silksong]]</i> to ever refer to Plasmium as Lifeblood.
+** This may be due to the item being named by Hornet herself.
 * The empty slots used to indicate a missing reelbug are coloured coded to the area the reelbug is found in.
+* The reelbugs affected by Plasmium continue to wriggle even when mounted on boards by Saltservant Scratch.
 
 {{Localisation
 |DEname = Leinenwerfer

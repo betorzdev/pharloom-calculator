@@ -9,10 +9,11 @@
    (until then, its «Defeat {0} more…»). In a save, what's complete is the entries with
    their kills done: the game writes the kills even for the entries it completes another way (a
    boss's minions, the Void Tendrils' tablet), as the author's full Journal shows, and npm run
-   check-pack checks it against Nuu's Memento (230 required, 231 in Steel Soul; six optional). An
+   check-pack checks it against Nuu's Memento (258 required since 1.1, 259 in Steel Soul; 230 and 231
+   for a save of 1.0, whose game hasn't Sea of Sorrow's entries: js/completion.js inBook; six optional). An
    entry not yet seen is in shadow in a dashed ring, «???». In Free mode, the whole Journal, complete.
    Where to find each one: js/journal-rooms.js, from the game's own files: the enemies it places in
-   each scene, and for the 29 it makes at run time (bosses, a hive's, a corpse's, a hazard's) the
+   each scene, and for the 33 it makes at run time (bosses, a hive's, a corpse's, a hazard's) the
    scenes whose objects name or spawn them; an arena off the map (Lost Lace's, the Bell Eater's)
    as the scenes that load it. Named by area; the Border Caves, which the site's areas don't
    have, by the game's name, and the Bell Eater by the Bellways it's met from; with no scene, a
@@ -24,7 +25,7 @@
   const SS = globalThis.SS;
   const J = SS.journal;
   const App = SS.app;
-  const { t, pick, esc, NT, brackets, screenHead, sosNote, prefs, savePrefs, render, actions } = App;
+  const { t, pick, esc, NT, brackets, screenHead, prefs, savePrefs, render, actions } = App;
 
   const num = (n) => App.NF[0].format(n);
   const portrait = (id) => `assets/icons/journal/${id}.webp`;
@@ -36,14 +37,19 @@
   /* Places the site's areas don't name: the map's Surface branch holds the Border Caves (their
      scenes, Cradle_Destroyed_Challenge_*, by the game's name for them), and the Bell Eater's arena
      is loaded by every Bellway station, so it's met on the Bellways. */
-  const PLACE = [[/^Cradle_Destroyed_Challenge/i, { es: 'Cuevas Fronterizas', en: 'Border Caves' }]];   // ABOVE_CRADLE
+  const PLACE = [[/^Cradle_Destroyed_Challenge/i, { es: 'Cuevas Fronterizas', en: 'Border Caves' }],   // ABOVE_CRADLE
+    // Sea of Sorrow's places off the Map: the raft and the Captain's last island, by the game's names.
+    [/^bay_raft$/i, { es: 'Balsa de faenantes', en: 'Reelers\' Raft' }],   // BAY_LOCATION_RAFT
+    [/^bay_(armada|treasure_island)$/i, { es: 'Roca Eclosión', en: 'Hatchery Rock' }]];   // BAY_LOCATION_ARMADA
   const LOADED_PLACE = { bellway_centipede_arena: () => t('mapPlace_bellway') };
   const placeOf = (scene) => areaName(R.areaOf(scene)) || pick((PLACE.find(([re]) => re.test(scene)) || [])[1] || { es: '', en: '' });
+  // Its rooms in this game: a save from before 1.1 has none of Sea of Sorrow's, where some of the base game's bugs are too.
+  const roomsOf = (e) => { const r = JR[e.key] || []; return App.game() && SS.completion.beforeSos(App.gameMeta()) ? r.filter(([s]) => !/^bay_/i.test(s)) : r; };
   // Where an entry is: its places, the one with the most first; with no scene, its boss infobox's.
   function whereOf(e) {
     if (LOADED_PLACE[LOADS[e.key]]) return [LOADED_PLACE[LOADS[e.key]]()];
     const by = new Map();
-    for (const [scene, n] of JR[e.key] || []) { const a = placeOf(scene); if (a) by.set(a, (by.get(a) || 0) + n); }
+    for (const [scene, n] of roomsOf(e)) { const a = placeOf(scene); if (a) by.set(a, (by.get(a) || 0) + n); }
     if (by.size) return [...by].sort((a, b) => b[1] - a[1]).map(([a]) => a);
     const foe = EN.FOES.find((f) => f.key === e.key && f.boss);
     const info = foe && EN.BOSSES[foe.page];
@@ -55,7 +61,7 @@
     if (!g || !g.bench) return null;
     if (!walked || walked.bench !== g.bench) walked = { bench: g.bench, w: R.walk(g.bench, g.lit) };
     let best = null;
-    for (const [scene] of JR[e.key] || []) {
+    for (const [scene] of roomsOf(e)) {
       const n = R.steps(g.bench, scene, g.lit, walked.w);
       if (n != null && (!best || n < best.n)) best = { n, place: placeOf(scene) };
     }
@@ -65,10 +71,9 @@
   // Each entry's state in a game: 'done', 'seen' (listed, kills short) or 'unseen'.
   function states() {
     const g = App.game(), m = App.gameMeta();
-    const steel = !!(m && m.steel);
-    const book = J.BOOK.filter((e) => !e.steel || steel || !g);
+    const book = J.BOOK.filter((e) => !g || SS.completion.inBook(e, m));   // the save's own game's; in Free mode, all
     return {
-      g, steel,
+      g, m,
       list: book.map((e) => {
         const kills = g ? g.journal[e.id] : e.kills;
         const state = !g || SS.completion.journalDone(e, g.journal) ? 'done' : kills !== undefined ? 'seen' : 'unseen';
@@ -183,11 +188,11 @@
   }
 
   App.screens.journal = (sec) => {
-    const { g, steel, list } = states();
+    const { g, m, list } = states();
     shown = list;
     const req = list.filter((x) => !x.e.optional);
     const done = req.filter((x) => x.state === 'done').length;
-    const need = J.REQUIRED[steel ? 'steel' : 'classic'];
+    const need = SS.completion.bookNeed(m);
     const seen = list.filter((x) => x.state !== 'unseen').length;
     const missing = !!g && !prefs.hjAll;
     const area = prefs.hjBy !== 'book';
@@ -200,16 +205,20 @@
         <input type="search" data-act="hjQuery" value="${esc(query)}" placeholder="${esc(t('hjFind'))}" autocomplete="off"></label>`;
     const tools = `<div class="hj-tools">${search}<div class="hj-ctl">${g ? pair('show', 'hjShow', t('pgShow'), [['missing', missing, t('pgMissing')], ['all', !missing, t('pgAll')]]) : ''}
         ${pair('order', 'hjBy', t('hjOrder'), [['area', area, t('hjByArea')], ['book', !area, t('hjByBook')]])}</div></div>`;
-    // The Memento as a ring: complete, and a dimmer arc for what's seen and not yet complete.
+    /* The Memento as a ring: complete, and a dimmer arc for what's seen and not yet complete. A game
+       that got it before 1.1, when Nuu asked for 230 (231), keeps it with Sea of Sorrow's still to do:
+       its ring says what it counts, the Journal's own COMPLETED, not a Memento already had. */
+    const kept = !!g && done < need && g.extras.some((i) => SS.spots.EXTRAS[i][2][0] === 'memento' && SS.spots.EXTRAS[i][2][1] === 'Hunter Memento');
     const memento = `<div class="hj-memento" role="img" style="--d:${(done / need).toFixed(3)};--s:${(seen / list.length).toFixed(3)}"
-        aria-label="${esc(t('hjMemento') + ': ' + num(done) + '/' + num(need) + ' · ' + t('hjSeen', { n: num(seen), m: num(list.length) }))}">
-        <div><b>${num(done)}</b><i class="u">/${num(need)}</i><span>${esc(t('hjMementoShort'))}</span></div></div>`;
+        aria-label="${esc(t(kept ? 'mapDone' : 'hjMemento') + ': ' + num(done) + '/' + num(need) + ' · ' + t('hjSeen', { n: num(seen), m: num(list.length) }))}">
+        <div><b>${num(done)}</b><i class="u">/${num(need)}</i><span>${esc(t(kept ? 'mapDone' : 'hjMementoShort'))}</span></div></div>`;
     /* The entry is a modal: drawn only on the Journal itself. Painted again while another screen
        shows (its «See on the map» took the page elsewhere), it would lock that screen, so leaving
        closes it for good. */
     if (prefs.view !== 'journal') picked = null;
-    const current = picked ? list.find((x) => x.e.id === picked) || null : null;
-    sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}${sosNote('journal')}
+    // One the save's game hasn't (Sea of Sorrow's, with a 1.0 save) opens from its boss's card on the Map all the same.
+    const current = picked ? list.find((x) => x.e.id === picked) || (NAME.has(picked) ? { e: NAME.get(picked), kills: 0, state: 'unseen' } : null) : null;
+    sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}
       ${g ? `<div class="hj-hero">${memento}${hunts(list, g)}</div>` : ''}
       ${tools}
       ${shelf(list, g)}

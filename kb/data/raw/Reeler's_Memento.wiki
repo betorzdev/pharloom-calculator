@@ -1,0 +1,72 @@
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Item
+| image = <gallery>
+Reeler's Memento.png|Inventory
+Reeler's Memento Shelf.png|Bellhome
+</gallery>
+| source = Given by [[Saltservant Scratch]] after finding all 60 unique [[Linecaster#Reelbugs|reelbugs]].
+| description = Hooked iron emblem celebrating a reeler of great renown.
+}}
+
+{{Quote|Hr=SS
+|For that immense work achieved, I have only one last gift, this wrought emblem to represent your hard efforts. The design is of the Zykes, and given to scant few. It marks you as a reeler so great that others may come to look on you in awe.
+|[[Saltservant Scratch]]
+}}
+
+The <b>Reeler's Memento</b> is a [[Materium#Mementos|Memento]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Use ==
+The memento can be displayed on a shelf in the [[Bellhome]] after interacting with the desk.
+
+It appears in the top-right slot of the shelving.
+
+{{Gallery
+|Image1 = Mapshot SS Bellhome.png!Location in Bellhart
+|Image2 = <!-- Shelf image goes here --> {{MissingImage}}
+}}
+
+== How to Acquire ==
+Given by [[Saltservant Scratch]] after finding all 60 unique [[Linecaster#Reelbugs|reelbugs]] with the [[Linecaster]].
+
+==Gallery==
+{{MissingImage}}
+
+== Achievements ==
+{{Achievements|allgames=silksong|Angler}}
+
+{{Localisation
+|DEname = Angler-Memento
+|DEmeaning = Fisher Memento
+|ESname = Recuerdo de faenante
+|ESmeaning = 
+|FRname = Souvenir du Maître Ligneur
+|FRmeaning = 
+|ITname = Cimelio dell’adescante
+|ITmeaning = 
+|JAname = 糸釣り師のメメント
+|JAromanised = 
+|JAmeaning = 
+|KOname = 얼레잡이의 증표
+|KOromanised = 
+|KOmeaning = 
+|PTname = Memento do Linheiro
+|PTmeaning = 
+|RUname = Регалия удильщика
+|RUromanised = 
+|RUmeaning = 
+|TWname = 捕撈者紀念章
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 捕捞者忆痕
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = MEMENTO_REELBUG
+|CODEmeaning = 
+}}
+
+{{Refs|hr=SS}}
+
+{{SS Nav Items}}
+
+[[Category: Items (Silksong)]]
+[[Category: Sea of Sorrow]]

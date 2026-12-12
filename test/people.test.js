@@ -130,7 +130,7 @@ test('Jubilana: a rule for each of her 3 shops, her Act 3 stall in the Songclave
 test('the other shops come and go as the game has them: Pebb, Mort, the Mottled Skarr, Frey, the Couriers', () => {
   const SP = require('../js/spots.js');
   // Every shop has a rule or is always there (gen-people.js SHOPS, ALWAYS) or goes for good (LEFT).
-  const always = ['forge-daughter', 'grindle', 'druid', 'creige'];
+  const always = ['forge-daughter', 'grindle', 'druid', 'creige', 'squill', 'gurly'];
   for (const id of [...Object.keys(SP.VENDORS), ...PE.TRADE.map((x) => x.id)]) {
     assert.ok(PE.HERE[id] || always.includes(id) || SP.LEFT[id], `${id}: no rule for where it is`);
   }
@@ -198,4 +198,24 @@ test('the Second Sentinel lies in the Cogwork Core until it\'s woken, Final Audi
   assert.strictEqual(step({ wokeSongChevalier: true, songChevalierQuestReady: true }), false);
   // Through a slot too.
   assert.strictEqual(F.gameOf(F.toSnapshot({ silk: 0, wokeSongChevalier: true })).peopleHere['song-knight:cog_10'], false);
+});
+
+test('Sea of Sorrow\'s people stand where the save has them', () => {
+  const of = (id) => PE.PEOPLE.find((x) => x.id === id);
+  const here = (id, pd, quests = []) => {
+    const g = F.game({ silk: 0, ...pd, QuestCompletionData: { savedData: quests.map(([Name, done]) => ({ Name, Data: { IsAccepted: true, IsCompleted: !!done } })) } });
+    return of(id).spots.map(([s]) => s).filter((s) => !(of(id).here || {})[s] || g.peopleHere[id + ':' + s]);
+  };
+  // Who takes the supplies in is drawn too: she stays there after the wish.
+  assert.deepEqual(here('bay-greeter', {}), ['bay_01']);
+  // The scourers' captain: nowhere, in the Bay's town while the assault lasts, and nowhere once it's won.
+  const assault = { UnlockedBaySubmersible: true, completedMemory_seafarer: true };
+  assert.deepEqual(here('bay-pirate-boss', {}), []);
+  assert.deepEqual(here('bay-pirate-boss', assault), ['bay_01_boss']);
+  assert.deepEqual(here('bay-pirate-boss', { ...assault, defeatedBayTownAssault: true }), []);
+  // Reed walks: one spot at a time, by the save's own timer.
+  const reed = (t) => here('fisher-npc', { spinnerDefeated: true, visitedBellhartSaved: true, FisherWalkerTimer: t });
+  assert.deepEqual([0, 30, 60].map(reed), [['belltown'], ['belltown_07'], ['shellwood_01']]);
+  // Seth is in one place by the game's own number, the Bay the last.
+  assert.deepEqual([0, 1, 4, 5].map((n) => here('seth-npc', { SethNpcLocation: n })), [[], ['greymoor_02'], ['aqueduct_05_festival'], ['bay_01']]);
 });

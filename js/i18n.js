@@ -28,18 +28,17 @@
     // Knight's Spanish for Charms, PANE_CHARMS there).
     sister:         { es: 'Hollow Knight', en: 'Hollow Knight' },
     sisterHint:     { es: 'Calculadora de Hallownest: tu partida de Hollow Knight, el 112 %, el mapa y los amuletos', en: 'Hallownest Calculator: your Hollow Knight save, the 112%, the map and the Charms' },
-    // Sea of Sorrow, still being added on the Map and the Journal (js/app.js, sosNote): its name as the game's text.
+    // Sea of Sorrow: its name as the game's text.
     sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
-    sosMap:         { es: '{name}: sus islas y lo que hay en ellas aún no están en el Mapa. Las estamos añadiendo.', en: '{name}: its islands and what\'s on them aren\'t on the Map yet. We\'re adding them.' },
-    sosJournal:     { es: '{name}: sus entradas aún no están en el Diario. Las estamos añadiendo.', en: '{name}: its entries aren\'t in the Journal yet. We\'re adding them.' },
     sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
                       en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
-    sosClose:       { es: 'Cerrar', en: 'Close' },
+    sosStaleBook:   { es: 'Tu partida se importó antes de que el Diario de la web tuviera las entradas de {name}. Vuelve a importarla para que cuenten.',
+      en: 'Your game was imported before the site\'s Journal had {name}\'s entries. Import it again so they count.' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },
     docTitle:       { es: 'Tu partida de Silksong: el 100 %, el mapa y las herramientas · Calculadora de Telalejana', en: 'Silksong save tracker, 100% checklist, map and Tools · Pharloom Calculator' },
-    metaDescription:{ es: 'Importa tu partida de Hollow Knight: Silksong y mira qué te falta para el 100 %, en el mapa del propio juego, y cómo cambia Hornet con cada herramienta y blasón.',
-                      en: 'Import your Hollow Knight: Silksong save and see what\'s missing for 100%, on the game\'s own map, and how each Tool and Crest changes Hornet.' },
+    metaDescription:{ es: 'Importa tu partida de Hollow Knight: Silksong y mira qué te falta para el 100 % (107 % con Sea of Sorrow), en el mapa del propio juego, y cómo cambia Hornet con cada herramienta.',
+                      en: 'Import your Hollow Knight: Silksong save and see what\'s missing for 100% (107% with Sea of Sorrow), on the game\'s own map, and how each Tool and Crest changes Hornet.' },
 
     /* The screen bar: the pages of the game's pause menu, with the game's own names where it has them. */
     navLabel:       { es: 'Pantallas', en: 'Screens' },
@@ -181,6 +180,12 @@
     homeRest:       { es: 'Descansando en', en: 'Resting at' },
     homeKingdom:    { es: 'Telalejana', en: 'Pharloom' },   // MQ_BELLSHRINES_LOC
     homeGhost:      { es: 'Aquí irá tu partida', en: 'Your game goes here' },
+    // The doors under it, what the site is without a save.
+    homeDoors:      { es: 'Más en la web', en: 'More on the site' },   // read aloud only
+    homeDoorMap:    { es: 'Cada fragmento de máscara, herramienta y jefe, en su sala', en: 'Every Mask Shard, Tool and boss, in its room' },
+    homeDoorProgress: { es: 'Todo lo que cuenta para el {max}, pieza a pieza', en: 'Everything that counts for {max}, piece by piece' },
+    homeDoorJournal: { es: 'Las {n} entradas, y dónde está cada una', en: 'All {n} entries, and where each one is' },
+    homeDoorCrest:  { es: 'El daño de Hornet con cada herramienta y blasón', en: 'Hornet\'s damage with each Tool and Crest' },
     homeAllParts:   { es: 'Todo en Progreso', en: 'Everything in Progress' },
     homeGoProgress: { es: 'Lo que te falta para el {max}', en: 'What\'s missing for {max}' },
     aboutFold:      { es: 'Sobre esta web', en: 'About this site' },
@@ -236,6 +241,9 @@
     ctAtt_slash:    { es: 'Tajo', en: 'Slash' },
     ctAtt_down:     { es: 'Tajo hacia abajo', en: 'Down-slash' },
     ctAtt_run:      { es: 'Tajo en carrera', en: 'Run-slash' },
+    ctRend:         { es: 'Desgarramiento', en: 'Rend' },   // the Seafarer's follow-up, as CREST_SEAFARER_V2_DESC calls it
+    ctRendUp:       { es: '{n} con una carga de Enlazar, con el blasón mejorado', en: '{n} with a Bind\'s charge, once the Crest is upgraded' },
+    ctCloud:        { es: '{name}: {hits}', en: '{name}: {hits}' },   // a Tool's second damage: the Saltpillo's cloud
     ctBracket:      { es: '{base} × {x}', en: '{base} × {x}' },
     ctCrit:         { es: 'Golpe crítico', en: 'Critical hit' },
     ctCritChance:   { es: '{p} % de los golpes', en: '{p}% of hits' },
@@ -250,6 +258,7 @@
     ctPrev:         { es: 'Blasón anterior', en: 'Previous Crest' },
     ctNext:         { es: 'Blasón siguiente', en: 'Next Crest' },
     ctPoint:        { es: 'Señala una herramienta para ver qué hace.', en: 'Point at a Tool to see what it does.' },
+    ctDamage:       { es: 'de daño', en: 'damage' },   // after a Tool's or a Silk Skill's figure
     ctSilkCost:     { es: '{n} de seda', en: '{n} silk' },
     ctLinkFree:     { es: 'El enlace traía una build: está en el Modo libre', en: 'The link had a build: it\'s in Free mode' },
     /* Free mode's «Try with» (design/42, 2 A): everything, or your game marked in the Inventory. */
@@ -314,6 +323,7 @@
     mapPlace_bench1:{ es: 'Banco', en: 'Bench' },   // KEY_BENCH
     mapPlace_bellway:{ es: 'Vía Campana', en: 'Bellway' },   // KEY_BELLWAY
     mapPlace_ventrica:{ es: 'Ventrica', en: 'Ventrica' },   // KEY_TUBE
+    mapPlace_seaswimmer:{ es: 'Nadamarino', en: 'Seaswimmer' },   // BAY_SUBMERSIBLE
     // A Ventrica station by its name in the game, by its scene (js/app-map.js TUBE).
     mapTube_arborium: { es: 'Memorium', en: 'Memorium' },   // TUBE_NAME_ARBORIUM
     mapTube_city:     { es: 'Gran Vía Campana', en: 'Grand Bellway' },   // TUBE_NAME_CITYBELLWAY
@@ -326,6 +336,8 @@
     mapRespawn:     { es: 'Tu punto de reaparición', en: 'Your respawn point' },
     mapClosed:      { es: 'sin abrir', en: 'not open yet' },
     mapToll:        { es: 'sin pagar el peaje', en: 'toll not paid' },
+    // A Seaswimmer stop its travel map doesn't show yet (DiscoveredLocation_*): no game text, written for the context.
+    mapNotFound:    { es: 'aún sin descubrir', en: 'not found yet' },
     mapGroup_upgrades: { es: 'Mejoras', en: 'Upgrades' },
     mapGroup_crest:   { es: 'Blasón', en: 'Crest' },   // PANE_TOOLS
     mapGroup_items:   { es: 'Objetos', en: 'Items' },
@@ -438,7 +450,6 @@
     // Inside the Rosaries' and Shell Shards' sets, the strings and bundles by the game's item for them.
     mapLayer_strings:  { es: 'Ristra de rosarios', en: 'Rosary String' },   // INV_NAME_COIN_SET_S
     mapLayer_bundles:  { es: 'Manojo de fragmentos', en: 'Shard Bundle' },   // INV_NAME_SHARD_POUCH
-    mapMapShakra:   { es: '{npc} lo vende por {price} rosarios desde que la ves en esta zona.', en: '{npc} sells it for {price} rosaries once you\'ve seen her in this area.' },   // {npc}: MAPPER_MAIN
     mapMapMachine:  { es: 'Máquina de mapas: {price} rosarios', en: 'Map machine: {price} rosaries' },   // the machine's own prompt, CITADEL_MAP_PROMPT, says what it is; written for context (design/118, 8 A)
     // The keys, key items, lifts, loose rosaries, small cocoons and hidden corners: the game names
     // none of these groups, so written for context (each key and item carries its own game name).
@@ -455,6 +466,7 @@
     mapHiddenNote:  { es: '{n} en esta sala', en: '{n} in this room' },
     // Eva's rewards: {npc} CREST_UPG_SHRINE_MAIN, {crest} CREST_HUNTER_NAME, {vest} UI_MSG_TITLE_EXTRASLOT_NAME.
     mapExtra_eva:   { es: 'Lo que da {npc}', en: 'What {npc} gives' },
+    pgHatchery:     { es: 'Roca Eclosión', en: 'Hatchery Rock' },   // BAY_LOCATION_ARMADA: no area of the Map's
     crestEvolved:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },   // the Seafarer's: the game names it as the Crest
     mapEvaHunter:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },
     mapEvaYellow:   { es: '{vest}: ranura amarilla', en: '{vest}: yellow slot' },
@@ -468,6 +480,15 @@
     mapNotMet:      { es: 'Aún no os habéis visto', en: 'Not met yet' },
     mapTrade_couriers: { es: 'Ofrecen deseos de entrega.', en: 'Offer delivery wishes.' },   // the wish type: TYPE_COURIER_TITLE
     mapTrade_druid:    { es: 'Cambia bayas musgosas por rosarios.', en: 'Trades Mossberries for rosaries.' },
+    // The Boatbug (BAY_BOATBUG_MAIN), who sails from Pharloom Bay until Hornet has the Seaswimmer, then only catches Flinn (BOATBUG_GAME_*).
+    mapTrade_boatbug: { es: 'Lleva a las islas por entre {a} y {b} rosarios.', en: 'Sails to the islands for {a} to {b} rosaries.' },
+    mapTrade_boatbugCell: { es: 'En el calabozo: vuelve a la bahía al abrirlo.', en: 'In the brig: back in the Bay once it\'s opened.' },   // the brig, «el calabozo»: INV_DESC_FORT_CELL_KEY
+    mapTrade_boatbugBack: { es: 'Paga rosarios por capturar aletines.', en: 'Pays rosaries for catching Flinn.' },
+    // How one of the sea's islands is reached: {place} BAY_LOCATION_*, {wish} QUEST «Bugs Adrift», {swim} BAY_SUBMERSIBLE.
+    mapSeaRaft:    { es: 'A la {place}, por {n}, solo con «{wish}» en marcha.', en: '{place}, for {n}, only while {wish} is on.' },
+    mapSeaSpy:     { es: 'Se descubre con el catalejo de otra isla.', en: 'Found through another island\'s spyglass.' },   // «catalejo», "spyglass": BOATBUG_DISCOVERED_FORT
+    mapSeaLever:   { es: 'Consigue el Nadamarino', en: 'Acquire the Seaswimmer' },   // BAY_GET_SUB_DESC
+    mapSeaFrom:    { es: 'Se llega por {place}, parada del {swim}.', en: 'Reached by {place}, a stop of the {swim}.' },
     mapCocoonNote:  { es: 'Donde caíste por última vez: tus rosarios te esperan ahí.', en: 'Where you last fell: your rosaries wait there.' },
     mapUnmapped:    { es: 'Aún no tienes su mapa', en: 'You don\'t have its map yet' },
     mapAreaRooms:   { es: '{n} de {m} salas visitadas', en: '{n} of {m} rooms visited' },
@@ -518,6 +539,8 @@
     mapCardinius:   { es: 'Guardián de las Bóvedas Cardinius', en: 'Vaultkeeper Cardinius' },   // LIBRARIAN_RELIC_SUPER+LIBRARIAN_RELIC_MAIN
     // How an extra is had when no one sells it (js/spots.js EXTRAS more.how).
     mapSpeedPrize:  { es: 'Premio de un reto de velocidad', en: 'A speed challenge\'s prize' },
+    // Scratch's rewards for the reelbugs, «bichos capturables» (COLLECTION_HEADING_REELBUGS, QUEST_ROD_DESC).
+    mapReelPrize:   { es: 'Premio de {npc} por entregarle {n} especies de bichos capturables', en: '{npc}\'s reward for {n} species of reelbug' },
     mapThroughChapel: { es: 'Por la {place}, tras «{wish}»', en: 'Through the {place}, after "{wish}"' },
     // An objective's steps the game pins on one point (js/spots.js STEPS).
     mapSteps:       { es: 'Pasos: {list}', en: 'Steps: {list}' },
@@ -988,6 +1011,9 @@
     pgAfter:        { es: 'tras', en: 'after' },
     pgPostedLater:  { es: 'Sale más tarde', en: 'Posted later' },
     pgWhy:          { es: 'Por qué', en: 'Why' },
+    pgStepSub:      { es: 'Consigue el Nadamarino', en: 'Acquire the Seaswimmer' },   // BAY_GET_SUB_DESC
+    pgStepBeat:     { es: 'Vence al {foe} en la {area}', en: 'Beat the {foe} in {area}' },
+    pgStepSpot:     { es: 'Avista {area} desde el telescopio de {from}', en: 'Spot {area} from the telescope in {from}' },
     pgStepRelic:    { es: 'Vende una reliquia a {npc}', en: 'Sell a relic to {npc}' },
     pgStepTalk:     { es: 'Habla con {npc}', en: 'Talk to {npc}' },
     pgStepRestOut:  { es: 'Descansa en un banco fuera de {area}', en: 'Rest at a bench outside {area}' },

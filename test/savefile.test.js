@@ -83,6 +83,27 @@ test('every import writes seafarerUp, the mark of a slot read since the site kne
   assert.equal(F.gameOf({ ...old, 'pharloom.progress': JSON.stringify(p) }).seafarerUp, false, 'read as false all the same');
 });
 
+test("the Journal counts what the save's own game asks for: 230 on 1.0, 258 since 1.1, one more in Steel Soul", () => {
+  const CP = require('../js/completion.js'), J = require('../js/journal.js'), CO = require('../js/collectibles.js');
+  const need = (version, steel) => CP.bookNeed({ version, steel });
+  assert.deepEqual([need('1.0.28650', false), need('1.0.30000', true), need('1.1.33339', false), need('1.1.33339', true)], [230, 231, 258, 259]);
+  // No version known (no save, or a slot with a damaged profile): the game's as it is today.
+  assert.deepEqual([CP.bookNeed(null), need('', false), need('1.10.1', false)], [258, 258, 258]);
+  assert.deepEqual(J.REQUIRED, { classic: need('', false), steel: need('', true) });
+  const list = J.BOOK.map((e) => ({ Name: CO.JOURNAL[e.id], Record: { Kills: e.kills || 1 } }));
+  const full = (version, keep) => F.toSnapshot({ ...BASE, version, EnemyJournalKillData: { list: list.filter((x, i) => keep(J.BOOK[i])) } }, null, 1700000000000);
+  const count = (s) => { const m = F.metaOf(s); return [CP.bookDone(F.gameOf(s).journal, m), CP.bookNeed(m)]; };
+  assert.deepEqual(count(full('1.0.30000', (e) => !e.expansion)), [230, 230]);
+  assert.deepEqual(count(full('1.1.33339', (e) => !e.expansion)), [230, 258], 'the Memento of 1.0 in 1.1: its entries still to do');
+  assert.deepEqual(count(full('1.1.33339', () => true)), [258, 258]);
+  // A slot kept by the site before it had the 28 (no book in its profile): read whole, no error, short of them.
+  const was = full('1.1.33339', (e) => !e.expansion), m = JSON.parse(was['pharloom.meta']);
+  assert.equal(m.book, J.BOOK.length, 'every import writes how many entries it read (js/app-saves.js staleBook)');
+  delete m.book;
+  const old = { ...was, 'pharloom.meta': JSON.stringify(m) };
+  assert.deepEqual([count(old), F.metaOf(old).book], [[230, 258], undefined]);
+});
+
 test('what posts Final Audience: the Second Sentinel woken and met, Songclave\'s level, the Cogheart Pieces held', () => {
   // GameManager.TimePasses (js/app-progress.js OPENS): read so the Tasks tab can say what's missing.
   const pd = { ...BASE, wokeSongChevalier: true, songChevalierEncounters: 1, songChevalierQuestReady: false, enclaveLevel: 2,
@@ -98,10 +119,13 @@ test('what posts Final Audience: the Second Sentinel woken and met, Songclave\'s
 
 test('what posts the other late wishes: each quest\'s own test and what a rest sets (js/app-progress.js wishNext)', () => {
   const pd = { ...BASE, BelltownRelicDealerGaveRelic: true, BelltownGreeterConvo: 1, BelltownGreeterMetTimePassed: false, BelltownHouseState: 1,
-    citadelHalfwayComplete: true, metShermaEnclave: true, visitedWard: false, shermaQuestActive: false, enclaveDonation2_Available: true };
+    citadelHalfwayComplete: true, metShermaEnclave: true, visitedWard: false, shermaQuestActive: false, enclaveDonation2_Available: true,
+    BelltownCouriersMet: true, UnlockedBaySubmersible: true, smeebugSentQuest: false };
   const g = F.game(pd);
   assert.deepEqual(g.posting, { read: true, relic: true, pavo: true, greeter: false, house: 1, halfway: true, dancers: false, clawline: false,
-    enclave: false, shakra: false, groal: false, sherma: true, ward: false, balm: false, clave2: true });
+    enclave: false, shakra: false, groal: false, sherma: true, ward: false, balm: false, clave2: true,
+    // Sea of Sorrow's: the slot has them (bay), and each flag.
+    bay: true, couriersMet: true, abyss: false, entered: false, couriers: false, sub: true, attack: false, meego: false, gamorga: false });
   assert.deepEqual(F.gameOf(F.toSnapshot(pd)).posting, g.posting);
   // A slot kept before the site read them says nothing: Free mode's «Posted later» is shown.
   assert.deepEqual(F.gameOf({ 'pharloom.progress': JSON.stringify({ posting: { relic: true } }) }).posting, {});
@@ -150,6 +174,24 @@ test('an area map\'s marks are had by the maps the slot keeps, also in a slot fr
   const old = JSON.parse(snap['pharloom.progress']);
   const before = F.gameOf({ ...snap, 'pharloom.progress': JSON.stringify({ ...old, extras: [] }) });
   assert.deepEqual(before.extras, had);
+});
+
+test('Sea of Sorrow\'s maps are read: the Bay and its islands in colour once bought, not faint', () => {
+  const M = require('../js/map.js');
+  const R = require('../js/rooms.js');
+  const pd = { ...BASE, HasBayTownMap: true, HasBaySeaMap: true, HasBlueIslandMap: true, HasCrawlMap: true };
+  const g = F.game(pd, {});
+  assert.deepEqual(g.maps, ['Crawl', 'BayTown', 'BaySea', 'BlueIsland']);
+  // Every room of the Bay and of an Undersea isle mapped: drawn in colour; Scourer's Fort's map isn't bought: faint.
+  const isle = (a) => M.PIECES.filter((e) => e.a === a).map((e) => e.s);
+  const game = { ...g, mapped: [...isle('Pharloom_Bay'), ...isle('Bay_Island_Twins'), ...isle('Bay_Fort')], mappedRead: true, quill: true };
+  const view = R.mapView(game, { all: true }).pieces;
+  const faint = (a) => view.filter((p) => p.e.a === a).map((p) => p.faint);
+  for (const a of ['Pharloom_Bay', 'Bay_Island_Twins']) assert.ok(faint(a).length && faint(a).every((f) => !f), a);
+  assert.ok(faint('Bay_Fort').length && faint('Bay_Fort').every((f) => f), 'Bay_Fort');
+  // A Seaswimmer stop is lit once its travel map shows it.
+  assert.ok(F.game({ ...pd, DiscoveredLocation_Reef: true }, {}).lit.includes('seaswimmer Bay_Island_Test_Left'));
+  assert.ok(!g.lit.includes('seaswimmer Bay_Island_Test_Left'));
 });
 
 test('the map\'s pins lit: a Bellway station unlocked, a toll bench paid; kept in the slot by what they are', () => {
@@ -223,7 +265,7 @@ test('the purse: what is held of each Collectable, the two currencies, the Farsi
   assert.equal(g.purse['rosary-necklace'], 2);
   assert.equal(g.purse['pale-rosary-necklace'], 0);
   assert.equal(g.purse['growstone'], 0);
-  assert.equal(Object.keys(g.purse).length, 10);
+  assert.equal(Object.keys(g.purse).length, 11);
   assert.deepEqual([g.rosaries, g.shards, g.farsight, g.hasJournal], [1402, 744, true, true]);
   // Assembled in the Bellhome, nothing carried: still had.
   assert.equal(F.game({ ...BASE, ConstructedFarsight: true }, null).farsight, true);
@@ -248,7 +290,11 @@ test('the keys and lasting items: held, or spent at their door; kept in a slot',
     Collectables: { savedData: [held('Simple Key', 1), held('Architect Key', 0), held('Materium', 1), held('Craw Summons', 0)] } };
   const g = F.game(pd, null);
   assert.deepEqual(g.items, { 'plasmium-gland': 0, materium: 1, crawbell: 0, 'simple-key': 2, 'slab-keys': 2, 'white-key': 1,
-    'surgeons-key': 0, 'architects-key': 1, 'diving-bell-key': 0, 'bellhome-key': 0, 'craw-summons': 1 });
+    'surgeons-key': 0, 'architects-key': 1, 'diving-bell-key': 0, 'bellhome-key': 0, 'craw-summons': 1,
+    'researchers-key': 0, 'brig-key': 0, 'bedchamber-key': 0 });
+  // Sea of Sorrow's three: held, or what having each did.
+  const sea = F.game({ ...BASE, collectedFortCellKey: true, BayMansionAttendantGaveKey: true, Collectables: { savedData: [held('Bay Island Lab Key', 1)] } }, null).items;
+  assert.deepEqual([sea['researchers-key'], sea['brig-key'], sea['bedchamber-key']], [1, 1, 1]);
   // The Karak corpse's key, by its room's pickup.
   const sd = { persistentBools: { serializedList: [{ SceneName: 'Bellshrine_Coral', ID: 'Collectable Item Pickup', Value: true }] } };
   assert.equal(F.game(BASE, sd).items['simple-key'], 1);

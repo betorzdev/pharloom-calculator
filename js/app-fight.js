@@ -266,7 +266,8 @@
         { kind: 'skill', dmg: sk.rest ?? sk.total, stun: stunOf(H.skills, sk.id, sk.each.length), hits: sk.each.length, cost: sk.silk });
     }
     // The Tools you throw, drink or set off; the ones that answer something (a Bind, a hit, the clock) are the kit's own.
-    const passive = new Set(['memory-crystal', 'claw-mirror', 'claw-mirrors', 'warding-bell', 'wispfire-lantern', 'pollip-pouch']);
+    const passive = new Set(['memory-crystal', 'claw-mirror', 'claw-mirrors', 'warding-bell', 'wispfire-lantern', 'pollip-pouch',
+      'linecaster']);   // a reel for the water: its cast costs silk and isn't a fight's
     for (const x of r.tools) {
       const eff = x.id === 'flea-brew' ? 'brew' : x.id === 'flintslate' ? 'flint' : x.id === 'plasmium-phial' ? 'plasm' : null;
       const a = x.attacks.find((y) => !y.bonus);

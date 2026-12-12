@@ -112,15 +112,16 @@ async function fetchFile(file) {
   /* The Hunter's Journal's portraits: the wiki's table names each row's file with the page it
      links to ("[[File:HJ Mossgrub.png|60px|link=Mossgrub]]"); they're paired with js/journal.js's
      entries by that page's name, not by order (the Steel Soul row carries an icon between the two,
-     and an order-pairing shifts every row after it). An entry with no portrait stops the run. */
+     and an order-pairing shifts every row after it). An entry with no portrait stops the run, but for
+     Sea of Sorrow's while the table lacks them: theirs are the game's (tools/extract-journal-art.py). */
   require('../js/journal.js');
   const J = globalThis.SS.journal;
   const norm = (x) => x.toLowerCase().replace(/ \(silksong\)$/, '').replace(/[’']/g, "'").trim();
   const portrait = new Map([...W.page("Hunter's Journal (Silksong)").matchAll(/\[\[File:(HJ [^|\]]+)\|[^\]]*?link=([^\]|]+)\]\]/g)]
     .map((m) => [norm(m[2]), m[1]]));
-  const lost = J.BOOK.filter((e) => !portrait.has(norm(e.name.en))).map((e) => e.name.en);
+  const lost = J.BOOK.filter((e) => !e.expansion && !portrait.has(norm(e.name.en))).map((e) => e.name.en);
   if (lost.length) throw new Error('no Journal portrait for ' + lost.join(', '));
-  for (const e of J.BOOK) jobs.push([`journal/${e.id}`, portrait.get(norm(e.name.en))]);
+  for (const e of J.BOOK.filter((x) => !x.expansion)) jobs.push([`journal/${e.id}`, portrait.get(norm(e.name.en))]);
   const missing = jobs.filter(([, f]) => !f).map(([k]) => k);
   if (missing.length) console.log('no picture found for:', missing.join(', '));
   let n = 0;

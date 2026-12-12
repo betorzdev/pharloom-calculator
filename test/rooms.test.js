@@ -66,14 +66,18 @@ test('an interior the map does not draw goes where its door is; every gauntlet a
   // Then the Flea Caravan's two benches of its own (Greymoor, the Blasted Steps), Fleatopia's and
   // the Songclave's, the Bellhome's (lit once the house is unlocked) and the Border Caves' (lit in Act 3),
   // then the Flea Caravan's own pin at each of its stops, after the rest so the pins before keep their index (js/map-fixes.js).
-  // Pharloom Bay's bench (Bay_01_Main, Sea of Sorrow) is the 85th; the open sea's wait (tools/extract-map.py SEA_LATER).
-  assert.deepEqual(kinds, { bench: 85, bellway: 12, ventrica: 8, caravan: 4 });
+  // Pharloom Bay's bench (Bay_01_Main, Sea of Sorrow) is the 85th; then, after every other pin, the
+  // open sea's ten benches and the Seaswimmer's stops, the Bay's and one per island but the Dauntilus.
+  assert.deepEqual(kinds, { bench: 95, bellway: 12, ventrica: 8, caravan: 4, seaswimmer: 10 });
   assert.deepEqual(M.PINS.slice(99).map((p) => p[3]), ['Aqueduct_05', 'Coral_Judge_Arena', 'Greymoor_08', 'Song_Enclave', 'Belltown_Room_Spare', 'Cradle_Destroyed_Challenge_Bench',
-    'Bone_10_left', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05']);
+    'Bone_10_left', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05', 'Bay_Cave_07_top', 'Bay_Cave_11_bot', 'Bay_Cave_Sub', 'Bay_Fort_12', 'Bay_Fort_14',
+    'Bay_Island_Basement', 'Bay_Island_Tavern_Interior', 'Bay_Mansion_Interior_top', 'Bay_Ship_01', 'Bay_Ship_09', 'Bay_01_Main', 'Bay_Island_Pillars',
+    'Bay_Island_Tavern_Bot', 'Bay_Island_Twins_Left', 'Bay_Island_Clam_Bot', 'Bay_Island_Test_Left', 'Bay_Mansion_Left', 'Bay_Island_Left', 'Bay_Fort_01_Main', 'Bay_Cave_01']);
+  assert.ok(M.PINS.filter((p) => p[0] === 'seaswimmer').every((p) => R.areaOf(p[3])), 'a stop named by its island');
   const count = (g) => R.pinsOn(g).reduce((o, p) => ({ ...o, [p[0]]: (o[p[0]] || 0) + 1 }), {});
-  assert.deepEqual(count(null), { bench: 83, bellway: 12, ventrica: 7, caravan: 4 });
-  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true })), { bench: 80, bellway: 12, ventrica: 7, caravan: 1 });
-  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true, HasWhiteFlower: true })), { bench: 81, bellway: 12, ventrica: 7, caravan: 1 });
+  assert.deepEqual(count(null), { bench: 93, bellway: 12, ventrica: 7, caravan: 4, seaswimmer: 10 });
+  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true })), { bench: 90, bellway: 12, ventrica: 7, caravan: 1, seaswimmer: 10 });
+  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true, HasWhiteFlower: true })), { bench: 91, bellway: 12, ventrica: 7, caravan: 1, seaswimmer: 10 });
   // A caravan's bench shows only where your caravan is (CaravanTroupeLocation: 1 Greymoor, 2 the
   // Blasted Steps); with no game, both.
   const caravan = (at, kind = 'bench') => R.pinsOn({ ...world({}), caravan: at }).filter((p) => p[5] && p[0] === kind).map((p) => p[3]);
@@ -188,8 +192,8 @@ test('getting around: the game\'s doors, and the stations a save has opened; eve
   // A map piece of a room walks as its room; an interior as its door.
   assert.strictEqual(R.graphScene('Bone_05_right'), 'Bone_05');
   assert.strictEqual(R.graphScene('Nowhere'), null);
-  // From the first room, on foot, every loose piece's room can be reached.
-  const w = R.walk('Tut_01', []);
+  // From the first room, on foot, every loose piece's room can be reached (Scourer's Fort, once found, by the Boatbug).
+  const w = R.walk('Tut_01', ['seaswimmer Bay_Fort_01_Main']);
   const pieces = [...new Set(CO.PIECES.map((p) => R.sceneOf(p[2])).filter(Boolean))];
   assert.deepEqual(pieces.filter((s) => !w.has(R.graphScene(s))), []);
   // The path starts and ends where asked and each step is a door or a ride; stations shorten it.
@@ -211,7 +215,39 @@ test('from every bench, on foot, the rest of Pharloom: the Cradle by the Cogwork
   assert.ok(R.steps('Tut_01', 'Cradle_03', []) > 0, 'Grand Mother Silk is reached on foot');
   const benches = [...new Set([...Object.keys(B.scenes), ...M.PINS.filter((p) => p[0] === 'bench').map((p) => p[3])])];
   assert.ok(benches.length > 100, `${benches.length} benches`);
-  assert.deepEqual(benches.filter((s) => !R.walk(s, []).has('Bonetown')), []);
+  /* The open sea's islands have no door to the rest: their benches by the Seaswimmer's stops, open.
+     The Dauntilus's, by its end: the escape, and the shore where the Seaswimmer waits. */
+  const stops = [...M.PINS, ...R.SEA].filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
+  const sea = (s) => (M.ZONES[(R.roomOf(s) || {}).area] || {}).name;
+  assert.deepEqual(benches.filter((s) => !R.walk(s, sea(s) ? stops : []).has('Bonetown')).map((s) => R.roomOf(s).area), []);
+});
+
+test('the open sea: the Boatbug from the Bay and back, then the Seaswimmer from any stop to any other', () => {
+  const SH = require('../js/shop.js');
+  // Her stops are the game's own list (js/shop.js BOAT): always there, or by the same flag.
+  assert.deepEqual(Object.keys(R.BOAT).sort(), SH.BOAT.map((x) => x.scene).sort());
+  for (const x of SH.BOAT) {
+    const k = R.BOAT[x.scene], p = k && [...M.PINS, ...R.SEA].find((y) => y[0] + ' ' + y[3] === k);
+    assert.strictEqual(!!k, !!x.flag, x.scene);
+    for (const f of [x.flag, x.needs].filter(Boolean)) assert.ok(JSON.stringify(p[4]).includes(`"${f}"`), `${x.scene} by ${f}`);
+  }
+  // With nothing found: the three she offers from the start, one ride away, and from one to another by the Bay.
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Twins', []), 1);
+  assert.strictEqual(R.steps('Bay_Island_Twins', 'Bay_Island_Clam', []), 2);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Test', []), null);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Test', ['seaswimmer Bay_Island_Test_Left']), 1);
+  // Gamorga asks for the Lightning Bulb too; the Pillars, the Seaswimmer.
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island', ['seaswimmer Bay_Island_Left']), null);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island', ['seaswimmer Bay_Island_Left', 'boatbug Bay_Island']), 1);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Pillars', ['seaswimmer Bay_Island_Pillars']), null);
+  const sub = ['seaswimmer Bay_Submersible', 'seaswimmer Bay_Island_Pillars'];
+  assert.strictEqual(R.steps('Bay_Island_Twins', 'Bay_Island_Pillars', sub), 1);
+  // A game saved aboard it starts from there; Hatchery Rock takes Hornet in and doesn't let her back out that way.
+  assert.ok(R.steps('Bay_Submersible', 'Bonetown', sub) > 1);
+  const all = [...M.PINS, ...R.SEA].filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Ship_01', sub), null);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Ship_01', all), 2);
+  assert.ok(R.path('Bay_Ship_01', 'Bay_01', all).includes('bay_treasure_island'));
 });
 
 test('where each Journal entry is: the game\'s own placements, each scene in one of the game\'s areas', () => {
@@ -226,7 +262,7 @@ test('where each Journal entry is: the game\'s own placements, each scene in one
      case name, as the bundles have it. */
   const scenes = [...new Set(Object.values(JR).flat().map(([s]) => s))];
   const noArea = scenes.filter((s) => !CO.AREAS[R.areaOf(s)]);
-  // The Bay's rooms (1.1.33339) get their area with the site's Bay (design/00-study.md §9).
+  // Rooms of the Bay the map doesn't draw (Reelers' Raft, the Dauntilus's end).
   const later = (s) => /^Bay_/i.test(s);
   assert.ok(noArea.every((s) => s === 'memory_red' || later(s) || (R.roomOf(s) || {}).area === 'Surface'), `no area: ${noArea.join(' ')}`);
   assert.strictEqual(R.roomOf('bone_05_boss').scene, 'Bone_05');
@@ -247,17 +283,18 @@ test('where each Journal entry is: the game\'s own placements, each scene in one
   assert.strictEqual(R.areaOf('song_enclave'), 'ENCLAVE');
 });
 
-test('every Journal entry has a place, the 29 the game makes at run time too, and a way there', () => {
+test('every Journal entry has a place, the 33 the game makes at run time too, and a way there', () => {
   const JR = require('../js/journal-rooms.js');
   const J = require('../js/journal.js');
   const CO = require('../js/collectibles.js');
   const HOW = globalThis.SS.journalHow, LOADS = globalThis.SS.journalLoads;
-  // All 237: 208 placed, 29 by what names or spawns them (tools/extract-journal-rooms.py RUNTIME).
+  // All 265: 232 placed, 33 by what names or spawns them (tools/extract-journal-rooms.py RUNTIME).
   assert.deepEqual(J.BOOK.filter((e) => !(JR[e.key] || []).length).map((e) => e.key), []);
-  assert.strictEqual(Object.keys(HOW).length, 29);
+  assert.strictEqual(Object.keys(HOW).length, 33);
   for (const [k, how] of Object.entries(HOW)) assert.ok(['record', 'spawn', 'duel'].includes(how), `${k}: ${how}`);
   // Every one is reached from the first room with every station open, so "nearest" has an answer.
-  const lit = M.PINS.filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
+  // Sea of Sorrow's too, with the Seaswimmer: Captain Blueblood's by the voyage's end, at Hatchery Rock.
+  const lit = [...M.PINS, ...R.SEA].filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
   const w = R.walk('Tut_01', lit);
   const off = Object.keys(HOW).filter((k) => !JR[k].some(([s]) => w.has(R.graphScene(s))));
   assert.deepEqual(off, []);
@@ -271,11 +308,12 @@ test('every Journal entry has a place, the 29 the game makes at run time too, an
   // Checked against the wiki (kb/data/raw/): the Muckmaggots only where their waters are on
   // (Sinner's Road, Bilewater, Putrified Ducts, Wisp Thicket; Dust_09 is the Exhaust Organ, inside
   // Sinner's Road on the wiki and an area of its own in the game, as its Lost Flea says), the
-  // Sandcarvers in the sand.
-  assert.deepEqual([...areas('NAME_MAGGOTS')].sort(), ['AQUEDUCTS', 'DUSTPENS', 'ORGAN', 'SHADOW', 'WISP']);
+  // Sandcarvers in the sand. Sea of Sorrow added them to two of Pharloom Bay's rooms (Bay_04, Bay_06:
+  // the game's placements; the wiki's page predates it).
+  assert.deepEqual([...areas('NAME_MAGGOTS')].sort(), ['AQUEDUCTS', 'DUSTPENS', 'ORGAN', 'PHARLOOM_BAY', 'SHADOW', 'WISP']);
   assert.deepEqual([...areas('NAME_SAND_CENTIPEDE')].sort(), ['CORAL_RIVER', 'CORAL_STEPS']);
   assert.deepEqual([...areas('NAME_SHELLWOOD_GNAT')].sort(), ['ARBORIUM', 'SHELLWOOD']);
-  assert.deepEqual([...areas('NAME_LIFEBLOOD_FLY')].sort(), ['BONEBOTTOM', 'CRAWL']);
+  assert.deepEqual([...areas('NAME_LIFEBLOOD_FLY')].sort(), ['BAY_LOCATION_BLUEISLAND', 'BONEBOTTOM', 'CRAWL']);   // Gamorga's: by its Plasmium pustules (Sea of Sorrow)
   assert.deepEqual([...areas('NAME_GLOOMFLY')], ['ABYSS']);
   // A duel only where it's fought; the Void Mass not on the Wishes' board or in the title screen.
   assert.deepEqual(JR.NAME_SHAKRA.map(([s]) => s), ['greymoor_08_mapper']);

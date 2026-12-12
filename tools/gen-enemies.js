@@ -8,8 +8,8 @@
      · health, modifiers   the damage page's two master tables ("Standard Enemies", "Bosses and
                            Minibosses"), one row per appearance with a Hunter's Journal number.
                            The wiki's disclaimer applies: enemies with several values (a summon
-                           inside a boss fight) aren't fully explored yet. Two entries the tables
-                           lack come from the game's own files (GAME, below).
+                           inside a boss fight) aren't fully explored yet. What the tables lack
+                           comes from the game's own files (GAME and SEA, below).
      · names               the game's Journal names, NAME_<CODE>, by the CODEname on the row's
                            wiki page ({{Localisation}}), so the join is the game's own key.
                            A row's circumstance ("(Fighting Shakra)", "(Greymoor Arena)") is
@@ -25,6 +25,7 @@ const path = require('path');
 const W = require('./wiki.js');
 const { names } = require('./names.js');
 const { write } = require('./emit.js');
+const G = require('./journal-game.js');
 
 const OUT = path.join(__dirname, '..', 'js', 'enemies.js');
 const DAMAGE = 'Damage Values and Enemy Health (Silksong)';
@@ -116,6 +117,48 @@ const GAME = [
   { page: 'Winged Lifeseed', key: 'NAME_LIFEBLOOD_FLY', hp: 1, oneHit: true },
 ];
 
+/* Sea of Sorrow's (1.1.33339): the damage page has no row for any of its entries a day after it came
+   out, so each one's health, its five modifiers and its black-threaded health are the game's
+   (kb/data/game/journal.json foes, tools/extract-journal.py), read the same way for the base game's
+   rows: the modifiers of 223 of the 231 with the same health agree with the wiki's, and the 116
+   black-threaded ones all do (12-Dec-2026); so do the eight of the expansion's whose page gives them.
+   An entry the tables have by then is theirs, not read here. SEA has what the files don't say:
+     bosses   the ones the wiki files as bosses (its "Bosses (Silksong)"), so they have their page's
+              attacks, where and drops, as far as it gives them.
+     more     an entry with more than one health: the scene of each row past the first, and the
+              game's name for the place. Captain Blueblood is fought twice: in Pharloom Bay's
+              assault (400, as his prefab; he flees at 0) and at Hatchery Rock (1,600, which his
+              FSM sets). The Grolls of Gamorga are plasmified ones, 60.
+     less     a row left out: three of the Gust Clams of Clambite Cove ("Clam Ground") have 25 and
+              no name to tell them from the seven of 50.
+   With no health: the Saltspores (they burst and grow back) and the Flinnskipper (caught, not
+   fought). */
+const SEA = {
+  bosses: ['NAME_GULL_BOSS', 'NAME_PIRATE_BOSS', 'NAME_PIRATE_BOSS_KELP', 'NAME_BLUEBLOOD_WHALE', 'NAME_BLUEBLOOD_ANGEL'],
+  more: { NAME_PIRATE_BOSS: { bay_treasure_island: 'BAY_LOCATION_ARMADA' }, NAME_GULL_SMALL: { bay_island: 'BAY_LOCATION_BLUEISLAND' } },
+  less: { NAME_CLAM_AIR: 25 },
+};
+function seaRows(have) {
+  const out = [];
+  for (const r of G.RECORDS.filter((x) => x.expansion && !have.has(x.key))) {
+    const rows = (G.FOES[r.key] || []).filter((x) => SEA.less[r.key] !== x.hp);
+    const more = SEA.more[r.key] || {};
+    if (rows.length > 1 + Object.keys(more).length) fail(`${r.key} has ${rows.map((x) => x.hp).join(', ')}: which is which goes in SEA`);
+    const name = N.text(r.key);
+    rows.forEach((x, i) => {
+      const at = Object.keys(more).find((s) => x.scenes.length === 1 && x.scenes[0] === s);
+      if ((i > 0) !== !!at) fail(`${r.key}'s ${x.hp} (${x.scenes.join(', ')}): SEA.more needs reading again`);
+      const place = at ? N.text(more[at]) : null;
+      out.push({
+        id: W.slug(name.en + (place ? ' ' + place.en : '')), hj: r.n, key: r.key, name,
+        variant: place ? { es: place.es, en: place.en } : undefined, boss: SEA.bosses.includes(r.key) || undefined,
+        page: W.slug(name.en), hp: x.hp, bt: x.bt, mods: x.mods, src: 'game',
+      });
+    });
+  }
+  return out;
+}
+
 /* ── Boss pages: attacks and staggers ─────────────────────────────────── */
 /* The masks of {{Damage|1+1|type=Void}}: [1, 1] and 'void'. */
 function damage(tpl) {
@@ -191,7 +234,8 @@ function infobox(title, crests) {
   /* Not a thing it gives: a place it opens (the wiki's "Access to [[Bone Bottom]]": an area's
      title, a Bellshrine, the Citadel, a bench), an ending (Grand Mother Silk's), a boss it leads to. */
   const NOT_A_DROP = /_MAIN$|_SUPER$|^ENDING_|^(BELLSHRINE|CITY_OF_SONG|COG_CORE|WEAVER_SHRINE|KEY_BENCH|NAME_)/;
-  const drops = uniq(links(f.drops).map((en) => {
+  // "[[Seafarer Crest]] upgrade" (Captain Blueblood's) isn't the Crest: its evolution, which has no name of its own.
+  const drops = uniq(links(String(f.drops || '').replace(/\[\[[^\]]+\]\] upgrade\b/g, '')).map((en) => {
     const c = crests.find((x) => x.name.en + ' Crest' === en || x.name.en === en);
     return c ? c.name : gameName(en);
   }).filter((x) => x && !NOT_A_DROP.test(x.key)));
@@ -205,44 +249,53 @@ function infobox(title, crests) {
 
   const rows = masterRows('=== Standard Enemies ===', false).concat(masterRows('=== Bosses and Minibosses ===', true));
   const ids = new Set();
+  /* The tables number each row as the wiki's Journal table does; the game's number is of the entry
+     that number is there (the Raging Conchfly's is the Great Conchfly's, whose entry it counts for). */
+  const journal = W.table(W.page("Hunter's Journal (Silksong)"), '== Hunter\'s Journal entries ==').slice(1)
+    .map((r) => W.linkTarget(r[0].replace(/\[\[File:[^\]]*\]\]/, '')));
+  const order = journal.map((p) => N.journalKey(p)), placeOf = G.placeOf(order);
+  const listed = new Set(order);
   const foes = rows.map((r) => {
     const key = N.journalKey(r.page);
+    if (listed.has(key) && order[r.hj - 1] !== key) fail(`${r.label} is number ${r.hj}, which the Journal's table gives ${order[r.hj - 1]}: one of the two was renumbered`);
     const variant = r.extra ? circumstance(r.extra) : undefined;
     const id = W.slug(r.name + (r.extra ? ' ' + r.extra : ''));
     if (ids.has(id)) fail(`two rows make the id ${id}`);
     ids.add(id);
     return {
-      id, hj: r.hj, key, name: N.text(key), variant,
+      id, hj: placeOf(r.hj) || fail(`${r.label}: no entry ${r.hj} in the Journal's table`), key, name: N.text(key), variant,
       boss: r.boss || undefined, page: W.slug(r.page),
       hp: r.hp, bt: r.bt, bars: r.bars, mods: r.mods,
     };
   });
 
   // The entries the tables have no row for that the game lets you hit: after the standard rows.
-  const journal = W.table(W.page("Hunter's Journal (Silksong)"), '== Hunter\'s Journal entries ==').slice(1)
-    .map((r) => W.linkTarget(r[0].replace(/\[\[File:[^\]]*\]\]/, '')));
   const game = GAME.map((g) => {
     const key = N.journalKey(g.page);
     if (key !== g.key) fail(`${g.page}: the game's key is ${key}, not ${g.key}`);
     if (foes.some((f) => f.key === key)) fail(`${g.page} has a row in the master tables now: GAME can lose it`);
-    const hj = journal.indexOf(g.page) + 1;
+    const hj = G.BY_KEY.has(key) && journal.includes(g.page) ? G.BY_KEY.get(key).n : 0;
     if (!hj) fail(`${g.page} isn't in the Hunter's Journal table`);
     const id = W.slug(g.page);
     if (ids.has(id)) fail(`two rows make the id ${id}`);
     ids.add(id);
     return { id, hj, key, name: N.text(key), page: id, hp: g.hp, src: 'game', oneHit: g.oneHit || undefined };
   });
-  foes.splice(foes.findIndex((f) => f.boss), 0, ...game);
+  const sea = seaRows(new Set(foes.map((f) => f.key)));
+  for (const f of sea) { if (ids.has(f.id)) fail(`two rows make the id ${f.id}`); ids.add(f.id); }
+  foes.splice(foes.findIndex((f) => f.boss), 0, ...game, ...sea.filter((f) => !f.boss));
+  foes.push(...sea.filter((f) => f.boss));
+  const bossPages = [...new Set([...rows.filter((r) => r.boss).map((r) => r.page), ...sea.filter((f) => f.boss).map((f) => f.name.en)])].sort();
 
   // The attacks, per boss page (a page can have several rows: Lace's two fights, Moss Mother's three).
   const ATTACKS = {};
-  for (const page of [...new Set(rows.filter((r) => r.boss).map((r) => r.page))].sort()) {
+  for (const page of bossPages) {
     const t = tactics(page);
     if (t && (t.attacks.length || t.staggers.length)) ATTACKS[W.slug(page)] = t;
   }
   // Where each boss is fought and what it gives, per boss page.
   const BOSSES = {};
-  for (const page of [...new Set(rows.filter((r) => r.boss).map((r) => r.page))].sort()) {
+  for (const page of bossPages) {
     let b = null;
     try { b = infobox(page, CRESTS); } catch (e) { b = null; }   // a page not fetched: no infobox
     if (b && (b.where || b.drops)) BOSSES[W.slug(page)] = b;
@@ -252,11 +305,13 @@ function infobox(title, crests) {
   const header = `js/enemies.js — every enemy and boss: health, black-threaded health, the five damage
    modifiers, and the bosses' attacks and staggers.
    GENERATED by tools/gen-enemies.js from kb/data/raw/ (hollowknight.wiki's damage page and boss
-   pages, fetched with npm run kb) and the game's text (patch 1.0.30000): not edited by hand.
+   pages, fetched with npm run kb) and the game's text (patch 1.0.30000),
+   Sea of Sorrow's from the game (kb/data/game/journal.json, patch ${G.patch}): not edited by hand.
 
      FOES      one entry per row of the wiki's master tables: an enemy can appear more than once
                (Moss Mother's three fights, a summon inside a boss fight), told apart by variant;
-               then the two entries the tables lack that the game lets you hit (src).
+               then the ones the tables lack that the game lets you hit (src): two of the base
+               game's and Sea of Sorrow's.
        hj        its number in the Hunter's Journal.
        name      the game's Journal name { es, en, key }; variant = the circumstance, written from
                  the game's names for the place or the boss.
@@ -266,13 +321,13 @@ function infobox(title, crests) {
                  damage = weapon[level] × mods[level] × (1 + Σ Hornet's), rounded half to even.
        page      the wiki page, the key into ATTACKS.
        src       'game': a Journal entry the tables have no row for, from the game's own files
-                 (tools/gen-enemies.js GAME): no mods (the game has none for it), and oneHit =
-                 its first hit kills it, so hp is 1.
+                 (tools/gen-enemies.js GAME and SEA). oneHit = its first hit kills it, so hp is 1,
+                 and it has no mods (the game has none for it).
      ATTACKS   per boss page: attacks (name in the wiki's English, the game doesn't name attacks;
                masks = [1] per hit when the wiki gives none, [1, 1] is two masks; type = 'void',
                'fire'…; where = the fight or phase) and staggers (hits to stagger, in page order).
      BOSSES    per boss page: where (the places it's fought, the game's names) and drops (what
                it gives that the game names), from its infobox.`;
   const size = write(OUT, header, 'enemies', [['FOES', foes], ['ATTACKS', ATTACKS], ['BOSSES', BOSSES]]);
-  console.log(`js/enemies.js: ${std} enemy rows (${game.length} from the game), ${foes.length - std} boss rows, ${Object.keys(ATTACKS).length} boss pages with attacks, ${Object.keys(BOSSES).length} with where and drops (${(size / 1024).toFixed(1)} KB)`);
+  console.log(`js/enemies.js: ${std} enemy rows (${foes.filter((f) => f.src).length} rows from the game), ${foes.length - std} boss rows, ${Object.keys(ATTACKS).length} boss pages with attacks, ${Object.keys(BOSSES).length} with where and drops (${(size / 1024).toFixed(1)} KB)`);
 })().catch((e) => { console.error(e.message); process.exitCode = 1; });

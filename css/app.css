@@ -315,14 +315,6 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .banner.is-run { --lv: var(--cond); }
 .banner.is-hint { --lv: var(--ink-strong); }
 #banner:not(:empty) { display: flex; flex-direction: column; gap: var(--sp-2); }
-/* Sea of Sorrow, still being added (js/app.js, sosNote; design/03-redesign.md, step 1h): the
-   information notice under the Map's and the Journal's title, with the expansion's medallion and a ×. */
-.sos-note { flex-wrap: nowrap; gap: var(--sp-3); margin-bottom: var(--sp-4); }
-.sos-note .banner-text { flex: 1 1 auto; }
-.sos-note-m {
-  flex: none; width: 36px; height: 36px; border-radius: 50%;
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--filigree) 55%, transparent), 0 0 var(--sp-4) color-mix(in oklab, var(--spotlight) 22%, transparent);
-}
 /* Empty (App.emptyHtml): centred under a short rule with its diamond, in the secondary ink, with
    the action that solves it when there is one. */
 .empty {
@@ -526,6 +518,10 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* Folded with a save loaded (js/app.js, renderAbout): only its disclosure shows. */
 .about.is-folded > :not(.about-fold) { display: none; }
 .about.is-folded { padding-top: 0; border-top: 0; }
+/* Your game's: only its words (tools/pages.js), under a screen that already has the picture and the button. */
+.about.is-plain:not(.is-folded) .about-hero { display: block; max-width: 70ch; margin: 0 auto; text-align: left; }
+.about.is-plain .about-head { justify-items: start; }
+.about.is-plain .about-name { font-size: var(--fs-xl); text-shadow: none; }
 .about code { font-family: var(--font-num); font-size: var(--fs-xs); color: var(--ink); overflow-wrap: anywhere; }
 .about strong { color: var(--ink); font-weight: 600; }
 .about-text a, .about-details a, .about-faq a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
@@ -1259,6 +1255,47 @@ kbd {
 /* The bench and Hornet one silhouette. */
 .is-ghost .hm-rest { filter: brightness(0) drop-shadow(0 0 1px color-mix(in oklab, var(--ink) 45%, transparent)); opacity: 0.85; }
 .is-ghost .hm-fig b { color: var(--line-ctl); }
+/* Under it, without a save, the doors to the other screens (js/app-home.js, doors): the game's art
+   large, in the light of each one's tab. The pictures' places are percents of the door's art. */
+/* The frame holds the card only: the doors go under it, on the page's red. */
+.screen:has(> .hm-doors) { padding: 0; }
+.screen > .hm:has(+ .hm-doors) { position: relative; isolation: isolate; padding: var(--inv-pad); }
+.hm-doors { margin-top: var(--sp-8); padding-inline: var(--frame-inset); }
+.hm-doors-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+.hm-door {
+  display: grid; grid-template-rows: var(--hm-door-art) auto 1fr; overflow: hidden; padding-bottom: var(--sp-4); text-align: center; text-decoration: none;
+  border: 1px solid color-mix(in oklab, var(--tab) var(--tab-frame), transparent);
+  background: radial-gradient(ellipse 100% 70% at 50% 0%, color-mix(in oklab, var(--tab) var(--tab-light), transparent), transparent), var(--inv-bg);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.hm-door[data-tab="map"] { --tab: var(--tab-map); }
+.hm-door[data-tab="progress"] { --tab: var(--tab-progress); }
+.hm-door[data-tab="journal"] { --tab: var(--tab-journal); }
+.hm-door[data-tab="tools"] { --tab: var(--tab-tools); }
+.hm-door:is(:hover, :focus-visible) { border-color: var(--ink-strong); box-shadow: 0 0 40px -10px var(--tab); outline: none; }
+.hm-door-art { position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; transition: scale var(--dur) var(--ease); }
+.hm-door:is(:hover, :focus-visible) .hm-door-art { scale: 1.04; }
+.hm-door-art > img { position: absolute; width: auto; filter: drop-shadow(0 6px 16px color-mix(in oklab, var(--inv-bg) 65%, transparent)); }
+.hm-door-name { font-family: var(--font-display); font-size: var(--fs-xl); letter-spacing: var(--track-title); color: var(--ink-strong); }
+.hm-door-line { padding: var(--sp-1) var(--sp-4) 0; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink-2); text-wrap: balance; }
+.hm-door[data-tab="map"] img { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.hm-door[data-tab="progress"] .is-1 { width: 62%; height: auto; left: 19%; top: 30%; }
+.hm-door[data-tab="progress"] .is-2 { height: 33%; left: 9%; top: 10%; rotate: -10deg; }
+.hm-door[data-tab="progress"] .is-3 { height: 33%; right: 8%; top: 11%; rotate: 8deg; }
+.hm-door[data-tab="progress"] .is-4 { height: 33%; right: 12%; top: 62%; }
+.hm-door[data-tab="journal"] img { height: 80%; top: 4%; filter: brightness(0.45); }
+.hm-door[data-tab="journal"] .is-1 { left: -18%; }
+.hm-door[data-tab="journal"] .is-2 { right: -18%; }
+.hm-door[data-tab="journal"] .is-3 { height: 86%; top: auto; bottom: 0; left: 50%; translate: -50% 0; filter: none; }
+.hm-doors .hm-door .ct-crest { --k: var(--hm-door-k); gap: var(--sp-1); }
+.hm-door :is(.ct-crest-name, .ct-curse) { display: none; }
+@media (max-width: 899px) { .hm-doors-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .hm-doors { --hm-door-art: var(--hm-door-art-sm); --hm-door-k: var(--hm-door-k-sm); }
+  .hm-doors-row { gap: var(--sp-3); }
+  .hm-door-name { font-size: var(--fs-lg); }
+  .hm-door-line { padding-inline: var(--sp-2); font-size: var(--fs-xs); }
+}
 .hm-ghost { margin: var(--sp-2) 0 0; font-family: var(--font-display); font-size: var(--fs-lg); letter-spacing: var(--track-title); color: var(--ink-strong); }
 .hm-invite.is-drag { border-color: var(--accent-line); background-color: var(--accent-soft); }
 /* The line when the game's own 100% differs from the site's (Progress, js/app-progress.js). */
@@ -1620,11 +1657,11 @@ kbd {
 .pg-track-row li.is-done img { opacity: 1; filter: none; }
 .pg-track-row li.is-now { outline: 1px solid var(--accent); outline-offset: 2px; }
 .pg-track-row li.is-now img { opacity: 0.8; filter: none; }
-/* The three walls: each its figure in its town, larger, lit from behind and standing on a pool of
+/* The four walls (Sea of Sorrow's Bay the fourth): each its figure in its town, larger, lit from behind and standing on a pool of
    its area's light (--area-line, --area-fill: set inline, as Your game's bench card), its town's
-   name over the filigree. Under 1000 px one under another. */
-.pg-walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-.pg-wall { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; padding: var(--sp-2) var(--sp-4) var(--sp-4);
+   name over the filigree. Two by two under 1240 px, one under another under 1000. */
+.pg-walls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.pg-wall { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; padding: var(--sp-2) var(--sp-2) var(--sp-4);
   background: radial-gradient(ellipse 70% calc(var(--sp-16) * 2.2) at 50% 0, color-mix(in oklab, var(--area-fill) 55%, transparent), transparent); }
 .pg-wall + .pg-wall { border-left: 1px solid color-mix(in oklab, var(--filigree) 12%, transparent); }
 .pg-wall-fig { position: relative; display: grid; justify-items: center; gap: var(--sp-1); padding-bottom: var(--sp-2); text-align: center; }
@@ -1634,6 +1671,10 @@ kbd {
   filter: drop-shadow(0 var(--sp-2) var(--sp-4) color-mix(in oklab, var(--area-fill) 90%, transparent)); }
 .pg-wall-fig h4 { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 400; letter-spacing: var(--track-title); color: var(--ink-strong); }
 .pg-wall-fil { width: min(100%, calc(var(--sp-16) * 3.5)); height: auto; opacity: var(--filigree-art); }
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .pg-walls { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-6); }
+  .pg-wall:nth-child(odd) { border-left: 0; }
+}
 @media (max-width: 1000px) {
   .pg-walls { grid-template-columns: minmax(0, 1fr); }
   .pg-wall + .pg-wall { border-left: 0; border-top: 1px solid color-mix(in oklab, var(--filigree) 12%, transparent); padding-top: var(--sp-6); }
@@ -1643,6 +1684,7 @@ kbd {
    pane counts it (its slim bar, or a dot each for twelve or fewer: assets/icons/tasks,
    tools/extract-wish-icons.py). */
 .pg-tasks .pg-item { grid-template-columns: var(--sp-3) 44px minmax(0, 1fr) 28px; gap: 0 var(--sp-2); padding: var(--sp-2) var(--sp-1); border-bottom: 0; }
+.pg-wall .pg-tasks .pg-item { padding-inline: 0; }   /* four walls side by side: the longest word of a wish's name fits whole */
 .pg-tasks .pg-art { width: 44px; height: 44px; }
 .pg-tasks .pg-art img { max-width: 42px; max-height: 42px; }
 .pg-tasks .pg-name { white-space: normal; }
@@ -3066,6 +3108,8 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 .mp-name:focus { outline: none; }
 .mp-name:is(:hover, :focus-visible, .is-sel) { fill: var(--ink-strong); }
 .mp-name.is-unmapped { fill: color-mix(in oklab, var(--muted) 70%, transparent); }
+/* An island of the open sea named over it (js/app-map.js AREA_NAMES): the name's foot at its point. */
+.mp-name.is-over { dominant-baseline: text-after-edge; }
 /* From afar, a name that would overlap a larger area's waits for the zoom (js/app-map.js unclutter). */
 .mp-name.is-crowded { display: none; }
 /* The caches and walls from afar: per room, a mark per layer with how many in a corner. */

@@ -37,8 +37,9 @@
   const HERO = SS.hero || require('./hero.js');
   const CO = SS.collectibles || require('./collectibles.js');
   /* The Bind's times, from the Hero's Bind FSM (fsmtemplates_assets_shared, read on 28-Sep-2026):
-     Multi Bind's Bind Time, Quick Bind?'s multiplier (the Injector Band) and Bind Burst's time. */
-  const BIND = { multi: 0.8, quick: 0.6, burst: 0.17 };
+     Multi Bind's Bind Time, Quick Bind?'s multiplier (the Injector Band) and Bind Burst's time;
+     the Seafarer Bind's own Bind Time (12-Dec-2026; its burst is the same). */
+  const BIND = { multi: 0.8, quick: 0.6, burst: 0.17, sea: 0.5 };
 
   /* Half to the even integer, as the game rounds (0.5 → 0, 1.5 → 2, 2.5 → 2). The products are
      floats: a value within 1e-9 of .5 counts as .5 (29 × 2.75 = 79.75 is exact; 5 × 1.3 isn't). */
@@ -182,11 +183,12 @@
   }
 
   /* The player's modifiers that apply now, to the Needle or to the Skills: { add, first, mul,
-     active: [ids] }. first: what only the first hit of an attack takes (the Challenge: the wiki's
-     own example, a Needle Strike's two hits at 2.75 and 2.25). The Hunter's focus is its evolved
-     stages' sum: stage 2 +0.3, stage 3 +0.3 +0.2. */
+     strike, active: [ids] }. first: what only the first hit of an attack takes (the Challenge: the
+     wiki's own example, a Needle Strike's two hits at 2.75 and 2.25). strike: what only a Needle
+     Strike takes, in the same sum (the Salt Satchel; not in active). The Hunter's focus is its
+     evolved stages' sum: stage 2 +0.3, stage 3 +0.3 +0.2. */
   function modsFor(st, to) {
-    let add = 0, first = 0, mul = 1;
+    let add = 0, first = 0, mul = 1, strike = 0;
     const active = [];
     const has = (id) => st.tools.includes(id);
     for (const m of D.MODIFIERS) {
@@ -200,12 +202,13 @@
       else if (m.crest) on = st.crest === m.crest;
       else if (m.tool) on = has(m.tool);
       if (!on) continue;
+      if (m.strike) { strike += m.add; continue; }
       if (m.add && m.firstHit) first += m.add;
       else if (m.add) add += m.add;
       if (m.mul) mul *= m.mul;
       active.push(m.id);
     }
-    return { add, first, mul, active };
+    return { add, first, mul, strike, active };
   }
 
   /* A list of [damage, times] hits at one level → each hit's damage, one product rounded once:
@@ -276,6 +279,12 @@
       return { id, ...h, charged: a.charged ? at(a.charged).total : null, onHit: a.onHit ? at(a.onHit).total : null };
     };
     needle.attacks = ['slash', 'down', 'run'].map(attack);
+    /* The Seafarer's rend, the follow-up from the enemy she hangs from; charged, what one that spends
+       a charge deals in all (the evolved Crest's, one charge a Bind's mask). */
+    if (crest.rend) {
+      const at = (list) => hitsOf(list.map(([m, n]) => [base * m, n]), mN);
+      needle.rend = { ...kill(at(crest.rend.hits)), charged: at(crest.rend.charged).total };
+    }
 
     /* How fast the slash kills: its interval, damage per second (every hit landing, the enemy's
        modifier in; the Wanderer's criticals left out), under Flea Brew when it's equipped (for its
@@ -290,7 +299,7 @@
 
     // The Needle Strike: the Crest's own, at the Needle's level, through the same bracket.
     const sHits = crest.strike ? crest.strike.hits[st.needle] : null;
-    const strike = sHits ? { ...kill(hitsOf(sHits, mN, false, fN)), minHits: crest.strike.minHits || null } : null;
+    const strike = sHits ? { ...kill(hitsOf(sHits, mN + nm.strike * eN, false, fN + nm.strike * eN)), minHits: crest.strike.minHits || null } : null;
 
     // The Silk Skills, all six at the Needle's level, and whether one is in the Crest's slot.
     const skills = D.SKILLS.map((s) => {
@@ -337,12 +346,14 @@
        out (1.2 s; Multibinder 0.8 s, twice) and a burst of 0.17 s ends it; the Injector Band
        multiplies only the Bind Time (×0.6). So 1.37, 1.94, 0.89 and, both, 1.3 s: the Bind page's
        table, not 1.37 × 0.6. */
-    const multi = has('multibinder');
-    const bindTime = (multi ? BIND.multi : H.bind.seconds - BIND.burst) * (has('injector-band') ? BIND.quick : 1);
+    const multi = has('multibinder'), sea = st.crest === 'seafarer' && !st.cursed;
+    // The Seafarer's Bind is three of one mask (four with the Multibinder), each 0.5 s and its burst.
+    const parts = sea ? Array(multi ? 4 : 3).fill(1) : multi ? [2, 2] : [H.bind.heals];
+    const bindTime = (sea ? BIND.sea : multi ? BIND.multi : H.bind.seconds - BIND.burst) * (has('injector-band') ? BIND.quick : 1);
     const health = {
       masks: H.masks.base + st.masks,
-      bind: { ...(st.cursed ? { fails: true } : {}), heals: multi ? 4 : H.bind.heals, parts: multi ? [2, 2] : [H.bind.heals],
-        seconds: Math.round((multi ? 2 : 1) * (bindTime + BIND.burst) * 100) / 100 },
+      bind: { ...(st.cursed ? { fails: true } : {}), heals: parts.reduce((a, b) => a + b, 0), parts,
+        seconds: Math.round(parts.length * (bindTime + BIND.burst) * 100) / 100 },
     };
 
     /* The slots: the Crest's per colour, open and locked (Memory Lockets open them), the

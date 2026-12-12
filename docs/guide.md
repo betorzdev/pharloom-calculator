@@ -12,7 +12,7 @@ and the arrows walk it. **Share** copies the site's address, nothing more: no sc
 language. The screen bar has six screens in a row, in the order the site matters: Your game, Map,
 Progress, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion and Journal the entries Nuu counts
-(`63%`, `120/230`); in Free mode the bar only has the names. On a phone the six don't fit, so
+(`63%`, `120/258`); in Free mode the bar only has the names. On a phone the six don't fit, so
 Inventory folds under Your game: while you're in either, a second row under the bar switches
 between the two.
 
@@ -117,6 +117,9 @@ none of its Tools or its Crest, and the site doesn't keep the file to read them 
 game's own completion is above the site's, a notice above every screen («Mar del Pesar») says so,
 with both figures, and its **Import** button imports the save again into that profile; it goes once
 that's done (`js/app-saves.js`, `staleSos`; such a slot has no `seafarerUp`, which every import since writes).
+The same notice, about the Journal, shows on a 1.1 profile read before the site had the expansion's
+entries (`staleBook`: no `book` in its profile): until it's imported again those show as not seen and
+its count is short of them. A profile whose save the site keeps is read again by itself at the next visit.
 
 What travels is the profile's game as the site reads it (`gameOf`), packed against the site's own
 data: every list the data has (pieces, ways, wishes, checks, rooms, Tools, Crests, quests, bosses,
@@ -142,7 +145,11 @@ again; a broken one, to scan again; a browser without `DecompressionStream`, to 
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
 Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
-empty profile.
+empty profile. Under it, four doors with the game's art, each the way into a screen that works
+without a save: the **Map**, **Progress**, the **Journal** and the **Crest** (the one Free mode
+wears). The map's picture is its own (`assets/map/door.webp`, `tools/door-map.py`): the sheet the
+Map draws from is too heavy for a first screen. The text about the site, the one search engines
+read, is folded under them into «About this site».
 
 In a save, a calm scene that says only what no other tab says: **Resting at** the area of the
 bench Hornet sits at, the whole screen lit by that area's own colour on the game's map (its
@@ -166,7 +173,7 @@ are a point each, so a game with everything shows 107%. The site counts as the g
 on 93 real saves (0% to 106%, five patches, Steel Soul): whole masks and spools, not loose shards
 and fragments (two shards are still 0%), and a Tool and its upgrade (Curveclaw and Curvesickle) are
 one point; if a save's own figure ever differed, Progress says so. With a save loaded, the text
-about the site under the screen folds into «About this site».
+about the site folds into «About this site» under every screen.
 
 What the other tabs show isn't repeated here: the parts of the 100% and the road to the next Act
 are in Progress, the Journal's count in the Journal (and on the bar), the shards, fragments and
@@ -246,7 +253,8 @@ In a save the Inventory shows what the game saved, and changes only as you play.
 
 The game's Crest screen («Blasón»), laid out as the game's pane. On top, the figures as the game's
 HUD: the Needle at its level with the slash large beside it (each attack, for the Crests that
-split them); damage per second, the Wanderer's critical hit and the Needle Strike; and Hornet as
+split them); damage per second, the Wanderer's critical hit, the Seafarer's rend (pointing at it, what
+one deals with a Bind's charge once she's evolved) and the Needle Strike; and Hornet as
 the HUD shows her, her masks drawn, the spool with her silk, and what a Bind heals (in a window
 too narrow for one row, she goes on a row of her own under the rest). Pointing at a figure shows
 how it's made. Under them the levels as the game's upgrade pips, − and + either side
@@ -318,13 +326,13 @@ with a build opens it in Free mode; if you were in a save, the page goes to Free
 
 ### Journal
 
-While Sea of Sorrow's entries aren't in yet, a notice under the title says so, with the expansion's
-medallion; its × closes it for good in this browser, on the Map too (`pharloom.sosNote`).
-
-The Hunter's Journal. On top, the count for Nuu's Hunter's Memento as a ring (230 required, 231
-in Steel Soul; the bright arc is what's complete, the dim one what you've seen), and beside it the
+The Hunter's Journal. On top, the count for Nuu's Hunter's Memento as a ring (258 required, 259
+in Steel Soul, Sea of Sorrow's 28 included, as the game asks since 1.1; the bright arc is what's complete, the dim one what you've seen), and beside it the
 four entries you're missing closest to your bench, with how many kills to
-go. Under it, the 236 portraits (237 in Steel Soul) **by area**, the areas with the most missing
+go. A save from before 1.1 has the Journal of its own game, by the version it carries: 236 entries and
+230 (231) to do, without the expansion's. A game that got the Memento then and went on to 1.1 keeps it,
+and its ring says «Completado» / "Completed" over the new count instead of the Memento's name. With no
+save, or one whose version isn't known, the Journal is today's. Under it, the 264 portraits (265 in Steel Soul) **by area**, the areas with the most missing
 first and each with its count (6/20) and a small round pin, which opens the Map on the rooms of
 that area where its entries not yet complete are met, or **in the Journal's order**; entries with no
 place go last, under "Elsewhere". Beside the search, two choices in words under their labels: **Show** "What's
@@ -344,16 +352,17 @@ is dimmed, and each room's card says when it has them: Act 3 only, gone when Act
 only in a gauntlet's waves), the description, and under the Hunter's symbol the Hunter's note once complete, or the
 game's «Defeat 11 more to complete the hunter's notes.» (the Void Tendrils has no kills: it says «Completed by inspecting its rune-scroll.» instead). An entry is complete when the save lists it
 with its kills done: the game writes them even for the entries it completes another way, and on
-the saves where Nuu has given the Memento the site counts all 230. In Free mode, the whole
+the saves where Nuu has given the Memento the site counts all 230 of the base game's. In Free mode, the whole
 Journal.
 
 **Where**: each entry says the places it's found, the most first, from the game's own files: for
-208 of the 237, the areas its enemies are placed in; for the other 29, which the game makes as you
+232 of the 265, the areas its enemies are placed in; for the other 33, which the game makes as you
 play, the rooms of what makes them: a boss's arena, the waters where the Muckmaggots are on, each
 Sandcarver's pit, the cocoons and corpses that let Gloomsacs, Winged Lifeseeds and Shellwood Gnats
 out, the Void Mass's cores, and for Shakra and Garmond & Zaza the room of their duel. Lost Lace's
 arena and the Bell Eater's aren't on the map, so they count as the rooms that take you there: the
-Abyss's dive, and every Bellway station. In a save, also the nearest one from your bench,
+Abyss's dive, and every Bellway station. The Reelers' Raft and Hatchery Rock, where Captain Blueblood's
+entry is had, aren't on it either: named, with no pin. In a save, also the nearest one from your bench,
 and with no entry picked the pane lists what's missing closest, with the kills each still needs;
 tap one to read it. Nearness goes by the game's doors, the Cogwork Core's lift to the Cradle and
 the stations you've opened; Verdania, the Mist and the caravan by the ways the game decides as you
@@ -452,13 +461,13 @@ the Wisp and the Winged Lifeseed have no health or modifiers there and die to th
 their card says so. The Muckmaggots, the Sandcarver and the Void Tendrils can't be hit that way
 (the water, the sand pits and an entry completed from a rune-scroll), so they aren't in it.
 
-**Enemy gauntlets**: the other half of the screen, the game's 49 arenas of waves, each named by
+**Enemy gauntlets**: the other half of the screen, the game's 56 arenas of waves, each named by
 its place or its area, with its reward (the game's name for it, when it gives something the game
 names; when the wiki says none but the arena drops a pickup once won, that one: the Whispering
 Vaults' second, the Acolytes', drops a Heavy Rosary Necklace). For each wave, its enemies with their health, your slash's damage against each and how
 many kill it; for the whole arena, its health and the quickest way through, silk and loads
 carried from wave to wave (an estimate: each enemy's damage at your Needle's level). In a save,
-a tick on each one you've cleared and how many of the 49; a gauntlet cleared also shows in
+a tick on each one you've cleared and how many of the 56; a gauntlet cleared also shows in
 "Since the previous save". Most are read from the arena's own flag in the save; the bosses'
 from the boss defeated, and a few that save nothing from what the fight leaves (the lava
 challenge's flag, the Vintage Nectar picked up, Sherma's wish). The four Coral Tower floors
@@ -470,9 +479,6 @@ full, as leaving a bench, and no Bind): "7 × Cogfly" against Lace, "12 × Strai
 and 8 × Silkspear" against something bigger.
 
 ### Map
-
-While Sea of Sorrow's islands aren't on it yet, a notice under the title says so, with the
-expansion's medallion; its × closes it for good in this browser, on the Journal too (`pharloom.sosNote`).
 
 The map fills the screen. Drag it to move it; the wheel, a pinch or a double click zoom where you
 point, + and − at the middle, and ⤢ opens it large, the window's whole width (⤡ back). Close up
@@ -604,7 +610,7 @@ leaves those off.
 - **Collectibles**: Memory Lockets, Lost Fleas, the Old Hearts, the Melodies and the Everbloom
   (on at first), then, off at first, the relics, one switch for the six (Bone Scrolls, Weaver
   Effigies, Choral Commandments, Rune Harps, Psalm Cylinders, the Arcane Egg) whose round caret
-  opens them one by one, Mementos (the seven found somewhere: the Heart Memento is whichever Old
+  opens them one by one, Mementos (the eight found somewhere: the Heart Memento is whichever Old
   Heart The Old Hearts doesn't take, so it has no mark) and the Bellhome's furnishings (the five
   bought at Frey, and the Materium, Farsight and Crawbell built there once found, at the
   Bellhome's door: their Key items marks are where each lies). Their cards say how each is had: who
@@ -623,8 +629,9 @@ leaves those off.
   With a save the mark is where your game has it (the Act 3 room in Act 3 while not had, or once
   the locket was picked up there; the first room otherwise); with none, at both, counted once.
 - **Items**: Craftmetal and Pale Oil (on at first), then, off at first, Mossberries, Silkeaters (each drawn as the item), the
-  **Maps**: the fourteen area maps had in a room, found lying there (the Weavenest Atla Map, the
-  Slab's…) or sold by one of the Citadel's map machines (its card says for how many rosaries), each
+  **Maps**: the twenty area maps marked where they're had: lying in a room (the Weavenest Atla Map, the
+  Slab's, the Dauntilus's…), sold by one of the Citadel's map machines (its card says for how many
+  rosaries) or by Squill (Pharloom Bay's and the islands' one), each
   gone once your save has it. The Cradle's has two marks, one per Act: its machine in Act 2 (crossed
   out in an Act 3 game, which can't reach it), and in Act 3 the map found free by the broken
   machine by Ventrica's Terminus. The fourteen Shakra sells have no mark of their own
@@ -645,7 +652,12 @@ leaves those off.
 - **Places**: benches (off at first: there are 82, the game's own bench pins, the Songclave's, the Bellhome's (dimmed until the house is unlocked) and the Border Caves' (dimmed until Act 3),
   which its map doesn't pin; the Flea Caravan's two of its own, in Greymoor and the Blasted Steps,
   only while your caravan is there), Bellway and Ventrica stations (dimmed while
-  your game hasn't opened them: a station not unlocked, a toll not paid), the **Flea Caravan**
+  your game hasn't opened them: a station not unlocked, a toll not paid), the **Seaswimmer**'s stops
+  (Sea of Sorrow: the game's own pin, in the Bay and in each island's mooring room, named by its
+  island; on at first, dimmed until the Seaswimmer's travel map shows the stop, as the game
+  reveals each one; the Twin Isles, Clambite Cove and the Salty Shell are there from the start, and
+  Hatchery Rock, the Dauntilus's stop, has no room on the map, so the Dauntilus's own card says
+  it's reached by there), the **Flea Caravan**
   itself (the game's own pin for it, on at first): with a save, one mark at the stop your caravan
   is at (the Marrow, Greymoor, the Blasted Steps or Fleatopia), dimmed until you've seen it; with
   none, at its four stops, as a guide. The Vendors (the game's map key), and with a save **your
@@ -659,13 +671,15 @@ leaves those off.
   Songclave (the Forum's after its battle), not while The Lost Merchant is taken, never in Act 3.
   Where the two wishes find her is those wishes' place. The shops are the
   game's own (its ShopOwners: Pebb, Frey, Mort, the Forge Daughter, Grindle, Jubilana, the
-  Mottled Skarr, the Twelfth Architect, Shakra) and those who trade outside them: the Couriers' delivery
-  wishes in Bellhart, the Moss Druid, who buys Mossberries, Creige's drinks and Scrounge, who buys
-  the relics. With a save, the others come and go by the game's rules too: Pebb not while the
+  Mottled Skarr, the Twelfth Architect, Squill in Pharloom Bay, Shakra) and those who trade outside them: the Couriers' delivery
+  wishes in Bellhart, the Moss Druid, who buys Mossberries, Creige's drinks (and Gurly's, in The Salty Shell), the Boatbug, who sails to the islands, and
+  Scrounge, who buys the relics. With a save, the others come and go by the game's rules too: Pebb not while the
   Skull Tyrant has invaded Bone Bottom, during its funeral, once he's sold everything and left,
   or in Act 3; Mort not in Act 3 (Grindle sells what they had left then); the Mottled Skarr only
   while he's alive; Frey from the Widow's fall; the Couriers' shop once both are found; the
-  Twelfth Architect not once he's gone. In Free mode, every one. A shop's card pictures what it
+  Twelfth Architect not once he's gone; the Boatbug until the Seaswimmer is had, held in the brig of Scourer's Fort (its key in her Needs) once
+  the Drowned Depths are entered, and back in the Bay once it's opened (her card says her fares, then
+  what she does now). In Free mode, every one. A shop's card pictures what it
   sells still missing, as your game has it sell now (Pebb's and Mort's wares on Grindle's card
   in Act 3, not before).
   Places is the game's own map legend, its switches named as it names them, one thing each (Bench,
@@ -747,7 +761,8 @@ leaves those off.
   decides, the spot stays (Garmond comes and goes; Mister Mushroom, Seth's
   other rooms, the Green Prince caged). In Free mode, everyone everywhere.
   Each person once in a room: where another mark already stands for them (who makes a wish, a
-  boss, the Herald's spots), Everyone else doesn't draw them again; Jubilana is her shop.
+  boss, the Herald's spots), Everyone else doesn't draw them again (but who takes a
+  delivery in and stays there, as the Bay's Brack, has both marks); Jubilana is her shop.
 - **Tasks**, as the game's pause menu calls its wishes and objectives: the Wishwalls and who makes
   a wish, by name (with a save, only while one is still open there; who already has a mark
   there, a shop or who gives something of the 100%, has the wishes on that card instead, and who
@@ -755,7 +770,7 @@ leaves those off.
   deliveries and the Steel Sentinel's spots where the game's own map pins them, of the Sentinel's
   six only the three your game chose, and only in Steel Soul; the Herald's seven, only the next one
 while the wish is on, as the game shows him one at a time; the rescues and
-  fights, in the room where the game ends the wish); what a wish asks for (the 30 things lying in a
+  fights, in the room where the game ends the wish); what a wish asks for (the 42 things lying in a
   room, given or played there: the Pollip Hearts, the Flintgems, the Grand Hunts' trophies, the
   Gourmand's five delicacies (the Mossberry Stew where the Moss Druid hands it over, the Courier's
   Rasher where Tipp & Pill sell it, each done once given to his servant), the three souls, the Twisted Bud, the Steel Spines, the three Plasmium
@@ -763,7 +778,9 @@ while the wish is on, as the game shows him one at a time; the rescues and
   its Plasmium, as the save keeps it; Ecstasy of the End's three Flea Games at their hosts in the
   festival, each done once your score is past the champion's, as the game reads it from the
   highscore it saves; and the fourteen
-  spots above and below Bellhart where a Silver Bell may drop, gone once their wish is granted); and the main
+  spots above and below Bellhart where a Silver Bell may drop, gone once their wish is granted; Sea of Sorrow's:
+  the six Groll Eggs, the four Squib Jigs, the Groll Plume and the Lodestone, each done as its
+  room's save says; its main objective's riddle, one mark for each line of it); and the main
   objectives, where the game's map pins them (an objective's steps the game pins on one spot are
   one mark, with the Act of its first step, its card listing the steps in order, with a save which
   are complete and the one you're on; the Bellshrines, Old Hearts and Melodies are already
@@ -896,7 +913,29 @@ Cogwork Core and the Ventrica hub are drawn destroyed, as the game redraws them 
 benches and station); the Abyss's diving bell is broken, gone or mended with the Everbloom;
 Verdania takes its colours once its Dancers are beaten; Whiteward's pit opens after the
 Unravelled; and with the Cloakless crest the Slab moves, as the game moves it. In Free mode it's
-the whole map, the world before Act 3. Where each thing is comes from
+the whole map, the world before Act 3.
+
+**Sea of Sorrow's open sea.** Pharloom Bay joins the map east of Bilewater, as in the game. The
+game's map never shows the ten islands beyond it with the rest: standing on one, it shows that
+island alone. Here they are all on the one map, in the black east of Pharloom, each at the game's
+own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
+The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
+each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
+map» work there as anywhere. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
+marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
+the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at
+Hatchery Rock, which the game's map doesn't draw: Progress says the wish that ends there.
+How each is reached is on its card and its stop's: the Boatbug and her
+fare, until your game has the Seaswimmer (free, by the lever in Gamorga's basement), the island
+whose spyglass finds it, and in Needs what else puts it within reach (the Lightning Bulb for
+Gamorga, Abersham driven off The Salty Shell for The Pillars, Meego's wish for the Drowned Depths,
+the Lodestone for the Dauntilus). Reelers' Raft has no room on the map: the Boatbug's card says
+when she goes there. «Nearest» rides them as you can: by the Boatbug through the Bay, or by the
+Seaswimmer between any two stops found. Each island follows the rule of any area: in colour once its map is
+bought (the Undersea's for the six small isles, its own for the other four) and its rooms mapped,
+faint as a guide until then, and with «Whole map» off not there at all. The outdoor rooms around
+an island are the open air and sea Hornet moves through, so the game draws them filled, fading out
+at their edges. Where each thing is comes from
 the game's files too: the pickups lying in each room, the vendors, the Wishwalls and their
 givers, the bosses' arenas, the scripts that give an ability.
 
@@ -1050,7 +1089,8 @@ step, each with what the game says of it and its way onto the Map, as above:
 - **To Act 3**:
   1. Unlock the wish Silk and Soul:
      - its 10 required wishes (guides give six: the ones before them count too);
-     - 17 of its 25 wish points (a delivery is worth half a point, the first time only);
+     - 17 of its 32.5 wish points (a delivery is worth half a point, the first time only; the game
+       counts 33.5, one of them a wish nobody offers: Rebuilding the Bay);
      - four conditions: the Flea Caravan at Fleatopia, the Faydown Cloak, Lace defeated in the
        Cradle (with the three melodies that lead there), and the Bellhome Key. Pavo gives the key
        after Bellhart's Glory and 2 wishes of his list, once you've rested at a bench outside
@@ -1096,7 +1136,7 @@ Bellhart; Bellhart's Glory: the Cogwork Dancers, the Clawline or Songclave enter
 shows up after a rest at a bench («then rest at a bench outside Bellhart»: outside Bellhart,
 outside Songclave, or in another area, as the game has it), and Pinmaster's Oil that
 Plinney's second Needle upgrade counts for it too. Where it's taken is the game's: the Wishwall that lists it
-(Bellhart's, Bone Bottom's or Songclave's), or the NPC who offers it; a wish that comes after
+(Bellhart's, Bone Bottom's, Songclave's or the Bay's), or the NPC who offers it; a wish that comes after
 another on a board (Crawbug Clearing, Berry Picking…) counts the board until that one is done, and
 the NPC after. A part
 already met hides its rows under "What's missing". A slot saved before the site read the wishes asks to be imported again.
@@ -1142,23 +1182,24 @@ completion, and what each is for is here, not on the page:
   area the wiki gives it;
 - the abilities outside the 100% (Beastling Call and Elegy of the Deep under Act 3, where the Map
   has them);
-- the 49 enemy gauntlets, named as Combat names them.
+- the 56 enemy gauntlets, named as Combat names them.
 
 **Tasks** («Tareas», the game's pane), the third tab (its card: the pause menu's Wishes tab and how
-many are done): the 21 main objectives and the 53 wishes, 74 in all, laid out as where you take
+many are done): the 22 main objectives and the 62 wishes, 84 in all, laid out as where you take
 them. They don't count for completion. Each section is headed as the game's pane heads its own: a
 title over its filigree, with how many are done.
 - **Main objectives**: the one you're on (those of your Act still open, two at most; in Free mode
   the first not marked), large, with its picture, its Act, the pane's line for it and its pin; under
-  it all 21 on a line by Act, as the Acts' track at the top of Progress, the done ones lit and the
-  one you're on ringed.
-- **Wishwalls**: the game's three, side by side (one under another on a narrower screen): Bone
-  Bottom's, Bellhart's and the Songclave's, each headed by its figure as it stands in its town, lit
-  by its area's colour, with the town's name and its count. On each, the wishes it posts (33: Bone
-  Bottom 8, Bellhart 15, the Songclave 10; a wish a board sends you on to someone else counts as the
+  it all 22 on a line by Act, as the Acts' track at the top of Progress, the done ones lit and the
+  one you're on ringed. Sea of Sorrow's, Strength of the Sea, comes beside the base game's while it's
+  under way: it's an Act 2 objective that can be followed in any Act from there.
+- **Wishwalls**: the game's four, side by side (two by two, then one under another, on a narrower
+  screen): Bone Bottom's, Bellhart's, the Songclave's and Pharloom Bay's, each headed by its figure as it stands in its town, lit
+  by its area's colour, with the town's name and its count. On each, the wishes it posts (39: Bone
+  Bottom 8, Bellhart 16, the Songclave 10, the Bay 5; a wish a board sends you on to someone else counts as the
   board's, and the Lost Fleas are on Bone Bottom's though Mooshka offers them too).
-- **Who makes a wish**: the 20 wishes asked for in person, one row for each person who asks, in the
-  order you meet them (the Couriers' seven deliveries, the Alchemist's two, Mister Mushroom's at his
+- **Who makes a wish**: the 23 wishes asked for in person, one row for each person who asks, in the
+  order you meet them (the Couriers' eight deliveries, the Alchemist's two, Mister Mushroom's at his
   tablet…): their figure (as the game draws them at rest) on a pool of their area's light, their
   name, their area and how many of theirs are done; then their wishes left, two side by side on a
   wide screen, and what comes later or is done as small pictures at the end of the row. A hairline
@@ -1183,7 +1224,13 @@ Sherma met in Songclave, the Whiteward entered and a rest in another area; Stren
 Up Songclave and 4 of Songclave's wishes, then a rest outside it; Final Audience, the three
 Cogheart Pieces, the Second Sentinel woken in the Cogwork Core, then found twice with the
 Conductor's Melody and two of Songclave's wishes (Building Up Songclave among them) or once with the
-Everbloom, and a rest. Once the save says it's on its wall, the row says only who asks. In Free mode
+Everbloom, and a rest. Sea of Sorrow's: The Forgotten Sea, Tipp and Pill met in their hut and the
+Abyss entered (who enters the Bay without it can't take it any more, and telling Tipp and Pill of
+the Bay counts as done); Pharloom Bay Supplies, Tipp and Pill told of the Bay; Bugs Adrift,
+Gamorga seen through the telescope in Clambite Cove; Abersham the Insatiable, Mercy for the Scoured
+done and the Seaswimmer had; Sea of Sorrow, Strength of the Sea done, the scourers' assault on the Bay
+beaten and Meego met again. Rebuilding the Bay, a wish the game's files have and nobody in the game
+offers, isn't listed. Once the save says it's on its wall, the row says only who asks. In Free mode
 (or a slot kept before the site read these) it says «Posted later · Why», and «Why» unfolds its
 steps, each with its picture and its link. Pinmaster's Oil keeps «More» for its other way (Plinney's
 second Needle upgrade). A wish you've promised has the game's hollow
@@ -1226,8 +1273,11 @@ the Silk Hearts).
 ### Pages
 
 The site is one page, and each search it answers has an address of its own, in each language:
-the save analyzer, the 100% checklist, the map, the Hunter's Journal, the Tools and Crests
-calculator (`save-analyzer/`, `es/analizador-partida/`…). Each is the
+the save analyzer, the 100% checklist, the map, Sea of Sorrow, the Hunter's Journal, the Tools and
+Crests calculator (`save-analyzer/`, `es/analizador-partida/`…). Sea of Sorrow's (`sea-of-sorrow/`)
+opens the Map on Pharloom Bay and its islands (`<html data-area="sea">`) and answers how to start it,
+how to reach each island, its maps, its bosses and what it counts; its Spanish page says both «Mar del
+Pesar» and the English name, the one people search for. Each is the
 whole site opened on its screen, with its own title, description and a short text with
 questions, and `sitemap.xml` lists them. `npm run pages` writes them from `index.html` and
 `tools/pages-text.js`, with `robots.txt` and `CNAME` (the site lives at `pharloomcalculator.com`:
@@ -1296,8 +1346,9 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   `tools/extract-benches.py` (`js/benches.js`); their pictures are the wiki's
   (`assets/benches/`, `npm run art`).
 - **Sprites and icons**: Hornet, the masks, the spool, the five Needles, the benches (`npm run art`) and the
-  inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's 237
-  portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project.
+  inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's
+  portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project;
+  Sea of Sorrow's 28 portraits come from the installed game (`tools/extract-journal-art.py`).
 - **The map**: the pieces of the game's own map screen and their rules, extracted from the
   installed game's files by `tools/extract-map.py` (`assets/map/pieces.webp`, `pieces-hd.webp`,
   `js/map.js`), shown as the Hollow Knight site shows its map, as a fan project.
@@ -1305,8 +1356,8 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   extracted from the installed game's files by `tools/extract-wish-icons.py`
   (`assets/icons/wishes/`), for the road to the next Act in Progress; and with them the pictures
   the pause menu's «Tasks» draws by each wish and main objective, its filigree and how it counts
-  what a wish asks for (its slim bar and its dots, `assets/icons/tasks/`), and the three Wishwalls
-  as they stand in Bone Bottom, Bellhart and the Songclave (`assets/icons/wishes/wall-*.webp`), for
+  what a wish asks for (its slim bar and its dots, `assets/icons/tasks/`), and the four Wishwalls
+  as they stand in Bone Bottom, Bellhart, the Songclave and Pharloom Bay (`assets/icons/wishes/wall-*.webp`), for
   the Tasks tab.
 - **Fonts**: Cinzel, Spectral and Patrick Hand SC, under the
   [SIL Open Font License 1.1](../assets/fonts/OFL.txt).
@@ -1350,7 +1401,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `sos-close` with `view` (`map` or `journal`: where Sea of Sorrow's notice was closed), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the

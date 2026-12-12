@@ -18,6 +18,8 @@
      unsure 'always': the save can't say where (Garmond: his garmondIn<Room> flags stay set after he
             moves on, and in Act 3 his encounters wait on a cooldown): every spot, and the card
             says so.
+     stays  true: there with or without the wish done on their spot (the Bay's greeter), so drawn
+            beside its mark
      act3   [scene…]: the spots only Act 3 has, for the Map's Act filter: the ones whose here needs
             blackThreadWorld or a field of Act 3's own (gillyLocationAct3), and those HAND names
             (Ballow at the Diving Bell)
@@ -63,15 +65,20 @@ const ELSEWHERE = {
   BB_SHOPKEEP: 'shop', BELLHART_SHOPKEEP: 'shop', PILGRIM_REST_SHOP: 'shop', FORGEDAUGHTER: 'shop', GRINDLE: 'shop',
   CITY_MERCHANT: 'shop', ANT_MERCHANT: 'shop', ARCHITECT: 'shop',
   COURIERS_SHOP: 'trader', COURIER_SHORT: 'trader', COURIER_TALL: 'trader', MOSSCREEP: 'trader', HH_BARTENDER: 'trader',
+  BAY_SHOPKEEP: 'shop', BAY_BOATBUG: 'trader', BAY_TAVERN_BARTENDER: 'trader',
 };
 /* Who buys or sells outside the game's ShopOwners, on the Map as shops: the Couriers' wishes (a
    SimpleQuestsShopOwner, in Bellhart only), the Moss Druid (Mossberries for rosaries,
    MOSSCREEP_TRADE_BERRY) and Creige (HH_BARTENDER_DRINK_PROMPT, «¿Comprar una bebida?»). Styx
    and Crull and Benjin were looked at and aren't: Styx grows morsels for Hornet, and nothing in
-   the dump has the Dust Traders sell. Scrounge buys the relics and keeps her layer. Where they are
+   the dump has the Dust Traders sell. In Sea of Sorrow, the Boatbug (the travel to the islands, js/shop.js BOAT;
+   at: in Pharloom Bay, and in the brig of Scourer's Fort, where she's held later; her other spots are
+   where she waits to take Hornet back) and Gurly, who
+   pours as Creige does (the same prompt, in The Salty Shell). Scrounge buys the relics and keeps her layer. Where they are
    now, as the vendors': SHOPS below. */
 const TRADERS = { couriers: { keys: ['COURIERS_SHOP'], note: 'couriers' }, druid: { keys: ['MOSSCREEP'], note: 'druid' },
-  creige: { keys: ['HH_BARTENDER'], note: 'creige' } };
+  creige: { keys: ['HH_BARTENDER'], note: 'creige' },
+  boatbug: { keys: ['BAY_BOATBUG'], note: 'boatbug', at: ['bay_01', 'bay_fort_11'] }, gurly: { keys: ['BAY_TAVERN_BARTENDER'], note: 'gurly' } };
 // The troupe's camp, by CaravanTroupeLocation (js/rooms.js pinsOn follows it for the camp's bench).
 const CAMP = [['CaravanTroupeLocation', 0, 'bone_10'], ['CaravanTroupeLocation', 1, 'greymoor_08_caravan'],
   ['CaravanTroupeLocation', 2, 'coral_judge_arena'], ['CaravanTroupeLocation', 3, 'aqueduct_05_caravan']];
@@ -126,6 +133,8 @@ const SAUNA = all(flag('BallowInSauna'), not(flag('BallowLeftSauna')), NOT_ACT3)
 // The Second Sentinel resting in a room (Song Knight Control): sent there, not met there yet.
 const knight = (room) => all(flag('songChevalierActiveIn' + room), not(flag('songChevalierSeenIn' + room)),
   not(flag('songChevalierEncounterCooldown')), not(flag('songChevalierQuestReady')));
+// Reed on her walk: once the Widow's beaten and Bellhart entered again.
+const REED = all(flag('spinnerDefeated'), flag('visitedBellhartSaved'));
 const HAND = {
   ANT_ENTRY_PILGRIM: { here: { bone_08: all(flag('ant02GuardDefeated'), not(flag('hasDash'))) } },
   // At the Diving Bell once he moves there for The Dark Below's chain (Diving Bell Pt2 Ballow, after After the Fall).
@@ -152,7 +161,27 @@ const HAND = {
   // Their Act 3 figure is the one people.json keeps; the Level's is under Enclave States (reads: its FSM's).
   ENCLAVE_PILGRIM_ACT3: { here: { song_enclave: any(ACT3, ENCLAVE(3)) }, reads: ['enclaveLevel'] },
   ENCLAVE_PILGRIM_LARGE_ACT3: { here: { song_enclave: any(ACT3, ENCLAVE(2)) }, reads: ['enclaveLevel'] },
-  FISHER_NPC: { gone: ['blackThreadWorld'] },
+  /* Reed walks from Bellhart to Shellwood and back (CrossSceneWalker, FisherWalkerTimer in the save,
+     0 to 68.5: each of her three spots has its stretch of it), once the Widow's beaten and Bellhart
+     seen again (read 12-Dec-2026). */
+  FISHER_NPC: { gone: ['blackThreadWorld'], reads: ['FisherWalkerTimer', 'spinnerDefeated', 'visitedBellhartSaved'], here: {
+    belltown: all(REED, not(min('FisherWalkerTimer', 20.8))),
+    belltown_07: all(REED, min('FisherWalkerTimer', 20.8), not(min('FisherWalkerTimer', 44.8))),
+    shellwood_01: all(REED, min('FisherWalkerTimer', 44.8)) } },
+  /* Sea of Sorrow's (read 12-Dec-2026). Meego dies once the Lodestone's told its place (the stage
+     that begins then); the scourers' captain fights in the Bay's town from the Seafarer's memory on,
+     once the Seaswimmer's free, and comes to Meego's rooms while Hornet brings the Lodestone there. */
+  BAY_SMEEBUG: { met: ['smeebug_met'], here: { bay_fort_12: not(['accepted', 'Bay Final Treasure Final']) } },
+  BAY_PIRATE_BOSS: { reads: ['UnlockedBaySubmersible'], here: {
+    bay_01_boss: all(flag('UnlockedBaySubmersible'), flag('completedMemory_seafarer'), not(flag('defeatedBayTownAssault'))),
+    bay_fort_12: all(taken('Bay Final Treasure'), ['held', 'Bay Wayfinder Stone']) } },
+  // She takes Tipp and Pill's supplies in and stays there after.
+  BAY_GREETER: { met: ['bayTownGreeter_met'], stays: true },
+  BAY_BRIG_BUG: { gone: ['visitedKelpCaves'] },
+  BAY_MANSION_ATTENDANT: { met: ['MetBayMansionAttendant'] },
+  BAY_MOLLUSC: { met: ['tavernMollusc_met'], gone: ['tavernMollusc_left'] },
+  BAY_TAVERN_DICE: { met: ['TavernDiceGameMet'] },
+  BAY_TAVERN_LOOKOUT: { met: ['tavernLookout_met'] },
   FIXER: { here: { bone_10: ACT3, bonetown: all(NOT_ACT3, any(flag('defeatedBellBeast'), flag('visitedShellwood')), not(flag('skullKingInvaded')),
     not(all(flag('skullKingKilled'), not(flag('skullKingBenchMended')))), not(all(flag('boneBottomFuneral'), not(flag('boneBottomFuneralComplete'))))) } },
   SHERMA: { met: ['metSherma'], here: {
@@ -212,7 +241,11 @@ const HAND = {
   FLEAMEMBER_SHORT: { met: ['MetCaravanTroupeLeader'], at: CAMP },
   // Varga stays in the caravan at the other two camps, and stands in Fleatopia in Act 3 only.
   FLEAMEMBER_TALL: { met: ['MetCaravanTroupeLeader'], at: [CAMP[0], CAMP[3]], here: { aqueduct_05_caravan: ACT3 } },
-  SETH_NPC: { met: ['MetSethNPC'], at: [['SethJoinedFleatopia', true, 'aqueduct_05_festival']] },
+  /* Seth by SethNpcLocation (the game's SethNpcLocations: 0 nowhere, 1 Greymoor, 2 Shellwood, 3 the
+     Citadel's steps, 4 Fleatopia, 5 the Bay, where he goes from Fleatopia once its way back is open
+     and the scourers' attack won; read 12-Dec-2026: SethJoinedFleatopia stays set at the Bay). */
+  SETH_NPC: { met: ['MetSethNPC'], here: { greymoor_02: is('SethNpcLocation', 1), shellwood_20: is('SethNpcLocation', 2), coral_10: is('SethNpcLocation', 3),
+    aqueduct_05_festival: is('SethNpcLocation', 4), bay_01: is('SethNpcLocation', 5) } },
 };
 
 /* Shakra (MAPPER, her own layer, js/spots.js VENDORS.shakra: the 17 rooms she sells in): where she
@@ -318,7 +351,10 @@ const JUBILANA = {
        TestGameObjectActivator turns on once My Missing Courier and My Missing Brother are both done.
    Nothing switches the Forge Daughter (Room_Forge's _NPCs; the Forge Conversation Manager only
    sets who talks), Grindle (Coral_42's Thief NPC Shop), the Moss Druid (Mosstown_02c's NPC Scene)
-   or Creige (Halfway_01's _NPCs): always there (ALWAYS). The Twelfth Architect goes for good
+   or Creige (Halfway_01's _NPCs): always there (ALWAYS), as Squill in her shop (Bay_Shop, with
+   the pirates gone or not) and Gurly. The Boatbug's object in Bay_01 goes once the Seaswimmer is
+   had (Bay Boatbug Shop, UnlockedBaySubmersible); she's in the fort's brig once the Drowned Depths
+   are entered (Bay_Fort_11's Cell States, visitedKelpCaves) and back once it's opened (BoatbugReturned). The Twelfth Architect goes for good
    (js/spots.js LEFT, ArchitectLeft). */
 const SHOPS = {
   pebb: { key: 'BB_SHOPKEEP', here: { bonetown: all(NOT_ACT3, not(flag('skullKingInvaded')),
@@ -327,8 +363,10 @@ const SHOPS = {
   'mottled-skarr': { key: 'ANT_MERCHANT', here: { ant_merchant: not(flag('antMerchantKilled')) } },
   frey: { key: 'BELLHART_SHOPKEEP', here: { belltown: flag('spinnerDefeated') } },
   couriers: { key: 'COURIERS_SHOP', trade: true, here: { belltown: all(['quest', 'Save Courier Short'], ['quest', 'Save Courier Tall']) } },
+  boatbug: { key: 'BAY_BOATBUG', trade: true, here: { bay_01: any(not(flag('UnlockedBaySubmersible')), flag('BoatbugReturned')),
+    bay_fort_11: all(flag('visitedKelpCaves'), not(flag('BoatbugReturned'))) } },
 };
-const ALWAYS = new Set(['forge-daughter', 'grindle', 'druid', 'creige']);
+const ALWAYS = new Set(['forge-daughter', 'grindle', 'druid', 'creige', 'squill', 'gurly']);
 // The fields Shakra's rules read that her scenes' objects don't (the template's, and the property
 // CaravanInGreymoor): tools/extract-people.py reads only the scenes.
 const SHAKRA_READS = new Set(['blackThreadWorld', 'CaravanTroupeLocation', 'hasDoubleJump', 'MapperLeftDustpens',
@@ -398,10 +436,12 @@ const idOf = (key) => key.toLowerCase().replace(/_/g, '-');
     const [mx, my] = SP.XY['task:' + i], room = roomKey(x[3]);
     const near = keys.filter((key) => !ELSEWHERE[key]).flatMap((key) => place(key).filter((sp) => roomKey(sp[0]) === room && sp.length === 3)
       .map((sp) => [key, Math.hypot(sp[1] - mx, sp[2] - my)])).filter(([, d]) => d <= 3).sort((p, q) => p[1] - q[1]);
-    // Not where the save follows them (HAND at): there they outlast the wish (the Second Sentinel in Song_07).
+    // Not where the save follows them (HAND at), nor who's there with or without the wish (HAND stays):
+    // there they outlast it (the Second Sentinel in Song_07, the Bay's greeter).
     const followed = (key) => [key, ...(SAME[key] || [])].some((k) => [...((HAND[k] || {}).at || []).map((a) => a[2]),
       ...Object.keys((HAND[k] || {}).here || {})].some((sc) => roomKey(sc) === room));
-    if (near.length && !(near[1] && near[1][1] - near[0][1] < 0.5) && !followed(near[0][0])) absorb(near[0][0], x[3], 'task:' + i);
+    const stays = (key) => followed(key) || (HAND[key] || {}).stays;
+    if (near.length && !(near[1] && near[1][1] - near[0][1] < 0.5) && !stays(near[0][0])) absorb(near[0][0], x[3], 'task:' + i);
   });
   const PEOPLE = [], VARS = new Set();
   // Gone also once the boss they become is beaten (HAND goneBoss): that boss's own check, a flag.
@@ -452,7 +492,7 @@ const idOf = (key) => key.toLowerCase().replace(/_/g, '-');
   // The other shops: each vendor and trader read (SHOPS, ALWAYS, js/spots.js LEFT), every one of their spots and only those.
   for (const [id, s] of Object.entries(SHOPS)) {
     if (!(s.trade ? TRADERS[id] && TRADERS[id].keys[0] === s.key : SP.VENDORS[id])) fail(`SHOPS: ${id} is no ${s.trade ? 'trader' : 'vendor'} of ${s.key}`);
-    const want = (s.trade ? spotsOf(s.key).map((sp) => sp[0]) : SP.VENDORS[id]).map((sc) => sc.toLowerCase()).sort();
+    const want = (s.trade ? spotsOf(s.key).map((sp) => sp[0]).filter((sc) => !TRADERS[id].at || TRADERS[id].at.includes(sc)) : SP.VENDORS[id]).map((sc) => sc.toLowerCase()).sort();
     if (JSON.stringify(want) !== JSON.stringify(Object.keys(s.here).sort())) fail(`SHOPS.${id} (${Object.keys(s.here)}) isn't their spots (${want})`);
     check(s.key, { here: s.here });
     HERE[id] = s.here;
@@ -465,9 +505,9 @@ const idOf = (key) => key.toLowerCase().replace(/_/g, '-');
     const key = t.keys[0], h = HAND[key] || {};
     check(key, h);
     used(h);
-    const spots = t.keys.flatMap((k) => place(k));
+    const spots = t.keys.flatMap((k) => place(k)).filter(([sc]) => !t.at || t.at.includes(sc));
     if (!spots.length) fail(`${id}: no room on the map`);
-    TRADE.push({ id, name: titleOf(key), note: t.note, spots: spots.slice(0, 1) });
+    TRADE.push({ id, name: titleOf(key), note: t.note, spots: t.at ? spots : spots.slice(0, 1) });
   }
   /* Who gives a thing of the 100% (js/spots.js PEOPLE, ELSEWHERE 'person'), by their npc id: their
      figure, which the Map draws with the herald on it (design/03-redesign.md, step 6, round 108, C);

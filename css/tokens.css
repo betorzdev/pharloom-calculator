@@ -248,6 +248,10 @@
   --hm-art: 36px;      /* a picture in Your game's lists, as Progress's rows (css: .hm-art) */
   --hm-crest-k: 24px;  /* the Crest she wears beside her on Your game: the Crest screen's at about a third */
   --hm-crest-k-sm: 19px;
+  --hm-door-art: 250px;     /* the doors under Your game without a save: the height of their art, and the Crest in it */
+  --hm-door-art-sm: 150px;
+  --hm-door-k: 30px;
+  --hm-door-k-sm: 18px;
   --hm-mask: 26px;     /* her masks beside her on Your game, as the HUD draws them */
   --hm-mask-sm: 20px;
 

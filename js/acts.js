@@ -81,6 +81,15 @@
       before: [...new Set(before)] };
   }
 
+  /* Whether anyone offers a quest (js/quests.js FROM: a Wishwall or a person, for it or a stage
+     before it). Sea of Sorrow's Rebuilding the Bay (Bay Donation 2) counts in the game's Soul Snare
+     group, but nothing in the game offers it (1.1.33339): its point can't be had, so it isn't
+     counted in the most there is nor listed as one to do. */
+  function offered(quest) {
+    for (let q = quest; q; q = (QU.CHAIN[q] || {}).prev) if (QU.FROM[q]) return true;
+    return false;
+  }
+
   /* One of the game's groups (js/quests.js GROUPS) against a game → { ok, required: { done,
      total, missing }, points: { got, need, max, missing }, tests: [{ field, id, ok }] }. ok as
      the game's IsFulfilled: the tests, every required quest, and the points. Only the first
@@ -89,12 +98,12 @@
     const G = QU.GROUPS[name];
     const done = new Set(g.quests || []);
     const req = G.quests.filter((q) => q.required);
-    const pts = G.quests.filter((q) => !q.required);
+    const pts = G.quests.filter((q) => !q.required && (offered(q.quest) || done.has(q.quest)));
     const got = G.quests.filter((q) => done.has(q.quest)).reduce((a, q) => a + q.value, 0);
     const tests = (G.tests[0] || []).map((t) => ({ field: t.field, id: FIELDS[t.field] ? FIELDS[t.field][0] : null, ok: holds(t, g) }));
     const required = { done: req.filter((q) => done.has(q.quest)).length, total: req.length,
       missing: req.filter((q) => !done.has(q.quest)).map((q) => missing(q.quest, done)) };
-    const points = { got, need: G.target, max: G.quests.reduce((a, q) => a + q.value, 0),
+    const points = { got, need: G.target, max: [...req, ...pts].reduce((a, q) => a + q.value, 0),
       missing: pts.filter((q) => !done.has(q.quest)).map((q) => missing(q.quest, done, q.value)) };
     const testsOk = !G.tests.length || G.tests.some((grp) => grp.every((t) => holds(t, g)));
     return { ok: testsOk && required.missing.length === 0 && got >= G.target, required, points, tests };
@@ -286,6 +295,6 @@
     return { act: 3, end: 'sister-of-the-void', done: steps.filter((s) => s.ok).length, total: steps.length, steps, alt: [] };
   }
 
-  SS.acts = { FIELDS, LEGS, group, missing, next, end };
+  SS.acts = { offered, FIELDS, LEGS, group, missing, next, end };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.acts;
 })();
