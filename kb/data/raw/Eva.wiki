@@ -51,7 +51,7 @@ For example, Wanderer Crest unlocks 4 slots when it is first obtained. Memory Lo
 | Eva requests to have herself [[Bind|Bound]] to [[Hornet (Silksong)|Hornet]]. Doing so grants Hornet Eva's Art, [[Sylphsong]]. This Art causes Hornet's silk spool to rapidly fill to full capacity  while resting at a [[Bench (Silksong)|Bench]].
 |}
 
-The minimum number of [[Memory Locket]]s required to obtain Sylphsong is 12 (out of 20 in total). If Memory Lockets are used to expand the Hunter Crest, up to 18 may be required. Therefore, obtaining all Memory Lockets is not a requirement for 100% [[Completion (Silksong)|Completion]].
+The minimum number of [[Memory Locket]]s required to obtain Sylphsong is 12 (out of 20 in total). If Memory Lockets are used to expand the Hunter Crest, up to 15 may be required. Therefore, obtaining all Memory Lockets is not a requirement for 100% [[Completion (Silksong)|Completion]].
 
 If Hornet visits Eva while [[plasmified]] or [[Cursed Crest|cursed]], Eva places a rune around her chamber, preventing Hornet from approaching.
 
@@ -211,3 +211,5 @@ Eva can be found in the southeast portion of [[Weavenest Atla]], accessible afte
 {{Refs|hr=SS}}
 {{SS Nav NPCs}}
 [[Category:Crests]]
+
+[[fr:Eva]]

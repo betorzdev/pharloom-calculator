@@ -72,7 +72,7 @@ Once [[Phantom]] has been defeated, the Mist vanishes and its entrances become a
 }}
 {{Localisation
 |DEname = Der Nebel
-|DEmeaning = The Fog
+|DEmeaning = The Mist
 |ESname = La Niebla
 |ESmeaning = The Fog
 |FRname = Les Brumes

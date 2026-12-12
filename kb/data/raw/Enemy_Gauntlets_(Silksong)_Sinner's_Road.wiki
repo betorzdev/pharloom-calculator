@@ -19,3 +19,5 @@
 [[File:HJ_Roachkeeper.png|35x35px|link=Roachkeeper]] [[Roachkeeper]], center
 | Drops down from ceiling.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

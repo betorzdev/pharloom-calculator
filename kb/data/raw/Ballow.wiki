@@ -54,7 +54,7 @@ We continue the task...
 
 | Title2 = Act 3
 | Title2_Event1 = First encounter & Repeated dialogue
-| Title2_Dialogue1 = Oi! What's with all these tremors? This smelt still need{{Sic}} shovelling, and the shakes're only making it harder.
+| Title2_Dialogue1 = Oi! What's with all these tremors? This smelt still needs shovelling, and the shakes're only making it harder.
 | Title2_Event2 = Speaking after beginning the Main Objective <i>[[Acts#The Dark Below|SEEK: The Dark Below]]</i>
 | Title2_Dialogue2 = <b>If Hornet hasn't seen the Diving Bell yet</b><br>
 {{HTalk|Sir, I have need to head below the lakes of flame. Can you aid me in this task?}}<br>

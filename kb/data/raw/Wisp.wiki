@@ -4,7 +4,7 @@ B Wisp.png|Hunter's Journal
 Wisp Lantern.png|Lantern
 </gallery>
 |drops = None
-|health = —
+|health = — (Wisp)<br>4 hits or [[Heavy Damage]] (Lantern)
 |numbers_required = 15<br>(Instantly completed on [[Father of the Flame]]'s death)
 }}
 {{Quote

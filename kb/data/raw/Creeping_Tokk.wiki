@@ -1,0 +1,69 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Enemy
+|image = B Creeping Tokk
+|drops = None
+|health = 43
+|damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1|1|1|1}}
+|numbers_required = 8
+}}
+
+{{Quote
+|Hr = Journal
+|Pale climber found only on Gamorga. Its body has been deformed by a foreign substance, but it remains docile.<hr/>
+Though they pose no threat, their mutated shell still disturbs me. There is a wrongness to their form, and that substance, I cannot deny.
+}}
+
+<b>Creeping Tokks</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Behaviour and Tactics ==
+Creeping Tokks are relatively passive. They simply crawl up and down walls. However, due to Plasmium entering their bodies, they are able to regenerate health.
+{{MissingInfo}}
+
+== Location ==
+Creeping Tokks can be found climbing on walls in [[Gamorga]].
+
+{{Gallery
+|Image1 = Mapshot SS Creeping Tokk 01.png!Locations on Gamorga
+}}
+
+== Gallery ==
+{{MissingInfo}}
+
+== Trivia ==
+* Creeping Tokks do not react to the [[Needolin]].
+* Soon after the launch trailer for Sea of Sorrow released, the Creeping Tokk received large popularity within the fan community due to its unique design. During that period, it was nicknamed “Lifechud” (Particularly in Reddit), "Yhingy" (Particularly in Tumblr), or sometimes "John Sorrow" by the wider community.
+
+{{Localisation
+|DEname = Kreuchetokk
+|DEmeaning = 
+|ESname = Trepatoc
+|ESmeaning = 
+|FRname = Toc Rampant
+|FRmeaning = 
+|ITname = Picide Brulicante
+|ITmeaning = 
+|JAname = ハイズリトック
+|JAromanised = 
+|JAmeaning = 
+|KOname = 살금살금 똑구리
+|KOromanised = 
+|KOmeaning = 
+|PTname = Esquisitokk
+|PTmeaning = 
+|RUname = Ползучий токк
+|RUromanised = 
+|RUmeaning = 
+|TWname = 爬行啄蟲
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 爬行啄虫
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = WOODTOCK_SMALL
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

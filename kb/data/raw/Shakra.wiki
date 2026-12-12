@@ -223,18 +223,18 @@ Buying all of Shakra's maps costs {{R|890}} total, and is a prerequisite for the
 <i>These pins will mark stations on your map.</i>
 | Defeating the [[Bell Beast]]
 |-
+! [[File:Vendor Pins (Silksong).png|center|72x72px]]
+[[NPCs (Silksong)#Merchants|Vendor]] Pins
+| align="center" | {{R|80}}
+| <i>Many of Pharloom's bugs have useful equipment and items to trade. It would do you well to keep track of their locations with this pin.</i>
+<i>These pins will mark vendors on your map.</i>
+| Entering [[Deep Docks]], [[Wormways]], or [[Greymoor]]
+|-
 ! [[File:Ventrica Pins.png|center|72x72px]]
 [[Ventrica]] Pins
 | align="center" | {{R|80}}
 | <i>As you requested, these pins will mark the travel stations within that hideous structure of steel and steam.</i>
 | After opening the first [[Ventrica]], Hornet will request Ventrica pins when next talking to Shakra, but the pins will not be available for sale until a subsequent encounter.
-|-
-! [[File:Vendor Pins (Silksong).png|center|72x72px]]
-[[NPCs (Silksong)#Merchants|Vendor]] Pins
-| align="center" | {{R|60}}
-| <i>Many of Pharloom's bugs have useful equipment and items to trade. It would do you well to keep track of their locations with this pin.</i>
-<i>These pins will mark vendors on your map.</i>
-| Entering [[Deep Docks]], [[Wormways]], or [[Greymoor]]
 |-
 ! [[File:Shell Marker (Silksong).png|center|72x72px]]
 Shell Marker
@@ -670,12 +670,7 @@ Shakra can be found in various locations across [[Pharloom]].
 * If any enemy gets too close to Shakra at any time, she moves to attack it with Throwing Rings.
 * Shakra only sings if the [[Needolin]] is played outside of combat. She does not respond to it during battle with either enemies or with [[Hornet (Silksong)|Hornet]].
 * Shakra can have different dialogue depending on her current animation modes. The most commonly used modes are her standing mode and her sitting mode. For most locations, this does not matter much as she only uses a single mode; but for [[Bone Bottom]] and [[Bellhart]], this can affect the dialogues she may use because these locations use both her standing and sitting modes.<ref group=Source>FSMs <code>Mapper NPC - Dialogue</code> and <code>Mapper Sit NPC - Dialogue</code> in <code>bonetown.bundle</code> and <code>belltown.bundle</code>.</ref> The standing mode is used when Shakra is called back to town using her ring pole, and the sitting mode is used if Hornet enters these areas and Shakra is already there. It is important to note that if Shakra is in either town, and if Hornet rests on a Bench outside of the current town where Shakra is at, then there is a 50% chance that Shakra leaves that town and does not return unless she is called with the ring pole.<ref group=Source><code>GameManager.TimePasses()</code> sets flag <code>mapperAway</code>.</ref>
-* The icon for the Ventrica Pins sold in Shakra's shop is inconsistent: the pins on the map are black while they are shown to be grey in the shop.
-** The black shop icon does exist in the game's files; however, they seem to be incorrectly named and are not used.
-{{Gallery
-| Image1 = Ventrica Pins Black.png!Unused Icon
-| Image2 = Map Pin Ventrica.png!Map Pin
-}}
+* Prior to patch 1.0.30000, the icon for the Ventrica Pins sold in Shakra's shop was inconsistent: being shown to have the same grey colour as the Bellway Pins in the shop.
 * Shakra's Bone Bottom location was initially different. She would sit in the middle of the settlement, instead of on a ledge to the right of it.
 {{Gallery
 | Image1 = Screenshot SS EDGE 04.png!Pre-release screenshot

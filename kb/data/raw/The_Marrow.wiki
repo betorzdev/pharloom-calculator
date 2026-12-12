@@ -18,8 +18,8 @@ The Marrow Map Clean.png|Unmarked
 [https://www.youtube.com/watch?v=kmvyUO5asVs Main Lava] (Lava rooms)<br>
 [https://www.youtube.com/watch?v=IUOqRi-nrD0 Sub] (Small rooms)<br>
 [https://www.youtube.com/watch?v=VHYyWUnnKRE The Marrow] (Main + Lava + Sub)<br>
-[https://youtu.be/lV3RGzes6Zs?si=eRE50RVrap2LWAt8 Mini Games] (Loddie minigames)
-| action = [https://youtu.be/3VoHxtarCwA?si=lYklSQQeweuWFPyI Boneforest Action]<br>
+[https://youtu.be/lV3RGzes6Zs Mini Games] (Loddie minigames)
+| action = [https://youtu.be/3VoHxtarCwA Boneforest Action]<br>
 [https://www.youtube.com/watch?v=swPmNk9_fw0 Generic Enemy Battle A]
 }}
 {{Quote
@@ -28,7 +28,7 @@ The Marrow Map Clean.png|Unmarked
 | Hr = SS
 }}
 
-<b>The Marrow</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Its now-crumbling roads are built upon the bones of ancient bugs long gone. 
+<b>The Marrow</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Built from the bones of ancient bugs, it now the crumbling roads that serve as the foundation to the kingdom of [[Pharloom]].
 
 == Description ==
 The Marrow is located deep in the lowlands of [[Pharloom]]. Composed entirely of bone and the ancient shells of long-dead bugs, the Marrow forms the fragile foundation upon which the rest of the kingdom is built. The area is inhabited by [[Skull Scuttlers]], which use the old skulls as protection. The Marrow is also home to [[Flintbeetle]]s, explosive creatures that hold [[Flintgem]]s required for the <i>[[Volatile Flintbeetles]]</i> wish.
@@ -42,9 +42,9 @@ To the east is the entrance to [[Hunter's March]], guarded by a [[Skarrgard]], a
 
 == History ==
 [[File:Screenshot SS The Marrow 03.png|thumb|right|200px|An ancient skull found in the Marrow]]
-Not much is known about the ancient past of [[Pharloom]], but it is evident that the Marrow is made almost entirely out of the shells and bones of ancient bugs. Fossilisation, similar to what is found in the [[Forgotten Crossroads]] in [[Hallownest]], over generations formed into the solid foundations of the land.<ref>[[Shakra]]: <i>"Crumbling roads built upon the shells of ancient bugs. All of Pharloom rests upon these fragile foundations."</i></ref><ref>[[Hollow Knight: Wanderer's Journal|Wanderer's Journal]], p. 19.</ref>
+Not much is known about the ancient past of [[Pharloom]], but it is evident that the Marrow is made almost entirely out of the shells and bones of ancient bugs. Fossilisation, similar to what is found in [[Forgotten Crossroads]] in [[Hallownest]], over generations formed into the fragile foundations of the land.<ref>[[Shakra]]: <i>"Crumbling roads built upon the shells of ancient bugs. All of Pharloom rests upon these fragile foundations."</i></ref><ref>[[Hollow Knight: Wanderer's Journal|Wanderer's Journal]], p. 19.</ref>
 
-Similar skeletal structures can be found all over the lowlands of Pharloom, from [[Bone Bottom]] to the [[Far Fields]], suggesting that the land was inhabited by massive creatures in the past.<ref>[[:File:Screenshot SS Far Fields 10.png|Screenshot]] of the [[Skull Cave]].</ref><ref>[[:File:Screenshot SS Far Fields 19.png|Screenshot]] of remains in the Far Fields.</ref><ref>[[:File:Screenshot SS Far Fields 20.png|Screenshot]] of [[Frontier]] entrance.</ref>
+Similar skeletal structures can be found all over the lowlands of Pharloom, from [[Bone Bottom]] to [[Far Fields]], suggesting that the land was inhabited by massive creatures in the past.<ref>[[:File:Screenshot SS Far Fields 10.png|Screenshot]] of the [[Skull Cave]].</ref><ref>[[:File:Screenshot SS Far Fields 19.png|Screenshot]] of remains in the Far Fields.</ref><ref>[[:File:Screenshot SS Far Fields 20.png|Screenshot]] of [[Frontier]] entrance.</ref>
 
 Following the construction of [[the Citadel]], intricate roads and [[Bellshrine]]s were built through the land to make it easier for [[pilgrims]] to travel. Many pilgrims start their journey in the Marrow, and have to ascend through the kingdom as part of their holy [[Citadel#Pilgrimage|pilgrimage]].
 
@@ -88,33 +88,34 @@ The Marrow can initially be entered by going east of [[Bone Bottom]], which mark
 |Boss2 = Bell Beast
 
 |Loot1_FileName = Straight Pin
-|Loot2_FileName = Icon SS Silk Heart
-|Loot2_Name = Silk Heart
-|Loot2_Description = dropped by the [[Bell Beast]]
-|Loot3_FileName = Tool Pouch Upgrade
-|Loot3_Name = Tool Pouch
-|Loot3_Description = given by [[Loddie]] after beating his first challenge
-|Loot4_FileName = Memory Locket
-|Loot4_Amount = 1
-|Loot5_FileName = Craftmetal
+|Loot2_FileName = Shard Pendant
+|Loot3_FileName = Icon SS Silk Heart
+|Loot3_Name = Silk Heart
+|Loot3_Description = dropped by the [[Bell Beast]]
+|Loot4_FileName = Tool Pouch Upgrade
+|Loot4_Name = Tool Pouch
+|Loot4_Description = given by [[Loddie]] after beating his first challenge
+|Loot5_FileName = Memory Locket
 |Loot5_Amount = 1
-|Loot6_FileName = Flea
+|Loot6_FileName = Craftmetal
 |Loot6_Amount = 1
-|Loot7_FileName = Heavy Rosary Necklace
+|Loot7_FileName = Flea
 |Loot7_Amount = 1
-|Loot7_Description = given by Loddie after beating his second challenge
-|Loot8_FileName = Frayed Rosary String
+|Loot8_FileName = Heavy Rosary Necklace
 |Loot8_Amount = 1
-|Loot9_FileName = Flintgem
-|Loot9_Description = dropped by [[Flintbeetle]]s during the <i>[[Volatile Flintbeetles]]</i> wish
-|Loot10_FileName = Crown Fragment
-|Loot10_Description = dropped by the [[Skull Tyrant]]
-|Loot11_FileName = Memory Locket
-|Loot11_Amount = 1
-|Loot11_Description = if <i>[[Volatile Flintbeetles]]</i> is not completed by Act 3
-|Loot12_FileName = Beast Shard
+|Loot8_Description = given by Loddie after beating his second challenge
+|Loot9_FileName = Frayed Rosary String
+|Loot9_Amount = 1
+|Loot10_FileName = Flintgem
+|Loot10_Description = dropped by [[Flintbeetle]]s during the <i>[[Volatile Flintbeetles]]</i> wish
+|Loot11_FileName = Crown Fragment
+|Loot11_Description = dropped by the [[Skull Tyrant]]
+|Loot12_FileName = Memory Locket
 |Loot12_Amount = 1
-|Loot12_Description = dropped by the Skull Tyrant in Act 3
+|Loot12_Description = if <i>[[Volatile Flintbeetles]]</i> is not completed by Act 3
+|Loot13_FileName = Beast Shard
+|Loot13_Amount = 1
+|Loot13_Description = dropped by the Skull Tyrant in Act 3
 
 |LoreTabletsSource = SS The Marrow
 
@@ -152,7 +153,7 @@ The area was showcased in the February 2019 <i>Silksong</i> reveal trailer,<ref>
 | Image8 = Screenshot SS The Marrow 07.png!Prison bench
 | Image9 = Screenshot SS The Marrow 08.png!Grindle's cell
 | Image10 = Screenshot SS The Marrow 09.png!Moving platform over lava
-| Image11 = Screenshot SS The Marrow 10.png!Entrance to the Deep Docks
+| Image11 = Screenshot SS The Marrow 10.png!Entrance to Deep Docks
 | Image12 = Screenshot SS The Marrow 11.png!Loddie room
 | Image13 = Screenshot SS The Marrow 12.png!Skull Tyrant arena
 | Image14 = Screenshot SS The Marrow 13.png!Survivor's Camp (Act 3)

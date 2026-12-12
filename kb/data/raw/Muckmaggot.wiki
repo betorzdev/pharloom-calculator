@@ -20,25 +20,24 @@ Muckmaggot Pool.png|In water
 Muckmaggots are the infant larval form of the [[Slubberlug]], which mature into adulthood as [[Muckroach]]es. They multiply at an exceptional rate, infesting waterways and acting as a convenient source of food for the less-fortunate bugs of [[Pharloom]].
 
 == Behaviour and Tactics ==
-Muckmaggots are an environmental hazard infesting the waters of certain [[Areas (Silksong)|Areas]], signified by the greenish hue and churning maggots visible in the water. If [[Hornet (Silksong)|Hornet]] touches the water, her shell becomes infested with maggots, sapping her [[Silk]] over time and depriving her of the ability to heal or build [[Hunter Crest|Focus]] until after she rids herself of the parasites. Silk drains faster while swimming in maggot-infested waters.
+Muckmaggots are an environmental hazard infesting the waters of certain areas, indicated by the greenish hue and churning maggots visible in the water. If [[Hornet (Silksong)|Hornet]] touches the water, her shell becomes infested with maggots, sapping her [[Silk]] over time and depriving her of the ability to heal or [[Hunter Crest|build focus]] until she rids herself of the parasites. Silk drains faster while Hornet swims in maggot-infested waters.
 
-* If Hornet falls into infested water when already infested, she instantly loses 1 strand of Silk. Repeatedly jumping in and out can rapidly deplete her Silk spool. Some heavily infested water bodies can rapidly deplete Silk without further input.
-* [[Wreath of Purity]] temporarily protects Hornet from 3 "hits" of Muckmaggots, denoted by a screen effect. This allows for some forgiveness while traversing Areas with infested waters.
-* Getting infested also removes the focus of the [[Hunter Crest]].
+* If Hornet falls into infested water when already infested, she instantly loses 1 strand of Silk. Repeatedly jumping in and out can quickly deplete her Silk spool. Continuously swimming in infested bodies of water rapidly depletes Silk without any further input.
+* The [[Wreath of Purity]] temporarily protects Hornet from 3 "hits" of Muckmaggots, indicated by a screen effect. This provides some leeway while traversing areas with infested water.
+* Becoming infested also removes the focus built by the [[Hunter Crest]].
 
 Muckmaggot infestation can be cured by:
-
-* Resting at a [[Bench (Silksong)|Bench]]
-* Using [[Bind]]
-** Binding costs the usual amount of Silk, but only clears the Muckmaggots instead of healing Hornet
-** With [[Multibinder]] equipped, the first Bind clears the Muckmaggots, and the second Bind restores {{Damage|2}} as normal
-* Swimming in non-infested water for a few seconds
-** This includes non-obvious bodies of water, including [[Moss Druid]]'s cauldron (which will deal {{Damage|1}} before clearing the infestation) and swimming in Void in [[The Abyss (Silksong)|The Abyss]] with the [[Everbloom]].<ref group = Note>While the only way to reach The Abyss is via the Bench in the Diving Bell, this Bench only clears the infestation if the Bell is not ready for travel. It does not clear the infestation when solely transporting Hornet. Therefore, Hornet can reach The Abyss in an infested state.</ref>
-* [[Fast Travel (Silksong)|Fast travelling]]
-* Entering a Memory
-* Binding a new [[Crest]] (including the non-standard [[Cursed Crest]])
-
-An attack with the [[Pimpillo]], [[Voltvessels]], or a [[Volt Filament]]-infused [[Silk Skills|Silk Skill]] into the water kills some of the Muckmaggots, unlocking their [[Hunter's Journal (Silksong)|Hunter's Journal]] entry. However, this does not change the effects of the water.
+* Resting at a [[Bench (Silksong)|bench]].
+* [[Bind]]ing, which costs the usual amount of Silk but only clears the Muckmaggots instead of healing Hornet.
+** With the [[Multibinder]] equipped, the first Bind clears the Muckmaggots, and the second restores {{Damage|2}} as usual.
+* Swimming in non-infested liquid for two seconds.
+** This includes less obvious pools, such as [[Moss Druid]]'s cauldron (which deals {{Damage|1}} before clearing the infestation, unless the [[Druid's Eye]] is equipped) and [[Void]] in [[The Abyss (Silksong)|the Abyss]].<ref group = Note>Although travelling to the Abyss via the [[Diving Bell|diving bell]] requires sitting at a bench, this does not cure infestation if the "TRAVEL" prompt appears instead of "REST".</ref>
+** Standing under waterfalls in the [[High Halls]] also clears the infestation.
+** Entering the hot water of [[Citadel Spa]], [[Personal Spa]], or [[Kratt]]'s spa-carriage cures infestation instantly.
+* [[Fast Travel (Silksong)|Fast travelling]].
+* Entering a [[Elegy of the Deep|memory]].
+* Obtaining a new [[Silk Skill]], [[Ancestral Arts|Ancestral Art]], or [[Crest]] (including the non-standard [[Cursed Crest]]).
+Attacking the water with the [[Pimpillo]] or the [[Voltvessels]] kills some of the Muckmaggots, which unlocks their [[Hunter's Journal (Silksong)|Hunter's Journal]] entry. However, this does not change the effects of the water.
 
 == Location ==
 Muckmaggots appear as an environmental hazard in the waters of [[Sinner's Road]], [[Bilewater]], [[Wisp Thicket]], and [[Putrified Ducts]]. 

@@ -330,6 +330,12 @@ for (const x of S.SHOP) if (x.tool) {
   if (cat) add('tools', x.tool, shopWay(x));
 }
 for (const [q, r] of Object.entries(S.REWARDS)) if (r.tool && things.tools.includes(r.tool) && NOT_REWARD[r.tool] !== q) {
+  // Sea of Sorrow's wishes aren't the site's yet (js/collectibles.js WISHES is the base game's):
+  // said, and left for when they are.
+  if (!wishOf.has(q) && (Q.CHAIN[q] || {}).expansion) {
+    console.log(`  ${r.tool}: by ${q}, a Sea of Sorrow wish the site doesn't list yet`);
+    continue;
+  }
   add('tools', r.tool, wish(q, /Runt$/.test(q) ? 3 : undefined));
 }
 
@@ -439,6 +445,9 @@ HOW.everbloom = [wish(EVERBLOOM_QUEST)];
 const allWays = [];
 for (const cat of ['tools', 'crests', 'skills', 'arts', 'pieces']) {
   for (const [id, ways] of Object.entries(HOW[cat])) {
+    // Sea of Sorrow's Tools and Crest may have none yet: their wishes, shop and finds come with the
+    // site's Bay (design/00-study.md §9).
+    if (!ways.length && ((D[cat.toUpperCase()] || []).find((x) => x.id === id) || {}).expansion) { console.log(`  ${cat}.${id}: Sea of Sorrow's, no way yet`); continue; }
     if (!ways.length) fail(`${cat}.${id}: no way to get it`);
     ways.forEach((w) => allWays.push([cat + '.' + id, w]));
   }

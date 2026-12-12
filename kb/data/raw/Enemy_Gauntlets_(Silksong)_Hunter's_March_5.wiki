@@ -20,3 +20,5 @@
 [[File:HJ Spear Skarr.png|35x35px|link=Spear Skarr]] Spear Skarr, top right
 |Top right Spear Skarr descends shortly after the start of the gauntlet.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

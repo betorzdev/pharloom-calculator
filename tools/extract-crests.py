@@ -54,7 +54,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SKILLS = os.path.join(ROOT, 'assets', 'icons', 'skills-inv')   # the Silk Skills' inventory sprites (icons())
 SITE = {'Hunter': ('hunter', 0), 'Hunter_v2': ('hunter', 1), 'Hunter_v3': ('hunter', 2), 'Reaper': ('reaper', None),
         'Wanderer': ('wanderer', None), 'Warrior': ('beast', None), 'Witch': ('witch', None),
-        'Toolmaster': ('architect', None), 'Spell': ('shaman', None)}
+        'Toolmaster': ('architect', None), 'Spell': ('shaman', None),
+        'Seafarer': ('seafarer', None)}   # Sea of Sorrow's (1.1.33339); its evolution, Seafarer_v2, has the same slots
 # The sprites, by the site's names: a sign per colour (and per button for red and the Silk Skills), the full
 # slot's ring, the lock ring and the Vesticrest's brackets.
 SPRITES = {'red': 'UI_tool_slot_attack0000', 'red-up': 'Tool_slot_attack_up0000', 'red-down': 'Tool_slot_attack_down0000',
@@ -121,8 +122,9 @@ def icons(aa, atl):
                                     cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     # Silkshot's three ToolItems share a name: the site's pictures are silkshot (the Original), -architect, -forge.
     VARIANT = {'WebShot Weaver': 'silkshot', 'WebShot Architect': 'silkshot-architect', 'WebShot Forge': 'silkshot-forge'}
+    # Every inventory atlas: Sea of Sorrow's Tools are in their own (1.1.33339).
     env = UnityPy.load(os.path.join(aa, 'dataassets_assets_assets', 'dataassets', 'tools', 'toolitems.bundle'),
-                       os.path.join(atl, 'inventory.spriteatlas.bundle'), os.path.join(atl, 'inventory_furniture_items.spriteatlas.bundle'))
+                       *[os.path.join(atl, f) for f in sorted(os.listdir(atl)) if f.startswith('inventory')])
     out = {'tools': {}, 'skills': {}}
     os.makedirs(SKILLS, exist_ok=True)
     for o in env.objects:
@@ -143,9 +145,11 @@ def icons(aa, atl):
         elif key in ids['skills']:
             kind, name = 'skills', ids['skills'][key]
         else:
-            continue   # a Tool the site doesn't list (Dustpilo, cut from the game)
-        if 'inventorySprite' in d:
+            continue   # a Tool the site doesn't list
+        if (d.get('inventorySprite') or {}).get('m_PathID'):
             sprites = [m.inventorySprite.read()]
+        elif d.get('states'):   # a Tool with states (the Linecaster and its lava variant): the first's
+            sprites = [m.states[0].InventorySprite.read()]
         else:
             sprites = [getattr(m, s).InventorySprite.read() for s in ('fullState', 'onState', 'offState', 'emptyState')
                        if s in d and d[s]['InventorySprite']['m_PathID']]
@@ -169,8 +173,10 @@ def main(game):
     atl = os.path.join(aa, 'atlases_assets_assets', 'sprites', '_atlases')
     out = os.path.join(ROOT, 'assets', 'crests')
     os.makedirs(out, exist_ok=True)
+    # The Crests' art is in the crest atlas, Sea of Sorrow's Seafarer in the inventory's (1.1.33339).
     env = UnityPy.load(os.path.join(aa, 'dataassets_assets_assets', 'dataassets', 'tools', 'crestitems.bundle'),
-                       os.path.join(atl, 'crest.spriteatlas.bundle'))
+                       os.path.join(atl, 'crest.spriteatlas.bundle'),
+                       *[os.path.join(atl, f) for f in sorted(os.listdir(atl)) if f.startswith('inventory')])
     slots, art = {}, {}
     for o in env.objects:
         if o.type.name != 'MonoBehaviour':

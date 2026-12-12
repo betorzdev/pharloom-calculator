@@ -1,0 +1,39 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Tool
+| dlc = sea of sorrow
+| type = Red
+| damage = TBD
+| max = 10
+| refill_type = TBD
+| refill = TBD
+| effect = TBD
+| location = [[Scourer's Fort]]
+| description = Fabric pouch containing Undersea salt and volatile powder.<br>Bursts on impact with enemies and surfaces, releasing its corrosive contents.
+}}
+
+<b>Saltpillo</b> is a {{CrestSlot|Red|1}} in <i>[[Hollow Knight: Silksong]]</i>, released as part of <i>[[Sea of Sorrow]]</i>.<ref name="launch" />
+
+== Usefulness ==
+{{MissingInfo}}
+
+== How to Acquire ==
+The Saltpillo is acquired in [[Scourer's Fort]].{{MissingInfo}}
+
+== Creation and Development ==
+{{#ev:youtube|https://www.youtube.com/watch?v=sL3ZG5I-jdQ|250|left|Unused Dustpillo Showcase}}
+The Saltpillo was initially planned for the base game of <i>Silksong</i> and is visible in pre-release footage up until mid 2025.<ref>[[:File:Silksong Key Art JP Nintendo 1.webp|Nintendo Japan Store pre-release screenshot]]</ref><ref>[https://www.youtube.com/watch?v=1hqZFpmASyU Silksong Footage in ROG Xbox Ally X Reveal (6/8/2025)] on YouTube</ref> It was later discovered in the files of <i>Silksong</i> under its original name, Dustpillo. This Tool was planned to be given by [[Crull and Benjin]] in [[Sinner's Road]], but this reward was replaced in the final game with the [[Tacks]], which were in turn originally planned to be crafted by [[Forge Daughter]] according to some [[Cut Content (Silksong)/Text#Forge Daughter|unused text]]. The Saltpillo was confirmed to return in <i>[[Sea of Sorrow]]</i> in its November 2026 launch trailer, where it was seen in the HUD.<ref name="launch">[https://www.youtube.com/watch?v=7hj4g173FhM Hollow Knight: Silksong - Sea of Sorrow - Launch Trailer] on YouTube</ref>
+
+The leftover version in the files was fully functional. When used, the Dustpillo exploded into a cloud of dust, dealing damage over time, and works with both [[Pollip Pouch]] and [[Quick Sling]]. It also had interactions with the [[Barnak]]s and [[Groal the Great]], as both could eat the Dustpillo just as with the Pimpillo. It had the description "<i>Fabric pouch packed with unstable powder. Explodes on impact with enemies or when ignited by its fuse.</i>"
+
+{{Clear}}
+
+== Gallery ==
+{{Gallery
+|Image1=Screenshot SS Sea of Sorrow Dustpillo.png!<i>Sea of Sorrow</i> launch trailer
+}}
+
+{{Refs|hr=SS}}
+
+{{SS Nav Tools}}
+[[Category:Sea of Sorrow]]

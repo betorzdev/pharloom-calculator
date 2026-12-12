@@ -52,7 +52,7 @@ Fine Pins are dropped by defeated [[Choristor]]s and [[Reed]]s.
 }}
 {{Localisation
 |DEname = Edle Nadel
-|DEmeaning = Elegent Pin
+|DEmeaning = Precious Pin
 |ESname = Alfiler fino
 |ESmeaning = Fine Pin
 |FRname = Pique de qualité

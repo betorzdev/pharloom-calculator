@@ -18,7 +18,10 @@ The_Slab_Map_Clean.png|Unmarked
 [https://www.youtube.com/watch?v=qcinZylIRPo Atmos Blizzard High]<br>
 [https://www.youtube.com/watch?v=t2k1Ke0f9JQ Atmos Outside Wind Chasm]
 | main = [https://www.youtube.com/watch?v=yWt2xsEJBLM The Slab]
-| action = [https://www.youtube.com/watch?v=3VoHxtarCwA Boneforest Action]<br>[https://www.youtube.com/watch?v=swPmNk9_fw0 Generic Enemy Battle A]<br>[https://youtu.be/KC9x5rX1rSU?si=yMkXYF6uA8hdYJue Red Maiden]<br>[https://youtu.be/y5O2l_VQI-k?si=-ySU0KPAHesaPM9C Cut Through]
+| action = [https://www.youtube.com/watch?v=3VoHxtarCwA Boneforest Action]<br>
+[https://www.youtube.com/watch?v=swPmNk9_fw0 Generic Enemy Battle A]<br>
+[https://youtu.be/KC9x5rX1rSU Red Maiden]<br>
+[https://youtu.be/y5O2l_VQI-k Cut Through]
 }}
 
 {{Quote|
@@ -26,7 +29,7 @@ If this place was holy once, no evidence remains. Even as a prison, it has been 
 |[[Hornet (Silksong)|Hornet]]
 |Hr=Hornet}}
 
-<b>The Slab</b> is an [[Areas (Silksong)|area]] located in the cold north of [[Pharloom]]. It is a holy place of forgiveness where sinners and heretics of [[the Citadel]] come to repent.<ref>[[Old Penitent]]: <i>S... song, is it? You have brought song? You are of the Citadel, then? How... how many of you?<br>{{HTalk|I am alone, sir. You needn't fear, I am no servant of the Citadel. Are you a prisoner of theirs?}}<br>P... prisoner? I understand you not. There is no prison here.<br>This is a holy place of forgiveness. Please, speak with reverence.</i></ref> Or, to the common eye, it is a harsh prison where the Citadel sends those who commit any transgression, no matter how small.
+<b>The Slab</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Found beside the frigid [[Mount Fay]], it is a dilapidated and dark prison where heretics of [[the Citadel]] came to repent, populated by [[Slab Penitents|penitents]] and [[Slab Jailers|their jailers]].<ref>[[Old Penitent]]: <i>S... song, is it? You have brought song? You are of the Citadel, then? How... how many of you?<br>{{HTalk|I am alone, sir. You needn't fear, I am no servant of the Citadel. Are you a prisoner of theirs?}}<br>P... prisoner? I understand you not. There is no prison here.<br>This is a holy place of forgiveness. Please, speak with reverence.</i></ref>
 == Description ==
 [[File:Screenshot SS The Slab 14.png|thumb|200px|left|Cell bordering Mount Fay]]
 The Slab consists of a mix of indoor areas, separated by several locked doors that can be unlocked with one of three keys found within the area, and outdoor areas, where [[Hornet (Silksong)|Hornet]] can take frost damage like in [[Mount Fay]]. 

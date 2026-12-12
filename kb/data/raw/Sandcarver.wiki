@@ -14,7 +14,15 @@ Bursts forth at movement sensed close, and will consume any object or bug carele
 == Behaviour and Tactics ==
 Sandcarvers act as an environmental hazard, bursting out of loose sand pits when Hornet draws near and damaging her similarly to spikes or thorns, dealing {{Damage|1}} and resetting her location to the last solid ground she occupied. Other enemies can be defeated by knocking them into Sandcarver-infested sand.
 
-Sandcarvers can be defeated with tools such as [[Cogwork Wheel]], [[Pimpillo]], and [[Sawtooth Circlet]] to add them to the [[Hunter's Journal (Silksong)|Hunter's Journal]]; however, this does not negate the danger, since new Sandcarvers immediately spawn from the same area. {{CrestSlot|Skill|s}} <i>cannot</i> kill Sandcarvers.
+Sandcarvers can only be killed with [[Tools]]. [[Needle]] attacks and {{CrestSlot|Skill|s}} cannot kill them. Killing them adds their entry to the [[Hunter's Journal (Silksong)|Hunter's Journal]]; however, this does not negate the danger, since new Sandcarvers immediately spawn from the same area.
+
+The following Tools can be used to kill Sandcarvers.
+* [[Pimpillo]]
+* [[Conchcutter]]
+* [[Delver's Drill]]
+* [[Cogwork Wheel]]
+* [[Voltvessels]] (Bola form)
+* [[Sawtooth Circlet]]
 
 == Location ==
 Sandcarvers can be found in sand pits in the [[Blasted Steps]] and the [[Sands of Karak]].

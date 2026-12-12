@@ -61,7 +61,7 @@ Exhausted Pilgrim can be found at the [[Halfway Home]] in [[Greymoor]], if Horne
 }}
 {{Localisation
 |DEname = Erschöpfte Pilgerin
-|DEmeaning = Exhausted Pilgrim
+|DEmeaning = Exhausted Pilgrim (feminine)
 |ESname = Peregrina Exhausta
 |ESmeaning = Exhausted Pilgrim
 |FRname = Pèlerine Épuisée

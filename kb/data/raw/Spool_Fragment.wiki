@@ -26,9 +26,12 @@ Icon SS Spool Fragment Pickup.png|Pickup
 | Hr = SS
 }}
 
-<b>Spool Fragments</b> are [[Items (Silksong)|Items]] in <i>[[Hollow Knight: Silksong]]</i> that are used to increase [[Hornet (Silksong)|Hornet]]'s [[Silk]] capacity.
+<b>Spool Fragments</b> are [[Items (Silksong)#Upgrades|upgrade items]] in <i>[[Hollow Knight: Silksong]]</i>. They are one half of a silk spool that when combined increases [[Hornet (Silksong)|Hornet]]'s maximum [[Silk]] capacity.
 
 __TOC__
+
+== Background ==
+Spool Fragments are the broken halves of a Silk Spool, ancient artefacts left by the [[Weavers]] of [[Pharloom]], designed to collect and hold [[Silk]] within their shells.<ref>Spool Fragment description: <i>"One half of an artefact left behind by the Weavers, designed to collect and hold Silk."</i></ref><ref>Spool Fragment description: <i>"A completed spool will allow one to hold more Silk within their shell."</i></ref> They are described as glowing, pale artefacts that are cold to the touch,<ref name=sherma /><ref name=mooshka /> properties shared with [[Pale Ore]].<ref>Pale Ore description: <i>"Rare, pale metal that emanates an icy chill."</i></ref><ref>[[Mask Shard (Silksong)|Ancient Mask]] description: <i>"An ancient mask carved from cold, pale ore."</i></ref>
 
 == Use ==
 {{Main|Silk}}
@@ -166,7 +169,6 @@ The remaining twelve Spool Fragments can be obtained across Act 2, allowing for 
 
 == Trivia ==
 * Upon picking up a Spool Fragment, an animation is triggered that grants Hornet invincibility frames until the animation concludes.
-* Spool Fragments are described as glowing, pale artefacts that are cold to the touch.<ref name=sherma /><ref name=mooshka /> They share these properties with [[Pale Ore]].<ref>Pale Ore description: <i>"Rare, pale metal that emanates an icy chill."</i></ref><ref>[[Mask Shard (Silksong)|Ancient Mask]] description: <i>"An ancient mask carved from cold, pale ore."</i></ref>
 
 {{History
 |game = SS
@@ -205,7 +207,7 @@ The remaining twelve Spool Fragments can be obtained across Act 2, allowing for 
 {{Localisation
 |hr=false
 |DEname = Seidenspule
-|DEmeaning = Spool of Silk
+|DEmeaning = Silk Spool
 |ESname = Carrete de seda
 |ESmeaning = Spool of Silk
 |FRname = Bobine de soie

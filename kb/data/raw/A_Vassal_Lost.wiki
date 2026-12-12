@@ -24,14 +24,18 @@ The Wish can be accepted from Steel Seer Zi in the [[Blasted Steps]], who only a
 }}
 
 == Resting Sites ==
-To locate the vassal, Steel Seer Zi marks 3 of their "places of rest" for Hornet to visit. The first is picked randomly from the Shellwood, Bone Bottom, and Far Fields locations, which are accessible from Act 1; the second is picked randomly from the Putrified Ducts, High Halls, and Sands of Karak locations, which are only accessible from Act 2; and the third is picked randomly from all six available locations.<ref group=Source name=code>Set by <code>PlayerData.SetupExistingPlayerData()</code> on file creation.</ref>
+To locate the vassal, Steel Seer Zi marks three from a list of six locations as their "place of rest" for Hornet to visit. The first is picked randomly from the [[Bone Bottom]], [[Far Fields]] and [[Shellwood]] locations, which are accessible from [[Act 1]]; the second is picked randomly from the [[High Halls]], [[Sands of Karak]] and [[Putrified Ducts]] locations, which are only accessible from [[Act 2]]; the third is picked randomly from the remaining four locations.<ref group=Source name=code>Set by <code>PlayerData.SetupExistingPlayerData()</code> on file creation.</ref>
+
+If the second location chosen is not the [[Putrified Ducts]], it is possible to complete the Wish without the [[Faydown Cloak]] and only with the [[Clawline]].
+
+At each resting spot, Hornet comments on its state and the vassal's actions.
 
 {{Gallery
 | Image1 = Mapshot SS Resting Spot Shellwood.png!Possible location in Shellwood
 | Image2 = Mapshot SS Resting Spot Moss Grotto.png!Possible location in Bone Bottom
 | Image3 = Mapshot SS Resting Spot Far Fields.png!Possible location in the Far Fields
 | Image4 = Mapshot SS Resting Spot Putrified Ducts.png!Possible location in the Putrified Ducts
-| Image5 = Mapshot SS Resting Spot High Halls.png!Possible location in the High Halls
+| Image5 = Mapshot SS Grindle 05.png!Possible location in the High Halls
 | Image6 = Mapshot SS Resting Spot Sands of Karak.png!Possible location in Sands of Karak
 | Image7 = Screenshot SS Resting Spot Shellwood.png!Resting site in Shellwood
 | Image8 = Screenshot SS Resting Spot Moss Grotto.png!Resting site in Bone Bottom
@@ -40,9 +44,6 @@ To locate the vassal, Steel Seer Zi marks 3 of their "places of rest" for Hornet
 | Image11 = Screenshot SS Resting Spot High Halls.png!Resting site in the High Halls
 | Image12 = Screenshot SS Resting Spot Sands of Karak.png!Resting site in Sands of Karak
 }}
-
-At each resting spot, Hornet comments on its state and the vassal's actions.
-
 {{TabbedDialogue
 | Title1 = Resting Spots
 | Title1_Event1 = First location

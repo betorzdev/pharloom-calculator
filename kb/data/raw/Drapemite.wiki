@@ -9,7 +9,6 @@ Sprite SS Drapemite Hiding.png|Hidden
 |health = 25/{{BT|50}}
 |damage_modifiers = {{SS Spaced Damage Modifiers|1|0.8|0.8|0.7|0.7}}
 |numbers_required = 20
-|singnum = 1
 }}
 
 {{Quote
@@ -18,21 +17,17 @@ Sprite SS Drapemite Hiding.png|Hidden
 Pharloom's structures seem almost built for them. The endless corners and cracks, so perfect for mites to burrow and nest.
 }}
 
-<b>Drapemites</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are crawlers covered in cloth that nest in rags and sheets that litter the dilapidated [[Citadel]]. They are the younger, smaller form of [[Giant Drapemite]]s.
+<b>Drapemites</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. The smaller form of [[Giant Drapemite]]s, they are cloth-covered crawlers that burrow and nest in the corners and cracks of [[Pharloom]]'s structures.<ref>Drapemite [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Cloth-covered crawler with sharpened forelimbs. Lives and breeds in dark places. Pharloom's structures seem almost built for them. The endless corners and cracks, so perfect for mites to burrow and nest."</i></ref>
 
 == Behaviour and Tactics ==
-Most Drapemites are disguised as rags among piles of rags and sheets, emerging once Hornet gets near, as indicated by rustling and dust being kicked up. They will walk towards Hornet between attacks, turning around at edges. Once Hornet is in range, they will use one of two moves:
-* <b>Jumping Scratches:</b> Primes its gleaming claws and jumps at Hornet, swiping wildly for the jump's entire duration. If Hornet is caught by the attack at any point, she is comboed for {{Damage|1+1}}.
-* <b>Retreat:</b> Scuttles backwards a set distance, ''often'' used as a followup to Jumping Scratches. Make sure to wait before dashing to prevent easily avoided contact damage.
+Most Drapemites are found disguised among piles of rags and sheets, and emerge once [[Hornet (Silksong)|Hornet]] gets near, which is indicated by rustling and dust being kicked up. They walk towards Hornet between attacks, turning around at edges. Once Hornet is in range, they use one of two moves:
+* <b>Jumping Scratches</b>: Primes its gleaming claws and jumps at Hornet, swiping wildly for the jump's entire duration. If Hornet is caught by the attack at any point, she is comboed for {{Damage|1+1}}.
+* <b>Retreat</b>: Scuttles backwards a set distance. Often used as a follow-up to <b>Jumping Scratches</b>.
 
-Drapemites only deal {{Damage|1}} on contact.
-
-If Hornet is out of range and far enough away, Drapemites will briefly walk back and forth before resuming their camouflaged form at a random location nearby.
-
-Almost always encountered in tight passages, the most common option for escaping their flurry of scratches is to dash backwards. Immediately dashing back and attacking during the openings is often Hornet's only choice. Make sure to avoid getting cornered, and even use Silk Skills if necessary.
+If Hornet is out of range and far enough away, Drapemites briefly walk back and forth before resuming their camouflaged form at a random location nearby.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Drapemites have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Drapemites have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -45,7 +40,7 @@ Almost always encountered in tight passages, the most common option for escaping
 }}
 
 == Location ==
-Drapemites can be found only in and around [[the Citadel]], primarily among rags and sheets in crawlspaces and shafts of [[the Slab]], [[Grand Gate]], [[Underworks]], [[Choral Chambers]], [[Cogwork Core]], and [[High Halls]]. They are found in great numbers in the [[Whispering Vaults]], disguised as rags among the furniture.
+Drapemites can be found only in and around [[the Citadel]], primarily among rags and sheets in crawlspaces and shafts of [[the Slab]], the [[Grand Gate]], the [[Underworks]], the [[Choral Chambers]], the [[Cogwork Core]], and the [[High Halls]]. They are found in great numbers in the [[Whispering Vaults]].
 
 {{Gallery
 |Image1 = Mapshot SS Drapemite 07.png!Locations in the Slab
@@ -55,30 +50,30 @@ Drapemites can be found only in and around [[the Citadel]], primarily among rags
 |Image5 = Mapshot SS Drapemite 06.png!Locations in the Choral Chambers in Act 3
 |Image6 = Mapshot SS Drapemite 02.png!Location in the Cogwork Core
 |Image7 = Mapshot SS Drapemite 03.png!Locations in the Cogwork Core in Act 3
-|Image8 = Mapshot SS Drapemite 01.png!Locations in the Whispering Vaults<br>(Before Vaultborn are released)
-|Image9 = Mapshot SS Drapemite 10.png!Locations in the Whispering Vaults<br>(After Vaultborn are released)
-|Image10 = Mapshot SS Drapemite 04.png!Location in the High Halls (Inside the Rosary Bank)
+|Image8 = Mapshot SS Drapemite 01.png!Locations in the Whispering Vaults<br>(before Vaultborn are released)
+|Image9 = Mapshot SS Drapemite 10.png!Locations in the Whispering Vaults<br>(after Vaultborn are released)
+|Image10 = Mapshot SS Simple Key Use High Halls.png!Location in the High Halls (inside the Rosary Bank)
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
-|Image1 = Screenshot SS Drapemite 01.png!In The Slab
-|Image2 = Screenshot SS Drapemite 02.png!In Grand Gate
-|Image3 = Screenshot SS Drapemite 03.png!In Underworks
-|Image4 = Screenshot SS Drapemite 04.png!In Choral Chambers
-|Image5 = Screenshot SS Drapemite 05.png!In Cogwork Core
-|Image6 = Screenshot SS Drapemite 06.png!Inside the Rosary Bank in High Halls
+|Image1 = Screenshot SS Drapemite 01.png!In the Slab
+|Image2 = Screenshot SS Drapemite 02.png!In the Grand Gate
+|Image3 = Screenshot SS Drapemite 03.png!In the Underworks
+|Image4 = Screenshot SS Drapemite 04.png!In the Choral Chambers
+|Image5 = Screenshot SS Drapemite 05.png!In the Cogwork Core
+|Image6 = Screenshot SS Drapemite 06.png!Inside the Rosary Bank in the High Halls
 |Image7 = Screenshot SS Drapemite 07.png!Disguised
 |Image8 = Screenshot SS Drapemite 08.png!Emerging
-|Image9 = Screenshot SS Drapemite 09.png!Idle in Whispering Vaults
+|Image9 = Screenshot SS Drapemite 09.png!Idle in the Whispering Vaults
 |Image10 = Screenshot SS Drapemite 10.png!Jumping Scratches
 |Image11 = Screenshot SS Drapemite 11.png!Retreat
 |Image12 = Screenshot SS Drapemite 12.png!Going back into hiding
-|Image13 = Screenshot SS Drapemite 13.png!Reacting to Needolin
-|Image14 = Screenshot SS Drapemite 14.png!Disguised while being [[Black-Threaded]] in [[Act 3]]
-|Image15 = Screenshot SS Drapemite 15.png!Black-Threaded in Cogwork Core in Act 3
-|Image16 = Screenshot SS Drapemite 16.png!Corpses killed by traps in The Slab
-|Image17 = Screenshot SS Drapemite 17.png!Corpse in Choral Chambers in Act 3
+|Image13 = Screenshot SS Drapemite 13.png!Reacting to the Needolin
+|Image14 = Screenshot SS Drapemite 15.png!Black-threaded in the Cogwork Core in Act 3
+|Image15 = Screenshot SS Drapemite 14.png!Disguised while black-threaded
+|Image16 = Screenshot SS Drapemite 16.png!Corpses in the Slab
+|Image17 = Screenshot SS Drapemite 17.png!Corpse in the Choral Chambers in Act 3
 }}
 
 {{Localisation

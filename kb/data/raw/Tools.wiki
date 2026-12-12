@@ -98,6 +98,14 @@ Explodes on impact with enemies or when ignited by its fuse.</i>
 | align="center" | 4/5/6/7/8
 | align="center" | {{S|10}}
 |-
+! align="center" | [[File:Saltpillo.png|link=Saltpillo|72x72px]]<br>
+{{SS CP Icon Mini|Sea of Sorrow}} [[Saltpillo]]
+| <i>Fabric pouch containing Undersea salt and volatile powder.<br>
+Bursts on impact with  enemies and surfaces, releasing its corrosive contents.</i>
+| Obtained in the Scourer's Fort after completing an enemy gauntlet.
+| align="center" | 5/6/7/8/10
+| align="center" | {{S|8}}
+|-
 ! align="center" | [[File:Conchcutter.png|link=Conchcutter|72x72px]]<br>
 [[Conchcutter]]
 | <i>Spiral weapon fashioned from a hardened conchspire.<br>
@@ -210,6 +218,14 @@ Injecting the liquid allows one to gain health beyond their natural limits.</i>
 | <i>Tool designed to extract and store fluids.<br>
 To pierce its target, the Needle Phial must first be charged to full tension.</i>
 | Given to complete <i>[[Alchemist's Assistant]]</i> and <i>[[Advanced Alchemy]]</i> Wishes, after which it is unobtainable.
+| align="center" | Infinite
+| align="center" | N/A
+|-
+! align="center" | [[File:Linecaster.png|link=Linecaster|72x72px]]<br>
+{{SS CP Icon Mini|Sea of Sorrow}} [[Linecaster]]
+| <i>Rotary reel and lure, designed for the catching and collection of water-dwelling creatures.<br>
+Uses the wielder's Silk to cast.</i>
+| Given by [[Saltservant Scratch]] in [[Saltbreak Manor]] as apart of the <i>[[Reeler's Rite]]</i> Wish.
 | align="center" | Infinite
 | align="center" | N/A
 |}
@@ -354,6 +370,12 @@ Increases the range of needle attacks.</i>
 * [[Act 2]]: Reward for completing the <i>[[Broodfeast]]</i> Wish.
 * [[Act 3]]: Reward for completing  the <i>[[Runtfeast]]</i> Wish.
 |-
+! align="center" | [[File:Salt Satchel.png|link=Salt Satchel|72x72px]]<br>
+{{SS CP Icon Mini|Sea of Sorrow}} [[Salt Satchel]]
+| <i>Thick sack filled with Undersea salt, corrosive to the shells of bugs.<br>
+Enhances the strength of charged Needle Strikes.</i>
+| Reward for completing the [[Retrieve Squib Jigs]] [[Wish]].
+|-
 ! align="center" | [[File:Wispfire Lantern.png|link=Wispfire Lantern|72x72px]]<br>
 [[Wispfire Lantern]]
 | <i>Broken iron lantern containing smouldering wispfire.<br>
@@ -371,6 +393,12 @@ Decreases the cost of Silk Skills while health is full.</i>
 | <i>Emblem of the Order of the Pinstress, the old blademasters of Pharloom.<br>
 Reduces charge time of Needle Strike.</i>
 | Reward for completing <i>[[Fatal Resolve]]</i> Wish.
+|-
+! align="center" | [[File:Deep Pearl.png|link=Deep Pearl|72x72px]]<br>
+{{SS CP Icon Mini|Sea of Sorrow}} [[Deep Pearl]]
+| <i>Mystical pearl from the depths of the Undersea.<br>
+Shields the bearer against some damage and can be recharged by repeatedly hitting enemies.</i>
+| Reward for defeating [[Plasmidia]] in [[Drowned Depths]].
 |}
 
 {{Hr|small}}
@@ -470,10 +498,45 @@ Draws upon the wearer's own Silk to increase sprinting speed.</i>
 | <i>Symbol worn to identify oneself to fellow thieves.<br>
 Gain extra rosaries from defeated enemies, but lose some rosaries on taking damage.</i>
 | Purchased from [[Grindle]] for {{R|350}}.
+|-
+! align="center" | [[File:Trextant.png|link=Trextant|72x72px]]<br>
+{{SS CP Icon Mini|Sea of Sorrow}} [[Trextant]]
+| <i>Mechanical apparatus built by seafaring bugs, tuned to detect treasure of all kinds.<br>
+Signals softly when treasure is close.</i>
+| Purchased from [[Squill]] in [[Pharloom Bay]] for {{R|350}}.
 |}
 
 == Trivia ==
 * The early internal names for the three categories of Tools in the code are <code>attack</code> (<b>{{CrestSlot|Red|s}}</b>), <code>defend</code> (<b>{{CrestSlot|Blue|s}}</b>), and <code>explore</code> (<b>{{CrestSlot|Yellow|s}}</b>).
+
+{{Localisation
+|DEname = Werkzeug
+|DEmeaning = Tool
+|ESname = Herramienta
+|ESmeaning = Tool
+|FRname = Outil
+|FRmeaning = Tool
+|ITname = Strumento
+|ITmeaning = Tool
+|JAname = 道具
+|JAromanised = Dōgu
+|JAmeaning = Tool
+|KOname = 도구
+|KOromanised = Dogu
+|KOmeaning = Tool
+|PTname = Ferramenta
+|PTmeaning = Tool
+|RUname = Инструмент
+|RUromanised = Instrument
+|RUmeaning = Tool
+|TWname = 工具
+|TWromanised = Gōngjù
+|TWmeaning = same
+|ZHname = 工具
+|ZHromanised = Gōngjù
+|ZHmeaning = Tool
+|CODEname = TOOL
+}}
 
 {{Refs|hr=SS}}
 

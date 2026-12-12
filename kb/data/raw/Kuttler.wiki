@@ -1,0 +1,83 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox Enemy
+|image = B Kuttler
+|health = 50
+|hasdrop = true
+|sh1 = 4-6
+|sh2 = 5-8
+|damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1.25|1|1|1}}
+|numbers_required = 10
+}}
+
+{{Quote
+|Hr = Journal
+|Tentacled seabug that defends itself by spraying blinding ink. Hunts prey both above and beneath the water.<hr/>
+In a land less beset, these seabugs would no doubt be hunted for their ink as much as their meat.
+}}
+
+<b>Kuttlers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Behaviour and Tactics ==
+{{MissingInfo}}
+
+== [[Needolin]] Dialogue ==
+{{SS Needolin|columns = 2|
+* Wait and strike...
+* Watch the currents...
+* Swim far...
+* Dive deep...
+* Wait...
+* Strike where they are soft...
+}}
+
+== Location ==
+Kuttlers can be found in [[Pharloom Bay]], [[Reelers' Raft]], [[Sharpshoal Reef]], [[Twin Isles]], the [[Scourer's Fort]], [[Saltbreak Manor]], and on [[Gamorga]].
+
+{{Gallery
+|Image1 = Mapshot SS Kuttler 01.png!Location in Pharloom Bay
+|Image2 = Mapshot SS Kuttler 02.png!Location in Reelers' Raft
+|Image3 = Mapshot SS Kuttler 03.png!Location in Sharpshoal Reef
+|Image4 = Mapshot SS Kuttler 04.png!Location in Twin Isles
+|Image5 = Mapshot SS Kuttler 05.png!Location in the Scourer's Fort
+|Image6 = Mapshot SS Kuttler 06.png!Location in Saltbreak Manor
+|Image7 = Mapshot SS Kuttler 07.png!Location on Gamorga
+}}
+
+== Gallery ==
+{{MissingInfo}}
+
+{{Localisation
+|DEname = Tintak
+|DEmeaning = 
+|ESname = Tintón
+|ESmeaning = 
+|FRname = Karkarangue
+|FRmeaning = 
+|ITname = Sprutilo
+|ITmeaning = 
+|JAname = カトラー
+|JAromanised = 
+|JAmeaning = 
+|KOname = 징어벌레
+|KOromanised = 
+|KOmeaning = 
+|PTname = Cortenta
+|PTmeaning = 
+|RUname = Каттлер
+|RUromanised = 
+|RUmeaning = 
+|TWname = 庫特勒
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 库特勒
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = SQUID
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

@@ -54,7 +54,7 @@ Can be collected from the remains of [[Father of the Flame]]'s core after defeat
 }}
 {{Localisation
 |DEname = Irrwisch-Laterne
-|DEmeaning = Will o' the Wisp Lantern
+|DEmeaning = Will o' the Wisp Lantern<br><small><i>Irrwisch</i> is the German name of the [[Wisp]]s</small>
 |ESname = Farol de fuego fatuo
 |ESmeaning = Will o' the Wisp Lantern
 |FRname = Lanterne de flambrume

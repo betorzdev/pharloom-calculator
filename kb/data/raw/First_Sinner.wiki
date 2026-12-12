@@ -139,7 +139,9 @@ First Sinner can be found in the lower area of [[the Slab]] accessible after obt
 * First Sinner and [[Widow]] use the same battle theme and share the same voice.
 * First Sinner is not stunned by the [[Needolin]]; her dialogue appears without stopping combat to sing.
 * Several of the translations of First Sinner's name call her "Original Sinner", specifically using wording referencing the [https://en.wikipedia.org/wiki/Original_sin Christian theological term].
-*There is a [[Cut Content (Silksong)#Enemy Behaviours|cut]] sequence where, after defeating her, Hornet would bind the First Sinner similarly to Widow's ending sequence.
+* There is a [[Cut Content (Silksong)#Enemy Behaviours|cut]] sequence where, after defeating her, Hornet would bind the First Sinner similarly to Widow's ending sequence.
+* The needles First Sinner uses to fight also exist outside her memory, with 15 inside the cage proper, and 8 in the immediate surroundings of it.
+** The ones inside the cage dissapear alongside her husk after Rune Rage is bound.
 
 {{Localisation
 |DEname = Ursünderin

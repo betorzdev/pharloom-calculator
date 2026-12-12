@@ -21,9 +21,12 @@ When equipped, enemies drop extra [[Rosaries]] when defeated. These rosaries glo
 * Shell [[File:Shell Rosaries large.png|20x20px|link=Rosaries|Shell Rosaries]] beads are multiplied by 1.3 (+30%)
 * Pearl [[File:Pearl Rosaries large.png|20x20px|link=Rosaries|Pearl Rosaries]] beads are multiplied by 1.2 (+20%)
 
-However, when Hornet takes damage, she has a 30% chance of losing 3-5% of her held Rosaries, rounded up, capping out at 10-20 Rosaries depending on percentage. 
-* Multi-hit attacks still have a 30% chance total to drop Rosaries, but the amount changes to 6-10% with a cap of 15-30 Rosaries.
-* 1-3 Rosaries lost are dropped on the ground, giving Hornet the chance to get them back. The rest will break when dropped.
+However, when Hornet takes damage, she will lose either a random percentage of her held Rosaries (between 3% and 5%, rounded up), or a random number of Rosaries from 10 to 20, whichever of those numbers ends up being lower. 
+
+* Only the final hit of multi-hit attacks will make Hornet lose Rosaries.
+
+* If the hit deals 2 or more damage at once, the amounts change to 6-10% and 15-30 Rosaries, respectively.
+* Additionally, each hit has a 30% chance to cause Hornet to lose an extra 1-3 Rosaries which are dropped on the ground, giving Hornet the chance to get them back. The rest will always break.
 
 [[Snitchfly|Snitchflies]] do not attack Hornet when Thief's Mark is equipped, unless Hornet attacks them first. The Snitchflies in their [[Blasted Steps]] hideout will also no longer hide when Hornet enters there.
 

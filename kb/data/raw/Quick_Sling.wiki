@@ -15,7 +15,7 @@ The additional thrown Tool is not free; two Tool charges will be consumed. The p
 
 For example, if the maximum capacity of [[Straight Pin|Straight Pins]] is 24, the supply will be exhausted in 12 throws.
 
-Quick Sling does not affect [[Silkshot]], [[Delver's Drill]], [[Rosary Cannon]], [[Flintslate]], [[Snare Setter]], [[Flea Brew]], or [[Plasmium Phial]].{{MissingInfo}}.
+Quick Sling does not affect [[Silkshot]], [[Delver's Drill]], [[Rosary Cannon]], [[Flintslate]], [[Snare Setter]], [[Flea Brew]], or [[Plasmium Phial]]. It also does not increase the max amount of [[Cogflies]] active at a time.
 
 == How to Acquire ==
 Found in a hidden room above a breakable ceiling in [[Bilewater]].
@@ -27,7 +27,7 @@ Found in a hidden room above a breakable ceiling in [[Bilewater]].
 }}
 {{Localisation
 |DEname = Schnellschleuder
-|DEmeaning = Quick-Slinger
+|DEmeaning = Quick-Sling
 |ESname = Honda veloz
 |ESmeaning = Quick Sling
 |FRname = Jet-éclair

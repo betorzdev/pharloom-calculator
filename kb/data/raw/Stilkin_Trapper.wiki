@@ -61,13 +61,13 @@ Stilkin Trappers can initially be encountered in [[Groal the Great]]'s arena as 
 
 {{Localisation
 |DEname = Abgestandener-Fallenleger
-|DEmeaning = Stilkin Trapper
+|DEmeaning = Stilkin Trapper<br><small><i>Abgestandener</i> is from <i>abgestanden</i> (stale) and <i>-er</i> (agent suffix).</small>
 |ESname = Estacafín trampero
-|ESmeaning = Stilkin Trapper
+|ESmeaning = Stilkin Trapper<br><small><i>Estacafín</i> is from <i>estaca</i> (stake).</small>
 |FRname = Trappeur Forrénin
 |FRmeaning = Trapper Stilkin
 |ITname = Trapicchetto
-|ITmeaning = Portmanteau of <i>trappola</i> (trap) and ''picchetto'' (picketer).
+|ITmeaning = Portmanteau of <i>trappola</i> (trap) and <i>picchetto</i> (picketer).
 |JAname = スティルキンの罠師
 |JAromanised = Sutirukin no wanashi
 |JAmeaning = Stilkin Trap Master
@@ -75,10 +75,10 @@ Stilkin Trappers can initially be encountered in [[Groal the Great]]'s arena as 
 |KOromanised = Seutilkin deot sanyangkkun
 |KOmeaning = Stilkin Trap Hunter
 |PTname = Estaquino Ardiloso
-|PTmeaning = Cunning Stilkin
+|PTmeaning = Cunning Stilkin<br><small><i>Estaquino</i> is from <i>estaca</i> (stake).</small>
 |RUname = Кольник-ловец
 |RUromanised = Kol'nik-lovec
-|RUmeaning =  Stilkin Hunter or Stilkin Trapper
+|RUmeaning =  Stilkin Hunter or Stilkin Trapper<br><small>{{lang|ru|Кольник}} <i>kol'nik</i> is from {{lang|ru|кол <i>kol</i>}} (stake) and {{lang|ru|-ник}} <i>-nik</i> (agent suffix).</small>
 |TWname = 斯提金捕手
 |TWromanised = Sītíjīn bǔshǒu
 |TWmeaning = same

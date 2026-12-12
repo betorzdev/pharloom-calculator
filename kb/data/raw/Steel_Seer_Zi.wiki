@@ -112,13 +112,15 @@ Steel Seer Zi can be found at the far eastern edge of the [[Blasted Steps]]. A b
 * Zi is surrounded by a large rune which continuously pulsates inwards towards her. The rune's sprite is named <code>sentinel_rune</code> in the game files.
 ** Its design somewhat resembles the [[Farsight]] rune, suggesting that Zi may be using a similar power to track down her vassal and sense events occurring in the world.<ref>Steel Seer Zi: <i>"Zi has sensed their movement... She knows their places of rest. For pale It... Zi shall mark their chart."</i></ref><ref>Steel Seer Zi: <i>"The wish? No... pale It... Zi sensed clear your meeting... The rite... The vassal is tarnished."</i></ref>
 ** Internally, Steel Seer Zi's rune is called both "sonar" and "worldsense", supporting its similarity to Farsight.
+* Zi can be hit with the Needle, which makes her react but take no damage.
+** Her rune dissapears for the duration of this reaction.
 {{Gallery
 | Image1 = Steer Seer Zi Farsight.png ! Comparison
 }}
 
 {{Localisation
 |DEname = Stahlseherin Zi
-|DEmeaning = Steel Seer Zi
+|DEmeaning = Steel Seer Zi (feminine)
 |ESname = Vidente Acerina Zi
 |ESmeaning = Steel Seer Zi
 |FRname = Prophètesse d'Acier Zi

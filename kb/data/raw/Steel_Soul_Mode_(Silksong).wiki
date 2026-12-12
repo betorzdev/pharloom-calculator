@@ -1,5 +1,5 @@
 __NOTOC__
-{{Nav Games Header|Steel Soul Mode}}
+{{Nav Games Header}}
 {| align="center" style="text-align:center;padding:5px;"
 | [[File:Steel Soul Silksong.png|300px]]
 <i>No Reviving. Death is Permanent. The Ultimate Challenge.</i>
@@ -61,6 +61,8 @@ __NOTOC__
 * 2 [[Achievements (Silksong)#Challenges|achievements]]
 </div>
 </div>
+</div>
+</div>
 
 {{Hr|SS}}
 
@@ -78,8 +80,8 @@ __NOTOC__
 {{Achievement|game=silksong|Steel Heart}}
 
 {{Localisation
-|DEname = Modus Seele aus Stahl
-|DEmeaning = Mode Soul of Steel
+|DEname = Modus: Seele aus Stahl
+|DEmeaning = Mode: Soul of Steel
 |ESname = Modo Alma de acero
 |ESmeaning = Mode Soul of Steel
 |FRname = Mode Âme d'acier
@@ -100,11 +102,11 @@ __NOTOC__
 |RUmeaning = Mode Steel Soul
 |TWname = 鋼鐵之魂模式
 |TWromanised = Gāngtiě zhī hún móshì
-|TWmeaning = same
 |ZHname = 钢铁之魂模式
 |ZHromanised = Gāngtiě zhī hún móshì
 |ZHmeaning = Soul of Steel Mode
 |CODEname = PERMA</code><br><code>MODE_STEEL</code><br><code>STEEL_SOUL
+|CODEmeaning = <code>PERMA</code> refers to '''perma'''nent death.
 }}
 
 {{Hr|SS}}

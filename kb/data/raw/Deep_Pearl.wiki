@@ -1,0 +1,29 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Tool
+| type = Blue
+| effect = Shields [[Hornet (Silksong)|Hornet]]'s first Mask, recharges as you hit enemies.
+| location = [[Drowned Depths]]
+| description = Mystical pearl from the depths of the Undersea.<hr/>
+Shields the bearer against some damage and can be recharged by repeatedly hitting enemies.
+}}
+
+<b>Deep Pearl</b> is a {{CrestSlot|Blue|1}} in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. It grants a shield over [[Hornet (Silksong)|Hornet]]'s rightmost Mask, which recharges as she hits enemies.
+
+== Usefulness ==
+Protects Hornet from {{Damage|1}} worth of damage. Recharges after hitting enemies 7 times. The progress resets when Hornet takes damage.
+== How to Acquire ==
+Award for defeating [[Plasmidia]] in the [[Drowned Depths]].
+{{Gallery
+|Image1= Mapshot SS Plasmidia 01.png!Location in Drowned Depths
+}}
+{{Clear}}
+
+== Gallery ==
+{{Gallery
+}}
+
+{{Refs|hr=SS}}
+
+{{SS Nav Tools}}
+[[Category:Sea of Sorrow]]

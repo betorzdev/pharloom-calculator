@@ -3,7 +3,8 @@
 |page2=Rosary String
 |page3=Rosary Necklace
 |page4=Heavy Rosary Necklace
-|page5=Pale Rosary Necklace}}
+|page5=Pale Rosary Necklace
+|page6=Pearl Cluster|icon6={{SS CP Icon Mini|Sea of Sorrow}}}}
 
 {{SS Infobox Item
 | description = Worn string holding a meagre amount of rosaries. Can be broken and the loose rosaries used to trade.<hr>Contains 30 rosaries.
@@ -140,7 +141,7 @@ There are 19 Frayed Rosary Strings that can be obtained, found across [[Pharloom
 
 {{Localisation
 |DEname = Ausgefranste Rosenkranzschnur
-|DEmeaning = Frayed Rosary Bead String
+|DEmeaning = Frayed Rosary String
 |ESname = Ristra de rosarios desgastada
 |ESmeaning = Worn Rosary String
 |FRname = Chapelet usé

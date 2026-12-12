@@ -25,7 +25,7 @@ Flintstone Flyer Working.png|Working
 == Behaviour and Tactics ==
 Flintstone Flyers either fly in place or are at work, until [[Hornet (Silksong)|Hornet]] approaches or attacks, at which point they begin targeting her.<br>
 Being flying enemies, Flintstone Flyers try to maintain distance from Hornet, attempting to remain diagonally distanced from her at all times.<br>
-To attack, they throw a Flintstone at Hornet which travels in an arc and bounces off surfaces before fizzling out and becoming harmless.<br>
+To attack, they throw a Flintstone at Hornet which travels in an arc and bounces off surfaces before fizzling out and disappearing.<br>
 Their bell helmets make them completely immune to Needle Bounces, which only stun them momentarily instead of dealing damage.
 
 === Act 3 ===
@@ -74,7 +74,7 @@ Flintstone Flyers can be found exclusively in the [[Deep Docks]], including the 
 |JAname = ハッカバエ
 |JAromanised = Hakkabae
 |JAkatakana = foreign
-|JAmeaning = Combination of {{Lang|ja|発火 <i>hakka</i>}} (ignition) and {{Lang|ja|蝿 <i>hae</i>}} (fly)
+|JAmeaning = Ignition Fly<br><small>{{lang|ja|発火 <i>hakka</i>}} (ignition) + {{lang|ja|蝿 <i>hae</i>}} (fly)</small>
 |KOname = 부싯돌 비행자
 |KOromanised = Busitdol bihaengja
 |KOmeaning = Flintstone Flyer

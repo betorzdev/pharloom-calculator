@@ -36,3 +36,5 @@ If Hornet, an enemy, or a projectile touches a platform, it is destroyed tempora
 [[File:HJ_Tarmite.png|35x35px|link=Tarmite]] Tarmite x5
 | Appears during the lava escape sequence; will die to the rising lava.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

@@ -288,6 +288,7 @@
        masks, spools      whole ones gained (maxHealthBase − 5, silkMax − 9), as the game counts them
        hearts             Silk Hearts (silkRegenMax); needle, kit, pouch: the three upgrade ladders
        everbloom          the White Flower in Collectables
+       seafarerUp         the Seafarer Crest evolved (upgradedSeafarerCrest, Sea of Sorrow)
        purse              { item id: how many held } of js/collectibles.js's PURSE (the strings of
                           rosaries and the things that break into shell shards: Collectables Amount)
        silkeaters         the Silkeaters held (the "Silk Grub" in Collectables, Amount), up to
@@ -430,6 +431,8 @@
       needle: Math.min(4, whole(pd.nailUpgrades, 0)), kit: Math.min(4, whole(pd.ToolKitUpgrades, 0)),
       pouch: Math.min(4, whole(pd.ToolPouchUpgrades, 0)),
       everbloom: int(flower) > 0,
+      // The Seafarer Crest evolved (Seafarer_v2): its own point of the game's % (CountGameCompletion)
+      seafarerUp: pd.upgradedSeafarerCrest === true,
       purse: Object.fromEntries(CO.PURSE.map((p) => [p[0], Math.max(0, int((items.get(p[1]) || {}).Amount))])),
       silkeaters: Math.min(EATERS, Math.max(0, int((items.get('Silk Grub') || {}).Amount))),
       rosaries: Math.max(0, int(pd.geo)), shards: Math.max(0, int(pd.ShellShards)),
@@ -645,7 +648,7 @@
     };
   }
   const EMPTY = Object.freeze({ tools: [], gaveBack: [], crests: [], skills: [], arts: [], journal: {}, masks: 0, spools: 0, hearts: 0,
-    needle: 0, kit: 0, pouch: 0, everbloom: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', area: '', build: {},
+    needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', area: '', build: {},
     quests: [], taken: [], carried: {}, bellshrines: [], bells: [], lastJudge: false, phantom: false, caravan: 0, caravanFlags: [], caravanRead: false, doubleJump: false, laceTower: false,
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
     visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], comingRead: false,

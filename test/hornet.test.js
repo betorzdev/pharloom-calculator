@@ -107,6 +107,11 @@ test('on the Map she is where the game wakes her, her feet on the ground under i
   for (const [s, marks] of Object.entries(P.respawns)) {
     const m = marks['Death Respawn Marker'];
     if (!m || !R.roomOf(s) || !onMap(s, m[0], m[1])) continue;
+    // Bay_02's (Sea of Sorrow, 1.1.33339) has no Terrain under it: she stands at the marker itself.
+    if (s === 'bay_02' && m[2] === null) {
+      assert.ok(near(R.restPoint({ bench: s, rested: false, marker: 'Death Respawn Marker' }, M.PINS), onMap(s, m[0], m[1])), `${s}: not at its marker`);
+      continue;
+    }
     stood++;
     assert.ok(m[2] !== null && m[2] <= m[1] && m[2] >= m[1] - 5, `${s}: the ground ${m[2]} under its marker ${m[1]}`);
     assert.ok(near(R.restPoint({ bench: s, rested: false, marker: 'Death Respawn Marker' }, M.PINS), onMap(s, m[0], m[2])), `${s}: not on its ground`);

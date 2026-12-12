@@ -90,10 +90,12 @@ Gramophone
 |Image1 = Screenshot SS Bellhome 05.png!The bellhome while it is still under construction
 |Image2 = Screenshot SS Bellhome 01.png!Initial appearance of the bellhome
 |Image3 = Screenshot SS Bellhome 02.png!The bellhome being painted with bell lacquer
-|Image4 = Screenshot SS Bellhome 03.png!The bellhome with all upgrades
-|Image5 = Screenshot SS Bellhome 04.png!Initial appearance of the bellhome's interior
-|Image6 = Screenshot SS Bellhart 09.png!The bellhome's interior with all upgrades
-|Image7 = Screenshot SS Hornet 18.png! Hornet sleeping in her bed
+|Image4 = Screenshot SS Bellhome 03.png!The bellhome with all upgrades prior to {{SS CP Icon Mini|Sea of Sorrow}} <i>[[Sea of Sorrow]]</i>
+|Image5 = Screenshot SS Bellhome 06.png!The bellhome with all upgrades
+|Image6 = Screenshot SS Bellhome 04.png!Initial appearance of the bellhome's interior
+|Image7 = Screenshot SS Bellhart 09.png!The bellhome's interior with all upgrades prior to {{SS CP Icon Mini|Sea of Sorrow}} <i>[[Sea of Sorrow]]</i>
+|Image8 = Screenshot SS Bellhome 07.png!The bellhome's interior with all upgrades
+|Image9 = Screenshot SS Hornet 18.png! Hornet sleeping in her bed
 }}
 
 == Achievements ==

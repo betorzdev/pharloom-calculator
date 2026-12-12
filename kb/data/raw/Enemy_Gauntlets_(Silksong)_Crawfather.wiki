@@ -40,3 +40,5 @@
 [[File:HJ_Crawfather.png|35x35px|link=Crawfather]] Crawfather, top centre
 | The Crawfather himself can spawn other Jurors during his battle.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

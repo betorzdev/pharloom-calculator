@@ -72,6 +72,8 @@ Hornet can use the same amount of [[Silk]] to 'heal' more Masks by Craft Binding
 | Tool3 = Shell Satchel
 | Tool3Steel = True
 | Tool3Desc = With 4 [[Tool Pouch]] upgrades, Hornet can hold 7 Plasmium Phials, which is enough to become plasmified by destroying and killing the Winged Lifeseeds of only 1 [[Plasmium Cocoon]]. This makes it possible to become plasmified without using the Architect Crest in Act 2.
+| Tool4 = Spider Strings
+| Tool4Desc = While plasmified, the enhanced Needolin can be used to stun enemies for long enough to let a Mask regenerate.
 }}
 
 

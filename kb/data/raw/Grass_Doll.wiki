@@ -10,7 +10,7 @@
 | Hr = SS
 }}
 
-<b>Grass Doll</b> is a [[Items (Silksong)#Deliverables|deliverable item]] in <i>[[Hollow Knight: Silksong]]</i>. It is a doll belonging to [[Gilly]] that was stolen from her.
+<b>Grass Doll</b> is a [[Items (Silksong)#Deliverables|deliverable item]] in <i>[[Hollow Knight: Silksong]]</i>. It is a toy heirloom belonging to [[Gilly]] that was stolen from her by [[Gurr the Outcast]].<ref>{{cite|manualss|: <i>"Heirloom fashioned in the shape of a simple bug."</i>}}</ref>
 
 == Use ==
 Grass Doll can be turned in at [[Bellhart]] to complete the <i>[[The Hidden Hunter]]</i> [[wish]], which grants a [[Mask Shard (Silksong)|Mask Shard]].

@@ -100,6 +100,12 @@ After unlocking the first Ventrica Station and speaking to [[Shakra]], a set of 
 {{Main|Beastling Call}}
 The Beastling Call is a [[Needolin]] [[Abilities (Silksong)|ability]] gained from the Bell Beast after defeating [[Bell Eater]]. It allows Hornet to quickly warp to her most recently used Bellway station.
 
+== Ferry (Boatbug) ==
+All Islands in the [[Undersea]] can be accessed via [[Boatbug]] for a fee.
+
+== Seaswimmer ==
+All Islands in the [[Undersea]] and the [[Drowned Depths]] can be accessed via the [[Seaswimmer]].
+
 == Achievements ==
 {{Achievement|game=silksong|Liberated}}
 {{Achievement|game=silksong|Connected}}
@@ -107,6 +113,7 @@ The Beastling Call is a [[Needolin]] [[Abilities (Silksong)|ability]] gained fro
 {{Achievement|game=silksong|Bonded}}
 
 == Gallery ==
+
 === Bellways ===
 {{Gallery
 | Image1 = Screenshot SS Bell Beast 05.jpeg!Bell Beast
@@ -143,6 +150,8 @@ The Beastling Call is a [[Needolin]] [[Abilities (Silksong)|ability]] gained fro
 * While [[Mount Fay]] lacks a Bellway, the western building with the [[Bench (Silksong)|bench]] is internally referred to as one.
 * There are many [[Cut Content (Silksong)/Graphics|unused graphics]] still in the game related to both Bellways and Ventrica, including unused map segments.
 * If the First Shrine Ventrica is not locked at the start of Act 3, it becomes blocked off, but can be opened again from the inside by destroying the rubble. However, the Terminus Ventrica is permanently disconnected from the rest of [[the Cradle]].
+* The animation for departing from the Terminus Ventrica station differs from every other station, showing the tube dropping downwards rather than being sucked upwards. 
+* The Terminus Ventrica station has six pods, which is the same as the number of other stations.
 
 {{Gallery
 |Image1= Screenshot SS Fast Travel 10.png!Blocked First Shrine Ventrica from the inside
@@ -167,3 +176,4 @@ The Beastling Call is a [[Needolin]] [[Abilities (Silksong)|ability]] gained fro
 [[pt:Viagem Rápida (Silksong)]]
 
 [[Category:Exploration (Silksong)]]
+[[Category:WIP]]

@@ -38,7 +38,7 @@ All Roach Guts will be removed from the inventory at the start of Act 3, as [[Cr
 
 {{Localisation
 |DEname = Schabenkaldaunen
-|DEmeaning = Cockroach Guts
+|DEmeaning = Cockroach Guts<br><small><i>Kaldaunen</i> specifically refers to guts used in the kitchen.</small>
 |ESname = Vísceras de cucaracha
 |ESmeaning = Cockroach's Entrails
 |FRname = Entrailles de férochard

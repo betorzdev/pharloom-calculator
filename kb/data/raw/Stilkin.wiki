@@ -60,7 +60,7 @@ Stilkin can be found throughout [[Bilewater]]. They can also be encountered in [
 
 {{Localisation
 |DEname = Abgestandener
-|DEmeaning =
+|DEmeaning = From <i>abgestanden</i> (stale) and <i>-er</i> (agent suffix).<br><small><i>Abgestanden</i> is the perfect participle form of <i>abstehen</i> (to stand around or to stick out).</small>
 |ESname = Estacafín
 |ESmeaning = From <i>estaca</i> (stake).
 |FRname = Forrénin
@@ -75,10 +75,10 @@ Stilkin can be found throughout [[Bilewater]]. They can also be encountered in [
 |KOromanised = Seutilkin
 |KOmeaning = Stilkin
 |PTname = Estaquino
-|PTmeaning = From <i>estaca</i> (stake)
+|PTmeaning = From <i>estaca</i> (stake).
 |RUname = Кольник
 |RUromanised = Kol'nik
-|RUmeaning = From {{lang|ru|кол <i>kol</i>}} (stake).
+|RUmeaning = From {{lang|ru|кол <i>kol</i>}} (stake) and {{lang|ru|-ник}} <i>-nik</i> (agent suffix).
 |ZHname = 斯提金猎手
 |ZHromanised = Sītíjīn lièshǒu
 |ZHmeaning = Stilkin Hunter

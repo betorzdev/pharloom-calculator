@@ -34,7 +34,7 @@ The [[Silkspeed Anklets]] are extremely valuable for speed, though care must be 
 
 == Possible routes ==
 ===Exhaust Organ route===
-This route goes through [[Greymoor]], [[Sinner's Road]] and the [[Exhaust Organ]] to arrive at the [[Grand Bellway]] in the [[Choral Chambers]]. From there it continues through the area to end up at Loyal Mergwin.
+This route goes through [[Greymoor]], [[Sinner's Road]] and the [[Exhaust Organ]] to arrive at the [[Grand Bellway]] in the [[Choral Chambers]]. From there it continues through the area to end up at Loyal Mergwin. This route requires [[Phantom]] to be defeated beforehand. 
 {{Gallery
 |Image1 = Mapshot SS Courier's Rasher 01.png!Exhaust Organ route
 }}

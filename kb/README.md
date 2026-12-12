@@ -55,8 +55,11 @@ npm run refresh                          # about an hour; --python=<file> for an
 The order, and why:
 
 1. `text`, `wiki`, `completionist`: the network sources (`--offline` skips them).
-2. `wiki-data`: `js/data.js`, `enemies.js`, `journal.js`, `collectibles.js` first, since the
-   extractors read them (Crests' slots, the Journal's keys, the enemies' health, the save names).
+2. `items`, then `wiki-data`: `tools/extract-tools.py` lists the game's own Tools and Crests
+   (`kb/data/game/tools.json`: save names, name keys, colours, which count for the %), which the
+   generators fall back on when the wiki or the completionist trails a patch (Sea of Sorrow's five
+   Tools, 12-Dec-2026). Then `js/data.js`, `enemies.js`, `journal.js`, `collectibles.js`, since
+   the extractors read them (Crests' slots, the Journal's keys, the enemies' health, the save names).
 3. `wanted`, then `scenes`: `tools/spots-wanted.js` lists the objects the save checks name, which
    `tools/extract-pickups.py` places; then `extract-gating.py` and `extract-entrances.py`, which
    must be of the same patch (each writes `patch`; `tools/gating.js` and `tools/map-point.js`

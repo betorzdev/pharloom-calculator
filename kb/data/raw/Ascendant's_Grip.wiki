@@ -32,7 +32,7 @@ Sold by [[Jubilana]] in [[Songclave]] for {{R|350}}.
 
 {{Localisation
 |DEname = Aufsteigergriff
-|DEmeaning = Climber Grip
+|DEmeaning = Ascendant's Grip
 |ESname = Agarre del ascendente
 |ESmeaning = Ascendant's Grip
 |FRname = Griffe du grimpeur

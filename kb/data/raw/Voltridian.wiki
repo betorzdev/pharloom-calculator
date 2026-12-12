@@ -52,25 +52,27 @@ A Materium entry for Voltridian can be acquired in [[Voltnest]] in [[Sands of Ka
 |ESname = Voltridiana
 |ESmeaning = Voltridian
 |FRname = Voltridique
-|FRmeaning = 
+|FRmeaning = Voltric<br><small>The <i>-ique</i> resembles other geological terms, such as <i>magmatique</i> (igneous/magmatic) or <i>ferrique</i> (ferric)</small>
 |ITname = Voltridiana
 |ITmeaning = Voltridian
-|JAname= 電塊石
-|JAromanised= 
-|JAmeaning = 
+|JAname = 電塊石
+|JAromanised = Denkai seki
+|JAmeaning = Electric Lump Stone
 |KOname = 벼락의 돌
-|KOromanised = 
-|KOmeaning = 
+|KOromanised = Byeorag-ui dol
+|KOmeaning = Lightning Stone
 |PTname =  Voltridiana
 |PTmeaning = Voltridian
 |RUname = Вольтридиан
-|RUromanised = 
-|RUmeaning = 
+|RUromanised = Vol'tridian
+|RUmeaning = Voltridian
+|TWname = 電核石
+|TWromanised = Diàn hé shí
+|TWmeaning = same
 |ZHname = 电核石
 |ZHromanised = Diàn hé shí
 |ZHmeaning = Electric Core Stone
 |CODEname = VOLTSTONE
-|CODEmeaning = 
 }}
 
 {{Refs|hr=SS}}

@@ -21,8 +21,7 @@ Sands of Karak Map Ruin Clean.png|Unmarked
 |Crusted heights above those howling steps. Signs suggest great warriors once ruled this winding place, though the sand has eroded much of their mark.
 |[[Shakra]]}}
 
-<b>Sands of Karak</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Found at the farthest western edge of [[Pharloom]], it is a desert composed of coral and constant sandstorms.
-
+<b>Sands of Karak</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Found within the western edge of [[Pharloom]], it is a sparse desert comprised of coral and constant sandstorms and the ancient settlement to the bygone [[Order of Karak]]. 
 == Description ==
 [[File:Screenshot SS Sands of Karak 12.png|thumb|200px|left|Coral above Sandcarvers]]
 Sands of Karak consists largely of long, horizontal platforming areas navigated by striking crust tree pearls that spawn short-lived crust trees – linked platforms that can either be flat platforms, hanging walls or crust spike balls – which [[Hornet (Silksong)|Hornet]] must jump and [[Needle#Needle-bouncing|Needle-bounce]] on before they disappear. {{MissingInfo}}

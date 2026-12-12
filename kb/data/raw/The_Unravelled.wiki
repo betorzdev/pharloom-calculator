@@ -76,8 +76,10 @@ The Unravelled's massive golden Conductor's mantle makes it immune to damage fro
 <hr />
 
 {{Stagger
-| The Unravelled drops directly into the ground, allowing for one hit at most before it disappears.
-| N/A – The Unravelled's stagger is based on its HP, and it staggers between all phase transitions.
+| The Unravelled's stagger is based on its HP, and it staggers between all phase transitions.
+
+The Unravelled drops directly into the ground, allowing for one hit at most before it disappears.
+| —
 | game = SS
 }}
 
@@ -134,7 +136,7 @@ The Unravelled can be found in a locked room in the southwest of the [[Whiteward
 
 {{Localisation
 |DEname = Der Aufgelöste
-|DEmeaning = The Dissolved
+|DEmeaning = The Unravelled (masculine singular)
 |ESname = Los Desentrañados
 |ESmeaning = The Unravelled
 |FRname = L'exfilé

@@ -46,3 +46,5 @@
 [[File:HJ_Cogwork Hauler.png|35x35px|link=Cogwork Hauler]] Cogwork Hauler, top right
 |Top left Cogwork Hauler descends shortly after.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

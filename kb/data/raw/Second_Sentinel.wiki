@@ -155,6 +155,20 @@ To defend... To p-p-protect.
 
 {{Gallery
 | Title = Gallery
+| Image1 = Screenshot SS Cogwork Core 08.png!In Cogwork Core, before activation
+| Image2 = Screenshot SS Silk Fly 01.png!In High Halls, at the end of <i>[[Final Audience]]</i>
+| Image3 = Screenshot SS Second Sentinel 01.png!Resting in Choral Chambers in Act 3, in the room northwest of the Whiteward entrance
+| Image4 = Screenshot SS Second Sentinel 02.png!Resting in Choral Chambers in Act 3, in the room west of the Bellway station
+| Image5 = Screenshot SS Second Sentinel 03.png!Resting in High Halls in Act 3
+| Image6 = Screenshot SS Second Sentinel 15.png!Singing
+| Image7 = Screenshot SS Second Sentinel 13.png!Fighting enemies
+| Image8 = Screenshot_SS_Grand_Reed_10.png!Fighting a Grand Reed
+| Image9 = Screenshot SS Second Sentinel 14.png!Idle after defeating enemies
+| Image10 = Silksong Early 012.png!Pre-release screenshot
+}}
+
+=== Battle ===
+{{Gallery
 | Image1 = Screenshot SS Second Sentinel 04.png!Gilded Combo
 | Image2 = Screenshot SS Second Sentinel 05.png!Aerial Lunge
 | Image3 = Screenshot SS Second Sentinel 06.png!Gilded Whirl
@@ -164,17 +178,7 @@ To defend... To p-p-protect.
 | Image7 = Screenshot SS Second Sentinel 10.png!Riposte
 | Image8 = Screenshot SS Second Sentinel 12.png!Scissor Strike
 | Image9 = Screenshot SS Second Sentinel 11.png!Stagger
-| Image10 = Screenshot SS Second Sentinel 15.png!Singing
-| Image11 = Screenshot SS Cogwork Core 08.png!In [[Cogwork Core]], before activation
-| Image12 = Screenshot SS Silk Fly 01.png!In [[High Halls]], at the end of <i>[[Final Audience]]</i>
-| Image13 = Screenshot SS Second Sentinel 01.png!Resting in [[Choral Chambers]] in Act 3, in the room northwest of the [[Whiteward]] entrance
-| Image14 = Screenshot SS Second Sentinel 02.png!Resting in [[Choral Chambers]] in Act 3, in the room west of the [[Bellway]] station
-| Image15 = Screenshot SS Second Sentinel 03.png!Resting in [[High Halls]] in Act 3
-| Image16 = Screenshot SS Second Sentinel 13.png!Fighting haunted Choirbugs
-| Image17 = Screenshot SS Second Sentinel 14.png!Idle after defeating haunted bugs
-| Image18 = Silksong Early 012.png!Pre-release screenshot
 }}
-
 == Trivia ==
 * Upon first entering Second Sentinel's arena in the High Halls, it is surrounded by four [[Silk Flies]] which float away when Hornet approaches.<ref>[[:File:Screenshot SS Silk Fly 01.png|Screenshot]] of Sentinels and Silk Flies.</ref> Silk Flies presumably power the various automatons across the Citadel.
 ** These four Silk Flies around Second Sentinel in particular may be the original Silk Flies that inhabited the other deactivated Sentinel shells scattered around the room, as there happen to be exactly four empty Sentinel shells.

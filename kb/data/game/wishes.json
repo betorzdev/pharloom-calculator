@@ -64,6 +64,22 @@
    -388.655,
    75.455
   ],
+  "bay_01_main": [
+   -370.752,
+   67.737
+  ],
+  "bay_fort": [
+   -360.139,
+   70.996
+  ],
+  "bay_island": [
+   -359.076,
+   65.07
+  ],
+  "bay_island_tavern": [
+   -361.24,
+   67.377
+  ],
   "bellshrine_coral": [
    -403.136,
    69.141
@@ -124,6 +140,10 @@
    -390.256,
    52.749
   ],
+  "galleon": [
+   -357.255,
+   68.541
+  ],
   "greymoor_02": [
    -379.599,
    61.497
@@ -132,13 +152,17 @@
    -386.715,
    61.814
   ],
+  "hang": [
+   -392.813,
+   75.307
+  ],
   "hang_01": [
    -398.026,
    74.753
   ],
-  "hang_06b": [
-   -392.813,
-   75.307
+  "kelp_forest": [
+   -359.548,
+   64.65
   ],
   "library_08": [
    -383.835,
@@ -254,6 +278,22 @@
     8.36
    ]
   ],
+  "Bay Crest Pt3": [
+   [
+    "bay_fort_08",
+    "End Scene",
+    0.0,
+    0.0
+   ]
+  ],
+  "Bay Linecaster": [
+   [
+    "bay_mansion_interior",
+    "Bay Mansion Attendant",
+    361.08,
+    42.62
+   ]
+  ],
   "Bellbeast Rescue": [
    [
     "belltown_basement",
@@ -342,6 +382,30 @@
     "Seamstress",
     27.63,
     8.37
+   ]
+  ],
+  "Courier Bay Access Pre": [
+   [
+    "belltown",
+    "Couriers Quest Giver",
+    44.74,
+    21.34
+   ]
+  ],
+  "Courier Bay Access Pt2": [
+   [
+    "belltown",
+    "Couriers Quest Giver",
+    44.74,
+    21.34
+   ]
+  ],
+  "Courier Delivery Bay": [
+   [
+    "bay_01",
+    "Hermit Man",
+    113.18,
+    10.63
    ]
   ],
   "Courier Delivery Bonebottom": [
@@ -493,6 +557,14 @@
     5.29
    ]
   ],
+  "Giant Gull Hunt": [
+   [
+    "bay_island_tavern_interior",
+    "Tavern Bartender NPC",
+    29.64,
+    8.21
+   ]
+  ],
   "Grand Gate Bellshrines": [
    [
     "coral_10",
@@ -579,6 +651,14 @@
     "Mr Mushroom NPC",
     57.46,
     18.31
+   ]
+  ],
+  "Obtain Lightning Shield": [
+   [
+    "bay_raft",
+    "Complete Inspect Region",
+    367.87,
+    9.14
    ]
   ],
   "Pinstress Battle": [
@@ -822,6 +902,66 @@
     19.25
    ]
   ],
+  "Bay Gull Egg": [
+   [
+    "bay_02",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Egg",
+    "Collectable Item Pickup Egg",
+    16.02,
+    135.99
+   ],
+   [
+    "bay_02",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Egg (1)",
+    "Collectable Item Pickup Egg (1)",
+    108.45,
+    63.55
+   ],
+   [
+    "bay_02",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Egg (2)",
+    "Collectable Item Pickup Egg (2)",
+    127.92,
+    131.68
+   ],
+   [
+    "bay_02",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Egg (3)",
+    "Collectable Item Pickup Egg (3)",
+    172.91,
+    172.74
+   ],
+   [
+    "bay_02",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Egg (4)",
+    "Collectable Item Pickup Egg (4)",
+    75.62,
+    9.24
+   ],
+   [
+    "bay_02",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Egg (5)",
+    "Collectable Item Pickup Egg (5)",
+    168.34,
+    173.3
+   ]
+  ],
+  "Bay Wayfinder Stone": [
+   [
+    "bay_cave_11",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Return",
+    "Collectable Item Pickup Return",
+    170.37,
+    51.79
+   ]
+  ],
   "Beastfly Remains": [
    [
     "bone_east_08_boss_beastfly",
@@ -872,6 +1012,50 @@
     6.26
    ]
   ],
+  "Fishing Hook": [
+   [
+    "bay_06",
+    "CollectableItemPickup",
+    "Collectable Item Pickup",
+    "Collectable Item Pickup",
+    40.56,
+    78.21
+   ],
+   [
+    "bay_island_clam",
+    "CollectableItemPickup",
+    "Collectable Item Pickup",
+    "Collectable Item Pickup",
+    430.1,
+    6.79
+   ],
+   [
+    "bay_island_test",
+    "CollectableItemPickup",
+    "Collectable Item Pickup Fishing Hook",
+    "Collectable Item Pickup Fishing Hook",
+    301.42,
+    9.41
+   ],
+   [
+    "bay_island_twins",
+    "CollectableItemPickup",
+    "Collectable Item Pickup",
+    "Collectable Item Pickup",
+    193.15,
+    47.95
+   ]
+  ],
+  "Giant Gull Remains": [
+   [
+    "bay_island_pillars",
+    "CollectableItemPickup",
+    "Collectable Item Pickup",
+    "Collectable Item Pickup",
+    110.42,
+    175.09
+   ]
+  ],
   "Mossberry Stew": [
    [
     "mosstown_02c",
@@ -893,6 +1077,22 @@
    ]
   ],
   "Plasmium": [
+   [
+    "bay_island_basement",
+    "LifebloodPustule",
+    "PUSTULE",
+    null,
+    280.93,
+    129.22
+   ],
+   [
+    "bay_island_basement",
+    "LifebloodPustule",
+    "PUSTULE",
+    null,
+    289.3,
+    154.72
+   ],
    [
     "crawl_03",
     "LifebloodPustule",
@@ -1543,11 +1743,15 @@
  },
  "names": {
   "Ant Trapper Item": "INV_NAME_ANT_TRAPPER_ITEM",
+  "Bay Gull Egg": "INV_NAME_GULLEGG",
+  "Bay Wayfinder Stone": "INV_NAME_BAY_WAYSTONE",
   "Beastfly Remains": "INV_NAME_BEASTFLY_REMAINS",
   "Broodmother Remains": "INV_NAME_BROODMOTHER_REMAINS",
   "Coral Ingredient": "INV_NAME_GOURMAND_CORAL_INGREDIENT",
   "Courier Supplies Gourmand": "COURIER_SUPPLIES_MEAT_NAME",
   "Extractor Machine Pins": "ITEM_EXTRACTOR_PINS_NAME",
+  "Fishing Hook": "INV_NAME_LURE",
+  "Giant Gull Remains": "INV_NAME_GIANT_GULL_REMAINS",
   "Mossberry Stew": "INV_NAME_GOURMAND_MOSSBERRY_STEW",
   "Pickled Roach Egg": "INV_NAME_PICKLEDEGG",
   "Plasmium": "INV_NAME_BLUE_GOOP",
@@ -1570,12 +1774,78 @@
     8.36
    ]
   ],
+  "Bay Final Treasure": [
+   [
+    "bay_fort_12",
+    "Bay Smeebug",
+    47.3,
+    54.82
+   ],
+   [
+    "bay_fort_12",
+    "Bay Smeebug (Working)",
+    52.71,
+    54.82
+   ]
+  ],
+  "Bay Final Treasure 2": [
+   [
+    "bay_fort_12",
+    "Bay Smeebug",
+    47.3,
+    54.82
+   ],
+   [
+    "bay_fort_12",
+    "Bay Smeebug (Working)",
+    52.71,
+    54.82
+   ]
+  ],
+  "Bay Linecaster": [
+   [
+    "bay_mansion_interior",
+    "Bay Mansion Attendant",
+    361.08,
+    42.62
+   ]
+  ],
   "Brolly Get": [
    [
     "bone_east_umbrella",
     "Seamstress",
     27.63,
     8.37
+   ]
+  ],
+  "Courier Bay Access": [
+   [
+    "belltown",
+    "Couriers Quest Giver",
+    44.74,
+    21.34
+   ]
+  ],
+  "Courier Bay Access Pre": [
+   [
+    "belltown",
+    "Couriers Quest Giver",
+    44.74,
+    21.34
+   ]
+  ],
+  "Courier Bay Access Pt2": [
+   [
+    "bay_house",
+    "door_wakeOnGround",
+    20.29,
+    7.04
+   ],
+   [
+    "shadow_23",
+    "Progress Courier Bay Quest",
+    25.7,
+    15.9
    ]
   ],
   "Crow Feathers": [
@@ -1646,6 +1916,14 @@
     "Mr Mushroom Tablet",
     238.39,
     84.8
+   ]
+  ],
+  "Obtain Lightning Shield": [
+   [
+    "bay_island_tavern",
+    "Tavern Lookout NPC",
+    284.52,
+    73.42
    ]
   ],
   "Pinstress Battle": [
@@ -2506,6 +2784,93 @@
    ],
    "type": "Grand Hunt"
   },
+  "Bay Crest": {
+   "counts": [],
+   "main": true,
+   "targets": []
+  },
+  "Bay Crest Pt2": {
+   "counts": [],
+   "main": true,
+   "targets": []
+  },
+  "Bay Crest Pt3": {
+   "counts": [],
+   "main": true,
+   "targets": []
+  },
+  "Bay Donation 1": {
+   "counts": [
+    360
+   ],
+   "emblem": "qi_donate",
+   "main": false,
+   "targets": [
+    "Rosary Quest Target"
+   ],
+   "type": "Donate"
+  },
+  "Bay Donation 2": {
+   "counts": [
+    580
+   ],
+   "emblem": "qi_donate",
+   "main": false,
+   "targets": [
+    "Rosary Quest Target"
+   ],
+   "type": "Donate"
+  },
+  "Bay Final Treasure": {
+   "counts": [
+    1
+   ],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [
+    "Bay Wayfinder Stone"
+   ],
+   "type": "Wayfarer"
+  },
+  "Bay Final Treasure 2": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
+  "Bay Final Treasure Final": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
+  "Bay Final Treasure Pre": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
+  "Bay Gull Eggs": {
+   "counts": [
+    6
+   ],
+   "emblem": "qi_gather",
+   "main": false,
+   "targets": [
+    "Bay Gull Egg"
+   ],
+   "type": "Gather"
+  },
+  "Bay Linecaster": {
+   "counts": [],
+   "emblem": null,
+   "main": false,
+   "targets": [],
+   "type": "Catch"
+  },
   "Beastfly Hunt": {
    "counts": [
     1
@@ -2663,6 +3028,38 @@
    "counts": [],
    "main": true,
    "targets": []
+  },
+  "Courier Bay Access": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
+  "Courier Bay Access Pre": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
+  "Courier Bay Access Pt2": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
+  "Courier Delivery Bay": {
+   "counts": [
+    5
+   ],
+   "emblem": "qi_courier",
+   "main": false,
+   "targets": [
+    "Courier Supplies"
+   ],
+   "type": "Courier"
   },
   "Courier Delivery Bonebottom": {
    "counts": [
@@ -2854,6 +3251,24 @@
    "targets": [],
    "type": "Wayfarer"
   },
+  "Giant Gull Hunt": {
+   "counts": [
+    1
+   ],
+   "emblem": "qi_hunt_grand",
+   "main": false,
+   "targets": [
+    "Giant Gull Remains"
+   ],
+   "type": "Grand Hunt"
+  },
+  "Giant Gull Hunt Pre": {
+   "counts": [],
+   "emblem": "qi_hunt_grand",
+   "main": false,
+   "targets": [],
+   "type": "Grand Hunt"
+  },
   "Grand Gate Bellshrines": {
    "counts": [],
    "main": true,
@@ -2940,6 +3355,13 @@
    "targets": [],
    "type": "Herald"
   },
+  "Obtain Lightning Shield": {
+   "counts": [],
+   "emblem": "qi_wayfarer",
+   "main": false,
+   "targets": [],
+   "type": "Wayfarer"
+  },
   "Pilgrim Rags": {
    "counts": [
     12
@@ -2964,6 +3386,17 @@
    "main": false,
    "targets": [],
    "type": "Wayfarer"
+  },
+  "Retrieve Fishing Hooks": {
+   "counts": [
+    4
+   ],
+   "emblem": "qi_gather",
+   "main": false,
+   "targets": [
+    "Fishing Hook"
+   ],
+   "type": "Gather"
   },
   "Roach Killing": {
    "counts": [

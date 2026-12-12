@@ -30,7 +30,7 @@ Being flying enemies, they attempt to keep their distance from Hornet by being d
 * <b>Evade:</b> Does a short aerial dash diagonally up and away from Hornet. Often used if Hornet closes in on them after they miss an attack.
 
 === Strategy === 
-Roachfeeders only attack downwards, leaving them vulnerable to attacks from above. They can also be lured into spiky walls or knocked into spike balls.
+Roachfeeders only attack downwards, leaving them vulnerable to attacks from above. They can also be lured into spikey walls or knocked into spike balls.
 
 === Act 3 ===
 [[Black-threaded]] Roachfeeders have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].

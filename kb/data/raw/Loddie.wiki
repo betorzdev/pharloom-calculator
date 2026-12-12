@@ -159,7 +159,7 @@ Spread your wings!
 Loddie can be found in the prison in [[the Marrow]], in the same area where [[Grindle]] used to be locked in. The prison is on the right side and near the bottom of a long vertical area to the east of the Marrow.
 
 {{Gallery
-| Image1 = Mapshot SS Marrow Prison.png
+| Image1 = Mapshot SS Marrow Prison.png!Location in the Marrow
 }}
 
 {{Gallery

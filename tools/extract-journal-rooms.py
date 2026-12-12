@@ -46,7 +46,7 @@ the BattleScene above it when it only comes in an arena's waves.
 It also prints, not writes, the health each record's enemies have in the game (HealthManager.hp,
 on the same object) against js/enemies.js's, the wiki's: a check, since the site's numbers are the
 wiki's (CLAUDE.md). """
-import json, os, pickle, re, struct, sys
+import json, os, pickle, re, struct, subprocess, sys
 from collections import defaultdict, Counter
 import UnityPy
 
@@ -82,12 +82,19 @@ RUNTIME = {
     'NAME_TORMENTED_TROBBIO': ('spawn', 'Tormented Trobbio', None),        # Library_13, its prefab
     'NAME_WISP_PYRE_EFFIGY': ('record', 'Wisp Pyre Effigy', None),         # Father of the Flame, Belltown_08
     'NAME_ZAP_CORE_ENEMY': ('record', 'Zap Core Enemy', None),             # Voltvyrm, Coral_29
+    # Sea of Sorrow's (1.1.33339, read on 12-Dec-2026)
+    'NAME_PIRATE_BOSS': ('record', 'Award Boss Journal Entry', None),     # Captain Blueblood, Bay_Treasure_Island
+    'NAME_BLUEBLOOD_ANGEL': ('spawn', 'Blue Angel', None),                 # Plasmidia, Bay_Cave_10, its prefab
     'NAME_LAST_JUDGE': ('spawn', 'Last Judge', None),                      # its corpse, Coral_Judge_Arena
     # Hazards and hidden ones: the object that makes them.
     'NAME_MAGGOTS': ('record', 'Surface Water Region.*', None),            # Muckmaggots: the waters where on
     'NAME_SAND_CENTIPEDE': ('record', 'Sand Centipede Attacker', None),    # Sandcarver: each pit's attacker
     'NAME_SWAMP_MUCKMAN': ('record', 'Swamp Muckman.*', None),             # Stilkin: each burrow
     'NAME_CENTIPEDE_TRAP': ('record', 'Centipede Trap', None),             # Garpid, Border Caves
+    'NAME_SALTSPORE': ('record', 'Bay_Saltspore.*', None),                 # Saltspore: each spore cluster, Pharloom Bay
+    # Flinnskipper is a reelbug: caught with the Linecaster on the open sea (the catching game) and
+    # by the Hermit by the shore in Bay_01 (Sea of Sorrow, 1.1.33339)
+    'NAME_FLYING_REELBUG': ('record', 'Catching Game Control|Hermit Man', None),
     # Void Mass: each core (Black_Thread_Core, _Citadel), 47 in 45 scenes, all of them Act 3's: each
     # carries a DeactivateIfPlayerdataFalse on blackThreadWorld, and all but one (Bone_East_26's)
     # sit under a Black Thread World object off by default, which a TestGameObjectActivator turns
@@ -208,6 +215,16 @@ def main(game, cache):
             print(f'{key} is placed now: RUNTIME can lose it', file=sys.stderr)
         elif key not in how:
             sys.exit(f'extract-journal-rooms: nothing names {key} any more: RUNTIME needs reading again')
+    # Only the site's Journal's entries (js/journal.js): Sea of Sorrow's are read (RUNTIME keeps them
+    # checked) and written once the site's Journal has them (design/00-study.md §9).
+    book = set(json.loads(subprocess.run(['node', '-e', "require('./js/journal.js'); console.log(JSON.stringify(SS.journal.BOOK.map((e) => e.key)))"],
+                                         cwd=ROOT, capture_output=True, text=True, check=True).stdout))
+    later = sorted(k for k in rooms if k not in book)
+    if later:
+        print(f'{len(later)} entries not in js/journal.js, left out: {" ".join(later)}', file=sys.stderr)
+    rooms = {k: v for k, v in rooms.items() if k in book}
+    how = {k: v for k, v in how.items() if k in book}
+    cls = {k: v for k, v in cls.items() if k in book}
     ROOMS = {k: sorted(([proper.get(s, s), n] for s, n in v.items()), key=lambda x: (-x[1], x[0])) for k, v in sorted(rooms.items())}
     HOW = {k: how[k] for k in sorted(how) if how[k] != 'placed'}
     # When each entry is in each room (journalWhen): its enemies there by the world they're in (0

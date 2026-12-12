@@ -44,7 +44,7 @@ Silk Soar is one of the last Abilities Hornet acquires, only being obtainable in
 == Trivia ==
 * The Abyss and subsequent escape sequence back up to [[Deep Docks]] contain several broken or unusable [[Weavers|Weaver]] lifts similar to the one in [[Weavenest Atla]]. These indicate where Silk Soar can be used to go up.
 
-* It is possible to travel all the way from the bottom of [[Moss Grotto]] up to the top of the [[Blasted Steps]] using a single Silk Soar.
+* It is possible to travel all the way from the bottom of [[Moss Grotto]] up to the top of the [[Blasted Steps]] using a single Silk Soar. This is the longest possible Silk Soar that can be achieved in game, excluding the Silk Soar at the end of the [[Lost Lace]] fight.
 
 {{Gallery
 |Image1= Screenshot SS Silk Soar 04.png!Broken lift at the bottom of the Abyss

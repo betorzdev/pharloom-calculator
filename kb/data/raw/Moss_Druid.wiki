@@ -155,7 +155,7 @@ Moss Druid can be found in a cave in the northeast of [[Mosshome]] in [[Bone Bot
 }}
 
 == Trivia ==
-* Jumping into Moss Druid's cauldron will deal {{Damage|1}} to Hornet after a few seconds, and she will respawn beside it.
+* Jumping into Moss Druid's cauldron will deal {{Damage|1}} to Hornet after roughly three seconds, and she will respawn beside it. This takes about half a second longer when [[Druid's Eye]] or [[Druid's Eyes]] are equipped.
 * Before the release of <i>Hollow Knight: Silksong</i>, the bell on their staff noted to be of some significance.<ref name=edge>[https://pocketmags.com/edge-magazine/february-2021 Edge Magazine February 2021 edition], p. 61.</ref>
 
 {{Localisation

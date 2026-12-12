@@ -32,3 +32,5 @@
 [[File:HJ_Skull Brute.png|35x35px|link=Skull Brute]] [[Skull Brute]], right<br />
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

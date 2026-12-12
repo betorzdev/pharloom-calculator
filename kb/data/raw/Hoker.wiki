@@ -61,7 +61,7 @@ The Hoker below the [[Far_Fields#Skull_Cave|Skull Cave]] starts to spawn only af
 
 {{Localisation
 |DEname = Hieker
-|DEmeaning = —
+|DEmeaning = From <i>Piekser</i> (small sting, small stinger)
 |ESname = Pinchoso
 |ESmeaning = Spikey
 |FRname = Hokeur

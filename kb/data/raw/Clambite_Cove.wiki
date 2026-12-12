@@ -1,0 +1,20 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Area
+|dlc = sea of sorrow
+|image1 = 
+|connection = TBD
+|ambience = TBD
+|main = TBD
+}}
+
+<b>Clambite Cove</b> is a sub-region of the [[Undersea]], added in the <i>[[Sea of Sorrow]]</i> content pack.
+
+It can only be accessed via [[Boatbug]] or the [[Seaswimmer]].
+
+== Gallery ==
+{{MissingInfo}}
+
+{{Refs|hr=SS}}
+{{SS Nav Areas}}
+[[Category:Sea of Sorrow]]

@@ -139,7 +139,7 @@ Ha! I'm not surprised! It's always the way, aye? Your ancient kind, vying for do
 == Location ==
 Mask Maker is found in the northwest part of [[Mount Fay]], accessible after acquiring the [[Faydown Cloak]].
 {{Gallery
-| Image1 = Mapshot SS Mask Maker 01.png
+| Image1 = Mapshot SS Mask Maker 01.png!Location in Mount Fay
 }}
 
 {{Gallery

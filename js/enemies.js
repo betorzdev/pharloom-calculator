@@ -2671,7 +2671,7 @@
           name: { es: 'Grabbing Leap', en: 'Grabbing Leap' },
           where: { es: 'Fase 1', en: 'Phase 1' },
         },
-        { name: { es: 'Buzz Away', en: 'Buzz Away' }, where: { es: 'Fase 1', en: 'Phase 1' } },
+        { name: { es: 'Buzz Off', en: 'Buzz Off' }, where: { es: 'Fase 1', en: 'Phase 1' } },
         { name: { es: 'Wild Slam', en: 'Wild Slam' }, where: { es: 'Fase 2', en: 'Phase 2' } },
       ],
       staggers: [15],
@@ -2939,7 +2939,7 @@
     'karak-gor': {
       attacks: [
         { name: { es: 'Running Charge', en: 'Running Charge' } },
-        { name: { es: 'Jump', en: 'Jump' } },
+        { name: { es: 'Coral Jump', en: 'Coral Jump' } },
         { name: { es: 'Stomping Summon', en: 'Stomping Summon' } },
       ],
       staggers: [],

@@ -1,10 +1,11 @@
 {{SS Infobox NPC
 |area = [[Songclave]]
 |role = Pilgrim
-|affiliation = Pilgrims<br>
+|affiliation = Pilgrims
 |singnum = 3
 |va = Beau Fitzgerald<ref>Beau Fitzgerald is credited in Scared Pilgrim's audio files.</ref>
 }}
+
 {{Quote
 |Hr=SS
 |The Citadel chose us, granted us a little more living. For what purpose though, who could say?
@@ -14,9 +15,9 @@
 <b>Scared Pilgrim</b> is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>. They are one of the few hardy pilgrims to have reached [[the Citadel]], found resting in [[Songclave]].
 
 == In-game Events ==
-Scared Pilgrim can be found in Songclave during [[Act 2]]. They lament the state of the rest of the Citadel, but are grateful for the sanctuary that [[Bellshrine|First Shrine]] provides.
+Scared Pilgrim can be found in Songclave during [[Act 2]]. They lament the state of the rest of the Citadel, but are grateful for the sanctuary that [[First Shrine]] provides.
 
-Once their dialogue has been exhausted, they have a 25% chance of being gone the next time Hornet reenters Songclave after resting elsewhere. If they leave, they remain absent for the rest of the game.
+Once their dialogue is exhausted, they have a 25% chance of being gone the next time Hornet reenters Songclave after resting elsewhere. If they leave, they remain absent for the rest of the game.
 
 {{TabbedDialogue
 |Title1 = General
@@ -37,21 +38,21 @@ Are we the chosen?<br>
 }}
 
 == Location ==
-Scared Pilgrim can be found near the [[Bench (Silksong)|Bench]] in Songclave in Act 2.
+Scared Pilgrim can be found near the [[Bench (Silksong)|bench]] in Songclave in [[Act 2]].
 {{Gallery
-|Image1 = Mapshot SS Scared Pilgrim.png!Location in Songclave
+|Image1 = Mapshot SS Sherma 07.png!Location in Songclave
 }}
 
 == Gallery ==
 {{Gallery
-|Image1 = Screenshot SS Scared Pilgrim 01.png!Scared Pilgrim resting
-|Image2 = Screenshot SS Scared Pilgrim 02.png!Scared Pilgrim alert
-|Image3 = Screenshot SS Scared Pilgrim 03.png!Scared Pilgrim singing
+|Image1 = Screenshot SS Scared Pilgrim 01.png!Idle
+|Image2 = Screenshot SS Scared Pilgrim 02.png!Alert
+|Image3 = Screenshot SS Scared Pilgrim 03.png!Singing
 }}
 
 {{Localisation
 |DEname = Verängstigte Pilgerin
-|DEmeaning = Scared Pilgrim
+|DEmeaning = Scared Pilgrim (feminine)
 |ESname = Peregrina Temerosa
 |ESmeaning = Scared Pilgrim
 |FRname = Pèlerine Apeurée

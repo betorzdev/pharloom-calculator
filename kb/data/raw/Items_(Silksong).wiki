@@ -105,6 +105,10 @@ Contains 220 rosaries.
 | <i>Heavy necklace laden with pearl rosaries. Can be broken and the rosaries used to trade.
 Contains 340 rosaries.
 |-
+! [[File:Pearl Cluster.png|link=Pearl Cluster|72x72px]]
+{{SS CP Icon Mini|Sea of Sorrow}} [[Pearl Cluster]]
+| <i>Crusted pearl mound from the mouth of an ancient clam. Can be broken into individual rosaries used to trade.
+|-
 ! [[File:Shard Bundle.png|link=Shard Bundle|72x72px]]
 [[Shard Bundle]]
 | <i>Small bundle of shell shards tied together with string. Can be broken to use the shards for crafting.

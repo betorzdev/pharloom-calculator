@@ -133,7 +133,7 @@ __NOTOC__
 
 == [[Sinner's Road]] ==
 
-{{:Enemy Gauntlets (Silksong)/Sinner's Road 1}}
+{{:Enemy Gauntlets (Silksong)/Sinner's Road}}
 
 {{:Enemy Gauntlets (Silksong)/Lugoli}}
 {{Hr|SS}}
@@ -175,7 +175,7 @@ __NOTOC__
 
 == [[Whiteward]] ==
 
-{{:Enemy Gauntlets (Silksong)/Whiteward 1}}
+{{:Enemy Gauntlets (Silksong)/Whiteward}}
 
 {{:Enemy Gauntlets (Silksong)/Unravelled}}
 

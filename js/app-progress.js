@@ -212,7 +212,9 @@
       upgrades: [...pieces('crafting-kit'), ...pieces('tool-pouch')].sort(byAct),
       arts: named(D.ARTS, CP.ARTS, CO.WHERE.arts, 'arts').sort(byAct),
       skills: named(D.SKILLS, CP.SKILLS, CO.WHERE.skills, 'skills').sort(byAct),
-      crests: named(D.CRESTS, CP.CRESTS, CO.WHERE.crests, 'crests').sort(byAct),
+      // The Crests and the Seafarer's evolution, its own point of the game's % (design/03-redesign.md, step 1g, 1 A).
+      crests: [...named(D.CRESTS, CP.CRESTS, CO.WHERE.crests, 'crests'), { name: t('crestEvolved', { crest: pick(D.CRESTS.find((x) => x.id === 'seafarer').name), n: num(2) }),
+        got: !!g && !!g.seafarerUp, ...where(CO.WHERE.crests, 'seafarer'), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort(byAct),
       masks: pieces('mask-shard').sort(byAct),
       needle: pieces('needle', (k) => pick(D.NEEDLES[k + 1].name)),
       hearts: pieces('silk-heart').sort(byAct),
@@ -555,18 +557,16 @@
     };
   }
 
-  /* How the 100% splits (design/75-progress-100-variants.html, 1 A): one line of a hundred, a
-     stretch per category as wide as it's worth and lit as far as it's done, in a thin filigree
-     frame with a diamond at each end; a hairline notch where each category ends, and a taller
-     one with its diamonds where the Tools' half (the first category) ends. Its legend names each
-     category with what it's worth. Self-contained (here and .pg-split in css/app.css): Albert
+  /* How the % splits (design/75-progress-100-variants.html, 1 A): one line of the game's whole
+     (107 with Sea of Sorrow), a stretch per category as wide as it's worth and lit as far as it's
+     done, in a thin filigree frame with a diamond at each end; a hairline notch where each
+     category ends. The taller notch where the Tools' half ended went with Sea of Sorrow: 56 of
+     107 is no half (design/03-redesign.md, step 1g, 1 A). Its legend names each category with what it's worth. Self-contained (here and .pg-split in css/app.css): Albert
      asked for more designs of it, so it may be swapped. */
   function splitBar(cats) {
     const label = cats.map((x) => `${x.name} ${num(x.got)}/${num(x.max)}`).join(', ');
-    const total = cats.reduce((a, x) => a + x.max, 0);
     return `<div class="pg-split-box"><div class="pg-split" role="img" aria-label="${esc(label)}"><div class="pg-split-track">${cats.map((x) =>
-        `<span class="pg-split-seg" style="flex:${x.max}" title="${esc(`${x.name}: ${num(x.got)}/${num(x.max)}`)}"><i style="width:${(100 * x.got / x.max).toFixed(1)}%"></i></span>`).join('')}
-        <span class="pg-split-half" style="left:${(100 * cats[0].max / total).toFixed(1)}%"></span></div></div>
+        `<span class="pg-split-seg" style="flex:${x.max}" title="${esc(`${x.name}: ${num(x.got)}/${num(x.max)}`)}"><i style="width:${(100 * x.got / x.max).toFixed(1)}%"></i></span>`).join('')}</div></div>
         <ul class="pg-legend">${cats.map((x) => `<li>${esc(x.name)} <b>${num(x.max)}</b></li>`).join('')}</ul></div>`;
   }
 
@@ -1071,7 +1071,7 @@
      Act asks, or what's left of the 100%. Without a save, what the tab is. */
   function actsTop(own, next, c, sum) {
     const act = own ? own.act : 0;
-    const full = !!(own && c && c.total >= 100);
+    const full = !!(own && c && c.total >= c.max);
     let line;
     if (!own) line = marking ? `<strong>${esc(t('pgHereFreeK'))}</strong> ${esc(t('pgHereFree'))}` : esc(t('pgHereNone'));
     else if (next && stepAt(next) >= 0) {
@@ -1081,8 +1081,8 @@
       const k = next.end ? 'pgHereEnd' : 'pgHereNext';
       line = `<strong>${esc(t('pgHereAct', { n: num(act) }))}</strong> ${esc(t(sum && sum.of > 1 ? k + (left === 1 ? '1' : '') : next.end ? 'pgHereEndStep' : 'pgHereStep',
         { m: num(next.act), of: num(next.steps.length), i: num(at + 1), n: num(left) }))}`;
-    } else if (full) line = `<strong>${esc(t('pgHereFull'))}</strong>`;
-    else line = `<strong>${esc(t('pgHereAct', { n: num(act) }))}</strong> ${esc(t('pgHere100', { pct: num(Math.max(0, 100 - c.total)) + App.pctSpace() }))}`;
+    } else if (full) line = `<strong>${esc(t('pgHereFull', { max: num(c.max) + App.pctSpace() }))}</strong>`;
+    else line = `<strong>${esc(t('pgHereAct', { n: num(act) }))}</strong> ${esc(t('pgHere100', { pct: num(Math.max(0, c.max - c.total)) + App.pctSpace(), max: num(c.max) + App.pctSpace() }))}`;
     const f = !own ? 0 : act <= 1 ? 0 : act === 2 ? 50 : 100;
     const acts = [1, 2, 3].map((n) => {
       const cls = !own ? '' : n < act || (full && n === 3) ? 'is-done' : n === act ? 'is-cur' : '';
@@ -1404,7 +1404,7 @@
     const theirs = own ? Math.round((App.gameMeta() || {}).completion || 0) : null;
     // The figure alone (Albert: no label, no «it matches»); a line only when the game's figure differs.
     // In a ring that fills with it, as the Journal's Memento (design/20-progress-total-variants.html, A).
-    const total = c ? `<div class="pg-total"><div class="pg-ring" style="--p:${Math.min(100, c.total)}"><p class="pg-total-n"><b>${num(c.total)}</b><span class="u">${esc(App.pctSpace().trim() || '%')}</span></p>
+    const total = c ? `<div class="pg-total"><div class="pg-ring" style="--p:${(100 * Math.min(c.max, c.total) / c.max).toFixed(2)}"><p class="pg-total-n"><b>${num(c.total)}</b><span class="u">${esc(App.pctSpace().trim() || '%')}</span></p>
         <p class="pg-ring-k">${esc(t('pgCompletion'))}</p></div>
         ${own && theirs != null && theirs !== c.total ? `<p class="hm-check is-off">${esc(t('homeDiffers', { pct: num(theirs) + App.pctSpace() }))}</p>` : ''}</div>` : '';
     // Before Act 3, the road to the next Act; in it, the road to its end (js/acts.js end()).
@@ -1458,11 +1458,11 @@
         <span class="pg-tab-art" aria-hidden="true">${art}</span><span class="pg-tab-l">${esc(label)}</span>${sub ? `<span class="pg-tab-s">${sub}</span>` : ''}</button>`;
     const tabs = `<div class="pg-tabs" role="tablist" aria-label="${esc(t('navProgress'))}">
         ${card('act', `<img src="${actCard.art}" alt="" loading="lazy">`, actCard.label, actCard.sub)}
-        ${card('100', `<span class="pg-ring" style="--p:${c ? Math.min(100, c.total) : 0}"><span class="pg-total-n"><b>${num(c ? c.total : 100)}</b><span class="u">%</span></span></span>`,
-          t('pg100'), x(esc(c ? t('pgToGo', { pct: num(Math.max(0, 100 - c.total)) + App.pctSpace() }) : t('pgInCats', { n: num(CP.CATEGORIES.length) }))))}
+        ${card('100', `<span class="pg-ring" style="--p:${c ? (100 * Math.min(c.max, c.total) / c.max).toFixed(2) : 0}"><span class="pg-total-n"><b>${num(c ? c.total : CP.MAX)}</b><span class="u">%</span></span></span>`,
+          t('pg100', { max: num(CP.MAX) + App.pctSpace() }), x(esc(c ? t('pgToGo', { pct: num(Math.max(0, c.max - c.total)) + App.pctSpace() }) : t('pgInCats', { n: num(CP.CATEGORIES.length) }))))}
         ${card('tasks', `<img src="${BOARD}" alt="" loading="lazy">`, t('pgTasks'), g ? `<b>${num(taskList.got)}</b>/${num(taskList.max)}` : num(taskList.max))}
       </div>`;
-    // How the 100% splits: one line of a hundred, in its categories (splitBar).
+    // How the % splits: one line of the game's whole, in its categories (splitBar).
     const cats = CP.CATEGORIES.map((k, i) => ({ name: t('cat_' + k.id), max: k.max, got: c ? Math.min(k.max, c.categories[i].got) : 0 }));
     // Without a save (design/40, 5 A): what importing one shows, on every tab.
     const invite = own ? '' : `<div class="banner is-hint pg-invite"><span class="banner-tag lbl">${esc(t('pgInviteTag'))}</span><span class="banner-text">${esc(t('pgInvite'))}</span>
@@ -1566,6 +1566,7 @@
         if (pair) m.tools = pair.some((x) => m.tools.includes(x)) ? m.tools.filter((x) => !pair.includes(x)) : [...m.tools, id];
         else if (kind === 'piece') m.pieces = flip(m.pieces, Number(id));
         else if (kind === 'everbloom') m.everbloom = !m.everbloom;
+        else if (kind === 'seafarer-up') m.seafarerUp = !m.seafarerUp;
         else m[kind] = flip(m[kind], id);
       });
     },

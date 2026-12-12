@@ -1,0 +1,26 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Item
+| effects = Unlocks a rusty iron lock with a wide keyhole
+| source = [[Sharpshoal Reef]]
+| description = 
+| type = [[Items (Silksong)#Keys|Key]]
+}}
+
+The <b>Brig Key</b> is an [[Items (Silksong)#Keys|item]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in [[Sea of Sorrow]].
+
+== Use ==
+Used to open the locked door in the bottom half of [[Scourer's Fort]], revealing captured [[Boatbug]] inside.
+
+== How to Acquire ==
+After defeating [[Captain Blueblood]] at the [[Hatchery Rock]], return to [[Sharpshoal Reef]] at the far end of which it will be held by a dead bug. Approaching it will trigger a gauntlet, after which [[Hornet]] can take the key.
+
+{{Localisation
+}}
+
+{{Refs|hr=SS}}
+
+{{SS Nav Items}}
+
+[[Category: Items (Silksong)]]
+[[Category: Sea of Sorrow]]

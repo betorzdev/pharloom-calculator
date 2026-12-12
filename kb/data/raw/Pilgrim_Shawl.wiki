@@ -89,7 +89,7 @@ All Pilgrim Shawls are removed from the inventory at the start of Act 3, as Bone
 
 {{Localisation
 |DEname = Pilgerschal
-|DEmeaning = Worn Shawl
+|DEmeaning = Pilgrim Shawl
 |ESname = Mantón de peregrino
 |ESmeaning = Pilgrim Shawl
 |FRname = Châle de pèlerin

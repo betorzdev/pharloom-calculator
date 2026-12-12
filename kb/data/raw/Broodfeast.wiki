@@ -65,7 +65,7 @@ Upon bringing all 60 organs to [[Huntress]], she rewards Hornet with the [[Longc
 {{Clear}}
 
 == Trivia ==
-* Despite not dying or appearing seriously wounded, defeating [[Garmond & Zaza]] with the appropriate damage will also drop the respective Organ if the Wish is active.
+* Despite not dying immediately after battle, defeating [[Lost Garmond]] or [[Pinstress]] with the appropriate damage will also drop the respective Organ if the Wish is active.
 
 {{Localisation
 |DEname = Brutmahl

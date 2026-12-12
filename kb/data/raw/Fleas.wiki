@@ -237,7 +237,7 @@ Section can be reached after passing a hidden passage by jumping behind the curt
 |}
 
 {{Gallery
-|Image1 = Mapshot SS Fleas Small.png ! Locations of all Fleas
+|Image1 = Mapshot SS Fleas Small.png!Locations of all fleas
 }}
 
 == Achievements ==
@@ -249,56 +249,54 @@ Section can be reached after passing a hidden passage by jumping behind the curt
 == Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Flea 01.png!Trapped within vines in the Marrow
-|Image2 = Screenshot SS Flea 02.png!Sleeping in western Deep Docks
-|Image3 = Screenshot SS Flea 03.png!Trapped in a container in Deep Docks 
-|Image4 = Screenshot SS Flea 04.png!Sleeping in eastern Deep Docks
-|Image5 = Screenshot SS Flea 05.png!Caged in Hunter's March
-|Image6 = Screenshot SS Flea 06.png!Caged in Far Fields
-|Image7 = Screenshot SS Flea 07.png!Sleeping in Far Fields
-|Image8 = Screenshot SS Flea 08.png!Grabbed by an Aknid in Wormways
-|Image9 = Screenshot SS Flea 09.png!Trapped in a container in Greymoor
-|Image10 = Screenshot SS Flea 10.png!Sleeping inside a windmill in Greymoor
-|Image11 = Screenshot SS Kratt 07.png!Kratt stuck in Silk in Greymoor
-|Image12 = Screenshot SS Flea 12.png!Stuck among bells in Bellhart
-|Image13 = Screenshot SS Flea 13.png!Stuck within vines in Shellwood
-|Image14 = Screenshot SS Flea 14.png!Sleeping in northen Blasted Steps
-|Image15 = Screenshot SS Flea 15.png!Sleeping in a cage in Sinner's Road
-|Image16 = Screenshot SS Flea 16.png!Scared by Snitchflies in Bilewater
-|Image17 = Screenshot SS Flea 17.png!Stuck within vines in western Bilewater
-|Image18 = Screenshot SS Flea 18.png!Stuck within vines in northern Bilewater
-|Image19 = Screenshot SS Flea 19.png!Stuck in a container in western Underworks
-|Image20 = Screenshot SS Flea 20.png!Stuck in a container in central Underworks
-|Image21 = Screenshot SS Flea 21.png!Sleeping in a cage in Choral Chambers
-|Image22 = Screenshot SS Flea 22.png!Sleeping near saws in Choral Chambers
-|Image23 = Screenshot SS Memorium 06.png!Huge Flea caged within the Memorium
+|Image2 = Screenshot SS Flea 02.png!Sleeping in the western Deep Docks
+|Image3 = Screenshot SS Flea 31.png!Ensnared by the black threads in Act 3
+|Image4 = Screenshot SS Flea 03.png!Trapped in a container in the Deep Docks
+|Image5 = Screenshot SS Flea 04.png!Sleeping in the eastern Deep Docks
+|Image6 = Screenshot SS Flea 05.png!Caged in Hunter's March
+|Image7 = Screenshot SS Flea 06.png!Caged in the Far Fields
+|Image8 = Screenshot SS Flea 07.png!Sleeping in the Far Fields
+|Image9 = Screenshot SS Flea 08.png!Grabbed by an Aknid in the Wormways
+|Image10 = Screenshot SS Flea 09.png!Trapped in a container in Greymoor
+|Image11 = Screenshot SS Flea 10.png!Sleeping inside a tower in Greymoor
+|Image12 = Screenshot SS Kratt 07.png!Kratt stuck in Silk in Greymoor
+|Image13 = Screenshot SS Flea 12.png!Stuck among bells in Bellhart
+|Image14 = Screenshot SS Flea 13.png!Stuck within vines in Shellwood
+|Image15 = Screenshot SS Flea 14.png!Sleeping in the northern Blasted Steps
+|Image16 = Screenshot SS Flea 15.png!Sleeping in a cage in Sinner's Road
+|Image17 = Screenshot SS Flea 16.png!Scared by Snitchflies in Bilewater
+|Image18 = Screenshot SS Flea 17.png!Stuck within vines in western Bilewater
+|Image19 = Screenshot SS Flea 18.png!Stuck within vines in northern Bilewater
+|Image20 = Screenshot SS Flea 19.png!Stuck in a container in the western Underworks
+|Image21 = Screenshot SS Flea 20.png!Stuck in a container in the central Underworks
+|Image22 = Screenshot SS Flea 21.png!Sleeping in a cage in the Choral Chambers
+|Image23 = Screenshot SS Flea 22.png!Sleeping in a ventilation shaft in the Choral Chambers
+|Image24 = Screenshot SS Memorium 06.png!Huge Flea caged within the Memorium
 }}
 {{Gallery
 |Image1 = Screenshot SS Flea 24.png!Caged within the Slab
 |Image2 = Screenshot SS Flea 25.png!Sleeping in the Slab
-|Image3 = Screenshot SS Flea 26.png!Frozen in ice in Mount Fay
+|Image3 = Screenshot SS Flea 26.png!Frozen in Mount Fay
 |Image4 = Screenshot SS Flea 27.png!Stuck within crust in Sands of Karak
-|Image5 = Screenshot SS Putrified Ducts 04.png!Vog in Putrified Ducts
-|Image6 = Screenshot SS Flea 29.png!Sleeping in Whispering Vaults
-|Image7 = Screenshot SS Flea 30.png!Sleeping in a cage in Whispering Vaults
+|Image5 = Screenshot SS Putrified Ducts 04.png!Vog in the Putrified Ducts
+|Image6 = Screenshot SS Flea 29.png!Sleeping in the Whispering Vaults
+|Image7 = Screenshot SS Flea 30.png!Sleeping in a cage in the Whispering Vaults
 |Image8 = Screenshot SS Flea Caravan 08.png!Travelling with the Caravan
-|Image9 = Screenshot SS Putrified Ducts 08.png!During Festival of the Flea
-|Image10 = Screenshot SS Flea Juggle 01.png!Appearing during Flea Juggle
-|Image11 = Screenshot SS Flea Dodge 01.png!Appearing during Flea Dodge
-|Image12 = Screenshot SS Flea Bounce 01.png!Appearing during Flea Bounce
-|Image13 = Screenshot SS Festival of the Flea 03.png!During the conclusion of Festival of the Flea
+|Image9 = Screenshot SS Putrified Ducts 08.png!During the Festival of the Flea
+|Image10 = Screenshot SS Flea Juggle 01.png!Appearing during the Flea Juggle
+|Image11 = Screenshot SS Flea Dodge 01.png!Appearing during the Flea Dodge
+|Image12 = Screenshot SS Flea Bounce 01.png!Appearing during the Flea Bounce
+|Image13 = Screenshot SS Festival of the Flea 03.png!During the conclusion of the Festival of the Flea
 |Image14 = Caravan.png!Flea Caravan promotional art
 |Image15 = Ari SS Sketch 16.png!Concept sketches
 }}
 
 == Trivia ==
-* If the [[Huge Flea]], [[Kratt]], or [[Vog]] are among the first 5 Fleas rescued in <i>[[The Lost Fleas]]</i> [[wish]], they have unique icons in the [[Tasks]] menu screen.
+* If [[Huge Flea]], [[Kratt]], or [[Vog]] are among the first five fleas rescued during the <i>[[The Lost Fleas]]</i> [[wish]], they have unique icons in the [[Tasks]] menu screen.
 {{Gallery
-| Image1 = Screenshot SS Flea 01.webp ! The icons for the Huge Flea, Vog, and Kratt, alongside two regular Fleas
+| Image1 = Screenshot SS Flea 01.webp!The icons for Huge Flea, Vog, and Kratt, alongside two regular fleas
 }}
-* During [[Act 3]] several Fleas can become trapped in [[Void]] soaked [[Silk]]. 
-{{Gallery
-| Image1 = Screenshot SS Flea 31.png!Flea in Deep Docks trapped in Void soaked Silk
-}}
+
 {{Localisation
 |DEname = Floh
 |DEmeaning = Flea

@@ -40,6 +40,9 @@ VENDOR = {
     'Pilgrims Rest Stock': 'mort', 'Architect Stock': 'twelfth-architect', 'City Merchant Stock': 'jubilana',
     'Forgedaughter Stock': 'forge-daughter', 'Mapper Stock': 'shakra', 'Ant Merchant': 'mottled-skarr',
 }
+# Sea of Sorrow's (1.1.33339): Squill's in Pharloom Bay (BAY_SHOPKEEP). Left out, said, until the
+# site has the Bay (its Map, its people): its vendor then goes in VENDOR.
+LATER = {'Bay Shopkeeper Stock'}
 # What a bought or rewarded item is, when it isn't a Tool: the piece kinds of js/collectibles.js.
 PIECE_ITEM = {'Heart Piece': 'mask-shard', 'Silk Spool': 'spool-fragment', 'Tool Pouch Pickup': 'tool-pouch',
               'Tool Kit Pickup': 'crafting-kit', 'Crest Socket Unlocker': 'memory-locket', 'Tool Metal': 'craftmetal',
@@ -176,9 +179,14 @@ def main(game, cache):
     # The stocks the vendors sell, by their ShopItem path.
     sold = {}   # (file, path id) of a ShopItem → vendor id
     where = {}  # vendor id → scenes
+    later = set()   # LATER's ShopItems: sold, but not listed yet
     for scene, go, src, stock_list, stock in shops:
         lst = follow(idx, stock_list, src)
         if lst:
+            if lst[1]['m_Name'] in LATER:
+                print(f'  {lst[1]["m_Name"]} ({scene}): Sea of Sorrow\'s, left out until the site has its vendor (LATER)')
+                later.update(id(e) for e in (follow(idx, p, lst) for p in lst[1]['shopItems']) if e)
+                continue
             vendor = VENDOR.get(lst[1]['m_Name']) or fail(f'a stock with no vendor: {lst[1]["m_Name"]} ({scene})')
             items = [(lst, p) for p in lst[1]['shopItems']]
         elif stock:
@@ -199,6 +207,8 @@ def main(game, cache):
         if e[0] != 'ShopItem':
             continue
         d = e[1]
+        if id(e) in later:
+            continue
         if id(e) not in sold:
             unsold.append(d['m_Name'])
             continue

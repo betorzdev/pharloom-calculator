@@ -3,7 +3,8 @@
 |page2=Rosary String
 |page3=Rosary Necklace
 |page4=Heavy Rosary Necklace
-|page5=Pale Rosary Necklace}}
+|page5=Pale Rosary Necklace
+|page6=Pearl Cluster|icon6={{SS CP Icon Mini|Sea of Sorrow}}}}
 
 {{SS Infobox Item
 | description = Heavy necklace laden with pearl rosaries. Can be broken and the rosaries used to trade.<hr>Contains 340 rosaries.

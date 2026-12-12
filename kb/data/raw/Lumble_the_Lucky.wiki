@@ -88,7 +88,7 @@ If the [[Magnetite Dice]] were won from him, Lumble's corpse can be found in the
 == Trivia ==
 * Lumble uses the word beat as a unit of measure equal to four.<ref>Lumble: <i>"A beat of rosaries on each roll."</i></ref> The same word appears in the [[Lore Tablets (Silksong)|Lore Tablets]] in reference to the size of shipments that [[Dreg Workers]] and [[Dock Workers]] are required to make.<ref>Greymoor [[Lore Tablets (Silksong)#Greymoor|Lore Tablet]]: <i>"On the eighth harvest, send: Fifty measures, nine beats dregthread, spooled, Fourteen measures dregthread, twined, Oath of fealty, all workers. On the twelfth harvest, send: Forty measures dregthread, spooled, Two beats fine thread, twined, Oath of fealty, all workers."</i></ref><ref>Deep Docks [[Lore Tablets (Silksong)#Deep Docks|Lore Tablet]]: <i>"At the seventh bell toll, send: Thirty measures, four beats Smokerock, Eight beats Sweetsmelt, Mark of fealty, all workers. At the ninth bell toll, send: Twenty measures, two beats Smokerock, Seven beats Sweetsmelt, Mark of fealty, all workers."</i></ref>
 * Originally, most translations of the game referred to Lumble as male, but many were later changed to female in [[Updates (Silksong)#1.0.29242 (Patch 4)|1.0.29242 (Patch 4)]] under "Various localisation fixes implemented across all languages."
-* Early in development, Lumble the Lucky was planned to appear in the first room of the later-cut [[Cut Content (Silksong)/Areas#Red Coral Gorge|Red Coral Gorge]] area.
+* Early in development, Lumble the Lucky seems to have been planned to appear in the first room of the later-cut [[Cut Content (Silksong)/Areas#Red Coral Gorge|Red Coral Gorge]] area.
 
 {{Localisation
 |DEname = Lumble Der Glückskäfer

@@ -34,3 +34,5 @@
 [[File:HJ_Broodmother.png|35x35px|link=Broodmother]] [[Broodmother]], centre
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

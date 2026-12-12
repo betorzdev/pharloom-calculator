@@ -78,7 +78,7 @@ Upon obtaining [[Silk Soar]], two more can be found by ascending through the cei
 
 {{Localisation
 |DEname = Räderwerk-Glöckner
-|DEmeaning = Cogwheel Bellringer
+|DEmeaning = Cogwork Bellringer
 |ESname = Repicador mecánico
 |ESmeaning = Mechanical Bellringer
 |FRname = Sonneur Mécanique

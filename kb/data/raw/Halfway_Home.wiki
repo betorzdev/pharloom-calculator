@@ -29,7 +29,7 @@ Greymoor Map Ruin Clean.png|Unmarked
 |[https://www.teamcherry.com.au/blog/post-e3-wrap-silksong-systems-update Team Cherry]
 }}
 
-<b>Greymoor</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Its expansive caverns comprise damp and dreary fields beset by constant rainfall, making bodies of water abundant in the area.
+<b>Greymoor</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Found above the caverns of the [[Far Fields]], it is a wide, damp and dreary field beset by constant rainfall, inhabited both by the winged [[Craws]] and [[the Citadel]]'s [[Dreg Workers]].
 
 == Description ==
 Greymoor is a large area with a gloomy, dark atmosphere. Constant rainfall leaves the entire region sodden and damp.
@@ -50,7 +50,7 @@ The lower part of Greymoor, which supposedly serves as storage, as evidenced by 
 * The [[Fractured Mask]] breaks on the first hit of the traps.
 
 == History ==
-In the past, Greymoor was less dangerous before the Haunting, and pilgrims passed through the land more frequently.<ref>[[Creige]]: <i>"Aye. It's a damp climb through these parts. Used to be just pilgrims trekkin' my way, but odd times these are, and you ain't even the strangest shell wandering about."</i></ref> It is also stated that it was used as farmland before [[the Citadel]] ordered [[moorbugs]] to catch Silk.<ref>[[Crull and Benjin|Benjin]]: <i>"It's said the moors used to grow a bounty of fresh food, way back befores that Citadel set us about catchin' their fallin' thread."</i></ref>
+Before the [[Haunting]], Greymoor was safer and more pilgrims passed through it.<ref>[[Creige]]: <i>"S'only those few stronger pilgrims that survive to reach my home now... Pharloom's curse claims the rest. Poor sods, left to wander."</i></ref> The area was also farmland, until [[the Citadel]] tasked [[moorbugs]] with collecting falling [[Silk]].<ref>{{cite|manualss|: <i>"Sodden former farmlands, now serving the Citadel in its obsession with Silk."</i>}}</ref><ref>[[Crull and Benjin|Benjin]]: <i>"It's said the moors used to grow a bounty of fresh food, way back befores that Citadel set us about catchin' their fallin' thread."</i></ref>
 
 After the Citadel's construction, many bugs were tasked with working as tenders of the moors, catching and processing the Silk dregs that fell from the Citadel above.<ref>Greymoor [[Lore Tablets (Silksong)#Greymoor|Lore Tablet]]:<br><i>"Litany of the Worker<br>May we catch the dregs and never tire,<br>May we clean the dregs and never hunger,<br>May we spool the dregs and never falter."</i></ref> [[Dreg Catcher]]s catch Silk dregs with a spiked staff,<ref name="dreg">Dreg Catcher [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Bug charged to catch dregs of Silk that fall from the Citadel. Will attack with its staff if provoked. These bugs look to have spent every waking moment at their work. Grim, endless labour in service of the unseen Citadel above."</i></ref> [[Thread Raker]]s roll the Silk up with long rakes in preparation for respooling,<ref name="raker">Thread Raker Hunter's Journal entry: <i>"Tall bug charged to pile Silk dregs in preparation for respooling. Their sharp rake now doubles equally well as a stabbing weapon. Theirs seems a sad, grueling task, serving their lifetime for a Citadel unseen."</i></ref> and [[Silk Snipper]]s cut the Silk into spools inside the towers to return it to the Citadel above.<ref>Silk Snipper Hunter's Journal entry: <i>"Scissor-wielding bug charged to cut and spool fallen dregs of Silk for return to the Citadel above."</i></ref> 
 
@@ -61,11 +61,9 @@ The [[Moorwing]] is a winged mite-beast that was bred large by the bugs of the C
 The bugs of [[Sinner's Road]] bred [[Muckroach]]es for the purpose of feeding the workers of Greymoor.<ref>Creige: <i>"You visited them pens up above here, miss? Horrid place, once all about growing meat or some such. Meant to keep us moorbugs livin', and working, it's told..."</i></ref>
 
 == How to Access ==
-Greymoor can first be reached via the long vertical tunnel in the [[Far Fields]] after acquiring the [[Drifter's Cloak]]. 
+Greymoor can be reached via riding a long vertical updraft with the [[Drifter's Cloak]] in western [[Far Fields]]. Hornet can also reach Greymoor by travelling with the [[Flea Caravan]] to it after finding five [[Flea]]s.
 
-Alternatively, Hornet can travel to Greymoor with the [[Flea Caravan]] after finding five [[flea]]s.
-
-If Hornet uses a [[Simple Key (Silksong)|Simple Key]] to open the [[Wormways]], she can use the [[Swift Step]] to scale it, reach [[Shellwood]], then enter through [[Bellhart]].
+Alternatively, if the [[Wormways]] have been opened with a [[Simple Key (Silksong)|Simple Key]], Hornet can use [[Swift Step]] to scale it and reach [[Shellwood]], then enter Greymoor through [[Bellhart]].
 
 {{TabbedPOI
 |Header = true
@@ -221,7 +219,7 @@ Craw Lake Map Ruin Clean.png|Unmarked
 
 <b>Craw Lake</b> is a large lake in the east of Greymoor. It is frequented by [[Craws]].
 
-[[Shakra]] temporarily camps at the entrance to Craw Lake, providing Hornet with a place to rest. Shakra leaves when Hornet progresses much further{{MissingInfo}}, removing the bench. 
+[[Shakra]] temporarily camps at the entrance to Craw Lake, providing Hornet with a place to rest. Shakra leaves when Hornet get's Thread Storm or defeats Moorwing, removing the bench. 
 
 A dilapidated building within the lake contains the [[Enemy Gauntlets (Silksong)/Greymoor 3|enemy gauntlet]].
 

@@ -55,7 +55,7 @@ The Snare Setter can be found within a hidden room in [[Weavenest Atla]] once Ho
 
 {{Localisation
 |DEname = Schlingensetzer
-|DEmeaning = Snares Setter
+|DEmeaning = Snare Setter
 |ESname = Fijatrampas
 |ESmeaning = Trapsetter
 |FRname = Piège runique

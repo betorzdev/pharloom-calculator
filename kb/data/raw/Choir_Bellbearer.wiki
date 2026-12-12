@@ -71,7 +71,7 @@ Choir Bellbearers can be found in [[Choral Chambers]] and [[Whispering Vaults]].
 
 {{Localisation
 |DEname = Chor-Glockenträger
-|DEmeaning = Choir Bell Carrier
+|DEmeaning = Choir Bellbearer
 |ESname = Portacampanas del Coro
 |ESmeaning = Bellbearer of the Choir
 |FRname = Porte-cloche de la Chorale

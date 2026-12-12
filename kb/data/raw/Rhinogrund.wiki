@@ -126,7 +126,7 @@ The third one can be found in Act 3 in the tunnel area that connects [[Deep Dock
 == Trivia ==
 *The Rhinogrund is one of the few enemies that never respawns.
 * Rhinogrunds resemble real-life [https://en.wikipedia.org/wiki/Dynastinae Rhinoceros Beetles].
-* The caged Rhinogrund responds to the [[Needolin]] and [[Challenge]] from behind the gate, where the latter causes it to ram into the gate rapidly for six times.
+* The caged Rhinogrund responds to the [[Needolin]] and [[Challenge]] from behind the gate, where the latter causes it to ram into the gate rapidly six times.
 * During Act 3, the [[Far Fields]] Rhinogrund can Charge out of the left exit of the room and pass the invisible wall that keeps most enemies inside. However, it does not fully leave, and instead gets stuck on the other side and is unable to re-enter the room. Exiting and re-entering the room resets the Rhinogrund back to its original position.
 * The Rhinogrund will become Black-Threaded even after the [[Void Mass]] in the right side of the same room is destroyed. Instead of appearing Black-Threaded from the start, it will gain that appearance after triggering combat.
 

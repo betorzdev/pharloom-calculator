@@ -18,8 +18,9 @@
 Note: Flea Brew costs {{S|10}} to repair a broken bottle.</ref>
 * Replenish equipped {{CrestSlot|Blue|s}}<ref group="Note">Only affects [[Fractured Mask]], [[Reserve Bind]] and [[Wreath of Purity]].</ref>
 * Remove [[Muckmaggot]] infestation, [[Plasmium Phial|Plasmium Masks]] and [[Plasmium Phial#Plasmification|plasmification]]
+* Remove the temporary effects granted by the [[Beast Crest]] Bind and the [[Flintslate]] and [[Flea Brew]] tools
 * Update the [[Map and Quill (Silksong)|Map]] with newly-explored rooms (if a [[Map and Quill (Silksong)|Quill]] has been acquired)
-* Respawn defeated enemies (excluding enemies in the current room)
+* Respawn most defeated enemies (excluding enemies in the current room)
 * Respawn broken [[Plasmium Cocoon]]s
 * Refill depleted [[Silk#Silk Spindles|Silk Spindles]]
 * Have a 30% chance of triggering the [[Skull Tyrant]] in [[Bone Bottom]]<ref group="Note">Can only occur after Hornet:

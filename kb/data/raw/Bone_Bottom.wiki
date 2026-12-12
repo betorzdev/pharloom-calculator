@@ -21,7 +21,7 @@ Bone_Bottom_Map_Clean.png|Unmarked
 |We surely aren't seeing its finest moment, but this place has been serving us passing bugs for as long as any can remember. It's faith, you see! All those pilgrims, now and past. Our devotion holds it together. The camp'll remain, and provide, no matter the troubles.
 |[[Pilby]]
 |Hr=SS}}
-<b>Bone Bottom</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i> containing the first town that can be encountered. It is part of the [[Mosslands]] alongside [[Moss Grotto]].
+<b>Bone Bottom</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Located low in [[Pharloom]], it is a large sparse cavern housing a small camp of pilgrims. It is part of the [[Mosslands]] alongside [[Moss Grotto]].
 
 == Description ==
 Bone Bottom is a small town that leads to [[the Marrow]]. It is inhabited by pilgrims, whose objective is to reach [[the Citadel]]. It is composed of tents and bone pieces.

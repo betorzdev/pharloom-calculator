@@ -18,18 +18,18 @@ Greyroot Petrified.png|Petrified
 |Greyroot
 |Hr=SS}}
 
-<b>Greyroot</b> is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>. They are a root-like being residing within [[Shellwood]]. They offer the <i>[[Rite of the Pollip]]</i> and <i>[[Rite of Rebirth]]</i> [[wishes]].
+<b>Greyroot</b> is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>. They are a root-like being residing within the core of [[Shellwood]]. They offer the <i>[[Rite of the Pollip]]</i> and <i>[[Rite of Rebirth]]</i> [[wishes]].
 
 == Background ==
 Greyroot is a root-like being that resides in the core of [[Shellwood]]. In the past, many travelers have visited Greyroot, bringing them the [[Twisted Bud]] as an offering, but none were ever seen again afterwards,<ref>[[Pavo]]: <i>"Aye, yes! Not your own specimen, surely, but way back, other travellers did sometimes carry similar. Odd types they all were. Offerings they'd call the crying things, and towards the core of Shellwood they would trek.
-Never I did see one again, not the buds nor the bugs that brought the gift..."</i></ref><ref name="Many">Greyroot: <i>"None... none come now. Once times, many bugs. Many. Now none."</i></ref> after being kidnapped and taken to the [[Shellwood#Sub-area:_Chapel_of_the_Witch|Chapel of the Witch]] - before being subsequently petrified. Greyroot no longer has any visitors.<ref name=Many/>
+Never I did see one again, not the buds nor the bugs that brought the gift..."</i></ref><ref name="Many">Greyroot: <i>"None... none come now. Once times, many bugs. Many. Now none."</i></ref> after being kidnapped and taken to the [[Shellwood#Sub-area:_Chapel_of_the_Witch|Chapel of the Witch]] - before being subsequently petrified.<ref>[[:File:Screenshot SS Shellwood 10.png|Screenshot]] showing petrified bodies in Chapel of the Witch.</ref> Greyroot no longer has any visitors as no travellers tread to their area anymore.<ref name=Many/><ref>Greyroot: <i>"Bug. Only you are left. None more tread here. None."</i></ref>
 
 ==In-Game Events==
 After speaking to Greyroot in Shellwood, they offer the Wish <i>[[Rite of the Pollip]]</i>. Upon completing the wish, they give the [[Pollip Pouch]].
 
 The [[Twisted Bud]] can be given to Greyroot to begin the Wish <i>[[Rite of Rebirth]]</i>. Completing this wish causes Hornet to become infected with a [[Witch_Crest#Cursed_Crest|parasite]]. Removing the parasite by completing the <i>[[Infestation Operation]]</i> wish replaces it with the [[Witch Crest]].
 
-After <i>Rite of Rebirth</i> is completed, returning to Greyroot's home reveals that they have entered a petrified state and can no longer be spoken to. Their body can be destroyed by attacking it with the Needle. Their body remains destroyed after leaving the room.
+After <i>Rite of Rebirth</i> is completed, returning to Greyroot's home reveals that they have entered a petrified state and can no longer be spoken to. Their body can be destroyed by attacking it with the Needle, and it remains destroyed after leaving the room.
 
 == Wishes ==
 {{TaskEntry
@@ -117,8 +117,9 @@ The time of birth... is near.
 }}
 
 ==Location==
+Greyroot can be found at the centre of [[Shellwood]] within a hut made of ashen vines.
 {{Gallery
-| Image1 = Mapshot SS Greyroot.png!Location of Greyroot in Shellwood
+| Image1 = Mapshot SS Greyroot.png!Location in Shellwood
 }}
 
 {{Gallery
@@ -137,7 +138,7 @@ The time of birth... is near.
 
 {{Localisation
 |DEname = Grauwurz
-|DEmeaning = Portmanteau of <i>grau</i> (grey) and <i>wurzel</i> (root). 
+|DEmeaning = Greyroot<br><small><i>Wurz</i> is a shortening of <i>Wurzel</i> (root) and the ending of some plant names, especially medicinal herbs</small> 
 |ESname = Raíz Gris
 |ESmeaning = Grey Root
 |FRname = Griseracine 
@@ -161,8 +162,10 @@ The time of birth... is near.
 |ZHname = 灰根
 |ZHromanised = Huī gēn
 |ZHmeaning = Greyroot
-|CODEname = SHELLWOOD_WITCH
+|CODEname = SHELLWOOD_WITCH</code><br><code>WOOD_WITCH
 }}
 
 {{Refs|hr=ss}}
 {{SS Nav NPCs}}
+
+[[fr:Griseracine]]

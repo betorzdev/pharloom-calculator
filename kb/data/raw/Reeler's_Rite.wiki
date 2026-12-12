@@ -1,0 +1,29 @@
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Wish
+| header1 = Catch
+| description = Use the [[Linecaster]] to catch various species of reelbug from Pharloom's waters.
+| npc = [[Saltservant Scratch]]
+| location = [[Saltbreak Manor]] NPC
+| reward = [[Memory Locket]]
+}}
+
+{{Quote
+| To reign over Pharloom's waters one must know them fully, as the Zykes once did, for in those wet depths hide so many creatures, waiting to be found and shown favour, and all fall within our charge!
+| [[Saltservant Scratch]]
+| Hr = SS
+}}
+
+<b>Reeler's Rite</b> is a [[Unique Wishes|Unique Wish]] in <i>[[Hollow Knight: Silksong]]</i> introduced in <i>[[Sea of Sorrow]]</i>, given by [[Saltservant Scratch]]. Scratch tasks [[Hornet (Silksong)|Hornet]]  into catching 12 unique [[Linecaster#Reelbugs|reelbug]]s for him.
+
+== Wish ==
+Saltservant Scratch provides Hornet the [[Linecaster]] along with its [[Linecaster Lure|lure]] and [[Linecaster Net|net]], to catch him 12 unique reelbug and be brought back to him in [[Saltbreak Manor]].
+
+== Reward ==
+[[File:Memory Locket.png|link=Memory Locket|left|thumb|100x100px]]
+
+After completing the Wish, Scratch repays Hornet with a [[Memory Locket]] of the Zykes. Hornet can continue finding reelbugs for Scratch for additional rewards.
+
+{{Refs|hr=SS}}
+
+{{SS Nav Wishes}}
+[[Category:Sea of Sorrow]]

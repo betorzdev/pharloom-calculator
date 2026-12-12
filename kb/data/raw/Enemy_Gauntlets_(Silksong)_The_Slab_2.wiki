@@ -11,7 +11,7 @@
 ! [[Soundtrack (Silksong)|Theme]]
 |-
 | <center>[[Key of Heretic]]</center>
-| <center>[https://youtu.be/KC9x5rX1rSU?si=yMkXYF6uA8hdYJue Red Maiden]</center>
+| <center>[https://youtu.be/KC9x5rX1rSU Red Maiden]</center>
 |-
 ! colspan="2" |Waves
 |-
@@ -37,3 +37,5 @@
 [[File:HJ Guardfly.png|35x35px|link=Guardfly]] Guardfly, right
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

@@ -29,8 +29,8 @@ After unlocking Delivery Wishes through Tipp and Pill, Courier's Swag becomes av
 }}
 
 {{Localisation
-|DEname = Kurier-Beute
-|DEmeaning = Courier Loot
+|DEname = Kurierbündel
+|DEmeaning = Courier Bundle
 |ESname = Petate de mensajero
 |ESmeaning = Messenger's Backpack
 |FRname = L'élégance du coursier

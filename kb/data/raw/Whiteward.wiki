@@ -24,7 +24,7 @@ Whiteward Map Ruin Clean.png|Unmarked
 | Hr = Hornet
 }}
 
-The <b>Whiteward</b> is an [[Areas (Silksong)|area]] in [[The Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. It served as [[the Citadel]]'s medical ward.
+<b>Whiteward</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. Found below the golden halls of the [[Choral Chambers]], the Whiteward is the former medical ward of the city's inhabitants, now only a decrepit and eerie corridor.
 
 == Description ==
 The Whiteward is a dark area draped in webs of [[Silk]]. Formerly a medical facility, it contains numerous bottles and flasks lining the floors and shelves, with those bearing sharp points creating spike pits. Wheelchairs and stretchers are scattered throughout, sometimes even forming breakable walls. Gilded Silk spools, found primarily in [[the Cradle]] where Silk was harvested from [[Grand Mother Silk]], can also be seen here in large numbers.
@@ -35,7 +35,7 @@ A ventilation shaft leads up to the second floor, where the area's first enemy, 
 
 To the east, a lever can be activated to open a passage into the second half of the area. Initially, only the lower section, the crematorium inhabited by [[Mortician]]s, is accessible. Numerous barrels of [[Flintstone]] from the [[Deep Docks]] can be found here, serving as fuel for the furnaces. Entering one of these furnaces leads down to the [[Underworks]].
 
-[[Sherma]] can be found above the crematorium, in a room unlocked after the <i>[[Balm for the Wounded]]</i> [[wish]] is promised. The [[Enemy Gauntlets (Silksong)/Whiteward 1|enemy gauntlet]] must be fought to rescue him.
+[[Sherma]] can be found above the crematorium, in a room unlocked after the <i>[[Balm for the Wounded]]</i> [[wish]] is promised. An [[Enemy Gauntlets (Silksong)/Whiteward|enemy gauntlet]] must be fought to rescue him.
 
 In [[Act 3]], using the [[Silk Soar]] near the map machine allows access to a room containing the Silk Siphon,<ref group="Note">"Silk_Siphon" is the file name used for the Needolin dialogue in that room.</ref> a machine built to create [[Silk Flies]].
 
@@ -80,7 +80,17 @@ The Whiteward can be accessed via a lift located in the southwestern part of the
 
 |LoreTabletsSource = SS Whiteward
 
-|EnemyGauntletsSource = Whiteward 1, Unravelled
+|EnemyGauntletsSource = Whiteward, Unravelled
+}}
+
+== Creation and Development ==
+{{Main|Cut Content (Silksong)/Areas#City Catacombs}}
+Whiteward, also known as "Clinic" was originally conceptualised as apart of the City Catacombs, alongside the [[Underworks]], which was known as "Understore". A remnant of this can be seen in game as in the [[:File:Silksong Overview Map.png|overview map]] of [[Pharloom]], Whiteward appears as apart of the Underworks rather than [[the Citadel]]. 
+
+A room within the City Catacombs was featured in the <i>Silksong</i> reveal trailer, showing [[Hornet (Silksong)|Hornet]] running from a [[Mortician]] within the cremation room present in-game save for a few minor differences.   
+{{Gallery
+| Image1 = Silksong Early 016.png!<i>Silksong</i> reveal trailer
+| Image2 = Citadel Sketch Map.png!Citadel sketch map showing "Clinic" and "Understore"
 }}
 
 {{Gallery
@@ -94,12 +104,7 @@ The Whiteward can be accessed via a lift located in the southwestern part of the
 | Image7 = Screenshot SS Whiteward 08.png!The Unravelled arena
 | Image8 = Screenshot SS Whiteward 01.png!Silk Siphon room (Act 3)
 | Image9 = Screenshot SS Whiteward 02.png!Room filled with corpses (Act 3)
-| Image10 = Silksong Early 016.png!<i>Silksong</i> reveal trailer
 }}
-
-==Trivia==
-*Whiteward appears as a part of the [[Underworks]], rather than [[the Citadel]], when the map is zoomed out. 
-*[[Cut Content (Silksong)/Areas#City Catacombs|Earlier in development]], Whiteward was known as the City Catacombs. 
 
 {{Localisation
 |DEname = Weißstation
@@ -130,12 +135,14 @@ The Whiteward can be accessed via a lift located in the southwestern part of the
 |CODEname = WARD
 }}
 
-[[zh:白愈厅]]
-
 {{hr|ss}}
 == Notes ==
 <references group="Note"/>
+
 {{Refs|hr=false|columns=2|scrollbox=true}}
 {{SS Nav Areas}}
 
 [[Category:The Citadel]]
+
+[[fr:Aile Blanche]]
+[[zh:白愈厅]]

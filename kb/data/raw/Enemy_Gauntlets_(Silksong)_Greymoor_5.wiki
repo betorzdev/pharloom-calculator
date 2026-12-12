@@ -31,3 +31,5 @@
 [[File:HJ_Silk Snipper.png|35x35px|link=Silk Snipper]] Silk Snipper x2, left and right
 |Drops in from ceiling.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

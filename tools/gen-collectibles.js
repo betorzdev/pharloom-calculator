@@ -7,7 +7,7 @@
    What it writes, all facts about the save (the completionist's prose isn't taken):
      TOOLS      the site's Tool id → the names the save gives it in playerData.Tools (Threefold
                 Pin is "Tri Pin"; Silkshot has three, one per maker)
-     COUNTED    the 51 Tools that count for the 100%, as groups of site ids: a Tool and its
+     COUNTED    the Tools that count for the % (51, and 56 with Sea of Sorrow), as groups of site ids: a Tool and its
                 upgrade (Curveclaw and Curvesickle) are one point
      CRESTS     the site's Crest id → its name in playerData.ToolEquips (the Beast is "Warrior")
      JOURNAL    the site's Journal id → its name in playerData.EnemyJournalKillData
@@ -59,7 +59,21 @@ for (const it of load('tools.ts')) {
   } else TOOLS[ids[0]] = save.slice();
   if (it.completionPercent) COUNTED.push(ids);
 }
-if (COUNTED.length !== 51) fail(`${COUNTED.length} Tools count for the 100%, not 51`);
+/* The Tools the completionist doesn't list yet (Sea of Sorrow's five, 12-Dec-2026): their save
+   names from the game's own list (kb/data/game/tools.json, tools/extract-tools.py), by the key
+   js/data.js gave them. Then the count is checked against the game's: every Tool it counts, an
+   upgrade as its base, the Silk Skills aside. */
+const GAME = require('../kb/data/game/tools.json');
+for (const t of D.TOOLS) {
+  if (TOOLS[t.id]) continue;
+  const g = GAME.tools.find((x) => x.key === t.key + '_NAME');
+  if (!g) fail(`${t.name.en}: neither the completionist nor the game's Tools have it`);
+  if (g.countsAs) fail(`${t.name.en}: counts as ${g.countsAs}, a pair the completionist should carry`);
+  TOOLS[t.id] = [g.save];
+  if (g.counted) COUNTED.push([t.id]);
+}
+const units = new Set(GAME.tools.filter((t) => t.counted && t.color !== 'skill').map((t) => t.countsAs || t.save));
+if (COUNTED.length !== units.size) fail(`${COUNTED.length} Tools count for the %, the game counts ${units.size}`);
 
 /* ── Crests ── */
 const crestByName = new Map(D.CRESTS.map((c) => [norm(c.name.en.replace(/ Crest$/, '')), c.id]));
@@ -69,7 +83,17 @@ for (const it of load('crests.ts')) {
   const id = crestByName.get(norm(it.name.replace(/ Crest$/, ''))) || fail(`no Crest named ${it.name}`);
   CRESTS[id] = it.parsingInfo.internalId;
 }
-if (Object.keys(CRESTS).length !== 7) fail(`${Object.keys(CRESTS).length} Crests, not 7`);
+// The Crests the completionist doesn't list yet (Sea of Sorrow's Seafarer), by the key js/data.js
+// gave them, from the game's own Crests; then checked against the game's: every Crest that isn't
+// hidden or an evolution (the Hunter's included, as the save lists it).
+for (const c of D.CRESTS) {
+  if (CRESTS[c.id]) continue;
+  const g = GAME.crests.find((x) => x.key === c.key + '_NAME' && !x.previous && !x.hidden);
+  if (!g) fail(`${c.name.en}: neither the completionist nor the game's Crests have it`);
+  CRESTS[c.id] = g.save;
+}
+const gameCrests = GAME.crests.filter((x) => !x.previous && !x.hidden).length;
+if (Object.keys(CRESTS).length !== gameCrests) fail(`${Object.keys(CRESTS).length} Crests, the game has ${gameCrests}`);
 
 /* ── The Journal ── */
 const bookByName = new Map(J.BOOK.map((e) => [norm(e.name.en), e.id]));
@@ -274,9 +298,12 @@ for (const [k, fix] of Object.entries(WHERE_AREA)) {
     w[1] = area;
   }
 }
-for (const [k, want] of [['tools', Object.keys(TOOLS).length], ['crests', 6], ['skills', 6], ['arts', 9]]) {
+/* Sea of Sorrow's Tools have no Act or area yet: the completionist doesn't list them, and where
+   the game hands each over is the Map's work (its pickups and shops, for the expansion's areas). */
+const expansionTool = new Set(D.TOOLS.filter((t) => t.expansion).map((t) => t.id));
+for (const [k, want] of [['tools', Object.keys(TOOLS).filter((id) => !expansionTool.has(id)).length], ['crests', 6], ['skills', 6], ['arts', 9]]) {
   const got = Object.keys(WHERE[k]).length;
-  if (got < want) fail(`WHERE.${k}: ${got} of ${want} (${(k === 'tools' ? Object.keys(TOOLS) : []).filter((id) => !WHERE.tools[id]).join(', ')})`);
+  if (got < want) fail(`WHERE.${k}: ${got} of ${want} (${(k === 'tools' ? Object.keys(TOOLS) : []).filter((id) => !WHERE.tools[id] && !expansionTool.has(id)).join(', ')})`);
 }
 const n = (k) => PIECES.filter((p) => p[0] === k).length;
 // The wiki's counts (design/00-study.md §3.5).
@@ -373,7 +400,7 @@ const size = write(OUT, `js/collectibles.js — where each thing lives in Silkso
    Change the generator and run npm run data.
 
      TOOLS     site Tool id → its names in playerData.Tools.savedData (owned when IsUnlocked)
-     COUNTED   the 51 Tools of the 100%, as groups of site ids (a Tool and its upgrade: one point)
+     COUNTED   the Tools of the % (56 with Sea of Sorrow), as groups of site ids (a Tool and its upgrade: one point)
      CRESTS    site Crest id → its name in playerData.ToolEquips.savedData (owned when IsUnlocked)
      JOURNAL   site Journal id → its name in playerData.EnemyJournalKillData.list
      AREAS     the game's area ids (playerData.currentArea) → the game's name for them

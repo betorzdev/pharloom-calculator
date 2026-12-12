@@ -19,7 +19,7 @@ A frustrating fiend. They flee beneath the bone whenever I try to strike them do
 == Behaviour and Tactics ==
 Gromling spawn locations are typically divided into groups, with only one enemy per group ready to attack at any given time. When a Gromling is killed or burrows underground, there is a 3–6 second delay before it either prepares to attack again or the turn passes to a different location. Shifting dust particles on the ground indicate a potential spawn point, but not all locations display this visual effect, nor does it mean that the Gromling is ready to attack.
 
-While burrowed, Gromlings face a specific direction that is predetermined for each location. They only attack if Hornet is in front of them, which frequently results in her being ambushed from behind. Playing the [[Needolin]] forces them to emerge, regardless of Hornet's position. Once Gromlings burst from the rock, they screech in warning before leaping toward Hornet. After that, they crawl forward for 1-1.5 seconds before burrowing back underground, retaining any damage they have taken.
+While burrowed, Gromlings face a specific direction that is predetermined for each location. They only attack if Hornet is in front of them, which frequently results in her being ambushed from behind. Playing the [[Needolin]] forces them to emerge, regardless of Hornet's position. Once Gromlings burst from the rock, they screech in warning before leaping toward Hornet. After that, they crawl forward for 1–1.5 seconds before burrowing back underground, retaining any damage they have taken.
 
 Due to their speed, Gromlings can be difficult to defeat with the [[Needle]], so [[Tools]] and {{CrestSlot|Skill|s}} that deal high burst damage can be used instead.
 

@@ -1,0 +1,68 @@
+{{WIP}}
+
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox Enemy
+|drops = None
+|health = 75
+|damage_modifiers = {{SS Spaced Damage Modifiers|1.75|1.25|1|1|0.88}}
+|numbers_required = 8
+}}
+
+{{Quote
+|Hr = Journal
+|Tentacled seabug transformed by consumption of the Plasmium growths overtaking Gamorga. Attacks by spitting sizzling liquid orbs from within its belly.<hr/>
+Able to survive within the salt waters, and fly above them, yet they remain residents of only Gamorga. Is there something within that substance drawing its hosts together, and keeping them close?
+}}
+
+<b>Plasmified Kuttlers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Behaviour and Tactics ==
+
+== Location ==
+Plasmified Kuttlers can be found on [[Gamorga]].
+
+{{Gallery
+|Image1 = Mapshot SS Plasmified Kuttler 01.png!Locations on Gamorga
+}}
+
+== Gallery ==
+
+== Trivia ==
+* Plasmified Kuttlers do not react to the [[Needolin]].
+
+{{Localisation
+|DEname = Plasmifizierter Tintak
+|DEmeaning = 
+|ESname = Tintón plasmificado
+|ESmeaning = 
+|FRname = Karkarangue Plasmifié
+|FRmeaning = 
+|ITname = Sprutilo Plasmificato
+|ITmeaning = 
+|JAname = プラスミカトラー
+|JAromanised = 
+|JAmeaning = 
+|KOname = 플라스미움 징어벌레
+|KOromanised = 
+|KOmeaning = 
+|PTname = Cortenta Plasmificado
+|PTmeaning = 
+|RUname = Плазмифицированный каттлер
+|RUromanised = 
+|RUmeaning = 
+|TWname = 原質異化的庫特勒
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 生质异化的库特勒
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = SQUID_BLUEBLOOD
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+
+{{SS Nav Enemies}}
+
+[[Category: Sea of Sorrow]]

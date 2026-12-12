@@ -28,6 +28,32 @@ Hornet can bring her [[Needle]] to Pinmaster Plinney to upgrade it. On the first
 
 Pinmaster Plinney can upgrade the Needle a further three times if he is provided with [[Pale Oil]] and [[Rosaries]].
 
+=== Needle Upgrades ===
+Each upgrade increases the [[Damage_Values_and_Enemy_Health_(Silksong)#Nail|damage]] of the Needle, as well as the damage dealt by the [[Needle Strike]].
+
+{| class="article-table"
+! Upgrade
+! Cost
+! Damage
+|-
+| Sharpened Needle
+| Free
+| 9
+|-
+| Shining Needle
+| [[File:Pale Oil.png|20x20px|link=Pale Oil]] 1
+| 13
+|-
+| Hivesteel Needle
+| {{R|450}} + [[File:Pale Oil.png|20x20px|link=Pale Oil]] 1
+| 17
+|-
+| Pale Steel Needle
+| {{R|680}} + [[File:Pale Oil.png|20x20px|link=Pale Oil]] 1
+| 21
+|}
+{{Hr|small}}
+
 During [[Act 3]], Pinmaster Plinney leaves [[Bellhart]] to visit the grave of his late partner, Melatolla, in [[Shellwood]].<ref>Plinney: "T'was not Plinney's wish to abandon his dear bellfriends, but with the world now ending, I had to come and say one last farewell to my sweet Melatolla."</ref><ref>Plinney: "Ahh... how welly romantic t'would've been, had the lost pilgrims struck me down beside her grave, to lie together forever as the world crumbles all 'round..."</ref> In order to upgrade her Needle further, Hornet must find him there and rescue him from attacking enemies.
 
 == Wishes ==

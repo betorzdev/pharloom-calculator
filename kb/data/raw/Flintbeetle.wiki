@@ -79,7 +79,7 @@ Three Flintbeetles appear in [[the Marrow]] after starting the <i>[[Volatile Fli
 |JAname = ハッカムシ
 |JAromanised = Hakka mushi 
 |JAkatakana = foreign
-|JAmeaning = Combination of {{lang|ja|発火}} <i>hakka</i> (ignition) and {{lang|ja|虫}} <i>mushi</i> (bug).
+|JAmeaning = Ignition bug<br><small>{{lang|ja|発火}} <i>hakka</i> (ignition) + {{lang|ja|虫}} <i>mushi</i> (bug)</small>
 |KOname = 부싯딱정벌레
 |KOromanised = Busitttakjeongbeolle
 |KOmeaning = Flintbeetle
@@ -88,6 +88,9 @@ Three Flintbeetles appear in [[the Marrow]] after starting the <i>[[Volatile Fli
 |RUname = Кремнежук
 |RUromanised = Kremnežuk
 |RUmeaning = Flintbeetle
+|TWname = 燧甲蟲
+|TWromanised = Suì jiǎchóng
+|TWmeaning = same
 |ZHname = 燧甲虫
 |ZHromanised = Suì jiǎchóng
 |ZHmeaning = Flintbeetle

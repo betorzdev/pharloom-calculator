@@ -12,9 +12,9 @@ A relic of Pharloom's past, interesting to collectors of historical items.
 |This low, her gaze escaped.
 Prepare, sisters. Weave hope anew.
 That we might break free this accursed web born of our naive foundation.
-|[[Lore_Tablets_(Silksong)#Weavenest Atla|Lore Tablet]]}}
+|[[Lore Tablets (Silksong)#Weavenest Atla|Lore Tablet]]}}
 
-<b>Rune Harps</b> are [[Items_(Silksong)#Tradables|tradable items]] in <i>[[Hollow Knight: Silksong]]</i>. Strung with silk runes inscribed by the Weavers, they can be deciphered after being sold to [[Relic Seeker Scrounge]].
+<b>Rune Harps</b> are [[Items (Silksong)#Tradables|tradable items]] in <i>[[Hollow Knight: Silksong]]</i>. Strung with silk runes inscribed by the Weavers, they can be deciphered after being sold to [[Relic Seeker Scrounge]].
 
 == Use ==
 Can be sold to [[Relic Seeker Scrounge]] for {{R|210}}.
@@ -60,33 +60,35 @@ There are a total of three Rune Harps that can be obtained.
 |-
 ! 1
 | [[Weavenest Atla]]
-| Upper left ledge of a room accessible from the right side of the lift shaft (requires [[Needolin]]).
+| Upper left ledge of a room accessible from the right side of the lift shaft. Requires the [[Needolin]].
 | [[File:Mapshot SS Rune Harp 01.png|200px|center]]
 |-
 ! 2
 | [[Far Fields]]
-| [[Far Fields#Sub-area: Weavenest Cindril|Weavenest Cindril]], lower level (requires [[Needolin]], [[Silkspeed Anklets]], and [[Flea Brew]]).
+| [[Weavenest Cindril]], lower level. Requires the [[Needolin]], [[Silkspeed Anklets]], and [[Flea Brew]].
 | [[File:Mapshot SS Rune Harp 02.png|200px|center]]
 |-
 ! 3
 | [[High Halls]]
 | Left side of the room where [[Conductor Ballador]] was found in [[Act 2]]. Exclusive to [[Act 3]].
-| [[File:Mapshot SS Rune Harp 03.png|200px|center]]
+| [[File:Mapshot SS Conductor's Melody.png|200px|center]]
 |}
 
 == Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Rune Harp 01.png!In Weavenest Atla
-|Image2 = Screenshot SS Rune Harp 02.png!In Weavenest Cindril (Far Fields)
-|Image3 = Screenshot SS Rune Harp 03.png!In High Halls
+|Image2 = Screenshot SS Rune Harp 02.png!In Weavenest Cindril
+|Image3 = Screenshot SS Rune Harp 03.png!In the High Halls
 }}
+
 {{History
 |game = SS
 |1.0.28497 (Patch 1): Rune Harps had their value increased from 110 rosaries to 210.
 }}
+
 {{Localisation
 |DEname = Runenharfe
-|DEmeaning = Runic Harp
+|DEmeaning = Rune Harp
 |ESname = Arpa rúnica
 |ESmeaning = Runic Harp
 |FRname = Harpe runique

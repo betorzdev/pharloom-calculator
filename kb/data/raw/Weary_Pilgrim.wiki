@@ -60,7 +60,7 @@ She remains in this location through the duration of [[Act 2]], though has been 
 
 {{Localisation
 |DEname = Müde Pilgerin
-|DEmeaning = Weary Pilgrim
+|DEmeaning = Weary Pilgrim (feminine)
 |ESname = Peregrina Cansada
 |ESmeaning = Tired Pilgrim
 |FRname = Pèlerine Fatiguée

@@ -156,19 +156,38 @@ function infobox(title) {
   const get = (k) => f[k + suffix];
   const locs = W.localisations(W.page(direct));
   const loc = direct === title ? locs[0] : locs[locs.length - 1];
-  if (!loc || !loc.code) fail(`${title}: no {{Localisation}} with a CODEname, so no key into the game's text`);
-  return { get, code: loc.code };
+  const known = loc && loc.code && text(loc.code + '_NAME', true);
+  if (known || (loc && loc.code && !expansion(W.page(direct)))) return { get, code: loc.code };
+  // An expansion's page with no CODEname, or one the game's text doesn't have (Linecaster's
+  // LINECASTER, which the game calls BAY_LINECASTER): the game's own key, as the game wins.
+  const code = expansion(W.page(direct)) ? gameKey(title) : null;
+  if (!code) fail(`${title}: no {{Localisation}} with a CODEname, so no key into the game's text`);
+  return { get, code, expansion: true };
 }
 
-/* A Tool the wiki lists before the game has it (Sea of Sorrow's, read on 30-Nov-2026: Dustpillo's
-   page, `dlc = sea of sorrow`, every field TBD and no {{Localisation}}): left out, said, until its
-   page has a CODEname whose name the game's text carries. Any other Tool without one stops the run. */
+/* A Sea of Sorrow Tool whose wiki page isn't finished: no {{Localisation}} with a CODEname. Read
+   on 30-Nov-2026 (Dustpillo, before the expansion) and on 12-Dec-2026 (1.1.33339, a day after it:
+   Saltpillo, Linecaster, Trextant, Salt Satchel and Deep Pearl, the last two with no `dlc =` but
+   the expansion's header and category). Its key comes from the game's own list of Tools
+   (kb/data/game/tools.json, tools/extract-tools.py): the one whose English name is the page's
+   title, as the game writes it (also when the page's CODEname isn't one the game's text has:
+   Linecaster's). It's marked expansion, and what its page says TBD is left out
+   (no ammo, no damage) until the page says it. With no such key in the game (a page ahead of a
+   patch), it's left out, said. Any other Tool without a CODEname stops the run. */
+const GAME_TOOLS = require('../kb/data/game/tools.json');
+const expansion = (page) => /\{\{SS CP Header\|Sea of Sorrow\}\}|\[\[Category:Sea of Sorrow\]\]/.test(page);
+function gameKey(title) {
+  const found = GAME_TOOLS.tools.filter((t) => t.key && /_NAME$/.test(t.key) && (text(t.key, true) || {}).en === title);
+  if (found.length > 1) fail(`${title}: ${found.length} of the game's Tools are named so`);
+  return found.length ? found[0].key.replace(/_NAME$/, '') : null;
+}
 function unreleased(title) {
   if (Object.values(TWINS).includes(title)) return false;   // a twin's block is its twin's page's (infobox)
-  const f = W.fields(W.templates(W.page(title), 'SS Infobox Tool')[0] || '');
-  if (!W.plain(f.dlc || '')) return false;
-  const loc = W.localisations(W.page(title))[0];
-  return !loc || !loc.code || !N.text(loc.code + '_NAME', true);
+  const page = W.page(title);
+  const f = W.fields(W.templates(page, 'SS Infobox Tool')[0] || '');
+  if (!W.plain(f.dlc || '') && !expansion(page)) return false;
+  const loc = W.localisations(page)[0];
+  return (!loc || !loc.code || !N.text(loc.code + '_NAME', true)) && !gameKey(title);
 }
 
 const perLevel = (s) => {
@@ -194,7 +213,7 @@ function refill(s) {
 function buildTools(rows) {
   const tools = toolList().filter(({ title }) => {
     if (!unreleased(title)) return true;
-    console.log(`  ${title}: an expansion's Tool the game doesn't have yet (no key in its text): left out`);
+    console.log(`  ${title}: a Sea of Sorrow Tool the game's Tools don't name: left out`);
     return false;
   });
   const titles = new Set(tools.map((t) => t.title));
@@ -203,15 +222,19 @@ function buildTools(rows) {
     const box = infobox(title);
     const boxColor = W.plain(box.get('type')).toLowerCase();
     if (boxColor !== color) fail(`${title}: the Tools page says ${color}, its infobox ${boxColor}`);
+    const exp = box.expansion || (!Object.values(TWINS).includes(title) && expansion(W.page(title))) || undefined;
     const tool = {
       id: W.slug(title), key: box.code, color,
       name: text(box.code + '_NAME'),
       desc: text(box.code + '_DESC', true) || undefined,
+      expansion: exp,
     };
     if (color === 'red') {
       const max = W.plain(box.get('max'));
       tool.ammo = /infinite/i.test(max) ? null : perLevel(box.get('max'));
-      if (tool.ammo === undefined || (tool.ammo === null && !/infinite/i.test(max))) fail(`${title}: ammo "${box.get('max')}"`);
+      // An expansion's Tool whose ammo the page doesn't give per level yet: none, until it does.
+      if (exp && tool.ammo === null && !/infinite/i.test(max)) delete tool.ammo;
+      else if (tool.ammo === undefined || (tool.ammo === null && !/infinite/i.test(max))) fail(`${title}: ammo "${box.get('max')}"`);
       tool.refill = refill(box.get('refill'));
     }
     // Its damage rows: the row for the Tool, or one per variant.
@@ -255,16 +278,28 @@ function buildTools(rows) {
     return tool;
   });
   for (const key of Object.keys(rows)) if (!used.has(key)) fail(`the damage page's Tools row "${key}" has no Tool on the Tools page`);
-  const count = (c) => out.filter((t) => t.color === c).length;
+  const count = (c) => out.filter((t) => t.color === c && !t.expansion).length;
   // 20 red + Curvesickle, 21 blue + Druid's Eyes and Claw Mirrors, 12 yellow + the Steel Soul
-  // Shell Satchel (the Tools page).
+  // Shell Satchel (the Tools page), Sea of Sorrow's aside.
   if (count('red') !== 21 || count('blue') !== 23 || count('yellow') !== 13) fail(`Tools per colour: ${count('red')} / ${count('blue')} / ${count('yellow')}`);
   if (titles.size !== out.length) fail('a Tool is listed twice');
   return out;
 }
 
 /* ── The Crests ───────────────────────────────────────────────────────── */
-const CRESTS = ['Hunter', 'Reaper', 'Wanderer', 'Beast', 'Witch', 'Architect', 'Shaman'];
+const CRESTS = ['Hunter', 'Reaper', 'Wanderer', 'Beast', 'Witch', 'Architect', 'Shaman', 'Seafarer'];
+/* Sea of Sorrow's Crest (12-Dec-2026): its page has its slots but no {{Localisation}}, and the
+   damage page no Needle Strike row for it yet. Its key comes from the game's own Crests
+   (kb/data/game/tools.json, by its save name), and it has no strike until the page has one (as
+   the Cloakless state: the engine shows none). Marked expansion. */
+const EXPANSION_CRESTS = { Seafarer: 'Seafarer' };
+function crestKey(c, t) {
+  const loc = W.localisations(t)[0];
+  if (loc && loc.code) return loc.code;
+  const g = EXPANSION_CRESTS[c] && GAME_TOOLS.crests.find((x) => x.save === EXPANSION_CRESTS[c]);
+  if (!g || !g.key) fail(`${c} Crest: no {{Localisation}} with a CODEname, and not one of the game's Crests`);
+  return g.key.replace(/_NAME$/, '');
+}
 
 /* The Crests whose slashes aren't one hit at the Needle's damage: their pages say it in prose,
    one bullet per attack ("Down-slash: … 0.55x Needle damage … 0.5x"), so the multipliers are
@@ -305,12 +340,13 @@ function buildCrests(strikes) {
     const t = W.page(title);
     const f = W.fields(W.templates(t, 'SS Infobox Crest')[0]);
     const n = (k) => Number(W.plain(f[k] || '0')) || 0;
-    const code = W.localisations(t)[0].code;
+    const code = crestKey(c, t);
+    const exp = EXPANSION_CRESTS[c] ? true : undefined;
     const row = strikes[title];
-    if (!row) fail(`no Needle Strike row for ${title}`);
+    if (!row && !exp) fail(`no Needle Strike row for ${title}`);
     // "7 (14)": the hit's damage and the total; the count is in the label, "(2 hits)" or "(2-4 hits)".
-    const count = /\((\d+)(?:-(\d+))? hits\)/.exec(row.label);
-    const hits = row.hits.map((h) => { if (h.length !== 1) fail(`${title}'s Needle Strike`); return [[h[0][0], count ? Number(count[2] || count[1]) : 1]]; });
+    const count = row && /\((\d+)(?:-(\d+))? hits\)/.exec(row.label);
+    const hits = row && row.hits.map((h) => { if (h.length !== 1) fail(`${title}'s Needle Strike`); return [[h[0][0], count ? Number(count[2] || count[1]) : 1]]; });
     const crest = {
       id: W.slug(c), key: code,
       name: text(code + '_NAME'),
@@ -321,9 +357,11 @@ function buildCrests(strikes) {
         blue: [n('blue'), n('bluelock')],
         yellow: [n('yellow'), n('yellowlock')],
       },
-      strike: { hits, minHits: count && count[2] ? Number(count[1]) : undefined },
+      strike: row ? { hits, minHits: count && count[2] ? Number(count[1]) : undefined } : undefined,
+      expansion: exp,
     };
     if (c === 'Hunter') crest.evolved = text('CREST_HUNTER_UPGRADED_DESC');
+    if (c === 'Seafarer') crest.evolved = text('CREST_SEAFARER_V2_DESC');   // Seafarer_v2, the game's upgradedSeafarerCrest
     crest.attacks = crestAttacks(c, t);
     return crest;
   });

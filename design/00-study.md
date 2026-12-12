@@ -2018,6 +2018,42 @@ and what came out against what's committed:
   Seen there: wearing an unknown Crest, Your game draws the Hunter's (the build has no Crest), and
   resting at an unknown bench, no area name and the default bench; harmless until the refresh.
 
+**Sea of Sorrow, phase 1** (12 December 2026, patch 1.1.33339, out on the 11th; Albert's plan: the
+completion past 100% and the refresh first, then all the expansion's content, spoilers allowed).
+`npm run refresh -- --text=game` runs whole on 1.1.33339; what it took:
+- **The completion goes to 107%**, the game's own count (PlayerData.CountGameCompletion): five
+  Tools (Trextant, Salt Satchel, Deep Pearl, Linecaster, Saltpillo), the Seafarer Crest and its
+  evolution (`upgradedSeafarerCrest`), each in its category (design/03-redesign.md, step 1g: Tools
+  56, Crests 8, one scale to 107). `tools/extract-tools.py` reads the game's Tools and Crests
+  (`kb/data/game/tools.json`), so a Tool the wiki has no page for yet comes from the game.
+  `check-pack` matches the game in all 93 saves, the six from 1.1 among them (100 to 106%).
+- **The game marks the expansion itself**: its text is in a sheet of its own, `Bay` (each
+  language's 37th). A Tool, a Crest or a wish whose name is there is Sea of Sorrow's
+  (`expansion` in js/data.js and js/quests.js CHAIN), and the generators leave what they can't
+  place yet for phase 2, said in their output: the wishes' givers and requirements, the Bay's
+  shop (Squill's, `extract-shops.py` LATER), the Journal's 28 new entries (their rooms and damage
+  are read, not written), the Tools' ways and rooms.
+- **The open sea isn't drawn yet**: the game's map has six new areas. Pharloom Bay joins the rest
+  (east of Bilewater) and is drawn; five (Undersea, BlueIsland, Bay_Fort, Galleon, Kelp_Forest)
+  lie over one another east of it, each shown by its own map (`HasBaySeaMap`…), their rooms a
+  level deeper. `tools/extract-map.py` SEA_LATER leaves them out until their design. The Bay joins
+  Bilewater (Shadow_23) to the Aqueduct (Aqueduct_05), round the Grand Gate: gen-spots' Act 1 flood
+  doesn't go through bay_* rooms until what opens them is read.
+- **The base game moved too**: the High Halls' area (`Hang`) is inside Cog on the map now
+  (`extract-map.py` reads a zone inside another as its own area, as before); nine of the
+  expansion's wishes count toward Act 3's 17 points (25 → 33.5); Frey's gramophone also asks for
+  the Vaultkeeper's melody; a fifth Simple Key door (Bay_Fort_08); a «Wall Slam Damager» on four
+  enemies. The wiki renamed two gauntlets ("Sinner's Road 1" and "Whiteward 1" lost their number:
+  `gen-gauntlets.js` KEPT keeps their ids), took the {{damage}} off three enemy pages, and the
+  Witch's Needle Strike reads 6/9/12/15 (was 7/10/14/17).
+- **Hand keys by index** (`extra:N`, `pin:N` in tools/gen-requires.js HAND) don't follow a list
+  that shifts, as js/map-fixes.js does: 47 were rekeyed by hand with follow-fixes' pairing. Making
+  them follow on their own is a step to take before the next patch.
+
+Phase 2 (all of Sea of Sorrow's content, through /orchestrate): the open sea's map (a design
+round first), the Bay's wishes and people, the Journal's new entries, the Tools' and Crest's ways,
+rooms and Acts, Squill's shop, the Bay's travel (the Boatbug, the submersible's map).
+
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
 two weeks of September 2026).

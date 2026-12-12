@@ -377,11 +377,14 @@ def scene(args):
         own = bools.get(gid)
         flag = (own or go) if own is not None else None
         if f[0] in BUDS:
-            b = bool_go.get(f[2])
-            if b is None:
+            # One with no persistentBroken at all isn't saved once broken: it's there every visit (Sea
+            # of Sorrow's in Bay_Island_Basement, 1.1.33339), so no flag. One pointing at a bool not
+            # found stops the run.
+            b = bool_go.get(f[2]) if f[2] else None
+            if f[2] and b is None:
                 fail(f'{name}: a {f[0]} with no persistentBroken of its own')
             if grown(gid) is not True:
-                out['items'].append([BUDS[f[0]], name, f[0], go, bools[b] or of_go[b].m_GameObject.read().m_Name, *xy])
+                out['items'].append([BUDS[f[0]], name, f[0], go, (bools[b] or of_go[b].m_GameObject.read().m_Name) if b is not None else None, *xy])
         elif f[0] == 'CollectableItemPickup':
             if f[2][1] not in ('Quest', 'MainQuest'):   # one that only waits on a quest isn't the thing
                 out['items'].append([f[2][0], name, f[0], go, flag, *xy])

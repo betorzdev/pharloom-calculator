@@ -37,7 +37,7 @@ Obtained by playing the [[Needolin]] in a decaying house on the eastern edge of 
 
 {{Localisation
 |DEname = Oberflächen-Memento
-|DEmeaning = Surfaces Memento
+|DEmeaning = Surface Memento
 |ESname = Recuerdo de la superficie
 |ESmeaning = Memento of the Surface
 |FRname = Souvenir de la surface

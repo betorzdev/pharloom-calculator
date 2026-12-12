@@ -1,0 +1,85 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox Enemy
+|image = B Groll
+|health = 40
+|hasdrop = true
+|sh1 = 3-5
+|sh2 = 4-7
+|damage_modifiers = {{SS Spaced Damage Modifiers|2|1.25|1.25|1|1}}
+|numbers_required = 25
+}}
+
+{{Quote
+|Hr = Journal
+|Flighted scavenger that nests in sea cliffs and other high places. Searches for food in large, noisy flocks.<hr/>
+I should be repulsed by their constant crude croaking, but heard distant on the ocean's winds I find it calming company.
+}}
+
+<b>Grolls</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Behaviour and Tactics ==
+{{MissingInfo}}
+
+== [[Needolin]] Dialogue ==
+{{SS Needolin|columns = 2|
+* Glide, and glide...
+* These heights... all ours...
+* These eggs... to hatch...
+* Lifted on winds...
+* Away! Away! Only us...
+* Our nests! Our food! Ours!
+}}
+
+== Location ==
+Grolls can be found in [[Pharloom Bay]], [[Clambite Cove]], [[the Salty Shell]], [[Sharpshoal Reef]], [[Twin Isles]], the [[Scourer's Fort]], [[Saltbreak Manor]], [[the Pillars]], and on [[Gamorga]].
+
+{{Gallery
+|Image1 = Mapshot SS Groll 01.png!Location in Pharloom Bay
+|Image2 = Mapshot SS Groll 02.png!Location in Clambite Cove
+|Image3 = Mapshot SS Groll 03.png!Location in the Salty Shell
+|Image4 = Mapshot SS Groll 04.png!Location in Sharpshoal Reef
+|Image5 = Mapshot SS Groll 05.png!Location in Twin Isles
+|Image6 = Mapshot SS Groll 06.png!Location in the Scourer's Fort
+|Image7 = Mapshot SS Groll 07.png!Location in Saltbreak Manor
+|Image8 = Mapshot SS Groll 08.png!Location in the Pillars
+|Image9 = Mapshot SS Groll 09.png!Location on Gamorga
+}}
+
+== Gallery ==
+{{MissingInfo}}
+
+{{Localisation
+|DEname = Gröwel
+|DEmeaning = 
+|ESname = Gravioto
+|ESmeaning = 
+|FRname = Groll
+|FRmeaning = 
+|ITname = Laride
+|ITmeaning = 
+|JAname = カモメムシ
+|JAromanised = 
+|JAmeaning = 
+|KOname = 그롤
+|KOromanised = 
+|KOmeaning = 
+|PTname = Gaivoso
+|PTmeaning = 
+|RUname = Гролл
+|RUromanised = 
+|RUmeaning = 
+|TWname = 格羅爾
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 格罗尔
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = GULL_SMALL
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

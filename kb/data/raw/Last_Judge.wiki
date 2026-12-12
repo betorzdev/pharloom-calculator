@@ -103,7 +103,7 @@ The Last Judge's arena was created around November 2019 and placed in the [[Cut 
 
 The initial location of the Last Judge was in the Coral Steps segment of the Red Coral Gorge area. They were first revealed and named in February 2021's ''EDGE Magazine'' issue with a screenshot.<ref name="edge">[https://pocketmags.com/edge-magazine/february-2021 <i>Edge Magazine</i> February 2021 edition], p. 63.</ref>  The Coral Steps were cut and reworked into the Blasted Steps in 2021, but the Last Judge's arena received minimal changes. Additional footage of them was revealed in the June 2022 ''Xbox Game Pass Reveal Trailer'' and other 2022 Xbox promotional material, where they had a much deeper voice than in the final game, likely not being voiced by Lauren Koopowitz.<ref>[https://www.youtube.com/watch?v=JSfuFlhsxZY Hollow Knight: Silksong - Xbox Game Pass Reveal Trailer - Xbox & Bethesda Games Showcase 2022]</ref> As of then, Bellshrines were not required to be rung prior to fighting the Last Judge, as they were related to the later-cut [[Strung to Serve]] ending. 
 
-[[Team Cherry]] considered making the Last Judge drop a [[Silk Heart]]; a sketch note refers to it and so does unused code.<ref>[[:File:Ari SS Sketch 17.jpg|<i>Silksong</i> development sketch by Ari Gibson]]</ref> They also have a [[Black-Threading]] Multiplier of 2 in the files that can never be triggered in normal gameplay, as their defeat is required for the [[Flea Caravan]] to move to the Blasted Steps, a requirement for [[Act 3]].<ref>[[:File:Last Judge Black-threaded.png|Black-threaded Last Judge screenshot]]</ref> This may imply that earlier in development, they could have been encountered and battled in Act 3 under unknown circumstances. In the Last Judge footage seen at ACMI's ''Game Worlds'' exhibit, the Last Judge is seen having a different wind-up animation for their Thurible Spin attack.
+[[Team Cherry]] considered making the Last Judge drop a [[Silk Heart]]; a sketch note refers to it and so does unused code.<ref>[[:File:Ari SS Sketch 17.jpg|<i>Silksong</i> development sketch by Ari Gibson]]</ref> In the Last Judge footage seen at ACMI's ''Game Worlds'' exhibit, the Last Judge is seen having a different wind-up animation for their Thurible Spin attack.
 
 {{Gallery
 |Title = Gallery
@@ -126,7 +126,7 @@ The initial location of the Last Judge was in the Coral Steps segment of the Red
 
 == Trivia ==
 * The Last Judge wields a large thurible, a metal vessel for burning incense swung on a chain. They are often used in religious ceremonies, which may relate to their task of guarding the Citadel from the sinful.<ref name=journalentry/>
-* During the battle with Last Judge, the floor of the arena becomes progressively destroyed, specifically during their <b>Slam</b>, <b>Thurible Throw</b>, and <b>Leap</b> attack. The portions of the floor that are damaged remain so even if Hornet dies.
+* During the battle with Last Judge, the floor of the arena becomes progressively destroyed, specifically during their <b>Slam</b>, <b>Thurible Throw</b>, and <b>Leap</b> attack. The portions of the floor that are damaged remain so for the rest of the save file, even if Hornet dies.
 * The Last Judge is referred to as male in the <i>Silksong</i> section of ACMI's Game Worlds exhibit that details their boss fight's design.<ref>[https://www.reddit.com/r/Silksong/comments/1njc5l3/opening_night_at_acmi_screenworlds_in_melbourne/ Video tour of Game Worlds] on Reddit (2:00): <i>"Tall and lithe, he is able to reach Hornet at any height."</i></ref>
 
 {{History

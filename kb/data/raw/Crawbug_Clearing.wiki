@@ -43,7 +43,7 @@ After bringing 25 Ragpelt to Creige, he rewards Hornet with a [[Crafting Kit]] u
 *The existence of [[Cut Content (Silksong)/Text#Creige|cut Creige dialogue]] that had clearing this wish while also not freeing Bellhart as prerequisites implies that originally, this wish could be granted before defeating Widow.
 {{Localisation
 |DEname = Krähfer-Keulung
-|DEmeaning = Craw Culling
+|DEmeaning = Craw Culling<br><small><i>Krähfer</i> is the name of the [[Craws]] in German, a portmanteau of <i>Krähe</i> (crow) and <i>Käfer</i> (bug).</small>
 |ESname = Limpieza de cuervones
 |ESmeaning = Cleaning of Craws
 |FRname = Nettoyage de corbotères

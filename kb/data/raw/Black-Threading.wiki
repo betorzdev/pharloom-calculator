@@ -196,7 +196,7 @@ The enemies below may be black-threaded and if so, always appear blackened on ro
 {{MissingInfo|add more cases of automatic black-threaded enemies}}
 
 ===Unique Enemies===
-The following enemies and bosses can only be found in a black-threaded state or otherwise corrupted by the Void, despite being considered unique entities. {{MissingInfo|someone please finish this list I just added the ones I knew off of the top of my head}}
+The following enemies and bosses can only be found in a black-threaded state or otherwise corrupted by the Void, despite being considered unique entities.
 <div class="mw-collapsible mw-collapsed">
 * [[Lost Garmond]]
 * [[Lost Lace]]

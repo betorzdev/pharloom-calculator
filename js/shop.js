@@ -36,7 +36,7 @@
     {"item": "Forge Tool Kit", "vendor": "forge-daughter", "piece": 107, "name": "INV_MSG_TOOLKIT", "price": 180, "flag": "PurchasedForgeToolKit"},
     {"item": "Bellhart Crest Socket", "vendor": "frey", "piece": 42, "name": "INV_NAME_CREST_SOCKET", "price": 330, "flag": "PurchasedBelltownMemoryLocket"},
     {"item": "Bellhart Furnishing Desk", "vendor": "frey", "thing": "BelltownFurnishingDesk", "name": "SHOP_ITEM_FURNISHING_DESK_NAME", "price": 380, "needs": ["BelltownHouseVisited", "IsAnyRelicsDeposited"], "flag": "BelltownFurnishingDesk"},
-    {"item": "Bellhart Furnishing Gramaphone", "vendor": "frey", "thing": "BelltownFurnishingGramaphone", "name": "SHOP_ITEM_FURNISHING_GRAMAPHONE_NAME", "price": 490, "needs": ["BelltownHouseVisited", "LibrarianCollectionComplete", "BelltownFurnishingDesk"], "flag": "BelltownFurnishingGramaphone"},
+    {"item": "Bellhart Furnishing Gramaphone", "vendor": "frey", "thing": "BelltownFurnishingGramaphone", "name": "SHOP_ITEM_FURNISHING_GRAMAPHONE_NAME", "price": 490, "needs": ["BelltownHouseVisited", "BelltownFurnishingDesk", "LibrarianCollectionComplete", "HasMelodyLibrarian"], "flag": "BelltownFurnishingGramaphone"},
     {"item": "Bellhart Furnishing Lights", "vendor": "frey", "thing": "BelltownFurnishingFairyLights", "name": "SHOP_ITEM_FURNISHING_LIGHTS_NAME", "price": 320, "needs": ["BelltownHouseVisited"], "flag": "BelltownFurnishingFairyLights"},
     {"item": "Bellhart Furnishing Paint", "vendor": "frey", "thing": "BelltownHouseColour", "name": "SHOP_ITEM_FURNISHING_PAINT_NAME", "price": 520, "needs": ["BelltownHouseVisited"]},
     {"item": "Bellhart Furnishing Spa", "vendor": "frey", "thing": "BelltownFurnishingSpa", "name": "SHOP_ITEM_FURNISHING_SPA_NAME", "price": 1100, "needs": ["BelltownHouseVisited", "BelltownFurnishingSpaAvailable"], "flag": "BelltownFurnishingSpa"},
@@ -116,8 +116,11 @@
 
   const REWARDS = {
     "Ant Trapper": {"piece": 17},
+    "Bay Gull Eggs": {"thing": "Rosary_Set_Large"},
+    "Bay Linecaster": {"thing": "Crest Socket Unlocker"},
     "Beastfly Hunt": {"piece": 6},
     "Broodmother Hunt": {"thing": "Rosary_Set_Large"},
+    "Courier Delivery Bay": {"thing": "Money Reward", "count": 410, "countAct3": 480},
     "Courier Delivery Bonebottom": {"thing": "Money Reward", "count": 150, "countAct3": 180},
     "Courier Delivery Dustpens Slave": {"thing": "Money Reward", "count": 260, "countAct3": 290},
     "Courier Delivery Fixer": {"thing": "Money Reward", "count": 150, "countAct3": 180},
@@ -130,12 +133,14 @@
     "Extractor Blue": {"tool": "plasmium-phial"},
     "Extractor Blue Worms": {"thing": "Plasmium Gland"},
     "Fine Pins": {"thing": "Rosary_Set_Large"},
+    "Giant Gull Hunt": {"thing": "Rosary_Set_Huge_White"},
     "Great Gourmand": {"piece": 67},
     "Huntress Quest": {"tool": "longclaw"},
     "Huntress Quest Runt": {"tool": "longclaw"},
     "Journal": {"piece": 105},
     "Pilgrim Rags": {"thing": "Rosary_Set_Medium"},
     "Pinstress Battle": {"tool": "pin-badge"},
+    "Retrieve Fishing Hooks": {"tool": "salt-satchel"},
     "Roach Killing": {"tool": "tacks"},
     "Rock Rollers": {"piece": 44},
     "Save the Fleas": {"tool": "flea-brew"},
@@ -150,7 +155,7 @@
 
   const NEEDLE = {"further": 450, "final": 680};
 
-  const UNSOLD = ["Belltown Tool Pouch", "Forge Tacks Tool", "Grindle Reserve Bind"];
+  const UNSOLD = ["Bay Saltpilo", "Belltown Tool Pouch", "Forge Tacks Tool", "Grindle Reserve Bind"];
 
   const MACHINES = [
     {"item": "Arborium Map", "scene": "arborium_11", "price": 70},

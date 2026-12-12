@@ -153,3 +153,5 @@ After completing the quest, a [[Rosary Necklace]] is rewarded, worth {{R|120}}. 
 {{Refs|hr=SS}}
 
 {{SS Nav Wishes}}
+
+[[fr:Vêtements de pèlerin]]

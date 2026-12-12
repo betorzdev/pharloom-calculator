@@ -20,3 +20,5 @@
 [[File:HJ_Minister.png|35x35px|link=Minister]] Minister, top centre
 | Minister descends shortly after initiating the Choir Clapper.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

@@ -5,21 +5,21 @@
 |health = 45/{{BT|90}} 
 |damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1|1|1|1}}
 |numbers_required = 16
-|singnum = 1
 }}
+
 {{Quote
 |Hr = Journal
 |Drifting creature with a wide coral mask and hard proboscis to stab its prey.<hr/>
 Passively waits for prey to blunder into its path. A technique that should not necessarily be derided. Whatever is effective is best.
 }}
 
-<b>Pokenabbins</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are flying creatures with sharp proboscis.
+<b>Pokenabbins</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are flying creatures with coral masks and hard proboscises.<ref>Pokenabbin [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Drifting creature with a wide coral mask and hard proboscis to stab its prey."</i></ref>
 
 == Behaviour and Tactics ==
-Pokenabbins fly from side to side and perform a short diagonal-only dash at Hornet when she approaches. After attacking, they return to their original flying behaviour.
+Pokenabbins fly from side to side and perform a short diagonal-only dash at [[Hornet (Silksong)|Hornet]] when she approaches. After attacking, they return to their original flying behaviour.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Pokenabbins have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Pokenabbins have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -30,16 +30,17 @@ Pokenabbins fly from side to side and perform a short diagonal-only dash at Horn
 }}
 
 == Location ==
-Pokenabbins are primarily found in the [[Sands of Karak]]. Three of them can be found in the tall room directly above the entrance from the [[Blasted Steps]]. The others are located in the platforming areas to the east.
+Pokenabbins can be found in [[Sands of Karak]].
 {{Gallery
-|Image1 = Mapshot SS Pokenabbin 01.png!Location in the Sands of Karak.
+|Image1 = Mapshot SS Pokenabbin 01.png!Locations in Sands of Karak
 }}
 
 ==Gallery==
 {{Gallery
-|Image1 = Screenshot SS Pokenabbin 01.png!Pokenabbin in Sands of Karak
+|Image1 = Screenshot SS Pokenabbin 01.png!Flying
 |Image2 = Screenshot SS Pokenabbin 02.png!Attacking
-|Image3 = Screenshot SS Pokenabbin 03.png!Singing
+|Image3 = Screenshot SS Pokenabbin 03.png!Reacting to the Needolin
+|Image4 = Screenshot SS Pokenabbin 04.png!Killed by [[Shakra]]
 }}
 
 {{Localisation

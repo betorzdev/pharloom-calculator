@@ -57,7 +57,7 @@ Nuphars can be found in [[Lost Verdania]].
 |JAmeaning = Nuphar
 |KOname = 수련잎
 |KOromanised = Suryeonip
-|KOmeaning = Water Lily Leaf
+|KOmeaning = Water Lily Leaf<br><small>May also be a play on the fact that {{lang|ko|잎}} <i>ip</i> (leaf) is a homophone with {{lang|ko|입}} <i>ip</i> (mouth).</small>
 |PTname = Nenúfar
 |PTmeaning = Nenuphar
 |RUname = Пастецвет

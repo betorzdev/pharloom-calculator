@@ -12,12 +12,12 @@ Expand Crests in the Crest pane of the Menu.
 |Memories only weigh us down, but some pilgrims still cling to them with unseemly devotion. This memory isn't yours, but perhaps you could find some use for it?
 |[[Mort]]}}
 
-<b>Memory Lockets</b> are [[Items (Silksong)#Upgrades|Items]] used to expand the capabilities of [[Crests]]. Each Crest starts with a different number of locked slots for {{CrestSlot|Red}}Red, {{CrestSlot|Blue}}Blue, and {{CrestSlot|Yellow}}Yellow [[Tools]], which can be unlocked by using Memory Lockets in the Crest menu. This can be done even if Hornet is not sitting at a [[Bench (Silksong)|bench]].
+<b>Memory Lockets</b> are [[Items (Silksong)#Upgrades|upgrade items]] in <i>[[Hollow Knight: Silksong]]</i>. They are precious artefacts holding a memory that can be used to unlock [[Tool]] slots within [[Crests]].<ref>{{cite|manualss|: <i>"Consume these precious artefacts to unlock additional sockets in each Crest."</i>}}</ref>
 
 == Use ==
-Memory Lockets are used to unlock Tool slots in [[Crests]], allowing Hornet to equip more {{CrestSlot|Red|s}}, {{CrestSlot|Blue|s}}, and {{CrestSlot|Yellow|s}}.
+Memory Lockets are used to unlock Tool slots in [[Crests]] within the menu, allowing Hornet to equip more {{CrestSlot|Red|s}}, {{CrestSlot|Blue|s}}, and {{CrestSlot|Yellow|s}}. This can be done even if [[Hornet (Silksong)|Hornet]] is not sitting at a [[Bench (Silksong)|bench]].
 
-After acquiring new Crests and unlocking more slots, [[Hornet (Silksong)|Hornet]] can speak to [[Eva]], who will grant her upgrades based on the current amount of slots unlocked, including [[Tools]] and [[Skills and Abilities (Silksong)#Silk Skills|Silk Skill]] slots. This does not count any slots from the [[Hunter Crest]], or any unused Memory Lockets in the inventory.
+After acquiring new Crests and unlocking more slots with Memory Lockets, Hornet can speak to [[Eva]], who will grant her upgrades based on the current amount of slots unlocked. This does not count any slots from the [[Hunter Crest]], or any unused Memory Lockets in the inventory.
 
 {{Gallery
 |Image1 = Mapshot SS Eva 01.png!Location of [[Eva]] in [[Weavenest Atla]]

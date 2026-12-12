@@ -1,5 +1,4 @@
 {{SS Infobox Enemy
-| title1 = Covetous Pilgrim
 |image1 = <gallery>
 B Covetous Pilgrim.png|Hunter's Journal
 Covetous Pilgrim Idle.png|Idle
@@ -8,45 +7,56 @@ Covetous Pilgrim Without Shawl.png|Without Shawl
 | health = 85 <br> 130 ([[Bilewater]])
 | hasdrop = true
 | r1 = 55
-| r2 = 60<br>[[Pilgrim Shawl]]
+| r2 = 60
+| drops = [[Pilgrim Shawl]]
 | damage_modifiers = {{SS Spaced Damage Modifiers|1|0.8|0.7|0.6|0.6}}
 | numbers_required = 2
-|singnum=1
 | va = Matthew Fitzgerald<ref>Matthew Fitzgerald is credited in Covetous Pilgrim's audio files.</ref>
 }}
 
 {{Quote
-|Strong bug replete with rosaries. If angered they will whip their strings in a ceaseless onslaught.<hr/>Is this abundance a sign of purity or greed? The way faith is measured in this land is curious indeed.
+|Strong bug replete with rosaries. If angered they will whip their strings in a ceaseless onslaught.<hr/>
+Is this abundance a sign of purity or greed? The way faith is measured in this land is curious indeed.
 |Hr = Journal
 }}
 
-<b>Covetous Pilgrims</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are strong pilgrims holding an abudance of strung up [[Rosary|Rosaries]] that they use as a whip.<ref>Covetous Pilgrim [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Strong bug replete with rosaries. If angered they will whip their strings in a ceaseless onslaught."</i></ref>
+<b>Covetous Pilgrims</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are strong pilgrims holding an abundance of strung up [[Rosaries]] that they use as a whip.<ref>Covetous Pilgrim [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Strong bug replete with rosaries. If angered they will whip their strings in a ceaseless onslaught."</i></ref>
 
 == Behaviour and Tactics ==
-Covetous Pilgrims do not naturally wander, and start out crouched and muttering to themselves. Once they notice Hornet, they yell and will now attack her when she is within range.<br>
-Covetous Pilgrims walk towards Hornet in between attacks, and have 4 moves:
+Covetous Pilgrims are found crouched and muttering to themselves. Once they notice [[Hornet (Silksong)|Hornet]] or take damage, they yell and start patrolling. Covetous Pilgrims have four moves:
+* <b>Charge:</b> Charges towards Hornet, stopping once she is behind them or when they reach a wall or an edge.
+* <b>Leaping Lash:</b> Jumps towards Hornet or slightly backwards, then, as they land, lashes their [[Rosary]] string in an overhead swing in front of themself, covering a large area. A Rosary may fly off the Covetous Pilgrim during this lash.
+* <b>String Flail:</b> Spins their Rosary string, then whips it ahead of and behind themself, three times in each direction. Rosaries may fly off the Covetous Pilgrim during this attack.
+* <b>Retreat:</b> Slides backwards a set distance. This move is always chosen after <b>String Flail</b> and <b>Leaping Lash</b> if Hornet is near, but it is cancelled if there is a wall or an edge behind the Covetous Pilgrim.
 
-* <b>Charge:</b> The Covetous Pilgrim charges towards Hornet, stopping once she is behind it or it hits a wall.
-* <b>Leaping Lash:</b> Jumps towards Hornet, then lashes with its Rosary string in an overhead swing in front of itself as it lands, covering a large area. A Rosary may fly off the Covetous Pilgrim during the lash of this attack.
-* <b>String Flail:</b> It spins its Rosary strings before whipping them ahead of and behind itself 3 times. Rosaries may fly off the Covetous Pilgrim during this attack.
-* <b>Retreat:</b> Slides backwards a set distance, often used after missing an attack and when Hornet is close to it.
+After performing a move, Covetous Pilgrims return to patrolling, and a timer starts counting the cumulative time Hornet spends inside their combat range (roughly three times the range of <b>String Flail</b>). When the timer reaches 1.5 seconds, they charge at Hornet. The timer resets each time patrolling resumes.
 
-All the Covetous Pilgrim's attacks, including contact damage, deal {{Damage|2}}.
+Other attacks are chosen based on how close Hornet is:
+* If Hornet is within the range of <b>String Flail</b>, the attack weights are: <b>String Flail</b> (54.5% chance to be chosen, performed at most three times in a row, guaranteed after three misses), <b>Retreat</b> (18.2% / 1 / 5), forward <b>Leaping Lash</b> (13.6% / 2 / 4), and backward <b>Leaping Lash</b> (13.6% / 1 / 4).
+* If Hornet is just outside the range of <b>String Flail</b>, there is a 50% chance that one of the following attacks is chosen: <b>Charge</b> (60% / 2 / 2) or forward <b>Leaping Lash</b> (40% / 2 / 2).
+
+After <b>Retreat</b>, if Hornet is within the range of <b>String Flail</b>, the next attack is <b>String Flail</b> (50% / 3 / 3), forward <b>Leaping Lash</b> (25% / 2 / 4), or backward <b>Leaping Lash</b> (25% / 1 / 4). If she is just outside the range, the next attack is <b>Charge</b> (60% / 2 / 2) or forward <b>Leaping Lash</b> (40% / 2 / 2).
+
+Each whip during <b>String Flail</b> and <b>Leaping Lash</b> has a 10% chance of making a Rosary fall off, but this cannot happen twice in a row, and it is guaranteed after nine misses. When damaged, Covetous Pilgrims drop a Rosary with a 35% chance, but never twice in a row, and it is guaranteed after three misses.
+
+Each Covetous Pilgrim has an initial pool of Rosaries, which is reduced by every bead that falls off during the fight. The pool is {{R|55}} for the Covetous Pilgrim in [[Shellgrave]] and {{R|75}} for those in [[Bonegrave]] and [[Bilewater]]. When defeated, Covetous Pilgrims drop at most {{R|60}}, and any beads above that limit are lost. Additionally, Covetous Pilgrims stop dropping Rosaries during the fight once their pool falls to {{R|20}}.
+
+Covetous Pilgrims deal {{Damage|2}} with their attacks and on contact.
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
 * Holy, holy, gather it up!
 * All is mine... for me, for me!
-* A little more... ‘tis all I need...
+* A little more... 'tis all I need...
 * To ascend... triumphantly...
 }}
 
 == Location ==
-A total of three Covetous Pilgrims can be found throughout [[Pharloom]] but only two can exist at a time. One can be found in [[Shellwood]]'s grave west of the area. Another can be found at [[Shakra]]'s former camp in [[Bilewater]] once [[Groal the Great]] has been defeated. The last only appears in [[Act 3]] at [[Bonegrave]] in [[Bone Bottom]].
+A total of three Covetous Pilgrims can be found throughout [[Pharloom]], and none of them respawn once killed. One can be found in [[Shellgrave]] before the start of [[Act 3]]. Another appears at [[Shakra]]'s former camp in [[Bilewater]] once [[Groal the Great]] is defeated. The last only appears in Act 3 at [[Bonegrave]] in [[Bone Bottom]].
 {{Gallery
-|Image1 = Mapshot SS Covetous Pilgrim 01.png!Location in Shellwood
+|Image1 = Mapshot SS Pinmaster Plinney 02.png!Location in Shellwood in Act 1/2
 |Image2 = Mapshot SS Covetous Pilgrim 02.png!Location in Bilewater
-|Image3 = Mapshot SS Covetous Pilgrim 03.png!Location in Bone Bottom
+|Image3 = Mapshot SS Covetous Pilgrim 03.png!Location in Bone Bottom in Act 3
 }}
 
 ==Gallery==
@@ -54,24 +64,22 @@ A total of three Covetous Pilgrims can be found throughout [[Pharloom]] but only
 |Image1 = Screenshot SS Covetous Pilgrim 01.png!In Shellwood
 |Image2 = Screenshot SS Covetous Pilgrim 02.png!In Bilewater
 |Image3 = Screenshot SS Covetous Pilgrim 03.png!In Bone Bottom in Act 3
-|Image4 = Screenshot SS Covetous Pilgrim 04.png!Charge attack
-|Image5 = Screenshot SS Covetous Pilgrim 05.png!Leaping Lash attack
-|Image6 = Screenshot SS Covetous Pilgrim 06.png!String Flail attack
+|Image4 = Screenshot SS Covetous Pilgrim 04.png!Charge
+|Image5 = Screenshot SS Covetous Pilgrim 05.png!Leaping Lash
+|Image6 = Screenshot SS Covetous Pilgrim 06.png!String Flail
 |Image7 = Screenshot SS Covetous Pilgrim 07.png!Retreat
-|Image8 = Screenshot SS Covetous Pilgrim 08.png!Responding to the Needolin
-|Image9 = Screenshot SS Covetous Pilgrim 09.png!Without shawl during <i>[[Garb of the Pilgrims]]</i>
+|Image8 = Screenshot SS Covetous Pilgrim 08.png!Reacting to the Needolin
+|Image9 = Screenshot SS Covetous Pilgrim 09.png!Without shawl during the <i>[[Garb of the Pilgrims]] wish</i>
 }}
 
 == Trivia ==
-*The 1.0.27535 and 1.0.27776 versions of <i>Silksong</i> playable on PlayStation 4 and Nintendo Switch respectively, which are older than the PC launch version (1.0.28324), have different journal notes from Hornet:<ref>[https://docs.google.com/document/d/1GaNLkTTszFKFv55DZj3Iw1hTUi6gbstSR56WXizrMAI Silksong Switch full text] on Google Docs</ref>
-:"<i>Is their wealth a sign of purity or greed? Surely most would see it as sin to horde so much?</i>"
-* Covetous Pilgrims are unable to become [[Black-Threaded]] during Act 3.
-* Covetous Pilgrims are one of the few enemies that never respawns.
-* Rosaries dropped by Covetous Pilgrims always drop in single Rosaries instead of Shell or Pearl Rosaries.
+* The PlayStation 4 (1.0.27535) and Nintendo Switch (1.0.27776) versions of <i>Silksong</i> that predate the PC launch version (1.0.28324) have a different Hunter's Journal entry for Covetous Pilgrims:<ref>[https://docs.google.com/document/d/1GaNLkTTszFKFv55DZj3Iw1hTUi6gbstSR56WXizrMAI Silksong Switch full text] on Google Docs</ref><br><i>"Is their wealth a sign of purity or greed? Surely most would see it as sin to horde so much?"</i>
+* Covetous Pilgrims drop only regular [[Rosaries]] instead of Shell or Pearl Rosaries.
+* Covetous Pilgrims were originally intended to drop [[Rosary String]]s upon death.<ref><code>HealthManager.ItemDropProbability</code></ref>
 
 {{Localisation
 |DEname = Habgierige Pilgerin
-|DEmeaning = Greedy Pilgrim
+|DEmeaning = Greedy Pilgrim (feminine)
 |ESname = Peregrino codicioso
 |ESmeaning = Greedy Pilgrim
 |FRname = Pèlerin cupide

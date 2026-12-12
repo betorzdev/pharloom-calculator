@@ -30,6 +30,8 @@ The <b>Claw Mirrors</b> increase the base damage to 15, with the 2 ticks of extr
 
 Claw Mirrors work well with the [[Witch Crest]] as it increases the overall damage each Bind, allowing for even more aggressive play, though it is possible for the Claw Mirrors' damage to kill an enemy, preventing the thrashes from healing their full amount.
 
+That, and the Seafarer Crest, which will activate the explosion three times (four if used with [[Multibinder]]), for a total of around 250 damage (it should be 268 based on the raw damage numbers but all the extra little damage ticks after each explosion don't get to fully take effect, and they don't stack).
+
 == How To Acquire ==
 <b>Claw Mirror</b> is dropped by [[Trobbio]] after defeating him in [[The Stage]].
 
@@ -94,7 +96,7 @@ Claw Mirrors work well with the [[Witch Crest]] as it increases the overall dama
 {{Localisation
 |hr=false
 |DEname = Dunkler Spiegel
-|DEmeaning = Darker Mirror
+|DEmeaning = Dark Mirror
 |ESname = Espejo oscuro
 |ESmeaning = Dark Mirror 
 |FRname = Miroir Noir
@@ -118,7 +120,9 @@ Claw Mirrors work well with the [[Witch Crest]] as it increases the overall dama
 |ZHname = 黑色爪镜
 |ZHromanised = Hēisè zhuǎjìng
 |ZHmeaning = Black Claw Mirror
+|CODEname = DAZZLE_BIND_DARK
 }}
+
 ===Claw Mirrors===
 {{Localisation
 |hr=false

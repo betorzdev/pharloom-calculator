@@ -25,8 +25,9 @@
     // The ask under Your 100% (js/app.js, askHtml): the game's own word, then what it's for.
     supportAsk:     { es: 'Donar', en: 'Donate' },   // DONATE
     supportWhy:     { es: 'para mantener la web al día', en: 'to keep the site up to date' },
-    // Sea of Sorrow, Silksong's free expansion (js/app.js, renderSea): its name has no Spanish in any
-    // source yet (the game's text predates it), so it stays in English; the rest written for context.
+    // Sea of Sorrow, Silksong's free expansion (js/app.js, renderSea): its name as the game's text
+    // gives it since 1.1.33339 (the extras menu's); the rest written for context.
+    seaName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
     seaSoon:        { es: '{name} · 11 de diciembre', en: '{name} · 11 December' },
     seaSoonWhy:     { es: 'El mapa, el 100 % y el Diario se pondrán al día cuando salga', en: 'The map, the 100% and the Journal will be updated once it\'s out' },
     seaOut:         { es: '{name} ya ha salido', en: '{name} is out' },
@@ -175,7 +176,6 @@
 
     /* Your game: the start screen (js/app-home.js) */
     homeInviteBtn:  { es: 'Importar datos de guardado', en: 'Import Save Data' },   // PS4_SAVE_IMPORT_LABEL without its «PS4™»
-    homeCompletion: { es: 'Tu 100 %', en: 'Your 100%' },
     homeDiffers:    { es: 'El juego muestra {pct}: tu archivo es de una versión que cuenta distinto, o hay un fallo. Escríbenos.',
                       en: 'The game shows {pct}: your file is from a version that counts differently, or there\'s a bug. Write to us.' },
     homeJournal:    { es: 'Diario', en: 'Journal' },   // PANE_JOURNAL
@@ -184,7 +184,7 @@
     homeKingdom:    { es: 'Telalejana', en: 'Pharloom' },   // MQ_BELLSHRINES_LOC
     homeGhost:      { es: 'Aquí irá tu partida', en: 'Your game goes here' },
     homeAllParts:   { es: 'Todo en Progreso', en: 'Everything in Progress' },
-    homeGoProgress: { es: 'Lo que te falta para el 100 %', en: 'What\'s missing for 100%' },
+    homeGoProgress: { es: 'Lo que te falta para el {max}', en: 'What\'s missing for {max}' },
     aboutFold:      { es: 'Sobre esta web', en: 'About this site' },
     cat_tools:      { es: 'Herramientas', en: 'Tools' },
     cat_spools:     { es: 'Carretes de seda', en: 'Silk Spools' },
@@ -457,6 +457,7 @@
     mapHiddenNote:  { es: '{n} en esta sala', en: '{n} in this room' },
     // Eva's rewards: {npc} CREST_UPG_SHRINE_MAIN, {crest} CREST_HUNTER_NAME, {vest} UI_MSG_TITLE_EXTRASLOT_NAME.
     mapExtra_eva:   { es: 'Lo que da {npc}', en: 'What {npc} gives' },
+    crestEvolved:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },   // the Seafarer's: the game names it as the Crest
     mapEvaHunter:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },
     mapEvaYellow:   { es: '{vest}: ranura amarilla', en: '{vest}: yellow slot' },
     mapEvaBlue:     { es: '{vest}: ranura azul', en: '{vest}: blue slot' },
@@ -785,7 +786,7 @@
     pgOrder:        { es: 'Orden', en: 'Order' },
     pgByAct:        { es: 'Por acto', en: 'By Act' },
     pgNear:         { es: 'Más cerca', en: 'Nearest first' },
-    pg100:          { es: 'Para el 100 %', en: 'For 100%' },
+    pg100:          { es: 'Para el {max}', en: 'For {max}' },   // the game's most: 107% with Sea of Sorrow
     pgBeyond:       { es: 'Otros coleccionables', en: 'Other collectibles' },
     pgDone:         { es: 'Completo', en: 'Complete' },
     pgGot:          { es: 'Conseguido', en: 'Got' },
@@ -824,8 +825,8 @@
     pgHereEnd1:     { es: 'Paso {i} de {of} hacia el final: te queda {n} cosa.', en: 'Step {i} of {of} to the end: {n} thing left.' },
     pgHereEndStep:  { es: 'Paso {i} de {of} hacia el final.', en: 'Step {i} of {of} to the end.' },
     pgHereStep:     { es: 'Paso {i} de {of} hacia el Acto {m}.', en: 'Step {i} of {of} to Act {m}.' },
-    pgHere100:      { es: 'Para el 100 % te queda un {pct}.', en: '{pct} to go for 100%.' },
-    pgHereFull:     { es: 'Acto 3 y el 100 %: lo tienes todo.', en: 'Act 3 and 100%: you have it all.' },
+    pgHere100:      { es: 'Para el {max} te queda un {pct}.', en: '{pct} to go for {max}.' },
+    pgHereFull:     { es: 'Acto 3 y el {max}: lo tienes todo.', en: 'Act 3 and {max}: you have it all.' },
     pgHereNone:     { es: 'Silksong tiene tres actos. Sin un perfil cargado, esta pestaña es la guía: lo que pide el juego para pasar de uno a otro, y todo lo que cuenta para el 100 %.',
                       en: 'Silksong has three Acts. With no profile loaded, this tab is the guide: what the game asks to go from one to the next, and everything that counts for 100%.' },
     pgInviteTag:    { es: 'Sin perfil', en: 'No profile' },

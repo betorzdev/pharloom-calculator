@@ -28,7 +28,7 @@ The Dead Bug's Purse can be found on a corpse in the northeast portion of the [[
 
 {{Localisation
 |DEname = Handtasche eines toten Käfers
-|DEmeaning = Purse of a Dead Bug
+|DEmeaning = Handbag of a Dead Bug
 |ESname = Bolsa de bicho muerto
 |ESmeaning = Bag of a Dead Bug
 |FRname = Sac d'un insecte mort
