@@ -2046,9 +2046,12 @@ completion past 100% and the refresh first, then all the expansion's content, sp
   enemies. The wiki renamed two gauntlets ("Sinner's Road 1" and "Whiteward 1" lost their number:
   `gen-gauntlets.js` KEPT keeps their ids), took the {{damage}} off three enemy pages, and the
   Witch's Needle Strike reads 6/9/12/15 (was 7/10/14/17).
-- **Hand keys by index** (`extra:N`, `pin:N` in tools/gen-requires.js HAND) don't follow a list
-  that shifts, as js/map-fixes.js does: 47 were rekeyed by hand with follow-fixes' pairing. Making
-  them follow on their own is a step to take before the next patch.
+- **Hand keys by index** (`extra:N`, `pin:N` in tools/gen-requires.js HAND) didn't follow a list
+  that shifts, as js/map-fixes.js does: 128 were rekeyed by hand with follow-fixes' pairing. **Done**
+  (fix/requires-follow-lists): `tools/follow-fixes.js run()` now rekeys `js/map-fixes.js` and
+  `tools/gen-requires.js` in one pass with the same pairing, tiers and stop rules, rewriting only the
+  key literals in the source's strings (`tools/js-lex.js`, no parser) and its `EXTRAS[N]` cites in
+  comments; a key whose mark vanished stops both files, naming file, line and key.
 
 Phase 2 (all of Sea of Sorrow's content, through /orchestrate): the open sea's map (a design
 round first), the Bay's wishes and people, the Journal's new entries, the Tools' and Crest's ways,

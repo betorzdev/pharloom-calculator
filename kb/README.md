@@ -73,7 +73,7 @@ The order, and why:
    `wanted.json`, the scenes were read with an old list, and it says to run again `--from=wanted`.
 
 A step that stops is the run doing its job on a new patch (a Tool the wiki's tables don't know, a
-fix a mark can't follow): fix what it says, then `npm run refresh -- --from=<step>`; `--cache=<dir>`
+fix in `js/map-fixes.js` or a row in `tools/gen-requires.js` whose mark can't follow its list): fix what it says, then `npm run refresh -- --from=<step>`; `--cache=<dir>`
 keeps the slow scans of that patch (under `<dir>/<patch>/`) so the rerun is quick. When it ends,
 read the diff, run `npm test` and `npm run text -- --audit`, and `npm run check-pack` on new saves.
 Left out on purpose: `extract-battles.py` (prints, writes nothing), `extract-knight.py` (Hollow
