@@ -61,15 +61,18 @@ function about(page, lang) {
   const heading = cut < 0 ? `<span class="about-name${h1.length > 24 ? ' is-long' : ''}">${h1}</span>`
     : `<span class="about-name">${h1.slice(0, cut)}</span><span class="about-sub"><span class="about-colon">: </span>${h1.slice(cut + 2)}</span>`;
   const [lead, ...rest] = page.body;
+  /* Under Your game the block is folded (js/app.js, renderAbout), and the screen over it already has
+     Hornet and the way to import: only its words, with no art, no button and a heading of its size. */
+  const folded = (page.view || 'home') === 'home';
   const cta = (page.boss ? LABELS.bossCta : page.cta || LABELS.bossCta)[lang];
   const hero = `  <header class="about-hero">
-    ${art ? `<div class="about-art"><img src="${art}" alt="" loading="lazy"></div>` : ''}
+    ${art && !folded ? `<div class="about-art"><img src="${art}" alt="" loading="lazy"></div>` : ''}
     <div class="about-head">
       <h1 id="about-h">${heading}</h1>
       ${g.quote ? `<p class="about-quote">${g.quote[lang]}</p>` : ''}
       <p>${lead[lang]}</p>
-      <a class="about-cta" href="#" data-act="aboutUp">${cta} ›</a>
-    </div>
+${folded ? '' : `      <a class="about-cta" href="#" data-act="aboutUp">${cta} ›</a>
+`}    </div>
   </header>`;
   const figs = g.figs && g.figs.length ? `
   <dl class="about-figs">${g.figs.map((f) => `<div><dt>${f.k[lang]}</dt><dd>${f.v[lang]}</dd></div>`).join('')}</dl>` : '';
@@ -103,7 +106,7 @@ ${BOSS_PAGES.filter((p) => p !== page).map(face).join('\n')}
   </nav>` : '';
   // Indented to sit in index.html's .shell, where the region's markers are.
   return `<!-- about -->
-<section class="about" id="about" lang="${lang}" aria-labelledby="about-h">
+<section class="about${folded ? ' is-plain is-folded' : ''}" id="about" lang="${lang}" aria-labelledby="about-h">
 ${hero}${figs}${two}${text}
   ${CROWN}
   <div class="about-faq">

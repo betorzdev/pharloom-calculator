@@ -236,13 +236,14 @@
   /* The About block: the page's text for search engines. It's in the page's language and about
      its own screen, so it only shows there. */
   let aboutLinks = false;
-  /* With a save loaded, the block folds behind a disclosure (design/03-redesign.md, step 3): it
-     stays in the page, and opens in place. Search engines have no save, so they read it open. */
+  /* On Your game, and on any screen with a save loaded, the block folds behind a disclosure
+     (design/03-redesign.md, step 3): it stays in the page for search engines, and opens in place.
+     Your game's page comes folded (tools/pages.js), so that it isn't seen open for a moment. */
   let aboutOpen = false;
   function renderAbout() {
     if (!el.about) return;
     el.about.hidden = prefs.lang !== PAGE_LANG || prefs.view !== (PAGE_VIEW || 'home');
-    const folded = !aboutOpen && !!(App.activeSlot && App.activeSlot());
+    const folded = !aboutOpen && (prefs.view === 'home' || !!(App.activeSlot && App.activeSlot()));
     let btn = el.about.querySelector(':scope > .about-fold');
     if (folded && !btn) {
       el.about.insertAdjacentHTML('afterbegin', `<button type="button" class="disc-btn about-fold" aria-expanded="false" data-act="aboutFold"><span></span><span class="disc-ring">${chevron(false)}</span></button>`);
