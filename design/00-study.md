@@ -2081,8 +2081,7 @@ their Act and the road's points. Read in the scenes, the FSMs and the quest asse
   scene, and the wiki doesn't name it: left out, its point too (the game's 33.5 is 32.5 to be had).
   `gen-collectibles.js` stops if a patch ever offers it.
 - **On no map**, so without a mark: Hatchery Rock, where Sea of Sorrow ends, and the open water
-  where Bugs Adrift's raft is (its mark is the Boatbug's, who takes you). Reeler's Rite's twelve
-  reelbugs have no mark either.
+  where Bugs Adrift's raft is (its mark is the Boatbug's, who takes you).
 - **A person in several places** holds one at a time by the save (tools/gen-people.js HAND): the
   Fisher by his walk's timer, the raiders' captain, Meego, Seth by `SethNpcLocation`…
 
@@ -2143,12 +2142,41 @@ Bay_Treasure_Island), and its stop goes with `upgradedSeafarerCrest`. js/rooms.j
 have it, so a bench on any island reaches the rest; js/savefile.js lit carries the four checks no pin
 says. Not placed: Bay Saltpilo (in no stock), Reelers' Raft and Hatchery Rock (no room on the map;
 told on the Boatbug's and the Dauntilus's cards).
+**Resting inside the Seaswimmer** (`Bay_Submersible`, on no map) the game draws Hornet where it's
+moored: `GameMap.GetSceneName` takes the scene of `BaySubmersibleLocation` (thirteen places,
+`FastTravelScenes`) with `_sub` after it, an empty point its map has at eleven of them
+(`tools/extract-map.py` MOORED → `js/map.js` ROOMS). Hatchery Rock's two have none, and the game
+shows no Hornet there. `js/rooms.js` `sceneIn` is the one answer to "where is she", for the Map, Your
+game, the nearest and the steps; moored at `Bay_Armada` the site puts her on the Dauntilus's deck (`BESIDE`).
 
 **Found by a search** (12 December 2026, Albert's choice: publish what's done now, the fishing and the
 rest as they're ready). The pages' titles and texts name the expansion and the 107%, and it has its own
 page, `sea-of-sorrow/` (tools/pages-text.js `sos`), the Map opened on the Bay. Its names, fares, maps'
-prices and counts are checked against the data by test/pages.test.js. The fishing page (the 60
-reelbugs and where each is) goes with the fishing.
+prices and counts are checked against the data by test/pages.test.js. The fishing has its own,
+`reelbugs/` and `es/bichos-capturables/` (`reelbugs` there; the list of the sixty from the data,
+tools/pages-reelbugs.js), linked from this one.
+
+**The fishing** (12 December 2026, feat/fishing; 1.1.33339; the options and Albert's picks in
+design/03-redesign.md, step 6e). The sixty reelbugs (`Collectable Item Reelbug` assets), what each water
+holds with its weights, and where each water is, from the game's files: `tools/extract-reelbugs.py` →
+`kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 161 waters in
+149 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
+`reelNet`), and they travel in the phone hand-off.
+- **The odds** are of a bite, each weight over its group's with the lure the species takes. The Lava Lure
+  is for the eight that live only in lava, the Lifeblood Lure for five; the other 47 take the Linecaster's own.
+- **Scratch's rewards**: 12 (Reeler's Rite, the third Memory Locket), 22 Lava Lure, 36 Bedchamber Key,
+  60 Reeler's Memento and the achievement. None of it counts for the 107%.
+- **Where a water's mark goes** (`waterAt`): on its surface where a cast reaches it. The extractor gives
+  each water's open stretches (no terrain in them and three units of air above); the generator cuts
+  them to what the Map draws of the room (`tools/map-drawn.py` → `map-drawn.json`, `tools/map-point.js`
+  `drawn`), drops those less than half as wide as the widest, and takes the one nearest the room's middle.
+  One mark per room and group, its widest pool.
+- **By hand**, in gen-reelbugs.js, each with its reason, and one that stops being needed stops the run:
+  `AS` (a room the Map draws under another's name: Clover_01b, Under_13), `OPEN` (Bay_Cave_10's
+  stretch), `AT` (three rooms the Map draws nothing of, at the one point the game puts them;
+  and the Craw Lake's second room, at the first's door), `DRY` (eight waters no cast reaches: lava under the floor, a flood that
+  hasn't come, past the room's end, a shaft climbed once) and `OFF` (Bay_Open_Sea, Bay_Raft,
+  Bay_Treasure_Island: on no map; no species depends on them).
 
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
 is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
@@ -2176,6 +2204,30 @@ Act 3:
   Not given: the Deep Pearl's and the Trextant's, said by their own text (the Pearl's shield comes
   back after 7 needle hits or a bench; whether it takes a two-mask hit whole wasn't read), and how
   fast a rend follows.
+
+**The Map against other maps** (12 December 2026, fix/map-positions; 1.1.33339). Every Sea of Sorrow
+mark against the scenes' own places, then the Map against Gamer Guides' two maps (Pharloom, and the
+Undersea's with the Depths, the Fort, Gamorga, the Manor and the Dauntilus) and lootmap.gg's (base
+game only), each fitted by its benches and stations: a difference was a lead, the game's files
+decided. mapgenie answers scripts with a bot check, so it wasn't read. Nothing of the base game moved
+with 1.1 but two hidden corners the patch itself changed (Shellwood_11 lost a mask, Coral_37's is
+Steel Soul's now). What the files said was wrong, by its rule:
+- **A scene's origin is the room's corner, not a place**: the Shellwood_25 twig wall (the first object
+  of that name only reads Mosstown_03's: a wanted object is now the one saved under that name), the
+  Cogwork Core's Pristine Core (at the arena that drops it) and Sharpshoal Reef's chimes (at the
+  spyglass they raise: gen-spots HOLDER). A new one stops the run.
+- **What the Linecaster reels in is parked off the scene** until then: at what it hangs from (the
+  Drowned Depths' Psalm Cylinder).
+- **The Bay's Wishwall** is another object («Quest_Board Bay Variant»): it and the Salt Satchel sat at
+  the room's middle.
+- **A mask well off its scene** no longer pulls its room's hidden corner (Under_23, Song_11, Shadow_20,
+  Ward_01, Bay_Ship_02).
+- **A gate a key opens** was a gate and a locked door on one point (the Scourer's Fort's): the lock stays.
+And what was missing, which the save keeps and the completionist's list lacks: Sea of Sorrow's 32
+breakable walls, 18 rosary and 22 shell shard caches, Gamorga's three door levers, and the base
+game's four rosary shrines. Left out: the planks and fossils that only stand during the Dauntilus's
+escape, and the windows, as in the base game. With no layer for them, no mark: cannons, thread
+memories (a bool each: Bay_Fort_15's, the Manor's two), lore and collapsing floors.
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about

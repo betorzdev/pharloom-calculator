@@ -212,7 +212,12 @@
     const door = (view, name, line, art) => `<a class="hm-door" data-tab="${view}" href="${App.here(App.hashFor(view))}" data-act="view" data-value="${view}">
           <span class="hm-door-art" aria-hidden="true">${art}</span><span class="hm-door-name"${NT}>${esc(t(name))}</span><span class="hm-door-line">${esc(line)}</span></a>`;
     const w = App.wornNow ? App.wornNow() : null;
+    const sea = SS.journal.BOOK.filter((e) => e.expansion && CP.inBook(e, null)).length;
     return `<nav class="hm-doors" aria-label="${esc(t('homeDoors'))}">
+        <a class="hm-sea" href="${App.seaPage()}" data-act="sea" title="${esc(t('sosWithHint'))}">
+          <span class="hm-sea-art" aria-hidden="true"></span>
+          <span class="hm-sea-tx"><span class="hm-sea-name"${NT}>${esc(t('sosName'))}</span><span class="hm-sea-line">${esc(t('sosHas', { n: num(sea), r: num(SS.reelbugs.BUGS.length), max: pct(CP.MAX) }))}</span></span>
+          <img src="assets/sea-of-sorrow/compass.webp" alt="" width="46" height="46"></a>
         <div class="hm-doors-row">
           ${door('map', 'navMap', t('homeDoorMap'), pic('assets/map/door.webp', 1))}
           ${door('progress', 'navProgress', t('homeDoorProgress', { max: pct(CP.MAX) }), [icon('pieces/silk-heart'), icon('items/mask-shard'), icon('items/spool-fragment'), icon('items/crafting-kit')].map((s, i) => pic(s, i + 1)).join(''))}
@@ -227,13 +232,19 @@
      line with the time, Hornet at her bench with her summary either side (the summary round: C, A,
      C, A), and the 100% as one figure into Progress. Under it what changed since the previous save,
      short. What another tab owns isn't repeated here. */
-  const areaId = (a) => a.toLowerCase().replace(/_/g, '-');
-  const homeOf = (g) => (g.bench && SS.rooms.areaOf(g.bench)) || g.area;
+  /* Where she rests, by the scene she's in (js/rooms.js sceneIn: inside the Seaswimmer, where it's
+     moored): its area, whose light and map these are; a place the Map doesn't draw (Hatchery Rock,
+     the Reelers' Raft), by its own name (placeOf), with the light and map of the one beside it,
+     if any. */
+  const homeOf = (g) => {
+    const at = SS.rooms.sceneIn(g);
+    return SS.rooms.areaOf(SS.rooms.mapScene(at)) || (SS.rooms.placeOf(at) ? '' : g.area);
+  };
   /* The area's colours, on .hm: the whole screen is lit by them, its frame included (css/app.css,
      .hm:has(.hm-scene); design/03-redesign.md, step 3, one light). */
   const lightOf = (g) => {
     const home = g && homeOf(g);
-    return home ? ` style="--area-line:var(--area-${areaId(home)}-line, var(--spotlight));--area-fill:var(--area-${areaId(home)}-fill, var(--scene-glow))"` : '';
+    return home ? App.areaLight(home) : '';
   };
   /* Hornet between what she is and what she wears (design/03-redesign.md, step 3, the summary
      round): on her left the game's act card (ACT_n_SUPER over ACT_n_NAME) and her masks and silk as
@@ -256,7 +267,7 @@
     const c = CP.count(g);
     const h = Math.floor(m.time / 3600), min = Math.floor((m.time % 3600) / 60);
     const home = homeOf(g);
-    const areaName = home && CO.AREAS[home] ? pick(CO.AREAS[home]) : '';
+    const place = SS.rooms.placeOf(SS.rooms.sceneIn(g)) || CO.AREAS[home], areaName = place ? pick(place) : '';
     const inside = g.area && g.area !== home && CO.AREAS[g.area] ? pick(CO.AREAS[g.area]) : '';
     const steel = m.steel ? ` · <span${NT}>${esc(t(m.dead ? 'saveDefeated' : 'steelSoul'))}</span>` : '';
     const sub = [inside ? `<span${NT}>${esc(inside)}</span>` : '', steel.replace(/^ · /, ''), esc(t('impTime', { h: num(h), m: num(min) }))].filter(Boolean).join(' · ');

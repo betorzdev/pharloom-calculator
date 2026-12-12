@@ -121,6 +121,41 @@
     for (const [a, b] of Object.entries(SEA_WAYS)) link(a, b);
     return ride;
   }
+  /* The scene Hornet is in for a game: her bench's (respawnScene), but inside the Seaswimmer, whose
+     own (Bay_Submersible) is on no map, the place it's moored at. By the game's rule (1.1.33339,
+     read on 12-Dec-2026): GameMap.GetSceneName takes Bay_Submersible for the scene of the save's
+     BaySubmersibleLocation (FastTravelScenes, by the enum BaySubTravelLocations: MOORINGS) with
+     "_sub" after it, a point its map has at each island for this (js/map.js ROOMS). It looks at
+     BaySubEnteredFromScene first, but every load writes that anew from the location
+     (GameManager.FixUpSaveState), so the location says it all. Hatchery Rock's two have no point, nor
+     any place on the game's map: their scene as it is. No location (a slot kept before it was read,
+     None, one of a patch to come): the Seaswimmer's own, which is nowhere. Everything that starts
+     from where Hornet is asks here, never g.bench (but her bench's picture, which is that of the
+     Seaswimmer's chair: js/app-home.js). */
+  const MOORINGS = [null, 'Bay_01', 'Bay_Island_Twins', 'Bay_Island_Tavern', 'Bay_Island_Clam', 'Bay_Island_Test', 'Bay_Fort_01',
+    'Bay_Island', 'Bay_Island_Basement_03', 'Bay_Mansion', 'Bay_Cave_01', 'Bay_Armada', 'Bay_Island_Pillars', 'Bay_Treasure_Island'];
+  function sceneIn(g) {
+    const scene = (g && g.bench) || '';
+    const at = scene.toLowerCase() === 'bay_submersible' && MOORINGS[g.moored];
+    if (!at) return scene;
+    return M.ROOMS[at + '_sub'] ? at + '_sub' : at;
+  }
+  /* A scene the map doesn't draw, beside one it does → [that one, its respawn marker]: Hatchery Rock
+     where the Dauntilus lies (Bay_Armada), whose only way on is the ship's deck, where its "Death
+     Respawn Marker Entry" wakes who boards from there. The game draws no Hornet at Hatchery Rock; here
+     she's on the Dauntilus, its map under her. Not its last shore (Bay_Treasure_Island): nothing the
+     map draws is beside it, and no Hornet either. */
+  const BESIDE = { bay_armada: ['Bay_Ship_01', 'Death Respawn Marker Entry'] };
+  const mapScene = (scene) => (BESIDE[String(scene).toLowerCase()] || [scene])[0];
+  /* The places no area of the site names (areaOf: null), by the game's names: the map's Surface
+     branch holds the Border Caves (their scenes, Cradle_Destroyed_Challenge_*), and Sea of Sorrow
+     has the raft, Hatchery Rock's two scenes (both titled so) and the open water, off the Map. */
+  const PLACE = [[/^Cradle_Destroyed_Challenge/i, { es: 'Cuevas Fronterizas', en: 'Border Caves' }],   // ABOVE_CRADLE
+    [/^bay_raft$/i, { es: 'Balsa de faenantes', en: 'Reelers\' Raft' }],   // BAY_LOCATION_RAFT
+    [/^bay_(armada|treasure_island)$/i, { es: 'Roca Eclosión', en: 'Hatchery Rock' }],   // BAY_LOCATION_ARMADA
+    [/^bay_open_sea$/i, { es: 'Sotomar', en: 'Undersea' }]];   // UNDERSEA
+  const placeOf = (scene) => (PLACE.find(([re]) => re.test(scene)) || [])[1] || null;
+
   /* The ways out of a scene: its doors, and from a station a save has opened (lit: the map's
      pins by savefile.pinKey, "bellway Bellway_02"), every other open station of its kind; the
      open sea's by its own rules (seaRides). */
@@ -340,18 +375,20 @@
      point, or not at all (an interior: the Pilgrim's Rest, the Sprintmaster's cave), has no seat:
      sitting, she takes the game's pin for that bench, the one in her room or in a part of it
      (Tube_Hub's is in Tube_Hub_right: roomPiece) among `pins` (those shown), then among all; else
-     her room's point (its middle). → { x, y } in the map's pixels, or null with no room. */
+     her room's point (its middle), which inside the Seaswimmer is where the game draws her, at its
+     mooring (sceneIn). → { x, y } in the map's pixels, or null with no room. */
   const seatsOf = (scene) => {
     const SP = SS.spots || (typeof require === 'function' ? require('./spots.js') : {});
     return (SP.SEATS || {})[String(scene).toLowerCase()] || null;
   };
   function restPoint(g, pins) {
-    const scene = g && g.bench;
+    const at = sceneIn(g), scene = mapScene(at);
     const room = scene ? roomOf(scene) : null;
     if (!room) return null;
     const seats = seatsOf(scene) || {};
     const sits = g.rested !== false;
-    const name = g.marker && seats[g.marker] ? g.marker
+    const marker = scene === at ? g.marker : BESIDE[at.toLowerCase()][1];
+    const name = marker && seats[marker] ? marker
       : Object.keys(seats).find((n) => (sits ? /^RestBench/.test(n) : n === 'Death Respawn Marker'));
     if (name) return { x: seats[name][0], y: seats[name][1] };
     if (sits) {
@@ -382,6 +419,6 @@
     return best && { x: best.x, y: best.y };
   }
 
-  SS.rooms = { ENTRANCE, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT };
+  SS.rooms = { ENTRANCE, MOORINGS, sceneIn, mapScene, placeOf, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.rooms;
 })();

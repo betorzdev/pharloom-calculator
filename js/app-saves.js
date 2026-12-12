@@ -864,14 +864,16 @@
     const game = Math.floor(Number(m && m.completion) || 0), site = Math.floor(CP.count(g).total);
     return game > site ? { n, game, site } : null;
   };
-  /* The same for the Journal (12-Dec-2026, later): a 1.1 save read before the site had the
-     expansion's entries kept no kills of them, and its count is short of them. Every import since
-     writes how many entries it read (pharloom.meta book). */
+  /* The same for what the site learnt to read later of a 1.1 save: the Journal's entries (12-Dec-2026;
+     every import since writes how many it read, pharloom.meta book) and, with the Linecaster in hand,
+     the reelbugs (reelRead). One notice for both. */
   const staleBook = () => {
     const n = activeSlot();
     if (!store || !n) return null;
-    const m = F.metaOf(S.snapshot(store));
-    return m.version && !CP.beforeSos(m) && !Number.isInteger(m.book) ? { n } : null;
+    const snap = S.snapshot(store), m = F.metaOf(snap);
+    if (!m.version || CP.beforeSos(m)) return null;
+    const g = F.gameOf(snap);
+    return !Number.isInteger(m.book) || (g.tools.includes('linecaster') && !g.reelRead) ? { n } : null;
   };
   const staleBanner = () => {
     const s = staleSos(), b = s || staleBook(), name = `<span${NT}>${esc(t('sosName'))}</span>`;

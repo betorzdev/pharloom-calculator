@@ -74,6 +74,7 @@ figure on 92 real saves.
 The **264 entries** (Sea of Sorrow's 28 among them) by area or in the Journal's order, each in a ring that fills with its kills,
 and the ones missing closest to your bench. The count works as Nuu's: 258 for the Hunter's
 Memento (259 in Steel Soul; 230 and 231 for a save from before 1.1).
+Beside it, **Reelbugs**: Sea of Sorrow's sixty, each at the water where it bites best.
 
 </td>
 <td valign="top">
@@ -174,12 +175,14 @@ What's read from the installed game (each script's header says how):
 | `tools/extract-graph.py` | `js/graph.js` | How the rooms connect |
 | `tools/extract-entrances.py` | `kb/data/game/entrances.json` | Where each room's doors are, so what's inside an interior sits at its door on the Map |
 | `tools/extract-battles.py` | | The arenas, and how a save marks each gauntlet cleared |
-| `tools/extract-benches.py` | `js/benches.js` | Which bench each bench room has |
+| `tools/extract-benches.py` | `js/benches.js`, `assets/benches/` | Which bench each bench room has, and the pictures drawn from the game |
 | `tools/extract-crests.py` | `assets/crests/`, `js/crest-slots.js` | Each Crest's art and where its slots sit |
 | `tools/extract-hero.py` | `js/hero.js` | Each Crest's slash timings |
 | `tools/extract-hornet.py` | `assets/hornet/` | The frames of the Hornet who walks the page |
 | `tools/extract-journal-rooms.py` | `js/journal-rooms.js` | Where each Journal entry is found |
 | `tools/extract-journal-art.py` | `assets/journal/` | Each Journal entry's whole drawing |
+| `tools/extract-reelbugs.py` | `kb/data/game/reelbugs.json` | Sea of Sorrow's fishing: the reelbugs, their odds in each water and where it's open to a cast |
+| `tools/map-drawn.py` | `kb/data/game/map-drawn.json` | Where the Map draws each room, so a water's mark goes on it |
 | `tools/extract-phases.py` | `js/phases.js` | Each boss's phases |
 | `tools/extract-damage.py` | `js/enemy-damage.js` | What each common enemy does to Hornet |
 | `tools/extract-quests.py` | `js/quests.js` | The wishes' rules: what opens Act 3, which comes first |

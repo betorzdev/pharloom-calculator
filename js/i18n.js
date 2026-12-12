@@ -30,10 +30,13 @@
     sisterHint:     { es: 'Calculadora de Hallownest: tu partida de Hollow Knight, el 112 %, el mapa y los amuletos', en: 'Hallownest Calculator: your Hollow Knight save, the 112%, the map and the Charms' },
     // Sea of Sorrow: its name as the game's text.
     sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
+    sosWith:        { es: 'Con {name}', en: 'With {name}' },   // under the site's title
+    sosWithHint:    { es: 'Abre el Mapa en la Bahía y sus islas', en: 'Opens the Map on the Bay and its islands' },
+    sosHas:         { es: 'La Bahía y sus islas en el Mapa, sus {n} entradas del Diario, {r} bichos capturables y el camino al {max}', en: 'The Bay and its islands on the Map, its {n} Journal entries, {r} reelbugs and the road to {max}' },   // «Bichos capturables», the game's heading, in prose
     sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
                       en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
-    sosStaleBook:   { es: 'Tu partida se importó antes de que el Diario de la web tuviera las entradas de {name}. Vuelve a importarla para que cuenten.',
-      en: 'Your game was imported before the site\'s Journal had {name}\'s entries. Import it again so they count.' },
+    sosStaleBook:   { es: 'Tu partida se importó antes de que la web leyera todo lo de {name}. Vuelve a importarla para que cuente.',
+      en: 'Your save was imported before the site read all of {name}. Import it again so it counts.' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },
     docTitle:       { es: 'Tu partida de Silksong: el 100 %, el mapa y las herramientas · Calculadora de Telalejana', en: 'Silksong save tracker, 100% checklist, map and Tools · Pharloom Calculator' },
@@ -47,6 +50,7 @@
     navProgress:    { es: 'Progreso', en: 'Progress' },
     navMap:         { es: 'Mapa', en: 'Map' },   // PANE_MAP
     navJournal:     { es: 'Diario', en: 'Journal' },   // PANE_JOURNAL
+    navReelbugs:    { es: 'Bichos capturables', en: 'Reelbugs' },   // COLLECTION_HEADING_REELBUGS
     navTools:       { es: 'Blasón', en: 'Crest' },   // PANE_TOOLS
     navFight:       { es: 'Combate', en: 'Combat' },
     /* On a phone the Crest screen and Combat fold into one tab. «Tools» would be the game's Tools,
@@ -539,8 +543,6 @@
     mapCardinius:   { es: 'Guardián de las Bóvedas Cardinius', en: 'Vaultkeeper Cardinius' },   // LIBRARIAN_RELIC_SUPER+LIBRARIAN_RELIC_MAIN
     // How an extra is had when no one sells it (js/spots.js EXTRAS more.how).
     mapSpeedPrize:  { es: 'Premio de un reto de velocidad', en: 'A speed challenge\'s prize' },
-    // Scratch's rewards for the reelbugs, «bichos capturables» (COLLECTION_HEADING_REELBUGS, QUEST_ROD_DESC).
-    mapReelPrize:   { es: 'Premio de {npc} por entregarle {n} especies de bichos capturables', en: '{npc}\'s reward for {n} species of reelbug' },
     mapThroughChapel: { es: 'Por la {place}, tras «{wish}»', en: 'Through the {place}, after "{wish}"' },
     // An objective's steps the game pins on one point (js/spots.js STEPS).
     mapSteps:       { es: 'Pasos: {list}', en: 'Steps: {list}' },
@@ -764,6 +766,27 @@
     hjNotesDefeat:  { es: 'Derrota {0} más para completar las notas de caza.', en: 'Defeat {0} more to complete the hunter\'s notes.' },   // NOTES_DEFEAT
     hjFind:         { es: 'Buscar en el Diario: un bicho, una zona', en: 'Search the Journal: a bug, an area' },
     hjNone:         { es: 'Nada con ese nombre en el Diario.', en: 'Nothing by that name in the Journal.' },
+    // The Reelbugs (js/app-reelbugs.js). Scratch takes them («entregar», "deliver": QUEST_ROD_DESC).
+    rbGiven:        { es: 'Entregados', en: 'Given' },
+    rbGivenOne:     { es: 'Entregado', en: 'Given' },
+    rbNet:          { es: 'En la red', en: 'In your net' },
+    rbToGive:       { es: '{n} por entregar', en: '{n} to give' },
+    rbTakeTo:       { es: 'Llévaselo a', en: 'Take it to' },
+    rbRewards:      { es: 'Recompensas de {npc}', en: '{npc}\'s rewards' },
+    rbLeft:         { es: 'Faltan {n}', en: '{n} to go' },
+    rbLeft1:        { es: 'Falta {n}', en: '{n} to go' },
+    rbFind:         { es: 'Buscar: un bicho, una zona', en: 'Search: a reelbug, an area' },
+    rbNone:         { es: 'Ninguno con ese nombre.', en: 'None by that name.' },
+    rbAsks:         { es: 'Pica con', en: 'Bites the' },
+    rbWhere:        { es: 'Dónde pica más', en: 'Best waters' },
+    rbAllWaters:    { es: 'Sus {n} aguas en el mapa', en: 'All {n} of its waters on the map' },
+    rbWaters:       { es: '{n} aguas', en: '{n} waters' },
+    rbBites:        { es: '{pct} de las picadas', en: '{pct} of bites' },
+    rbAlso:         { es: 'Aquí también', en: 'Also here' },
+    rbHard1:        { es: 'Fácil de recoger', en: 'Easy to reel in' },
+    rbHard2:        { es: 'Cuesta recogerlo', en: 'Puts up a fight' },
+    rbHard3:        { es: 'Difícil de recoger', en: 'Hard to reel in' },
+    rbLikes:        { es: 'Con {tool} pica antes', en: 'Bites sooner with {tool}' },
     hjElsewhere:    { es: 'En otros sitios', en: 'Elsewhere' },
     // In the Journal's own words, ENCOUNTERED and COMPLETED (an entry: «completada», «encontrada»).
     hjState_done:   { es: 'completada', en: 'completed' },

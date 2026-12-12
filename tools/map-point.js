@@ -16,16 +16,21 @@
      · A point well outside its room's box is something parked off the scene: none. One just
        outside (a foot under the scene's floor, a walker leaving by the edge) is brought in to it.
    toRoom places a point in its own room only (no door): the benches against the map's pins and
-   where Hornet wakes, which are the game's own pins in an interior. */
+   where Hornet wakes, which are the game's own pins in an interior.
+   drawn(scene, x, y) says whether the Map draws that point of it as the scene's own room, parts
+   included (kb/data/game/map-drawn.json, tools/map-drawn.py): in the open, not in the rock; null
+   for a scene it draws nothing of. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 require('../js/map.js');
 require('../js/graph.js');
 const R = require('../js/rooms.js');
 const M = globalThis.SS.map;
 
 const ROOM_OF = new Map(Object.entries(M.ROOMS).map(([k, r]) => [k.toLowerCase(), r]));
+const DRAWN = path.join(__dirname, '..', 'kb', 'data', 'game', 'map-drawn.json');
 const ENTRANCES = path.join(__dirname, '..', 'kb', 'data', 'game', 'entrances.json');
 
 module.exports = (sizes, patch) => {
@@ -58,5 +63,14 @@ module.exports = (sizes, patch) => {
     return door ? toRoom(door[0], door[2], door[3]) : null;
   }
   const toMap = (scene, x, y) => (interior(scene) ? doorAt(scene) : toRoom(scene, x, y));
-  return { hostOf, toMap, toRoom, doorAt, interior, ROOM_OF };
+  let rooms = null;
+  function drawn(scene, x, y) {
+    if (!rooms) rooms = new Map(Object.entries(JSON.parse(fs.readFileSync(DRAWN, 'utf8')).rooms));
+    const k = hostOf(scene), r = rooms.get(k);
+    if (!r) return null;
+    if (typeof r[4] === 'string') r[4] = zlib.inflateSync(Buffer.from(r[4], 'base64'));
+    const px = Math.floor(x) - r[0], py = Math.floor(y) - r[1];
+    return px >= 0 && py >= 0 && px < r[2] && py < r[3] && !!(r[4][py * Math.ceil(r[2] / 8) + (px >> 3)] & (128 >> (px & 7)));
+  }
+  return { hostOf, drawn, toMap, toRoom, doorAt, interior, ROOM_OF };
 };

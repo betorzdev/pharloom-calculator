@@ -176,6 +176,19 @@
   --area-grove-fill: #163420; --area-grove-line: #5fa879;   /* Verdania */
   --area-mistmaze-fill: #494949; --area-mistmaze-line: #9d9d9d;   /* The Mist */
   --area-wisp-fill: #132f1b;   /* Wisp Thicket */
+  /* Sea of Sorrow's, measured on the game's own map pieces (design/02-silksong.md §4): the Bay and six
+     of its isles share one blue. */
+  --area-pharloom-bay-fill: #1b3642; --area-pharloom-bay-line: #54abd5;   /* Pharloom Bay */
+  --area-bay-location-twins-fill: #1b3642; --area-bay-location-twins-line: #54abd5;   /* Twin Isles */
+  --area-bay-location-tavern-fill: #1b3642; --area-bay-location-tavern-line: #54abd5;   /* The Salty Shell */
+  --area-bay-location-clam-fill: #1b3642; --area-bay-location-clam-line: #54abd5;   /* Clambite Cove */
+  --area-bay-location-reef-fill: #1b3642; --area-bay-location-reef-line: #54abd5;   /* Sharpshoal Reef */
+  --area-bay-location-pillars-fill: #1b3642; --area-bay-location-pillars-line: #54abd5;   /* The Pillars */
+  --area-bay-location-mansion-fill: #1b3642; --area-bay-location-mansion-line: #54abd5;   /* Saltbreak Manor */
+  --area-bay-location-fort-fill: #242d3f; --area-bay-location-fort-line: #7290c3;   /* Scourer's Fort */
+  --area-bay-location-blueisland-fill: #15243f; --area-bay-location-blueisland-line: #4275cc;   /* Gamorga */
+  --area-area-pirate-flagship-fill: #152a42; --area-area-pirate-flagship-line: #4884d5;   /* The Dauntilus */
+  --area-bay-deepcave-fill: #183c39; --area-bay-deepcave-line: #51c0b4;   /* Drowned Depths */
 
   /* Traffic light for the deltas and conditional notices */
   --good: #7fc7a0;
@@ -248,6 +261,9 @@
   --hm-art: 36px;      /* a picture in Your game's lists, as Progress's rows (css: .hm-art) */
   --hm-crest-k: 24px;  /* the Crest she wears beside her on Your game: the Crest screen's at about a third */
   --hm-crest-k-sm: 19px;
+  --sea: #49cdd7;           /* Sea of Sorrow's own blue: the one ink of its poster's title and its icon, in the game's menu. Only what names the expansion */
+  --hm-sea-h: 168px;        /* its band on the front page, and on a phone */
+  --hm-sea-h-sm: 132px;
   --hm-door-art: 250px;     /* the doors under Your game without a save: the height of their art, and the Crest in it */
   --hm-door-art-sm: 150px;
   --hm-door-k: 30px;
@@ -353,6 +369,7 @@
   --tab-progress: color-mix(in oklab, var(--area-bonebottom-line) 55%, var(--area-bonebottom-fill));
   --tab-map: color-mix(in oklab, var(--area-greymoor-line) 55%, var(--area-greymoor-fill));
   --tab-journal: color-mix(in oklab, var(--area-mountain-line) 55%, var(--area-mountain-fill));
+  --tab-reelbugs: color-mix(in oklab, var(--area-aqueducts-line) 55%, var(--area-aqueducts-fill));
   --tab-tools: color-mix(in oklab, var(--area-bellhart-line) 55%, var(--area-bellhart-fill));
   --tab-fight: color-mix(in oklab, var(--area-docks-line) 55%, var(--area-docks-fill));
   --tab-light: 38%;     /* the light from the top, inside */

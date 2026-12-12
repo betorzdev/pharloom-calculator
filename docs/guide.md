@@ -4,17 +4,18 @@
 
 ## What's on the page
 
-The header has the title under a filigree crown (it leads back to Your game), on the left the
+The header has the title under a filigree crown (it leads back to Your game), and under it «With Sea
+of Sorrow», which opens the Map on the Bay and its islands (in a new tab, the expansion's page), on the left the
 language and **Share**, and on the right the profile you're in (Hornet at a bench; «Select Profile» in Free mode): it opens
 **Profiles**. The language is a dropdown, as the sibling's: the one chosen and a chevron (its name,
 its code on a phone) open a list of the site's languages, each in its own name; Esc closes it
 and the arrows walk it. **Share** copies the site's address, nothing more: no screen, build or
-language. The screen bar has six screens in a row, in the order the site matters: Your game, Map,
-Progress, Journal, Inventory and Crest.
-With a profile loaded, Progress carries your completion and Journal the entries Nuu counts
-(`63%`, `120/258`); in Free mode the bar only has the names. On a phone the six don't fit, so
-Inventory folds under Your game: while you're in either, a second row under the bar switches
-between the two.
+language. The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
+Progress, Journal, Reelbugs, Inventory and Crest.
+With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
+Reelbugs the species Scratch has (`63%`, `120/258`, `12/60`); in Free mode the bar only has the
+names. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
+Journal: while you're in either of a pair, a second row under the bar switches between the two.
 
 **Combat is hidden for now**: the site is about following your game, and it may come back. Its
 tab, its pages (the damage calculator and the bosses') and the Map's «Fight it in Combat» are
@@ -145,7 +146,10 @@ again; a broken one, to scan again; a browser without `DecompressionStream`, to 
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
 Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
-empty profile. Under it, four doors with the game's art, each the way into a screen that works
+empty profile. Under it, **Sea of Sorrow's band**: the expansion's own poster and icon from the game's
+menu (`tools/extract-sea-art.py`), its name in its own blue and what of it the site has (its islands, its Journal entries and reelbugs
+counted from the data, the road to 107%); it opens the
+Map on the Bay and its islands. Then four doors with the game's art, each the way into a screen that works
 without a save: the **Map**, **Progress**, the **Journal** and the **Crest** (the one Free mode
 wears). The map's picture is its own (`assets/map/door.webp`, `tools/door-map.py`): the sheet the
 Map draws from is too heavy for a first screen. The text about the site, the one search engines
@@ -159,7 +163,10 @@ game shows» included, never smaller than the map's own size, so a phone shows t
 her, and fading out to the scene's edges: a picture, with no marks; the Map tab is where you look
 things up); the room's area under the name when it's another (Coral Tower in the
 Sands of Karak) and the time played; Hornet sitting on that very bench (each room's
-bench is read from the game's files; one it doesn't know shows Bone Bottom's). When the save was
+bench is read from the game's files; one it doesn't know shows Bone Bottom's). Resting inside the
+**Seaswimmer**, the area and the map are those of the place it's moored at, with her on its chair.
+At Hatchery Rock the name is the game's for it, with the map of the Dauntilus when she's moored
+beside it, and none on its last shore; the Reelers' Raft has its name and no map. When the save was
 written where the game wakes her at a room's own respawn point instead (a restore point after a
 boss or an ability), it says **Your respawn point** over that area and shows her standing with no
 bench. On her left, what she is: the Act as the game titles it («ACT 3» over «ABYSS»), and her
@@ -368,6 +375,34 @@ tap one to read it. Nearness goes by the game's doors, the Cogwork Core's lift t
 the stations you've opened; Verdania, the Mist and the caravan by the ways the game decides as you
 go, and a memory (the Coral Tower's, the Hunter Queen's) from the room you enter it from. Only the
 Red Memory, which isn't on the map, has no place and no distance.
+
+### Reelbugs
+
+Sea of Sorrow's fishing: the sixty reelbugs («Bichos capturables»), each where it bites best. On
+top, how many Saltservant Scratch has as a ring (and, dimmer, with the ones in your net), and his
+rewards on a thread at their counts: the Memory Locket that ends Reeler's Rite (12), the Lava Lure
+(22), the Bedchamber Key (36) and the Reeler's Memento (60), the next one lit with how many are
+left. Each is a way to it on the Map. With something in the net, a button says how many there are
+to give and leads to Scratch. None of it counts for the 107%, and Progress doesn't say it does.
+
+Under it the species **by region**, in the game's order, each region with its count and a round pin
+that takes every one you still lack to the Map (one species alone has its own pin under it). A species
+is its picture, its name, the area of its best water with its share of the bites there, and a round
+pin to that water; the small lure by the picture says it needs the Lava Lure or the Lifeblood Lure.
+One in the net says «Take it to Scratch», with the pin to him; one given has a tick. Beside the
+search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
+Journal. In Free mode, the sixty as a guide.
+
+Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
+area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
+and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
+named, with the way to the Boatbug, who takes you. Two more waters aren't listed because you can't
+go back to them and the game gives them no name: the open sea where she sends you to catch Flinn
+(Flinnlin too) and the island of the expansion's end (Red Grendis); every species bites somewhere on the Map.
+
+The share is the game's own odds for that water with the lure the species takes, by its files: of
+two waters as likely the nearest to you goes first, and lava counts only once you have the Lava
+Lure, but for the eight that live in nothing else.
 
 ### Combat
 
@@ -644,7 +679,9 @@ leaves those off.
   (one an arena drops once won says which: the Whispering Vaults' Heavy Rosary Necklace, the
   Cogwork Core's Pristine Core), and the ones given: the Fixer's Hornet Statuette in Bone Bottom and the Sprintmaster's two race
   prizes (a Rosary Necklace and a Beast Shard). The caches leave out the four ant strings and the
-  Deep Docks chest that only hold an item (that item has its own mark); a loose rosary is one
+  Deep Docks chest that only hold an item (that item has its own mark), and count Sea of Sorrow's
+  (the barnacles, pearl clams, nest piles, fossils, barrels and chests that pay) and the four little
+  rosary shrines; a loose rosary is one
   bead, cut from the game's picture of the Rosaries, so it doesn't look like a cache. Caches and
   loose rosaries are so many that, as the Secrets, they're drawn one by one only close up.
   And the **Key items** lying in a room (the Cogheart Pieces, Farsight, the Materium, and the
@@ -809,7 +846,8 @@ while the wish is on, as the game shows him one at a time; the rescues and
 - **Secrets**, off at first: the breakable walls (the
   one-way ones are among the shortcuts; Bone_12's two cell doors, struck open with no key, among
   them; each wall its own mark, even where breaking one breaks the next, as three in the Sands of
-  Karak do) and the **Hidden corners** (what
+  Karak do; Sea of Sorrow's too, but the planks that only stand while Hornet flees the Dauntilus)
+  and the **Hidden corners** (what
   covers part of a room until you walk in, one mark per room, its card saying how many are in it, gone once all of it is uncovered: a
   cover inside a breakable wall counts once the wall is broken, one the game takes away once it's
   gone, and one only the other mode has isn't asked for), so many
@@ -893,7 +931,11 @@ where the bench's own feet are in the game's files (not on the game's bench pin,
 hand a little above the bench, and in a few rooms far off it); when the save was written where the
 game wakes her at a room's own respawn point, as a restore point after a boss or an ability is, she
 stands on the ground under that point: «Your respawn point». A bench in a room the map doesn't
-draw (an interior, the Pilgrim's Rest, the Sprintmaster's cave) has her on its pin. The benches'
+draw (an interior, the Pilgrim's Rest, the Sprintmaster's cave) has her on its pin. Resting inside
+the Seaswimmer, she's at the island it's moored at, where the game's own map puts her. Hatchery Rock
+isn't on the Map, nor on the game's: moored there, she's on the Dauntilus, where the way on leads;
+on its last shore, on the raft or out on the open water there's no Hornet, as in the game. On a phone, whose
+screen cuts the map's sides, the Map opens slid to where she is. The benches'
 marks are on that same ground: each rests on its bench's feet, its bottom on the floor, so she sits
 over her bench's mark; a bench the map draws no room for keeps the game's pin. Each room is drawn by its parts, as the game maps them (most rooms have two or three:
 Greymoor_02, its top, its middle), and what your game's map draws is in colour: the parts the
@@ -921,7 +963,11 @@ island alone. Here they are all on the one map, in the black east of Pharloom, e
 own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
-map» work there as anywhere. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
+map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
+water on the waves, ticked once you've caught it; search finds them with the layer off. Its card says the share of the
+bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
+water it lives in. Scratch's card has what there is to give him and the count, which opens the list,
+and each of his rewards how far it is. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
 marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
 the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at
 Hatchery Rock, which the game's map doesn't draw: Progress says the wish that ends there.
@@ -1274,10 +1320,12 @@ the Silk Hearts).
 
 The site is one page, and each search it answers has an address of its own, in each language:
 the save analyzer, the 100% checklist, the map, Sea of Sorrow, the Hunter's Journal, the Tools and
-Crests calculator (`save-analyzer/`, `es/analizador-partida/`…). Sea of Sorrow's (`sea-of-sorrow/`)
+Crests calculator, the reelbugs (`save-analyzer/`, `es/analizador-partida/`…). Sea of Sorrow's (`sea-of-sorrow/`)
 opens the Map on Pharloom Bay and its islands (`<html data-area="sea">`) and answers how to start it,
 how to reach each island, its maps, its bosses and what it counts; its Spanish page says both «Mar del
-Pesar» and the English name, the one people search for. Each is the
+Pesar» and the English name, the one people search for. The reelbugs' (`reelbugs/`,
+`es/bichos-capturables/`) opens their screen and lists the sixty by region in its text, from the data
+(`tools/pages-reelbugs.js`), with how fishing starts, the lures and Scratch's rewards. Each is the
 whole site opened on its screen, with its own title, description and a short text with
 questions, and `sitemap.xml` lists them. `npm run pages` writes them from `index.html` and
 `tools/pages-text.js`, with `robots.txt` and `CNAME` (the site lives at `pharloomcalculator.com`:
@@ -1344,11 +1392,13 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   its `Managed/*.dll` with TypeTreeGeneratorAPI), shown as a fan project.
 - **The benches**: which bench each room has, read from the installed game's files by
   `tools/extract-benches.py` (`js/benches.js`); their pictures are the wiki's
-  (`assets/benches/`, `npm run art`).
+  (`assets/benches/`, `npm run art`), and those it doesn't give (Sea of Sorrow's and seven of
+  Pharloom's) are drawn from the game's own sprites by the same tool.
 - **Sprites and icons**: Hornet, the masks, the spool, the five Needles, the benches (`npm run art`) and the
   inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's
   portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project;
-  Sea of Sorrow's 28 portraits come from the installed game (`tools/extract-journal-art.py`).
+  Sea of Sorrow's 28 portraits and its sixty reelbugs come from the installed game
+  (`tools/extract-journal-art.py`, `tools/extract-reelbugs.py`).
 - **The map**: the pieces of the game's own map screen and their rules, extracted from the
   installed game's files by `tools/extract-map.py` (`assets/map/pieces.webp`, `pieces-hd.webp`,
   `js/map.js`), shown as the Hollow Knight site shows its map, as a fan project.
@@ -1401,7 +1451,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the

@@ -173,6 +173,8 @@
     L('wall', () => t('mapExtra_wall'), null),   // the glyph
     L('bead', () => t('mapExtra_beads'), 'assets/icons/extras/rosary-bead.webp'),
     L('masked', () => t('mapExtra_hidden'), null),   // the glyph
+    // Sea of Sorrow's fishing, each species at its best water (js/app-reelbugs.js reelMarks).
+    L('reelbug', () => t('navReelbugs'), 'assets/icons/tools/linecaster.webp'),
     L('cocoon', () => t('mapLayer_cocoon'), PIN('shade_pin')),
     L('journal', () => t('mapLayer_journal'), ICON('hornet_inv_pane_icons_0003_journal')),
     // The wishes and the main objectives (js/spots.js TASKS): a wish's emblem, a thing it asks for,
@@ -201,7 +203,7 @@
   const GROUPS = [
     ['upgrades', ['mask-shard', 'spool-fragment', 'silk-heart', 'needle', 'tool-pouch', 'crafting-kit', 'abilities']],
     ['crest', ['tools', 'crests', 'eva', 'skills']],   // PANE_TOOLS
-    ['extras', ['memory-locket', 'flea', 'old-heart', 'melody', 'everbloom', 'relics', 'memento', 'bellhome']],
+    ['extras', ['memory-locket', 'flea', 'old-heart', 'melody', 'everbloom', 'relics', 'memento', 'bellhome', 'reelbug']],
     ['items', ['craftmetal', 'pale-oil', 'mossberry', 'silkeater', 'map', 'keyitem', 'coin', 'shard']],
     ['places', ['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'cocoon']],
     ['passage', ['lever', 'gate', 'lock', 'key', 'shortcut', 'silkwall', 'lift']],   // design/03-redesign.md, step 6, Passages
@@ -536,9 +538,8 @@
      no picture says it (cardHtml draws who sells it, the fight that drops it, the gauntlet it's the
      reward of; its Needs the wishes first and what else the shop waits for): the person who gives
      it, the challenge that awards it, the speed run, the way through the chapel. */
-  const howExtra = (h) => (h.kind === 'boss' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
+  const howExtra = (h) => (h.kind === 'boss' || h.kind === 'reelbugs' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
     : h.kind === 'challenge' ? t('howChallenge', { npc: pick(h.who) }) : h.kind === 'speed' ? t('mapSpeedPrize')
-      : h.kind === 'reelbugs' ? t('mapReelPrize', { npc: pick(h.who), n: num(h.n) })
       : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) }) : '');
   // Nothing left to do with a mark: had, or taken away.
   const closed = (m, g) => !!g && (m.got || !!m.lost);
@@ -844,6 +845,8 @@
           draw: (s, ti, k, c) => badge('journal', portrait(e.id), s, ti, k, c) });
       }
     }
+    // The reelbugs, and each one's other waters, which show only in a focus.
+    if (App.reelMarks) App.reelMarks(add, own, dot);
     return fixed(out);
   }
   /* js/map-fixes.js, last of all (and in the admin mode, js/app-map-admin.js, its unsaved
@@ -867,7 +870,7 @@
   let cache = null;
   function all() {
     const own = App.game(), g = own || (App.freeView ? App.freeView() : null);
-    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length]
+    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length]
       : App.freeGame ? App.freeGame() : null, prefs.lang]);
     if (!cache || cache.stamp !== stamp) cache = { stamp, list: things(g, own), g, own };
     return cache;
@@ -1169,7 +1172,7 @@
   let areaCtx = null;   // { view, box, at }: what the figure on screen draws, and her bench's point
   App.mapAreaHtml = (g) => {
     areaCtx = null;
-    const room = g && g.bench ? R.roomOf(g.bench) : null;
+    const room = R.roomOf(R.mapScene(R.sceneIn(g)));
     if (!room) return '';
     const view = R.mapView(g, { all: !prefs.mapGame });
     const box = areaView(room.area, view);
@@ -1496,9 +1499,10 @@
     const f = groupFocus.get(id), own = App.game();
     if (!f) return;
     let keys = f.keys;
-    if (own && own.bench) {
-      const w = R.walk(own.bench, own.lit), by = new Map(all().list.map((m) => [m.key, m]));
-      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(own.bench, m.scene, own.lit, w) : null; };
+    const from = R.sceneIn(own);
+    if (from) {
+      const w = R.walk(from, own.lit), by = new Map(all().list.map((m) => [m.key, m]));
+      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(from, m.scene, own.lit, w) : null; };
       keys = keys.map((k, n) => ({ k, n, d: d(k) })).sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.n - b.n).map((e) => e.k);
     }
     App.mapFocus(keys, f.name);
@@ -1620,8 +1624,8 @@
       if (!!el._away !== away) { el._away = away; el.classList.toggle('is-away', away); }
     }
   }
-  /* Sea of Sorrow's page (tools/pages-text.js, <html data-area="sea">) opens the Map on the Bay and its
-     islands, once: its button, or coming out of the whole window, fits the whole map as on any other. */
+  /* Sea of Sorrow's page (tools/pages-text.js, <html data-area="sea">), the line under the site's title
+     and the front page's band (actions.sea) open the Map on the Bay and its islands, once: its button, or coming out of the whole window, fits the whole map as on any other. */
   let opensOn = document.documentElement.dataset.area || '';
   function firstView(r) {
     const sea = opensOn === 'sea';
@@ -1633,13 +1637,20 @@
     const k = r.height / r.width, w = Math.max(x1 - x0, (y1 - y0) / k) * 1.06, h = w * k;
     return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h };
   }
+  /* The fitted view, slid sideways until Hornet is in it: a tall box (a phone) cuts the map's sides,
+     and with the open sea on it she may rest on an island past its edge. */
+  function withHornet(fit, v) {
+    const h = v.querySelector('.mp-hornet'), x = h ? +h.dataset.x : NaN, edge = fit.w * 0.08;
+    if (!Number.isFinite(x) || fit.w >= M.W || (x >= fit.x + edge && x <= fit.x + fit.w - edge)) return { ...fit };
+    return { ...fit, x: Math.min(M.W - fit.w, Math.max(0, x - fit.w / 2)) };
+  }
   function applyView() {
     const { v, m } = nodes();
     if (!v || !m) return;
     const r = m.getBoundingClientRect();
     if (!r.width) return;
     const fit = fitView(r.width, r.height);
-    if (!vb) vb = firstView(r) || { ...fit };
+    if (!vb) vb = firstView(r) || withHornet(fit, v);
     // The view keeps the box's shape, and between the whole map and eight times closer.
     const w = Math.min(fit.w * 1.1, Math.max(fit.w / 8, vb.w)), h = w * (r.height / r.width);
     vb = { x: vb.x + (vb.w - w) / 2, y: vb.y + (vb.h - h) / 2, w, h };
@@ -1797,6 +1808,8 @@
   const markSrc = (m) => { const s = m && /src="([^"]+)"/.exec(m.draw('', '', '', '')); return s ? s[1] : null; };
   // An area's light: its map line (css/tokens.css --area-*), the spotlight's bone where none was measured.
   const areaVar = (a, part) => `var(--area-${String(a).toLowerCase().replace(/_/g, '-')}-${part}, var(${part === 'line' ? '--spotlight' : '--scene-glow'}))`;
+  // A block lit by its area (its --area-line and --area-fill): Your game, Progress's walls and people.
+  App.areaLight = (a) => ` style="--area-line:${areaVar(a, 'line')};--area-fill:${areaVar(a, 'fill')}"`;
   // The card's seal: the map's tick (TICK_SHAPE), scaled to its picture as a mark (design/120, 1 A).
   const SEAL = `<svg class="mp-card-seal" viewBox="-0.25 -0.25 0.5 0.5" aria-hidden="true">${TICK_SHAPE}</svg>`;
   // A wish's emblem, as the pane «Tareas» draws it (js/app-progress.js App.wishIcon).
@@ -1968,6 +1981,7 @@
       else if (o.freed) { const e = BOOK_KEY.get(o.freed); add({ kind: 'event', name: pick(e.name), tpl: 'mapNeedFree', icon: FACE(e.id), to: null }); }
       if (read) for (const n of out.slice(n0)) n.met = !!yes;
     }
+    if (m.bug) App.reelNeeds(m, own).forEach((n) => add({ ...n, to: has(n.to) ? n.to : null }));
     // The wishes still open on the card: the ones each waits for (App.wishWaits; a Wishwall's own steps say them).
     const quests = [...new Set([...(m.quests || []), ...(m.quest ? [m.quest] : [])])].filter((q) => !wishDone(g, q));
     if (App.wishWaits && m.layer !== 'wishwall') {
@@ -2273,6 +2287,7 @@
       // How it's had: who sells it and the price, the fight that drops it, the gauntlet it's the reward of.
       if (more.shop) card.how = wayHtml({ kind: 'shop', vendor: more.shop, price: more.price });
       else if (more.vendor) card.how = wayHtml({ kind: 'shop', vendor: more.vendor, price: more.price });
+      else if (more.how && more.how.kind === 'reelbugs' && App.reelWho) card.how = hi(App.reelWho());
       else if (more.how && more.how.kind === 'boss') card.how = hi(bossItem(more.how.foe));
       else if (more.fight) { const gx = list.find((y) => y.key === 'gaunt:' + more.fight);
         card.how = hi({ icon: gx ? markSrc(gx) : null, name: App.gauntletName(more.fight), to: gx ? gx.key : null }); }
@@ -2314,6 +2329,8 @@
       card.note = wavesNote(m.waves);
       card.states = killsState(e, k);
       card.acts = journalAb(e.id);
+    } else if (m.bug) {
+      App.reelCard(m, card, own, state);
     } else if (kind === 'cocoon') {
       card.note = m.note || '';
     }
@@ -2328,6 +2345,12 @@
     }
     card.subs = card.subs.filter((x) => !said.has(x));
     card.needs = needsHtml(needsOf(key, own).filter((n) => !(n.kind === 'wish' && said.has(n.name)) && notBoat(card)(n)), own);
+    // A water's, before what else bites in it: the lure is what you need there first.
+    if (m.bug) { card.steps = card.needs + card.steps; card.needs = ''; }
+    // Scratch's rewards: how many he has of how many, a way to the list; on his own card, what's in the net for him.
+    if (App.reelPrize) card.acts += App.reelPrize(key, own);
+    const sc = App.reelScratch && App.reelScratch(key, own, state);
+    if (sc) { card.states = sc.states; card.acts += sc.acts; }
     return cardShell(card);
   }
   // What an area's card waits for: js/requires.js AREAS, when the build carries it.
@@ -2516,7 +2539,7 @@
     const seen = new Set();
     for (const m of list) {
       // What the map can show: in a save, only what's missing (whatever its layer or the filters), and what's had with "Show Completed".
-      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
+      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
       // One result per name, layer and area (Shakra's many spots in one area are one).
       const area = areaName(R.areaOf(m.scene) || m.area);
       const id = m.name + '|' + m.layer + '|' + area;
@@ -2568,6 +2591,11 @@
       prefs.mapOpen = open; savePrefs(); redraw();
     },
     mapGame() { prefs.mapGame = !prefs.mapGame; savePrefs(); render(); },
+    sea(node) {
+      App.track('sea', { at: node.closest('#masthead') ? 'header' : 'home' });
+      opensOn = 'sea'; vb = null;
+      if (prefs.view === 'map') { applyView(); window.scrollTo({ top: 0 }); } else App.go('map', true);
+    },
     mapZoom(node) { if (vb) zoomAt(node.dataset.value === 'in' ? 1 / 1.4 : 1.4, vb.x + vb.w / 2, vb.y + vb.h / 2); },
     // The large map, a choice (prefs.mapBig), as the sibling's: refitted and brought under the bar.
     mapBig() {

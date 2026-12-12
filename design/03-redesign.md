@@ -58,6 +58,7 @@ the work up reads it first, then the step it's on.
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
+| 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -2983,6 +2984,39 @@ The islands' open-air rooms are drawn filled, fading at their edges: that is the
 (their full sprites are the open air around the island, with the same material, renderer and tint
 rules as every other room).
 
+## Step 6e · Sea of Sorrow's fishing
+
+12 December 2026. The sixty reelbugs had no place on the site: Progress counted Reeler's Rite with
+nothing on how it goes, and Scratch's later rewards said only their number. The game keeps them in a
+pane of its own with a hint of a region each; which water each bites in, and how often, is only in its files
+(design/00-study.md §9, The fishing).
+
+### The options (drawn in `131-fishing-variants.html`, the real site with Albert's save, one with ten in the net and Free mode)
+
+1. Where the list of sixty lives. A a tab of Progress; B inside the Journal, beside its bugs; **C** a
+   screen of its own, beside the Journal in the bar and under it on a phone.
+2. A mark on the Map. A every water, with the rarest you lack and how many; B every water, one same
+   icon and how many; **C** each species once, at its best water.
+3. What bites, in a water's card. **A** rows with names and their share; B pictures alone.
+4. The layer at first. **A** off; B on.
+5. How the list reads. **A** by region, as the game's own hints; B by lure; C the closest first.
+
+Drawn without a choice: Scratch's rewards on a thread, a species' page in the Journal's sheet, Reeler's
+Rite counted while it's under way, and Scratch's cards with the save's count.
+
+### Decision (12 December 2026)
+
+Albert chose the recommended one of each: **1C, 2C, 3A, 4A and 5A**. Of the list he took out the pins with
+no circle: the area and its share are plain text and the site's round pin (`.pg-onmap`) ends the tile, the
+same for «Take it to Scratch»; only the boxed «1 to give» keeps a bare one. And every water's mark goes on
+its surface where a cast reaches it, checked room by room against the drawing, not on the room's middle.
+
+Built: `js/app-reelbugs.js` (the screen, the species' page and what the Map's cards say), view `reelbugs`,
+tab colour `--tab-reelbugs`. A region with one species left has no pin: it would be the same as the one
+under it. The counts are of what's given, everywhere; the ring's dim arc adds the net. A species likelier
+at Reelers' Raft than on the Map (Flinnlin) says so first on its page, with the way to the Boatbug.
+The front page's band (step 1i) names the sixty too.
+
 ## Step 1h · Sea of Sorrow being added
 
 12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)
@@ -3008,3 +3042,20 @@ says 106%. `130-reimport-variants.html` drew where to ask for the import again: 
 above every screen, the live link's (`.banner.is-hint`, its button importing into that profile), B
 only on Your game under its title. Albert's choice: A. Only a profile with no `seafarerUp` (written by
 every import since) whose game figure is above the site's gets it.
+
+## Step 1i · Sea of Sorrow is in
+
+13 December 2026. With the expansion on the site, Albert asked for something that shows it, after
+step 1h's notice went. Not a notice: a fixed part of the site, with no × and no "new".
+`132-sea-mark-variants.html`, over the real site, with the game's own art for the expansion (its
+poster and its icon, from the main menu; its blue, `#49CDD7`, the one ink of both): 1 · the front
+page with no save, **A** a band over the four doors, B a fifth door, C nothing; 2 · every screen,
+**A** a line under the title, B one more tab (cramped on a phone), C nothing; 3 · the Map, A a named
+button that takes the view to the sea, B the icon among the zoom buttons, **C** nothing. Albert's
+choice: 1A, 2A, 3C.
+
+Built: `.hm-sea` in `doors()` (`js/app-home.js`), `.mh-sea` in the header (`js/app.js`, hung in the
+room over the tabs so the header keeps its height), both `data-act="sea"` (`js/app-map.js`): the Map
+opened on the Bay and its islands, as the expansion's own page does, which is also the address they
+carry. `--sea` only for what names the expansion. `tools/extract-sea-art.py`, a step of `npm run
+refresh`.

@@ -1,5 +1,6 @@
 """tools/extract-benches.py — which bench each bench room has, from the game's own files, into
-js/benches.js: Your game's card sits Hornet on the bench the save rests at (js/app-home.js).
+js/benches.js, and the pictures of those the wiki doesn't give into assets/benches/: Your game's
+card sits Hornet on the bench the save rests at (js/app-home.js).
 Needs the game installed and UnityPy, as tools/extract-map.py:
     /tmp/unitypy/bin/python tools/extract-benches.py "<Steam>/steamapps/common/Hollow Knight Silksong"
 after `npm run art` (it measures the seat on the pictures in assets/benches/). Re-run after a
@@ -18,8 +19,17 @@ the game's own art, with the benches of several pieces put together. STYLE says 
 game sprite is, matched by eye on both (28-Sep-2026). A room whose sprite isn't in STYLE, or
 that's in neither table, is left out, and the card draws Bone Bottom's, the first bench. Not told
 apart: a bench's states (Songclave's and the Huntress's broken in Act 3, Choral Chambers' and
-High Halls' cloth, the Slab's snow), each room keeps the one it's drawn with. """
-import json, os, sys, warnings
+High Halls' cloth, the Slab's snow, Pharloom Bay's after the Captain's assault), each room keeps
+the one it's drawn with.
+
+Sea of Sorrow's benches (1.1.33339, read on 12-Dec-2026) aren't on the wiki, and seven of
+Pharloom's weren't here (the wiki has them, but refuses scripts its files at times). GAME draws
+those from the game: the bench's sprite, or the pieces it's made of, each where its scene puts it
+and the farthest first, at the sprites' own 64 pixels a unit (the wiki's scale), with no tint,
+trimmed to what's drawn. The Seaswimmer's is the chair before its wheel. At the islands' shores, on the raft
+and out on the water she rests aboard the Boatbug (RestBench_Boat); in Pharloom Bay, which has that
+and a bench of its own, the Bay's is drawn. """
+import json, math, os, sys, warnings
 import UnityPy
 from PIL import Image
 
@@ -44,6 +54,14 @@ STYLE = {
     'swamp_bench_single': 'bilewater', 'understore_bench': 'toll-underworks', 'understore_bench_peak': 'mount-fay',
     'understore_bench_simple': 'deep-docks', 'ward_long_bench_0000_1': 'whiteward',
     'weaver_bench': 'weavenest', 'weaver_bench_front': 'weavenest', 'weaver_bench_moss': 'weavenest-moss',
+    'crank_bench': 'architect',
+    # Sea of Sorrow's (GAME).
+    'barnacle_bench_clean': 'pharloom-bay', 'barnacle_bench': 'pharloom-bay', 'barnacle_town_extended_0011_n_base': 'bay-house',
+    'boat_travel_0003_bench': 'boatbug', 'submersible_interior_0004_seat_base': 'seaswimmer',
+    'town_bench': 'fort-house', 'boat_travel_0003_bench_mid': 'scourers-fort', 'boat_travel_0003_bench_wide': 'scourers-fort-cloth',
+    'barnacle_steel_bench': 'gamorga', 'barnacle_bay_tavern_0028_bar_stool_hornet_bench': 'salty-shell',
+    'bay_mansion_bench': 'saltbreak-manor', 'barnacle_ship_bench': 'dauntilus', 'barnacle_ship_bench_kelp': 'drowned-ship',
+    'barnacle_kelp_floor_flat_corner_kelp_bench': 'drowned-depths',
 }
 # Rooms whose RestBench draws nothing: the bench their loose sprites make.
 SCENE = {
@@ -51,9 +69,42 @@ SCENE = {
     'coral_judge_arena': 'caravan', 'crawl_08': 'caravan', 'cog_bench': 'cog-retractor', 'halfway_01': 'halfway-home',
     'room_huntress': 'huntress', 'room_pinstress': 'pinstress', 'shadow_18': 'bilehaven', 'song_enclave': 'songclave',
     'sprintmaster_cave': 'sprintmaster',
+    # Drawn here (GAME).
+    'clover_20': 'verdania', 'dock_10': 'sauna', 'dust_11': 'styx', 'greymoor_02': 'tent-greymoor', 'peak_02': 'tent-mount-fay',
+    'tut_04': 'shaman',
 }
+# The pictures drawn from the game: id → the scene it's drawn from, and its pieces' sprites (of a
+# piece there twice, a state's or its lit copy, the one nearest the RestBench).
+GAME = {
+    'shaman': ('tut_04', ['bone_church_plinth_0001_1']),
+    'styx': ('dust_11', ['silk_farm__0005_1_mid_bench_back', 'silk_farm__0005_1_empty']),
+    'sauna': ('dock_10', ['sauna_bits_0005_1']),
+    'architect': ('under_17', ['crank_bench_0001_1', 'crank_bench', 'crank_bench_0004_1']),
+    'tent-greymoor': ('greymoor_02', ['grey_0000_stone_sit', 'tent_rug_top']),
+    'tent-mount-fay': ('peak_02', ['peak__0069_1_rock', 'peak_tent_rug']),
+    'verdania': ('clover_20', ['clover_gate_arches_0004_1_top_map_board_break_base']),
+    'pharloom-bay': ('bay_01', ['barnacle_bench_clean']),
+    'bay-house': ('bay_house', ['barnacle_town_extended_0011_n_backing', 'barnacle_town_extended_0011_n_base']),
+    'boatbug': ('bay_island_twins', ['boat_travel_0003_bench']),
+    'seaswimmer': ('bay_submersible', ['submersible_interior_0006_chair_base', 'submersible_interior_0005_seat_top', 'submersible_interior_0004_seat_base']),
+    'fort-house': ('bay_fort_01b', ['town_bench']),
+    'scourers-fort': ('bay_fort_12', ['boat_travel_0003_bench_mid']),
+    'scourers-fort-cloth': ('bay_fort_14', ['boat_travel_0003_bench_wide']),
+    'gamorga': ('bay_island_basement', ['barnacle_steel_bench']),
+    'salty-shell': ('bay_island_tavern_interior', ['barnacle_bay_tavern_0028_bar_stool_hornet_bench']),
+    'saltbreak-manor': ('bay_mansion_interior_top', ['bay_mansion_bench']),
+    'dauntilus': ('bay_ship_01', ['barnacle_ship_bench']),
+    'drowned-ship': ('bay_cave_sub', ['barnacle_ship_bench_kelp']),
+    'drowned-depths': ('bay_cave_07', ['barnacle_kelp_floor_flat_corner_kelp_bench']),
+}
+UNIT = 64   # pixels a unit: the game's sprites' and the wiki's pictures
 # Where the seat is, in the picture's rows, when the rule below finds the back's top instead.
-SEAT = {'mount-fay': 53, 'toll-underworks': 50}
+SEAT = {
+    'mount-fay': 53, 'toll-underworks': 50,
+    # GAME's: the backs as wide as their seats, and the rocks.
+    'pharloom-bay': 58, 'bay-house': 150, 'boatbug': 86, 'seaswimmer': 108, 'fort-house': 50, 'scourers-fort': 86,
+    'scourers-fort-cloth': 78, 'gamorga': 54, 'dauntilus': 38, 'drowned-ship': 38, 'tent-greymoor': 30, 'verdania': 38,
+}
 
 
 def seat_of(img):
@@ -63,6 +114,74 @@ def seat_of(img):
     rows = [sum(1 for x in range(w) if a.getpixel((x, y)) > 128) for y in range(h)]
     top = max(rows)
     return next(y for y in range(h) if rows[y] >= 0.8 * top)
+
+
+def full_image(s):
+    """A sprite at its own size, its trimmed margins back (tools/extract-map.py full_image)."""
+    im, r, off = s.image.convert('RGBA'), s.m_Rect, s.m_RD.textureRectOffset
+    w, h = round(r.width), round(r.height)
+    if (w, h) == im.size:
+        return im
+    whole = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    whole.paste(im, (round(off.x), h - round(off.y) - im.height))
+    return whole
+
+
+def world(t):
+    """A Transform's place in its scene, as a 4 × 4 matrix."""
+    import numpy as np
+    m = np.eye(4)
+    while t is not None:
+        q, p, s = t.m_LocalRotation, t.m_LocalPosition, t.m_LocalScale
+        x, y, z, w = q.x, q.y, q.z, q.w
+        own = np.eye(4)
+        own[:3, :3] = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                                [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                                [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]) * [s.x, s.y, s.z]
+        own[:3, 3] = [p.x, p.y, p.z]
+        m = own @ m
+        t = t.m_Father.read() if t.m_Father.m_PathID else None
+    return m
+
+
+def draw(env, names, sprite):
+    """GAME's picture: its pieces as their scene puts them, round its RestBench."""
+    import numpy as np
+    at, found = None, []
+    for o in env.objects:
+        if o.type.name != 'GameObject':
+            continue
+        go = o.read()
+        comps = [c.read() for c in go.m_Components if c.type.name in ('Transform', 'SpriteRenderer')]
+        tr = next((c for c in comps if c.object_reader.type.name == 'Transform'), None)
+        sr = next((c for c in comps if c.object_reader.type.name == 'SpriteRenderer'), None)
+        if at is None and go.m_Name.startswith('RestBench'):
+            at = world(tr)
+        s = sprite(sr.m_Sprite) if sr and sr.m_Sprite.m_PathID else None
+        if s and s.m_Name in names:
+            found.append((s, world(tr)))
+    pieces = []
+    for n in names:
+        near = min((f for f in found if f[0].m_Name == n), key=lambda f: math.hypot(*(f[1] - at)[:2, 3]), default=None)
+        if not near:
+            sys.exit(f'{n}: not in its scene any more: GAME needs reading again')
+        pieces.append(near)
+    if len(pieces) == 1:
+        out = full_image(pieces[0][0])
+        return out.crop(out.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
+    size = 16 * UNIT
+    out = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    for s, m in sorted(pieces, key=lambda p: -p[1][2, 3]):
+        im = full_image(s)
+        w, h = im.size
+        # A pixel of the sprite (from its top left, its pivot at m's place) → one of the picture, the bench in its middle.
+        k = UNIT / s.m_PixelsToUnits
+        (a, b), (c, d) = m[0, :2] * k, m[1, :2] * k
+        px, py = s.m_Pivot.x * w, (1 - s.m_Pivot.y) * h
+        ox, oy = size / 2 + (m[0, 3] - at[0, 3]) * UNIT, size / 2 - (m[1, 3] - at[1, 3]) * UNIT
+        to = np.array([[a, -b, ox - a * px + b * py], [-c, d, oy + c * px - d * py], [0, 0, 1]])
+        out.alpha_composite(im.transform(out.size, Image.AFFINE, np.linalg.inv(to)[:2].flatten().tolist(), Image.BICUBIC))
+    return out.crop(out.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
 
 
 def main(game):
@@ -87,7 +206,7 @@ def main(game):
 
     def sprite(ptr):
         try:
-            return ptr.read().m_Name
+            return ptr.read()
         except Exception:
             pass
         try:
@@ -102,7 +221,7 @@ def main(game):
             for sf in getattr(bf, 'files', {}).values():
                 objs = getattr(sf, 'objects', None)
                 if objs and ptr.m_PathID in objs:
-                    return objs[ptr.m_PathID].read().m_Name
+                    return objs[ptr.m_PathID].read()
         return None
 
     scenes, unknown = {}, {}
@@ -130,7 +249,8 @@ def main(game):
                 except Exception:
                     continue
                 if comp.object_reader.type.name == 'SpriteRenderer':
-                    found.append(sprite(comp.m_Sprite))
+                    s = sprite(comp.m_Sprite)
+                    found.append(s and s.m_Name)
         if not found and name not in SCENE:
             continue
         style = next((STYLE[s] for s in found if s in STYLE), None) or SCENE.get(name)
@@ -138,6 +258,9 @@ def main(game):
             scenes[name] = style
         else:
             unknown[name] = [s for s in found if s]
+        for style, (scene, names) in GAME.items():
+            if scene == name:
+                draw(env, names, sprite).save(os.path.join(ART, style + '.png'), optimize=True)
 
     art = {}
     for style in sorted(set(scenes.values())):

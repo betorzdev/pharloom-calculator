@@ -37,6 +37,8 @@
   const QU = SS.quests || require('./quests.js');
   // js/spots.js, the Map's extras and bosses; a page without it reads none.
   const SP = SS.spots || (() => { try { return require('./spots.js'); } catch (e) { return { EXTRAS: [], BOSSES: [] }; } })();
+  // js/reelbugs.js, the sixty reelbugs (their names in the save); a page without it reads none.
+  const RB = SS.reelbugs || (() => { try { return require('./reelbugs.js'); } catch (e) { return { BUGS: [] }; } })();
   // js/requires.js, what the Map's marks still ask (its CHECKS, kept as needs); a page without it reads none.
   const RQ = SS.requires || (() => { try { return require('./requires.js'); } catch (e) { return { CHECKS: [] }; } })();
   // The 'found' ways the save says (js/how.js HOW, a way's when): 'cat:id' → that check.
@@ -291,6 +293,9 @@
        hearts             Silk Hearts (silkRegenMax); needle, kit, pouch: the three upgrade ladders
        everbloom          the White Flower in Collectables
        seafarerUp         the Seafarer Crest evolved (upgradedSeafarerCrest, Sea of Sorrow)
+       reelGiven, reelNet the reelbugs (js/reelbugs.js ids) given to Saltservant Scratch (ReelbugsDeposited)
+                          and those in the net, caught and not given (Collectables, Amount above 0);
+                          reelRead true: the save has said (a slot kept before has none)
        purse              { item id: how many held } of js/collectibles.js's PURSE (the strings of
                           rosaries and the things that break into shell shards: Collectables Amount)
        silkeaters         the Silkeaters held (the "Silk Grub" in Collectables, Amount), up to
@@ -318,6 +323,9 @@
                           (the game's SetDeathRespawn, "Death Respawn Marker"), where she wakes standing
        marker             that marker's name (respawnMarkerName: "RestBench", "Death Respawn Marker"…),
                           by which the game finds it in the scene: js/rooms.js restPoint puts her there
+       moored             where the Seaswimmer is moored (BaySubmersibleLocation, Sea of Sorrow), a place
+                          of js/rooms.js MOORINGS: Hornet's, when she rests inside it (sceneIn). 0: the
+                          save has none, or a slot kept before it was read
        build              what she wears (buildOf): { crest, hunterStage, tools, skill, skills, vest, seats, unlocked },
                           or null (skills: every Silk Skill worn, the Shaman's three; skill the first);
                           cursed: true when she wears the Cursed Crest (CurrentCrestID "Cursed")
@@ -440,6 +448,7 @@
       everbloom: int(flower) > 0,
       // The Seafarer Crest evolved (Seafarer_v2): its own point of the game's % (CountGameCompletion)
       seafarerUp: pd.upgradedSeafarerCrest === true,
+      ...reels(pd, items),
       purse: Object.fromEntries(CO.PURSE.map((p) => [p[0], Math.max(0, int((items.get(p[1]) || {}).Amount))])),
       silkeaters: Math.min(EATERS, Math.max(0, int((items.get('Silk Grub') || {}).Amount))),
       rosaries: Math.max(0, int(pd.geo)), shards: Math.max(0, int(pd.ShellShards)),
@@ -458,6 +467,7 @@
       bench: typeof pd.respawnScene === 'string' && /^[\w ()-]{1,64}$/.test(pd.respawnScene) ? pd.respawnScene : '',
       rested: pd.respawnType === 1,
       marker: typeof pd.respawnMarkerName === 'string' && /^[\w ()-]{1,64}$/.test(pd.respawnMarkerName) ? pd.respawnMarkerName : '',
+      moored: Math.max(0, int(pd.BaySubmersibleLocation)),
       area: typeof pd.currentArea === 'string' && /^[A-Z_]{1,32}$/.test(pd.currentArea) ? pd.currentArea : '',
       build: buildOf(pd) || {},
       silkshot: WEBSHOT[Object.keys(WEBSHOT).find((n) => (tools.get(n) || {}).IsUnlocked === true)] || '',
@@ -550,6 +560,14 @@
       // now, by '<id>:<scene>'; a spot a slot has no word of is shown.
       peopleHere: Object.fromEntries(HERE.map(([k, c]) => [k, has(c)])),
     };
+  }
+
+  /* The reelbugs: the save lists one given by its name with IsDeposited, and one in the net as a
+     Collectable; giving one takes it from the net, and one caught again goes back into it. */
+  function reels(pd, items) {
+    const given = new Set(list(pd.ReelbugsDeposited).filter((e) => e && e.Data && e.Data.IsDeposited).map((e) => e.Name));
+    const net = (b) => int((items.get(b.save) || {}).Amount) > 0;
+    return { reelGiven: RB.BUGS.filter((b) => given.has(b.save)).map((b) => b.id), reelNet: RB.BUGS.filter((b) => !given.has(b.save) && net(b)).map((b) => b.id), reelRead: true };
   }
 
   /* The slots Eva counts (the wiki's Eva page, kb/data/raw/Eva.wiki): every slot open on every Crest
@@ -663,11 +681,12 @@
     };
   }
   const EMPTY = Object.freeze({ tools: [], gaveBack: [], crests: [], skills: [], arts: [], journal: {}, masks: 0, spools: 0, hearts: 0,
-    needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', area: '', build: {},
+    needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', moored: 0, area: '', build: {},
     quests: [], taken: [], carried: {}, bellshrines: [], bells: [], lastJudge: false, phantom: false, caravan: 0, caravanFlags: [], caravanRead: false, doubleJump: false, laceTower: false,
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
     visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], comingRead: false,
-    tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false });
+    tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false,
+    reelGiven: [], reelNet: [], reelRead: false });
   const parse = (v) => { try { const x = JSON.parse(v); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
   /* The last games read, by their keys' text: the screens ask for the game many times a render
      (Free mode's Progress, two hundred), and reading it each time took a good part of one
@@ -711,6 +730,8 @@
     // A slot kept before it (or with a key gone) has none: the Map shows every place.
     out.elsewhere = [...new Set(out.elsewhere.flatMap((k) => TASK_AT.get(k) || []))].filter((i) => SP.TASKS[i][9]).sort((a, b) => a - b);
     out.gaveBack = out.gaveBack.filter((id) => CO.TOOLS[id]);
+    out.reelGiven = RB.BUGS.map((b) => b.id).filter((id) => out.reelGiven.includes(id));
+    out.reelNet = RB.BUGS.map((b) => b.id).filter((id) => out.reelNet.includes(id) && !out.reelGiven.includes(id));
     // The Second Sentinel's fields, each of its type; a slot kept before has none (read false).
     const sn = out.sentinel, whole = (v) => (Number.isInteger(v) ? Math.max(0, v) : 0);
     out.sentinel = sn.read === true ? { read: true, woke: sn.woke === true, met: whole(sn.met), ready: sn.ready === true, clave: whole(sn.clave), pieces: whole(sn.pieces) } : {};

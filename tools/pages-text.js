@@ -6,7 +6,8 @@
    has no view and opens where you left it. `title` leads with what people search and gets the
    brand after it; `h1` is the About block's heading (the title, unless it says otherwise);
    `body` are its paragraphs and `faq` its questions (also FAQPage in the JSON-LD); `link` is the
-   page's name in the other pages' links. The text may carry <code> and <strong>, nothing else.
+   page's name in the other pages' links. The text may carry <code> and <strong>, nothing else,
+   and `[id|words]`, a link to another of these pages.
    Game names as the game says them (npm run text): Pharloom is «Telalejana», the Journal the
    «Diario de caza» (INV_NAME_JOURNAL), the Tools screen «Blasón» (PANE_TOOLS), completion
    «Finalización» (COMPLETION), Mask Shards «fragmentos de máscara» (INV_NAME_HEART_PIECE_1),
@@ -15,6 +16,7 @@
    caza» (NOTES_DEFEAT), the Acts «Acto 3» (ACT_3_SUPER), the modes «Clásico» (MODE_NORMAL) and «Alma
    de acero» (MODE_STEEL). */
 'use strict';
+const RB = require('./pages-reelbugs.js');
 
 const BRAND = { es: 'Calculadora de Telalejana', en: 'Pharloom Calculator' };
 
@@ -23,6 +25,7 @@ const LABELS = {
   faq:   { es: 'Preguntas frecuentes', en: 'Questions' },
   more:  { es: 'Más en el sitio', en: 'More on the site' },
   bosses: { es: 'Jefes', en: 'Bosses' },
+  bugs: { es: 'Los 60 bichos capturables y dónde pica más cada uno', en: 'All 60 reelbugs and where each one bites best' },
   // The guide page's (tools/pages.js, about; design/23-static-pages-round2.html, D).
   attacks: { es: 'Sus ataques', en: 'Its attacks' },
   phases: { es: 'Fases', en: 'Phases' },
@@ -187,8 +190,8 @@ const PAGES = [
     body: [
       { es: 'Mar del Pesar (Sea of Sorrow) es la expansión gratuita de Hollow Knight: Silksong. Añade la bahía de Telalejana y, mar adentro, las Islas Gemelas, la Cala Mordialmeja, La Concha Salada, el Arrecife Punzante, Los pilares, la Mansión Rompesal, la Fortaleza de los saqueadores, Gamorga, las Profundidades Ahogadas y El Bravilus. Este mapa las dibuja como el juego, sacadas de sus archivos, con sus jefes, bancos, llaves, herramientas, deseos y gente en su sala. Con tu partida, marca lo que ya tienes.',
         en: 'Sea of Sorrow is Hollow Knight: Silksong\'s free expansion. It adds Pharloom Bay and, out at sea, Twin Isles, Clambite Cove, The Salty Shell, Sharpshoal Reef, The Pillars, Saltbreak Manor, Scourer\'s Fort, Gamorga, the Drowned Depths and The Dauntilus. This map draws them as the game does, taken from its files, with their bosses, benches, keys, Tools, wishes and people in their rooms. With your save, it marks what you already have.' },
-      { es: 'Trae cinco herramientas (Salpillo, Lanzasedales, Saquito de sal, Perla profunda y Textante), el blasón Navegante, 28 entradas del Diario de caza, tres relicarios de memorias y la pesca, con 60 especies de bichos capturables.',
-        en: 'It brings five Tools (Saltpillo, Linecaster, Salt Satchel, Deep Pearl and Trextant), the Seafarer Crest, 28 Hunter\'s Journal entries, three Memory Lockets and fishing, with 60 species of reelbug.' },
+      { es: 'Trae cinco herramientas (Salpillo, Lanzasedales, Saquito de sal, Perla profunda y Textante), el blasón Navegante, 28 entradas del Diario de caza, tres relicarios de memorias y la pesca, con [reelbugs|60 especies de bichos capturables].',
+        en: 'It brings five Tools (Saltpillo, Linecaster, Salt Satchel, Deep Pearl and Trextant), the Seafarer Crest, 28 Hunter\'s Journal entries, three Memory Lockets and fishing, with [reelbugs|60 species of reelbug].' },
     ],
     faq: [
       { q: { es: '¿Cómo se empieza Sea of Sorrow?', en: 'How do you start Sea of Sorrow?' },
@@ -206,6 +209,43 @@ const PAGES = [
       { q: { es: '¿Cuenta para el 100 %?', en: 'Does it count for 100%?' },
         a: { es: 'Suma siete puntos por encima del 100: las cinco herramientas, el blasón Navegante y su mejora. La finalización llega así al 107 %.',
              en: 'It adds seven points on top of the 100: the five Tools, the Seafarer Crest and its evolution. That takes completion up to 107%.' } },
+      FREE,
+    ],
+  },
+  /* Sea of Sorrow's fishing. COLLECTION_HEADING_REELBUGS, «Bichos capturables»; the list of the sixty
+     (`bugs`) and the names by lure are the data's (tools/pages-reelbugs.js); test/pages.test.js checks
+     the rest. */
+  {
+    id: 'reelbugs', view: 'reelbugs', slug: { es: 'bichos-capturables', en: 'reelbugs' }, bugs: RB.REGIONS,
+    link: { es: 'Bichos capturables', en: 'Reelbugs' },
+    title: { es: 'Bichos capturables de Silksong: dónde pescar los 60', en: 'Silksong reelbugs: where to catch all 60 species' },
+    h1: { es: 'Bichos capturables: dónde pescar los 60 de Silksong', en: 'Reelbugs: where to catch all 60 in Silksong' },
+    description: {
+      es: 'Los 60 bichos capturables de Sea of Sorrow (Mar del Pesar), la expansión de Hollow Knight: Silksong: dónde pica más cada uno, con qué señuelo, y qué da Scratch por entregarlos.',
+      en: 'All 60 reelbugs of Sea of Sorrow, Hollow Knight: Silksong\'s expansion: where each one bites best, which lure it needs, and what Scratch gives you for them.',
+    },
+    body: [
+      { es: 'La pesca llega a Hollow Knight: Silksong con Mar del Pesar (Sea of Sorrow): 60 especies de bichos capturables, en las aguas de toda Telalejana y en lagos de lava. Aquí está cada una en el agua donde más pica, con su porcentaje y su sitio en el mapa. Con tu partida, ves cuáles has entregado, cuáles llevas en la red y cuáles te faltan.',
+        en: 'Fishing comes to Hollow Knight: Silksong with Sea of Sorrow: 60 species of reelbug, in waters all over Pharloom and in lava lakes. Here is each one at the water where it bites most, with its odds and its place on the map. With your save, you see which ones you\'ve given, which are in your net and which are missing.' },
+      { es: 'El porcentaje es la parte de las picadas de esa agua que son de esa especie, según los archivos del juego. Casi todas viven en varias aguas: su ficha las lleva todas al mapa.',
+        en: 'The percentage is the share of that water\'s bites that are that species, from the game\'s files. Most of them live in several waters: each one\'s page takes them all to the map.' },
+    ],
+    faq: [
+      { q: { es: '¿Cómo se desbloquea la pesca en Silksong?', en: 'How do you unlock fishing in Silksong?' },
+        a: { es: 'En la Mansión Rompesal, una isla de Mar del Pesar. Allí Scratch te da el Lanzasedales al aceptar su deseo, Rito de faenante. La Bichobarca te lleva por 45 rosarios después de descubrir la mansión desde la Fortaleza de los saqueadores.',
+             en: 'At Saltbreak Manor, one of Sea of Sorrow\'s islands. Scratch gives you the Linecaster there when you take his wish, Reeler\'s Rite. The Boatbug takes you for 45 rosaries once you\'ve found the manor from Scourer\'s Fort.' } },
+      { q: { es: '¿Qué da Scratch por los bichos capturables?', en: 'What does Scratch give you for reelbugs?' },
+        a: { es: 'Por 12 especies, un Relicario de memorias, y con él termina el Rito de faenante. Por 22, el Señuelo de lava. Por 36, la Llave de alcoba. Por las 60, el Recuerdo de faenante y un logro. Cada especie cuenta una vez.',
+             en: 'For 12 species, a Memory Locket, which ends Reeler\'s Rite. For 22, the Lava Lure. For 36, the Bedchamber Key. For all 60, the Reeler\'s Memento and an achievement. Each species counts once.' } },
+      { q: { es: '¿Cómo se cambia de señuelo, y dónde están?', en: 'How do you change lures, and where are they?' },
+        a: { es: 'Se cambian descansando en un banco. El Lanzasedales ya trae el suyo. El Señuelo de lava te lo da Scratch por 22 especies, y el Señuelo de saviavida está en la propia mansión, tras la puerta que abre la Llave de alcoba, la de las 36.',
+             en: 'You change them while resting at a bench. The Linecaster comes with its own. Scratch gives you the Lava Lure for 22 species, and the Lifeblood Lure is in the manor itself, behind the door the Bedchamber Key opens, the one for 36.' } },
+      { q: { es: '¿Qué bichos capturables necesitan otro señuelo?', en: 'Which reelbugs need another lure?' },
+        a: { es: `Ocho viven solo en lava y piden el Señuelo de lava: ${RB.named('lava').es}. Cinco solo pican con el Señuelo de saviavida: ${RB.named('lifeblood').es}. Los otros 47 pican con el señuelo del Lanzasedales.`,
+             en: `Eight live only in lava and need the Lava Lure: ${RB.named('lava').en}. Five only bite the Lifeblood Lure: ${RB.named('lifeblood').en}. The other 47 bite the Linecaster's own lure.` } },
+      { q: { es: '¿Cuentan para el 107 %?', en: 'Do they count for 107%?' },
+        a: { es: 'No. La finalización no mira los bichos capturables ni lo que Scratch te da por ellos. El Lanzasedales sí: es una de las cinco herramientas de la expansión.',
+             en: 'No. Completion doesn\'t look at the reelbugs or at what Scratch gives you for them. The Linecaster does count: it\'s one of the expansion\'s five Tools.' } },
       FREE,
     ],
   },
@@ -237,6 +277,7 @@ const GUIDE = {
   completion: { art: 'assets/icons/items/mask-shard.webp', icon: 'assets/icons/items/mask-shard.webp', cta: { es: 'Mira lo que te falta', en: 'See what\'s missing' } },
   map: { art: 'assets/icons/items/farsight.webp', icon: 'assets/icons/items/farsight.webp', cta: { es: 'Abre el mapa', en: 'Open the map' } },
   sos: { art: 'assets/crests/seafarer.webp', icon: 'assets/icons/crests/seafarer.webp', cta: { es: 'Abre el mapa', en: 'Open the map' } },
+  reelbugs: { art: 'assets/icons/reelbugs/worm.webp', icon: 'assets/icons/tools/linecaster.webp', cta: { es: 'Abre la lista', en: 'Open the list' } },
   journal: { art: 'assets/journal/art/name_mossbone_crawler.webp', icon: 'assets/icons/items/hunters-journal.webp', cta: { es: 'Abre el Diario', en: 'Open the Journal' } },
   crest: { art: 'assets/crests/hunter-3.webp', icon: 'assets/icons/crests/hunter.webp', cta: { es: 'Prueba builds', en: 'Try builds' } },
   damage: { art: 'assets/hornet/idle.png', icon: 'assets/icons/tools/straight-pin.webp', cta: { es: 'Calcula con tu build', en: 'Work it out with your build' } },

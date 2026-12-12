@@ -91,12 +91,17 @@
         <a class="nav-tab" data-act="view" data-value="map" href="#view=map">Map</a>
         <a class="nav-tab" id="nav-pg" data-act="view" data-value="progress" href="#view=progress"><span class="nav-lbl">Progress</span><span class="nav-num"></span></a>
         <a class="nav-tab" id="nav-hj" data-act="view" data-value="journal" href="#view=journal"><span class="nav-lbl">Journal</span><span class="nav-num"></span></a>
+        <a class="nav-tab nav-rb" id="nav-rb" data-act="view" data-value="reelbugs" href="#view=reelbugs"><span class="nav-lbl">Reelbugs</span><span class="nav-num"></span></a>
         <a class="nav-tab nav-inv" data-act="view" data-value="game" href="#view=game">Inventory</a>
         <a class="nav-tab" data-act="view" data-value="tools" href="#view=tools">Crest</a>
       </div>
       <div class="nav-sub" id="nav-sub-game" hidden>
         <a class="nav-tab" data-act="view" data-value="home" href="#view=home">Your game</a>
         <a class="nav-tab" data-act="view" data-value="game" href="#view=game">Inventory</a>
+      </div>
+      <div class="nav-sub" id="nav-sub-hj" hidden>
+        <a class="nav-tab" data-act="view" data-value="journal" href="#view=journal">Journal</a>
+        <a class="nav-tab" data-act="view" data-value="reelbugs" href="#view=reelbugs">Reelbugs</a>
       </div>
     </nav>
     <main class="screens">
@@ -106,6 +111,7 @@
       <section class="screen" data-view="progress" id="progress" aria-label="Progress" hidden></section>
       <section class="screen" data-view="map" id="map" aria-label="Map" hidden></section>
       <section class="screen" data-view="journal" id="journal" aria-label="Journal" hidden></section>
+      <section class="screen" data-view="reelbugs" id="reelbugs" aria-label="Reelbugs" hidden></section>
       <section class="screen" data-view="tools" id="tools" aria-label="Crest" hidden></section>
       <section class="screen" data-view="fight" id="fight" aria-label="Combat" hidden></section>
       <section class="screen" data-view="saves" id="saves" aria-label="Profiles" hidden></section>
@@ -136,6 +142,7 @@
           <li><a href="map/" data-page><img src="assets/icons/items/farsight.webp" alt="" loading="lazy"><span>Map</span></a></li>
           <li><a href="tools-and-crests/" data-page><img src="assets/icons/crests/hunter.webp" alt="" loading="lazy"><span>Tools and Crests</span></a></li>
           <li><a href="sea-of-sorrow/" data-page><img src="assets/icons/crests/seafarer.webp" alt="" loading="lazy"><span>Sea of Sorrow</span></a></li>
+          <li><a href="reelbugs/" data-page><img src="assets/icons/tools/linecaster.webp" alt="" loading="lazy"><span>Reelbugs</span></a></li>
         </ul>
       </nav>
     </section>
@@ -174,6 +181,7 @@
 <script src="js/spots.js"></script>
 <script src="js/people.js"></script>
 <script src="js/requires.js"></script>
+<script src="js/reelbugs.js"></script>
 <script src="js/map-fixes.js"></script>
 <script src="js/mark-fit.js"></script>
 <script src="js/savefile.js"></script>
@@ -188,6 +196,7 @@
 <script src="js/app-journal.js"></script>
 <script src="js/app-fight.js"></script>
 <script src="js/app-map.js"></script>
+<script src="js/app-reelbugs.js"></script>
 <script src="js/app-map-admin.js"></script>
 <script src="js/app-hornet.js"></script>
 <script src="js/knight-moves.js"></script>

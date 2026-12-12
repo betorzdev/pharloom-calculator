@@ -301,12 +301,14 @@
      Journal's entries), and once she has it all the game's line for handing it in (CHAIN ready).
      A delivery is ready from the moment it's taken: she carries it. A stage before it taken (a
      board's Pre) promises it with nothing counted yet. The main objectives are the road's. */
+  const RITE = SS.reelbugs.GIFTS.find((x) => x.quest === 'Bay Linecaster');
   function wishState(w, taken, g) {
     const q = wishQuest(w) || TASK_QUEST[w[2][1]];
     if (!q || !taskStages(q).some((s) => taken.has(s))) return null;
     const e = QU.CHAIN[q] || {}, all = taken.has(q) ? e.asks || [] : [];
     const delivery = all.length === 1 && !!all[0].delivery;
-    const asks = delivery ? [] : all.map((a) => (a.kind === 'item' ? { name: pick(a.name), n: a.n, have: (g.carried || {})[a.save] || 0 }
+    // Reeler's Rite asks what Scratch counts: the species given him, and those in the net to give.
+    const asks = q === 'Bay Linecaster' && taken.has(q) && g.reelRead ? [{ name: t('navReelbugs'), n: RITE.n, have: g.reelGiven.length + g.reelNet.length, act: 'rbList', gift: 'assets/icons/items/memory-locket.webp' }] : delivery ? [] : all.map((a) => (a.kind === 'item' ? { name: pick(a.name), n: a.n, have: (g.carried || {})[a.save] || 0 }
       : a.kind === 'journal' ? { name: pick(item('hunters-journal').name), n: a.n, have: Object.keys(g.journal || {}).length }
         : { name: pick(item(a.kind === 'shards' ? 'shell-shards' : 'rosaries').name), n: a.n, have: a.kind === 'shards' ? g.shards : g.rosaries }));
     const ready = delivery || (asks.length > 0 && asks.every((a) => a.have >= a.n));
@@ -353,7 +355,7 @@
       // One thing asked has its count alone: a single dot says nothing more.
       const meter = a.n === 1 ? '' : a.n <= METER_DOTS ? `<span class="pg-dots">${Array.from({ length: a.n }, (_, k) => `<i class="${k < h ? 'is-on' : ''}"></i>`).join('')}</span>`
         : `<span class="pg-bar">${h ? `<i style="width:${(100 * h / a.n).toFixed(1)}%"></i>` : ''}</span>`;
-      return `<span class="pg-meter"><span${NT}>${esc(a.name)}</span><span class="pg-meter-n"><b>${num(h)}</b>/${num(a.n)}</span>${meter}</span>`; }).join('')}</span>` : '';
+      return `<span class="pg-meter">${a.act ? `<button type="button" class="pg-step" data-act="${a.act}"><span${NT}>${esc(a.name)}</span></button>` : `<span${NT}>${esc(a.name)}</span>`}<span class="pg-meter-n"><b>${num(h)}</b>/${num(a.n)}${a.gift ? `<img class="pg-meter-gift" src="${a.gift}" alt="">` : ''}</span>${meter}</span>`; }).join('')}</span>` : '';
   }
   /* A wish not on its Wishwall yet (wishNext; design/117, 1 A, 2 A, 3 A): its picture dimmed and,
      with a save, its next step alone on one line, a way to it on the Map (the row's pin goes there
@@ -465,7 +467,7 @@
     const mains = all.filter((x) => x.main);
     const walls = WALLS.map(([scene, id, area]) => {
       const list = all.filter((x) => x.src.wall === scene);
-      return list.length ? `<section class="pg-wall" data-wall="${id}" style="--area-line:var(--area-${area.toLowerCase()}-line, var(--spotlight));--area-fill:var(--area-${area.toLowerCase()}-fill, var(--scene-glow))">
+      return list.length ? `<section class="pg-wall" data-wall="${id}"${App.areaLight(area)}>
           <div class="pg-wall-fig"><img src="assets/icons/wishes/wall-${id}.webp" alt="" loading="lazy"><h4${NT}>${esc(areaName(area))}</h4><img class="pg-wall-fil" src="assets/icons/tasks/spacer.webp" alt="" loading="lazy">${tally(list, g)}</div>
           ${taskList(list)}</section>` : '';
     }).join('');
@@ -487,7 +489,7 @@
       const area = (p.area || '').toLowerCase();
       for (const x of p.list) { const l = x.loc.toLowerCase(); if (area && l.includes(area) && words.some((w) => l.includes(w))) x.loc = ''; }
     }
-    const lit = (p) => (p.key ? ` style="--area-line:var(--area-${p.key.toLowerCase()}-line, var(--spotlight));--area-fill:var(--area-${p.key.toLowerCase()}-fill, var(--scene-glow))"` : '');
+    const lit = (p) => (p.key ? App.areaLight(p.key) : '');
     const fig = (p) => `<span class="pg-person-fig">${p.art ? `<img src="${p.art}" alt="" loading="lazy">` : '<span class="pg-person-none" aria-hidden="true"><i></i></span>'}</span>`;
     const marks = (list) => { const parts = [[list.filter((x) => !x.got && x.later), 'pgTasksLater'], [list.filter((x) => x.got), 'pgTasksDone']].filter(([l]) => l.length);
       return parts.length ? `<div class="pg-person-pics">${parts.map(([l, k]) => `<span class="sr-only">${esc(t(k))}</span><ul class="pg-pics">${l.map(pic).join('')}</ul>`).join('')}</div>` : ''; };
@@ -1425,8 +1427,8 @@
     const free = own ? null : App.freeGame();
     const g = own || (free ? freeView(free) : null);
     marking = !!free;
-    const w = g && g.bench ? R.walk(g.bench, g.lit) : null;
-    away = (scene) => (w ? R.steps(g.bench, scene, g.lit, w) : null);
+    const from = R.sceneIn(g), w = from ? R.walk(from, g.lit) : null;
+    away = (scene) => (w ? R.steps(from, scene, g.lit, w) : null);
     cur = g;
     const all = things(g);
     const c = g ? CP.count(g) : null;
