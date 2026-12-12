@@ -1739,7 +1739,7 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 .pg-person-who h4 { margin: 0; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 400; color: var(--ink-strong); }
 .pg-person-who p { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
 .pg-person-wishes { display: grid; gap: var(--sp-2); min-width: 0; }
-.pg-person-wishes .pg-tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sp-16) * 5.5), 1fr)); gap: 0 var(--sp-4); }
+.pg-person-wishes .pg-tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--sp-16) * 5.5)), 1fr)); gap: 0 var(--sp-4); }
 .pg-person-pics { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .pg-folk-sec .pg-tasks-l { margin-top: var(--sp-4); }
 .pg-folk { display: grid; grid-template-columns: repeat(auto-fill, calc(var(--sp-16) * 2)); gap: var(--sp-3) var(--sp-4); margin: 0; padding: 0; list-style: none; }
@@ -1749,9 +1749,12 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 .pg-folk .pg-pics img { width: 22px; height: 22px; }
 .pg-folk.is-later .pg-person-fig img { opacity: 0.45; filter: grayscale(0.6); }
 .pg-folk.is-later .pg-folk-name { color: var(--muted); }
-@media (max-width: 700px) {
+/* The 21 in one line need 730 px: under that the Acts go one over the other. */
+@media (max-width: 899px) {
   .pg-track { grid-template-columns: minmax(0, 1fr); }
   .pg-track-row { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 700px) {
   .pg-person { grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); padding-inline: 0; }
   .pg-person > .pg-person-fig { width: 56px; height: 56px; }
   .pg-person-who { min-height: 56px; }
