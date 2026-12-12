@@ -4,7 +4,8 @@
 
 ## What's on the page
 
-The header has the title under a filigree crown (it leads back to Your game), on the left the
+The header has the title under a filigree crown (it leads back to Your game), and under it «With Sea
+of Sorrow», which opens the Map on the Bay and its islands (in a new tab, the expansion's page), on the left the
 language and **Share**, and on the right the profile you're in (Hornet at a bench; «Select Profile» in Free mode): it opens
 **Profiles**. The language is a dropdown, as the sibling's: the one chosen and a chevron (its name,
 its code on a phone) open a list of the site's languages, each in its own name; Esc closes it
@@ -145,7 +146,9 @@ again; a broken one, to scan again; a browser without `DecompressionStream`, to 
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
 Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
-empty profile. Under it, four doors with the game's art, each the way into a screen that works
+empty profile. Under it, **Sea of Sorrow's band**: the expansion's own poster and icon from the game's
+menu (`tools/extract-sea-art.py`), its name in its own blue and what of it the site has; it opens the
+Map on the Bay and its islands. Then four doors with the game's art, each the way into a screen that works
 without a save: the **Map**, **Progress**, the **Journal** and the **Crest** (the one Free mode
 wears). The map's picture is its own (`assets/map/door.webp`, `tools/door-map.py`): the sheet the
 Map draws from is too heavy for a first screen. The text about the site, the one search engines
@@ -1412,7 +1415,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the

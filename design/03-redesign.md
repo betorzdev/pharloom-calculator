@@ -58,6 +58,7 @@ the work up reads it first, then the step it's on.
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
+| 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -3008,3 +3009,20 @@ says 106%. `130-reimport-variants.html` drew where to ask for the import again: 
 above every screen, the live link's (`.banner.is-hint`, its button importing into that profile), B
 only on Your game under its title. Albert's choice: A. Only a profile with no `seafarerUp` (written by
 every import since) whose game figure is above the site's gets it.
+
+## Step 1i · Sea of Sorrow is in
+
+13 December 2026. With the expansion on the site, Albert asked for something that shows it, after
+step 1h's notice went. Not a notice: a fixed part of the site, with no × and no "new".
+`132-sea-mark-variants.html`, over the real site, with the game's own art for the expansion (its
+poster and its icon, from the main menu; its blue, `#49CDD7`, the one ink of both): 1 · the front
+page with no save, **A** a band over the four doors, B a fifth door, C nothing; 2 · every screen,
+**A** a line under the title, B one more tab (cramped on a phone), C nothing; 3 · the Map, A a named
+button that takes the view to the sea, B the icon among the zoom buttons, **C** nothing. Albert's
+choice: 1A, 2A, 3C.
+
+Built: `.hm-sea` in `doors()` (`js/app-home.js`), `.mh-sea` in the header (`js/app.js`, hung in the
+room over the tabs so the header keeps its height), both `data-act="sea"` (`js/app-map.js`): the Map
+opened on the Bay and its islands, as the expansion's own page does, which is also the address they
+carry. `--sea` only for what names the expansion. `tools/extract-sea-art.py`, a step of `npm run
+refresh`.

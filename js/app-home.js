@@ -212,7 +212,12 @@
     const door = (view, name, line, art) => `<a class="hm-door" data-tab="${view}" href="${App.here(App.hashFor(view))}" data-act="view" data-value="${view}">
           <span class="hm-door-art" aria-hidden="true">${art}</span><span class="hm-door-name"${NT}>${esc(t(name))}</span><span class="hm-door-line">${esc(line)}</span></a>`;
     const w = App.wornNow ? App.wornNow() : null;
+    const sea = SS.journal.BOOK.filter((e) => e.expansion && CP.inBook(e, null)).length;
     return `<nav class="hm-doors" aria-label="${esc(t('homeDoors'))}">
+        <a class="hm-sea" href="${App.seaPage()}" data-act="sea" title="${esc(t('sosWithHint'))}">
+          <span class="hm-sea-art" aria-hidden="true"></span>
+          <span class="hm-sea-tx"><span class="hm-sea-name"${NT}>${esc(t('sosName'))}</span><span class="hm-sea-line">${esc(t('sosHas', { n: num(sea), max: pct(CP.MAX) }))}</span></span>
+          <img src="assets/sea-of-sorrow/compass.webp" alt="" width="46" height="46"></a>
         <div class="hm-doors-row">
           ${door('map', 'navMap', t('homeDoorMap'), pic('assets/map/door.webp', 1))}
           ${door('progress', 'navProgress', t('homeDoorProgress', { max: pct(CP.MAX) }), [icon('pieces/silk-heart'), icon('items/mask-shard'), icon('items/spool-fragment'), icon('items/crafting-kit')].map((s, i) => pic(s, i + 1)).join(''))}

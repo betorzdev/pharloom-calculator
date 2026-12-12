@@ -261,6 +261,9 @@
   --hm-art: 36px;      /* a picture in Your game's lists, as Progress's rows (css: .hm-art) */
   --hm-crest-k: 24px;  /* the Crest she wears beside her on Your game: the Crest screen's at about a third */
   --hm-crest-k-sm: 19px;
+  --sea: #49cdd7;           /* Sea of Sorrow's own blue: the one ink of its poster's title and its icon, in the game's menu. Only what names the expansion */
+  --hm-sea-h: 168px;        /* its band on the front page, and on a phone */
+  --hm-sea-h-sm: 132px;
   --hm-door-art: 250px;     /* the doors under Your game without a save: the height of their art, and the Crest in it */
   --hm-door-art-sm: 150px;
   --hm-door-k: 30px;
