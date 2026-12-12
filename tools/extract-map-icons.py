@@ -20,6 +20,10 @@ What each is (read on 11-Oct-2026, in atlases_assets_assets/sprites/_atlases/):
     cog_heart_pieces, _0000_T_web_shot_broken, farsight, materium, crawbell
                                          Key items: the Cogheart Pieces, the broken Silkshot, Farsight,
                                          the Materium, the Crawbell (inventory, inventory_furniture_items)
+    Bay_Lab_Key, I_fort_cell_key, Bay_Mansion_Key
+                                         Sea of Sorrow's three: the Researcher's, the Brig's, the Bedchamber's
+    I_catchers_net_lure_duo, _trio       the Linecaster's lures as the inventory shows them once Hornet has the
+                                         Lava Lure, and then the Lifeblood Lure (key items)
     Hornet_icon_0000_R_psalm_cylinder_white
                                          the Sacred Cylinder: its relic's own icon (collectableitems.bundle,
                                          «R Librarian Melody Cylinder» typeIcon; the Psalm Cylinders' is the dark one)
@@ -39,6 +43,7 @@ WANT = {
     'inventory': ['I_slab_key', 'Hornet_Inv_pane_icons_0002_wish', 'Hornet_Inv_pane_icons_0003_journal', 'Hornet_Inv_pane_icons_0001_crest', 'I_map',
                   'I_token_of_faith', 'I_slab_key_gold', 'I_slab_key_brass', 'I_key_whiteward', 'cog_heart_pieces', '_0000_T_web_shot_broken',
                   'dock_key', 'belltown_house_key', 'Hornet_icon_0000_R_psalm_cylinder_white'],
+    'inventory_patch': ['Bay_Lab_Key', 'I_fort_cell_key', 'Bay_Mansion_Key', 'I_catchers_net_lure_duo', 'I_catchers_net_lure_trio'],
     'inventory_furniture_items': ['farsight', 'materium', 'crawbell'],
     'wish': ['quest_icon_large__0008_gather', 'quest_icon_large_0006_herald'],
     'core': ['_0005_core_lever_02', 'Silk_Grub_small_cocoon'],

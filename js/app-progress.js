@@ -214,7 +214,8 @@
       skills: named(D.SKILLS, CP.SKILLS, CO.WHERE.skills, 'skills').sort(byAct),
       // The Crests and the Seafarer's evolution, its own point of the game's % (design/03-redesign.md, step 1g, 1 A).
       crests: [...named(D.CRESTS, CP.CRESTS, CO.WHERE.crests, 'crests'), { name: t('crestEvolved', { crest: pick(D.CRESTS.find((x) => x.id === 'seafarer').name), n: num(2) }),
-        got: !!g && !!g.seafarerUp, ...where(CO.WHERE.crests, 'seafarer'), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort(byAct),
+        // Its shrine is the end of Sea of Sorrow, at Hatchery Rock, which the game's map doesn't draw: said by its wish.
+        got: !!g && !!g.seafarerUp, act: CO.WHERE.crests.seafarer[0], area: null, sub: [t('pgHatchery')], how: t('howWish', { wish: pick(SS.quests.CHAIN['Bay Final Treasure Final'].name) }), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort((a, b) => a.act - b.act || !a.area - !b.area || byAct(a, b)),
       masks: pieces('mask-shard').sort(byAct),
       needle: pieces('needle', (k) => pick(D.NEEDLES[k + 1].name)),
       hearts: pieces('silk-heart').sort(byAct),

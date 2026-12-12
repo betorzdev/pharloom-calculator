@@ -33,6 +33,7 @@
   const HELD = D.ITEMS.filter((x) => x.had || x.of);
   const GA = SS.gauntlets || require('./gauntlets.js');
   const MAP = SS.map || require('./map.js');
+  const SEA = (SS.rooms || require('./rooms.js')).SEA;
   const QU = SS.quests || require('./quests.js');
   // js/spots.js, the Map's extras and bosses; a page without it reads none.
   const SP = SS.spots || (() => { try { return require('./spots.js'); } catch (e) { return { EXTRAS: [], BOSSES: [] }; } })();
@@ -57,7 +58,8 @@
   const HERE_KEYS = new Set(HERE.map(([k]) => k));
   // The map's pins that light up (a station, a toll bench), by what they are: "bellway Bellway_02".
   const pinKey = (p) => p[0] + ' ' + p[3];
-  const LIGHTS = MAP.PINS.filter((p) => p[4]);
+  // After them, what the open sea's travel needs that no pin says (js/rooms.js SEA).
+  const LIGHTS = [...MAP.PINS.filter((p) => p[4]), ...SEA];
   // Every thing a wish asks to be brought, by its save name (the game's), for «carried».
   const ASKED = [...new Set(Object.values(QU.CHAIN).flatMap((e) => (e.asks || []).filter((a) => a.kind === 'item').map((a) => a.save)))];
 

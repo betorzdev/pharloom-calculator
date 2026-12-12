@@ -1,6 +1,7 @@
 """tools/extract-item-icons.py: the game's own inventory pictures of the items js/data.js reads from a
 save (ITEMS with had / of: the keys, the Plasmium Gland, the Materium, the Crawbell), into
-assets/icons/items/<id>.webp, for the Inventory's Items shelf. The other items' pictures are the
+assets/icons/items/<id>.webp, for the Inventory's Items shelf; and Sea of Sorrow's two others
+(GAME: the wiki had no icon file of theirs to fetch on 12-Dec-2026). The other items' pictures are the
 wiki's (tools/fetch-icons.js, npm run icons); these the wiki refused to scripts (403, 24-Oct-2026,
 as it did the Silkshot variants'), so they come from the game, which is where the wiki's come from.
 One command, the game installed, UnityPy as tools/extract-map.py:
@@ -9,7 +10,7 @@ Each item is found by its name's key (js/data.js ITEMS key) in the game's collec
 (dataassets/collectables/collectableitems.bundle): a CollectableItem's displayName, or one of a
 CollectableItemStates' states (the Slab's keys are one item, shown as the keyring once all three are
 held: INV_NAME_SLAB_KEYRING), and its icon is the sprite the pane draws (inventory.spriteatlas,
-inventory_furniture_items.spriteatlas, or the bundle itself). Saved at its own size, lossless.
+inventory_patch, inventory_furniture_items, or the bundle itself). Saved at its own size, lossless.
 Team Cherry's art, published as the map is (the colophon says so). Re-run after a patch. """
 import json, os, subprocess, sys
 import UnityPy
@@ -19,15 +20,22 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'assets', 'icons', 'items')
 
 
+# Not read from a save by had / of, yet the game's: the Pearl Cluster and the Reeler's Memento.
+GAME = ['pearl-cluster', 'reelers-memento']
+
+
 def main(game):
     items = json.loads(subprocess.run(['node', '-e', "require('./js/data.js'); console.log(JSON.stringify("
-                                       "SS.data.ITEMS.filter((x) => x.had || x.of).map((x) => [x.id, x.key])))"],
+                                       "SS.data.ITEMS.filter((x) => x.had || x.of || process.argv.includes(x.id)).map((x) => [x.id, x.key, x.art || 'items'])))", *GAME],
                                       cwd=ROOT, capture_output=True, text=True, check=True).stdout)
-    want = {key: id for id, key in items}
+    want = {key: id for id, key, _ in items}
+    folder = {id: os.path.join(OUT, '..', art) for id, _, art in items}
+    if not set(GAME) <= set(folder):
+        sys.exit('extract-item-icons: js/data.js ITEMS lacks one of GAME')
     aa = os.path.join(game, 'Hollow Knight Silksong_Data', 'StreamingAssets', 'aa', 'StandaloneLinux64')
     atl = os.path.join(aa, 'atlases_assets_assets', 'sprites', '_atlases')
     env = UnityPy.load(os.path.join(aa, 'dataassets_assets_assets', 'dataassets', 'collectables', 'collectableitems.bundle'),
-                       os.path.join(atl, 'inventory.spriteatlas.bundle'), os.path.join(atl, 'inventory_furniture_items.spriteatlas.bundle'))
+                       os.path.join(atl, 'inventory.spriteatlas.bundle'), os.path.join(atl, 'inventory_patch.spriteatlas.bundle'), os.path.join(atl, 'inventory_furniture_items.spriteatlas.bundle'))
     os.makedirs(OUT, exist_ok=True)
     done = {}
     for o in env.objects:
@@ -50,7 +58,7 @@ def main(game):
         sp = m.read()
         img = sp.image.convert('RGBA')
         img = img.crop(img.getbbox())   # what it draws
-        img.save(os.path.join(OUT, want[key] + '.webp'), 'WEBP', lossless=True, method=6)
+        img.save(os.path.join(folder[want[key]], want[key] + '.webp'), 'WEBP', lossless=True, method=6)
         done[key] = (want[key], sp.m_Name, img.size)
     missing = [id for key, id in want.items() if key not in done]
     if missing:

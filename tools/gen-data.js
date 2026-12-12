@@ -190,6 +190,32 @@ function unreleased(title) {
   return (!loc || !loc.code || !N.text(loc.code + '_NAME', true)) && !gameKey(title);
 }
 
+/* What an expansion Tool's page leaves TBD and the game's files say (kb/data/game/tools.json storage
+   and damage, tools/extract-tools.py: how the game uses each is in its header). The rules are the
+   game's code's, and buildTools checks the first two against every base red Tool the wiki gives:
+     ammo    storage + floor(storage x 0.25 x Tool Pouch level)
+     refill  40 shell shards a full load at no upgrade: 40 / storage a use
+     kit     a Tool's damage x (1 + 0.6 x Crafting Kit level), rounded
+   Saltpillo: the burst, then its cloud's ticks: the first on entering it, one more every 0.5 s, and
+   it hurts for 2.4 s (Tool_dustpilo_explosion's FSM: 2 s «Active» and 0.4 s of «End»), so five to an
+   enemy that stays in. A tick is a DamageTag, as the venom: bonus damage. Salt Satchel: one tick
+   on the enemy a Needle Strike hits (DamageTagTicksOverride 1); its +20% is in buildModifiers. */
+const gameTool = (id) => GAME_TOOLS.tools.find((t) => t.save === id) || fail(`the game has no Tool ${id}`);
+const ammoOf = (storage) => [0, 1, 2, 3, 4].map((l) => storage + Math.floor(storage * 0.25 * l));
+const refillOf = (storage) => 40 / storage;
+const byKit = (d) => [0, 1, 2, 3, 4].map((l) => Math.round(d * (1 + 0.6 * l)));
+const CLOUD_SECONDS = 2.4;
+const GAME_FIGURES = {
+  Saltpillo: { save: 'Dustpilo', attacks: (d) => [
+    { scale: 'kit', hits: byKit(d.burst.value).map((x) => [[x, 1]]) },
+    { id: 'cloud', name: { es: 'nube', en: 'cloud' }, scale: 'kit', bonus: true,
+      hits: byKit(d.tick.damageAmount).map((x) => [[x, 1 + Math.floor(CLOUD_SECONDS / d.tick.delayPerHit)]]) },
+  ] },
+  'Salt Satchel': { save: 'Salt Satchel', attacks: (d) => [
+    { scale: 'kit', bonus: true, hits: byKit(d.tick.damageAmount).map((x) => [[x, d.strike.DamageTagTicksOverride]]) },
+  ] },
+};
+
 const perLevel = (s) => {
   const p = W.plain(s).split('/').map((x) => x.trim());
   if (p.length === 5 && p.every((x) => /^\d+$/.test(x))) return p.map(Number);
@@ -236,6 +262,13 @@ function buildTools(rows) {
       if (exp && tool.ammo === null && !/infinite/i.test(max)) delete tool.ammo;
       else if (tool.ammo === undefined || (tool.ammo === null && !/infinite/i.test(max))) fail(`${title}: ammo "${box.get('max')}"`);
       tool.refill = refill(box.get('refill'));
+      const game = GAME_FIGURES[title] && gameTool(GAME_FIGURES[title].save);
+      if (game && !tool.ammo) {
+        tool.ammo = ammoOf(game.storage);
+        const max = Number(W.plain(box.get('max')));
+        if (max && max !== tool.ammo[4]) fail(`${title}: the wiki holds ${max} at most, the game's files ${tool.ammo[4]}`);
+      }
+      if (game && !tool.refill) tool.refill = { shards: refillOf(game.storage) };
     }
     // Its damage rows: the row for the Tool, or one per variant.
     const attacks = [];
@@ -264,6 +297,10 @@ function buildTools(rows) {
       if (row.modes) for (const m of row.modes) attacks.push({ ...base, id: m.id, name: MODE_NAMES[m.id], hits: m.hits });
       else attacks.push({ ...base, hits: row.hits });
     }
+    if (!attacks.length && GAME_FIGURES[title]) attacks.push(...GAME_FIGURES[title].attacks(gameTool(GAME_FIGURES[title].save).damage || fail(`${title}: no damage in kb/data/game/tools.json`)));
+    // An expansion Tool with no row in the damage page yet, its infobox's "2/2/2/3/3" (Linecaster's).
+    const own = exp && !attacks.length && color === 'red' ? perLevel(box.get('damage')) : null;
+    if (own) attacks.push({ scale: 'kit', hits: own.map((x) => [[x, 1]]) });
     // Flintslate's row is its burn; its own effect is a modifier (MODIFIERS).
     if (title === 'Flintslate') attacks.forEach((a) => { a.id = 'burn'; a.scale = 'needle'; });
     // The variants in the infobox's order: the Original (the Tool's own ammo and picture) first.
@@ -278,6 +315,14 @@ function buildTools(rows) {
     return tool;
   });
   for (const key of Object.keys(rows)) if (!used.has(key)) fail(`the damage page's Tools row "${key}" has no Tool on the Tools page`);
+  // The game's two rules (GAME_FIGURES), against every base red Tool whose save name is its own: the
+  // wiki's refill is cut to two decimals or fewer (13 for 13.33); the Flea Brew's own recipe aside.
+  for (const t of out) {
+    const g = !t.expansion && t.color === 'red' && GAME_TOOLS.tools.find((x) => x.key === t.key + '_NAME');
+    if (!g || !g.storage || (t.attacks || []).some((a) => a.variant) || !t.ammo || !t.refill || !t.refill.shards || t.refill.reserve) continue;
+    if (JSON.stringify(ammoOf(g.storage)) !== JSON.stringify(t.ammo)) fail(`${t.name.en}: ammo ${t.ammo}, the game's rule gives ${ammoOf(g.storage)}`);
+    if (Math.abs(refillOf(g.storage) - t.refill.shards) > 0.35) fail(`${t.name.en}: ${t.refill.shards} shards a use, the game's rule gives ${refillOf(g.storage)}`);
+  }
   const count = (c) => out.filter((t) => t.color === c && !t.expansion).length;
   // 20 red + Curvesickle, 21 blue + Druid's Eyes and Claw Mirrors, 12 yellow + the Steel Soul
   // Shell Satchel (the Tools page), Sea of Sorrow's aside.
@@ -288,10 +333,8 @@ function buildTools(rows) {
 
 /* ── The Crests ───────────────────────────────────────────────────────── */
 const CRESTS = ['Hunter', 'Reaper', 'Wanderer', 'Beast', 'Witch', 'Architect', 'Shaman', 'Seafarer'];
-/* Sea of Sorrow's Crest (12-Dec-2026): its page has its slots but no {{Localisation}}, and the
-   damage page no Needle Strike row for it yet. Its key comes from the game's own Crests
-   (kb/data/game/tools.json, by its save name), and it has no strike until the page has one (as
-   the Cloakless state: the engine shows none). Marked expansion. */
+/* Sea of Sorrow's Crest, marked expansion: its key is its page's CODEname, or the game's own list
+   of Crests (kb/data/game/tools.json, by its save name) when the page has none. */
 const EXPANSION_CRESTS = { Seafarer: 'Seafarer' };
 function crestKey(c, t) {
   const loc = W.localisations(t)[0];
@@ -317,6 +360,12 @@ const CREST_ATTACKS = {
     run: { bullet: 'Run-slash', hits: [[1, 1], [0.5, 1]], onHit: [[0.5, 1]] },
   },
 };
+/* The Seafarer's follow-up, pressed while she hangs from the enemy she skewered («rend» in the
+   Crest's text): its page gives no figure, the game's files do (the Hero prefab, read on
+   12-Dec-2026: Attacks/Seafarer, every «… Tear» DamageEnemies at 1x the Needle). Evolved, each Bind
+   heals a charge, three at most, and a rend that spends one is «Slash Tear Heavy»: 1x, then three
+   lag hits of 0.333x. */
+const REND = { Seafarer: { hits: [[1, 1]], charged: [[1, 1], [0.333, 3]] } };
 function crestAttacks(c, page) {
   const want = CREST_ATTACKS[c];
   if (!want) return undefined;
@@ -363,6 +412,7 @@ function buildCrests(strikes) {
     if (c === 'Hunter') crest.evolved = text('CREST_HUNTER_UPGRADED_DESC');
     if (c === 'Seafarer') crest.evolved = text('CREST_SEAFARER_V2_DESC');   // Seafarer_v2, the game's upgradedSeafarerCrest
     crest.attacks = crestAttacks(c, t);
+    crest.rend = REND[c];
     return crest;
   });
   // The totals in the Needle Strike table, "7 (14)", are checked against hits × count.
@@ -466,6 +516,15 @@ function buildModifiers() {
     } else Object.assign(m, { id: W.slug(target), tool: W.slug(target) });
     out.push(m);
   }
+  /* The Salt Satchel's, which the page doesn't list yet: the game's own (GAME_FIGURES), into the
+     same sum as the Flintslate's (DamageEnemies.DoDamage adds a NailImbuementConfig's multiplier
+     there: with both on the game has one at 1.7, 1 + 0.5 + 0.2), on Needle Strikes only. */
+  if (!out.some((m) => m.tool === 'salt-satchel')) {
+    const st = gameTool('Salt Satchel').damage.strike;
+    if (!st.OnlyAffectNailArts) fail('the Salt Satchel changes every slash now, not the Needle Strike only');
+    const at = out.map((m) => m.to).lastIndexOf('needle') + 1;
+    out.splice(at, 0, { to: 'needle', add: Math.round((st.NailDamageMultiplier - 1) * 100) / 100, id: 'salt-satchel', tool: 'salt-satchel', strike: true });
+  }
   return out;
 }
 
@@ -500,6 +559,9 @@ const ITEMS = [
   ['simple-key', 'INV_NAME_TOKEN_FAITH'], ['slab-keys', 'INV_NAME_SLAB_KEYRING'], ['white-key', 'INV_NAME_WARD_KEY'],
   ['surgeons-key', 'INV_NAME_WARD_BOSS_KEY'], ['architects-key', 'INV_NAME_ARCHITECT_KEY'], ['diving-bell-key', 'INV_NAME_DOCK_KEY'],
   ['bellhome-key', 'INV_NAME_BELL_HOUSE_KEY'], ['craw-summons', 'INV_NAME_CRAW_SUMMONS'],
+  // Sea of Sorrow's (1.1.33339): its three keys, its string of rosaries and its Memento.
+  ['researchers-key', 'INV_NAME_BAY_LAB_KEY'], ['brig-key', 'INV_NAME_FORT_CELL_KEY'], ['bedchamber-key', 'INV_NAME_MANSION_BEDROOM_KEY'],
+  ['pearl-cluster', 'INV_NAME_COIN_SET_PEARL'], ['reelers-memento', 'INV_NAME_MEMENTO_REELBUG', 'extras'],
 ];
 /* How a save says Hornet has had each of those (js/savefile.js game() reads them, its checks'
    shapes): had: one check; of: one check per piece, the count the ones that hold (its maximum
@@ -529,6 +591,10 @@ const HELD = {
   'diving-bell-key': { had: ['any', ['held', 'Dock Key'], ['flag', 'BallowGivenKey']] },
   'bellhome-key': { had: ['any', ['held', 'Belltown House Key'], ['flag', 'BelltownGreeterHouseFullDlg'], ['flag', 'BelltownHouseUnlocked']] },
   'craw-summons': { had: ['any', ['held', 'Craw Summons'], ['flag', 'OpenedCrowSummonsDoor']] },
+  // Sea of Sorrow's, as the Map's marks (tools/gen-spots.js SEA_EXTRAS): held, picked up or given.
+  'researchers-key': { had: ['any', ['held', 'Bay Island Lab Key'], ['bool', 'Bay_Island_Lab', 'Collectable Item Pickup']] },
+  'brig-key': { had: ['any', ['held', 'Fort Cell Key'], ['flag', 'collectedFortCellKey']] },
+  'bedchamber-key': { had: ['any', ['held', 'Mansion Bedroom Key'], ['flag', 'BayMansionAttendantGaveKey']] },
 };
 for (const id of Object.keys(HELD)) if (!ITEMS.some(([x]) => x === id)) fail(`HELD names ${id}, which ITEMS doesn't list`);
 /* Their description, the inventory's: INV_DESC_ for INV_NAME_; the Crafting Kit has none of its
@@ -615,7 +681,8 @@ const HORNET = {
      attacks      a Crest's slashes when they aren't one hit at 1x the Needle (the Architect's
                   drills, the Witch's whip): { slash, down, run }, each hits [×Needle, times],
                   charged (held) and onHit (only when it lands); read from the Crest's page.
-     MODIFIERS    add = into (1 + Σ), mul = after it; to = 'needle' or 'skill'.
+     MODIFIERS    add = into (1 + Σ), mul = after it; to = 'needle' or 'skill'; strike: only a
+                  Needle Strike's.
      ITEMS        art: the folder of its picture when not items/; max: how many can be held or had;
                   had / of: how a save says it was had, one check or one per piece (js/savefile.js).`;
   const size = write(OUT, header, 'data', parts);

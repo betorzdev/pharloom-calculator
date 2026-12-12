@@ -24,7 +24,7 @@ Pearl Clusters can be used from the inventory to gain {{R|480}}.
 Strung Rosaries are not dropped upon death.
 
 == How to Acquire ==
-One Pearl Cluster can be found by {{MissingInfo}}.
+One Pearl Cluster can be found in the [[Drowned Depths]].
 
 {| class="article-table" width="100%" data-tpt-table-id="pale-rosary-necklace"
 !
@@ -33,7 +33,7 @@ One Pearl Cluster can be found by {{MissingInfo}}.
 ! Map
 |-
 ! 1
-| {{MissingInfo}}
+| [[Drowned Depths]]
 | {{MissingInfo}}
 | [[File:Mapshot SS Pearl Cluster 01.png|center|150x150px]]
 |}
@@ -41,6 +41,36 @@ One Pearl Cluster can be found by {{MissingInfo}}.
 == Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Pearl Cluster 01.png!
+}}
+
+{{Localisation
+|DEname = Perlentraube
+|DEmeaning = Pearl Grape<br><small><i>Traube</i> (grape) can also mean a bunch of grapes or a dense collection (especially people) around something</small>
+|ESname = Racimo de perlas
+|ESmeaning = Bunch of pearls
+|FRname = Amas de Perles Naturelles
+|FRmeaning = 
+|ITname = Agglomerato di perle
+|ITmeaning = 
+|JAname = 真珠の塊
+|JAromanised = 
+|JAmeaning = 
+|KOname = 진주 더미
+|KOromanised = 
+|KOmeaning = 
+|PTname = Aglomerado de Pérolas
+|PTmeaning = 
+|RUname = Гроздь жемчужин
+|RUromanised = 
+|RUmeaning = 
+|TWname = 珍珠簇
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 珍珠簇
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = COIN_SET_PEARL
+|CODEmeaning = 
 }}
 
 {{SS Nav Items}}

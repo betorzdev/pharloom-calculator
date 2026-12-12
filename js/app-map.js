@@ -103,7 +103,8 @@
   const pieceIcon = (k, p) => `assets/icons/${p && HEART_ICON[p[2][1]] ? 'pieces/' + HEART_ICON[p[2][1]] : PIECE_ICON[k] || 'items/' + k}.webp`;
   const RELICS = ['bone-scroll', 'weaver-effigy', 'choral-commandment', 'rune-harp', 'psalm-cylinder', 'arcane-egg'];
   const MEMENTO_ICON = { 'Grey Memento': 'grey-memento', 'Memento Garmond': 'heros-memento', 'Memento Surface': 'surface-memento',
-    'Hunter Memento': 'hunters-memento', 'Crowman Memento': 'craw-memento', 'Sprintmaster Memento': 'sprintmaster-memento', 'Memento Seth': 'guardians-memento' };
+    'Hunter Memento': 'hunters-memento', 'Crowman Memento': 'craw-memento', 'Sprintmaster Memento': 'sprintmaster-memento', 'Memento Seth': 'guardians-memento',
+    'Reelbug Memento': 'reelers-memento' };
   const SPAWN_ICON = { NAME_RHINO: 'rhinogrund', NAME_ROSARY_PILGRIM: 'covetous-pilgrim', NAME_SHELL_FOSSIL_MIMIC: 'shardillard', NAME_BLACK_THREAD_CORE: 'void-mass' };
 
   /* Each layer: its id, its name and its picture in the selector under the map, the game's own
@@ -239,7 +240,7 @@
   const LOCK_AT = new Map();
   for (const x of SP.EXTRAS) {
     if (x[0] !== 'lock') continue;
-    const k = Object.keys(QU.LOCKS).find((key) => QU.LOCKS[key].some((s) => lower(s) === lower(x[3])));
+    const k = (x[5] && x[5].lockKey) || Object.keys(QU.LOCKS).find((key) => QU.LOCKS[key].some((s) => lower(s) === lower(x[3])));
     if (k) LOCK_AT.set(lower(x[3]), k);
   }
   /* Eva's rewards (js/spots.js EXTRAS 'eva'): the Hunter Crest at its evolution, or the Vesticrest's
@@ -537,6 +538,7 @@
      it, the challenge that awards it, the speed run, the way through the chapel. */
   const howExtra = (h) => (h.kind === 'boss' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
     : h.kind === 'challenge' ? t('howChallenge', { npc: pick(h.who) }) : h.kind === 'speed' ? t('mapSpeedPrize')
+      : h.kind === 'reelbugs' ? t('mapReelPrize', { npc: pick(h.who), n: num(h.n) })
       : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) }) : '');
   // Nothing left to do with a mark: had, or taken away.
   const closed = (m, g) => !!g && (m.got || !!m.lost);
@@ -762,7 +764,7 @@
       if (DOOR[layerOf(x)]) {
         const layer = layerOf(x), d = DOOR[layer], k = kind === 'lock' && LOCK_AT.get(lower(scene));
         add({ key: 'extra:' + i, layer, scene, act, got: !!g && g.extras.includes(i), lost, chk: JSON.stringify(check),
-          name: t(kind === 'plate' ? 'mapPlate' : d.name), sub: k ? t('mapLockKey', { key: pick(SP.KEYS[k]) }) : layer === 'silkwall' ? silkNote() : '', lockKey: k || undefined,
+          name: t(kind === 'plate' ? 'mapPlate' : d.name), sub: k ? t('mapLockKey', { key: pick(SP.KEYS[k]) }) : layer === 'silkwall' ? silkNote() : check[1] === 'UnlockedBaySubmersible' ? t('mapSeaLever') : '', lockKey: k || undefined,
           draw: (s, ti, kk, c) => badge(layer, d.art ? img(ICON(kind === 'plate' ? 'dock_door_bottom_pressure_plate' : d.art)) : GLYPH[layer], s, ti, kk, c) });
         return;
       }
@@ -789,7 +791,7 @@
       }
       withAlso(add, { key: 'extra:' + i, layer, scene, act, got: !!g && g.extras.includes(i), lost, chk: JSON.stringify(check),
         name: name ? pick(name) : kind === 'eva' ? evaName(more.reward) : ONE[kind] ? t(ONE[kind]) : LAYER.get(layer).name(), eva: kind === 'eva' ? more : null, melody: more.melody, more, fight: more.fight,
-        note: kind === 'masked' ? t('mapHiddenNote', { n: num(check[0] === 'all' ? check.length - 1 : 1) }) : more.shop && kind === 'map' ? t('mapMapShakra', { npc: pick(HW.NPCS[more.shop]), price: num(more.price) }) : more.shop || more.vendor ? '' : more.how ? howExtra(more.how) : more.machine ? t('mapMapMachine', { price: num(more.price) }) : '',
+        note: kind === 'masked' ? t('mapHiddenNote', { n: num(check[0] === 'all' ? check.length - 1 : 1) }) : more.shop || more.vendor ? '' : more.how ? howExtra(more.how) : more.machine ? t('mapMapMachine', { price: num(more.price) }) : '',
         draw: (s, ti, k, c) => (kind === 'spawn' ? badge(layer, portrait(spawn && spawn.id) || GLYPH.spawn, s, ti, k, c)
           : kind === 'bellhome' ? pin('bellhome', 'pin_bench_bell', s, ti, k, c)
             : icon ? dot(layer, icon, s, ti, k, c) : badge(layer, GLYPH[layer] || GLYPH.wall, s, ti, k, c)) }, own);
@@ -1112,10 +1114,10 @@
         return { id, x: (b[0] + b[2]) / 2, y: b[1] - 4, over: true, rooms: s[3] };
       }));
   }
-  const mapped = (own) => new Set((own ? own.maps : []).map((f) => SP.MAPS[f]).filter(Boolean));
-  const MAPPABLE = new Set(Object.values(SP.MAPS));
-  /* The Bay's and the islands' maps (HasBayTownMap…: no mark of their own yet, so not in SP.MAPS):
-     each named area → its map, as the save keeps it (savefile MAP_FLAGS, without Has and Map). */
+  const mapped = (own) => new Set((own ? own.maps : []).flatMap((f) => SP.MAPS[f] || []));
+  const MAPPABLE = new Set(Object.values(SP.MAPS).flat());
+  /* The Bay and the islands, whose names go by their ink: each named area → its map, as the save
+     keeps it (savefile MAP_FLAGS, without Has and Map). */
   const ISLE_MAP = Object.fromEntries(Object.values(M.ZONES).filter((z) => z.name && z.bool).map((z) => [z.name, z.bool.slice(3, -3)])
     .concat(M.ZONES.Pharloom_Bay && M.ZONES.Pharloom_Bay.bool ? [['PHARLOOM_BAY', M.ZONES.Pharloom_Bay.bool.slice(3, -3)]] : []));
 
@@ -1274,7 +1276,7 @@
     // An area whose map isn't bought: its name struck through; with only what the game shows,
     // not there, as in the game.
     const namesSvg = names ? AREA_NAMES().map((a) => {
-      const unmapped = own && (ISLE_MAP[a.id] ? !(own.maps || []).includes(ISLE_MAP[a.id]) : MAPPABLE.has(a.id) && !bought.has(a.id));
+      const unmapped = own && MAPPABLE.has(a.id) && !bought.has(a.id);
       if (unmapped && exact) return '';
       return `<text class="mp-name${a.over ? ' is-over' : ''}${unmapped ? ' is-unmapped' : ''}${sel('area:' + a.id)}"x="${n2(a.x)}" y="${n2(a.y)}" data-mk="area:${a.id}" data-rooms="${a.rooms.length}" role="button" tabindex="0"${NT}>`
         + `${unmapped ? `<title>${esc(t('mapUnmapped'))}</title>` : ''}${esc(areaName(a.id))}</text>`;
@@ -1741,12 +1743,16 @@
     };
     for (const [i, ways] of Object.entries(HW.HOW.pieces)) scan('pieces', i, ways, 'piece:' + i);
     for (const cat of ['tools', 'crests', 'skills', 'arts']) for (const [k, ways] of Object.entries(HW.HOW[cat])) scan(cat, k, ways, cat + ':' + k);
+    // The area maps she sells (Squill; Shakra's are her card's list, js/spots.js EXTRAS).
+    if (id !== 'shakra') SP.EXTRAS.forEach((x, i) => { if (x[0] === 'map' && x[5] && x[5].shop === id) keys.push('extra:' + i); });
     return keys;
   }
   // The pieces Free mode takes from the Inventory's ladders (js/app-progress.js freeView, LADDER).
   const LADDER_KINDS = ['mask-shard', 'spool-fragment', 'silk-heart', 'needle', 'crafting-kit', 'tool-pouch'];
+  // The Seaswimmer had, as a save's open stations say it (js/rooms.js SEA).
+  const SWIMS = 'seaswimmer Bay_Submersible';
   // Who trades outside the shops (js/people.js TRADE) whose trade is a way to something: their card says it.
-  const TRADE_NOTE = ['couriers', 'druid'];
+  const TRADE_NOTE = ['couriers', 'druid', 'boatbug'];
   const listOf = (names, more) => names.slice(0, 6).join(', ') + (names.length > 6 ? ' ' + t('mapMore', { n: num(names.length - 6) }) : '') + (more || '');
   /* ── The card's parts (design/03-redesign.md, step 6, the card: design/119, all A) ──
      Who sells or gives a thing, by their figure (js/people.js GIVERS and the shops' keepers, from
@@ -1754,7 +1760,8 @@
      herald. */
   const VENDOR_FIG = { pebb: 'people/bb-shopkeep', frey: 'people/bellhart-shopkeep', mort: 'people/pilgrim-rest-shop', 'twelfth-architect': 'people/architect',
     jubilana: 'people/city-merchant', sherma: 'people/sherma', grishkin: 'people/fleamember-short', cardinius: 'people/librarian-relic',
-    'forge-daughter': 'people/forgedaughter', 'mottled-skarr': 'people/ant-merchant', scrounge: 'people/bellhart-relicdealer' };
+    'forge-daughter': 'people/forgedaughter', 'mottled-skarr': 'people/ant-merchant', scrounge: 'people/bellhart-relicdealer',
+    squill: 'people/bay-shopkeep', boatbug: 'people/bay-boatbug' };
   const figOf = (id) => { const f = VENDOR_FIG[id] || (PE.GIVERS || {})[id];
     return f ? `assets/map/${f}.webp` : id === 'shakra' ? FACE('shakra') : id === 'eva' ? HERALD : PIN('pin_shop'); };
   // Who is someone of js/people.js rather than a shop or a giver of their own (Cardinius plays the melody).
@@ -2079,6 +2086,17 @@
         + (w.craftmetal ? costHtml('assets/icons/items/craftmetal.webp', w.craftmetal, itemName('craftmetal')) : '')
         + (w.paleOil ? costHtml('assets/icons/items/pale-oil.webp', w.paleOil, itemName('pale-oil')) : '');
     };
+    /* How one of Sea of Sorrow's islands is reached (js/spots.js SEA), on its stop's card and its
+       area's: the Boatbug and her fare, until a save has the Seaswimmer (free), her own Needs
+       chip then said already; that another island's spyglass finds it (which, in Needs), until it's found; the stop the Dauntilus is boarded from. */
+    const seaWay = (c, area, open) => {
+      const x = SP.SEA[area];
+      if (!x) return;
+      if (x.price && !(own && own.lit.includes(SWIMS))) { c.boat = true; c.how += wayHtml({ kind: 'shop', vendor: 'boatbug', price: x.price }); }
+      if (x.spy && !open) c.note = then(c.note, t('mapSeaSpy'));
+      if (x.from) c.note = then(c.note, t('mapSeaFrom', { place: pick(x.from), swim: t('mapPlace_seaswimmer') }));
+    };
+    const notBoat = (c) => (n) => !(c.boat && n.to === 'shop:boatbug:0');
     const card = { art: '', name: '', area: '', tags: [], subs: [], had: null, sr: '', how: '', note: '', steps: '', needs: '', states: '', acts: '' };
     if (key.startsWith('area:')) {
       const id = key.slice(5), a = AREA_NAMES().find((x) => x.id === id);
@@ -2098,7 +2116,8 @@
       const gauntlets = inArea.filter((m) => m.layer === 'gauntlet' && !closed(m, g)).length;
       card.note = [hundred ? t('mapAreaHundred', { n: num(hundred) }) : '', journal ? t('mapAreaJournal', { n: num(journal) }) : '',
         gauntlets ? t('mapAreaGauntlets', { n: num(gauntlets) }) : ''].filter(Boolean).join(' · ');
-      card.needs = needsHtml(areaNeeds(id, own), own);
+      seaWay(card, id, own && list.some((m) => m.layer === 'seaswimmer' && !m.off && R.areaOf(m.scene) === id));
+      card.needs = needsHtml(areaNeeds(id, own).filter(notBoat(card)), own);
       return cardShell(card);
     }
     const m = list.find((x) => x.key === key);
@@ -2140,6 +2159,7 @@
       if (m.off) card.states = state(m.shut);
       card.tags = [];
       card.subs = [m.layer === 'ventrica' || m.layer === 'seaswimmer' ? t('mapPlace_' + m.layer) : ''];
+      if (m.layer === 'seaswimmer') seaWay(card, area, own && !m.off);
     } else if (kind === 'gaunt') {
       const x = m.gauntlet, n = x.waves.length;
       card.tags = [t(n === 1 ? 'ftWaves1' : 'ftWaves', { n: num(n) })];
@@ -2182,6 +2202,13 @@
       let left = false;
       if (m.trade) {
         card.note = TRADE_NOTE.includes(m.trade) ? t('mapTrade_' + m.trade) : '';
+        // The Boatbug: her fares, and where only she goes; in the brig, how she's back; back, her game.
+        if (m.trade === 'boatbug' && m.scene !== 'bay_01') card.note = t('mapTrade_boatbugCell');
+        else if (m.trade === 'boatbug') {
+          const fares = Object.values(SP.SEA).map((x) => x.price).filter(Boolean), raft = SP.SEA.BAY_LOCATION_RAFT, wish = QU.CHAIN['Obtain Lightning Shield'];
+          card.note = own && own.lit.includes(SWIMS) ? t('mapTrade_boatbugBack')
+            : then(t('mapTrade_boatbug', { a: num(Math.min(...fares)), b: num(Math.max(...fares)) }), t('mapSeaRaft', { place: pick(raft.name), n: num(raft.price), wish: pick(wish.name) }));
+        }
       } else if (id === 'shakra') {
         // Her maps (js/spots.js EXTRAS: the maps with a price), by their areas.
         const bought = new Set(own ? own.maps : []), hers = SHAKRA_MAPS.map((x) => x[2][1].slice(3, -3));
@@ -2231,7 +2258,7 @@
     } else if (kind === 'extra') {
       const more = m.more || {};
       // How it's had: who sells it and the price, the fight that drops it, the gauntlet it's the reward of.
-      if (more.shop && m.layer !== 'map') card.how = wayHtml({ kind: 'shop', vendor: more.shop, price: more.price });
+      if (more.shop) card.how = wayHtml({ kind: 'shop', vendor: more.shop, price: more.price });
       else if (more.vendor) card.how = wayHtml({ kind: 'shop', vendor: more.vendor, price: more.price });
       else if (more.how && more.how.kind === 'boss') card.how = hi(bossItem(more.how.foe));
       else if (more.fight) { const gx = list.find((y) => y.key === 'gaunt:' + more.fight);
@@ -2287,7 +2314,7 @@
       if (kind !== 'gaunt') card.acts = '';
     }
     card.subs = card.subs.filter((x) => !said.has(x));
-    card.needs = needsHtml(needsOf(key, own).filter((n) => !(n.kind === 'wish' && said.has(n.name))), own);
+    card.needs = needsHtml(needsOf(key, own).filter((n) => !(n.kind === 'wish' && said.has(n.name)) && notBoat(card)(n)), own);
     return cardShell(card);
   }
   // What an area's card waits for: js/requires.js AREAS, when the build carries it.

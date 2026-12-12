@@ -66,6 +66,9 @@
       en: 'Mottled Skarr',
       key: 'ANT_MERCHANT_SUPER+ANT_MERCHANT_MAIN+ANT_MERCHANT_SUB',
     },
+    squill: { es: 'Escila', en: 'Squill', key: 'BAY_SHOPKEEP_MAIN' },
+    boatbug: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
+    scratch: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
   };
 
   const HOW = {
@@ -237,11 +240,11 @@
       ],
       'silkspeed-anklets': [{ kind: 'found' }],
       'thiefs-mark': [{ kind: 'shop', vendor: 'grindle', price: 350, item: 'Grindle Thief Charm' }],
-      saltpillo: [],
-      linecaster: [],
+      saltpillo: [{ kind: 'found' }],
+      linecaster: [{ kind: 'npc', npc: 'scratch' }],
       'salt-satchel': [{ kind: 'wish', wish: 47, quest: 'Retrieve Fishing Hooks' }],
-      'deep-pearl': [],
-      trextant: [],
+      'deep-pearl': [{ kind: 'found' }],
+      trextant: [{ kind: 'shop', vendor: 'squill', price: 350, item: 'Bay Treasure Tracker' }],
     },
     crests: {
       reaper: [{ kind: 'found' }],
@@ -250,7 +253,7 @@
       witch: [{ kind: 'wish', wish: 28, quest: 'Doctor Curse Cure', after: [26] }],
       architect: [{ kind: 'found' }],
       shaman: [{ kind: 'found' }],
-      seafarer: [],
+      seafarer: [{ kind: 'found' }],
     },
     skills: {
       silkspear: [{ kind: 'found' }],
@@ -319,6 +322,11 @@
           after: [31],
         },
       ],
+      '38': [
+        { kind: 'shop', vendor: 'mort', price: 150, item: 'Pilgrims Rest Crest Socket Unlocker' },
+        { kind: 'shop', vendor: 'grindle', price: 250, item: 'Grindle Crest Socket', act: 3 },
+      ],
+      '42': [{ kind: 'shop', vendor: 'frey', price: 330, item: 'Bellhart Crest Socket' }],
       '99': [{ kind: 'npc', npc: 'plinney' }],
       '100': [{ kind: 'shop', vendor: 'plinney', price: 0, item: 'Nail Upgrade', paleOil: 1 }],
       '101': [
@@ -355,6 +363,8 @@
           },
         },
       ],
+      '121': [{ kind: 'shop', vendor: 'squill', price: 320, item: 'Bay Memory Locket' }],
+      '123': [{ kind: 'wish', wish: 82, quest: 'Bay Linecaster' }],
     },
     everbloom: [{ kind: 'wish', wish: 16, quest: 'Black Thread Pt5 Heart' }],
   };

@@ -33,6 +33,36 @@ Purchased from [[Squill]] in [[Pharloom Bay]] for {{R|350}}.
 {{Gallery
 }}
 
+{{Localisation
+|DEname = Entdextant
+|DEmeaning = Portmanteau of <i>entdecken</i> (discover) and [[wikipedia:Sextant|Sextant]]
+|ESname = Textante
+|ESmeaning = Trextant
+|FRname = Tréxtant
+|FRmeaning = Trextant
+|ITname = Scrignometro
+|ITmeaning = 
+|JAname = 宝六分儀
+|JAromanised = 
+|JAmeaning = 
+|KOname = 보물육분의
+|KOromanised = 
+|KOmeaning = 
+|PTname = Trextante
+|PTmeaning = Trextant
+|RUname = Трекстант
+|RUromanised = 
+|RUmeaning = 
+|TWname = 尋寶儀
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 寻宝仪
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = TREASURE_TRACKER
+|CODEmeaning = 
+}}
+
 {{Refs|hr=SS}}
 
 {{SS Nav Tools}}

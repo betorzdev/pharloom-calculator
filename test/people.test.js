@@ -130,7 +130,7 @@ test('Jubilana: a rule for each of her 3 shops, her Act 3 stall in the Songclave
 test('the other shops come and go as the game has them: Pebb, Mort, the Mottled Skarr, Frey, the Couriers', () => {
   const SP = require('../js/spots.js');
   // Every shop has a rule or is always there (gen-people.js SHOPS, ALWAYS) or goes for good (LEFT).
-  const always = ['forge-daughter', 'grindle', 'druid', 'creige'];
+  const always = ['forge-daughter', 'grindle', 'druid', 'creige', 'squill', 'gurly'];
   for (const id of [...Object.keys(SP.VENDORS), ...PE.TRADE.map((x) => x.id)]) {
     assert.ok(PE.HERE[id] || always.includes(id) || SP.LEFT[id], `${id}: no rule for where it is`);
   }

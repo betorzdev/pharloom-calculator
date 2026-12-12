@@ -21,6 +21,36 @@ Enhances the strength of charged Needle Strikes.
 {{Gallery
 }}
 
+{{Localisation
+|DEname = Salzsäckchen
+|DEmeaning = Small Salt Sack<br><small><i>-chen</i> is a diminutive suffix modifying sack</small>
+|ESname = Saquito de sal
+|ESmeaning = Salt Satchel
+|FRname = Sacoche de Sel
+|FRmeaning = 
+|ITname = Borsa di sale
+|ITmeaning = 
+|JAname = 塩のサチェル
+|JAromanised = 
+|JAmeaning = 
+|KOname = 소금 가방
+|KOromanised = 
+|KOmeaning = 
+|PTname = Mochila de Sal
+|PTmeaning = 
+|RUname = Соляная сумка
+|RUromanised = 
+|RUmeaning = 
+|TWname = 鹽袋
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 盐袋
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = SALT_SATCHEL
+|CODEmeaning = 
+}}
+
 {{Refs|hr=SS}}
 
 {{SS Nav Tools}}
