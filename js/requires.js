@@ -159,7 +159,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1075,shop:jubilana:2',
+        to: 'extra:1077,shop:jubilana:2',
         check: 9,
         alt: null,
       },
@@ -298,7 +298,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de campana de buceo', en: 'Diving Bell Key', key: 'INV_NAME_DOCK_KEY' },
-        to: 'extra:1458',
+        to: 'extra:1460',
         check: 13,
         alt: null,
       },
@@ -364,7 +364,7 @@
       {
         kind: 'event',
         name: { es: 'Arrecife Punzante', en: 'Sharpshoal Reef', key: 'BAY_LOCATION_REEF' },
-        to: 'extra:880',
+        to: 'extra:882',
         check: 15,
         alt: null,
       },
@@ -426,7 +426,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1057',
+        to: 'extra:1059',
         check: 18,
         alt: null,
       },
@@ -531,7 +531,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1057',
+        to: 'extra:1059',
         check: 18,
         alt: null,
       },
@@ -554,7 +554,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1057',
+        to: 'extra:1059',
         check: 18,
         alt: null,
       },
@@ -623,7 +623,7 @@
       {
         kind: 'item',
         name: { es: 'Herramienta estropeada', en: 'Ruined Tool', key: 'INV_NAME_BROKEN_SILKSHOT' },
-        to: 'extra:1080',
+        to: 'extra:1082',
         check: 103,
         alt: null,
       },
@@ -639,7 +639,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 105,
         alt: null,
       },
@@ -648,7 +648,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 106,
         alt: 'a',
       },
@@ -682,7 +682,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 108,
         alt: null,
       },
@@ -745,7 +745,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1075,shop:jubilana:2',
+        to: 'extra:1077,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -940,7 +940,7 @@
       {
         kind: 'item',
         name: { es: 'Señuelo de saviavida', en: 'Lifeblood Lure', key: 'INV_NAME_LOCKET_LURE' },
-        to: 'extra:1479',
+        to: 'extra:1481',
         check: 127,
         alt: null,
       },
@@ -1024,21 +1024,21 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1071',
+        to: 'extra:1073',
         check: 131,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave del Hereje', en: 'Key of Heretic', key: 'INV_NAME_SLAB_KEY_B' },
-        to: 'extra:1072',
+        to: 'extra:1074',
         check: 132,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: null,
       },
@@ -1088,7 +1088,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: null,
       },
@@ -1373,7 +1373,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del cirujano', en: 'Surgeon\'s Key', key: 'INV_NAME_WARD_BOSS_KEY' },
-        to: 'extra:1076',
+        to: 'extra:1078',
         check: 150,
         alt: null,
       },
@@ -2964,7 +2964,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del calabozo', en: 'Brig Key', key: 'INV_NAME_FORT_CELL_KEY' },
-        to: 'extra:1476',
+        to: 'extra:1478',
         check: 205,
         alt: null,
       },
@@ -3144,7 +3144,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: 'b',
       },
@@ -3326,7 +3326,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 108,
         alt: null,
       },
@@ -3392,7 +3392,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: null,
       },
@@ -3980,14 +3980,14 @@
       {
         kind: 'item',
         name: { es: 'Herramienta estropeada', en: 'Ruined Tool', key: 'INV_NAME_BROKEN_SILKSHOT' },
-        to: 'extra:1080',
+        to: 'extra:1082',
         check: 103,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1075,shop:jubilana:2',
+        to: 'extra:1077,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4003,7 +4003,7 @@
       {
         kind: 'item',
         name: { es: 'Herramienta estropeada', en: 'Ruined Tool', key: 'INV_NAME_BROKEN_SILKSHOT' },
-        to: 'extra:1080',
+        to: 'extra:1082',
         check: 103,
         alt: null,
       },
@@ -4019,7 +4019,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1075,shop:jubilana:2',
+        to: 'extra:1077,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4206,7 +4206,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1075,shop:jubilana:2',
+        to: 'extra:1077,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4294,7 +4294,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 108,
         alt: null,
       },
@@ -4423,7 +4423,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 108,
         alt: null,
       },
@@ -4510,7 +4510,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1075,shop:jubilana:2',
+        to: 'extra:1077,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4588,7 +4588,7 @@
         alt: null,
       },
     ],
-    'extra:1080': [
+    'extra:1082': [
       {
         kind: 'ability',
         name: { es: 'Agujolín', en: 'Needolin', key: 'INV_NAME_SKILL_NEEDOLIN' },
@@ -4771,7 +4771,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1071',
+        to: 'extra:1073',
         check: 131,
         alt: null,
       },
@@ -4787,7 +4787,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1071',
+        to: 'extra:1073',
         check: 131,
         alt: null,
       },
@@ -4803,7 +4803,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1071',
+        to: 'extra:1073',
         check: 131,
         alt: null,
       },
@@ -4945,7 +4945,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del cirujano', en: 'Surgeon\'s Key', key: 'INV_NAME_WARD_BOSS_KEY' },
-        to: 'extra:1076',
+        to: 'extra:1078',
         check: 150,
         alt: null,
       },
@@ -5009,14 +5009,14 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave del Hereje', en: 'Key of Heretic', key: 'INV_NAME_SLAB_KEY_B' },
-        to: 'extra:1072',
+        to: 'extra:1074',
         check: 132,
         alt: null,
       },
@@ -5291,7 +5291,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: null,
       },
@@ -5520,7 +5520,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5543,7 +5543,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5559,7 +5559,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5575,7 +5575,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5591,7 +5591,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5625,14 +5625,14 @@
       {
         kind: 'item',
         name: { es: 'Materium', en: 'Materium', key: 'INV_NAME_MATERIUM' },
-        to: 'extra:1082',
+        to: 'extra:1084',
         check: 261,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5648,14 +5648,14 @@
       {
         kind: 'item',
         name: { es: 'Nido campana', en: 'Crawbell', key: 'INV_NAME_CRAWBELL' },
-        to: 'extra:1460',
+        to: 'extra:1462',
         check: 262,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -5671,19 +5671,19 @@
       {
         kind: 'item',
         name: { es: 'Vistalejana', en: 'Farsight', key: 'INV_NAME_FARSIGHT' },
-        to: 'extra:1081',
+        to: 'extra:1083',
         check: 263,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
     ],
-    'extra:991': [
+    'extra:993': [
       {
         kind: 'boss',
         name: { es: 'Lace', en: 'Lace', key: 'NAME_LACE' },
@@ -5692,7 +5692,7 @@
         alt: null,
       },
     ],
-    'extra:1070': [
+    'extra:1072': [
       {
         kind: 'boss',
         name: { es: 'Camino del Pecador', en: 'Sinner\'s Road', key: 'DUSTPENS' },
@@ -5701,7 +5701,7 @@
         alt: null,
       },
     ],
-    'extra:1071': [
+    'extra:1073': [
       {
         kind: 'event',
         name: { es: 'Moscalcaide', en: 'Wardenfly', key: 'NAME_SLAB_FLY_LARGE' },
@@ -5712,12 +5712,12 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1073',
+        to: 'extra:1075',
         check: 133,
         alt: 'b',
       },
     ],
-    'extra:1072': [
+    'extra:1074': [
       {
         kind: 'boss',
         name: { es: 'La Losa', en: 'The Slab', key: 'THE_SLAB' },
@@ -5733,7 +5733,7 @@
         alt: 'b',
       },
     ],
-    'extra:1076': [
+    'extra:1078': [
       {
         kind: 'ability',
         name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
@@ -5742,7 +5742,7 @@
         alt: null,
       },
     ],
-    'extra:1199': [
+    'extra:1201': [
       {
         kind: 'ability',
         name: { es: 'Agarre de pinza', en: 'Cling Grip', key: 'INV_NAME_WALLJUMP' },
@@ -5751,30 +5751,12 @@
         alt: null,
       },
     ],
-    'extra:1200': [
+    'extra:1202': [
       {
         kind: 'ability',
         name: { es: 'Agarre de pinza', en: 'Cling Grip', key: 'INV_NAME_WALLJUMP' },
         to: 'arts:cling-grip',
         check: 6,
-        alt: null,
-      },
-    ],
-    'extra:1204': [
-      {
-        kind: 'key',
-        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
-        to: 'shop:twelfth-architect:0',
-        check: 129,
-        alt: null,
-      },
-    ],
-    'extra:1205': [
-      {
-        kind: 'key',
-        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
-        to: 'shop:twelfth-architect:0',
-        check: 129,
         alt: null,
       },
     ],
@@ -5787,7 +5769,25 @@
         alt: null,
       },
     ],
-    'extra:1459': [
+    'extra:1207': [
+      {
+        kind: 'key',
+        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
+        to: 'shop:twelfth-architect:0',
+        check: 129,
+        alt: null,
+      },
+    ],
+    'extra:1208': [
+      {
+        kind: 'key',
+        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
+        to: 'shop:twelfth-architect:0',
+        check: 129,
+        alt: null,
+      },
+    ],
+    'extra:1461': [
       {
         kind: 'wish',
         name: {
@@ -5800,7 +5800,7 @@
         alt: null,
       },
     ],
-    'extra:1460': [
+    'extra:1462': [
       {
         kind: 'boss',
         name: { es: 'Padre Cuervón', en: 'Crawfather', key: 'NAME_CRAWFATHER' },
@@ -5809,7 +5809,7 @@
         alt: null,
       },
     ],
-    'extra:1471': [
+    'extra:1473': [
       {
         kind: 'key',
         name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
@@ -6886,7 +6886,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1069,extra:1070',
+        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
         check: 289,
         alt: null,
       },
@@ -7016,7 +7016,7 @@
       {
         kind: 'item',
         name: { es: 'Cilindro de salmo', en: 'Psalm Cylinder', key: 'INV_NAME_R_PSALM_CYL' },
-        to: 'extra:14,extra:15,extra:16,extra:17,extra:18,extra:1473',
+        to: 'extra:14,extra:15,extra:16,extra:17,extra:18,extra:1475',
         check: 295,
         alt: null,
       },
@@ -7261,34 +7261,34 @@
         alt: null,
       },
     ],
-    'extra:1455': [
+    'extra:1457': [
       {
         kind: 'event',
         name: { es: 'Eva', en: 'Eva', key: 'CREST_UPG_SHRINE_MAIN' },
-        to: 'extra:1454',
+        to: 'extra:1456',
         check: 298,
         alt: null,
       },
     ],
-    'extra:1456': [
+    'extra:1458': [
       {
         kind: 'event',
         name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
-        to: 'extra:1455',
+        to: 'extra:1457',
         check: 299,
         alt: null,
       },
     ],
-    'extra:1457': [
+    'extra:1459': [
       {
         kind: 'event',
         name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
-        to: 'extra:1456',
+        to: 'extra:1458',
         check: 300,
         alt: null,
       },
     ],
-    'extra:1473': [
+    'extra:1475': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7297,7 +7297,7 @@
         alt: null,
       },
     ],
-    'extra:1476': [
+    'extra:1478': [
       {
         kind: 'wish',
         name: { es: 'Mar del Pesar', en: 'Sea of Sorrow', key: 'QUEST_BAY_FINAL_TREASURE' },
@@ -7317,16 +7317,7 @@
         alt: null,
       },
     ],
-    'extra:1477': [
-      {
-        kind: 'item',
-        name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
-        to: 'tools:linecaster',
-        check: 126,
-        alt: null,
-      },
-    ],
-    'extra:1478': [
+    'extra:1479': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7344,11 +7335,20 @@
         alt: null,
       },
     ],
-    'extra:1479': [
+    'extra:1482': [
+      {
+        kind: 'item',
+        name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
+        to: 'tools:linecaster',
+        check: 126,
+        alt: null,
+      },
+    ],
+    'extra:1481': [
       {
         kind: 'key',
         name: { es: 'Llave de alcoba', en: 'Bedchamber Key', key: 'INV_NAME_MANSION_BEDROOM_KEY' },
-        to: 'extra:1477',
+        to: 'extra:1479',
         check: 303,
         alt: null,
       },
@@ -8244,15 +8244,6 @@
         alt: null,
       },
     ],
-    'extra:848': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-    ],
     'extra:851': [
       {
         kind: 'act',
@@ -8262,25 +8253,7 @@
         alt: null,
       },
     ],
-    'extra:918': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:949': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:985': [
+    'extra:854': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8289,7 +8262,7 @@
         alt: null,
       },
     ],
-    'extra:992': [
+    'extra:920': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8298,7 +8271,7 @@
         alt: null,
       },
     ],
-    'extra:1017': [
+    'extra:951': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8307,7 +8280,16 @@
         alt: null,
       },
     ],
-    'extra:1118': [
+    'extra:987': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+    ],
+    'extra:994': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8316,7 +8298,7 @@
         alt: null,
       },
     ],
-    'extra:1119': [
+    'extra:1019': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8334,7 +8316,16 @@
         alt: null,
       },
     ],
-    'extra:1217': [
+    'extra:1121': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1122': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8352,7 +8343,7 @@
         alt: null,
       },
     ],
-    'extra:1259': [
+    'extra:1221': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8361,7 +8352,7 @@
         alt: null,
       },
     ],
-    'extra:1303': [
+    'extra:1261': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8370,7 +8361,7 @@
         alt: null,
       },
     ],
-    'extra:1315': [
+    'extra:1305': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8379,7 +8370,7 @@
         alt: null,
       },
     ],
-    'extra:1316': [
+    'extra:1317': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8388,7 +8379,16 @@
         alt: null,
       },
     ],
-    'extra:1387': [
+    'extra:1318': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1389': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8397,7 +8397,7 @@
         alt: null,
       },
     ],
-    'extra:1416': [
+    'extra:1418': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8406,7 +8406,7 @@
         alt: null,
       },
     ],
-    'extra:1422': [
+    'extra:1424': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8415,7 +8415,7 @@
         alt: null,
       },
     ],
-    'extra:1438': [
+    'extra:1440': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8424,7 +8424,7 @@
         alt: null,
       },
     ],
-    'extra:1458': [
+    'extra:1460': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -9058,7 +9058,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1057',
+        to: 'extra:1059',
         check: 18,
         alt: null,
       },
@@ -9078,7 +9078,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1057',
+        to: 'extra:1059',
         check: 18,
         alt: null,
       },
@@ -9236,7 +9236,7 @@
       {
         kind: 'event',
         name: { es: 'Ala Blanca', en: 'Whiteward', key: 'WARD' },
-        to: 'extra:1075',
+        to: 'extra:1077',
         check: 79,
         alt: null,
       },
@@ -9448,7 +9448,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },
@@ -9568,7 +9568,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1459',
+        to: 'extra:1461',
         check: 93,
         alt: null,
       },

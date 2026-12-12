@@ -2177,6 +2177,30 @@ Act 3:
   back after 7 needle hits or a bench; whether it takes a two-mask hit whole wasn't read), and how
   fast a rend follows.
 
+**The Map against other maps** (12 December 2026, fix/map-positions; 1.1.33339). Every Sea of Sorrow
+mark against the scenes' own places, then the Map against Gamer Guides' two maps (Pharloom, and the
+Undersea's with the Depths, the Fort, Gamorga, the Manor and the Dauntilus) and lootmap.gg's (base
+game only), each fitted by its benches and stations: a difference was a lead, the game's files
+decided. mapgenie answers scripts with a bot check, so it wasn't read. Nothing of the base game moved
+with 1.1 but two hidden corners the patch itself changed (Shellwood_11 lost a mask, Coral_37's is
+Steel Soul's now). What the files said was wrong, by its rule:
+- **A scene's origin is the room's corner, not a place**: the Shellwood_25 twig wall (the first object
+  of that name only reads Mosstown_03's: a wanted object is now the one saved under that name), the
+  Cogwork Core's Pristine Core (at the arena that drops it) and Sharpshoal Reef's chimes (at the
+  spyglass they raise: gen-spots HOLDER). A new one stops the run.
+- **What the Linecaster reels in is parked off the scene** until then: at what it hangs from (the
+  Drowned Depths' Psalm Cylinder).
+- **The Bay's Wishwall** is another object («Quest_Board Bay Variant»): it and the Salt Satchel sat at
+  the room's middle.
+- **A mask well off its scene** no longer pulls its room's hidden corner (Under_23, Song_11, Shadow_20,
+  Ward_01, Bay_Ship_02).
+- **A gate a key opens** was a gate and a locked door on one point (the Scourer's Fort's): the lock stays.
+And what was missing, which the save keeps and the completionist's list lacks: Sea of Sorrow's 32
+breakable walls, 18 rosary and 22 shell shard caches, Gamorga's three door levers, and the base
+game's four rosary shrines. Left out: the planks and fossils that only stand during the Dauntilus's
+escape, and the windows, as in the base game. With no layer for them, no mark: cannons, thread
+memories (a bool each: Bay_Fort_15's, the Manor's two), lore and collapsing floors.
+
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
 two weeks of September 2026).
