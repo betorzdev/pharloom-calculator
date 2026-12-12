@@ -142,6 +142,35 @@ Its pale light wards against the void.</i>
 
 {{Hr|SS}}
 
+{{Localisation
+|DEname = Seidenfertigkeit
+|DEmeaning = Silk Skill
+|ESname = Habilidad de seda
+|ESmeaning = Silk Skill
+|FRname = Compétence de soie
+|FRmeaning = Silk Skill
+|ITname = Abilità Seta
+|ITmeaning = Silk Skill
+|JAname = シルクスキル
+|JAromanised = Shiruku sukiru
+|JAmeaning = Silk Skill
+|KOname = 실크 기술
+|KOromanised = Silkeu gisul
+|KOmeaning = Silk Skill
+|PTname = Habilidade de Seda
+|PTmeaning = Silk Skill
+|RUname = Умение с Шёлком
+|RUromanised = Umenie s Šëlkom
+|RUmeaning = Skill with Skill
+|TWname = 靈絲技能
+|TWromanised = Líng sī jìnéng
+|TWmeaning = same
+|ZHname = 灵丝技能
+|ZHromanised = Líng sī jìnéng
+|ZHmeaning = Soul Silk Skill
+|CODEname = SKILL
+}}
+
 == Notes ==
 <references group="Note" />
 

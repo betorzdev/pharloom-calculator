@@ -69,7 +69,7 @@ After being rescued, Huge Flea joins the [[Flea Caravan]] and travels with them 
 
 {{Localisation
 |DEname = Riesenfloh
-|DEmeaning = Flea Giant
+|DEmeaning = Giant Flea
 |ESname = Pulga enorme
 |ESmeaning = Giant Flea
 |FRname = Puce Colossal

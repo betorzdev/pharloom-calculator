@@ -9,7 +9,7 @@ Choristor Idle.png|Idle
 | r2 = 24
 | sh1 = 3-5
 | sh2 = 4-7
-|drops = [[Silk#Silk Spools|Silk Spool]] (25%)<br>[[Fine Pins]]
+|drops = [[Silk#Silk Spools|Silk Spool]] (25%)<ref group="Note">[[Act 2]] only</ref><br>[[Fine Pins]]
 |health = 55/{{BT|110}} <br> 5 (Fighting [[Garmond]])
 |damage_modifiers = {{SS Multiple Damage Modifiers||1|1|0.8|0.8|0.8| Fighting [[Garmond]]|1|1|1|1|1}}
 |numbers_required = 25
@@ -110,6 +110,9 @@ Choristors can be found in the [[Choral Chambers]], on the bridge connecting it 
 |CODEmeaning="Song" internally refers to the Citadel. 01 is [[Envoy]]s, and 02 is [[Surgeon]]s.
 }}
 
-{{Refs|hr=ss}}
+{{hr|ss}}
+== Notes ==
+<references group="Note"/>
+{{Refs|hr=false}}
 
 {{SS Nav Enemies}}

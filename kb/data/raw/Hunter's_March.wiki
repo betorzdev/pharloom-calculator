@@ -19,7 +19,7 @@ Hunter's March Map Ruin Clean.png|Unmarked
 {{Quote|Burrowed paths of the red-shells. Their stores and shrines are frequent throughout. These tunnels must grant them swift passage about the fields below.|[[Shakra]]
 | Hr = SS
 }}
-The <b>Hunter's March</b> is an [[Areas_(Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. A warm yet lush set of tunnels to the lowlands, the March is the territory of the [[Skarr]], an aggressive warrior tribe of red ants, and acts as the border between [[the Marrow]] and upper [[Far Fields]].
+<b>Hunter's March</b> is an [[Areas_(Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. A warm yet lush set of tunnels to the lowlands, the March is the territory of the [[Skarr]], an aggressive warrior tribe of red ants, and acts as the border between [[the Marrow]] and upper [[Far Fields]].
 
 == Description ==
 [[File:Screenshot SS Hunter's March 16.png|thumb|200px|left|Red pea pods above thorns]]
@@ -84,7 +84,7 @@ Chapel_of_the_Beast_Map_Clean.png|Unmarked
 </gallery>
 |ambience = [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]
 |main = [https://www.youtube.com/watch?v=O-cYxAOIbVM Chapel Music]
-|action = [https://youtu.be/XxuhyHSa460?si=She9Ty8DcXaaOabo Rip & Shred]
+|action = [https://youtu.be/XxuhyHSa460 Rip & Shred]
 }}
 
 The <b>Chapel of the Beast</b> can be found at the south-east point of Hunter's March, requiring the Drifter's Cloak in order to be accessed. It is a structure of sharp bone, surrounded by cages and constantly shaken by the furious thrashing of a huge beast. The Chapel consists of a short platforming section, followed by a boss fight with the [[Savage Beastfly]] responsible for the structures rumbling. After killing the massive creature, Hornet can bind the corpse of a huge beast to obtain the [[Beast Crest]]. After binding the Beast Crest and leaving the sub-area, the door closes permanently.

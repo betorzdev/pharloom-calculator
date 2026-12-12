@@ -1,9 +1,4 @@
-{{Navbar
-|page1 = The Abyss (Hollow Knight)
-|title1 = Hollow Knight
-|page2 = The Abyss (Silksong)
-|title2 = Silksong
-}}
+{{Nav Games Header}}
 {{SS Infobox Area
 | title = The Abyss
 | image1 = <gallery>

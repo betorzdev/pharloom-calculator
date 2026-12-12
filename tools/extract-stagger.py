@@ -222,17 +222,20 @@ def main(game, cache):
     for sc, go, key, fsms in found:
         if (sc, go) in SKIP:
             continue
-        s = stun(fsms)
         if sc in PARTS:
             fid, parts = PARTS[sc]
-            bosses.setdefault(fid, {'parts': {}})['parts'][parts[go]] = s
+            bosses.setdefault(fid, {'parts': {}})['parts'][parts[go]] = stun(fsms)
             continue
         ids = SCENE_FOES.get(sc)
         if isinstance(ids, dict):
             ids = ids.get(go)
         ids = ids or by_key.get(key) or []
         if not ids:
+            # A boss js/enemies.js doesn't list (Sea of Sorrow's, until its Journal is the site's):
+            # said, and its FSMs not read (their Stun Control may differ, as the Bay's do).
             print(f'  no boss for {sc} {go} {key}', file=sys.stderr)
+            continue
+        s = stun(fsms)
         for fid in ids:
             if fid in bosses and bosses[fid] != s:
                 sys.exit(f'extract-stagger: {fid} staggers two ways: {bosses[fid]} and {s}')

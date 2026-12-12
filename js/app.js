@@ -375,10 +375,10 @@
      site on hover; under 1100px a row of its own under the tabs, both lines. From its release it
      says it's out and the site is catching up, until the site covers it and `on` goes false by
      hand. A plain link to the wiki's page, where the site's numbers come from. */
-  const SEA = { on: true, name: 'Sea of Sorrow', out: new Date(2026, 11, 11), href: 'https://hollowknight.wiki/w/Sea_of_Sorrow' };
+  const SEA = { on: true, out: new Date(2026, 11, 11), href: 'https://hollowknight.wiki/w/Sea_of_Sorrow' };
   function seaHtml() {
     const out = Date.now() >= SEA.out.getTime();
-    const name = `<span${NT}>${esc(SEA.name)}</span>`;
+    const name = `<span${NT}>${esc(t('seaName'))}</span>`;
     return `<a class="sos" href="${SEA.href}" target="_blank" rel="noopener">
         <img class="sos-m" src="assets/sea-of-sorrow/medal.webp" alt="" width="96" height="96">
         <span class="sos-x"><span class="sos-t">${t(out ? 'seaOut' : 'seaSoon', { name })}</span><span class="sos-s">${esc(t(out ? 'seaOutWhy' : 'seaSoonWhy'))}</span></span></a>`;

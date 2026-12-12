@@ -1,48 +1,51 @@
 {{SS Infobox Enemy
 |image1 = <gallery>
 B Grand Reed.png|Hunter's Journal
+Grand Reed Dormant.png|Dormant
 Grand Reed Idle.png|Idle
 Grand Reed Fly.png|Flying
 Grand Reed Scuttle.png|Scuttling
-Grand Reed Dormant.png|Dormant
 </gallery>
 | hasdrop = true
 | r1 = 32
 | r2 = 55
 | sh1 = 3-5
 | sh2 = 4-7
-|drops = [[Silk#Silk Spools|Silk Spool]] (50%)
+|drops = [[Silk#Silk Spools|Silk spool]] (50%)<ref group="Note">Before [[Act 3]].</ref>
 |health = 130/{{BT|260}} 
 |damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1.2|1|1|1}}
 |numbers_required = 12
-|singnum=1
-|va=Lauren Koopowitz<ref name="va">[https://www.youtube.com/watch?v=pA7Id7lff6E&t=1857s Shakra Voice Actor Lauren Koopowitz talks <i>Hollow Knight Silksong</i>, Singing, Poshanka & Team Cherry]: "<i>I love Last Judge. I had so much fun doing, doing her voice.</i>"</ref><ref group="Note">Grand Reed uses the Last Judge's audio files pitched down by 18%.</ref>
+|va=Lauren Koopowitz<ref>{{cite|koopowitz|time=1854}} (30:54): <i>"I love Last Judge. I had so much fun doing, doing her voice."</i></ref><ref group="Note">Grand Reeds use the [[Last Judge]]'s audio files pitched down by 18%.</ref>
 }}
+
 {{Quote
 |Hr = Journal
-|High standing insect of the Choir, bearing a bow. This elite Reed has been trained and fed beyond its smaller fellows.<hr/>This bug bears a spool of Silk, which they flail to attack. Though somewhat crude, theirs is a technique much reminiscent of Weavers. I wonder who taught them such a use?
+|High standing insect of the Choir, bearing a bow. This elite Reed has been trained and fed beyond its smaller fellows.<hr/>
+This bug bears a spool of Silk, which they flail to attack. Though somewhat crude, theirs is a technique much reminiscent of Weavers. I wonder who taught them such a use?
 }}
 
 <b>Grand Reeds</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are tall, six-limbed [[Reed]]s trained beyond their smaller fellows, wielding a large bow and a spool of [[Silk]].<ref>Grand Reed [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"High standing insect of the Choir, bearing a bow. This elite Reed has been trained and fed beyond its smaller fellows. This bug bears a spool of Silk, which they flail to attack. Though somewhat crude, theirs is a technique much reminiscent of Weavers. I wonder who taught them such a use?"</i></ref>
 
 == Behaviour and Tactics ==
-Grand Reeds start off inactive and seemingly dead, but get reanimated and let out a battlecry as soon as Hornet steps within range. This animation is ample opportunity to get a good few free starting hits in. Grand Reeds also cannot walk naturally and can only move via their attacks or Scuttle.<br>
-Grand Reeds have a large selection of attacks and moves that make them formidable enemies:
-* <b>Scuttle:</b> The Grand Reed drops to a crawl and skitters backwards a set distance. Scuttle is used to move forwards only if Hornet runs too far out of range of any of their other attacks.
-* <b>Dash:</b> Dashes forwards a short distance to close in on Hornet. Only used if she is a specific distance away from them.
-* <b>Bow Strike:</b> The Grand Reed winds back briefly before swinging forward quickly (twice in a row if they were hit whilst Parrying).
-* <b>Parry:</b> The Grand Reed assumes a Parry stance and block any attacks from Hornet in that direction, immediately retaliating with an extended version of Bow Strike if Hornet strikes them during their Parry Window.
-* <b>Aerial Dive:</b> The Grand Reed takes flight, flying upwards and back slightly before suddenly slamming diagonally down in the direction they are facing with slight variations in timing. They always Scuttle after landing from this attack.
-* <b>Thread Storm:</b> The Grand Reed charges up for a moment and then releases a flurry of Silk threads around their body in a circular area, similar to [[Hornet (Silksong)|Hornet's]] [[Thread Storm]]. This attack Combos Hornet for {{Damage|1+1}}.
-** A [[Black-Threading|Black-Threaded]] Grand Reed cannot use this attack.
+Grand Reeds are usually found dormant, but awaken once they are attacked or approached, letting out a battle cry. Three to four seconds after, one [[Clawmaiden]] may appear with a 15% chance, if the core in the [[High Halls#Special Rooms|Clawmaiden control room]] is not destroyed and the [[Cogwork Dancers]] are defeated. Grand Reeds do not walk, and can reposition only using the following moves:
+* <b>Bow Strike</b>: Wind back briefly before swinging forwards quickly (twice in a row when used to retaliate during a <b>Parry</b>).
+* <b>Aerial Dive</b>: Take flight, jumping upwards and backwards, then hover while following Hornet horizontally before suddenly slamming diagonally down in the direction they are facing. After landing, they always perform <b>Evade</b>.
+* <b>Thread Storm</b>: Charge up for a moment before releasing a flurry of [[Silk]] threads around them in a circular area, similar to Hornet's [[Thread Storm]].
+* <b>Scuttle</b>: After choosing <b>Thread Storm</b> or <b>Bow Strike</b>, they check their distance from Hornet. If she is more than 13 units away (with the range of these attacks being roughly 9 units), they drop to a crawl and scuttle forwards until they are close enough, pass Hornet, or she leaves their battle range. This move is also used before <b>Aerial Dive</b> if Hornet is more than 15 units away. If Hornet is still out of range after this move, the attack is re-rolled.
+* <b>Dash</b>: After choosing <b>Thread Storm</b> or <b>Bow Strike</b>, if Hornet is beyond the range of these attacks but no more than 13 units away, they make a short hop forwards. As with <b>Scuttle</b>, the attack is re-rolled if Hornet is still out of range afterwards.
+* <b>Parry</b>: Assume a parry stance for 0.75 seconds, blocking any attacks in the direction they are facing. If Hornet strikes them, they retaliate with a <b>Bow Strike</b> after a short pause, or <b>Evade</b> instead if Hornet is above them. The stance ends early if Hornet gets behind them. After waking, reacting to the [[Needolin]], or performing <b>Thread Storm</b> or <b>Bow Strike</b>, there is a 50% chance that they <b>Parry</b> if Hornet is within 5.65 units during the following half-second. <b>Parry</b> is not used after <b>Aerial Dive</b> or <b>Evade</b>.
+* <b>Evade</b>: Drop to a crawl and skitter backwards a set distance. When <b>Parry</b> is chosen, there is a 50% chance that <b>Evade</b> is performed instead, but not more than twice in a row, and it is guaranteed after two misses. It can also be chosen as an ordinary move during the fight with the [[Second Sentinel]].
 
-Grand Reeds deal {{Damage|2}} for all attacks as well as contact damage, with the exception of Thread Storm.
+The base attack weights are: Thread Storm (29% chance to be chosen, performed at most once in a row, guaranteed after four misses), Aerial Dive (33%/2/3), and Bow Strike (38%/2/3). During the fight with the Second Sentinel, the chances are: Evade (24%/1/4), Thread Storm (24%/1/4), Aerial Dive (28%/2/4), and Bow Strike (24%/2/4).
 
-The Bow Strike can be dodged by jumping upwards and floating briefly. Their Aerial Dive can also be dodged by dashing away the moment before they strike, though they change their direction if Hornet gets too far behind them.
+Grand Reeds deal {{Damage|2}} on contact and with their attacks, except for <b>Thread Storm</b>, which combos Hornet for {{Damage|1+1}}.
 
-Most of these attacks have a long wind-down period, so learning the tells and moving in after each attack is effective. Alternatively, they can be easily avoided by fleeing when they take flight for Aerial Dive.
+Upon defeat, Grand Reeds have a 50% chance to drop a [[Silk#Silk Spools|Silk spool]] that Hornet can hit twice, restoring one strand of Silk per hit.
 
-Upon defeat, they may drop a [[Silk#Silk Spools|Silk Spool]] that Hornet can hit twice to restore up to two strands of Silk. This does not happen if they are [[Black-Threading|Black-Threaded]].
+Grand Reeds return to their respective spawn locations once Hornet moves far enough away from them, after a 0.75-second pause in which they re-engage if she re-enters their battle range, plays the Needolin nearby, or damages them. The battle range is usually set so that Grand Reeds retreat once Hornet gets close to another Grand Reed's spawn location or crosses a passage in the floor. Grand Reeds also retreat when another Grand Reed notices Hornet. Once they return, they stay idle at their location and do not roar or summon Clawmaidens if alerted again.
+
+=== Act 3 ===
+[[Black-threaded]] Grand Reeds have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]], but cannot perform <b>Thread Storm</b> and do not drop Silk spools.
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -55,34 +58,35 @@ Upon defeat, they may drop a [[Silk#Silk Spools|Silk Spool]] that Hornet can hit
 }}
 
 == Location ==
-Grand Reeds can be found in the upper hallway of [[Choral Chambers]] connecting it to the [[Cogwork Core]].
+Grand Reeds can be found in the upper hallway of the [[Choral Chambers]] connecting it to the [[Cogwork Core]].
 
 {{Gallery
-|Image1 = Mapshot SS Grand Reed 01.png!Locations in Choral Chambers 
-|Image2 = Mapshot SS Grand Reed 02.png!Locations in Choral Chambers in Act 3
+|Image1 = Mapshot SS Grand Reed 01.png!Locations in the Choral Chambers 
+|Image2 = Mapshot SS Grand Reed 02.png!Locations in the Choral Chambers in Act 3
 }}
 
 ==Gallery==
-
 {{Gallery
-|Image1 = Screenshot SS Choir 03.png!Idle
-|Image2 = Screenshot SS Grand Reed 01.png!Dormant
-|Image3 = GIF SS Grand Reed 01.gif!Reanimating
-|Image4 = Screenshot SS Grand Reed 02.png!Corpse in Act 3
-|Image5 = Screenshot SS Grand Reed 03.png!Corpse in Act 3
-|Image6 = Screenshot SS Grand Reed 04.png!Scuttle
-|Image7 = Screenshot SS Grand Reed 05.png!Bow Strike
-|Image8 = Screenshot SS Grand Reed 06.png!Parry
-|Image9 = Screenshot SS Grand Reed 07.png!Aerial Dive
-|Image10 = Screenshot SS Grand Reed 08.png!Thread Storm
-|Image11 = Screenshot SS Grand Reed 09.png!Reacting to Needolin
-|Image12= Ari SS Sketch 06.jpg!Concept sketches
-|Image13= Ari SS Sketch 24.png!Concept sketches
+|Image1 = Screenshot SS Grand Reed 01.png!Dormant
+|Image2 = GIF SS Grand Reed 01.gif!Awakening
+|Image3 = Screenshot SS Choir 03.png!Idle
+|Image4 = Screenshot SS Grand Reed 04.png!Scuttle
+|Image5 = Screenshot SS Grand Reed 05.png!Bow Strike
+|Image6 = Screenshot SS Grand Reed 06.png!Parry
+|Image7 = Screenshot SS Grand Reed 07.png!Aerial Dive
+|Image8 = Screenshot SS Grand Reed 08.png!Thread Storm
+|Image9 = Screenshot SS Grand Reed 09.png!Reacting to the Needolin
+|Image10 = Screenshot SS Grand Reed 10.png!Fighting the Second Sentinel
+|Image11 = Screenshot SS Gurr the Outcast 01.png!Corpse in [[Gurr the Outcast]]'s lair
+|Image12 = Screenshot SS Grand Reed 02.png!Corpse in Act 3
+|Image13 = Screenshot SS Grand Reed 03.png!Corpse in Act 3
+|Image14 = Ari SS Sketch 06.jpg!Concept sketches
+|Image15 = Ari SS Sketch 24.png!Concept sketches
 }}
 
 {{Localisation
 |DEname = Erzblatt
-|DEmeaning = Greater Reed
+|DEmeaning = Arch-Reed<br><small><i>Erz-</i> is a prefix meaning greater, like <i>Erzbischof</i> (Archbishop). <i>Blatt</i> refers to the instrument part and otherwise means leaf.</small>
 |ESname = Gran Lengüete
 |ESmeaning = Grand Reed
 |FRname = Grand Reed
@@ -109,7 +113,11 @@ Grand Reeds can be found in the upper hallway of [[Choral Chambers]] connecting 
 |CODEname=SONG_REED_GRAND
 |CODEmeaning=Reeds are internally known as "Song Reeds"
 }}
-{{Refs|hr=ss|type=note}}
-{{Refs|hr=small}}
+
+{{Hr|SS}}
+
+== Notes ==
+<references group="Note"/>
+{{Refs|hr=false}}
 
 {{SS Nav Enemies}}

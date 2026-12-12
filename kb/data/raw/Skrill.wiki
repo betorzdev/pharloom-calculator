@@ -16,7 +16,7 @@ Skrill Idle.png|Idle
 This surface dweller is free of Silk. Its nature remains its own. The monarch's influence must only have stretched below it.
 }}
 
-<b>Skrills</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are skittish, roach-like bugs found solely on the surface of [[Pharloom]], where they remain unaffected by the [[Haunting]].<ref>Skrill [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Common crawler that lives beneath sand. This surface dweller is free of Silk. Its nature remains its own."</i></ref>
+<b>Skrills</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are skittish, roach-like bugs found solely on the surface of [[Pharloom]], where they remain unaffected by the [[Haunting]].<ref>Skrill [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"This surface dweller is free of Silk. Its nature remains its own. The monarch's influence must only have stretched below it."</i></ref>
 
 == Behaviour and Tactics ==
 Skrills stand still, chittering at random and turning around on occasion. They deal no damage on contact. When [[Hornet (Silksong)|Hornet]] approaches, damages them with [[Tools]], or alerts them with the [[Needolin]], the [[Challenge]] ability, or loud Tools, they skitter away before burrowing beneath the sand. After a Skrill is killed or retreats underground, another appears in its place once Hornet moves far enough away.
@@ -67,6 +67,9 @@ Skrills can be found on the [[Nameless Town|surface]] above Pharloom.
 |RUname = Скрилл
 |RUromanised = Skrill
 |RUmeaning = Skrill
+|TWname = 沙行蟲
+|TWromanised = Shā xíng chóng
+|TWmeaning = same
 |ZHname = 沙行虫
 |ZHromanised = Shā xíng chóng
 |ZHmeaning = Sand Walker Bug

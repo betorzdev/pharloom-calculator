@@ -44,6 +44,16 @@
         "attackCooldownTime": 0.5,
         "quickAttackCooldownTime": 0.25
       },
+      "Seafarer": {
+        "attackDuration": 0.4,
+        "attackCooldownTime": 0.45,
+        "quickAttackCooldownTime": 0.2375
+      },
+      "Seafarer_v2": {
+        "attackDuration": 0.4,
+        "attackCooldownTime": 0.45,
+        "quickAttackCooldownTime": 0.2375
+      },
       "Spell": {
         "attackDuration": 0.35,
         "attackCooldownTime": 0.5,

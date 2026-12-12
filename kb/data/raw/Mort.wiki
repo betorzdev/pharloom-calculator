@@ -104,10 +104,10 @@ I will survive!
 }}
 
 ==Location==
-Mort can be found in [[Pilgrim's Rest]], which is in [[Far Fields]].
+Mort can be found within [[Pilgrim's Rest]], located in the upper sectors of the [[Far Fields]]. If conditons are met, his corpse can be found in the long vertical room of the area next to an updraft.
 
 {{Gallery
-|Image1 = Mapshot SS Pilgrim's Rest.png!Location in Pilgrim's Rest
+|Image1 = Mapshot SS Pilgrim's Rest.png!Location in Far Fields
 |Image2 = Mapshot SS Weighted Belt.png!Corpse location in Far Fields
 }}
 

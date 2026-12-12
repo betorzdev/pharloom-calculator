@@ -68,6 +68,92 @@
     ""
    ]
   ],
+  "bay_01_boss": [
+   [
+    "Battle Scene",
+    124.78,
+    16.1,
+    ""
+   ]
+  ],
+  "bay_armada": [
+   [
+    "Battle Scene A",
+    173.17,
+    21.65,
+    ""
+   ],
+   [
+    "Battle Scene B",
+    439.38,
+    20.29,
+    ""
+   ]
+  ],
+  "bay_cave_11": [
+   [
+    "Battle Scene",
+    177.81,
+    53.5,
+    "defeatedKelpPirateCrew"
+   ]
+  ],
+  "bay_fort_04": [
+   [
+    "Battle Scene",
+    30.32,
+    11.01,
+    "Bay_Fort_04_completedBattle"
+   ]
+  ],
+  "bay_fort_08": [
+   [
+    "Battle Scene",
+    64.33,
+    4.65,
+    "bayFort08_battleCompleted"
+   ]
+  ],
+  "bay_fort_12": [
+   [
+    "Battle Scene",
+    44.65,
+    54.8,
+    ""
+   ]
+  ],
+  "bay_island_test": [
+   [
+    "Battle Scene",
+    712.87,
+    14.58,
+    "bayCrashedAirshipBattleCompleted"
+   ]
+  ],
+  "bay_raft": [
+   [
+    "Battle Scene",
+    375.81,
+    6.4,
+    ""
+   ]
+  ],
+  "bay_ship_06": [
+   [
+    "Battle Scene",
+    295.89,
+    77.54,
+    ""
+   ]
+  ],
+  "bay_ship_08": [
+   [
+    "Battle Scene",
+    105.87,
+    68.97,
+    ""
+   ]
+  ],
   "bone_01": [
    [
     "Battle Scene",
@@ -491,6 +577,106 @@
   "arborium_04": [
    11.69,
    6.46
+  ],
+  "bay_01": [
+   103.22,
+   9.8
+  ],
+  "bay_cave_07": [
+   99.25,
+   40.39
+  ],
+  "bay_cave_11": [
+   77.21,
+   12.67
+  ],
+  "bay_cave_sub": [
+   52.51,
+   17.77
+  ],
+  "bay_fort_01": [
+   333.53,
+   6.54
+  ],
+  "bay_fort_01b": [
+   27.69,
+   4.86
+  ],
+  "bay_fort_12": [
+   41.03,
+   2.89
+  ],
+  "bay_fort_14": [
+   33.98,
+   4.99
+  ],
+  "bay_house": [
+   20.22,
+   6.32
+  ],
+  "bay_island": [
+   203.59,
+   6.54
+  ],
+  "bay_island_basement": [
+   336.86,
+   126.74
+  ],
+  "bay_island_clam": [
+   290.26,
+   6.54
+  ],
+  "bay_island_pillars": [
+   87.76,
+   7.14
+  ],
+  "bay_island_tavern": [
+   249.58,
+   6.54
+  ],
+  "bay_island_tavern_interior": [
+   31.09,
+   5.78
+  ],
+  "bay_island_test": [
+   252.32,
+   6.54
+  ],
+  "bay_island_twins": [
+   144.57,
+   6.54
+  ],
+  "bay_mansion": [
+   306.85,
+   6.54
+  ],
+  "bay_mansion_interior_top": [
+   358.08,
+   67.14
+  ],
+  "bay_open_sea": [
+   144.57,
+   6.54
+  ],
+  "bay_raft": [
+   321.99,
+   6.54
+  ],
+  "bay_ship_01": [
+   366.85,
+   119.83
+  ],
+  "bay_ship_09": [
+   14.73,
+   6.12
+  ],
+  "bay_submersible": [
+   23.94,
+   7.55
+  ],
+  "bay_treasure_island": [
+   161.76,
+   55.15
   ],
   "bellshrine": [
    20.51,
@@ -1185,6 +1371,339 @@
    0,
    70.75,
    25.04
+  ],
+  [
+   "Bay_01",
+   "barnacle_shell_net_break Small Rosary Variant",
+   "BreakableHolder",
+   0,
+   0,
+   73.66,
+   57.1
+  ],
+  [
+   "Bay_01",
+   "barnacle_shell_net_break Small Rosary Variant (1)",
+   "BreakableHolder",
+   0,
+   0,
+   148.01,
+   67.43
+  ],
+  [
+   "Bay_01",
+   "barnacle_shell_net_break Small Rosary Variant (2)",
+   "BreakableHolder",
+   0,
+   0,
+   150.01,
+   67.28
+  ],
+  [
+   "Bay_02",
+   "ant_rosary_string",
+   "BreakableHolder",
+   0,
+   0,
+   86.91,
+   37.93
+  ],
+  [
+   "Bay_02",
+   "ant_rosary_string (1)",
+   "BreakableHolder",
+   0,
+   0,
+   88.72,
+   37.88
+  ],
+  [
+   "Bay_02",
+   "ant_rosary_string (2)",
+   "BreakableHolder",
+   0,
+   0,
+   71.19,
+   125.19
+  ],
+  [
+   "Bay_02",
+   "ant_rosary_string (3)",
+   "BreakableHolder",
+   0,
+   0,
+   73.18,
+   125.27
+  ],
+  [
+   "Bay_03",
+   "Shell Shard Fossil Barnacle",
+   "BreakableHolder",
+   0,
+   0,
+   23.93,
+   20.87
+  ],
+  [
+   "Bay_03",
+   "Shell Shard Fossil Barnacle (1)",
+   "BreakableHolder",
+   0,
+   0,
+   24.69,
+   23.42
+  ],
+  [
+   "Bay_05",
+   "Shell Shard Fossil Dustpen Tall (3)",
+   "BreakableHolder",
+   0,
+   0,
+   9.61,
+   57.55
+  ],
+  [
+   "Bay_05",
+   "rosary_cache_hang",
+   "RosaryCacheHanging",
+   2,
+   2,
+   41.09,
+   17.9
+  ],
+  [
+   "Bay_Cave_01",
+   "Shell Shard Fossil Barnacle Variant",
+   "BreakableHolder",
+   0,
+   0,
+   102.56,
+   52.63
+  ],
+  [
+   "Bay_Cave_01",
+   "Shell Shard Fossil Barnacle large Variant",
+   "BreakableHolder",
+   0,
+   0,
+   99.57,
+   52.25
+  ],
+  [
+   "Bay_Cave_04",
+   "Shell Shard Fossil Barnacle Variant",
+   "BreakableHolder",
+   0,
+   0,
+   132.41,
+   29.27
+  ],
+  [
+   "Bay_Cave_04",
+   "Shell Shard Fossil Barnacle large Variant",
+   "BreakableHolder",
+   0,
+   0,
+   130.22,
+   31.43
+  ],
+  [
+   "Bay_Fort_06",
+   "Shell Shard Fossil Barnacle Variant",
+   "BreakableHolder",
+   0,
+   0,
+   335.4,
+   8.36
+  ],
+  [
+   "Bay_Fort_06",
+   "Shell Shard Fossil Mid Variant",
+   "BreakableHolder",
+   0,
+   0,
+   345.33,
+   4.97
+  ],
+  [
+   "Bay_Fort_06",
+   "Shell Shard Fossil Tiny Egg",
+   "BreakableHolder",
+   0,
+   0,
+   344.42,
+   8.73
+  ],
+  [
+   "Bay_Fort_07",
+   "Bay Shard Barrel",
+   "BreakableHolder",
+   0,
+   0,
+   42.53,
+   50.07
+  ],
+  [
+   "Bay_Fort_10",
+   "barnacle_shell_net_break Small Rosary Variant",
+   "BreakableHolder",
+   0,
+   0,
+   79.59,
+   68.04
+  ],
+  [
+   "Bay_Fort_10",
+   "barnacle_shell_net_break Small Rosary Variant (1)",
+   "BreakableHolder",
+   0,
+   0,
+   82.12,
+   68.03
+  ],
+  [
+   "Bay_Fort_13",
+   "Shell Shard Fossil Barnacle large Variant",
+   "BreakableHolder",
+   0,
+   0,
+   67.9,
+   38.72
+  ],
+  [
+   "Bay_Island",
+   "Shell Shard Fossil Tiny Egg",
+   "BreakableHolder",
+   0,
+   0,
+   303.48,
+   61.8
+  ],
+  [
+   "Bay_Island",
+   "Shell Shard Fossil Tiny Egg (1)",
+   "BreakableHolder",
+   0,
+   0,
+   303.58,
+   63.54
+  ],
+  [
+   "Bay_Island",
+   "Shell Shard Fossil Tiny Front",
+   "BreakableHolder",
+   0,
+   0,
+   307.05,
+   65.88
+  ],
+  [
+   "Bay_Island_Clam",
+   "Shell Shard Fossil Clam Large Variant",
+   "BreakableHolder",
+   0,
+   0,
+   404.43,
+   142.6
+  ],
+  [
+   "Bay_Island_Clam",
+   "Shell Shard Fossil Clam Small Front Variant",
+   "BreakableHolder",
+   0,
+   0,
+   401.86,
+   142.84
+  ],
+  [
+   "Bay_Island_Clam",
+   "Shell Shard Fossil Clam Small Variant",
+   "BreakableHolder",
+   0,
+   0,
+   406.06,
+   142.81
+  ],
+  [
+   "Bay_Island_Clam",
+   "pearl_clam_break_large",
+   "BreakableHolder",
+   0,
+   0,
+   398.4,
+   131.72
+  ],
+  [
+   "Bay_Island_Clam",
+   "pearl_clam_break_large (1)",
+   "BreakableHolder",
+   0,
+   0,
+   412.0,
+   23.69
+  ],
+  [
+   "Bay_Island_Test",
+   "ant_item_string",
+   "BreakableHolder",
+   0,
+   0,
+   517.06,
+   25.99
+  ],
+  [
+   "Bay_Island_Twins",
+   "barnacle_shell_net_break Large Rosary Variant",
+   "BreakableHolder",
+   0,
+   0,
+   373.23,
+   7.06
+  ],
+  [
+   "Bay_Island_Twins",
+   "barnacle_shell_net_break Small Rosary Variant (3)",
+   "BreakableHolder",
+   0,
+   0,
+   159.86,
+   83.1
+  ],
+  [
+   "Bay_Ship_02",
+   "Bay Shard Barrel Variant",
+   "BreakableHolder",
+   0,
+   0,
+   185.1,
+   75.96
+  ],
+  [
+   "Bay_Ship_04",
+   "barnacle_shell_net_break Small Rosary Variant",
+   "BreakableHolder",
+   0,
+   0,
+   317.79,
+   54.09
+  ],
+  [
+   "Bay_Ship_05",
+   "Bay Shard Barrel Variant (2)",
+   "BreakableHolder",
+   0,
+   0,
+   357.0,
+   46.09
+  ],
+  [
+   "Bay_Ship_08",
+   "Bay Shard Barrel Variant",
+   "BreakableHolder",
+   0,
+   0,
+   102.52,
+   80.71
   ],
   [
    "Belltown_04",
@@ -3706,6 +4225,18 @@
   ],
   "gate": [
    [
+    "Bay_Fort_08",
+    "bay_simple_key_gate",
+    8.47,
+    49.43
+   ],
+   [
+    "Bay_Island_Test",
+    "Chime Sequence",
+    0.0,
+    0.0
+   ],
+   [
     "Bone_04",
     "Bone Gate",
     25.24,
@@ -3952,6 +4483,30 @@
     "ant_lever_persistent",
     89.29,
     35.48
+   ],
+   [
+    "Bay_Cave_Sub",
+    "Bay Pirate Lever",
+    47.62,
+    37.03
+   ],
+   [
+    "Bay_Cave_Sub",
+    "Bay Pirate Lever (1)",
+    45.69,
+    22.12
+   ],
+   [
+    "Bay_Fort_06",
+    "Bay Pirate Lever",
+    322.93,
+    20.22
+   ],
+   [
+    "Bay_Fort_10",
+    "Bay Pirate Lever",
+    57.75,
+    140.15
    ],
    [
     "Belltown_Shrine",
@@ -4642,6 +5197,30 @@
   ],
   "plate": [
    [
+    "Bay_Fort_14",
+    "Harpoon Ring Pull Switch",
+    30.65,
+    13.54
+   ],
+   [
+    "Bay_Mansion_Interior",
+    "Hornet_pressure_plate_small_persistent Left Gate",
+    347.67,
+    7.17
+   ],
+   [
+    "Bay_Mansion_Interior",
+    "Hornet_pressure_plate_small_persistent Top Door",
+    393.14,
+    51.78
+   ],
+   [
+    "Bay_Mansion_Interior_top",
+    "Hornet_pressure_plate_small_persistent Paint",
+    334.86,
+    82.1
+   ],
+   [
     "Bone_11b",
     "Plate",
     10.02,
@@ -4762,6 +5341,60 @@
     "One Way Wall",
     2.67,
     6.77
+   ],
+   [
+    "Bay_04",
+    "BayReturnOnewayWall",
+    5.57,
+    11.51
+   ],
+   [
+    "Bay_Fort_08",
+    "One Way Wall",
+    58.41,
+    30.17
+   ],
+   [
+    "Bay_Mansion",
+    "One Way Wall",
+    390.83,
+    27.08
+   ],
+   [
+    "Bay_Mansion_Interior",
+    "ReelbugRoomOneWay",
+    337.7,
+    40.53
+   ],
+   [
+    "Bay_Ship_01",
+    "One Way Wall (3)",
+    321.65,
+    111.05
+   ],
+   [
+    "Bay_Ship_02",
+    "One Way Wall (1)",
+    180.14,
+    84.23
+   ],
+   [
+    "Bay_Ship_05",
+    "One Way Wall (2)",
+    334.48,
+    102.57
+   ],
+   [
+    "Bay_Ship_08",
+    "One Way Wall (1)",
+    180.14,
+    84.23
+   ],
+   [
+    "Bay_Ship_08",
+    "One Way Wall (4)",
+    75.39,
+    81.65
    ],
    [
     "Belltown_basement_03",
@@ -5082,6 +5715,162 @@
     "RestBench",
     11.69,
     6.46
+   ],
+   [
+    "bay_01",
+    "RestBench",
+    103.22,
+    9.8
+   ],
+   [
+    "bay_01",
+    "RestBench_Boat",
+    161.76,
+    8.04
+   ],
+   [
+    "bay_cave_07",
+    "RestBench",
+    99.25,
+    40.39
+   ],
+   [
+    "bay_cave_11",
+    "RestBench",
+    77.21,
+    12.67
+   ],
+   [
+    "bay_cave_sub",
+    "RestBench",
+    52.51,
+    17.77
+   ],
+   [
+    "bay_fort_01",
+    "RestBench_Boat",
+    333.53,
+    6.54
+   ],
+   [
+    "bay_fort_01b",
+    "RestBench",
+    27.69,
+    4.86
+   ],
+   [
+    "bay_fort_12",
+    "RestBench (1)",
+    41.03,
+    2.89
+   ],
+   [
+    "bay_fort_14",
+    "RestBench (1)",
+    33.98,
+    4.99
+   ],
+   [
+    "bay_house",
+    "RestBench",
+    20.22,
+    6.32
+   ],
+   [
+    "bay_island",
+    "RestBench_Boat",
+    203.59,
+    6.54
+   ],
+   [
+    "bay_island_basement",
+    "RestBench (1)",
+    336.86,
+    126.74
+   ],
+   [
+    "bay_island_clam",
+    "RestBench_Boat",
+    290.26,
+    6.54
+   ],
+   [
+    "bay_island_pillars",
+    "RestBench_Boat",
+    87.76,
+    7.14
+   ],
+   [
+    "bay_island_tavern",
+    "RestBench_Boat",
+    249.58,
+    6.54
+   ],
+   [
+    "bay_island_tavern_interior",
+    "RestBench",
+    31.09,
+    5.78
+   ],
+   [
+    "bay_island_test",
+    "RestBench_Boat",
+    252.32,
+    6.54
+   ],
+   [
+    "bay_island_twins",
+    "RestBench_Boat",
+    144.57,
+    6.54
+   ],
+   [
+    "bay_mansion",
+    "RestBench_Boat",
+    306.85,
+    6.54
+   ],
+   [
+    "bay_mansion_interior_top",
+    "RestBench",
+    358.08,
+    67.14
+   ],
+   [
+    "bay_open_sea",
+    "RestBench_Boat",
+    144.57,
+    6.54
+   ],
+   [
+    "bay_raft",
+    "RestBench_Boat",
+    321.99,
+    6.54
+   ],
+   [
+    "bay_ship_01",
+    "RestBench",
+    366.85,
+    119.83
+   ],
+   [
+    "bay_ship_09",
+    "RestBench",
+    14.73,
+    6.12
+   ],
+   [
+    "bay_submersible",
+    "RestBench",
+    23.94,
+    7.55
+   ],
+   [
+    "bay_treasure_island",
+    "RestBench_Boat",
+    161.76,
+    55.15
    ],
    [
     "bellshrine",
@@ -6996,6 +7785,102 @@
     76.91
    ],
    [
+    "bay_01",
+    "door_fastTravelExit",
+    48.47,
+    11.78
+   ],
+   [
+    "bay_armada",
+    "door_fastTravelExit",
+    62.1,
+    10.28
+   ],
+   [
+    "bay_cave_01",
+    "door_fastTravelExit",
+    20.71,
+    33.47
+   ],
+   [
+    "bay_fort_01",
+    "door_fastTravelExit",
+    332.79,
+    10.28
+   ],
+   [
+    "bay_island",
+    "door_fastTravelExit",
+    201.1,
+    10.28
+   ],
+   [
+    "bay_island_basement_03",
+    "door_fastTravelExit",
+    42.92,
+    16.92
+   ],
+   [
+    "bay_island_clam",
+    "door_fastTravelExit",
+    287.1,
+    10.28
+   ],
+   [
+    "bay_island_pillars",
+    "door_fastTravelExit",
+    91.8,
+    10.88
+   ],
+   [
+    "bay_island_tavern",
+    "door_fastTravelExit",
+    245.66,
+    10.28
+   ],
+   [
+    "bay_island_test",
+    "door_fastTravelExit",
+    248.12,
+    10.28
+   ],
+   [
+    "bay_island_twins",
+    "door_fastTravelExit",
+    141.15,
+    10.28
+   ],
+   [
+    "bay_mansion",
+    "door_fastTravelExit",
+    308.1,
+    10.28
+   ],
+   [
+    "bay_raft",
+    "door_fastTravelExit",
+    319.13,
+    10.28
+   ],
+   [
+    "bay_treasure_island",
+    "door_arrive",
+    217.47,
+    8.78
+   ],
+   [
+    "bay_treasure_island",
+    "door_fastTravelExit",
+    217.31,
+    9.57
+   ],
+   [
+    "bay_treasure_island",
+    "door_fastTravelExit",
+    268.99,
+    58.18
+   ],
+   [
     "belltown_basement",
     "Bone Beast NPC",
     17.73,
@@ -7154,6 +8039,102 @@
     "Shrine Weaver Ability",
     86.91,
     9.86
+   ],
+   [
+    "bay_01",
+    "door_fastTravelExit",
+    48.47,
+    11.78
+   ],
+   [
+    "bay_armada",
+    "door_fastTravelExit",
+    62.1,
+    10.28
+   ],
+   [
+    "bay_cave_01",
+    "door_fastTravelExit",
+    20.71,
+    33.47
+   ],
+   [
+    "bay_fort_01",
+    "door_fastTravelExit",
+    332.79,
+    10.28
+   ],
+   [
+    "bay_island",
+    "door_fastTravelExit",
+    201.1,
+    10.28
+   ],
+   [
+    "bay_island_basement_03",
+    "door_fastTravelExit",
+    42.92,
+    16.92
+   ],
+   [
+    "bay_island_clam",
+    "door_fastTravelExit",
+    287.1,
+    10.28
+   ],
+   [
+    "bay_island_pillars",
+    "door_fastTravelExit",
+    91.8,
+    10.88
+   ],
+   [
+    "bay_island_tavern",
+    "door_fastTravelExit",
+    245.66,
+    10.28
+   ],
+   [
+    "bay_island_test",
+    "door_fastTravelExit",
+    248.12,
+    10.28
+   ],
+   [
+    "bay_island_twins",
+    "door_fastTravelExit",
+    141.15,
+    10.28
+   ],
+   [
+    "bay_mansion",
+    "door_fastTravelExit",
+    308.1,
+    10.28
+   ],
+   [
+    "bay_raft",
+    "door_fastTravelExit",
+    319.13,
+    10.28
+   ],
+   [
+    "bay_treasure_island",
+    "door_arrive",
+    217.47,
+    8.78
+   ],
+   [
+    "bay_treasure_island",
+    "door_fastTravelExit",
+    217.31,
+    9.57
+   ],
+   [
+    "bay_treasure_island",
+    "door_fastTravelExit",
+    268.99,
+    58.18
    ],
    [
     "belltown_basement",
@@ -7360,12 +8341,6 @@
     "DJ Get Sequence",
     279.5,
     105.53
-   ],
-   [
-    "room_caravan_interior_travel",
-    "Hornet Spider Travel",
-    15.44,
-    6.81
    ],
    [
     "shellwood_10",
@@ -8023,6 +8998,270 @@
    ],
    "class": "ToolItemBasic"
   },
+  "Bay Fort Map": {
+   "at": [
+    [
+     "bay_fort_11",
+     "CollectableItemPickup",
+     "Inspect",
+     14.31,
+     22.22
+    ]
+   ],
+   "class": "PlayerDataCollectable"
+  },
+  "Bay Gull Egg": {
+   "at": [
+    [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Egg",
+     16.02,
+     135.99
+    ],
+    [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Egg (1)",
+     108.45,
+     63.55
+    ],
+    [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Egg (2)",
+     127.92,
+     131.68
+    ],
+    [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Egg (3)",
+     172.91,
+     172.74
+    ],
+    [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Egg (4)",
+     75.62,
+     9.24
+    ],
+    [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Egg (5)",
+     168.34,
+     173.3
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
+  "Bay Island Lab Key": {
+   "at": [
+    [
+     "bay_island",
+     "ItemReceptacle",
+     "Interactable Parent",
+     327.86,
+     9.04
+    ],
+    [
+     "bay_island_lab",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     30.73,
+     6.6
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
+  "Bay Kelp Cave Map": {
+   "at": [
+    [
+     "bay_cave_08",
+     "CollectableItemPickup",
+     "Bay Kelp Cave Map Inspect",
+     37.86,
+     17.13
+    ]
+   ],
+   "class": "PlayerDataCollectable"
+  },
+  "Bay Lightning Shield": {
+   "at": [
+    [
+     "bay_01",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     166.86,
+     9.61
+    ],
+    [
+     "bay_01",
+     "PlayMakerFSM",
+     "Bay Boatbug Shop",
+     149.72,
+     11.88
+    ],
+    [
+     "bay_fort_01",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     328.43,
+     8.11
+    ],
+    [
+     "bay_island",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     198.49,
+     8.11
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     285.17,
+     8.11
+    ],
+    [
+     "bay_island_pillars",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     92.86,
+     8.71
+    ],
+    [
+     "bay_island_tavern",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     244.48,
+     8.11
+    ],
+    [
+     "bay_island_test",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     247.22,
+     8.11
+    ],
+    [
+     "bay_island_twins",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     139.47,
+     8.11
+    ],
+    [
+     "bay_mansion",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     301.76,
+     8.11
+    ],
+    [
+     "bay_open_sea",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     139.47,
+     8.11
+    ],
+    [
+     "bay_raft",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     316.89,
+     8.11
+    ],
+    [
+     "bay_raft",
+     "PlayMakerFSM",
+     "Complete Inspect Region",
+     367.87,
+     9.14
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Bay Boatbug Boat",
+     166.86,
+     56.72
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
+  "Bay Tavern Lookout Keepsake": {
+   "at": [
+    [
+     "bay_island_tavern",
+     "PlayMakerFSM",
+     "Tavern Lookout NPC",
+     284.52,
+     73.42
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
+  "Bay Wayfinder Stone": {
+   "at": [
+    [
+     "bay_cave_11",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Return",
+     170.37,
+     51.79
+    ],
+    [
+     "bay_fort_12",
+     "PlayMakerFSM",
+     "Bay Smeebug",
+     47.3,
+     54.82
+    ],
+    [
+     "bay_fort_12",
+     "PlayMakerFSM",
+     "Bay Smeebug (Working)",
+     52.71,
+     54.82
+    ],
+    [
+     "bay_fort_12",
+     "PlayMakerFSM",
+     "Bay Smeebug Scene",
+     0.0,
+     0.0
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
+  "BayGalleonMap": {
+   "at": [
+    [
+     "bay_ship_01",
+     "CollectableItemPickup",
+     "Map Inspect",
+     252.67,
+     116.47
+    ],
+    [
+     "bay_ship_06",
+     "CollectableItemPickup",
+     "Map Inspect",
+     252.67,
+     116.47
+    ],
+    [
+     "bay_ship_08",
+     "CollectableItemPickup",
+     "Map Inspect",
+     252.67,
+     116.47
+    ]
+   ],
+   "class": "PlayerDataCollectable"
+  },
   "Beastfly Remains": {
    "at": [
     [
@@ -8066,6 +9305,18 @@
    ],
    "class": "CollectableItemBasic"
   },
+  "Blue Island Map": {
+   "at": [
+    [
+     "bay_island_lab",
+     "CollectableItemPickup",
+     "Inspect",
+     27.94,
+     17.61
+    ]
+   ],
+   "class": "PlayerDataCollectable"
+  },
   "Bone Necklace": {
    "at": [
     [
@@ -8077,6 +9328,18 @@
     ]
    ],
    "class": "ToolItemBasic"
+  },
+  "Bone Record Bay Fort": {
+   "at": [
+    [
+     "bay_fort_07",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     104.6,
+     55.22
+    ]
+   ],
+   "class": "CollectableRelic"
   },
   "Bone Record Bone_East_14": {
    "at": [
@@ -8568,7 +9831,7 @@
     [
      "belltown",
      "PlayMakerFSM",
-     "Crawbell (1)",
+     "Crawbell",
      58.33,
      40.61
     ],
@@ -8604,6 +9867,20 @@
      "Collectable Item Pickup",
      3.95,
      7.27
+    ],
+    [
+     "bay_fort_07",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     6.63,
+     10.28
+    ],
+    [
+     "bay_fort_sub",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     12.51,
+     7.2
     ],
     [
      "belltown",
@@ -9000,6 +10277,18 @@
    ],
    "class": "ToolItemBasic"
   },
+  "Deep Pearl": {
+   "at": [
+    [
+     "bay_cave_10",
+     "CollectableItemPickup",
+     "Pickup Return",
+     52.79,
+     11.45
+    ]
+   ],
+   "class": "ToolItemBasic"
+  },
   "Dock Demo Key": {
    "at": [
     [
@@ -9045,6 +10334,18 @@
    ],
    "class": "CollectableItemBasic"
   },
+  "Dustpilo": {
+   "at": [
+    [
+     "bay_fort_11",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     127.14,
+     26.29
+    ]
+   ],
+   "class": "ToolItemBasic"
+  },
   "Extractor Machine Pins": {
    "at": [
     [
@@ -9079,6 +10380,39 @@
      "desk",
      23.44,
      7.1
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
+  "Fishing Hook": {
+   "at": [
+    [
+     "bay_06",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     40.56,
+     78.21
+    ],
+    [
+     "bay_island_clam",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     430.1,
+     6.79
+    ],
+    [
+     "bay_island_test",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Fishing Hook",
+     301.42,
+     9.41
+    ],
+    [
+     "bay_island_twins",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     193.15,
+     47.95
     ]
    ],
    "class": "CollectableItemBasic"
@@ -9171,6 +10505,25 @@
    ],
    "class": "CollectableItemMemento"
   },
+  "Fort Cell Key": {
+   "at": [
+    [
+     "bay_fort_11",
+     "PlayMakerFSM",
+     "Bay Fort Lock",
+     75.41,
+     12.26
+    ],
+    [
+     "bay_island_test",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Brig Key",
+     704.64,
+     8.43
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
   "Fractured Mask": {
    "at": [
     [
@@ -9182,6 +10535,25 @@
     ]
    ],
    "class": "ToolItemBasic"
+  },
+  "Giant Gull Remains": {
+   "at": [
+    [
+     "bay_island_pillars",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     110.42,
+     175.09
+    ],
+    [
+     "bay_island_tavern_interior",
+     "PlayMakerFSM",
+     "Tavern Bartender NPC",
+     29.64,
+     8.21
+    ]
+   ],
+   "class": "CollectableItemBasic"
   },
   "Great Shard": {
    "at": [
@@ -9271,6 +10643,25 @@
    ],
    "class": "ToolItemBasic"
   },
+  "Hornet House Flag": {
+   "at": [
+    [
+     "bay_01",
+     "PlayMakerFSM",
+     "Hermit Man",
+     113.18,
+     10.63
+    ],
+    [
+     "belltown",
+     "PlayMakerFSM",
+     "Bay Flag",
+     63.44,
+     40.61
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
   "Hunter": {
    "at": [
     [
@@ -9328,6 +10719,83 @@
   },
   "Hunter_v3": {
    "at": [
+    [
+     "ant_19",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     20.27,
+     34.35
+    ],
+    [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
+     "chapel_wanderer",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     43.87,
+     59.8
+    ],
+    [
+     "greymoor_20c",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     37.77,
+     74.97
+    ],
+    [
+     "tut_04",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     47.37,
+     6.24
+    ],
+    [
+     "tut_05",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     283.69,
+     58.4
+    ],
+    [
+     "under_20",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     30.52,
+     10.19
+    ],
     [
      "weave_10",
      "PlayMakerFSM",
@@ -9394,6 +10862,39 @@
     ]
    ],
    "class": "ToolItemToggleState"
+  },
+  "Linecaster": {
+   "at": [
+    [
+     "bay_mansion_interior",
+     "PlayMakerFSM",
+     "Bay Mansion Attendant",
+     361.08,
+     42.62
+    ],
+    [
+     "belltown",
+     "PlayMakerFSM",
+     "Pilgrim Fisher NPC Walker",
+     42.2,
+     -20.4
+    ],
+    [
+     "belltown_07",
+     "PlayMakerFSM",
+     "Pilgrim Fisher NPC Walker",
+     42.2,
+     -20.4
+    ],
+    [
+     "shellwood_01",
+     "PlayMakerFSM",
+     "Pilgrim Fisher NPC Walker",
+     109.5,
+     -20.4
+    ]
+   ],
+   "class": "ToolItemCycleState"
   },
   "Maggot Charm": {
    "at": [
@@ -9535,6 +11036,25 @@
     ]
    ],
    "class": "ToolItemBasic"
+  },
+  "Mansion Bedroom Key": {
+   "at": [
+    [
+     "bay_mansion_interior",
+     "PlayMakerFSM",
+     "Bay Mansion Attendant",
+     361.08,
+     42.62
+    ],
+    [
+     "bay_mansion_interior_top",
+     "ItemReceptacle",
+     "lock",
+     390.1,
+     84.61
+    ]
+   ],
+   "class": "CollectableItemBasic"
   },
   "Materium": {
    "at": [
@@ -10043,6 +11563,125 @@
      14.87
     ],
     [
+     "bay_cave_05",
+     "PlayMakerFSM",
+     "Clam Goomba",
+     100.22,
+     42.45
+    ],
+    [
+     "bay_cave_05",
+     "PlayMakerFSM",
+     "Clam Goomba (1)",
+     89.78,
+     50.53
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air",
+     335.44,
+     30.47
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air (1)",
+     362.76,
+     58.87
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air (2)",
+     371.6,
+     103.14
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air (3)",
+     306.28,
+     46.84
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air (4)",
+     301.7,
+     85.2
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air (5)",
+     396.05,
+     53.4
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Air (6)",
+     326.8,
+     109.82
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Goomba",
+     385.76,
+     9.39
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Goomba (2)",
+     398.09,
+     128.11
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Goomba (3)",
+     384.01,
+     20.82
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Goomba (4)",
+     382.18,
+     49.11
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Goomba (5)",
+     309.7,
+     143.2
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Ground",
+     358.8,
+     7.03
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Ground (1)",
+     390.04,
+     30.48
+    ],
+    [
+     "bay_island_clam",
+     "PlayMakerFSM",
+     "Clam Ground (2)",
+     319.25,
+     70.48
+    ],
+    [
      "room_witch",
      "PlayMakerFSM",
      "Wood Witch",
@@ -10077,6 +11716,18 @@
     ]
    ],
    "class": "CollectableItemBasic"
+  },
+  "Psalm Cylinder Bay Kelp Caves": {
+   "at": [
+    [
+     "bay_cave_07",
+     "CollectableItemPickup",
+     "Collectable Item Pickup Snag",
+     41.48,
+     65.25
+    ]
+   ],
+   "class": "CollectableRelic"
   },
   "Psalm Cylinder Hang": {
    "at": [
@@ -10165,6 +11816,41 @@
      "Chapel Door Control",
      16.43,
      6.1
+    ],
+    [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
     ],
     [
      "bonegrave",
@@ -10280,6 +11966,18 @@
     ]
    ],
    "class": "ToolCrest"
+  },
+  "Reelbug Memento": {
+   "at": [
+    [
+     "bay_mansion_interior",
+     "PlayMakerFSM",
+     "Bay Mansion Attendant",
+     361.08,
+     42.62
+    ]
+   ],
+   "class": "CollectableItemMemento"
   },
   "Reserve Bind": {
    "at": [
@@ -10467,6 +12165,18 @@
    ],
    "class": "CollectableItemBasic"
   },
+  "Rosary_Set_Huge_Pearl": {
+   "at": [
+    [
+     "bay_cave_05",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     59.11,
+     59.37
+    ]
+   ],
+   "class": "CollectableItemBasic"
+  },
   "Rosary_Set_Huge_White": {
    "at": [
     [
@@ -10488,6 +12198,13 @@
   },
   "Rosary_Set_Large": {
    "at": [
+    [
+     "bay_mansion",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     355.71,
+     98.97
+    ],
     [
      "bone_12",
      "PlayMakerFSM",
@@ -10543,6 +12260,13 @@
      16.24
     ],
     [
+     "bay_02",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     25.1,
+     42.26
+    ],
+    [
      "song_07",
      "CollectableItemPickup",
      "Collectable Item Pickup",
@@ -10581,6 +12305,13 @@
      "Collectable Item Pickup Reward 1",
      154.04,
      15.98
+    ],
+    [
+     "bay_island",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     270.76,
+     29.38
     ],
     [
      "bellway_03",
@@ -10735,6 +12466,184 @@
    ],
    "class": "ToolItemBasic"
   },
+  "Seafarer": {
+   "at": [
+    [
+     "ant_19",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     20.27,
+     34.35
+    ],
+    [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_fort_12",
+     "PlayMakerFSM",
+     "Bay Smeebug",
+     47.3,
+     54.82
+    ],
+    [
+     "bay_fort_12",
+     "PlayMakerFSM",
+     "Bay Smeebug (Working)",
+     52.71,
+     54.82
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
+     "chapel_wanderer",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     43.87,
+     59.8
+    ],
+    [
+     "greymoor_20c",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     37.77,
+     74.97
+    ],
+    [
+     "tut_04",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     47.37,
+     6.24
+    ],
+    [
+     "tut_05",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     283.69,
+     58.4
+    ],
+    [
+     "under_20",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     30.52,
+     10.19
+    ]
+   ],
+   "class": "ToolCrest"
+  },
+  "Seafarer_v2": {
+   "at": [
+    [
+     "ant_19",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     20.27,
+     34.35
+    ],
+    [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
+     "chapel_wanderer",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     43.87,
+     59.8
+    ],
+    [
+     "greymoor_20c",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     37.77,
+     74.97
+    ],
+    [
+     "tut_04",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     47.37,
+     6.24
+    ],
+    [
+     "tut_05",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     283.69,
+     58.4
+    ],
+    [
+     "under_20",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     30.52,
+     10.19
+    ]
+   ],
+   "class": "ToolCrest"
+  },
   "Seal Chit Aspid_01": {
    "at": [
     [
@@ -10743,6 +12652,18 @@
      "Collectable Item Pickup (2)",
      63.31,
      65.26
+    ]
+   ],
+   "class": "CollectableRelic"
+  },
+  "Seal Chit Bay Mansion Basement": {
+   "at": [
+    [
+     "bay_mansion_basement",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     113.41,
+     19.73
     ]
    ],
    "class": "CollectableRelic"
@@ -10805,6 +12726,20 @@
      "Collectable Item Pickup",
      211.22,
      10.27
+    ],
+    [
+     "bay_fort_10",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     75.77,
+     119.27
+    ],
+    [
+     "bay_island_test",
+     "CollectableItemPickup",
+     "Collectable Item Pickup",
+     517.06,
+     25.99
     ],
     [
      "bone_east_01",
@@ -11054,6 +12989,13 @@
   "Silk Grub": {
    "at": [
     [
+     "bay_fort_04",
+     "SilkGrubCocoon",
+     "Silk Grub Large Cocoon",
+     114.46,
+     13.54
+    ],
+    [
      "coral_37",
      "SilkGrubCocoon",
      "Silk Grub Large Cocoon",
@@ -11243,6 +13185,13 @@
   },
   "Simple Key": {
    "at": [
+    [
+     "bay_fort_08",
+     "ItemReceptacle",
+     "lock",
+     9.26,
+     49.43
+    ],
     [
      "bellshrine_coral",
      "CollectableItemPickup",
@@ -11761,6 +13710,146 @@
      6.1
     ],
     [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_armada",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (2)",
+     178.37,
+     15.94
+    ],
+    [
+     "bay_armada",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (3)",
+     460.07,
+     18.81
+    ],
+    [
+     "bay_armada",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (3)",
+     702.11,
+     6.37
+    ],
+    [
+     "bay_armada",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (4)",
+     178.35,
+     15.93
+    ],
+    [
+     "bay_fort_01",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (5)",
+     312.51,
+     77.05
+    ],
+    [
+     "bay_fort_06",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted",
+     386.0,
+     78.23
+    ],
+    [
+     "bay_fort_06",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (1)",
+     381.84,
+     34.61
+    ],
+    [
+     "bay_fort_06",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (2)",
+     375.15,
+     102.33
+    ],
+    [
+     "bay_fort_06",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (4)",
+     380.56,
+     60.34
+    ],
+    [
+     "bay_fort_06",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (5)",
+     308.99,
+     17.35
+    ],
+    [
+     "bay_fort_06",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (5)",
+     313.32,
+     17.35
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_fort_10",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Cart Variant (1)",
+     31.03,
+     151.79
+    ],
+    [
+     "bay_fort_10",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted",
+     22.77,
+     6.21
+    ],
+    [
+     "bay_fort_10",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Mounted (1)",
+     74.0,
+     92.32
+    ],
+    [
+     "bay_fort_11",
+     "PlayMakerFSM",
+     "Pirate_Cannon_Cart Variant",
+     32.2,
+     4.8
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
      "bonegrave",
      "PlayMakerFSM",
      "Chapel Door Control",
@@ -11917,6 +14006,25 @@
     ]
    ],
    "class": "ToolItemBasic"
+  },
+  "Sub Hanging Shells": {
+   "at": [
+    [
+     "bay_01",
+     "PlayMakerFSM",
+     "Bay Boatbug Game Pre",
+     149.72,
+     11.88
+    ],
+    [
+     "bay_submersible",
+     "PlayMakerFSM",
+     "Machine",
+     27.79,
+     7.84
+    ]
+   ],
+   "class": "CollectableItemMemento"
   },
   "Tack": {
    "at": [
@@ -12249,6 +14357,41 @@
      6.1
     ],
     [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
      "bonegrave",
      "PlayMakerFSM",
      "Chapel Door Control",
@@ -12463,6 +14606,41 @@
      6.1
     ],
     [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
      "bonegrave",
      "PlayMakerFSM",
      "Chapel Door Control",
@@ -12530,6 +14708,13 @@
   },
   "Ward Boss Key": {
    "at": [
+    [
+     "bay_island",
+     "ItemReceptacle",
+     "bay_island_lock_machine (1)",
+     333.86,
+     12.93
+    ],
     [
      "ward_02",
      "ItemReceptacle",
@@ -12607,6 +14792,41 @@
      "Chapel Door Control",
      16.43,
      6.1
+    ],
+    [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
     ],
     [
      "bone_east_18b",
@@ -13157,6 +15377,41 @@
      6.1
     ],
     [
+     "bay_01_boss",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     124.78,
+     11.96
+    ],
+    [
+     "bay_02",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     206.06,
+     168.27
+    ],
+    [
+     "bay_fort_08",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     57.05,
+     38.15
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine",
+     295.0,
+     57.78
+    ],
+    [
+     "bay_treasure_island",
+     "PlayMakerFSM",
+     "Crest Get Shrine Return",
+     300.13,
+     57.84
+    ],
+    [
      "belltown_room_doctor",
      "PlayMakerFSM",
      "Doctor Fly",
@@ -13353,6 +15608,55 @@
     "bool",
     11.08,
     6.25
+   ],
+   [
+    "Bay_Fort_12",
+    "Geo Small Persistent",
+    "bool",
+    47.88,
+    53.29
+   ],
+   [
+    "Bay_Fort_12",
+    "Geo Small Persistent (1)",
+    "bool",
+    46.72,
+    53.29
+   ],
+   [
+    "Bay_Fort_12",
+    "Geo Small Persistent (2)",
+    "bool",
+    41.2,
+    53.29
+   ],
+   [
+    "Bay_Fort_12",
+    "Geo Small Persistent (3)",
+    "bool",
+    44.29,
+    53.29
+   ],
+   [
+    "Bay_Island_Twins",
+    "Geo Small Persistent",
+    "bool",
+    162.14,
+    82.28
+   ],
+   [
+    "Bay_Island_Twins",
+    "Geo Small Persistent (1)",
+    "bool",
+    162.81,
+    82.28
+   ],
+   [
+    "Bay_Island_Twins",
+    "Geo Small Persistent (2)",
+    "bool",
+    165.89,
+    82.28
    ],
    [
     "Bellway_Peak_02",
@@ -14043,6 +16347,27 @@
   ],
   "cocoon": [
    [
+    "Bay_Fort_04",
+    "Silk Grub Large Cocoon",
+    "bool",
+    114.46,
+    13.54
+   ],
+   [
+    "Bay_Fort_04",
+    "Silk Grub Small Cocoon 1",
+    "bool",
+    113.36,
+    16.27
+   ],
+   [
+    "Bay_Fort_04",
+    "Silk Grub Small Cocoon 1 (1)",
+    "bool",
+    111.86,
+    15.89
+   ],
+   [
     "Coral_37",
     "Silk Grub Large Cocoon",
     "bool",
@@ -14519,6 +16844,475 @@
     "bool",
     51.31,
     14.98
+   ],
+   [
+    "Bay_01",
+    "Remasker New",
+    "bool",
+    45.13,
+    24.75
+   ],
+   [
+    "Bay_02",
+    "Remasker New",
+    "bool",
+    16.02,
+    44.38
+   ],
+   [
+    "Bay_02",
+    "Remasker New (1)",
+    "bool",
+    19.09,
+    43.83
+   ],
+   [
+    "Bay_05",
+    "Remasker New",
+    "bool",
+    92.23,
+    43.5
+   ],
+   [
+    "Bay_Cave_05",
+    "Inverse Remasker",
+    "bool",
+    44.41,
+    39.51
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    108.7,
+    52.21
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    152.84,
+    29.79
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    71.36,
+    56.19
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    76.73,
+    58.53
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    86.88,
+    56.42
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    91.88,
+    55.57
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp",
+    "bool",
+    92.49,
+    54.49
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp (1)",
+    "bool",
+    107.71,
+    42.93
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp (1)",
+    "bool",
+    88.67,
+    50.87
+   ],
+   [
+    "Bay_Cave_05",
+    "Remasker New Sharp Ultra",
+    "bool",
+    182.8,
+    5.46
+   ],
+   [
+    "Bay_Cave_11",
+    "Remasker New Sharp",
+    "bool",
+    73.91,
+    17.84
+   ],
+   [
+    "Bay_Cave_12",
+    "Remasker New Sharp",
+    "bool",
+    -11.59,
+    18.83
+   ],
+   [
+    "Bay_Fort_04",
+    "Remasker New Sharp Ultra",
+    "bool",
+    101.16,
+    12.38
+   ],
+   [
+    "Bay_Fort_06",
+    "Remasker New Sharp",
+    "bool",
+    352.65,
+    6.26
+   ],
+   [
+    "Bay_Fort_10",
+    "Remasker New",
+    "bool",
+    13.33,
+    129.81
+   ],
+   [
+    "Bay_Island",
+    "Inverse Remasker",
+    "bool",
+    306.5,
+    115.42
+   ],
+   [
+    "Bay_Island",
+    "Inverse Remasker (1)",
+    "bool",
+    341.17,
+    111.46
+   ],
+   [
+    "Bay_Island",
+    "Remasker New",
+    "bool",
+    375.16,
+    43.11
+   ],
+   [
+    "Bay_Island",
+    "Remasker New (1)",
+    "bool",
+    265.43,
+    28.85
+   ],
+   [
+    "Bay_Island",
+    "Remasker New (2)",
+    "bool",
+    309.87,
+    62.65
+   ],
+   [
+    "Bay_Island",
+    "Remasker New Sharp Ultra",
+    "bool",
+    327.87,
+    54.42
+   ],
+   [
+    "Bay_Island_Basement_03",
+    "Remasker New",
+    "bool",
+    152.76,
+    27.2
+   ],
+   [
+    "Bay_Island_Basement_03",
+    "Remasker New (1)",
+    "bool",
+    185.12,
+    22.24
+   ],
+   [
+    "Bay_Island_Clam",
+    "Inverse Remasker",
+    "bool",
+    419.37,
+    128.13
+   ],
+   [
+    "Bay_Island_Clam",
+    "Remasker New",
+    "bool",
+    392.62,
+    128.87
+   ],
+   [
+    "Bay_Island_Clam",
+    "Remasker New (1)",
+    "bool",
+    338.76,
+    38.52
+   ],
+   [
+    "Bay_Island_Clam",
+    "Remasker New (2)",
+    "bool",
+    357.78,
+    31.55
+   ],
+   [
+    "Bay_Island_Test",
+    "Remasker New",
+    "bool",
+    565.29,
+    19.61
+   ],
+   [
+    "Bay_Island_Twins",
+    "Remasker New Sharp",
+    "bool",
+    189.68,
+    28.06
+   ],
+   [
+    "Bay_Island_Twins",
+    "Remasker New Sharp (1)",
+    "bool",
+    224.19,
+    31.45
+   ],
+   [
+    "Bay_Mansion",
+    "Remasker New",
+    "bool",
+    395.85,
+    12.59
+   ],
+   [
+    "Bay_Mansion",
+    "Remasker New (1)",
+    "bool",
+    394.89,
+    15.61
+   ],
+   [
+    "Bay_Mansion",
+    "Remasker New (2)",
+    "bool",
+    401.41,
+    15.39
+   ],
+   [
+    "Bay_Mansion_Interior",
+    "Remasker New",
+    "bool",
+    355.36,
+    21.31
+   ],
+   [
+    "Bay_Mansion_Interior",
+    "Remasker New (1)",
+    "bool",
+    375.25,
+    24.44
+   ],
+   [
+    "Bay_Mansion_Interior",
+    "Remasker New Sharp Ultra",
+    "bool",
+    406.3,
+    6.81
+   ],
+   [
+    "Bay_Mansion_Interior_top",
+    "Remasker New Sharp Ultra",
+    "bool",
+    407.19,
+    87.65
+   ],
+   [
+    "Bay_Mansion_Interior_top",
+    "Remasker New Sharp Ultra (1)",
+    "bool",
+    323.32,
+    87.65
+   ],
+   [
+    "Bay_Ship_01",
+    "Remasker New",
+    "bool",
+    330.21,
+    108.73
+   ],
+   [
+    "Bay_Ship_01",
+    "Remasker New Sharp Ultra",
+    "bool",
+    331.37,
+    108.56
+   ],
+   [
+    "Bay_Ship_01",
+    "Remasker New Sharp Ultra (3)",
+    "bool",
+    351.11,
+    130.24
+   ],
+   [
+    "Bay_Ship_02",
+    "Remasker New Sharp",
+    "bool",
+    190.08,
+    71.93
+   ],
+   [
+    "Bay_Ship_02",
+    "Remasker New Sharp (1)",
+    "bool",
+    190.08,
+    71.93
+   ],
+   [
+    "Bay_Ship_02",
+    "Remasker New Sharp Ultra",
+    "bool",
+    272.28,
+    79.22
+   ],
+   [
+    "Bay_Ship_02",
+    "Remasker New Sharp Ultra (1)",
+    "bool",
+    161.91,
+    49.67
+   ],
+   [
+    "Bay_Ship_02",
+    "Remasker New Sharp Ultra (2)",
+    "bool",
+    138.8,
+    37.8
+   ],
+   [
+    "Bay_Ship_04",
+    "Remasker New Sharp",
+    "bool",
+    238.04,
+    61.21
+   ],
+   [
+    "Bay_Ship_05",
+    "Remasker New Sharp",
+    "bool",
+    372.13,
+    86.57
+   ],
+   [
+    "Bay_Ship_05",
+    "Remasker New Sharp (2)",
+    "bool",
+    305.71,
+    46.56
+   ],
+   [
+    "Bay_Ship_05",
+    "Remasker New Sharp Ultra",
+    "bool",
+    352.93,
+    51.9
+   ],
+   [
+    "Bay_Ship_05",
+    "Remasker New Sharp Ultra",
+    "bool",
+    372.39,
+    75.66
+   ],
+   [
+    "Bay_Ship_07",
+    "Inverse Remasker",
+    "bool",
+    193.6,
+    53.7
+   ],
+   [
+    "Bay_Ship_07",
+    "Inverse Remasker (1)",
+    "bool",
+    187.9,
+    37.4
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New",
+    "bool",
+    62.48,
+    86.28
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New (1)",
+    "bool",
+    44.78,
+    79.28
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp",
+    "bool",
+    98.17,
+    83.97
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp (1)",
+    "bool",
+    98.17,
+    83.97
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp (2)",
+    "bool",
+    98.17,
+    83.97
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp Ultra",
+    "bool",
+    150.7,
+    82.49
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp Ultra",
+    "bool",
+    152.62,
+    82.49
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp Ultra",
+    "bool",
+    63.41,
+    85.52
+   ],
+   [
+    "Bay_Ship_08",
+    "Remasker New Sharp Ultra (1)",
+    "bool",
+    82.2,
+    80.33
    ],
    [
     "Belltown",
@@ -16503,13 +19297,6 @@
    ],
    [
     "Shellwood_11",
-    "Remasker New (1)",
-    "bool",
-    69.72,
-    46.83
-   ],
-   [
-    "Shellwood_11",
     "Remasker New Twig Wall",
     "bool",
     37.58,
@@ -17962,6 +20749,32 @@
   ]
  },
  "locks": {
+  "bay_fort_08": [
+   [
+    "lock",
+    9.26,
+    49.43
+   ]
+  ],
+  "bay_island": [
+   [
+    "Interactable Parent",
+    327.86,
+    9.04
+   ],
+   [
+    "bay_island_lock_machine (1)",
+    333.86,
+    12.93
+   ]
+  ],
+  "bay_mansion_interior_top": [
+   [
+    "lock",
+    390.1,
+    84.61
+   ]
+  ],
   "belltown": [
    [
     "Door Lock",
@@ -18058,6 +20871,60 @@
     4.32
    ]
   ],
+  "Bay Gull Egg": [
+   [
+    "Bay_02",
+    "Collectable Item Pickup Egg",
+    16.02,
+    135.99
+   ],
+   [
+    "Bay_02",
+    "Collectable Item Pickup Egg (1)",
+    108.45,
+    63.55
+   ],
+   [
+    "Bay_02",
+    "Collectable Item Pickup Egg (2)",
+    127.92,
+    131.68
+   ],
+   [
+    "Bay_02",
+    "Collectable Item Pickup Egg (3)",
+    172.91,
+    172.74
+   ],
+   [
+    "Bay_02",
+    "Collectable Item Pickup Egg (4)",
+    75.62,
+    9.24
+   ],
+   [
+    "Bay_02",
+    "Collectable Item Pickup Egg (5)",
+    168.34,
+    173.3
+   ]
+  ],
+  "Bay Island Lab Key": [
+   [
+    "Bay_Island_Lab",
+    "Collectable Item Pickup",
+    30.73,
+    6.6
+   ]
+  ],
+  "Bay Wayfinder Stone": [
+   [
+    "Bay_Cave_11",
+    "Collectable Item Pickup Return",
+    170.37,
+    51.79
+   ]
+  ],
   "Beastfly Remains": [
    [
     "Bone_East_08_boss_beastfly",
@@ -18080,6 +20947,14 @@
     "Collectable Item Pickup",
     12.7,
     6.48
+   ]
+  ],
+  "Bone Record Bay Fort": [
+   [
+    "Bay_Fort_07",
+    "Collectable Item Pickup",
+    104.6,
+    55.22
    ]
   ],
   "Bone Record Bone_East_14": [
@@ -18222,6 +21097,12 @@
     "Collectable Item Pickup",
     3.95,
     7.27
+   ],
+   [
+    "Bay_Fort_Sub",
+    "BayFortMemoryLocket",
+    12.51,
+    7.2
    ],
    [
     "Belltown",
@@ -18380,6 +21261,14 @@
     85.1
    ]
   ],
+  "Deep Pearl": [
+   [
+    "Bay_Cave_10",
+    "Pickup Return",
+    52.79,
+    11.45
+   ]
+  ],
   "Dock Demo Key": [
    [
     "Room_Forge",
@@ -18388,12 +21277,46 @@
     7.53
    ]
   ],
+  "Dustpilo": [
+   [
+    "Bay_Fort_11",
+    "Collectable Item Pickup",
+    127.14,
+    26.29
+   ]
+  ],
   "Farsight": [
    [
     "Abyss_08",
     "Collectable Item Pickup",
     157.55,
     90.54
+   ]
+  ],
+  "Fishing Hook": [
+   [
+    "Bay_06",
+    "Collectable Item Pickup",
+    40.56,
+    78.21
+   ],
+   [
+    "Bay_Island_Clam",
+    "Collectable Item Pickup",
+    430.1,
+    6.79
+   ],
+   [
+    "Bay_Island_Test",
+    "Collectable Item Pickup Fishing Hook",
+    301.42,
+    9.41
+   ],
+   [
+    "Bay_Island_Twins",
+    "Collectable Item Pickup",
+    193.15,
+    47.95
    ]
   ],
   "Flintstone": [
@@ -18412,12 +21335,28 @@
     149.01
    ]
   ],
+  "Fort Cell Key": [
+   [
+    "Bay_Island_Test",
+    "Collectable Item Pickup Brig Key",
+    704.64,
+    8.43
+   ]
+  ],
   "Fractured Mask": [
    [
     "Ant_Merchant",
     "Collectable Item Pickup",
     20.9,
     15.19
+   ]
+  ],
+  "Giant Gull Remains": [
+   [
+    "Bay_Island_Pillars",
+    "Collectable Item Pickup",
+    110.42,
+    175.09
    ]
   ],
   "Great Shard": [
@@ -18538,6 +21477,14 @@
     "Collectable Item Pickup",
     75.44,
     23.37
+   ]
+  ],
+  "Psalm Cylinder Bay Kelp Caves": [
+   [
+    "Bay_Cave_07",
+    "Collectable Item Pickup Snag",
+    41.48,
+    65.25
    ]
   ],
   "Psalm Cylinder Hang": [
@@ -18728,6 +21675,14 @@
     35.37
    ]
   ],
+  "Rosary_Set_Huge_Pearl": [
+   [
+    "Bay_Cave_05",
+    "Collectable Item Pickup",
+    59.11,
+    59.37
+   ]
+  ],
   "Rosary_Set_Huge_White": [
    [
     "Bone_East_24",
@@ -18743,6 +21698,12 @@
    ]
   ],
   "Rosary_Set_Large": [
+   [
+    "Bay_Mansion",
+    "Collectable Item Pickup",
+    355.71,
+    98.97
+   ],
    [
     "Library_02",
     "Collectable Item Pickup",
@@ -18776,6 +21737,12 @@
     16.24
    ],
    [
+    "Bay_02",
+    "Collectable Item Pickup",
+    25.1,
+    42.26
+   ],
+   [
     "Song_07",
     "Collectable Item Pickup",
     3.83,
@@ -18800,6 +21767,12 @@
     "Collectable Item Pickup Reward 1",
     154.04,
     15.98
+   ],
+   [
+    "Bay_Island",
+    "Collectable Item Pickup",
+    270.76,
+    29.38
    ],
    [
     "Bone_East_14",
@@ -18836,6 +21809,14 @@
     65.26
    ]
   ],
+  "Seal Chit Bay Mansion Basement": [
+   [
+    "Bay_Mansion_Basement",
+    "Collectable Item Pickup",
+    113.41,
+    19.73
+   ]
+  ],
   "Seal Chit Silk Siphon": [
    [
     "Ward_05",
@@ -18858,6 +21839,18 @@
     "Collectable Item Pickup",
     211.22,
     10.27
+   ],
+   [
+    "Bay_Fort_10",
+    "Collectable Item Pickup",
+    75.77,
+    119.27
+   ],
+   [
+    "Bay_Island_Test",
+    "Collectable Item Pickup",
+    517.06,
+    25.99
    ],
    [
     "Bone_East_01",
@@ -19228,6 +22221,22 @@
    "HasArboriumMap",
    "ARBORIUM_MAP_GET_MSG"
   ],
+  "Bay Fort Map": [
+   "HasBayFortMap",
+   "FORT_MAP_GET_MSG"
+  ],
+  "Bay Kelp Cave Map": [
+   "HasBayKelpForestMap",
+   "KELP_MAP_GET_MSG"
+  ],
+  "BayGalleonMap": [
+   "HasBayGalleonMap",
+   "GALLEON_MAP_GET_MSG"
+  ],
+  "Blue Island Map": [
+   "HasBlueIslandMap",
+   "BLUE_ISLAND_MAP_GET_MSG"
+  ],
   "Clover Map": [
    "HasCloverMap",
    "CLOVER_MAP_GET_MSG"
@@ -19247,6 +22256,10 @@
   "Hang Map": [
    "HasHangMap",
    "HANG_MAP_GET_MSG"
+  ],
+  "Kelp Forest Map": [
+   "HasBayKelpForestMap",
+   "KELP_MAP_GET_MSG"
   ],
   "Library Map": [
    "HasLibraryMap",
@@ -23491,7 +26504,7 @@
    ]
   }
  },
- "patch": "1.0.30000",
+ "patch": "1.1.33339",
  "pd": {
   "BelltownHouseUnlocked": [
    [
@@ -24806,6 +27819,13 @@
   ],
   "NAME_BLADE_SPIDER": [
    [
+    "bay_05",
+    "EnemyDeathEffectsRegular",
+    "Blade Spider (1)",
+    38.27,
+    92.66
+   ],
+   [
     "clover_20",
     "EnemyDeathEffectsRegular",
     "Blade Spider",
@@ -24884,6 +27904,13 @@
    ]
   ],
   "NAME_BLADE_SPIDER_HANG": [
+   [
+    "bay_05",
+    "EnemyDeathEffectsRegular",
+    "Blade Spider Hang (2)",
+    96.43,
+    99.12
+   ],
    [
     "clover_20",
     "EnemyDeathEffectsRegular",
@@ -25001,6 +28028,22 @@
     "Bloom Shooter (9)",
     73.57,
     19.69
+   ]
+  ],
+  "NAME_BLUEBLOOD_WHALE": [
+   [
+    "bay_island_basement_boss",
+    "EnemyDeathEffectsRegular",
+    "Head",
+    318.48,
+    15.89
+   ],
+   [
+    "bay_island_basement_boss",
+    "PlayMakerFSM",
+    "Head",
+    318.48,
+    15.89
    ]
   ],
   "NAME_BLUE_ASSISTANT": [
@@ -26238,6 +29281,54 @@
     15.4
    ]
   ],
+  "NAME_CATCHER": [
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Fisher Tall",
+    391.28,
+    9.95
+   ],
+   [
+    "bay_raft",
+    "EnemyDeathEffectsRegular",
+    "Bay Fisher Tall (1)",
+    362.18,
+    6.77
+   ]
+  ],
+  "NAME_CATCHER_FLY": [
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Fisher Fly",
+    403.45,
+    41.53
+   ],
+   [
+    "bay_raft",
+    "EnemyDeathEffectsRegular",
+    "Bay Fisher Fly",
+    379.77,
+    5.22
+   ]
+  ],
+  "NAME_CATCHER_LONG": [
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Fisher Long (1)",
+    514.92,
+    9.05
+   ],
+   [
+    "bay_raft",
+    "EnemyDeathEffectsRegular",
+    "Bay Fisher Long",
+    375.26,
+    6.4
+   ]
+  ],
   "NAME_CENTIPEDE_TRAP": [
    [
     "cradle_destroyed_challenge_01",
@@ -26382,6 +29473,31 @@
     "Citadel Bat Large R",
     80.79,
     23.16
+   ]
+  ],
+  "NAME_CLAM_AIR": [
+   [
+    "bay_island_clam",
+    "EnemyDeathEffectsRegular",
+    "Clam Ground (1)",
+    390.04,
+    30.48
+   ]
+  ],
+  "NAME_CLAM_GOOMBA": [
+   [
+    "bay_cave_05",
+    "EnemyDeathEffectsRegular",
+    "Clam Goomba (1)",
+    89.78,
+    50.53
+   ],
+   [
+    "bay_island_clam",
+    "EnemyDeathEffectsRegular",
+    "Clam Goomba (3)",
+    384.01,
+    20.82
    ]
   ],
   "NAME_CLOCKWORK_DANCER": [
@@ -27829,6 +30945,22 @@
     110.43
    ]
   ],
+  "NAME_FLYING_REELBUG": [
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "Hermit Man",
+    113.18,
+    10.63
+   ],
+   [
+    "bay_open_sea",
+    "PlayMakerFSM",
+    "Catching Game Control",
+    0.0,
+    0.0
+   ]
+  ],
   "NAME_GARMOND": [
    [
     "coral_33",
@@ -28094,6 +31226,159 @@
     47.14
    ]
   ],
+  "NAME_GULL_BOSS": [
+   [
+    "bay_island_pillars",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Huge",
+    109.85,
+    175.11
+   ],
+   [
+    "bay_island_tavern",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Huge",
+    283.76,
+    31.59
+   ]
+  ],
+  "NAME_GULL_MID": [
+   [
+    "bay_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large (1)",
+    171.0,
+    174.16
+   ],
+   [
+    "bay_fort_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    330.39,
+    21.59
+   ],
+   [
+    "bay_fort_10",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    65.12,
+    152.72
+   ],
+   [
+    "bay_island_clam",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    282.34,
+    184.62
+   ],
+   [
+    "bay_island_pillars",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    38.16,
+    73.73
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    318.82,
+    58.65
+   ],
+   [
+    "bay_island_twins",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    203.76,
+    73.9
+   ],
+   [
+    "bay_mansion",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Large",
+    355.35,
+    100.33
+   ]
+  ],
+  "NAME_GULL_SMALL": [
+   [
+    "bay_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small (1)",
+    77.55,
+    9.4
+   ],
+   [
+    "bay_fort_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small (3)",
+    347.0,
+    80.91
+   ],
+   [
+    "bay_fort_10",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small (3)",
+    66.9,
+    27.25
+   ],
+   [
+    "bay_fort_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small (2)",
+    21.03,
+    76.0
+   ],
+   [
+    "bay_fort_13",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small (1)",
+    112.83,
+    24.11
+   ],
+   [
+    "bay_island",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small Blue Variant (2)",
+    495.27,
+    21.6
+   ],
+   [
+    "bay_island_clam",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small Call Variant",
+    68.0,
+    395.0
+   ],
+   [
+    "bay_island_pillars",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small FlyAway (3)",
+    108.37,
+    175.14
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small",
+    724.08,
+    10.98
+   ],
+   [
+    "bay_island_twins",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small",
+    157.59,
+    91.09
+   ],
+   [
+    "bay_mansion",
+    "EnemyDeathEffectsRegular",
+    "Bay Gull Small",
+    421.48,
+    76.39
+   ]
+  ],
   "NAME_HORNET_DRAGONFLY": [
    [
     "clover_01b",
@@ -28152,6 +31437,157 @@
     "Hunter Queen Boss",
     149.0,
     20.19
+   ]
+  ],
+  "NAME_JELLY_GIANT": [
+   [
+    "bay_cave_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Giant",
+    137.82,
+    20.02
+   ],
+   [
+    "bay_cave_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Giant (3)",
+    41.95,
+    139.14
+   ],
+   [
+    "bay_cave_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Giant (4)",
+    33.25,
+    19.55
+   ]
+  ],
+  "NAME_JELLY_TINY": [
+   [
+    "bay_cave_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (12)",
+    159.4,
+    11.55
+   ],
+   [
+    "bay_cave_02",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (10)",
+    178.06,
+    37.74
+   ],
+   [
+    "bay_cave_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny",
+    102.22,
+    13.66
+   ],
+   [
+    "bay_cave_03",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (4)",
+    51.39,
+    8.06
+   ],
+   [
+    "bay_cave_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (1)",
+    100.63,
+    25.88
+   ],
+   [
+    "bay_cave_04",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (1)",
+    100.63,
+    25.88
+   ],
+   [
+    "bay_cave_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (2)",
+    121.6,
+    18.51
+   ],
+   [
+    "bay_cave_05",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (3)",
+    111.69,
+    22.08
+   ],
+   [
+    "bay_cave_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (4)",
+    62.52,
+    99.92
+   ],
+   [
+    "bay_cave_06",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (17)",
+    15.98,
+    68.26
+   ],
+   [
+    "bay_cave_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (25)",
+    114.0,
+    15.24
+   ],
+   [
+    "bay_cave_08",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (25)",
+    114.0,
+    15.24
+   ],
+   [
+    "bay_cave_09",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (3)",
+    23.64,
+    34.76
+   ],
+   [
+    "bay_cave_09",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (5)",
+    8.48,
+    14.42
+   ],
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny",
+    175.92,
+    60.73
+   ],
+   [
+    "bay_cave_11",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (1)",
+    179.42,
+    58.91
+   ],
+   [
+    "bay_cave_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Jelly Tiny (2)",
+    17.8,
+    80.26
+   ],
+   [
+    "bay_cave_12",
+    "PlayMakerFSM",
+    "Bay Jelly Tiny (2)",
+    17.8,
+    80.26
    ]
   ],
   "NAME_LACE": [
@@ -28351,7 +31787,7 @@
     "aqueduct_05",
     "MaggotRegion",
     "Surface Water Region (1)",
-    27.9,
+    28.44,
     5.9
    ],
    [
@@ -28388,6 +31824,293 @@
     "Surface Water Region",
     53.1,
     78.8
+   ],
+   [
+    "bay_01",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    -2.7,
+    6.13
+   ],
+   [
+    "bay_03",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    17.21,
+    17.09
+   ],
+   [
+    "bay_04",
+    "MaggotRegion",
+    "Surface Water Region (3)",
+    99.72,
+    4.03
+   ],
+   [
+    "bay_05",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    76.46,
+    84.59
+   ],
+   [
+    "bay_06",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    47.71,
+    6.91
+   ],
+   [
+    "bay_armada",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.33
+   ],
+   [
+    "bay_cave_01",
+    "MaggotRegion",
+    "Surface Water Region",
+    15.38,
+    27.82
+   ],
+   [
+    "bay_cave_02",
+    "MaggotRegion",
+    "Surface Water Region",
+    124.5,
+    7.73
+   ],
+   [
+    "bay_cave_03",
+    "MaggotRegion",
+    "Surface Water Region",
+    133.61,
+    2.09
+   ],
+   [
+    "bay_cave_04",
+    "MaggotRegion",
+    "Surface Water Region",
+    155.88,
+    1.45
+   ],
+   [
+    "bay_cave_05",
+    "MaggotRegion",
+    "Surface Water Region (3)",
+    20.12,
+    40.62
+   ],
+   [
+    "bay_cave_06",
+    "MaggotRegion",
+    "Surface Water Region",
+    26.23,
+    2.13
+   ],
+   [
+    "bay_cave_07",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    91.57,
+    4.09
+   ],
+   [
+    "bay_cave_08",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    97.2,
+    11.6
+   ],
+   [
+    "bay_cave_10",
+    "MaggotRegion",
+    "Surface Water Region Boss",
+    42.79,
+    7.64
+   ],
+   [
+    "bay_cave_11",
+    "MaggotRegion",
+    "Surface Water Region (7)",
+    7.18,
+    29.8
+   ],
+   [
+    "bay_cave_12",
+    "MaggotRegion",
+    "Surface Water Region",
+    30.58,
+    7.99
+   ],
+   [
+    "bay_cave_sub",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    21.26,
+    8.55
+   ],
+   [
+    "bay_fort_01",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_fort_02",
+    "MaggotRegion",
+    "Surface Water Region",
+    34.2,
+    11.29
+   ],
+   [
+    "bay_fort_07",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_island",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    1397.9,
+    4.63
+   ],
+   [
+    "bay_island_basement",
+    "MaggotRegion",
+    "Surface Water Region (3)",
+    320.5,
+    5.18
+   ],
+   [
+    "bay_island_basement_03",
+    "MaggotRegion",
+    "Surface Water Region (1)",
+    316.99,
+    5.18
+   ],
+   [
+    "bay_island_clam",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_island_pillars",
+    "MaggotRegion",
+    "Surface Water Region",
+    698.98,
+    5.23
+   ],
+   [
+    "bay_island_tavern",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_island_test",
+    "MaggotRegion",
+    "Surface Water Region Right",
+    1560.0,
+    4.63
+   ],
+   [
+    "bay_island_twins",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_mansion",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_mansion_basement",
+    "MaggotRegion",
+    "Surface Water Region",
+    19.58,
+    15.8
+   ],
+   [
+    "bay_open_sea",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_pirate_intro",
+    "MaggotRegion",
+    "Surface Water Region",
+    602.0,
+    4.63
+   ],
+   [
+    "bay_raft",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    4.63
+   ],
+   [
+    "bay_ship_01",
+    "MaggotRegion",
+    "Surface Water Region",
+    279.23,
+    101.41
+   ],
+   [
+    "bay_ship_02",
+    "MaggotRegion",
+    "Surface Water Region",
+    186.78,
+    71.29
+   ],
+   [
+    "bay_ship_03",
+    "MaggotRegion",
+    "Surface Water Region",
+    128.84,
+    104.43
+   ],
+   [
+    "bay_ship_04",
+    "MaggotRegion",
+    "Surface Water Region",
+    279.23,
+    41.83
+   ],
+   [
+    "bay_ship_05",
+    "MaggotRegion",
+    "Surface Water Region",
+    279.23,
+    48.83
+   ],
+   [
+    "bay_ship_08",
+    "MaggotRegion",
+    "Surface Water Region",
+    101.64,
+    63.15
+   ],
+   [
+    "bay_treasure_island",
+    "MaggotRegion",
+    "Surface Water Region",
+    681.08,
+    53.24
    ],
    [
     "belltown_room_spare",
@@ -28605,6 +32328,13 @@
     "Surface Water Region",
     30.96,
     9.6
+   ],
+   [
+    "halfway_01",
+    "PlayMakerFSM",
+    "Nuu",
+    25.15,
+    20.85
    ],
    [
     "hang_01",
@@ -28994,9 +32724,9 @@
    [
     "under_07b",
     "MaggotRegion",
-    "Surface Water Region (2)",
+    "Surface Water Region (3)",
     86.68,
-    85.39
+    84.9
    ],
    [
     "weave_03",
@@ -30611,6 +34341,645 @@
     90.49
    ]
   ],
+  "NAME_PIRATE_BOSS": [
+   [
+    "bay_treasure_island",
+    "PlayMakerFSM",
+    "Award Boss Journal Entry",
+    291.73,
+    63.18
+   ]
+  ],
+  "NAME_PIRATE_BOSS_KELP": [
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hulk Kelp Variant",
+    177.81,
+    54.67
+   ]
+  ],
+  "NAME_PIRATE_CANNONBALL": [
+   [
+    "bay_armada",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    798.53,
+    28.15
+   ],
+   [
+    "bay_armada",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber (1)",
+    840.67,
+    29.02
+   ],
+   [
+    "bay_fort_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    7.83,
+    4.74
+   ],
+   [
+    "bay_fort_03",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    7.83,
+    4.74
+   ],
+   [
+    "bay_fort_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    29.05,
+    6.51
+   ],
+   [
+    "bay_fort_05",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    29.05,
+    6.51
+   ],
+   [
+    "bay_fort_10",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    70.12,
+    93.8
+   ],
+   [
+    "bay_fort_10",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    70.12,
+    93.8
+   ],
+   [
+    "bay_fort_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    44.65,
+    54.8
+   ],
+   [
+    "bay_fort_12",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    44.65,
+    54.8
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    716.47,
+    8.56
+   ],
+   [
+    "bay_island_test",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    691.73,
+    8.56
+   ],
+   [
+    "bay_ship_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    285.39,
+    77.44
+   ],
+   [
+    "bay_ship_06",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    285.39,
+    77.44
+   ],
+   [
+    "bay_ship_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Bomber",
+    105.87,
+    68.86
+   ],
+   [
+    "bay_ship_08",
+    "PlayMakerFSM",
+    "Bay Pirate Bomber",
+    95.95,
+    68.86
+   ]
+  ],
+  "NAME_PIRATE_CRAB": [
+   [
+    "bay_armada",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    789.93,
+    28.0
+   ],
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab Kelp Variant",
+    181.99,
+    51.75
+   ],
+   [
+    "bay_fort_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    16.73,
+    143.78
+   ],
+   [
+    "bay_fort_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab (1)",
+    111.19,
+    6.01
+   ],
+   [
+    "bay_fort_09",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    81.74,
+    6.02
+   ],
+   [
+    "bay_fort_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    102.38,
+    29.99
+   ],
+   [
+    "bay_fort_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    52.49,
+    52.08
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    694.25,
+    8.86
+   ],
+   [
+    "bay_ship_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab (2)",
+    92.87,
+    111.13
+   ],
+   [
+    "bay_ship_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    234.41,
+    42.0
+   ],
+   [
+    "bay_ship_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    291.69,
+    77.54
+   ],
+   [
+    "bay_ship_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Crab",
+    98.87,
+    68.97
+   ]
+  ],
+  "NAME_PIRATE_FLY": [
+   [
+    "bay_01_boss",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    112.63,
+    16.37
+   ],
+   [
+    "bay_armada",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon Spawn Fail",
+    142.85,
+    19.68
+   ],
+   [
+    "bay_cave_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon Kelp Variant",
+    49.79,
+    16.74
+   ],
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon Kelp Variant",
+    179.28,
+    60.9
+   ],
+   [
+    "bay_fort_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    30.24,
+    82.62
+   ],
+   [
+    "bay_fort_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    12.82,
+    56.99
+   ],
+   [
+    "bay_fort_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon Return",
+    37.4,
+    8.69
+   ],
+   [
+    "bay_fort_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    42.94,
+    6.95
+   ],
+   [
+    "bay_fort_07",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon (1)",
+    99.58,
+    54.75
+   ],
+   [
+    "bay_fort_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    67.84,
+    9.97
+   ],
+   [
+    "bay_fort_10",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    15.3,
+    126.49
+   ],
+   [
+    "bay_fort_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    41.2,
+    20.03
+   ],
+   [
+    "bay_fort_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon (1)",
+    48.77,
+    60.5
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    712.87,
+    15.56
+   ],
+   [
+    "bay_ship_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon - Shard Reactor",
+    199.61,
+    77.12
+   ],
+   [
+    "bay_ship_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    145.56,
+    113.04
+   ],
+   [
+    "bay_ship_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    232.84,
+    42.01
+   ],
+   [
+    "bay_ship_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    295.89,
+    77.95
+   ],
+   [
+    "bay_ship_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon",
+    115.02,
+    72.3
+   ],
+   [
+    "bay_treasure_island",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Cannon B",
+    293.0,
+    65.1
+   ]
+  ],
+  "NAME_PIRATE_HOOKFLY": [
+   [
+    "bay_01_boss",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    139.04,
+    16.1
+   ],
+   [
+    "bay_armada",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    159.14,
+    21.65
+   ],
+   [
+    "bay_cave_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Kelp Variant",
+    28.08,
+    16.75
+   ],
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Kelp Variant (1)",
+    179.6,
+    50.69
+   ],
+   [
+    "bay_fort_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    30.04,
+    140.82
+   ],
+   [
+    "bay_fort_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    6.67,
+    75.62
+   ],
+   [
+    "bay_fort_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant (1)",
+    14.34,
+    10.02
+   ],
+   [
+    "bay_fort_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    56.53,
+    6.35
+   ],
+   [
+    "bay_fort_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    331.09,
+    140.75
+   ],
+   [
+    "bay_fort_07",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    52.8,
+    40.92
+   ],
+   [
+    "bay_fort_10",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    54.06,
+    73.48
+   ],
+   [
+    "bay_fort_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant (1)",
+    35.63,
+    58.14
+   ],
+   [
+    "bay_fort_13",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    115.65,
+    25.65
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    696.35,
+    15.56
+   ],
+   [
+    "bay_ship_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    145.22,
+    110.25
+   ],
+   [
+    "bay_ship_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    308.61,
+    82.58
+   ],
+   [
+    "bay_ship_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hook Fly Variant",
+    114.71,
+    72.68
+   ]
+  ],
+  "NAME_PIRATE_HOOKSHOT": [
+   [
+    "bay_01_boss",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (1)",
+    122.62,
+    18.1
+   ],
+   [
+    "bay_armada",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (6)",
+    808.57,
+    36.0
+   ],
+   [
+    "bay_cave_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot Kelp Variant",
+    45.7,
+    16.8
+   ],
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot Kelp Variant",
+    167.35,
+    52.78
+   ],
+   [
+    "bay_fort_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (3)",
+    13.59,
+    137.59
+   ],
+   [
+    "bay_fort_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot Return",
+    23.34,
+    8.08
+   ],
+   [
+    "bay_fort_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (2)",
+    54.52,
+    7.05
+   ],
+   [
+    "bay_fort_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    335.0,
+    122.67
+   ],
+   [
+    "bay_fort_07",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (1)",
+    80.66,
+    13.76
+   ],
+   [
+    "bay_fort_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    67.8,
+    4.65
+   ],
+   [
+    "bay_fort_09",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    86.65,
+    5.6
+   ],
+   [
+    "bay_fort_10",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    39.55,
+    59.0
+   ],
+   [
+    "bay_fort_12",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    52.01,
+    53.2
+   ],
+   [
+    "bay_fort_13",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    56.58,
+    12.62
+   ],
+   [
+    "bay_ship_01",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    257.63,
+    110.61
+   ],
+   [
+    "bay_ship_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (1)",
+    191.53,
+    110.68
+   ],
+   [
+    "bay_ship_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (3)",
+    149.21,
+    110.55
+   ],
+   [
+    "bay_ship_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot (1)",
+    238.64,
+    41.63
+   ],
+   [
+    "bay_ship_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    296.9,
+    77.12
+   ],
+   [
+    "bay_ship_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hookshot",
+    112.0,
+    68.69
+   ]
+  ],
+  "NAME_PIRATE_HUGE": [
+   [
+    "bay_armada",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hulk",
+    438.25,
+    20.4
+   ],
+   [
+    "bay_fort_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Pirate Hulk",
+    64.33,
+    7.0
+   ]
+  ],
   "NAME_POKE_SWIMMER": [
    [
     "memory_coral_tower",
@@ -30662,6 +35031,143 @@
     "Pond Skater",
     47.19,
     57.0
+   ]
+  ],
+  "NAME_PRAWN": [
+   [
+    "bay_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn (1)",
+    22.01,
+    62.97
+   ],
+   [
+    "bay_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn",
+    4.86,
+    21.64
+   ],
+   [
+    "bay_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn (1)",
+    235.79,
+    6.54
+   ],
+   [
+    "bay_fort_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn (5)",
+    46.88,
+    21.19
+   ],
+   [
+    "bay_fort_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn (7)",
+    16.37,
+    4.08
+   ],
+   [
+    "bay_fort_07",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn",
+    45.91,
+    10.19
+   ],
+   [
+    "bay_island_clam",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn",
+    427.56,
+    7.33
+   ],
+   [
+    "bay_island_test",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn (1)",
+    292.13,
+    26.14
+   ],
+   [
+    "bay_island_twins",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn (1)",
+    311.62,
+    3.04
+   ],
+   [
+    "bay_mansion_interior",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn",
+    383.16,
+    8.08
+   ]
+  ],
+  "NAME_PRAWN_KELP": [
+   [
+    "bay_cave_01",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp",
+    134.92,
+    34.25
+   ],
+   [
+    "bay_cave_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp (1)",
+    43.0,
+    15.99
+   ],
+   [
+    "bay_cave_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp (1)",
+    108.61,
+    5.09
+   ],
+   [
+    "bay_cave_05",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp",
+    34.49,
+    52.23
+   ],
+   [
+    "bay_cave_06",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp (1)",
+    54.0,
+    49.06
+   ],
+   [
+    "bay_cave_07",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp",
+    53.0,
+    9.54
+   ],
+   [
+    "bay_cave_08",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp (1)",
+    113.56,
+    26.0
+   ],
+   [
+    "bay_cave_09",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp",
+    14.54,
+    61.05
+   ],
+   [
+    "bay_cave_11",
+    "EnemyDeathEffectsRegular",
+    "Bay Prawn Kelp (2)",
+    18.0,
+    34.22
    ]
   ],
   "NAME_RHINO": [
@@ -30943,6 +35449,64 @@
     17.57
    ]
   ],
+  "NAME_SALTSPORE": [
+   [
+    "bay_02",
+    "Saltspore",
+    "Bay_Saltspore0000 (2)",
+    67.51,
+    39.2
+   ],
+   [
+    "bay_03",
+    "Saltspore",
+    "Bay_Saltspore0000 (1)",
+    7.33,
+    39.44
+   ],
+   [
+    "bay_04",
+    "Saltspore",
+    "Bay_Saltspore0000 (2)",
+    282.99,
+    16.51
+   ],
+   [
+    "bay_fort_06",
+    "Saltspore",
+    "Bay_Saltspore0000",
+    322.68,
+    12.3
+   ],
+   [
+    "bay_fort_07",
+    "Saltspore",
+    "Bay_Saltspore0000 (2)",
+    113.42,
+    53.34
+   ],
+   [
+    "bay_island_test",
+    "Saltspore",
+    "Bay_Saltspore0000 (2)",
+    334.32,
+    10.56
+   ],
+   [
+    "bay_island_twins",
+    "Saltspore",
+    "Bay_Saltspore0000 (2)",
+    185.01,
+    33.91
+   ],
+   [
+    "bay_mansion_basement",
+    "Saltspore",
+    "Bay_Saltspore0000 (2)",
+    86.6,
+    26.41
+   ]
+  ],
   "NAME_SAND_CENTIPEDE": [
    [
     "coral_02",
@@ -31076,6 +35640,13 @@
     "Sand Centipede Attacker (20)",
     41.17,
     4.71
+   ],
+   [
+    "halfway_01",
+    "PlayMakerFSM",
+    "Nuu",
+    25.15,
+    20.85
    ]
   ],
   "NAME_SCHOLAR": [
@@ -32321,6 +36892,66 @@
     16.88
    ]
   ],
+  "NAME_SQUID": [
+   [
+    "bay_03",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid (1)",
+    21.06,
+    63.75
+   ],
+   [
+    "bay_04",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid",
+    193.99,
+    18.77
+   ],
+   [
+    "bay_fort_02",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid (2)",
+    42.95,
+    41.23
+   ],
+   [
+    "bay_fort_07",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid",
+    87.54,
+    4.73
+   ],
+   [
+    "bay_island_twins",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid (2)",
+    204.37,
+    27.79
+   ],
+   [
+    "bay_mansion",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid (1)",
+    444.95,
+    3.94
+   ],
+   [
+    "bay_raft",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid",
+    380.96,
+    6.05
+   ]
+  ],
+  "NAME_SQUID_BLUEBLOOD": [
+   [
+    "bay_island",
+    "EnemyDeathEffectsRegular",
+    "Bay Squid BlueBlood",
+    381.47,
+    31.3
+   ]
+  ],
   "NAME_STICK_INSECT": [
    [
     "shellwood_01b",
@@ -32567,6 +37198,20 @@
    ]
   ],
   "NAME_SWAMP_GOOMBA": [
+   [
+    "bay_04",
+    "EnemyDeathEffectsRegular",
+    "Swamp Goomba",
+    88.36,
+    8.52
+   ],
+   [
+    "bay_04",
+    "PlayMakerFSM",
+    "Swamp Goomba",
+    88.36,
+    8.52
+   ],
    [
     "shadow_02",
     "EnemyDeathEffectsRegular",
@@ -33471,6 +38116,38 @@
     11.54
    ]
   ],
+  "NAME_WOODTOCK_LARGE": [
+   [
+    "bay_island",
+    "EnemyDeathEffectsRegular",
+    "Woodtock Adult",
+    280.15,
+    21.66
+   ],
+   [
+    "bay_island_basement",
+    "EnemyDeathEffectsRegular",
+    "Woodtock Adult (1)",
+    303.92,
+    215.01
+   ]
+  ],
+  "NAME_WOODTOCK_SMALL": [
+   [
+    "bay_island",
+    "EnemyDeathEffectsRegular",
+    "Woodtock Child (3)",
+    394.74,
+    44.38
+   ],
+   [
+    "bay_island_basement",
+    "EnemyDeathEffectsRegular",
+    "Woodtock Child",
+    268.36,
+    186.36
+   ]
+  ],
   "NAME_WRAITH": [
    [
     "dust_maze_01",
@@ -33576,6 +38253,260 @@
     11.69,
     6.46,
     5.76
+   ]
+  },
+  "bay_01": {
+   "Death Respawn Marker Catching Game": [
+    154.98,
+    11.1,
+    8.01
+   ],
+   "RestBench": [
+    103.22,
+    9.8,
+    9.1
+   ],
+   "RestBench_Boat": [
+    161.76,
+    8.04,
+    7.3
+   ]
+  },
+  "bay_01_boss": {
+   "Death Respawn Marker": [
+    129.53,
+    13.83,
+    9.0
+   ]
+  },
+  "bay_02": {
+   "Death Respawn Marker": [
+    210.81,
+    170.14,
+    null
+   ]
+  },
+  "bay_armada": {
+   "Death Respawn Marker Sub": [
+    62.85,
+    9.77,
+    8.56
+   ]
+  },
+  "bay_cave_07": {
+   "RestBench": [
+    99.25,
+    40.39,
+    39.69
+   ]
+  },
+  "bay_cave_11": {
+   "RestBench": [
+    77.21,
+    12.67,
+    11.97
+   ]
+  },
+  "bay_cave_sub": {
+   "RestBench": [
+    52.51,
+    17.77,
+    17.07
+   ]
+  },
+  "bay_fort_01": {
+   "RestBench_Boat": [
+    333.53,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_fort_01b": {
+   "RestBench": [
+    27.69,
+    4.86,
+    4.16
+   ]
+  },
+  "bay_fort_08": {
+   "Death Respawn Marker": [
+    57.1,
+    4.24,
+    3.0
+   ]
+  },
+  "bay_fort_12": {
+   "RestBench (1)": [
+    41.03,
+    2.89,
+    2.17
+   ]
+  },
+  "bay_fort_14": {
+   "RestBench (1)": [
+    33.98,
+    4.99,
+    4.25
+   ]
+  },
+  "bay_house": {
+   "Death Respawn Marker": [
+    20.29,
+    8.2,
+    5.8
+   ],
+   "RestBench": [
+    20.22,
+    6.32,
+    5.6
+   ]
+  },
+  "bay_island": {
+   "RestBench_Boat": [
+    203.59,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_island_basement": {
+   "RestBench (1)": [
+    336.86,
+    126.74,
+    125.97
+   ]
+  },
+  "bay_island_basement_03": {
+   "Death Respawn Marker Escape": [
+    284.18,
+    11.43,
+    10.01
+   ],
+   "Death Respawn Marker Sub": [
+    71.4,
+    10.03,
+    8.47
+   ]
+  },
+  "bay_island_clam": {
+   "RestBench_Boat": [
+    290.26,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_island_pillars": {
+   "RestBench_Boat": [
+    87.76,
+    7.14,
+    6.4
+   ]
+  },
+  "bay_island_tavern": {
+   "RestBench_Boat": [
+    249.58,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_island_tavern_interior": {
+   "RestBench": [
+    31.09,
+    5.78,
+    5.08
+   ]
+  },
+  "bay_island_test": {
+   "RestBench_Boat": [
+    252.32,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_island_twins": {
+   "RestBench_Boat": [
+    144.57,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_mansion": {
+   "RestBench_Boat": [
+    306.85,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_mansion_interior_top": {
+   "RestBench": [
+    358.08,
+    67.14,
+    66.39
+   ]
+  },
+  "bay_open_sea": {
+   "RestBench_Boat": [
+    144.57,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_pirate_intro": {
+   "Death Respawn Marker": [
+    66.78,
+    8.69,
+    7.1
+   ]
+  },
+  "bay_raft": {
+   "RestBench_Boat": [
+    321.99,
+    6.54,
+    5.8
+   ]
+  },
+  "bay_ship_01": {
+   "Death Respawn Marker Entry": [
+    348.93,
+    124.77,
+    123.54
+   ],
+   "RestBench": [
+    366.85,
+    119.83,
+    119.13
+   ]
+  },
+  "bay_ship_08": {
+   "Death Respawn Marker Escape": [
+    20.0,
+    71.98,
+    70.98
+   ]
+  },
+  "bay_ship_09": {
+   "RestBench": [
+    14.73,
+    6.12,
+    5.41
+   ]
+  },
+  "bay_submersible": {
+   "RestBench": [
+    23.94,
+    7.55,
+    6.85
+   ]
+  },
+  "bay_treasure_island": {
+   "Death Respawn Marker": [
+    291.66,
+    57.03,
+    45.0
+   ],
+   "RestBench_Boat": [
+    161.76,
+    55.15,
+    54.41
    ]
   },
   "bellshrine": {
@@ -34816,6 +39747,282 @@
   "aspid_01": [
    80,
    273
+  ],
+  "bay_01": [
+   300,
+   105
+  ],
+  "bay_02": [
+   330,
+   185
+  ],
+  "bay_03": [
+   29,
+   96
+  ],
+  "bay_04": [
+   310,
+   25
+  ],
+  "bay_05": [
+   130,
+   148
+  ],
+  "bay_06": [
+   90,
+   90
+  ],
+  "bay_armada": [
+   1024,
+   150
+  ],
+  "bay_cave_01": [
+   150,
+   60
+  ],
+  "bay_cave_02": [
+   220,
+   44
+  ],
+  "bay_cave_03": [
+   185,
+   26
+  ],
+  "bay_cave_04": [
+   190,
+   40
+  ],
+  "bay_cave_05": [
+   194,
+   68
+  ],
+  "bay_cave_06": [
+   80,
+   156
+  ],
+  "bay_cave_07": [
+   126,
+   57
+  ],
+  "bay_cave_08": [
+   148,
+   38
+  ],
+  "bay_cave_09": [
+   34,
+   70
+  ],
+  "bay_cave_10": [
+   120,
+   120
+  ],
+  "bay_cave_11": [
+   190,
+   70
+  ],
+  "bay_cave_12": [
+   64,
+   145
+  ],
+  "bay_cave_sub": [
+   140,
+   45
+  ],
+  "bay_fort_01": [
+   400,
+   55
+  ],
+  "bay_fort_01b": [
+   68,
+   18
+  ],
+  "bay_fort_02": [
+   55,
+   148
+  ],
+  "bay_fort_03": [
+   29,
+   107
+  ],
+  "bay_fort_04": [
+   120,
+   22
+  ],
+  "bay_fort_05": [
+   140,
+   22
+  ],
+  "bay_fort_06": [
+   400,
+   180
+  ],
+  "bay_fort_07": [
+   600,
+   70
+  ],
+  "bay_fort_08": [
+   90,
+   55
+  ],
+  "bay_fort_08b": [
+   140,
+   70
+  ],
+  "bay_fort_09": [
+   115,
+   22
+  ],
+  "bay_fort_10": [
+   400,
+   180
+  ],
+  "bay_fort_11": [
+   132,
+   45
+  ],
+  "bay_fort_12": [
+   66,
+   105
+  ],
+  "bay_fort_13": [
+   135,
+   50
+  ],
+  "bay_fort_14": [
+   51,
+   19
+  ],
+  "bay_fort_15": [
+   62,
+   70
+  ],
+  "bay_fort_sub": [
+   40,
+   20
+  ],
+  "bay_house": [
+   42,
+   30
+  ],
+  "bay_island": [
+   630,
+   198
+  ],
+  "bay_island_basement": [
+   360,
+   264
+  ],
+  "bay_island_basement_03": [
+   300,
+   76
+  ],
+  "bay_island_clam": [
+   600,
+   250
+  ],
+  "bay_island_lab": [
+   50,
+   30
+  ],
+  "bay_island_pillars": [
+   400,
+   220
+  ],
+  "bay_island_tavern": [
+   600,
+   150
+  ],
+  "bay_island_tavern_interior": [
+   60,
+   45
+  ],
+  "bay_island_test": [
+   1024,
+   150
+  ],
+  "bay_island_twins": [
+   600,
+   140
+  ],
+  "bay_mansion": [
+   600,
+   150
+  ],
+  "bay_mansion_basement": [
+   120,
+   60
+  ],
+  "bay_mansion_interior": [
+   420,
+   63
+  ],
+  "bay_mansion_interior_top": [
+   420,
+   102
+  ],
+  "bay_open_sea": [
+   600,
+   140
+  ],
+  "bay_pirate_intro": [
+   150,
+   150
+  ],
+  "bay_raft": [
+   600,
+   140
+  ],
+  "bay_ship_01": [
+   380,
+   135
+  ],
+  "bay_ship_02": [
+   235,
+   135
+  ],
+  "bay_ship_03": [
+   177,
+   135
+  ],
+  "bay_ship_04": [
+   324,
+   135
+  ],
+  "bay_ship_05": [
+   400,
+   135
+  ],
+  "bay_ship_06": [
+   325,
+   135
+  ],
+  "bay_ship_07": [
+   195,
+   135
+  ],
+  "bay_ship_08": [
+   182,
+   110
+  ],
+  "bay_ship_09": [
+   35,
+   20
+  ],
+  "bay_ship_escape": [
+   1024,
+   150
+  ],
+  "bay_shop": [
+   40,
+   30
+  ],
+  "bay_submersible": [
+   55,
+   26
+  ],
+  "bay_treasure_island": [
+   600,
+   200
   ],
   "bellshrine": [
    43,

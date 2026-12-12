@@ -2,6 +2,7 @@
 | image = <gallery>
 Pimpillo.png|Inventory
 Pimpillo Poison.png|Pollip Pouch
+Pimpillo Pickup.png|Pickup
 </gallery>
 | type = Red
 | damage = 15/24/33/42/51
@@ -73,7 +74,7 @@ Crafted at a crafting bench in [[Greymoor]] above [[Yarnaby|Yarnaby's]] home at 
 |TWmeaning = Bomb Pouch
 |ZHname = 爆燃囊
 |ZHromanised = Bàorán náng
-|ZHmeaning = Deflagration Pouch<br><small>[[wikipedia:deflagration|Deflagration]] is the action of heating a substance until it burns away rapidly.</small>
+|ZHmeaning = Deflagration Pouch<br><small>[[wikipedia:deflagration|Deflagration]] describes sparks/flame expanding at subsonic speed, such as in pyrotechnics and flash fires.</small>
 |CODEname=PIMPILO
 }}
 {{Refs|hr=SS}}

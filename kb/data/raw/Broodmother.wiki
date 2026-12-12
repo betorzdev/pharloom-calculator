@@ -62,7 +62,7 @@ Broodmother hovers around the top half of the arena and uses the following attac
 * <b>Broodspawn</b>: Broodmother spawns 1–2 [[Freshfly|Freshflies]] in a row diagonally below her from the end of her abdomen. The death-explosion of these flies does not damage her. While there are 4 Freshflies in the arena, Broodmother will not spawn any more.
 * <b>Spit</b>: Broodmother spits 1–2 globs of muck in succession diagonally downwards towards [[Hornet (Silksong)|Hornet]]. The globs stick to the ground and can be attacked and destroyed. The muck deals no damage, but if Hornet gets caught, she is immobilised and must remove the muck by pressing ATTACK 4 times.
 * <b>Grabbing Leap</b>: Broodmother rears back before launching herself at Hornet, crossing roughly half the arena and landing on the ground. If Hornet is close to the ground where she lands, Broodmother can turn around and leap towards her again. This can be repeated up to 2 times.
-* <b>Buzz Away</b>: After an attack, Broodmother flies backwards a short distance away from Hornet if she is too close to her.
+* <b>Buzz Off</b>: After an attack, Broodmother flies backwards a short distance away from Hornet if she is too close to her.
 
 === Phase 2 ===
 After reaching 385 HP, Broomother roars and immediately performs the Wild Slam attack. For the duration of the fight, it is added to her arsenal:
@@ -112,7 +112,7 @@ Broodmother can be found in a cave in [[the Slab]] after accepting the <i>[[The 
 |Image3=Screenshot SS Broodmother 03.png!Broodspawn
 |Image4=Screenshot SS Broodmother 04.png!Spit
 |Image5=Screenshot SS Broodmother 05.png!Grabbing Leap
-|Image6=Screenshot SS Broodmother 06.png!Buzz Away
+|Image6=Screenshot SS Broodmother 06.png!Buzz Off
 |Image7=Screenshot SS Broodmother 07.png!Wild Slam
 |Image8=Screenshot SS Broodmother 08.png!Stagger
 |Image9=Screenshot SS Broodmother 09.png!Reacting to Needolin

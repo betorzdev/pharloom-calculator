@@ -90,7 +90,7 @@ Tall Pilgrim can be found standing in front of the Grand Gate in [[Blasted Steps
 * Tall Pilgrim shares the same voice with [[Loyal Mergwin]].
 {{Localisation
 |DEname = Großer Pilger
-|DEmeaning = Great Pilgrim
+|DEmeaning = Tall Pilgrim
 |ESname = Peregrino Alto
 |ESmeaning = Tall Pilgrim
 |FRname = Grand Pèlerin

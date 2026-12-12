@@ -191,7 +191,7 @@
         <p class="hm-sup">${esc(t('homeRest'))}</p><p class="hm-area"${NT}>${esc(t('homeKingdom'))}</p>
         ${rest('')}
         <div class="hm-figs">
-          ${fig(t('homeCompletion'), unknown)}
+          ${fig(t('completion'), unknown)}
           ${fig(t('homeJournal'), `${unknown}<span class="u">/${num(App.bookTotal(false))}</span>`, true)}
           ${fig(t('cat_masks'), unknown)}
           ${fig(t('rosaries'), unknown, true)}
@@ -243,14 +243,14 @@
     const steel = m.steel ? ` · <span${NT}>${esc(t(m.dead ? 'saveDefeated' : 'steelSoul'))}</span>` : '';
     const sub = [inside ? `<span${NT}>${esc(inside)}</span>` : '', steel.replace(/^ · /, ''), esc(t('impTime', { h: num(h), m: num(min) }))].filter(Boolean).join(' · ');
     const map = App.mapAreaHtml ? App.mapAreaHtml(g) : '';
-    const done = c.total >= 100;
+    const done = c.total >= c.max;
     return `<div class="hm-card hm-scene">${map}
         ${areaName ? `<p class="hm-sup">${esc(t(g.rested ? 'homeRest' : 'mapRespawn'))}</p><p class="hm-area"${NT}>${esc(areaName)}</p>` : ''}
         <p class="hm-sub">${sub}</p>
         ${worn(g, rest(g.bench, g.rested))}
         <a class="hm-pct" href="${App.here(App.hashFor('progress'))}" data-act="view" data-value="progress">
-          <span class="hm-fig-k">${esc(t('homeCompletion'))}</span><b>${num(c.total)}<span class="u">${esc(pctSpace().trim() || '%')}</span></b>
-          <span class="hm-pct-go">${esc(t(done ? 'homeAllParts' : 'homeGoProgress'))}</span></a>
+          <span class="hm-fig-k">${esc(t('completion'))}</span><b>${num(c.total)}<span class="u">${esc(pctSpace().trim() || '%')}</span></b>
+          <span class="hm-pct-go">${esc(t(done ? 'homeAllParts' : 'homeGoProgress', { max: num(c.max) + pctSpace() }))}</span></a>
         ${App.askHtml ? App.askHtml() : ''}
       </div>${sinceHtml()}`;
   }

@@ -30,7 +30,7 @@ The_Cradle_Map_Ruin_Clean.png|Unmarked
 
 == Description ==
 [[File:Screenshot SS Cradle 01.png|left|thumb|200px|Entrance to the Cradle]]
-The Cradle is an area located above the Citadel in which Grand Mother Silk resides, asleep. Below her, there is an area which contains several cages that were used to capture descendants of the Weavers, similar to how [[Hornet (Silksong)|Hornet]] was captured at the beginning of the game. The Cradle also features a small field of white flowers, where Lace guards the Citadel lift's rise to the top.
+The Cradle is an area located above the Citadel in which Grand Mother Silk resides, asleep. In the floor of the main chamber where she resides, husks heavily covered in silk can be found, presumably pilgrims. Below her, there is an area which contains several cages that were used to capture descendants of the Weavers, similar to how [[Hornet (Silksong)|Hornet]] was captured at the beginning of the game. The Cradle also features a small field of white flowers, where Lace guards the Citadel lift's rise to the top.
 
 When [[Act 3]] is initiated, Hornet awakens in the Cradle after it is destroyed by the Void, with only her [[Hunter Crest]], [[Silkspear]] ability, and no Tools to aid her escape. Rubble blocks many paths that were once open to her, and she returns to Pharloom through a newly-opened side path that circumvents the destroyed upper [[Cogwork Core]].
 
@@ -145,6 +145,10 @@ During [[Act 3]], the Terminus is cut off from the rest of the Cradle by debris.
 |Image17 = Silksong Early 002.png!<i>Silksong</i> reveal trailer
 }}
 
+==Trivia==
+* The memories within [[Silk Heart]]s are from the perspective of Grand Mother Silk, and as such, they seem to take place in the Cradle, as evidenced by the platforms present within and the music playing.
+* Similarly, Widow's memory also seems to play in the Cradle, as evidenced by the silk-covered husks and the Weaver harps.
+
 {{History
 |game = SS
 |1.0.29909 (Patch 5): Fixed Border Caves bounce-pods giving Silk & Health for certain Crests.
@@ -159,7 +163,7 @@ During [[Act 3]], the Terminus is cut off from the rest of the Cradle by debris.
 |ITname = La Culla
 |ITmeaning = The Cradle
 |JAname = 揺り籠
-|JAromanised = Yurigo
+|JAromanised = Yurikago
 |JAmeaning = Cradle
 |KOname = 요람
 |KOromanised = Yolam 
@@ -216,4 +220,5 @@ During [[Act 3]], the Terminus is cut off from the rest of the Cradle by debris.
 {{SS Nav Areas}}
 {{DEFAULTSORT:Cradle}}
 
+[[fr:Le Berceau]]
 [[zh:摇篮圣所]]

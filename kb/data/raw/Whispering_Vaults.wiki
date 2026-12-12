@@ -20,15 +20,15 @@ Whispering Vaults Map Clean.png|Unmarked
 [https://www.youtube.com/watch?v=04rQ_V7y02o Atmos Dust]<br>
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]
 | main = [https://www.youtube.com/watch?v=ZVIvNpzTH58 Whispering Vaults]
-| action = [https://youtu.be/Ml0UVesTc5M?si=MXXdSGH0rSw1M45d The Choir]<br>
-[https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]
+| action = [https://youtu.be/Ml0UVesTc5M The Choir]<br>
+[https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]
 }}
 {{Quote
 |Within our vast store, always more there is to know, the old methods of prayer, to this land, to its rulers, and to the strength at its heart.
 |[[Vaultkeeper Cardinius]]
 |Hr=SS
 }}
-The <b>Whispering Vaults</b>, shortened to <b>Vaults</b>, is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. {{MissingInfo}}
+<b>Whispering Vaults</b>, shortened to <b>Vaults</b>, is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. Found within the eastern section of the city, the vaults were the storage for the Citadel's history and secrets, once tended by the high-caste [[Keepers]].
 
 == Description ==
 The Whispering Vaults serves as a library of sorts for the Citadel. [[Psalm Cylinder]]s can be found and played in the Whispering Vaults. To play one, speak to [[Vaultkeeper Cardinius]]. Giving them the [[Sacred Cylinder]] unlocks the [[Vaultkeeper's Melody]].
@@ -161,7 +161,7 @@ A large poster of Trobbio and a sign can be found in the entranceway to the Stag
 }}
 {{Localisation
 |DEname = Raunendes Archiv
-|DEmeaning = Whispering Archive
+|DEmeaning = Murmuring Archive
 |ESname = Bóvedas Susurrantes
 |ESmeaning = Whispering Vaults
 |FRname = Voûtes des Murmures
@@ -227,4 +227,5 @@ A large poster of Trobbio and a sign can be found in the entranceway to the Stag
 {{SS Nav Areas}}
 [[Category:The Citadel]]
 
+[[fr:Voûtes des Murmures]]
 [[zh:低语书库]]

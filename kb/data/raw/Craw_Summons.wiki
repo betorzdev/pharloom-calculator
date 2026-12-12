@@ -33,7 +33,7 @@ To receive the Craw Summons, [[Hornet (Silksong)|Hornet]] must have reached [[Ac
 
 Once these things are done, there is a 20% chance Hornet receives the Summons every time she rests at certain Benches in [[Bellhart]], [[Bilewater]], [[Far Fields]], [[Shellwood]], [[Sinner's Road]], and [[Wisp Thicket]]. If the Summons does not appear, she must leave the room (or the [[Save Data (Silksong)|save profile]] must be reloaded) before the chance can be rolled again.
 
-Once [[Silk Soar]] is obtained, the chance is raised to 25%, and each [[Old Hearts|Old Heart]] that is taken increases the chance by another 5%. The [[Everbloom]] also adds 5%, totalling to a maximum 50% chance to receive the Summons when resting at an applicable Bench once all of these [[Objectives|objective]] items are obtained.<ref group=Source>FSM <code>craw_summons_spawn_check</code> in <code>fsmtemplates_assets_shared.bundle</code>, FSM <code>craw_court_summons_pin</code> only exists in certain scenes with benches.</ref>
+Once [[Silk Soar]] is obtained, the chance is raised to 25%, and each [[Old Hearts|Old Heart]] that is taken increases the chance by another 5% - Completing [[Red Memory]] automatically adds all 4 Old Hearts. The [[Everbloom]] also adds 5%, totalling to a maximum 50% chance to receive the Summons when resting at an applicable Bench once all of these [[Objectives|objective]] items are obtained.<ref group=Source>FSM <code>craw_summons_spawn_check</code> in <code>fsmtemplates_assets_shared.bundle</code>, FSM <code>craw_court_summons_pin</code> only exists in certain scenes with benches.</ref>
 
 The following [[Bench (Silksong)|benches]] can receive the Craw Summons. [[Greymoor]] does not have a bench that can receive the Summons.
 

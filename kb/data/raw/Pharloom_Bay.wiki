@@ -1,0 +1,115 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Area
+|dlc = sea of sorrow
+|image1 = File:Screenshot SS Pharloom Bay 01.png
+|connection = [[Bilewater]]<ref group="Note">Connects via an entrance opened from inside the Pharloom Bay.</ref><br/>[[Putrified Ducts]]
+|ambience = TBD
+|main = [https://www.youtube.com/watch?v=PFewYOR9uEs&list=PLVVeX6S7rmyk&index=8 Pharloom Bay] <!-- Change this later! -->
+}}
+
+<b>Pharloom Bay</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>.<ref name="release">[https://www.youtube.com/watch?v=7hj4g173FhM Hollow Knight: Silksong - Sea of Sorrow - Launch Trailer] on YouTube</ref>
+
+== Description ==
+Pharloom Bay is a new area introduced in the DLC [[Sea of Sorrow]], released on 11th of December 2026. It features a [[Wishwall]]. It is an aquatic-themed area that acts as a small village which consists of shells, barnacle vines and sea water. The sea water there seems to cover [[Hornet (Silksong)|Hornet]] in sea salt and damage her if exposed to it for long enough, it's similar to the waters in [[Mount Fay]]. There are a few NPCs and enemies, while the special NPC [[Boatbug]] serves as Hornet's first way of transport across the islands of the Undersea.
+
+{{TabbedPOI
+|Header = true
+|NPC1 = Brack
+|NPC2=Squill|NPC3=Boatbug}}
+
+== Sub-area: Chapel of the Seafarer ==
+{{SS Infobox Area
+|image1 = 
+|ambience = 
+|main = 
+|action = 
+}}
+
+<b>Chapel of the Seafarer</b> is a sub-area located near the top of Pharloom Bay, and is home to the [[Seafarer Crest]].{{MissingInfo}}
+
+== Creation and development ==
+{{Disclaimer|Information regarding early versions of Pharloom Bay may be outdated for <i>Sea of Sorrow</i>}}
+[[File:Pharloom Bay April 2021.jpg|thumb|April 2021 Pharloom Bay map]]
+
+A bay area was first shown in the <i>Silksong</i> reveal trailer, which cannot be found currently in-game.<ref name="revealtrailer">[https://www.youtube.com/watch?v=pFAknD_9U7c Hollow Knight: Silksong Reveal Trailer] on YouTube</ref> The area, according to unused text, would have been named Pharloom Bay,<ref name="textdump">[https://docs.google.com/document/d/1Ee0O2Dm3zl9gK-s-TRfu3brCSMPlOYdBZIqBpA76Iys/ Hollow Knight: Silksong full text] on Google Docs</ref> a have had clear water and a village with the [[Bay Hermit Crab]]. A room seen in the reveal trailer appears in the <i>Sea of Sorrow</i> release trailer.<ref name="release" /> The [[Cragglite]] enemies seen in the area during the reveal trailer have been relocated to [[Wormways]].
+
+Pharloom Bay was cut sometime around April 2022, and until September 2021, was intially planned to be connected to [[Greymoor]], being located where [[Verdania]] currently is.<ref name="ACMI">[https://www.reddit.com/r/Silksong/comments/1njunsj/silksong_map_through_the_years_acmi_gameworlds/ Silksong Map through the years <nowiki>|</nowiki> ACMI Gameworlds] on Reddit</ref><ref name="earlymaps">[[Cut Content (Silksong)#Gallery|Early maps]]</ref> Following this, leftover code instead places the area east from [[Bilewater]], implying that Pharloom Bay may have been planned to be moved before finally being cut. This lines up with 2 unfinished room sketches in Bilewater added in the February 2023 map, which persisted to the August 2025 map.<ref name="earlymaps" />
+
+Beyond the corpse found in the Memorium, Pharloom Bay still has a few references remaining in-game. [[Alchemist Zylotol]] states that [[Plasmium]] was discovered by his master <i>"at the farthest edge of Pharloom, hidden deep in salt-stricken waters"</i>; these salt-stricken waters at the edge of Pharloom are never explored during gameplay. Zylotol also has further [[Cut Content (Silksong)/Text#Alchemist Zylotol|cut dialogue]] which mentions Bilewater as the "swamps beside the sea" during a quest conversation. Corroborating Zylotol's statements is a [[Lore Tablets (Silksong)|Lore Tablet]] found in [[Weavenest Murglin]], which reads <i>"Sister, spider, sat between salt and stone"</i> with "salt" being a reference to salt water. 
+
+Weavenest Murglin is notably significant, as the room which contains the Lore Tablet also includes kelp and vines beneath a torrent of flowing clean water. These kelp and vine sprites are seen in Pharloom Bay's reveal trailer town and are exclusive to this room. This suggests that Pharloom Bay still "exists" in the world, but is currently inaccessible.
+
+<h4><center>Pre-release screenshots</center></h4>
+{{Gallery
+| Image1 = Silksong Early 024.png!<i>Silksong</i> reveal trailer
+| Image2 = Silksong Early 014.png!"Spiral Shell Village"
+| Image3 = Bay Reveal Trailer Kelp.png!Kelp in the reveal trailer
+| Image4 = Sea of Sorrow Early 01.png !The poles in the {{SS CP Icon Mini|Sea of Sorrow}} <i>Sea of Sorrow</i> teaser trailer
+}}
+
+<h4><center>Development materials</center></h4>
+{{Gallery|
+| Image1 = Early Bay Map.webp!High-exposure capture of the map in September 2021
+| Image2 = ACMI Cut Bilewater Rooms.png!Unfinished room sketches in current Bilewater
+| Image3 = Ari SS Sketch 34.png!Sketches from Ari's notebook
+}}
+
+<h4><center>In-game assets</center></h4>
+{{Gallery
+| Image1 = Pharloom Bay Zoomed Out.png!Zoomed-out Pharloom Bay map
+| Image2 = Pharloom Bay Area Art.png!Save profile art
+| Image4 = Weavenest Murglin Kelp.png!<code>barnacle_<br>details_<br>0001_kelp</code>
+| Image5 = Weavenest Murglin Vine.png!<code>barnacle_<br>town_<br>extended</code>
+| Image6 = Weavenest Murglin Vines Large.png!<code>barnacle_vines_<br>large_0001_1</code>
+| Image7 = Weavenest Murglin Bay.png! Kelp and vines in Weavenest Murglin
+}}
+
+==== Pharloom Bay Rooms, Lab, & Submersible ====
+On the April 2021 map, around the time when Pharloom Bay was removed, 4 isolated rooms were added at the bottom of the map, the leftmost of which featured the distinctive large Pharloom Bay barnacles. Coinciding with this, an unknown structure also appeared on the map which is only provided a name within [[Cut Content (Silksong)#Ari Gibson's Sketchbook|Ari Gibson's sketchbook]] as a "LAB" and noted as having "Blue Petals". All these rooms remained into the August 2025 map<ref name="earlymaps" /> but are never found in-game.
+
+While all these areas appear to be unrelated, when examining closer, what looks to be some sort of Submersible appears within each room, seemingly starting at Pharloom Bay, before travelling from scene to scene and finally docking at the Lab structure. Supporting this, the Submersible only appeared in the Pharloom Bay itself at the same time as the other rooms. A cutscene featuring the Submersible can be found in the Nintendo Switch and PS4 versions of the files as a travel scene labelled <code>Submersible Travel</code>.
+
+What appear to be the Lab and a redesigned Submersible are seen in the {{SS CP Icon Mini|Sea of Sorrow}} <i>[[Sea of Sorrow]]</i> teaser and launch trailers.<ref name="sosteaser">[https://www.youtube.com/watch?v=qDFEeeLy6ws Hollow Knight: Silksong - Sea of Sorrow Teaser] on YouTube</ref><ref name="release" /> An updated version of the Submersible cutscene can also be seen in the <i>Sea of Sorrow</i> launch trailer.<ref name="release" />
+{{Gallery
+| Image1 = 2021 Bay Rooms 1.png!Bay room additions
+| Image2 = Unknown Tower.webp!"Lab" structure
+| Image3 = Lab Ari Sketchbook.png!Ari's sketchbook mentioning the Lab
+| Image4 = Submersible Travel.png!The Submersible in the cutscene
+| Image5 = 2021 Pharloom Bay Vessel.png!Location of the Submersible  in Pharloom Bay
+| Image6 = 2021 Bay Rooms Vessel.png!Location of the Submersible  in each room
+}}
+{{Gallery|
+| Image1 = HK Wiki Bg-Sea of Sorrow.webp!The Lab in the {{SS CP Icon Mini|Sea of Sorrow}} <i>Sea of Sorrow</i> teaser trailer
+| Image2 = SoSpromo1.jpg!The Submersible in the {{SS CP Icon Mini|Sea of Sorrow}} <i>Sea of Sorrow</i> teaser trailer
+}}
+{{#ev:youtube|https://youtu.be/XRdG2uJL7DU|250|center|Submersible Travel cutscene}}
+
+=== Ocean Outpost ===
+The sketch of an unfinished room or structure also appeared alongside the other Pharloom Bay rooms in April 2021. This map sketch remained unfinished even up until the August 2025 map. In [[Cut Content (Silksong)#Ari Gibson's Sketchbook|Ari Gibson's sketchbook]], this structure is provided the name "Ocean Outpost" which may imply some relation to Pharloom Bay which is described as a sea.
+
+{{Gallery
+| Image1 = Ocean Outpost Map.png! April 2021 map sketch
+| Image2 = Ocean Outpost Sketch.png! Ari's sketchbook mentioning the Ocean Outpost
+}}
+
+=== Heretic Temple ===
+On older maps of Pharloom Bay, starting from February 2019, extra rooms were sketched out for the area to the north of the main room. At the north-most point of these rooms, in a developer note, is written "Base structure of Heretic Temple". None of these sketches were ever completed and they were removed in the April 2021 map leaving the original identity or purpose of this "Heretic Temple" completely unknown.<ref name="earlymaps" />
+
+{{Gallery
+| Image1 = Pharloom Bay Heretic Temple.png! February 2019 map
+| Image2 = Pharloom Bay Heretic Temple Text.png! Zoomed-in text
+}}
+
+== Gallery ==
+{{Gallery
+| Image1 = Screenshot SS Pharloom Bay 02.png!What appears to be Pharloom Bay under attack in the <i>Sea of Sorrow</i> launch trailer
+}}
+
+{{hr|ss}}
+== Notes ==
+<references group="Note"/>
+
+{{Refs|hr=false|columns=2}}
+{{SS Nav Areas}}
+[[Category:Sea of Sorrow]]

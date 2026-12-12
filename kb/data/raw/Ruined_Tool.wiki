@@ -54,7 +54,6 @@ The Ruined Tool can be found in [[Weavenest Murglin]], behind a [[Needolin]] doo
 }}
 
 == Gallery ==
-{{MissingImage}}
 
 {{Gallery
 |Image1 = Screenshot SS Silkshot 01.png!Rune on desk in Mount Fay
@@ -62,7 +61,7 @@ The Ruined Tool can be found in [[Weavenest Murglin]], behind a [[Needolin]] doo
 
 {{Localisation
 |DEname = Ramponiertes Werkzeug
-|DEmeaning = Destroyed Tool
+|DEmeaning = Damaged Tool
 |ESname = Herramienta estropeada
 |ESmeaning = Broken Tool
 |FRname = Outil endommagé

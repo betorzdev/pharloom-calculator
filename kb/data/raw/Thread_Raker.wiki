@@ -76,7 +76,7 @@ In [[Act 3]], two more non-respawning Thread Rakers can be found there.
 }}
 {{Localisation
 |DEname = Fadenharker
-|DEmeaning = Thread Rake
+|DEmeaning = Thread Raker
 |ESname = Hilador
 |ESmeaning = Spinner
 |FRname = Démêleur de soie

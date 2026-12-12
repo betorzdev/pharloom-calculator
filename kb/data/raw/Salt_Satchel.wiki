@@ -1,0 +1,27 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Tool
+| type = Blue
+| effect = Increases the effectiveness of [[Needle Strike]].
+| location = [[Pharloom Bay]]
+| description = Thick sack filled with Undersea salt, corrosive to the shells of bugs.<hr/>
+Enhances the strength of charged Needle Strikes.
+}}
+
+<b>Salt Satchel</b> is a {{CrestSlot|Blue|1}} in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>.
+
+== Usefulness ==
+{{MissingInfo}}
+== How to Acquire ==
+<b>Salt Satchel</b> is the reward for completing the [[Retrieve Squib Jigs]] [[Wish]].
+
+{{Clear}}
+
+== Gallery ==
+{{Gallery
+}}
+
+{{Refs|hr=SS}}
+
+{{SS Nav Tools}}
+[[Category:Sea of Sorrow]]

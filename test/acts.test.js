@@ -14,10 +14,15 @@ const snare = Q.GROUPS['Soul Snare'];
 const REQUIRED = snare.quests.filter((q) => q.required).map((q) => q.quest);
 const step = (road, id) => road.steps.find((s) => s.id === id);
 
-test("the rule for Act 3 is the game's: 10 required wishes, 17 of 25 points, four checks", () => {
+test("the rule for Act 3 is the game's: 10 required wishes, 17 of 25 points (33.5 with Sea of Sorrow's), four checks", () => {
   assert.equal(REQUIRED.length, 10);
-  assert.equal(snare.quests.reduce((a, q) => a + q.value, 0), 25);
-  assert.equal(snare.quests.filter((q) => q.value === 0.5).length, 6);
+  // Since 1.1.33339 nine of Sea of Sorrow's wishes count too (8.5 points): 17 of 33.5.
+  const sea = (q) => !!(Q.CHAIN[q.quest] || {}).expansion;
+  assert.equal(snare.quests.filter((q) => !sea(q)).reduce((a, q) => a + q.value, 0), 25);
+  assert.equal(snare.quests.filter((q) => !sea(q) && q.value === 0.5).length, 6);
+  assert.equal(snare.quests.filter(sea).length, 9);
+  assert.equal(snare.quests.filter(sea).reduce((a, q) => a + q.value, 0), 8.5);
+  assert.ok(snare.quests.filter(sea).every((q) => !q.required));
   assert.equal(snare.target, 17);
   assert.equal(snare.tests.length, 1);
   assert.deepEqual(snare.tests[0].map((t) => [t.field, t.op, t.value]), [
@@ -35,7 +40,8 @@ test('every field a rule tests is one the site reads, and every wish in a rule j
     for (const t of g.tests.flat()) assert.ok(A.FIELDS[t.field], t.field);
     for (const q of g.quests) {
       assert.ok(Q.CHAIN[q.quest] && Q.CHAIN[q.quest].name, q.quest);
-      assert.ok(A.missing(q.quest, new Set()).wish >= 0, q.quest);
+      // Sea of Sorrow's join the pane with the site's Bay (design/00-study.md §9); their points count already.
+      if (!Q.CHAIN[q.quest].expansion) assert.ok(A.missing(q.quest, new Set()).wish >= 0, q.quest);
     }
   }
   for (const b of Q.BELLSHRINES) assert.ok(CO.AREAS[b.field.replace(/^bellShrine/, '').toUpperCase()], b.field);
@@ -92,7 +98,8 @@ test("a real Act 2 save with all but Pavo's talk: the key is the one check left,
   assert.deepEqual(road.steps.map((s) => s.id), ['unlock', 'offer', 'pieces', 'ready', 'silk']);
   const u = step(road, 'unlock');
   assert.deepEqual([u.ok, u.done, u.total], [false, 14, 15]);
-  assert.deepEqual([u.required.done, u.required.total, u.points.got, u.points.need, u.points.max], [10, 10, 21, 17, 25]);
+  // The max is the game's: 25 points of the base game's wishes and 8.5 of Sea of Sorrow's (1.1.33339).
+  assert.deepEqual([u.required.done, u.required.total, u.points.got, u.points.need, u.points.max], [10, 10, 21, 17, 33.5]);
   assert.deepEqual(u.tests.map((t) => [t.id, t.ok]), [['caravan', true], ['doubleJump', true], ['laceTower', true], ['bellhomeKey', false]]);
   const key = u.tests[3].key;
   assert.deepEqual([key.glory, key.got, key.need, key.ready], [true, 4, 2, true]);
@@ -179,7 +186,9 @@ test('each quest of the rule carries the line the game writes under its title (w
   // The one with none of its own: Berry Picking takes its first stage's. Bugs of Pharloom's asset
   // leaves it out, and its title's own line is in the text (QUEST_JOURNAL_LOC: Nuu, who offers it).
   const without = Q.GROUPS['Soul Snare'].quests.filter((q) => !Q.CHAIN[q.quest].loc).map((q) => q.quest);
-  assert.deepEqual(without, ['Mossberry Collection 1']);
+  // Sea of Sorrow's Reeler's Rite (QUEST_ROD_) and Bugs Adrift (QUEST_OBTAIN_LIGHTNING_SHIELD_) have
+  // no line in the game's text either (1.1.33339).
+  assert.deepEqual(without, ['Mossberry Collection 1', 'Bay Linecaster', 'Obtain Lightning Shield']);
   assert.deepEqual(Q.CHAIN.Journal.loc, { es: 'Nuu en Hogar a medio camino', en: 'Nuu at the Halfway Home', key: 'QUEST_JOURNAL_LOC' });
   assert.deepEqual(Q.FROM.Journal, { npc: ['Halfway_01'] });
   assert.equal(Q.CHAIN['Mossberry Collection Pre'].loc.key, 'QUEST_MOSSBERRY1_PRE_LOC');
@@ -253,8 +262,8 @@ test('where each wish is taken: the game\'s Wishwalls and the NPCs who offer the
     assert.ok(Q.CHAIN[q] && !Q.CHAIN[q].main, `${q}: not a wish`);
     for (const s of [f.board, ...(f.npc || [])].filter(Boolean)) assert.ok(R.graphScene(s), `${q}: ${s} isn't in js/graph.js`);
   }
-  // The three Wishwalls: Bellhart's, Bone Bottom's, Songclave's.
-  assert.deepEqual([...new Set(Object.values(Q.FROM).map((f) => f.board).filter(Boolean))].sort(), ['Belltown', 'Bonetown', 'Song_Enclave']);
+  // The four Wishwalls: Bellhart's, Bone Bottom's, Songclave's and, since Sea of Sorrow, the Bay's.
+  assert.deepEqual([...new Set(Object.values(Q.FROM).map((f) => f.board).filter(Boolean))].sort(), ['Bay_01', 'Belltown', 'Bonetown', 'Song_Enclave']);
   // Every wish that isn't a main objective is taken somewhere, itself or the wish before it.
   const wishes = CO.WISHES.filter((w) => w[0] !== 'main-objectives').flatMap(quests);
   for (const q of wishes) assert.ok(chain(q).some((x) => Q.FROM[x]), `${q}: taken nowhere`);

@@ -1,9 +1,4 @@
-{{Navbar
-|page1 = Void Tendrils (Hollow Knight)
-|title1 = Hollow Knight
-|page2 = Void Tendrils (Silksong)
-|title2 = Silksong
-}}
+{{Nav Games Header}}
 
 {{SS Infobox Enemy
 | title1 = Void Tendrils
@@ -15,6 +10,7 @@ Last Dive Void Tendril Large.png|Dive Tendril L
 | drops = —
 | health = —
 | numbers_required = Entry
+| order = Void Tendrils (Silksong)
 }}
 
 {{Quote
@@ -26,7 +22,7 @@ The void that will claim all things... In the barbed forms it chooses its nature
 <b>Void Tendrils</b> are [[Void Tendrils (Hollow Knight)|returning]] [[Enemies (Silksong)|enemies]]  in <i>[[Hollow Knight: Silksong]]</i>. They are fragments of [[Void]] that violently lash out as sharpened tentacles once approached.<ref name=tendrilssilksong>[[Void Tendrils (Silksong)|Void Tendrils]] Hunter's Journal entry: <i>"Lashing fragments of pure darkness, shaped into sharpened tentacles."</i></ref>
 
 == Background ==
-Void Tendrils are the chosen form liquid Void assumes, and as such are described as Void given form.<ref name=tendrilssilksong/><ref>Void Tendrils Hunter's Journal entry: <i>"The void that will claim all things... In the barbed forms it chooses its nature can be seen clear."</i></ref><ref name=runescroll>Void Tendrils inspect text: <i>"A rune-scroll depicting void given form."</i></ref> If they sense [[Soul]] nearby, usually inside living creatures, Void Tendrils thrash wildly in an attempt to catch it.<ref>Hornet dialogue with [[Shakra]]: <i>"I know it well, that force, its nature. If it senses soul, it will drive voracious towards it."</i></ref><ref name=blackthreads>Hornet dialogue with the Snail Shamans: <i>"Surely you've seen them, the black threads that wrack your lands? The dark leeches up, possessed upon the fallen monarch's Silk."</i>, <br><i>"She will have retreated within her protective form, that cocoon of thread. Even as the dark eats its outer, she will spin its Silk anew."</i></ref><ref name=wanderersjournal>[[Hollow Knight: Wanderer's Journal|Wanderer's Journal]], p. 158.</ref> In some cases they go so far as to alter the surrounding terrain to bring the source of Soul within their reach. Void Tendrils are found wherever liquid Void forms into pools, and in massive quantities inside the Void sea in the [[the Abyss (Silksong)|Abyss]] that exists at the base of the world.<ref name=wanderersjournal/><ref>[[Hornet (Silksong)|Hornet]] dialogue with the [[Snail Shamans (Silksong)|Snail Shamans]]: <i>"I must descend to the void below, and see clear that truth for myself. (...) For those depths, I am more prepared than most. I will reach the base of this land, and know the truth of the new disaster we, together have wrought."</i></ref><ref>Hornet dialogue with [[Lace]]: <i>"And the void below all things, that darkness I will fear no longer..."</i></ref>
+Void Tendrils are the chosen form liquid Void assumes, and as such are described as Void given form.<ref name=tendrilssilksong/><ref>Void Tendrils Hunter's Journal entry: <i>"The void that will claim all things... In the barbed forms it chooses its nature can be seen clear."</i></ref><ref name=runescroll>Void Tendrils inspect text: <i>"A rune-scroll depicting void given form."</i></ref> If they sense [[Soul]] nearby, usually inside living creatures, Void Tendrils thrash wildly in an attempt to catch it.<ref>Hornet dialogue with [[Shakra]]: <i>"I know it well, that force, its nature. If it senses soul, it will drive voracious towards it."</i></ref><ref name=blackthreads>Hornet dialogue with the Snail Shamans: <i>"Surely you've seen them, the black threads that wrack your lands? The dark leeches up, possessed upon the fallen monarch's Silk."</i>, <br><i>"She will have retreated within her protective form, that cocoon of thread. Even as the dark eats its outer, she will spin its Silk anew."</i></ref><ref name=wanderersjournal>[[Hollow Knight: Wanderer's Journal|Wanderer's Journal]], p. 158.</ref> In some cases they go so far as to alter the surrounding terrain to bring the source of Soul within their reach. Void Tendrils are found wherever liquid Void forms into pools, and in massive quantities inside the Void sea in the [[the Abyss (Silksong)|Abyss]] that exists at the base of the world.<ref name=wanderersjournal/><ref>[[Hornet (Silksong)|Hornet]] dialogue with the [[Snail Shamans (Silksong)|Snail Shamans]]: <i>"I must descend to the void below, and see clear that truth for myself. (...) For those depths, I am more prepared than most. I will reach the base of this land, and know the truth of the new disaster we together have wrought."</i></ref><ref>Hornet dialogue with [[Lace]]: <i>"And the void below all things, that darkness I will fear no longer..."</i></ref>
 
 At some point in [[Pharloom]]'s history, [[Weavers]] were studying the Void in [[Weavenest Absolom]], leaving behind a [[Lore Tablets (Silksong)|Silk rune-scroll]] depicting and containing their research on Void Tendrils.<ref name=runescroll/>
 

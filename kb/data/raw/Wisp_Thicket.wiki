@@ -85,7 +85,7 @@ Wisp Thicket rooms were first created around April 2021. It was initially a slig
 
 {{Localisation
 |DEname = Irrwisch-Dickicht
-|DEmeaning = Will o' the Wisp Thicket
+|DEmeaning = Will o' the Wisp Thicket<br><small><i>Irrwisch</i> is the German name of the [[Wisp]]s</small>
 |ESname = Espesura Fatua
 |ESmeaning = Wisp Thicket<br><small>The word <i>fatua</i> and its masculine counterpart <i>fatuo</i> is rarely used in modern Spanish outside of the phrase <i>fuego fatuo</i> (will o' the wisp; lit. foolish fire).</small>
 |FRname = Bosquet de Feu Follet

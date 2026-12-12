@@ -31,7 +31,7 @@ After accepting the <i>[[Silk and Soul]]</i> Wish, [[Hornet (Silksong)|Hornet]] 
 }}
 {{Localisation
 |DEname = Jungfernseele
-|DEmeaning = Maid Soul
+|DEmeaning = Maiden Soul
 |ESname = Alma de la Doncella
 |ESmeaning = Maiden's Soul
 |FRname = L'âme de la jeune fille

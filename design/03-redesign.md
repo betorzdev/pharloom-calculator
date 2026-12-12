@@ -55,6 +55,7 @@ the work up reads it first, then the step it's on.
 | 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html` (kept out of the repo) |
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
+| 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2871,3 +2872,31 @@ scan again. Footworn hears `phone-open`, `phone-copy`, `phone-arrive` (`result`,
 it's ever ported). `js/handoff.js`, `js/app-handoff.js`, `js/vendor/qrcodegen.js`; docs/guide.md,
 Profiles. To try by hand: the iOS and Android cameras reading the code off a monitor.
 
+## Step 1g · Sea of Sorrow's completion past 100%
+
+### What there was (12 December 2026)
+
+Sea of Sorrow (1.1.33339, out 11 December) took the game's completion past 100: the game's own
+`PlayerData.CountGameCompletion`, read in its code, adds one per new Tool (five), one for the
+Seafarer Crest and one for evolving it (`upgradedSeafarerCrest`), 107 in all. Albert's save showed
+106% in the game and 100% on the site, with Progress's line «your file is from a version that counts
+differently». Every screen said «100%» as the whole: Your game's «Your 100%», Progress's card «For
+100%», the ring full at 100, the split bar of a hundred with its notch at the Tools' half.
+
+### The options (drawn in `126-completion-above-100-variants.html`, over the real Progress of Albert's 106% save)
+
+1. Where the seven points go. **A** in their categories, as the game counts them and as the Hollow
+   Knight site puts Grimm's and Godmaster's in its 112 (Tools 56, Crests 8 with the evolution);
+   B a row of its own, «Sea of Sorrow» 7, with its stretch on the bar after a notch at 100.
+2. The figure past 100. **A** one scale to 107: the ring fills to 107 («of 107%»), the card says «For
+   107%», Your game «Completion» and «What's missing for 107%»; B the ring full at 100 and an outer
+   arc for the seven, «Your 100%» kept.
+
+### Decision (12 December 2026)
+
+Albert chose **1A** and **2A**. Built: js/completion.js counts to 107 (`MAX`), its maxima from the
+data (Tools from js/collectibles.js COUNTED, 56; the Crests 7 and the evolution); Your game says
+«Finalización» (the game's COMPLETION) and «Lo que te falta para el 107 %»; Progress's card «Para el
+107 %», the ring to 107, the bar without the Tools' half notch (56 of 107 is no half), and the Crests'
+row with «Navegante, evolución 2» (its art, Seafarer_v2's). All 93 of Albert's saves match the
+game's figure (npm run check-pack), the six of 1.1.33339 at 100 to 106.

@@ -166,7 +166,7 @@ The files of the 1.0.27535 version of <i>Silksong</i> playable on PlayStation 4,
 }}
 {{Localisation
 |DEname = Meister Pilz
-|DEmeaning = Mister Mushroom
+|DEmeaning = Master Mushroom
 |ESname = Señor Seta
 |ESmeaning = Mister Mushroom
 |FRname = Monsieur Champignon

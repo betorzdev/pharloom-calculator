@@ -61,7 +61,7 @@ The Solemn Pilgrim can be found near the pit west of [[Bone Bottom]] during [[Pi
 
 {{Localisation
 |DEname = Würdevolle Pilgerin
-|DEmeaning = Dignified Pilgrim
+|DEmeaning = Dignified Pilgrim (feminine)
 |ESname = Peregrina Solemne
 |ESmeaning = Solemn Pilgrim
 |FRname = Pèlerine Solennelle

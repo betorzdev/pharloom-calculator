@@ -18,7 +18,7 @@ Holds an extensive supply of searing acid in a layered sack within its shell. Th
 The <b>Craggler</b> is an [[Enemies (Silksong)|enemy]] in <i>[[Hollow Knight: Silksong]]</i>. It is a large grown [[Cragglite]] able to spew searing acid held within its shell.<ref>Craggler [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Holds an extensive supply of searing acid in a layered sack within its shell. The acid rains from its mouth upon any creature it sees as food."</i></ref>
 
 == Behaviour & Tactics ==
-The Craggler quickly scuttles along the ceiling above Hornet, following her across the entire room except for the very entrance. It has one attack, spewing acid, which the Craggler performs either in a back-and-forth motion or while following Hornet if she is far. The acid deals {{Damage|2}} if Hornet is hit by it. The Craggler recharges for a few moments before attacking again.
+The Craggler quickly scuttles along the ceiling above Hornet, following her across the entire room except for at the very entrance. It has one attack, spewing acid, which the Craggler performs either in a back-and-forth motion or while following Hornet if she is far from it. The acid deals {{Damage|2}} if Hornet is hit by it. The Craggler recharges for a few moments before attacking again.
 
 The Craggler also deals {{Damage|2}} upon contact.
 

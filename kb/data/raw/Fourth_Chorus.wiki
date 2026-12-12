@@ -63,7 +63,7 @@ Upon defeat, any platforms submerged by its Slams immediately reemerge from the 
 |Fourth Chorus's stagger is based on its HP, and it staggers between all phase transitions.
 
 When staggered, Fourth Chorus collapses with its head resting on the platform, shaking in place. All the platforms that were submerged by its Slams reemerge for the stagger.
-| -
+| —
 | game = SS
 }}
 

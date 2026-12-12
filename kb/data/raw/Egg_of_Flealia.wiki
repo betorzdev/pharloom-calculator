@@ -17,7 +17,7 @@ Decreases the cost of Silk Skills while health is full.
 == Usefulness ==
 Egg of Flealia reduces the cost of [[Skills]] from 4 strands of [[Silk]] to 3 while [[Hornet (Silksong)|Hornet]] is at full health. 
 
-If Hornet has collected all 3 [[Silk Heart]]s, Egg of Flealia will allow her to use {{CrestSlot|Skill|s}} every 10 seconds without collecting Silk from enemies.
+If Hornet has collected all 3 [[Silk Heart]]s, Egg of Flealia will allow her to use {{CrestSlot|Skill|s}} roughly every 9 seconds without collecting Silk from enemies.
 
 {{Clear}}
 
@@ -41,7 +41,7 @@ Given by [[Fleamaster Mooshka]] after finding all the lost [[Flea|Fleas]] throug
 == Tool Combo Tips ==
 {{SS Table Tool Interactions
 | Tool1 = Weavelight
-| Tool1Desc = Only 2 [[Silk Heart]]s are needed to generate enough Silk to use {{CrestSlot|Skill|s}}, and Hornet can do so every 6 seconds instead of 10. 
+| Tool1Desc = Only 2 [[Silk Heart]]s are needed to generate enough Silk to use {{CrestSlot|Skill|s}}, and Hornet can do so every 6 seconds instead of 9. 
 | Tool2 = Plasmium Phial
 | Tool2Desc = Can provide a buffer of [[Lifeblood|Plasmium]] Masks over full health, allowing Egg of Flealia to remain active even after taking damage. 
 | Tool3 = Shaman Crest

@@ -110,7 +110,14 @@ Silkshot<br>([[Forge Daughter]])
 }}
 
 == Trivia ==
-* The original Silkshot's attack is the same type of silklight attack that [[Servitor Boran|Servitors Boran]] can use to attack; both attacks use the same windup and fire sound.
+* The original Silkshot's attack is the same type of silklight beam that [[Servitor Boran|Servitors Boran]] can use; both use the same wind-up, firing sound and sprites.
+* When approaching the Silkshot rune, the sound effect that plays as it appears, <code>final_boss_atrium_white</code>, is the same one used when the rune-scroll of [[Weavenest Murglin]] lights up.
+** This set of sound effects originally appears in <i>[[Hollow Knight]]</i>, on the tablets of [[Hallownest's Crown]] and the rune pillars in the long corridor within the [[Temple of the Black Egg|Black Egg]].
+* The workbench in the destroyed Weavenest, which Hornet can use to repair the Silkshot, has the same shelf and hinged tool found in Weavenest Murglin where the Ruined Tool is acquired.
+{{Gallery
+| Image1 = Weaver_workbench_silkshot.png!Mount Fay workbench, unique shelf in Weavenest Murglin, generic Weavenest workbench
+}}
+
 
 {{Localisation
 |DEname = Seidenschuss
@@ -118,7 +125,7 @@ Silkshot<br>([[Forge Daughter]])
 |ESname = Honda sedeña
 |ESmeaning = Silken Sling
 |FRname = Tire-soie
-|FRmeaning = Silk Pull
+|FRmeaning = Silk Shooter
 |ITname = Sparaseta
 |ITmeaning = Silk Shooter
 |JAname= シルクショット

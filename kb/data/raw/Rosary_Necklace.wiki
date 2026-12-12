@@ -3,7 +3,8 @@
 |page2=Rosary String
 |page3=Rosary Necklace
 |page4=Heavy Rosary Necklace
-|page5=Pale Rosary Necklace}}
+|page5=Pale Rosary Necklace
+|page6=Pearl Cluster|icon6={{SS CP Icon Mini|Sea of Sorrow}}}}
 
 {{SS Infobox Item
 | description = Adornment strung with a large quantity of rosaries. Can be broken and the rosaries used to trade.<hr>Contains 120 rosaries.
@@ -89,7 +90,7 @@ They may also be found by interacting with glowing item spots across [[Pharloom]
 }}
 
 ==Trivia==
-* Rosary Necklaces were likely originally valued at {{R|100}}; <i>EDGE Magazine</i> mentions a {{R|100}}-worth item that is sold by [[Pebb]];<ref name="edge55">[https://pocketmags.com/us/edge-magazine/february-2021 Edge Magazine February 2021 Edition] p. 55.</ref> none currently exists, but as the [[Rosary String]]'s value is known to have increased by {{R|20}} throughout development, it is likely that the Rosary Necklace's did as well. Additionally, Necklaces are not sold by Pebb currently, which they seem to have been previously.
+* Rosary Necklaces were likely originally valued at {{R|100}}; <i>EDGE Magazine</i> mentions a {{R|100}}-worth item that is sold by [[Pebb]];<ref>{{cite|edge|page=55}}</ref> none currently exists, but as the [[Rosary String]]'s value is known to have increased by {{R|20}} throughout development, it is likely that the Rosary Necklace's did as well. Additionally, Necklaces are not sold by Pebb currently, which they seem to have been previously.
 
 {{Localisation
 |DEname = Rosenkranz

@@ -153,10 +153,12 @@ bench. On her left, what she is: the Act as the game titles it («ACT 3» over �
 masks and silk as the game's HUD draws them (the masks in a row, the spool with its count). On her
 right, the Crest she wears with its Tools and Silk Skill in their slots (and the Vesticrest's
 beside it), drawn as the Crest tab draws it, smaller: a tap opens the Crest tab. On a phone they go
-under her, the Crest last. Under her, **your 100%** as one figure, which opens Progress («What's missing for 100%»;
-«Everything in Progress» once it's 100). The site counts as the game does, checked on 92 real
-saves (0% to 100%, four patches, Steel Soul): whole masks and spools, not loose shards and
-fragments (two shards are still 0%), and a Tool and its upgrade (Curveclaw and Curvesickle) are
+under her, the Crest last. Under her, **your completion** as one figure, «Finalización» as the game
+says it, which opens Progress («What's missing for 107%»; «Everything in Progress» once it's 107).
+Sea of Sorrow took the game's figure past 100: its five Tools, the Seafarer Crest and evolving it
+are a point each, so a game with everything shows 107%. The site counts as the game does, checked
+on 93 real saves (0% to 106%, five patches, Steel Soul): whole masks and spools, not loose shards
+and fragments (two shards are still 0%), and a Tool and its upgrade (Curveclaw and Curvesickle) are
 one point; if a save's own figure ever differed, Progress says so. With a save loaded, the text
 about the site under the screen folds into «About this site».
 
@@ -211,8 +213,8 @@ Simple Keys count of 4 and the Slab's of 3); the
 **Relics** (how many you hold of each kind) and the **Mementos**. Crests, items, what's in the
 purse, Relics and Mementos are plates with their name, and under it their count or «Not found
 yet». Every head says how many of how many, and its rule lights up that far (complete, its diamond
-fills): the Tools count as the 100% does (of 51), the Crests with the Hunter Crest you start with
-(of 7); the Relics and Mementos aren't part of the 100%. Tap anything to read the game's own text
+fills): the Tools count as the % does (of 56), the Crests with the Hunter Crest you start with
+(of 8); the Relics and Mementos aren't part of the 100%. Tap anything to read the game's own text
 under its shelf (the Hunter Crest's is the evolved one's once Eva has evolved it).
 
 In **Free mode** it's your game, marked by hand, and it starts as the game does: a New Game,
@@ -912,7 +914,7 @@ At the top, **where you are**: the three Acts on one thread as the game titles t
 Pharloom, Act 2 Citadel of Song, Act 3 Abyss), yours marked «You are here», and one sentence:
 which Act you're in and what opening the next takes («Step 1 of 5 to Act 3: 3 things left»), in
 Act 3 what the end takes («Step 4 of 8 to the end: 2 things left»), and past it what's left of the
-100%, at 100% that you have it all.
+107%, at 107% that you have it all.
 Without a save it says what the tab is: the guide to the three Acts and to the 100%.
 
 Then three tabs, as three cards, each with its own picture of how far you are; the one you used last
@@ -992,17 +994,19 @@ Dive, the Everbloom and Lost Lace. The route ends at «The ending · Sister of t
 save has seen it; its card then says so.
 
 **Without a save**, a notice over every tab invites you to import yours (what it would show, and
-the button), the 100% card says «100% in 10 categories», and the road tab is the three roads as a guide (to Act 2, to Act 3 and to the end),
+the button), the completion card says «107% in 10 categories», and the road tab is the three roads as a guide (to Act 2, to Act 3 and to the end),
 each under its title and what it is, as the route with no step yours: each station says how much it
 asks («5», «31») and opens, shut at first, on what the game says of it, its parts and the whole of
 its list, with no «What's missing · Everything».
 
-**For 100%** (its card: a small ring and what's left). At the top, **your 100%** in a ring that
-fills with it, as the Journal's Memento, with the game's word, «Finalización» (a line under it
-only if the game's own figure is another). Under it, how the 100% splits: one line of a hundred in
-a thin filigree frame with a diamond at each end, a stretch per category as wide as it's worth, lit
-as far as you have it, a hairline notch where each category ends and a taller one, with its
-diamonds, where the Tools' half ends; and its legend with what each category is worth. Then each
+**For 107%** (its card: a small ring and what's left; the game's most since Sea of Sorrow). At the
+top, **your completion** in a ring that fills to 107, as the Journal's Memento, with the game's
+word, «Finalización» (a line under it only if the game's own figure is another). Under it, how the
+% splits: one line of the whole in a thin filigree frame with a diamond at each end, a stretch per
+category as wide as it's worth, lit as far as you have it, a hairline notch where each category
+ends; and its legend with what each category is worth. Sea of Sorrow's points are in their
+categories, as the game counts them: its Tools among the Tools (56), the Seafarer Crest and its
+evolution («Seafarer, evolution 2») among the Crests (8). Then each
 category is a row, under a «Got / worth (%)» head: its name, its things as the game's pictures
 (what you lack dimmed; past twelve, smaller and over two lines; a gauntlet as its champion), its
 count, a ring that opens its list and, while anything of it is left, the lists' round pin: the Map

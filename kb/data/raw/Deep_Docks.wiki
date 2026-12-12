@@ -18,13 +18,13 @@ Deep Docks Map Ruin Clean.png|Unmarked
 [https://www.youtube.com/watch?v=GeUHAnIixB4 Atmos Lava Far]
 | main = [https://www.youtube.com/watch?v=Z_NlJ5Un3kk Deep] (Upper Deep Docks)
 [https://www.youtube.com/watch?v=7QbU0ohlEWA Deep Docks] (Lower Deep Docks)
-| action = [https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]
+| action = [https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]
 }}
 {{Quote
 |These docks, I thought them small when first I passed. Now I feel the structure's true bulk hides below the molten lake.
 |[[Shakra]]
 |Hr=SS}}
-The <b>Deep Docks</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is a heavily industrialised forge built atop and within a lake of lava.
+<b>Deep Docks</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is a heavily industrialised forge built atop and within a lake of lava found within the deepest parts of [[Pharloom]].
 
 == Description ==
 The Deep Docks is an industrialised forge area in the lowlands of [[Pharloom]]. Built by [[the Citadel]],<ref>A statue of the [[:File:Seek Quest Icon.png|Citadel symbol]] can be seen in the background of the Lace arena</ref><ref>Hornet and [[Shakra]] dialogue: <br><i>Hornet: "The scale of it all impresses me. If this is merely an outpost of the Citadel above, then their capital must be grand beyond measure."<br>Shakra: "Yokkala... Perhaps so. They must have prized indeed the work done here, to build something so vast in such a dangerous place."</i></ref> the facility was designed to harvest and deliver rare supplies found only in the volcanic depths of the land. Its main inhabitants are [[Dock Workers]], equipped with bell-shaped helmets, protecting them from falling rubble and attacks from above.

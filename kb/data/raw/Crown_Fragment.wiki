@@ -1,7 +1,7 @@
 {{SS Infobox Item
 | description = Large spike of bone collected from a defeated Skull Tyrant.
 | type = [[Items (Silksong)#Deliverable|Deliverable]]
-| source = Dropped by [[Skull Tyrant]] in [[the Marrow]] during <i>[[The Terrible Tyrant]]</i>.
+| source = Dropped by the [[Skull Tyrant]] in [[the Marrow]] during the <i>[[The Terrible Tyrant]]</i> wish
 }}
 
 {{Quote
@@ -13,15 +13,14 @@
 The <b>Crown Fragment</b> is a [[Items (Silksong)#Deliverables|deliverable item]] in <i>[[Hollow Knight: Silksong]]</i>.
 
 == Use ==
-The Crown Fragment must be delivered to [[Bone Bottom]] to complete the Grand Hunt Wish <i>The Terrible Tyrant</i>, available from its [[Wishwalls|Wishwall]] after obtaining the [[Cling Grip]]. It rewards a [[Heavy Rosary Necklace]].
+The Crown Fragment must be delivered to [[Bone Bottom]] to complete the <i>[[The Terrible Tyrant]]</i> wish. This wish is available from Bone Bottom's [[wishwall]] once the [[Cling Grip]] has been obtained, and it rewards a [[Heavy Rosary Necklace]].
 
 {{Gallery
-|Image1 = Mapshot SS Flick the Fixer 01.png!Location in Bone Bottom
-|Image2 = Screenshot SS Flick the Fixer 02.png!Flick the Fixer in Bone Bottom
+|Image1 = Mapshot SS Bone Bottom Wishwall.png!Location of Bone Bottom's wishwall
 }}
 
 == How to Acquire ==
-The Crown Fragment is dropped after slaying the [[Skull Tyrant]] in the Marrow before Act 3. In Act 3, Bone Bottom is destroyed, so the Crown Fragment is not dropped.
+The Crown Fragment is dropped by the [[Skull Tyrant]] in the Marrow when it is slain. It cannot be obtained in Act 3, as Bone Bottom is destroyed.
 
 {{Gallery
 |Image1 = Mapshot SS Skull Tyrant 01.png!Location in the Marrow
@@ -29,7 +28,8 @@ The Crown Fragment is dropped after slaying the [[Skull Tyrant]] in the Marrow b
 }}
 
 ==Act 3==
-The Crown Fragment will be removed from the inventory at the start of Act 3, as Bone Bottom has been destroyed.
+The Crown Fragment is removed from the inventory at the start of Act 3, as Bone Bottom is destroyed.
+
 {{Localisation
 |DEname = Kronenfragment
 |DEmeaning = Crown Fragment
@@ -57,7 +57,7 @@ The Crown Fragment will be removed from the inventory at the start of Act 3, as 
 |ZHromanised = Wángguān suìpiàn
 |ZHmeaning = Crown Fragment
 |CODEname = SK_FRAGMENT
-|CODEmeaning = SK is the abbreviation for Skull Tyrant's internal name, Skull King
+|CODEmeaning = SK is the abbreviation for the Skull Tyrant's internal name, Skull King
 }}
 {{Refs|hr=SS}}
 

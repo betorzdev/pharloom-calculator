@@ -1,3 +1,4 @@
+{{WIP}}
 {{For|a list of quests in [[Hollow Knight]]|Quests (Hollow Knight)}}
 
 <b>Wishes</b> are a quest system in <i>[[Hollow Knight: Silksong]]</i> that [[Hornet (Silksong)|Hornet]] may accept from [[NPCs (Silksong)|NPCs]] found across [[Pharloom]] or from [[Wishwall]]s that can be found within [[Bone Bottom]], [[Bellhart]], or [[Songclave]]. They involve Hornet completing a wide variety of objectives, such as killing enemies, collecting items, or tracking down NPCs somewhere in the world. Ongoing wishes appear in the [[Tasks]] menu in the inventory.
@@ -14,7 +15,7 @@ Wayfarer Wishes usually involve finding an item or NPC during Hornet's explorati
 | top = true
 | header = <b><i>Accessible in [[Act 1]]</i></b>
 | id = The Lost Fleas
-| title = [[The Lost Fleas]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[The Lost Fleas]]
 | description = I am Mooshka, humble stranger to this land and master of the Flea Caravan! I wish for aid, that all fleas may travel safely together!
 | objective = Seek fleas across the lands of Pharloom and guide them to the Flea Caravan.
 | location = <b><i>[[Bone Bottom]] Wishwall /<br>[[The Marrow]] NPC</i></b>
@@ -23,7 +24,7 @@ Wayfarer Wishes usually involve finding an item or NPC during Hornet's explorati
 }}
 {{TaskEntry
 | id = Pinmaster's Oil
-| title = [[Pinmaster's Oil]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Pinmaster's Oil]]
 | description = "Lost within that fortress above, the fabled oil of my profession... Such sharpness one could achieve..."
 | objective = Retrieve Pale Oil from the Citadel.
 | location = <b><i>[[Bellhart]] NPC</i></b>
@@ -32,7 +33,7 @@ Wayfarer Wishes usually involve finding an item or NPC during Hornet's explorati
 }}
 {{TaskEntry
 | id = My Missing Courier
-| title = [[My Missing Courier]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[My Missing Courier]]
 | description = My dear little courier was last seen in Shellwood. Please someone, find Tipp and send him home, along with all of his precious stock!
 | objective = Search for traces of the courier, Tipp, and track his location.
 Tipp was last seen in lower Shellwood.
@@ -43,7 +44,7 @@ Tipp was last seen in lower Shellwood.
 {{TaskEntry
 | header = <b><i>Accessible in [[Act 2]]</i></b>
 | id = My Missing Brother
-| title = [[My Missing Brother]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[My Missing Brother]]
 | description = Need help-help quick! Me brother Pill is gone missing, vanished somewhere in Greymoor! Please, to help me find-find him!
 | objective = Search for traces of the courier, Pill, and track his location.
 Pill was last seen in lower Greymoor.
@@ -53,7 +54,7 @@ Pill was last seen in lower Greymoor.
 }}
 {{TaskEntry
 | id = Balm for the Wounded
-| title = [[Balm for the Wounded]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Balm for the Wounded]]
 | description = For the sake of our ailing brothers and sisters, I will descend into the holy Whiteward and search for healing supplies. If you are able, please join me! Company will make the work much merrier.
 | objective = Search for traces of the pilgrim, Sherma, and track his location.
 Sherma was travelling to the Citadel's Whiteward.
@@ -63,7 +64,7 @@ Sherma was travelling to the Citadel's Whiteward.
 }}
 {{TaskEntry
 | id = The Wandering Merchant
-| title = [[The Wandering Merchant]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[The Wandering Merchant]]
 | description = The old merchant pilgrim, Jubilana, was seen wandering down in the Choral Chambers, but she never made it up here. Has some foul fortune befallen her?
 | objective = Search for traces of the merchant, Jubilana, and track her location.
 Jubilana was last seen in the lower Choral Chambers.
@@ -73,7 +74,7 @@ Residents of Songclave
 }}
 {{TaskEntry
 | id = The Lost Merchant
-| title = [[The Lost Merchant]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[The Lost Merchant]]
 | description = Our dear merchant left to scavenge treasures from the Citadel's Memorium. She's been gone far too long. Please make sure she's safe!
 | objective = Search for traces of the merchant, Jubilana, and track her location.
 Jubilana was last seen near the Citadel's Memorium.
@@ -83,7 +84,7 @@ Residents of Songclave
 }}
 {{TaskEntry
 | id = Rite of Rebirth
-| title = [[Rite of Rebirth]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Rite of Rebirth]]
 | description = "White shell. Red cloak. Bug strong and old. The time of birth is near. Aid now the final rite."
 | objective = Bind the Twisted Bud.
 | location = <b><i>[[Shellwood]] NPC</i></b>
@@ -92,7 +93,7 @@ Residents of Songclave
 }}
 {{TaskEntry
 | id = Infestation Operation
-| title = [[Infestation Operation]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Infestation Operation]]
 | description = "The great Yarnaby can rid you of those nasty "roots", but to crack your stiff shell my mighty Extricator needs an upgrade!"
 | objective = Acquire Steel Spines from Crull and Benjin in Sinner's Road so Yarnaby can remove the parasite.
 | location = <b><i>[[Greymoor]] NPC</i></b>
@@ -101,7 +102,7 @@ Residents of Songclave
 }}
 {{TaskEntry
 | id = Trail's End
-| title = [[Trail's End]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Trail's End]]
 | description = Child Wielding Needle, I have caught fresh scent of my master in those stricken swamps beside the Citadel. I ask you now to follow, to meet together at trail's end.
 | objective = Search for Shakra and her master in Bilewater.
 Shakra can be tracked by her trail of rings.
@@ -111,7 +112,7 @@ Shakra can be tracked by her trail of rings.
 }}
 {{TaskEntry
 | id = Final Audience
-| title = [[Final Audience]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Final Audience]]
 | description =  Attend this Sentinel's request, Hunter in Red. Meet in halls high, the chamber of its fellows. The way shall be marked.
 | objective = Track the Second Sentinel by their markers left near Songclave.
 | location = <b><i>[[Songclave]] Wishwall</i></b>
@@ -120,7 +121,7 @@ Shakra can be tracked by her trail of rings.
 }}
 {{TaskEntry
 | id = Silk and Soul
-| title = [[Silk and Soul]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Silk and Soul]]
 | description = Oi! I'm wishin' for that bothersome bellringer! That you readin' this? Then head up top beside the shrine. Might be we two should have a little chat...
 | objective = Acquire the necessary components to build a powerful trap.
 * Maiden's Soul
@@ -132,9 +133,29 @@ Shakra can be tracked by her trail of rings.
 | reward = Unlocks the <i>[[DESTROY: Soul Snare]]</i> [[Objectives|objective]].
 }}
 {{TaskEntry
+| id = Bugs Adrift
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Bugs Adrift]]
+| description = "That craft is out there, miss, and me friends atop it... I can tell to its location, if he'd be game t'go offerin' yer aid. Sure ain't no other shell around here willin' t'grant it."
+| objective = Aid the reelers lost on the seas near Gamorga. Travel to their raft via the Boatbug of Pharloom Bay.
+| location = <b><i>[[The Salty Shell]] NPC</i></b>
+[[Peep]]
+| reward = [[Lightning Bulb]]
+}}
+{{TaskEntry
+| id = Sea of Sorrow
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Sea of Sorrow (Wish)|Sea of Sorrow]]
+| description = Oi! You bug who stood against the captain, I'm needin' a word in me chambers atop the fort. Might be I've seen a way we can help each other...
+| objective = Find the Lodestone lost in the Undersea's Drowned Depths.
+<hr>
+<i>After retrieving the Lodestone:</i> Travel to Hatchery Rook and claim the island's trasure before the Bluebloods.
+| location = <b><i>[[Pharloom Bay]] Wishwall / [[Scourer's Fort]] NPC</i></b>
+[[Meego]], atop the Scourer's Fort
+| reward = [[Seafarer Crest|Evolved Seafarer Crest]]
+}}
+{{TaskEntry
 | header = <b><i>Accessible in [[Act 3]]</i></b>
 | id = Fatal Resolve
-| title = [[Fatal Resolve]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Fatal Resolve]]
 | description = If the world is truly ending, I would test my pin in combat one last time. Come to my home at border's edge and accept my challenge!
 | objective = Find Pinstress on the stormward side of Mount Fay and defeat her in battle.
 | location = <b><i>[[Bellhart]] Wishwall / [[Blasted Steps]] Note</i></b>
@@ -143,7 +164,7 @@ Shakra can be tracked by her trail of rings.
 }}
 {{TaskEntry
 | id = Pain, Anguish and Misery
-| title = [[Pain, Anguish and Misery]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Pain, Anguish and Misery]]
 | description = In the darkest of shadows, all is made clear. Pharloom draws its final breath, and we few remaining must bear its dying pain. Come to the Citadel's Stage and let us suffer together.
 | objective = Return to the Citadel's Stage, beside the Whispering Vaults.
 | location = <b><i>[[Songclave]] Wishwall</i></b>
@@ -152,7 +173,7 @@ Shakra can be tracked by her trail of rings.
 }}
 {{TaskEntry
 | id = Hero's Call
-| title = [[Hero's Call]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Hero's Call]]
 | description = A distressed bug was heard calling for help near the Bellway atop the great sandy steps. Will no one come to the sad wretch's aid?
 | objective = Seek out the distressed bug near the Blasted Steps Bellway.
 | location = <b><i>[[Bellhart]] Wishwall</i></b>
@@ -160,9 +181,8 @@ Residents of Bellhart
 | reward = [[Hero's Memento]]<br><i>[[Achievements (Silksong)|Hero's Call]]</i>
 }}
 {{TaskEntry
-| bottom = true
 | id = Ecstasy of the End
-| title = [[Ecstasy of the End]]
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>[[Ecstasy of the End]]
 | description = As was warned long ago, the black times have come. There is one last act to perform. Meet us at what was once called Fleatopia.
 | objective = Achieve the high score in all Flea Games and become the Grand Champion.
 * Juggle
@@ -171,6 +191,16 @@ Residents of Bellhart
 | location = <b><i>[[Bellhart]] Wishwall / [[Fleatopia]] NPC</i></b>
 [[Fleamaster Mooshka|Mooshka]] of Fleatopia
 | reward = [[Pale Oil]]
+}}
+{{TaskEntry
+| bottom = true
+| id = The Forgotten Sea
+| title = [[File:Wayfarer Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[The Forgotten Sea]]
+| description = Enticing rumours we hear, of a secretly-secret way to reach Pharloom's forgotten bay! If you can help us search, come see us quick-quick!
+| objective = Reopen the path between Pharloom and its forgotten sea. A route may have been discovered near Fleatopia.
+| location = <b><i>[[Bellhart]] Wishwall</i></b>
+[[Couriers Tipp & Pill|Tipp and Pill]] of Bellhart
+| reward = <i>N/A</i>
 }}
 </div>
 {{Clear}}
@@ -185,7 +215,7 @@ Gather Wishes involve exploring a region of the map (or in the case of the <i>[[
 | top = true
 | header = <b><i>Accessible in [[Act 1]]</i></b>
 | id = Berry Picking
-| title = [[Berry Picking]]
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>[[Berry Picking]]
 | description = Sweetness! Sourness! Bitterness! I need it all with hastiness! If you have the precious fruits, come to me in Mosshome and share all you have!
 | objective = Collect Mossberries from the moss-covered areas of Pharloom's lowlands.
 | location = <b><i>[[Bone Bottom]] Wishwall / [[Mosshome]] NPC</i></b>
@@ -194,7 +224,7 @@ Gather Wishes involve exploring a region of the map (or in the case of the <i>[[
 }}
 {{TaskEntry
 | id = Rite of the Pollip
-| title = [[Rite of the Pollip]]
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>[[Rite of the Pollip]]
 | description = "The time of birth approaches. Pollip Hearts are needed. Bring them, bug, and power will be shared."
 | objective = Collect Pollip Hearts from the purple flowers of Shellwood.
 | location = <b><i>[[Shellwood]] NPC</i></b>
@@ -203,7 +233,7 @@ Gather Wishes involve exploring a region of the map (or in the case of the <i>[[
 }}
 {{TaskEntry
 | id = Silver Bells
-| title = [[Silver Bells]]
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>[[Silver Bells]]
 | description = When searching the bellveins carefully, you can sometimes find rare, silver bells. If we can salvage some, the material would be of great use!
 | objective = Collect Silver Bells in the bellvein tunnels above and below Bellhart.
 | location = <b><i>[[Bellhart]] Wishwall</i></b>
@@ -212,7 +242,7 @@ Residents of Bellhart
 }}
 {{TaskEntry
 | id = Alchemist's Assistant
-| title = [[Alchemist's Assistant]]
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>[[Alchemist's Assistant]]
 | description = "Perhaps, like myself, you have been bewitched by the Plasmium's beautiful glow? Then join me, you must! A new assistant is needed. Together we shall unlock the secrets of this wondrous substance!"
 | objective = Collect Plasmium from Plasmium buds in the lower Wormways.
 Plasmium can be extracted from buds using a fully charged stab from the Needle Phial tool.
@@ -223,7 +253,7 @@ Plasmium can be extracted from buds using a fully charged stab from the Needle P
 {{TaskEntry
 | header = <b><i>Accessible in [[Act 2]]</i></b>
 | id = Great Taste of Pharloom
-| title = [[Great Taste of Pharloom]]
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>[[Great Taste of Pharloom]]
 | description = "If your idle claws need work, put them to service for our exalted Great Gourmand! I must remain by my master, so you will need to leave the Citadel and gather the ingredients for their meal in my stead!"
 | objective = Collect rare delicacies of Pharloom.
 * Mossberry Stew
@@ -236,16 +266,34 @@ Plasmium can be extracted from buds using a fully charged stab from the Needle P
 | reward = [[Pale Oil]]<br><i>[[Achievements (Silksong)|Glutton]]</i>
 }}
 {{TaskEntry
+| id = Egg Gathering
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Egg Gathering]]
+| description = The bay's running awful low on bait. Somebug needly be lugging themself up the cliffs above to gather us some fresh eggs off them croaking Grolls!
+| objective = Collect Groll Eggs from the cliffs above Pharloom Bay.
+| location = <b><i>[[Pharloom Bay]] Wishwall</i></b>
+Residents of Pharloom Bay
+| reward = [[Heavy Rosary Necklace]]
+}}
+{{TaskEntry
+| id = Retrieve Squib Jigs
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Retrieve Squib Jigs]]
+| description = There's none left who can make good lasting jigs. If you can find some around the bay, bring them back for us.
+| objective = Collect Squib Jigs from Pharloom Bay and the nearby islands.
+| location = <b><i>[[Pharloom Bay]] Wishwall</i></b>
+Residents of Pharloom Bay
+| reward = [[Salt Satchel]]
+}}
+{{TaskEntry
 | bottom = true
 | header = <b><i>Accessible in [[Act 3]]</i></b>
 | id = Advanced Alchemy
-| title = [[Advanced Alchemy]]
+| title = [[File:Gather Quest Icon.png|link=|100px]]<br>[[Advanced Alchemy]]
 | description = "Assistant... to learn more of Plasmium's wonders... I know what we must do..."
 | objective = Collect Plasmified Blood from infected creatures in the Wormways.
 Plasmified Blood can be extracted with a fully charged stab from the Needle Phial tool.
 | location = <b><i>[[Wormways]] NPC</i></b>
 [[Alchemist Zylotol]]
-| reward = [[Plasmium Gland]]
+| reward = [[File:Gather Quest Icon.png|100px]]<br>[[Plasmium Gland]]
 }}
 </div>
 {{Clear}}
@@ -260,7 +308,7 @@ Hunt Wishes involve killing [[Enemies (Silksong)|enemies]] in a specific part of
 | top = true
 | header = <b><i>Accessible in [[Act 1]]</i></b>
 | id = Garb of the Pilgrims
-| title = [[Garb of the Pilgrims]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Garb of the Pilgrims]]
 | description = Those mad, violent pilgrims who haunt the great path... we could make use of their shawls here in Bone Bottom. And felling them would surely be a mercy!
 | objective = Hunt haunted pilgrims of Pharloom and collect Pilgrim Shawls from their bodies.
 | location = <b><i>[[Bone Bottom]] Wishwall</i></b>
@@ -269,7 +317,7 @@ Residents of Bone Bottom
 }}
 {{TaskEntry
 | id = Flexile Spines
-| title = [[Flexile Spines]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Flexile Spines]]
 | description = "If you're planning to ascend from these low fields, you'll be needing some lift, and I'm just the bug to help."
 | objective = Hunt Hokers in the Far Fields and collect Spine Cores.
 | location = <b><i>[[Far Fields]] NPC</i></b>
@@ -278,7 +326,7 @@ Residents of Bone Bottom
 }}
 {{TaskEntry
 | id = Volatile Flintbeetles
-| title = [[Volatile Flintbeetles]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Volatile Flintbeetles]]
 | description = Flintbeetles have awoken in the Marrow. The gems that grow in their bellies provide a pure, constant warmth. Harvest these treasures and be rewarded!
 | objective = Track down Flintbeetles in the Marrow and defeat them to collect Flintgems.
 Flintbeetles can be tracked by their stone-sheddings and their aromatic dung.
@@ -288,7 +336,7 @@ Residents of Bone Bottom
 }}
 {{TaskEntry
 | id = Crawbug Clearing
-| title = [[Crawbug Clearing]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Crawbug Clearing]]
 | description = Those blasted crawbugs are fouling up my roof! I've come up with a clever solution to keep them away, but I'll need some help. Enquire at the Halfway Home if you're fit for the task.
 | objective = Hunt Crawbugs in Greymoor and collect their Ragpelt.
 | location = <b><i>[[Bellhart]] Wishwall / [[Halfway Home]] NPC</i></b>
@@ -297,7 +345,7 @@ Residents of Bone Bottom
 }}
 {{TaskEntry
 | id = Roach Guts
-| title = [[Roach Guts (Wish)|Roach Guts]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Roach Guts (Wish)|Roach Guts]]
 | description = "How 'bout you put that poker to good use then, missy? Go poach some of them roaches and get us some tasty guts? There'd be fair trade waitin' for yer!"
 | objective = Hunt the Muckroaches of Sinner's Road and collect Roach Guts from their bodies.
 | location = <b><i>[[Sinner's Road]] NPCs</i></b>
@@ -307,7 +355,7 @@ Residents of Bone Bottom
 {{TaskEntry
 | header = <b><i>Accessible in [[Act 2]]</i></b>
 | id = Fine Pins
-| title = [[Fine Pins]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Fine Pins]]
 | description = Our settlement sits defenceless! No more! When the worst comes, we must stand ready. Bring us pins of the choirbugs, those blades still sharp and strong.
 | objective = Hunt pin-wielding choirbugs of the Citadel and collect Fine Pins.
 | location = <b><i>[[Songclave]] Wishwall</i></b>
@@ -316,7 +364,7 @@ Residents of Songclave
 }}
 {{TaskEntry
 | id = Cloaks of the Choir
-| title = [[Cloaks of the Choir]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Cloaks of the Choir]]
 | description = Our haunted brethren wandering the great halls still wear their fine white cloaks. This settlement would greatly benefit from their protection. Please fetch some for us!
 | objective = Hunt cloaked choirbugs of the Citadel and collect Choir Cloaks from their bodies.
 | location = <b><i>[[Songclave]] Wishwall</i></b>
@@ -325,7 +373,7 @@ Residents of Songclave
 }}
 {{TaskEntry
 | id = Broodfeast
-| title = [[Broodfeast]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Broodfeast]]
 | description = "Would you gift organs for my brood, sssppiidderr? Upon first waking my children will be consumed with craving."
 | objective = Use tools to acquire organs of various types so Huntress may feed her brood.
 * Seared Organ
@@ -338,7 +386,7 @@ Residents of Songclave
 {{TaskEntry
 | header = <b><i>Accessible in [[Act 3]]</i></b>
 | id = Runtfeast
-| title = [[Runtfeast]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Runtfeast]]
 | description = "Us needssss meatsss... hunter... finds... bringsss... So us'sss small does grow like siblingssss..."
 | objective = Use tools to acquire organs of various types so Runt may feed.
 * Seared Organ
@@ -351,7 +399,7 @@ Residents of Songclave
 {{TaskEntry
 | bottom = true
 | id = Dark Hearts
-| title = [[Dark Hearts]]
+| title = [[File:Hunt Quest Icon.png|link=|100px]]<br>[[Dark Hearts]]
 | description = Such horror upon the roads! Those black mounds formed of husks and bugs, corrupting everything around. If only someone would cut them down and grant the poor souls their rest!
 | objective = Destroy Void Masses throughout Pharloom.
 | location = <b><i>[[Bellhart]] Wishwall</i></b>
@@ -369,7 +417,7 @@ Grand Hunt Wishes are always accepted from a [[Wishwall]], and involve finding a
 | top = true
 | header = <b><i>Accessible in [[Act 1]]</i></b>
 | id = The Terrible Tyrant
-| title = [[The Terrible Tyrant]]
+| title = [[File:Grand Hunt Quest Icon.png|link=|100px]]<br>[[The Terrible Tyrant]]
 | description = A Skull Tyrant, largest of the Marrow's loathsome bony predators, prowls the caves above the great path. Slay the beast and keep us all safe!
 | objective = Hunt a Skull Tyrant of the Marrow.
 | location = <b><i>[[Bone Bottom]] Wishwall</i></b>
@@ -379,7 +427,7 @@ Residents of Bone Bottom
 {{TaskEntry
 | header = <b><i>Accessible in [[Act 2]]</i></b>
 | id = Savage Beastfly
-| title = [[Savage Beastfly (Wish)|Savage Beastfly]]
+| title = [[File:Grand Hunt Quest Icon.png|link=|100px]]<br>[[Savage Beastfly (Wish)|Savage Beastfly]]
 | description = O Beastfly, raging through the scorching wildlands below! May you hinder good pilgrims no longer! May you be struck down by a holy fury!
 | objective = Track down the Savage Beastfly in the Far Fields and defeat it.
 The Beastfly can be tracked by its shell sheddings and claw marks.
@@ -389,7 +437,7 @@ Residents of Bellhart
 }}
 {{TaskEntry
 | id = The Wailing Mother
-| title = [[The Wailing Mother]]
+| title = [[File:Grand Hunt Quest Icon.png|link=|100px]]<br>[[The Wailing Mother]]
 | description = Horrible cries have been heard from that prison beside the Citadel. What profanities must be happening within to cause such awful sound?
 | objective = Track down the wailing creature in the Slab and slay it.
 The creature can be tracked by its slime trail.
@@ -398,10 +446,19 @@ Residents of Songclave
 | reward = [[Heavy Rosary Necklace]]
 }}
 {{TaskEntry
+| id = Abersham the Insatiable
+| title = [[File:Grand Hunt Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Abersham the Insatiable (Wish)|Abersham the Insatiable]]
+| description = Abersham, that vile croaking beast, is back, and causing no end of grief! Come quick to the Salty Shell and I can tell ye of our woes.
+| objective = Hunt Abersham the Insatiable atop the Pillars near Pharloom Bay.
+| location = <b><i>[[Sea of Sorrow]] Wishwall</i></b>
+[[Gurly]] of [[the Salty Shell]]
+| reward = [[Pale Rosary Necklace]]
+}}
+{{TaskEntry
 | bottom = true
 | header = <b><i>Accessible in [[Act 3]]</i></b>
 | id = The Hidden Hunter
-| title = [[The Hidden Hunter]]
+| title = [[File:Grand Hunt Quest Icon.png|link=|100px]]<br>[[The Hidden Hunter]]
 | description = A huge red-shell stole my precious keepsake and disappeared into the fields! Please chase down the thief and recover my treasure!
 | objective = Track the one who stole Gilly's keepsake near the Bellshrine between Deep Docks and Far Fields.
 | location = <b><i>[[Bellhart]] Wishwall</i></b>
@@ -419,7 +476,7 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 | top = true
 | header = <b><i>Accessible in [[Act 1]]</i></b>
 | id = Bone Bottom Repairs
-| title = [[Bone Bottom Repairs]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[Bone Bottom Repairs]]
 | description = A lotta repairs to be done around here, but I need more materials! All I wish for is some shell shards so I can get to work. Not asking too much, am I?
 | objective = Donate shell shards to aid repairs around Bone Bottom.
 | location = <b><i>[[Bone Bottom]] Wishwall</i></b>
@@ -428,7 +485,7 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 }}
 {{TaskEntry
 | id = A Lifesaving Bridge
-| title = [[A Lifesaving Bridge]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[A Lifesaving Bridge]]
 | description = I've heard tell pilgrims sometimes fall down that big hole beside the settlement. Nasty way to end your journey, before it even begins. I could build a bridge, if I only had the materials!
 | objective = Donate shell shards to aid the building of a bridge.
 | location = <b><i>[[Bone Bottom]] Wishwall</i></b>
@@ -437,7 +494,7 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 }}
 {{TaskEntry
 | id = Restoration of Bellhart
-| title = [[Restoration of Bellhart]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[Restoration of Bellhart]]
 | description = Harken, ye holy! Our home has been cleansed of evil, but now we are tasked with restoring its former glory! Share your rosaries with us, that the work may begin.
 | objective = Donate rosaries to aid the rebuilding of Bellhart.
 | location = <b><i>[[Bellhart]] Wishwall</i></b>
@@ -447,7 +504,7 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 {{TaskEntry
 | header = <b><i>Accessible in [[Act 2]]</i></b>
 | id = An Icon of Hope
-| title = [[An Icon of Hope]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[An Icon of Hope]]
 | description = The road is hard for we pilgrims. I want to build a beautiful symbol of hope, to stand beside Bone Bottom and welcome all those who are about to begin their long journey.
 | objective = Donate shell shards to aid the construction of an icon of hope.
 | location = <b><i>[[Bone Bottom]] Wishwall</i></b>
@@ -456,7 +513,7 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 }}
 {{TaskEntry
 | id = Bellhart's Glory
-| title = [[Bellhart's Glory]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[Bellhart's Glory]]
 | description = The work of restoring our sacred home is almost complete! May those blessed with rosaries share them with us for this holy purpose!
 | objective = Donate rosaries to aid the rebuilding of Bellhart.
 | location = <b><i>[[Bellhart]] Wishwall</i></b>
@@ -465,7 +522,7 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 }}
 {{TaskEntry
 | id = Building Up Songclave
-| title = [[Building Up Songclave]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[Building Up Songclave]]
 | description = If this place must provide shelter for every ragged bug who wanders in, we'll need supplies and currency. So if you're reading this, empty your pockets!
 | objective = Donate rosaries to aid the growing Songclave.
 | location = <b><i>[[Songclave]] Wishwall</i></b>
@@ -473,14 +530,23 @@ Donate Wishes involve donating either {{S|shell shards}} or {{R|rosaries}} to a 
 | reward = <i>Prerequisite for [[Strengthening Songclave]]</i><br><i>Prerequisite for [[Silk and Soul]]</i>
 }}
 {{TaskEntry
-| bottom = true
 | id = Strengthening Songclave
-| title = [[Strengthening Songclave]]
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>[[Strengthening Songclave]]
 | description = How do all of these wretched, lost bugs keep finding their way here?! Each hungry and squalling for shelter! We need more rosaries, so empty your pockets.
 | objective = Donate rosaries to aid the Songclave's residents.
 | location = <b><i>[[Songclave]] Wishwall</i></b>
 [[Caretaker]] of Songclave
 | reward = <i>Prerequisite for [[The Lost Merchant]]</i><br><i>Prerequisite for [[Silk and Soul]]</i>
+}}
+{{TaskEntry
+| bottom = true
+| id = Mercy for the Scoured
+| title = [[File:Donate Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Mercy for the Scoured]]
+| description = The Bluebloods have taken nearly all we have. Us still left are slowly starving. If ye have anything, share it! We beg ye!
+| objective = Donate rosaries to aid the residents of Pharloom Bay.
+| location = <b><i>[[Pharloom Bay]] Wishwall</i></b>
+Residents of Pharloom Bay
+| reward = <i>Unknown</i>
 }}
 </div>
 {{Clear}}
@@ -497,7 +563,7 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 | top = true
 | header = <b><i>Accessible in [[Act 2]]</i></b>
 | id = Bone Bottom Supplies
-| title = [[Bone Bottom Supplies]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Bone Bottom Supplies]]
 | description = "Goods for the camp at base, where pilgrims' journey starts. We muchly hope this delivering goes well!"
 | objective = Deliver supplies to the fixer Flick in Bone Bottom.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -506,7 +572,7 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 }}
 {{TaskEntry
 | id = Pilgrim's Rest Supplies
-| title = [[Pilgrim's Rest Supplies]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Pilgrim's Rest Supplies]]
 | description = "Supplies for the rest-stop in the fields. We is used to like this delivering, when we was young and muchly brave."
 | objective = Deliver supplies to Mort in Pilgrim's Rest.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -515,7 +581,7 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 }}
 {{TaskEntry
 | id = Queen's Egg
-| title = [[Queen's Egg (Wish)|Queen's Egg]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Queen's Egg (Wish)|Queen's Egg]]
 | description = <i>"We is got requested times a'many for this, a queeny egg of those eaters of Silk. Wish from big, sticky creature, near many roaches caged. Wants it muchly!"</i>
 | objective = Deliver the Queen's Egg to Styx of Sinner's Road.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -524,7 +590,7 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 }}
 {{TaskEntry
 | id = Songclave Supplies
-| title = [[Songclave Supplies]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Songclave Supplies]]
 | description = "Good-goods for the pilgrims up high! Thems brave ones, settled up on that big-big Citadel. These deliverings they will muchly need, miss courier. Carry them safe-safe, for us!"
 | objective = Deliver supplies to the Caretaker in Songclave.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -533,7 +599,7 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 }}
 {{TaskEntry
 | id = Fleatopia Supplies
-| title = [[Fleatopia Supplies]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Fleatopia Supplies]]
 | description = "Those good-goods, all packed fresh for the clever fleas. Take thems up for us, miss courier. Maybe new friends you might be making with your service? Yes-yes?"
 | objective = Deliver supplies to the Fleamaster Mooshka in Fleatopia.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -542,7 +608,7 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 }}
 {{TaskEntry
 | id = Liquid Lacquer
-| title = [[Liquid Lacquer (Wish)|Liquid Lacquer]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Liquid Lacquer (Wish)|Liquid Lacquer]]
 | description = "A delivery deadly, dangerous, fiercably cold, for old bug up there that does need it much-much! Serves us all he does, so we serve back. And great test for you, miss courier! Most challenging-challenge this. The lacquer to bring is sloshy-slosh. A hard carry even for the best."
 | objective = Deliver Liquid Lacquer to the Mask Maker upon Mount Fay.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -550,10 +616,19 @@ Although the [[Courier's Rasher]] delivery for the <i>[[Great Taste of Pharloom]
 | reward = {{R|560}} (Act 2)<br>{{R|650}} (Act 3)
 }}
 {{TaskEntry
+| id = Pharloom Bay Supplies
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Pharloom Bay Supplies]]
+| description = "A brand new delivery, this! To that town rediscovered by you yourself, miss courier! We would like muchly-much to see it for ourselves, that black, dark sea, and its bugs of special, salty sort. But we know this path, and these deliverings, are dangerous, far. Not for us to travel and live. Only to you, miss courier, goes now this much-important work!"
+| objective = Deliver supplies to Brack in Pharloom Bay.
+| location = <b><i>[[Bellhart]] NPCs</i></b>
+[[Couriers Tipp & Pill]]
+| reward = {{R|410}} (Act 2)<br>{{R|480}} (Act 3)
+}}
+{{TaskEntry
 | bottom = true
 | header = <b><i>Accessible in [[Act 3]]</i></b>
 | id = Survivor's Camp Supplies
-| title = [[Survivor's Camp Supplies]]
+| title = [[File:Delivery Quest Icon.png|link=|100px]]<br>[[Survivor's Camp Supplies]]
 | description = "A new destination this-this! And desperate these supplies are asked. Deliverings for them-them escaped from the crumbled camp beside the bone, those few still living. Hurting and hungry, those few must be."
 | objective = Deliver supplies to Flick at the Survivors' Camp.
 | location = <b><i>[[Bellhart]] NPCs</i></b>
@@ -570,7 +645,7 @@ Unique Wishes each have their own unique task icon and subheader, and involve co
 | top = true
 | header = <b><i>Accessible in [[Act 1]]</i></b>
 | id = Bugs of Pharloom
-| title = [[File:Learn Quest Icon.png|100px]]<br>[[Bugs of Pharloom|LEARN:<br>Bugs of Pharloom]]
+| title = [[File:Learn Quest Icon.png|link=|100px]]<br>[[Bugs of Pharloom|LEARN:<br>Bugs of Pharloom]]
 | description = "Would you help Nuu? Could you take her scroll, and fill its pages with the learnings of your cuts?"
 | objective = Defeat the many creatures of Pharloom and fill out the Hunter's Journal.
 | location = <b><i>[[Halfway Home]] NPC</i></b>
@@ -578,9 +653,19 @@ Unique Wishes each have their own unique task icon and subheader, and involve co
 | reward = [[Tool Pouch|Tool Pouch Expansion]]<br><i>[[Achievements (Silksong)|Keen Hunter]]</i>
 }}
 {{TaskEntry
+| header = <b><i>Accessible in [[Act 2]]</i></b>
+| id = Reeler's Rite
+| title = [[File:Catch Quest Icon.png|link=|100px]]<br>{{SS CP Icon Mini|Sea of Sorrow}} [[Reeler's Rite|CATCH:<br>Reeler's Rite]]
+| description = "The mighty Zykes may be gone, but their noble spirit can still extend beyond their rule! If only their subjects can be found!"
+| objective = Use the Linecaster to catch various species of reelbug from Pharloom's waters.
+| location = <b><i>[[Saltbreak Manor]] NPC</i></b>
+[[Saltservant Scratch]]
+| reward = [[Memory Locket]]
+}}
+{{TaskEntry
 | header = <b><i>Accessible in [[Act 3]]</i></b>
 | id = Fastest in Pharloom
-| title = [[File:Sprint Quest Icon.png|100px]]<br>[[Fastest in Pharloom|SPRINT:<br>Fastest in Pharloom]]
+| title = [[File:Sprint Quest Icon.png|link=|100px]]<br>[[Fastest in Pharloom|SPRINT:<br>Fastest in Pharloom]]
 | description = Be you nimble? Be you quick? If you would prove yourself Pharloom's fastest bug, meet me at the furthest border of the Far Fields! With all haste!
 | objective = Race Sprintmaster Swift to discover Pharloom's fastest bug.
 | location = <b><i>[[Bellhart]] Wishwall / [[Far Fields]] NPC</i></b>
@@ -589,7 +674,7 @@ Unique Wishes each have their own unique task icon and subheader, and involve co
 }}
 {{TaskEntry
 | id = Passing of the Age
-| title = [[File:Witness Quest Icon.png|100px]]<br>[[Passing of the Age (Wish)|WITNESS:<br>Passing of the Age]]
+| title = [[File:Witness Quest Icon.png|link=|100px]]<br>[[Passing of the Age (Wish)|WITNESS:<br>Passing of the Age]]
 | description = "We speak the wish of the Master Herald, he who signs an Age's end."
 | objective = Under chapel fallen to the monarch's might,<br>Over camp collapsed to the black thread plight,<br>Scorched field on edge, shells black and burned,<br>Up towers spinning, near the surgeon spurned,<br>Cage of one who raged against the silken lie,<br>Fell heart of frost, who soars on high,<br>Past cradle's peak, last test of fitness,<br>That the age may pass, this shroom its witness.
 | location = <b><i>[[Putrified Ducts]] Riddle Tablet</i></b>
@@ -600,7 +685,7 @@ Unique Wishes each have their own unique task icon and subheader, and involve co
 | bottom = true
 | header = <b><i>Accessible in {{Steel Soul Icon Mini|SS}} [[Steel Soul Mode (Silksong)| Steel Soul Mode]]</i></b>
 | id = A Vassal Lost
-| title = [[File:Steel Quest Icon.png|100px]]<br>[[A Vassal Lost|STEEL:<br>A Vassal Lost]]
+| title = [[File:Steel Quest Icon.png|link=|100px]]<br>[[A Vassal Lost|STEEL:<br>A Vassal Lost]]
 | description = "Creature, higher... It has been sent... by Masters served... to retrieve Zi's vassal lost?"
 | objective = Investigate the resting sites marked by Steel Seer Zi to uncover the location of her vassal.
 | location = <b><i>[[Blasted Steps]] NPC</i></b>
@@ -619,9 +704,10 @@ Unique Wishes each have their own unique task icon and subheader, and involve co
 | Image5 = Donate Wish Art.png!Splash screen art for [[#Donate Wishes|Donate Wishes]]
 | Image6 = Delivery Wish Art.png!Splash screen art for [[#Delivery Wishes|Delivery Wishes]]
 | Image7 = Learn Wish Art.png!Splash screen art for [[Bugs of Pharloom]]
-| Image8 = Sprint Wish Art.png!Splash screen art for [[Fastest in Pharloom]]
-| Image9 = Witness Wish Art.png!Splash screen art for [[Passing of the Age (Wish)|Passing of the Age]]
-| Image10 = Steel Wish Art.png!Splash screen art for [[A Vassal Lost]]
+| Image8 = Catch Wish Art.png!Splash screen art for [[Reeler's Rite]]
+| Image9 = Sprint Wish Art.png!Splash screen art for [[Fastest in Pharloom]]
+| Image10 = Witness Wish Art.png!Splash screen art for [[Passing of the Age (Wish)|Passing of the Age]]
+| Image11 = Steel Wish Art.png!Splash screen art for [[A Vassal Lost]]
 }}
 
 == Achievements ==
@@ -861,4 +947,5 @@ Unique Wishes each have their own unique task icon and subheader, and involve co
 
 [[Category:Wishes]]
 
+[[fr:Souhaits]]
 [[pt:Desejos]]

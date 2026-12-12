@@ -9,7 +9,7 @@ Pondcatcher Resting.png|Resting
 | r2 = 18
 | sh1 = 4-6
 | sh2 = 5-8
-|health = 30/{{BT|120}} <br> {{BT|88}} (Fighting [[Shakra]])
+|health = 30/{{BT|120}}<br>{{BT|88}} (fighting [[Shakra]])
 |damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1.2|1|1|1}}
 |numbers_required = 20
 |singnum = 2
@@ -17,28 +17,26 @@ Pondcatcher Resting.png|Resting
 
 {{Quote
 |Hr = Journal
-|Old catcher over Shellwood Pond, bearing a longpin and stricken by the Haunting.<hr/>Once a hunter purely for food, now they hunt unthinking and unending.
+|Old catcher over Shellwood Pond, bearing a longpin and stricken by the Haunting.<hr/>
+Once a hunter purely for food, now they hunt unthinking and unending.
 }}
 
-<b>Pondcatchers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are round, flying bugs wearing a hood wielding a wood-handled long-pin. When out of combat with [[Hornet (Silksong)|Hornet]], they may be found hunting [[Pond Skipper]]s.
+<b>Pondcatchers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are hunters wearing a hood and wielding a longpin.<ref>Pondcatcher [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Old catcher over Shellwood Pond, bearing a longpin and stricken by the Haunting. Once a hunter purely for food, now they hunt unthinking and unending."</i></ref>
 
 == Behaviour and Tactics ==
-When out of combat, Pondcatchers hunt [[Pond Skipper]]s, but they prioritise Hornet once she gets in range.
-The Pondcatcher tries to fly at a diagonal angle to Hornet like most flying enemies, occasionally lowering down to aim a longpin, which it throws in a low arc at Hornet.
+Pondcatchers are usually found resting or hunting [[Pond Skipper]]s, but target [[Hornet (Silksong)|Hornet]] once approached or attacked. They try to fly at a diagonal angle to Hornet, occasionally lowering to aim a longpin, which they then throw in a low arc at Hornet.
 
-Pondcatchers deal {{Damage|1}} with their longpins, as well as on contact.
+Pondcatchers deal 15 damage to enemies that they hit with their longpins.
 
-Pondcatchers deal 15 damage to enemies that are hit with their longpins.
-
-Stay underneath it to avoid the throws, or get above it before it takes off to Needle Bounce. Attacking with the Needle just as the longpin hits negates the contact damage.
+Staying underneath them avoids the throws, while getting above them before they take off allows a [[Needle-bounce]]. Attacking with the Needle just as the longpin hits negates the contact damage.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Pondcatchers have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Pondcatchers have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
 * Hunt to feed...
-* The pond’s bounty...
+* The pond's bounty...
 * Watch the ripples...
 * Read the reeds...
 * To feed... them...
@@ -46,31 +44,31 @@ Stay underneath it to avoid the throws, or get above it before it takes off to N
 }}
 
 == Location ==
-Pondcatchers can be found exclusively in lower [[Shellwood]].
+Pondcatchers can be found in lower [[Shellwood]].
 
 {{Gallery
 |Image1 = Mapshot SS Pondcatcher 01.png!Locations in Shellwood
 |Image2 = Mapshot SS Pondcatcher 02.png!Locations in Shellwood in Act 3
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
-|Image1 = Screenshot SS Pondcatcher 01.png!Pondcatcher in Shellwood
+|Image1 = Screenshot SS Pondcatcher 01.png!Flying
 |Image2 = Screenshot SS Pondcatcher 02.png!Attacking
 |Image3 = Screenshot SS Pondcatcher 03.png!Resting
 |Image4 = Screenshot SS Pondcatcher 04.png!Singing
-|Image5 = Screenshot_SS_Pond_Skipper_06.png!Hunting a [[Pond Skipper]]
-|Image6 = Screenshot_SS_Void_Mass_20.jpg! [[Void Mass]] of Pondcatchers
+|Image5 = Screenshot SS Pond Skipper 06.png!Hunting a Pond Skipper
+|Image6 = Screenshot SS Void Mass 20.png!In a [[Void Mass]]
+|Image7 = Screenshot SS Shellwood 04.png!Corpse in the [[Longpin]] [[tool]] room in Shellwood
 }}
 
-==Trivia==
-
-* The Pondcatcher's use of a longpin to catch prey in the water is likely a reference to fishing [https://en.wikipedia.org/wiki/Harpoon Harpoons].
-* The Pondcatcher's longpin is similar to, but different from Hornet's [[Longpin]] tool.
+== Trivia ==
+* A dead Pondcatcher can be seen in a room where the [[Longpin]] tool is found. The hanging [[Pond Skipper]] corpses, as well as various vats and longpins used by Pondcatchers suggest they used this space to process their quarry and store their equipment.
 * Pondcatchers' cloaks were originally planned to be grey. The change to green was done sometime between December 2020 (EDGE Magazine) and June 2022 (Xbox Showcase).
+
 {{Gallery
-|Image1=Screenshot SS Shellwood Pre-Release.png!December 2020 screenshot
-|Image2=XboxScreenshot Shell Wood.png!June 2022 screenshot
+|Image1 = Screenshot SS Shellwood Pre-Release.png!December 2020 screenshot
+|Image2 = XboxScreenshot Shell Wood.png!June 2022 screenshot
 }}
 
 {{Localisation

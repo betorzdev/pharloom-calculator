@@ -16,7 +16,7 @@ Shadow Charger Idle.png|Idle
 These ones grow large, yet I have never observed them eating, or sleeping. They seem such simple bugs... but I suspect they are not truly our cousins.
 }}
 
-<b>Shadow Chargers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are the bulkier varients of the [[Shadow Creeper (Silksong)|Shadow Creepers]] found deeper within [[The Abyss (Silksong)|the Abyss]] beneath [[Pharloom]].
+<b>Shadow Chargers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are the bulkier variants of the [[Shadow Creeper (Silksong)|Shadow Creepers]] found deeper within [[The Abyss (Silksong)|the Abyss]] beneath [[Pharloom]].
 
 == Behaviour and Tactics ==
 The Shadow Charger crawls along the ground at a slow pace when idle, turning around once it reaches an edge. Unlike its smaller counterpart, it will not spawn climbing vertically on any walls. When it sees Hornet or if Hornet gets especially close when it is facing away, it rears for a moment and then charges in Hornet's direction, stopping either after Hornet cannot be reached, Hornet gets behind it, or a second has passed since the last time it targeted her. If it reaches an edge, it turns around, which does not cancel the Charge.
@@ -41,7 +41,7 @@ A total of three Shadow Chargers can be found scattered throughout [[The Abyss (
 * Unlike their smaller kin, Shadow Chargers bleed out [[Void]] upon death.
 {{Localisation
 |DEname = Schattenstürmer
-|DEmeaning = Shadow Striker
+|DEmeaning = Shadow Striker<br><small><i>Stürmer</i> is primarily used in sport for aggressive roles (such as a striker in football)</small>
 |ESname = Embestidor sombrío
 |ESmeaning = Shadowy Charger
 |FRname = Batailleur Obscure

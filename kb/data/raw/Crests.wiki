@@ -7,7 +7,7 @@ __NOTOC__
 | Hr = Hornet
 }}
 
-<b>Crests</b> are a special type of collectible in <i>[[Hollow Knight: Silksong]]</i> that allow [[Hornet (Silksong)|Hornet]] to use different [[Needle]] attacks and equip different [[Tools]].
+<b>Crests</b> are a special type of collectible in <i>[[Hollow Knight: Silksong]]</i>. Formed from the essence of Pharloom's favoured fallen found within chapels, they allow [[Hornet (Silksong)|Hornet]] to use different sets of [[Needle]] attacks and equip different amount of [[Tools]] and [[Silk Skills]].<ref>{{cite|manualss|: <i>"Hidden in the deepest caves are chapels dedicated to the kingdom's favoured fallen. Hornet can extract their essence in the form of a Crest, claiming their skills and understanding for herself."</i>}}</ref>
 
 == Crests ==
 Crests alters Hornet's attacks with the [[Needle]], as well as giving her a new unique ability. Each Crest changes the design of the HUD around the wheel in the upper left to indicate which Crest is equipped, and some designs change further to indicate when the Crest's mechanic is active.
@@ -47,7 +47,7 @@ Crests alters Hornet's attacks with the [[Needle]], as well as giving her a new 
 |-
 ! align="center" | [[File:Cursed Crest File.png|link=Cursed Crest|100px]]
 [[Cursed Crest]]
-| N/A
+| <i>N/A</i>
 | align="center" | None
 |- style="border-top: 0.15rem dashed rgba(255, 255, 255, 0.3);"
 ! align="center" | [[File:Witch Crest File.png|link=Witch Crest|100px]]
@@ -65,9 +65,18 @@ Crests alters Hornet's attacks with the [[Needle]], as well as giving her a new 
 | <i>Cast the blade forward and strengthen Silk Skills with powerful runes.
 | align="center" | {{CrestSlot|Skill}}{{CrestSlot|Skill}}{{CrestSlot|Skill}}│{{CrestSlot|BlueLocked}}{{CrestSlot|BlueLocked}}
 |-
+! align="center" | [[File:Seafarer Crest 1 File.png|link=Seafarer Crest|100px]]
+{{SS CP Icon Mini|Sea of Sorrow}} [[Seafarer Crest]]
+| <i>Skewer enemies and follow up with rending cuts.
+| align="center" rowspan="2" | {{CrestSlot|Skill}}|{{CrestSlot|Red}}{{CrestSlot|RedLocked}}│{{CrestSlot|Blue}}{{CrestSlot|BlueLocked}}│{{CrestSlot|Yellow}}{{CrestSlot|YellowLocked}}
+|- style="border-top: 0.15rem dashed rgba(255, 255, 255, 0.3);"
+! align="center" | [[File:Seafarer Crest 2 File.png|link=Seafarer Crest|100px]]
+{{SS CP Icon Mini|Sea of Sorrow}} [[Seafarer Crest|Seafarer Crest (Evolved)]]
+| <i>Skewer enemies and follow up with rending cuts. Bind to temporarily empower rends.
+|-
 ! align="center" | [[File:No Crest.png|link=Cloakless Crest|100px]]
 [[Cloakless Crest]]
-| N/A
+| <i>N/A</i>
 | align="center" | None
 |}
 

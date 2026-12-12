@@ -52,7 +52,7 @@ Slubberlugs are found in [[Bilewater]], in the large dead-end tunnel midway up t
 :"<i>Snapping younger relative of a Muckroach, more maggot than bug.</i>"
 {{Localisation
 |DEname = Schlabberneck
-|DEmeaning =
+|DEmeaning =Portmanteau of <i>schlabbern</i> (loud licking of a liquid, especially for animals, or careless dirtying of something while eating) and <i>schlecken</i> (lick)
 |ESname = Suciacuajo
 |ESmeaning = Portmanteau of <i>sucio</i> (dirty) and <i>renacuajo</i> (tadpole).
 |FRname = Férovore

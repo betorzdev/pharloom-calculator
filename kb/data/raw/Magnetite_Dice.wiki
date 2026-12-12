@@ -47,11 +47,12 @@ The dice are only able to block the last hit of multihit attacks ({{Damage|1+1}}
 The Magnetite Dice are one of the only Yellow Tools to provide an advantage in combat. This means they can be added onto any combat build at effectively no cost, making them worth using in most combat situations despite the unreliable luck based effect.
 
 The Magnetite Dice also give a small boost to a couple of luck-based events:
-* The chance of landing a critical hit with the [[Wanderer Crest]] is raised from 2% to 2.2%
-* The drop rate of [[Silver Bells]] is increased from 25% to 30%
+* The chance of landing a critical hit with the [[Wanderer Crest]] is raised from 2% to 2.2%.
+* The drop rate of [[Silver Bells]] is increased from 25% to 30%.
+* The chance of taking 2-5 rather than 3-4 hits to ignite an enemy with [[Flintslate]] is increased from 20% to 22%. This makes extreme values slightly more likely, but does not actually change the average number of hits needed to ignite an enemy.
 
 == How to Acquire ==
-* Prior to defeating the [[Cogwork Dancers]] or obtaining the [[Clawline]]: Given by [[Lumble the Lucky]] if you win against him after he runs out of [[Rosaries]].
+* Prior to defeating the [[Cogwork Dancers]] or obtaining the [[Clawline]]: Given by [[Lumble the Lucky]] if you win against him after he runs out of [[Rosaries]]. It is possible to play the game [[Lumble the Lucky#How to Play|skillfully]] to guarantee a win.
 * After defeating the Cogwork Dancers or obtaining the Clawline: Found next to Lumble's body.
 * [[Act 3]]: Sold by [[Grindle]] for {{R|300}}.
 
@@ -73,7 +74,7 @@ The Magnetite Dice also give a small boost to a couple of luck-based events:
 | Tool1 = Magnetite Brooch
 | Tool1Desc = The delay before Rosaries are pulled towards Hornet is reduced by 30%.<ref group=Source><code>CurrencyObjectBase::Getter()</code> in <code>Assembly-CSharp.dll</code></ref>
 | Tool2 = Flintslate
-| Tool2Desc = Increases the chances of a "lucky hit" (which has a chance of needing fewer hits in a row to ignite an enemy) by 2%.<ref group=Source><code>DamageEnemies.DoEnemyDamageNailImbuement()</code> in <code>Assembly-CSharp.dll</code></ref> 
+| Tool2Desc = Increases the chance of a taking 2-5 hits instead of 3-4 hits to ignite an enemy from 20% to 22%.<ref group=Source><code>DamageEnemies.DoEnemyDamageNailImbuement()</code> in <code>Assembly-CSharp.dll</code></ref> 
 | Tool3 = Wanderer Crest
 | Tool3Img = Wanderer Crest File
 | Tool3Desc = Multiplies the chance of a critical hit by 1.1, increasing it to 2.2%.

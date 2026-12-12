@@ -72,7 +72,7 @@ In the final build, these three enemies do not specifically work together unique
 * While a [[Silk Flies|Silk Fly]] is released upon a Lampbearer's lamp being broken, the silhouette of the bug inside an intact lamp does not match a Silk Fly's shape, instead resembling a [[Charged Lumafly|Lumafly]].
 {{Localisation
 |DEname = Lampenträger
-|DEmeaning = Lampholder
+|DEmeaning = Lampbearer
 |ESname = Portalámparas
 |ESmeaning = Lampbearer
 |FRname = Porte-lumière

@@ -37,3 +37,5 @@
 [[File:HJ_Pilgrim Hulk.png|35x35px|link=Pilgrim Hulk]] Pilgrim Hulk, right
 | Pilgrim Hulk leaps out of the ground and bounces towards the centre.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

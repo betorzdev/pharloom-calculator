@@ -53,6 +53,7 @@ Found in [[The Abyss (Silksong)|the Abyss]], in the upper east passage of [[The 
 
 == Trivia ==
 * The Farsight icon appears on the <i>Completion</i> [[Achievements (Silksong)|achievement]].
+* The sprite for Farsight in the Bellhome has a transparent hole near the base that appears to be an art oversight; this hole isn't noticeable during normal gameplay due to the Farsight being placed on a dark background and usually covered by foreground elements.
 
 {{Localisation
 |DEname = Weitblick

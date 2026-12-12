@@ -78,7 +78,7 @@ In [[Act 3]], a [[black-threaded]] Underloft is fought during the [[Enemy Gauntl
 
 {{Localisation
 |DEname = Unterschmeißer
-|DEmeaning = Under Thrower
+|DEmeaning = Under Thrower<br><small><i>Schmeißflige</i> also is the German word for blowfly</small>
 |ESname = Lanzador subterráneo
 |ESmeaning = Underground Launcher
 |FRname = Sous-loftin

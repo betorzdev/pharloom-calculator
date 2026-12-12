@@ -1,3 +1,4 @@
+{{WIP}}
 {{Quote|Hr=SS
 |Once this wishwall is up, bugs'll be able to seek help from any able shell around. You could even try granting a couple of wishes yourself, missy!
 |[[Flick the Fixer]]
@@ -31,7 +32,7 @@ There are a total of three wishwalls in [[Pharloom]], one in each of the main se
 |-
 ! [[Choral Chambers#Sub-area: Songclave|Songclave]]
 | Available after ringing the [[Bellshrine]] in the [[First Shrine]] and returning after meeting the [[Caretaker]].<ref>[[Caretaker]]: <i>"Well, what's done is done, and what's rung is rung. Just make sure you come back here soon, you lout! You can help me deal with all the dirty little pilgrims and desperate scavengers who turn up."</i></ref>
-| [[File:Mapshot SS Songclave Wishwall.png|center|150x150px]]
+| [[File:Mapshot SS Jubilana 01.png|center|150x150px]]
 |}
 
 == Gallery ==
@@ -63,6 +64,34 @@ There are a total of three wishwalls in [[Pharloom]], one in each of the main se
 == Trivia ==
 * In <i>Silksong</i>'s reveal trailer, Bellhart's wishwall and Songclave's wishwall were placed in different locations, closer to their respective [[Fast Travel (Silksong)|fast travel stations]].<ref>[https://www.youtube.com/watch?v=pFAknD_9U7c Hollow Knight: Silksong Reveal Trailer]</ref>
 
+{{Localisation
+|DEname = Wunschwand
+|DEmeaning = Wishwall
+|ESname = Muro de deseos
+|ESmeaning = Wall of Wishes
+|FRname = Mur à souhaits
+|FRmeaning = Wall of Wishes
+|ITname = Albo dei desideri
+|ITmeaning = Notice board of Wishes
+|JAname = 願いの壁
+|JAromanised = Negai no kabe
+|JAmeaning = Wall of Wishes
+|KOname = 소원의 벽
+|KOromanised = 
+|KOmeaning = 
+|PTname = Painel de Desejos
+|PTmeaning = Panel of Wishes
+|RUname = Стена желаний
+|RUromanised = 
+|RUmeaning = 
+|TWname = 祈願牆
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 祈愿墙
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = QUESTBOARD
+}}
 
 {{Refs|hr=SS}}
 

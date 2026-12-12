@@ -11,22 +11,21 @@ Swamp Squit Idle.png|Idle
 |numbers_required = 30
 |singnum=2
 }}
+
 {{Quote
 |Hr = Journal
-|Plentiful pest with a sharp proboscis and a belly full of bile.<hr/>More dangerous in the moment of its explosive and corrosive death than it ever was in life.
+|Plentiful pest with a sharp proboscis and a belly full of bile.<hr/>
+More dangerous in the moment of its explosive and corrosive death than it ever was in life.
 }}
 
-<b>Swamp Squits</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are plentiful pests with sharp proboscises and bellies full of bile.<ref>Swamp Squit [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Plentiful pest with a sharp proboscis and a belly full of bile."</i></ref> Their species is a member of the [[Squits|Squit]] family.
+<b>Swamp Squits</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are plentiful [[Squits]] with sharp proboscises and bellies full of bile.<ref>Swamp Squit [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Plentiful pest with a sharp proboscis and a belly full of bile."</i></ref>
 
 == Behaviour and Tactics ==
-Swamp Squits hover around in a small area or hang on walls when not aggressive.<br>
-When a Swamp Squit spots Hornet, it follows her while maintaining distance, then attacks by darting towards her. It bounces back slightly if it hits a wall while lunging.
+Swamp Squits hover around in a small area or hang on walls when not aggressive. When a Swamp Squit spots [[Hornet (Silksong)|Hornet]], it follows her while maintaining distance, then attacks by darting towards her. It bounces back slightly if it hits a wall while lunging.
 
-When a Swamp Squit dies, it pauses in the air whilst building up toward bursting, and then leaves behind a green explosion that deals {{Damage|2}}. Other Swamp Squits and [[Miremite]]s are instantly killed when caught in this explosion, triggering their explosions as well.
+When a Swamp Squit dies, it pauses in the air while building up towards bursting, and then leaves behind a green explosion that deals {{Damage|2}}. Other Swamp Squits and [[Miremite]]s are instantly killed when caught in this explosion, triggering their explosions as well.
 
-Swamp Squits deal {{Damage|1}} with their lunge and upon contact.
-
-Dead Swamp Squits respawn after 5 seconds if Hornet is far away enough from their chosen respawn point or after Hornet re-enters the room.
+Dead Swamp Squits respawn after 5 seconds if Hornet is far enough away from their chosen respawn point or after Hornet re-enters the room.
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -37,26 +36,25 @@ Dead Swamp Squits respawn after 5 seconds if Hornet is far away enough from thei
 }}
 
 == Location ==
-Swamp Squits can be found all over [[Bilewater]], with each room having several predetermined locations that a Swamp Squit can choose to spawn at. Only a certain number of Swamp Squits can exist in the room at a time.
+Swamp Squits can be found throughout [[Bilewater]], with each room having several predetermined locations that a Swamp Squit can choose to spawn at. Only a certain number of Swamp Squits can exist in the room at a time.
 {{Gallery
-|Image1 = Mapshot SS Swamp Squit 01.png!Number of spawns in Bilewater
-|Image2 = Mapshot SS Swamp Squit 02.png!Location of spawns in Bilewater
+|Image1 = Mapshot SS Swamp Squit 02.png!Locations in Bilewater
+|Image2 = Mapshot SS Swamp Squit 01.png!Number of spawns
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Swamp Squit 01.png!Resting on wall
-|Image2 = Screenshot SS Swamp Squit 02.png!Swamp Squit in Bilewater
+|Image2 = Screenshot SS Swamp Squit 02.png!Flying
 |Image3 = Screenshot SS Swamp Squit 03.png!Attacking
-|Image4 = Screenshot SS Swamp Squit 04.png!Death Explosion
-|Image5 = Screenshot SS Swamp Squit 05.png!Singing
-|Image6 = GIF SS Swamp Squit 01.gif!Regenerating
+|Image4 = Screenshot SS Swamp Squit 04.png!Death explosion
+|Image5 = Screenshot SS Swamp Squit 05.png!Reacting to the Needolin
+|Image6 = GIF SS Swamp Squit 01.gif!Spawning
 }}
 
-==Trivia==
-* Swamp Squits have the same Needolin dialogue as the [[Miremite]] and [[Spit Squit]].
-* Swamp Squits share a similar name and visual design as the [[Squit]]s from <i>[[Hollow Knight]]</i>.
-** Interestingly, this name similarity is not preserved in all translations of the game, perhaps due to different teams translating both games.
+== Trivia ==
+* Swamp Squits share their Needolin dialogue with [[Miremite]]s and [[Spit Squit]]s.
+* Earlier in development, their blood was referred to as "muckblood" and was intended to be extracted for [[Alchemist Zylotol]]'s [[Cut Content (Silksong)#Wishes|cut wish]].<ref>[https://youtu.be/0rivR2lbTyQ?t=73 Nearly All Silksong Enemy Cut Content and Unused Behaviour] (1:13)</ref>
 
 {{Localisation
 |DEname = Sumpfskit

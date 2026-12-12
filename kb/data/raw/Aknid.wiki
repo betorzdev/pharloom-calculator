@@ -5,23 +5,21 @@
 |health = 15/{{BT|60}}
 |damage_modifiers = {{SS Spaced Damage Modifiers|1|1|1|1|1}}
 |numbers_required = 15
-|singnum=1
 }}
 
 {{Quote
 |Hr = Journal
-|Winged insect that feeds upon moss and lichen in the caves above Bone Bottom.<hr/>In its natural state it would avoid potential predators, but Pharloom's Haunting now compels it to aggression. Fortunately, its jaws are ill-suited for combat.
+|Winged insect that feeds upon moss and lichen in the caves above Bone Bottom.<hr/>
+In its natural state it would avoid potential predators, but Pharloom's Haunting now compels it to aggression. Fortunately, its jaws are ill-suited for combat.
 }}
 
 <b>Aknids</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are winged insects feeding upon moss and lichen, compelled to aggression by the [[Haunting]].<ref>Aknid [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Winged insect that feeds upon moss and lichen in the caves above Bone Bottom. In its natural state it would avoid potential predators, but Pharloom's Haunting now compels it to aggression."</i></ref>
 
 == Behaviour and Tactics ==
-Aknids can be found hovering in the air or eating moss on walls and floors. When they spot [[Hornet (Silksong)|Hornet]], they fly towards her, dealing {{damage|1}} upon contact. They have poor turning ability but can fly with brief bursts of speed. Some Aknids can be found carrying a [[Mossberry]] or [[Flea]], and fly along a predetermined route instead of targeting Hornet. Playing the [[Needolin]] forces them to drop what they are carrying.
-
-When faced with Aknids, the best strategy is to attack them from below. They quickly move towards Hornet, but her damage far outpaces their health. If they bolt towards Hornet, try performing a [[Needle]] bounce or multiple needle slashes.
+Aknids can be found hovering in the air or eating moss on walls and floors. When they spot [[Hornet (Silksong)|Hornet]], they fly towards her, dealing {{Damage|1}} upon contact. They have poor turning ability but can fly with brief bursts of speed. Some Aknids can be found carrying a [[Mossberry]] or [[flea]], and fly along a predetermined route instead of targeting Hornet. Playing the [[Needolin]] forces them to drop what they are carrying.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Aknids have their health quadrupled. They gain one of the following [[Black-Threading#Movesets|void attacks]]: Void Blades, Void Tendrils, or Void Projectiles.
+[[Black-threaded]] Aknids have their health quadrupled. They gain one of the following [[Black-Threading#Movesets|Void attacks]]: Void Blades, Void Tendrils, or Void Projectiles.
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -32,9 +30,9 @@ When faced with Aknids, the best strategy is to attack them from below. They qui
 }}
 
 == Location ==
-Aknids are most commonly found in [[Bone Bottom]], but they also appear in the lowest part of [[Shellwood]]. A few of them can be found holding [[Mossberries]] and do not respawn after dropping the berries. If the Aknid holding a Mossberry above the Bone Bottom settlement has not been defeated before the start of [[Act 3]], it will move one room to the east. One Aknid appears on the left side of the room where the [[Weaver Burial Spire]] is located once the [[Silkspear]] has been acquired from the spire.
+Aknids can mainly be found in [[Bone Bottom]], but they also appear in [[Shellwood]] and the [[Wormways]].
 
-Two Aknids can be seen in the [[Wormways]], one of them carrying a [[Flea]].
+A few Aknids can be found holding [[Mossberries]] and do not respawn after dropping the berries. If the Aknid holding a Mossberry above the Bone Bottom settlement is not defeated before the start of [[Act 3]], it moves one room to the east. One Aknid appears on the left side of the room where the [[Weaver Burial Spire]] is located once the [[Silkspear]] is acquired from the spire.
 
 {{Gallery
 |Image1 = Mapshot SS Aknid 01.png!Locations in Bone Bottom
@@ -43,8 +41,8 @@ Two Aknids can be seen in the [[Wormways]], one of them carrying a [[Flea]].
 |Image4 = Mapshot SS Aknid 03.png!Locations in the Wormways
 }}
 
+== Gallery ==
 {{Gallery
-|Title = Gallery
 |Image1= Screenshot SS Aknid 03.png!In Bone Bottom
 |Image2= Screenshot SS Aknid 04.png!In Mosshome
 |Image3= Screenshot SS Aknid 05.png!In Shellwood
@@ -52,12 +50,12 @@ Two Aknids can be seen in the [[Wormways]], one of them carrying a [[Flea]].
 |Image5= Screenshot SS Aknid 07.png!Reacting to the Needolin
 |Image6= Screenshot SS Aknid 01.png!Chewing moss growth on a body
 |Image7= Screenshot SS Aknid 02.png!Holding a Mossberry
-|Image8= Screenshot SS Aknid 08.png!Holding a Flea
+|Image8= Screenshot SS Aknid 08.png!Holding a flea
 }}
 
 == Trivia ==
-* Aknids were used by [[Snail Shamans]] as one of the ingredients for the Anguished Aura.<ref>[[Ruined Chapel]] [[Lore_Tablets_(Silksong)#Ruined_Chapel|Lore Tablet]]: <i>"Anguished Aura<br> Eight masks hard, swirled soul enraged.<br> Twelve aknids flat, all juices strained.<br> Six pilgrims living, hung long to drain."</i></ref>
-* Aknids are leftover [[Cut_Content_(Silksong)/Areas#Aspid_(Cloverland)|Aspid enemies]] and have a [[Cut_Content_(Silksong)/Enemies#Aspid_(Cloverland)|cut attack]] where they would spit a yellow projectile towards Hornet.
+* Aknids were used by [[Snail Shamans]] as one of the ingredients for the Anguished Aura.<ref>[[Ruined Chapel]] [[Lore Tablets (Silksong)#Ruined Chapel|Lore Tablet]]:<br><i>"Anguished Aura<br> Eight masks hard, swirled soul enraged.<br> Twelve aknids flat, all juices strained.<br> Six pilgrims living, hung long to drain."</i></ref>
+* Aknids are leftover [[Cut Content (Silksong)/Areas#Aspid (Cloverland)|Aspid enemies]] and have a [[Cut Content (Silksong)/Enemies#Aspid (Cloverland)|cut attack]] where they would spit a yellow projectile towards Hornet.<ref>[https://youtu.be/0rivR2lbTyQ?t=15 Nearly All Silksong Enemy Cut Content and Unused Behaviour] (0:15)</ref>
 
 {{Localisation
 |DEname = Aknide

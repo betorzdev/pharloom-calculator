@@ -80,7 +80,7 @@ There are a total of three Weaver Effigies that can be obtained.
 }}
 {{Localisation
 |DEname = Weberabbild
-|DEmeaning = Weaver Image
+|DEmeaning = Weaver Image<br><small><i>Abbild</i> specifically means image/portrait of something</small>
 |ESname = Efigie de Tejedora
 |ESmeaning = Weaver effigy
 |FRname = Effigie de tisserande

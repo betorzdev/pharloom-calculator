@@ -32,3 +32,5 @@
 [[File:HJ_Skarrwing.png|35x35px|link=Skarrwing]] Skarrwing, top left
 | Skarrwing arrives shortly after.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

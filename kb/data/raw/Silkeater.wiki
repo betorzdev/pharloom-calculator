@@ -24,7 +24,7 @@ Consume the Silkeater to retrieve a cocoon after falling in battle.
 == Use ==
 Silkeaters may be consumed from the inventory to immediately retrieve Hornet's [[Cocoon]], regardless of where it is in the world. If a Silkeater is consumed while no Cocoon exists, it does nothing.
 
-{{Steel Soul Icon Mini|SS}} In [[Steel Soul Mode (Silksong)|Steel Soul Mode]], Silkeaters can be sold to [[Skynx]] for {{R|46–154}}.<ref group="Note">Skynx gives either {{R|50}}, {{R|100}}, or {{R|150}}, with a variation of up to {{R|4}}.</ref>
+{{Steel Soul Icon Mini|SS}} In [[Steel Soul Mode (Silksong)|Steel Soul Mode]], Silkeaters can still be consumed but have no effect as Hornet's death does not result in a retrievable Cocoon. Silkeaters can instead be sold to [[Skynx]] for {{R|46–154}}.<ref group="Note">Skynx gives either {{R|50}}, {{R|100}}, or {{R|150}}, with a variation of up to {{R|4}}.</ref>
 
 {{Gallery
 |Image1 = Mapshot SS Skynx.png!{{Steel Soul Icon Mini|SS}} Location in Sinner's Road
@@ -128,7 +128,7 @@ Not available in {{Steel Soul Icon Mini|SS}}[[Steel Soul Mode (Silksong)|Steel S
 }}
 {{Localisation
 |DEname = Seidenfresser
-|DEmeaning = Silkeater or Silk Glutton
+|DEmeaning = Silkeater<br><small>The verb <i>fressen</i> is specifically used for animals, and has a connotation of eating messily.</small>
 |ESname = Devoraseda
 |ESmeaning = Silkeater
 |FRname = Dévoreur de Soie

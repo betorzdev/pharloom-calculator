@@ -85,7 +85,7 @@ Fearful Pilgrim is found meditating in Bone Bottom Bellway station. Her corpse c
 
 {{Localisation
 |DEname = Furchtsame Pilgerin
-|DEmeaning = Fearful Pilgrim
+|DEmeaning = Fearful Pilgrim (feminine)
 |ESname = Peregrina Cobarde
 |ESmeaning = Cowardly Pilgrim
 |FRname = Pèlerin Craintif

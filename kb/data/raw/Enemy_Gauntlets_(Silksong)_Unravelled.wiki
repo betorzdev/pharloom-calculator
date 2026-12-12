@@ -51,3 +51,5 @@
 |<i>See {{Section link|The Unravelled#Phase 3}}</i>
 |-
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

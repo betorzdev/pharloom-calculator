@@ -191,7 +191,7 @@ Sprintmaster Swift is found at the eastern frontier of [[Far Fields]], reached t
 
 {{Localisation
 |DEname = Sprintmeister Flott
-|DEmeaning = Sprintmaster Swift
+|DEmeaning = Sprintmaster Swift<br><small>Uses the same name as the [[Dashmaster]] charm rather than the [[Sprintmaster]] charm (<i>Laufmeister</i>).</small>
 |ESname = Maestro de Sprints Veloz
 |ESmeaning = Master of Sprint Swift
 |FRname = Maître De La Vitesse Vif

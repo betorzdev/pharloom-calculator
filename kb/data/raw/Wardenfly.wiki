@@ -34,7 +34,7 @@ When not wielding a cage, Wardenflies have several attacks:
 
 Wardenflies always deal {{Damage|2}}.
 
-The Two-Step Lunge attack can easily catch Hornet unawares, as the Wardenfly appears to be idle when between lunges. 
+The Two-Step Lunge attack can easily catch Hornet unaware, as the Wardenfly appears to be idle when between lunges. 
 
 Dashing out from under a Wardenfly's Body Slam is an easy way to avoid any damage. As such, the attack becomes much deadlier when paired with a Spit from another Wardenfly or [[Guardfly]].
 

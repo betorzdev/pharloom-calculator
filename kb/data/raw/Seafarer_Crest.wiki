@@ -1,0 +1,79 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Crest
+|label = Original
+|title1 = Seafarer Crest
+|image1 = <gallery>
+Seafarer Crest Inventory.png|Inventory
+Seafarer Crest.png|HUD
+</gallery>
+|description = Skewer enemies and follow up with rending cuts.
+|attack = Skewering attacks<br>
+Some attacks grapple enemies for follow-up strikes
+|skill = 1
+|red = 1
+|redlock = 1
+|blue = 1
+|bluelock = 1
+|yellow = 1
+|yellowlock = 1
+|location = [[Scourer's Fort]]
+|label2 = Evolved
+|title2 = Seafarer Crest
+|image2 = <gallery>
+Seafarer Crest Inventory 2.png|Inventory
+Seafarer Crest 2.png|HUD
+Seafarer Crest 2 Activated.png|Activated
+</gallery>
+|description2 = Skewer enemies and follow up with rending cuts. Bind to temporarily empower rends.
+|attack2 = 
+|skill2 = 1
+|red2 = 1
+|redlock2 = 1
+|blue2 = 1
+|bluelock2 = 1
+|yellow2 = 1
+|yellowlock2 = 1
+|effects2 = 
+|location2 = [[Hatchery Rock]]
+}}
+
+The <b>Seafarer Crest</b> is a [[Crests|Crest]] introduced in <i>[[Sea of Sorrow]]</i>. It revolves around skewering onto enemies, and being able to deal an extra [[Needle]] strike while skewered onto an enemy.
+
+It is obtained by unlocking a new part of the [[Undersea]] by solving the puzzle given in {{MissingInfo}}.
+
+The Seafarer's Crest consists of the previously explained skewer ability, a custom down-slash and a custom [[Bind]].
+
+The downslash sends you directly downwards. Hitting pogoable hazards or enemies sends you upwards like every other pogo.
+
+The [[Bind|bind]] functions the same, giving three masks of healing, except it heals one at a time, instead of instantly healing {{Damage|3}}.
+
+Upon claiming the [[Crests|crest]], the <i>[[Strength of the Sea]]</i> [[objective]] will be completed.
+
+This [[Crests|crest]] is upgradeable by defeating the second [[Captain Blueblood]] fight, and binding his strength after talking to him. 
+
+The crest now has a new ability of gaining three charges of the crest's ability after [[Bind|Binding]]. 
+
+These Charges increase the damage of the extra [[Needle]] strike dealt when skewered onto an enemy, each time this attack is preformed one charge is spent.
+
+Upon taking damage all three charges are lost.
+
+None of the other functions of the [[Crest]] are changed.
+
+
+== Usefulness ==
+* The grappling of the neutral slash can allow Hornet deal two consecutive strikes, including to airborne enemies.
+* The follow up cut launches Hornet backward, incentivizing hit-and-run tactic, and can be useful when trying to sneak in damage between enemy attacks.
+* Bind can be interrupted with movement, allowing Hornet to move out of harm's way and save any remaining silk.
+* Weaknesses:
+** Hornet is vulnerable to attacks while grappled, making timing important.
+** The follow up cannot trigger if the initial strike is blocked, or has landed on non-enemy targets such as walls.
+** Bind is rather slow.
+** The down-slash has short range which can result in Hornet falling on top of enemies if she is too far when initiating the attack, and the thin shape can make it difficult to hit small fast-moving targets.
+
+
+== Synergies ==
+
+* [[Multibinder]] makes it heal four masks, in the form of {{Damage|1}} + {{Damage|1}} + {{Damage|1}} + {{Damage|1}}. Additionally, that makes [[Claw Mirror|Claw Mirror/s]] do four total explosions, for a total of around 250 damage (as opposed to the raw damage it should deal, 268, due to the extra damage ticks after each explosion not having time to take effect, as they don't stack).
+{{SS Nav Crests}}
+[[Category:Sea of Sorrow]]

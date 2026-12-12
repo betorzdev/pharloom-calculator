@@ -36,7 +36,7 @@ Since this attack covers a wide area and deals heavy damage, take care and avoid
 }}
 
 == Location ==
-Vicious Caranids can be found primarily in the [[Far Fields]], but they also appear in the [[Deep Docks]], the [[Memorium]], and the [[Chapel of the Beast]] within [[Hunter's March]], where they can also be summoned by a [[Savage Beastfly]]. Once the Savage Beastfly is defeated, one Vicious Caranid starts to spawn in the corridor below its arena.
+Vicious Caranids can be found primarily in [[Far Fields]], but they also appear in the [[Deep Docks]], the [[Memorium]], and the [[Chapel of the Beast]] within [[Hunter's March]], where they can also be summoned by a [[Savage Beastfly]]. Once the Savage Beastfly is defeated, one Vicious Caranid starts to spawn in the corridor below its arena.
 
 After [[Forebrothers Signis & Gron]] are defeated, three Vicious Caranids appear in the southeast area of the Deep Docks.
 

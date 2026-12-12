@@ -32,7 +32,7 @@ Complete a mask to strengthen the shell and protect against damage.
 | Hr = SS
 }}
 
-<b>Mask Shards</b> are [[Items (Silksong)|Items]] in <i>[[Hollow Knight: Silksong]]</i> that are used to increase [[Hornet (Silksong)|Hornet]]'s [[Hornet (Silksong)#Health|Health]].
+<b>Mask Shards</b> are [[Items (Silksong)#Upgrades|upgrade items]] in <i>[[Hollow Knight: Silksong]]</i>. They are the fractured parts of an ancient mask that when completed increase [[Hornet (Silksong)|Hornet]]'s maximum [[Hornet (Silksong)#Health|Health]].
 
 == Use ==
 4 Mask Shards are needed to form an Ancient Mask, which increases Hornet's [[Hornet_(Silksong)#Health_and_Silk|maximum health]] by 1.
@@ -193,7 +193,7 @@ Four more Mask Shards are accessible in [[Act 3]], allowing for a total of five 
 
 {{Localisation
 |DEname = Maskenscherbe
-|DEmeaning = Mask Fragment
+|DEmeaning = Mask Shard
 |ESname = Fragmento de máscara
 |ESmeaning = Mask Fragment
 |FRname = Fragment de masque

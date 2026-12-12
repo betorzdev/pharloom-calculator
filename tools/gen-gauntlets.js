@@ -33,6 +33,10 @@ function fail(msg) { throw new Error('gen-gauntlets: ' + msg); }
    reads them): the arena's own flag when it has one, 'bool' (sceneData, the component's object
    name) or 'flag' (playerData, its setPDBoolOnEnd). A few aren't a BattleScene, or save nothing:
    those take what the fight leaves behind, the boss defeated or the reward's pickup. */
+// Subpages the wiki renamed (December 2026: "Sinner's Road 1" and "Whiteward 1" lost their number
+// once each area was left with one): the site keeps their ids, which saved progress and js/requires.js
+// carry.
+const KEPT = { "Sinner's Road": 'sinners-road-1', Whiteward: 'whiteward-1' };
 const DONE = {
   groal: ['flag', 'DefeatedSwampShaman'],
   'bone-bottom': ['bool', 'Chapel_Wanderer', 'Battle Scene'],
@@ -244,13 +248,14 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
     }
     if (!waves.length) fail(`${sub}: no waves`);
     const areaId = areaByEn.get(norm(area));
+    const id = KEPT[sub] || W.slug(sub);
     out.push({
-      id: W.slug(sub), area: areaId || undefined,
+      id, area: areaId || undefined,
       place: place ? (N.gameName(place) || { es: place, en: place }) : undefined,
-      reward: reward || droppedBy(SCENE[W.slug(sub)] || fail(`${sub}: no scene in SCENE`), DONE[W.slug(sub)] || fail(`${sub}: no condition in DONE`), D) || undefined, waves, done: REMOVED(DONE[W.slug(sub)] || fail(`${sub}: no condition in DONE`)),
-      gone: goneOf(W.slug(sub), DONE[W.slug(sub)]),
-      scene: SCENE[W.slug(sub)] || fail(`${sub}: no scene in SCENE`),
-      act: ACT[W.slug(sub)] || fail(`${sub}: no Act in ACT`),
+      reward: reward || droppedBy(SCENE[id] || fail(`${sub}: no scene in SCENE`), DONE[id] || fail(`${sub}: no condition in DONE`), D) || undefined, waves, done: REMOVED(DONE[id] || fail(`${sub}: no condition in DONE`)),
+      gone: goneOf(id, DONE[id]),
+      scene: SCENE[id] || fail(`${sub}: no scene in SCENE`),
+      act: ACT[id] || fail(`${sub}: no Act in ACT`),
     });
   }
   if (out.length !== 49) fail(`${out.length} gauntlets, the wiki says 49`);

@@ -65,3 +65,5 @@
 [[File:HJ_Karak Gor.png|35x35px|link=Karak Gor]] Karak Gor x2, left and right
 | Karak Gor will destroy any coral spikes they run into.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

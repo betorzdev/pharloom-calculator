@@ -19,22 +19,18 @@ Splinter Hidden.png|Hidden
 Avoiding their ambush is a good test of my senses, and my ability to rapidly retaliate.
 }}
 
-<b>Splinters</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are members of the [[Splinter Tribe]] with sharp forearms and bulging eyes.
+<b>Splinters</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are members of the [[Splinter Tribe]] that can stay still for long periods but move swiftly once disturbed.<ref>Splinter [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Insect formed to imitate a branch, capable of remaining perfectly still for long periods, but unexpectedly swift when roused."</i></ref>
 
 == Behaviour and Tactics ==
-Splinters hide as background objects until Hornet gets close, at which point they shake and then pop out to begin their attack. Splinters are much more cautious than Splinterhorns.
+Splinters hide as branches until [[Hornet (Silksong)|Hornet]] gets close, at which point they shake and then emerge to begin their attack. They are much more cautious than [[Splinterhorn]]s.
 
-Splinters frequently move backwards and forwards between attacks, and slash horizontally at Hornet once she is in range, rapidly hitting for {{Damage|1+1}}.
-
-Splinters deal {{Damage|1}} upon contact.
+Splinters frequently move backwards and forwards between attacks, and slash horizontally at Hornet once she is in range, comboing her for {{Damage|1+1}}.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Splinters have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Splinters have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
-{{SS Needolin
-| columns = 2
-|
+{{SS Needolin|columns=2|
 * Hidey, hidey, here I lay!
 * Monster, monster, run away!
 * Brother, brother, time to play!
@@ -42,25 +38,24 @@ Splinters deal {{Damage|1}} upon contact.
 }}
 
 == Location ==
-Splinters can be found in [[Shellwood]]. Two can be found in the long room to the right of [[Shellwood]]'s rightmost bench.
+Splinters can be found in [[Shellwood]]. Two are encountered during the [[Enemy Gauntlets (Silksong)/Shellwood 1|enemy gauntlet]] in the eastern part of the area.
 
 {{Gallery
 |Image1 = Mapshot SS Splinter 01.png!Locations in Shellwood
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Splinter 01.png!Disguised
-|Image2 = Screenshot SS Splinter 02.png!Splinter in Shellwood
+|Image2 = Screenshot SS Splinter 02.png!Alerted
 |Image3 = Screenshot SS Splinter 03.png!Attacking
-|Image4 = Screenshot SS Splinter 04.png!Singing
-|Image5 = Screenshot_SS_Void_Mass_18.jpg![[Void Mass]] of [[Splinterhorn|Splinterhorns]] and Splinters
-
+|Image4 = Screenshot SS Splinter 04.png!Reacting to the Needolin
+|Image5 = Screenshot SS Void Mass 18.png!In a [[Void Mass]]
 }}
 
-==Trivia==
-* Splinters have the same Needolin dialogue as the [[Splinterhorn]].
-* Splinters have the same set of disguised sprites as the [[Splinterhorn]].
+== Trivia ==
+* Splinters share their [[Needolin]] dialogue with [[Splinterhorn]]s and [[Splinterbark]]s.
+* Splinters have the same set of disguised sprites as Splinterhorns.
 
 {{Localisation
 |DEname = Splitter
@@ -87,5 +82,7 @@ Splinters can be found in [[Shellwood]]. Two can be found in the long room to th
 |ZHmeaning = Splinterer
 |CODEname = STICK_INSECT
 }}
+
 {{Refs|hr=ss}}
+
 {{SS Nav Enemies}}

@@ -6,7 +6,7 @@ __NOTOC__
 The kingdom of [[Pharloom]] boasts a vast array of bizarre creatures and constructs alike, most of which are [[Haunting|haunted]]. All enemies can be listed in the [[Hunter's Journal (Silksong)|Hunter's Journal]].
 
 == Compendium ==
-{| class="table mw-collapsible" style="width: 100%; text-align: center;"
+{| class="table mw-collapsible mw-collapsed" style="width: 100%; text-align: center;"
 ! colspan="5"|
 
 <h3>Main Game</h3>
@@ -805,6 +805,99 @@ The kingdom of [[Pharloom]] boasts a vast array of bizarre creatures and constru
 |-
 
 |}
+{{Hr|SS}}
+
+{| class="table mw-collapsible mw-collapsed" style="width: 100%; text-align: center;"
+! colspan="5"|
+
+<h3>{{SS CP Icon Mini|Sea of Sorrow}} <i>[[Sea of Sorrow]]</i> Content</h3>
+|-
+| colspan="5" |
+|-
+| width="20%" |[[File:HJ Squib.png|60x60px|center|link=Squib]]
+| width="20%" |[[File:HJ Kuttler.png|60x60px|center|link=Kuttler]]
+| width="20%" |[[File:HJ Saltspore.png|60x60px|center|link=Saltspore]]
+| width="20%" |[[File:HJ Groll.png|60x60px|center|link=Groll]]
+| width="20%" |[[File:HJ Heavy Groll.png|60x60px|center|link=Heavy Groll]]
+|-
+|[[Squib]]
+|[[Kuttler]]
+|[[Saltspore]]
+|[[Groll]]
+|[[Heavy Groll]]
+|-
+| colspan="5" |<hr/>
+|-
+| width="20%" |[[File:HJ Abersham the Insatiable.png|60x60px|center|link=Abersham the Insatiable]]
+| width="20%" |[[File:HJ Gust Clam.png|60x60px|center|link=Gust Clam]]
+| width="20%" |[[File:HJ Clambeast.png|60x60px|center|link=Clambeast]]
+| width="20%" |[[File:HJ Flinnskipper.png|60x60px|center|link=Flinnskipper]]
+| width="20%" |[[File:HJ Hook Hermit.png|60x60px|center|link=Hook Hermit]]
+|-
+|[[Abersham the Insatiable]]
+|[[Gust Clam]]
+|[[Clambeast]]
+|[[Flinnskipper]]
+|[[Hook Hermit]]
+|-
+| colspan="5" |<hr/>
+|-
+| width="20%" |[[File:HJ Harpoon Hermit.png|60x60px|center|link=Harpoon Hermit]]
+| width="20%" |[[File:HJ Winged Hermit.png|60x60px|center|link=Winged Hermit]]
+| width="20%" |[[File:HJ Scourer Hookswain.png|60x60px|center|link=Scourer Hookswain]]
+| width="20%" |[[File:HJ Scourer Rigfly.png|60x60px|center|link=Scourer Rigfly]]
+| width="20%" |[[File:HJ Scourer Cannoneer.png|60x60px|center|link=Scourer Cannoneer]]
+|-
+|[[Harpoon Hermit]]
+|[[Winged Hermit]]
+|[[Scourer Hookswain]]
+|[[Scourer Rigfly]]
+|[[Scourer Cannoneer]]
+|-
+| colspan="5" |<hr/>
+|-
+| width="20%" |[[File:HJ Scourer Breacher.png|60x60px|center|link=Scourer Breacher]]
+| width="20%" |[[File:HJ Scourer Pinchclaw.png|60x60px|center|link=Scourer Pinchclaw]]
+| width="20%" |[[File:HJ Scourer Bosun.png|60x60px|center|link=Scourer Bosun]]
+| width="20%" |[[File:HJ Captain Blueblood.png|60x60px|center|link=Captain Blueblood]]
+| width="20%" |[[File:HJ Greensquib.png|60x60px|center|link=Greensquib]]
+|-
+|[[Scourer Breacher]]
+|[[Scourer Pinchclaw]]
+|[[Scourer Bosun]]
+|[[Captain Blueblood]]
+|[[Greensquib]]
+|-
+| colspan="5" |<hr/>
+|-
+| width="20%" |[[File:HJ Laola.png|60x60px|center|link=Laola]]
+| width="20%" |[[File:HJ Laomuu.png|60x60px|center|link=Laomuu]]
+| width="20%" |[[File:HJ Dreadclaw.png|60x60px|center|link=Dreadclaw]]
+| width="20%" |[[File:HJ Creeping Tokk.png|60x60px|center|link=Creeping Tokk]]
+| width="20%" |[[File:HJ Stalking Tokk.png|60x60px|center|link=Stalking Tokk]]
+|-
+|[[Laola]]
+|[[Laomuu]]
+|[[Dreadclaw]]
+|[[Creeping Tokk]]
+|[[Stalking Tokk]]
+|-
+| colspan="5" |<hr/>
+|-
+|
+| width="20%" |[[File:HJ Plasmified Kuttler.png|60x60px|center|link=Plasmified Kuttler]]
+| width="20%" |[[File:HJ Plasmalax.png|60x60px|center|link=Plasmalax]]
+| width="20%" |[[File:HJ Plasmidia.png|60x60px|center|link=Plasmidia]]
+|
+|-
+|
+|[[Plasmified Kuttler]]
+|[[Plasmalax]]
+|[[Plasmidia]]
+|
+|-
+|}
+
 {{Hr|SS}}
 
 ==Trivia==

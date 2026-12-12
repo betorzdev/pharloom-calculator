@@ -5,27 +5,23 @@
 |numbers_required = 8
 |singnum=1
 }}
+
 {{Quote
 |Hr = Journal
 |Fully grown mollusc able to unleash a gushing torrent of burning fluid from its back.<hr/>To survive while storing so much searing fluid within... Before I would have believed it impossible, but Pharloom is home to many marvels.
 }}
 
-<b>Lavalargas</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They're the full-grown versions of [[Lavalug]]s, and can expel much more fluid as a result.
+<b>Lavalargas</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are the fully grown form of [[Lavalug]]s, capable of expelling a huge amount of burning fluid from their backs.<ref>Lavalarga [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Fully grown mollusc able to unleash a gushing torrent of burning fluid from its back."</i></ref>
 
 == Behaviour and Tactics ==
-Lavalargas move back and forth along walls or ceilings, stopping and shooting out a jet of droplets of lava when [[Hornet (Silksong)|Hornet]] moves near them that deals {{Damage|2|type=Fire}}. The jet of lava is shot straight out from the top of the Lavalarga, either vertically or horizontally, depending on which surface the Lavalarga is on, as well as in a smaller radius around it.
-
-When killed, Lavalargas build up before exploding in lava, shooting out in a small radius in all directions.
-
-It should be noted that Lavalargas respawn upon re-entering the room, despite their size.
+Lavalargas crawl back and forth, dealing {{Damage|2}} on contact. When approached, they stop in place and release a spray of burning orange fluid that deals {{Damage|2|type=Fire}}. The fluid is shot straight out from the top of the Lavalarga's back, either vertically or horizontally depending on the surface it is crawling on, as well as in a smaller radius around it. On death, Lavalargas stay in place and shake for a second before bursting, dealing {{Damage|2|type=Fire}}.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Lavalargas have their health doubled. They gain one of the following [[Black-Threading#Movesets|void attacks]]: Void Blades or Void Projectiles.
+[[Black-threaded]] Lavalargas have their health doubled. They spray [[Void]] instead of burning fluid and also gain one of the following [[Black-Threading#Movesets|Void attacks]]: Void Blades or Void Projectiles.
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin
-| columns = 2
-|
+| columns = 2|
 * Feel its burn...
 * Deeper... Hotter...
 * Never enough...
@@ -33,7 +29,7 @@ It should be noted that Lavalargas respawn upon re-entering the room, despite th
 }}
 
 == Location ==
-Lavalargas can be found in the lowest part of the [[Deep Docks]], in the room leading up to the [[Diving Bell]].
+Lavalargas can be found in the lowest part of the [[Deep Docks]], in the room leading up to the [[Diving Bell|diving bell]].
 
 {{Gallery
 |Image1 = Mapshot SS Lavalarga 01.png!Locations in the Deep Docks
@@ -41,12 +37,17 @@ Lavalargas can be found in the lowest part of the [[Deep Docks]], in the room le
 
 ==Gallery==
 {{Gallery
-|Image1 = Screenshot SS Lavalarga 02.png!In Deep Docks
-|Image2 = Screenshot SS Lavalarga 03.png!Burning Spray
+|Image1 = Screenshot SS Lavalarga 02.png!Crawling
+|Image2 = Screenshot SS Lavalarga 03.png!Attacking
 |Image3 = Screenshot SS Lavalarga 05.png!Death explosion
-|Image4 = Screenshot SS Lavalarga 04.png!Singing
-|Image5 = Screenshot SS Lavalarga 01.png!Pair of Lavalurgas
+|Image4 = Screenshot SS Lavalarga 04.png!Reacting to the Needolin
+|Image5 = Screenshot SS Beast Shard 01.png!Lurking
+|Image6 = Screenshot SS Lavalarga 01.png!Pair of Lavalargas
 }}
+
+== Trivia ==
+* Lavalargas share their Needolin dialogue with [[Lavalug]]s and [[Tarmite]]s.
+
 {{Localisation
 |DEname = Lavanorm
 |DEmeaning = Portmanteau of lava and <i>enorm</i> (enormous).

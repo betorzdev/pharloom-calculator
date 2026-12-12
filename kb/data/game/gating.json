@@ -146,6 +146,124 @@
   "Aspid_01|thread_memory vassal": {
    "never": true
   },
+  "Bay_01|breakable boat 5": {
+   "removedBy": [
+    "defeatedBayTownAssault"
+   ]
+  },
+  "Bay_01|breakable boat 6": {
+   "never": true,
+   "removedBy": [
+    "defeatedBayTownAssault"
+   ]
+  },
+  "Bay_Cave_07|Collectable Item Pickup Snag": {
+   "removedBy": [
+    "collectedBayKelpPsalmCylinder"
+   ]
+  },
+  "Bay_Cave_11|Battle Scene": {
+   "removedBy": [
+    "defeatedKelpPirateCrew"
+   ]
+  },
+  "Bay_Cave_11|Remasker New Sharp": {
+   "inside": "Breakable Wall"
+  },
+  "Bay_Cave_12|Remasker New Sharp": {
+   "inside": "Breakable Wall"
+  },
+  "Bay_Fort_04|Battle Scene": {
+   "removedBy": [
+    "armadaDepartedFort"
+   ]
+  },
+  "Bay_Fort_07|Breakable Wall": {
+   "never": true
+  },
+  "Bay_Fort_08|Battle Scene": {
+   "removedBy": [
+    "bayFort08_battleCompleted"
+   ]
+  },
+  "Bay_Island_Basement_boss|Collapser Init": {
+   "removedBy": [
+    "blueWhale_encountered"
+   ]
+  },
+  "Bay_Island_Basement_boss|Collapser Small": {
+   "removedBy": [
+    "blueWhale_encountered"
+   ]
+  },
+  "Bay_Island_Basement_boss|Collapser Small (1)": {
+   "removedBy": [
+    "blueWhale_encountered"
+   ]
+  },
+  "Bay_Island_Clam|Crust Wall Clam Mid": {
+   "breaks": "Crust Wall Clam Mid (1)"
+  },
+  "Bay_Island_Clam|Crust Wall Clam Mid (1)": {
+   "breaks": "Crust Wall Clam Mid"
+  },
+  "Bay_Island_Clam|Crust Wall Clam Tall": {
+   "breaks": "Crust Wall Clam Tall (1)"
+  },
+  "Bay_Island_Clam|Crust Wall Clam Tall (1)": {
+   "breaks": "Crust Wall Clam Tall"
+  },
+  "Bay_Island_Clam|Remasker New (1)": {
+   "inside": "Crust Wall Clam Mid"
+  },
+  "Bay_Island_Test|Collectable Item Pickup": {
+   "inside": "ant_item_string"
+  },
+  "Bay_Island_Test|Collectable Item Pickup Brig Key": {
+   "never": true
+  },
+  "Bay_Island_Twins|Remasker New Sharp": {
+   "inside": "Breakable Wall"
+  },
+  "Bay_Island_Twins|Remasker New Sharp (1)": {
+   "inside": "Breakable Wall"
+  },
+  "Bay_Island|bay_island_lock_machine (1)": {
+   "never": true
+  },
+  "Bay_Island|cog_lever_1": {
+   "inside": "door_machine_1"
+  },
+  "Bay_Island|cog_lever_2": {
+   "inside": "door_machine_3"
+  },
+  "Bay_Island|cog_lever_3": {
+   "inside": "door_machine_2"
+  },
+  "Bay_Island|door_machine_1": {
+   "inside": "door_control"
+  },
+  "Bay_Island|door_machine_2": {
+   "inside": "door_control"
+  },
+  "Bay_Island|door_machine_3": {
+   "inside": "door_control"
+  },
+  "Bay_Raft|Inspect Region": {
+   "inside": "Battle Scene"
+  },
+  "Bay_Ship_01|Remasker New": {
+   "inside": "One Way Wall (3)"
+  },
+  "Bay_Ship_01|Remasker New Sharp Ultra": {
+   "inside": "One Way Wall (3)"
+  },
+  "Bay_Ship_05|Remasker New Sharp (2)": {
+   "never": true
+  },
+  "Bay_Ship_08|Remasker New Sharp Ultra (1)": {
+   "inside": "One Way Wall (4)"
+  },
   "Bellshrine_02|Bellshrine Sequence": {
    "world": "normal"
   },
@@ -160,6 +278,9 @@
   },
   "Belltown|Pin Pilgrim": {
    "never": true
+  },
+  "Belltown|Remasker New Sharp Ultra": {
+   "world": "act3"
   },
   "Bellway_01|Act3_Bellway_01_Breakable_wall": {
    "world": "act3"
@@ -325,9 +446,6 @@
    ],
    "withPerson": "GRINDLE",
    "world": "normal"
-  },
-  "Bone_16|Collapser Small (1)": {
-   "never": true
   },
   "Bone_16|Remasker New (1)": {
    "never": true
@@ -710,6 +828,9 @@
   "Coral_37|Remasker New": {
    "mode": "steel"
   },
+  "Coral_37|Remasker New Sharp Ultra": {
+   "mode": "steel"
+  },
   "Coral_37|Silk Grub Large Cocoon": {
    "mode": "normal"
   },
@@ -865,6 +986,9 @@
    "world": "act3"
   },
   "Dust_11|Breakable Wall": {
+   "mode": "steel"
+  },
+  "Dust_11|Remasker New Sharp Ultra": {
    "mode": "steel"
   },
   "Dust_11|craw_court_summons_pin": {
@@ -1023,9 +1147,6 @@
   "Hang_06_bank|rosary_string_small_half": {
    "world": "normal"
   },
-  "Hang_08|thread_memory vassal": {
-   "never": true
-  },
   "Hang_12|Collectable Item Pickup": {
    "world": "act3"
   },
@@ -1111,6 +1232,9 @@
   "Library_16|Collectable Item Pickup": {
    "inside": "Music Box Sequence - EDITED"
   },
+  "Memory_Coral_Tower|Coral Warrior": {
+   "never": true
+  },
   "Memory_Coral_Tower|Coral Warrior (1)": {
    "never": true
   },
@@ -1121,9 +1245,6 @@
   },
   "Mosstown_02|Black_Thread_Core": {
    "world": "act3"
-  },
-  "Mosstown_02|Bone Lever 2": {
-   "never": true
   },
   "Mosstown_02|Reminder Silk Skill": {
    "removedBy": [
@@ -1655,9 +1776,6 @@
     "completedTutorial"
    ]
   },
-  "Tut_01|Secret sounder": {
-   "never": true
-  },
   "Tut_01|Silkfly Ambient": {
    "removedBy": [
     "completedTutorial"
@@ -1807,8 +1925,36 @@
    "inside": "Breakable Wall"
   }
  },
- "patch": "1.0.30000",
+ "patch": "1.1.33339",
  "receptacles": [
+  [
+   "Bay_Fort_08",
+   "lock",
+   "bay_simple_key_gate",
+   null,
+   false
+  ],
+  [
+   "Bay_Island",
+   "Interactable Parent",
+   "Interactable Parent",
+   null,
+   false
+  ],
+  [
+   "Bay_Island",
+   "bay_island_lock_machine (1)",
+   "bay_island_lock_machine (1)",
+   null,
+   false
+  ],
+  [
+   "Bay_Mansion_Interior_top",
+   "lock",
+   "bay_mansion_key_gate",
+   null,
+   false
+  ],
   [
    "Belltown",
    "Door Lock",

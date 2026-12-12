@@ -31,6 +31,8 @@ When it is refilled at a [[Bench (Silksong)|bench]] it draws from a reserve of 3
 
 After using the last charge of Flea Brew, using the tool again causes Hornet to throw the empty bottle. This deals a small amount of damage and breaks the bottle, requiring Hornet to spend {{S|10}} to repair it at a bench, or nothing if the Flea Brew is refilled at the Flea Caravan.
 
+Resting at a bench immediately removes the Flea Brew effect.
+
 * Flea Brew is mainly useful against bosses or large enemies, though it can also be used for the additional speed in exploration and delivering [[Courier's Rasher]].
 * The increased attack speed allows for greater damage and [[Silk]] generation, and the movement speed helps with avoiding attacks and chasing down foes.
 * It is especially useful in combination with [[Flintslate]], as you will be able to attack more while [[Flintslate]]'s damage multiplier is active.

@@ -146,7 +146,7 @@
         key: 'CREST_WITCH_DESC',
       },
       slots: { skill: 1, red: [1, 1], blue: [1, 2], yellow: [0, 0] },
-      strike: { hits: [[[4, 4]], [[7, 4]], [[10, 4]], [[14, 4]], [[17, 4]]], minHits: 2 },
+      strike: { hits: [[[4, 4]], [[6, 4]], [[9, 4]], [[12, 4]], [[15, 4]]], minHits: 2 },
       attacks: {
         down: { hits: [[0.55, 1], [0.5, 1]] },
         run: { hits: [[1, 1], [0.5, 1]], onHit: [[0.5, 1]] },
@@ -180,6 +180,23 @@
       },
       slots: { skill: 3, red: [0, 0], blue: [0, 2], yellow: [0, 0] },
       strike: { hits: [[[12, 1]], [[21, 1]], [[30, 1]], [[39, 1]], [[48, 1]]] },
+    },
+    {
+      id: 'seafarer',
+      key: 'CREST_SEAFARER',
+      name: { es: 'Navegante', en: 'Seafarer', key: 'CREST_SEAFARER_NAME' },
+      desc: {
+        es: 'Ensartas a los enemigos y continúas con tajos desgarradores.',
+        en: 'Skewer enemies and follow up with rending cuts.',
+        key: 'CREST_SEAFARER_DESC',
+      },
+      slots: { skill: 1, red: [1, 1], blue: [1, 1], yellow: [1, 1] },
+      expansion: true,
+      evolved: {
+        es: 'Ensartas a los enemigos y continúas con tajos desgarradores. Enlaza para potenciar los desgarramientos temporalmente.',
+        en: 'Skewer enemies and follow up with rending cuts. Bind to temporarily empower rends.',
+        key: 'CREST_SEAFARER_V2_DESC',
+      },
     },
   ];
 
@@ -348,6 +365,19 @@
       ammo: [4, 5, 6, 7, 8],
       refill: { shards: 10 },
       attacks: [{ scale: 'kit', hits: [[[15, 1]], [[24, 1]], [[33, 1]], [[42, 1]], [[51, 1]]] }],
+    },
+    {
+      id: 'saltpillo',
+      key: 'BAY_TOOL_SALTPILO',
+      color: 'red',
+      name: { es: 'Salpillo', en: 'Saltpillo', key: 'BAY_TOOL_SALTPILO_NAME' },
+      desc: {
+        es: 'Bolsa de tela que contiene sal del Sotomar y polvo volátil. Explota al impactar contra enemigos y superficies, liberando su contenido corrosivo.',
+        en: 'Fabric pouch containing Undersea salt and volatile powder. Bursts on impact with enemies and surfaces, releasing its corrosive contents.',
+        key: 'BAY_TOOL_SALTPILO_DESC',
+      },
+      expansion: true,
+      refill: null,
     },
     {
       id: 'conchcutter',
@@ -622,6 +652,20 @@
       lost: true,
     },
     {
+      id: 'linecaster',
+      key: 'BAY_LINECASTER',
+      color: 'red',
+      name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
+      desc: {
+        es: 'Carrete giratorio con señuelo diseñado para la captura y recolección de criaturas acuáticas. Consume la seda del portador al lanzarse.',
+        en: 'Rotary reel and lure, designed for the catching and collection of water-dwelling creatures. Uses the wielder\'s Silk to cast.',
+        key: 'BAY_LINECASTER_DESC',
+      },
+      expansion: true,
+      ammo: null,
+      refill: null,
+    },
+    {
       id: 'druids-eye',
       key: 'MOSSCREEP_TOOL_1',
       color: 'blue',
@@ -885,6 +929,18 @@
       },
     },
     {
+      id: 'salt-satchel',
+      key: 'SALT_SATCHEL',
+      color: 'blue',
+      name: { es: 'Saquito de sal', en: 'Salt Satchel', key: 'SALT_SATCHEL_NAME' },
+      desc: {
+        es: 'Saco grueso lleno de sal del Sotomar, corrosiva para las corazas de los bichos. Aumenta la potencia de los golpes de aguja concentrados.',
+        en: 'Thick sack filled with Undersea salt, corrosive to the shells of bugs. Enhances the strength of charged Needle Strikes.',
+        key: 'SALT_SATCHEL_DESC',
+      },
+      expansion: true,
+    },
+    {
       id: 'wispfire-lantern',
       key: 'WISP_LANTERN',
       color: 'blue',
@@ -917,6 +973,18 @@
         en: 'Emblem of the Order of the Pinstress, the old blademasters of Pharloom. Reduces charge time of Needle Strike.',
         key: 'PINSTRESS_DESC',
       },
+    },
+    {
+      id: 'deep-pearl',
+      key: 'DEEP_PEARL',
+      color: 'blue',
+      name: { es: 'Perla profunda', en: 'Deep Pearl', key: 'DEEP_PEARL_NAME' },
+      desc: {
+        es: 'Perla mística de las profundidades del Sotomar. Protege a quien la lleva de cierta cantidad de daño y se recarga golpeando a los enemigos repetidamente.',
+        en: 'Mystical pearl from the depths of the Undersea. Shields the bearer against some damage and can be recharged by repeatedly hitting enemies.',
+        key: 'DEEP_PEARL_DESC',
+      },
+      expansion: true,
     },
     {
       id: 'compass',
@@ -1062,6 +1130,18 @@
         en: 'Symbol worn to identify oneself to fellow thieves. Gain extra rosaries from defeated enemies, but lose some rosaries on taking damage.',
         key: 'THIEF_CHARM_DESC',
       },
+    },
+    {
+      id: 'trextant',
+      key: 'TREASURE_TRACKER',
+      color: 'yellow',
+      name: { es: 'Textante', en: 'Trextant', key: 'TREASURE_TRACKER_NAME' },
+      desc: {
+        es: 'Aparato mecánico construido por bichos navegantes y calibrado para detectar tesoros de todo tipo. Emite un suave pitido cuando hay un tesoro cerca.',
+        en: 'Mechanical apparatus built by seafaring bugs, tuned to detect treasure of all kinds. Signals softly when treasure is close.',
+        key: 'TREASURE_TRACKER_DESC',
+      },
+      expansion: true,
     },
   ];
 

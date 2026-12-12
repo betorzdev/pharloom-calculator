@@ -48,7 +48,7 @@ Swift Step can be found in a [[Weaver Burial Spire]] in the northernmost area of
 }}
 {{Localisation
 |DEname = Flinkschritt
-|DEmeaning = Quick Step
+|DEmeaning = Swift Step
 |ESname = Paso ágil
 |ESmeaning = Agile Step
 |FRname = Pas rapide

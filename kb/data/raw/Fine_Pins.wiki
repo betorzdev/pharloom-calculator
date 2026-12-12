@@ -40,7 +40,7 @@ After delivering 12 Fine Pins to the Wishwall in Songclave, Hornet is rewarded w
 }}
 {{Localisation
 |DEname = Edle Nadeln
-|DEmeaning = Elegent Pins
+|DEmeaning = Precious Pins
 |ESname = Alfileres finos
 |ESmeaning = Fine pins
 |FRname = Piques de qualité

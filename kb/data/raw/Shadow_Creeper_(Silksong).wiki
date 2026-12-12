@@ -1,9 +1,4 @@
-{{Navbar
-|page1 = Shadow Creeper (Hollow Knight)
-|title1 = Hollow Knight
-|page2 = Shadow Creeper (Silksong)
-|title2 = Silksong
-}}
+{{Nav Games Header}}
 
 {{SS Infobox Enemy
 |title1 = Shadow Creeper
@@ -13,6 +8,7 @@
 |health = 40
 |damage_modifiers = {{SS Spaced Damage Modifiers|2|1.2|1|1|1}}
 |numbers_required = 16
+|order = Shadow Creeper (Silksong)
 }}
 {{Quote
 |Hr = Journal

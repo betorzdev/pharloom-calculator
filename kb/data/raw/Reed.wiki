@@ -79,7 +79,7 @@ Reeds can be found in the [[Choral Chambers]], on the bridge connecting it to [[
 
 {{Localisation
 |DEname = Blatt
-|DEmeaning = Reed
+|DEmeaning = Reed<br><small><i>Blatt</i> refers to the instrument part and otherwise means leaf.</small>
 |ESname = Lengüete
 |ESmeaning = From <i>lengüeta</i> (reed).
 |FRname = Reed

@@ -98,6 +98,9 @@ The Judges have disabled coding that would have caused them to proclaim Hornet i
 |RUname = Судья
 |RUromanised = Sud'ja
 |RUmeaning = Judge
+|TWname = 裁決者
+|TWromanised = Cáijué zhě
+|TWmeaning = same
 |ZHname = 裁决者
 |ZHromanised = Cáijué zhě
 |ZHmeaning = Judge

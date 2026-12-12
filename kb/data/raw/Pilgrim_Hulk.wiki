@@ -91,7 +91,7 @@ During [[Act 3]], two Pilgrim Hulks can be found in [[Shellwood]] attacking [[Pi
 
 {{Localisation
 |DEname = Pilgerkoloss
-|DEmeaning = Colossus Pilgrim
+|DEmeaning = Pilgrim Colossus
 |ESname = Peregrino mazacote
 |ESmeaning = Concrete Pilgrim
 |FRname = Gros Pèlerin

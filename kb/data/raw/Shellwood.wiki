@@ -25,7 +25,7 @@ Shellwood Map Clean.png|Unmarked
 |Hr=SS
 }}
 
-<b>Shellwood</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is a uniquely lush subterranean forest, doubling as part of the pilgrim's path to [[the Citadel]] and as a habitat for a variety of dangerous fauna and flora.
+<b>Shellwood</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. A lush subterranean forest inhabitat by a variety of dangerous fauna and flora, it is the part of the pilgrimage to [[the Citadel]] above.
 
 == Description ==
 [[File:Screenshot SS Shellwood 24.png|thumb|200px|left|Section of Shellwood Pond]]
@@ -135,7 +135,12 @@ The <b>Chapel of the Witch</b> is an area below eastern Shellwood that can be ac
 |Loot1_FileName = Cursed Crest File
 |Loot1_Name = Cursed Crest
 }}
-{{clear}}
+
+== Special Rooms ==
+=== Shellgrave ===
+<b>Shellgrave</b> is a small graveyard where fallen pilgrims are buried, located in lower Shellwood.<ref>Shellgrave [[Lore Tablets (Silksong)#Shellwood|Lore Tablet]]:<br><i>"Pilgrim<br>Spare a song for those who lay here silent.<br>By strength abandoned, they fell before the final ascent."</i></ref><ref>Shellgrave [[Needolin Locations#Shellwood|Needolin dialogue]]: <i>"...Not worthy... ...Alone, without you... ...Climb and serve... ...Die and serve..."</i></ref> A [[Covetous Pilgrim]] is found there, and once they are defeated, a [[Pilgrim Bellbearer]] and a [[Pilgrim Guide]] begin to spawn instead.
+
+In [[Act 3]], [[Pinmaster Plinney]] visits Shellgrave to say one last farewell to his late partner,<ref>Pinmaster Plinney: <i>"T'was not Plinney's wish to abandon his dear bellfriends, but with the world now ending, I had to come and say one last farewell to my sweet Melatolla."</i></ref> but is attacked by [[black-threaded]] pilgrims. To rescue him, Hornet must defeat the [[Enemy Gauntlets (Silksong)/Shellwood 2|enemy gauntlet]].
 
 == Creation and Development==
 [[File:Shellwood april 2021.webp|thumb|220px|Shellwood in April 2021]]

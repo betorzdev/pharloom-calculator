@@ -68,7 +68,7 @@ Barnaks can be found in the [[Putrified Ducts]].
 
 {{Localisation
 |DEname = Rankepock
-|DEmeaning = From <i>ranke</i> (tendril).
+|DEmeaning = From <i>ranke</i> (tendril of a plant) and <i>Seepocke</i> ([[wikipedia:Balanomorpha|Balanomorpha]], a genus of barnacles).
 |ESname = Balanok
 |ESmeaning = From [[wikipedia:Balanus|Balano]], a plant genus of barnacles.
 |FRname = Barnak

@@ -30,3 +30,5 @@
 [[File:HJ_Splinterhorn.png|35x35px|link=Splinterhorn]] Splinterhorn, right
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

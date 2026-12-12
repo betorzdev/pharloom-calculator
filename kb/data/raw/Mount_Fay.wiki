@@ -30,9 +30,9 @@ Upon that summit gained, and creature hailed, know it shall choose what gift to 
 [[File:Screenshot SS Mount Fay 15.png|thumb|200px|left|Halfway up the mountain]]
 Mount Fay is nearly devoid of enemies to fight, and consists almost entirely of platforming challenges, requiring both [[Clawline]] and [[Drifter's Cloak]] to traverse.
 
-While in Mount Fay, [[Hornet (Silksong)|Hornet]] slowly frosts from the cold when not near a heat source, indicated by Hornet's sprite flashing light blue, the edges of the screen getting increasingly coated in ice, and the Masks in her healthbar turning blue and quivering. Safely traversing the area requires quickly moving between heat sources which are scattered around the area. Hornet normally takes 15 seconds to fully frost over, but certain effects can slow this:
-* Being in contact with a [[Pimpillo]] explosion will immediately reverse the timer by {{MissingInfo}}%, and will slow the timer by {{MissingInfo}}%.
-* Using [[Flintslate]] will immediately reverse the timer by {{MissingInfo}}%, and will slow the timer by 30% while its effect is active.
+While in Mount Fay, [[Hornet (Silksong)|Hornet]] slowly frosts from the cold when not near a heat source, indicated by Hornet's sprite flashing light blue, the edges of the screen getting increasingly coated in frost, and the Masks in her healthbar turning blue and quivering. Safely traversing the area requires quickly moving between heat sources which are scattered around the area. Hornet normally takes 15 seconds to fully frost over, but certain effects can slow this:
+* Being in contact with a [[Pimpillo]] explosion will immediately reverse the timer by 35%.
+* Using [[Flintslate]] will immediately reverse the timer by 25%, and will slow the timer by 30% while its effect is active.
 * Entering [[Beast Crest]]'s Fury state will immediately reverse the timer by 15%, and will slow the timer by 10% while in the Fury state.<ref group=Source name="frosting">From the code, TickFrostEffect() and GetTotalFrostSpeed() functions in HeroCotroller class</ref>
 * Combining both effects gives a 37% slowdown.
 
@@ -104,7 +104,7 @@ Brightvein_Map_Clean.png|Unmarked
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]
 |main = [https://www.youtube.com/watch?v=m6z1G-OQZCo Fae Mountain Peak Crystal]
 }}
-<b>Brightvein</b> is a bright, icy cave inside Mount Fay. It is accessed by going south and west from the south-eastern [[Bench (Silksong)|Bench]], then using [[Silk Soar]] on a rock floating in the ice water in the room to the west of the large chasm.
+<b>Brightvein</b> is a bright cave inside Mount Fay composed entirely of coldshard. It is accessed by going south and west from the south-eastern [[Bench (Silksong)|Bench]], then using [[Silk Soar]] on a rock floating in the water in the room to the west of the large chasm.
 While in Brightvein, [[Hornet (Silksong)|Hornet]] can do a platforming challenge by bouncing off [[Mnemonord]] enemies to obtain a [[Mask Shard (Silksong)|Mask Shard]].
 
 {{TabbedPOI
@@ -148,7 +148,7 @@ Mount Fay was first showcased to the public in the April 2025 Nintendo Switch 2 
 [[File:Hornet Frost Death.png|right]]
 * The toll [[Bench (Silksong)|bench]] in this area produces a unique sound when its bells are rung, resembling sleigh bells.
 * Despite only being normally accessible after receiving the [[Faydown Cloak]], the [[Wispfire Lantern]] tool lowers frosting rate by 20% while equipped. Stacking this with the effects of Flintslate and the fury state would slow the frosting rate down by almost a half. Because Faydown Cloak completely shields Hornet from the effect, this cannot be noticed in a normal game.
-* Dying to frost damage will trigger a unique death animation where Hornet is slowly covered by ice crystals which then shatter, leaving behind a single crystal in the shape of Hornet.
+* Dying to frost damage will trigger a unique death animation where Hornet is slowly covered by coldshard crystals which then shatter, leaving behind a single crystal in the shape of Hornet.
 * While sliding down a slope, pressing LEFT or RIGHT will cause Hornet to speed up or slow down her descent, depending on the direction of movement. She will lean in whichever direction is being held.
 {{Localisation
 |DEname = Feiberg

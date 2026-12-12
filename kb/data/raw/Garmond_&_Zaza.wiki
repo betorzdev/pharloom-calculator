@@ -13,6 +13,7 @@ Zaza Idle.png|Zaza
 |singnum = 2
 |s1 = Garmond
 |s2 = Zaza
+|order = Garmond & Zaza
 
 |label2 = Boss
 |title2 = Garmond & Zaza
@@ -67,6 +68,8 @@ Garmond and Zaza have the following moves as both allies and opponents:
 * <b>Charge</b>: Zaza runs towards their opponent to reposition for an attack.
 
 In battle against other foes, Garmond attempts to block enemy attacks or projectiles with his hornlance. After blocking 20 times, both he and Zaza become stunned and fall over. They recover after 6 seconds, or immediately if Hornet [[Bind|Binds]] near them.
+
+Garmond deals 5 damage while assisting in battle.
 
 While dueling Garmond and Zaza, they can be knocked off the arena platform into the adjacent spikes, which deals 30 damage to them before they leap back onto the platform.
 
@@ -279,7 +282,7 @@ They can be first met in [[Greymoor]], in a small outcropping to the upper left 
 |Image1 = Mapshot SS Garmond and Zaza 01.png!Locations in [[Greymoor]]
 |Image2 = Mapshot SS Garmond and Zaza 02.png!Location in [[Sinner's Road]]
 |Image3 = Mapshot SS Garmond and Zaza 03.png!Locations of possible encounters in the [[Choral Chambers]]
-|Image4 = Mapshot SS Garmond and Zaza 04.png!Location in [[Songclave]]
+|Image4 = Mapshot SS White Key 01.png!Location in [[Songclave]]
 |Image5 = Mapshot SS Garmond and Zaza 06.png!Location in the [[Whispering Vaults]]
 |Image6 = Mapshot SS Garmond and Zaza 05.png!Location in the [[High Halls]]
 }}

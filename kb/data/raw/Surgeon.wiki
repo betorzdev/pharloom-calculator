@@ -41,7 +41,7 @@ Due to their predictable attacks and slow movement, Surgeons can simply be baite
 }}
 
 == Location ==
-Surgeons can be found in the [[Whiteward]], specifically in a room unlocked during the <i>[[Balm for the Wounded]]</i> [[wish]]. Three of them are fought alongside two [[Mortician]]s as part of the [[Enemy_Gauntlets_(Silksong)/Whiteward 1|enemy gauntlet]]. In [[Act 3]], two Surgeons can be found there. They respawn upon leaving and re-entering the room, making them one of the rare enemies that drop rosaries but don't require resting at a [[Bench (Silksong)|bench]] to respawn.
+Surgeons can be found in the [[Whiteward]], specifically in a room unlocked during the <i>[[Balm for the Wounded]]</i> [[wish]]. Three of them are fought alongside two [[Mortician]]s as part of an [[Enemy_Gauntlets_(Silksong)/Whiteward|enemy gauntlet]]. In [[Act 3]], two Surgeons can be found there. They respawn upon leaving and re-entering the room, making them one of the rare enemies that drop rosaries but don't require resting at a [[Bench (Silksong)|bench]] to respawn.
 
 {{Gallery
 |Image1 = Mapshot SS Surgeon 01.png!Location in the Whiteward

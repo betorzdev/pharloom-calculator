@@ -29,8 +29,8 @@ Grand Gate Map Ruin Clean.png|Unmarked
 |Hr=SS
 }}
 
-The <b>Grand Gate</b> is a small [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. It serves as the main entrance into the Citadel and is guarded by the [[Last Judge]]. 
- 
+<b>Grand Gate</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. It is the golden entrance into the shining city, guarded by the [[Last Judge]]. 
+
 == Description ==
 The Grand Gate is the gate between the [[Blasted Steps]] and the Citadel. Once a lavish, gilded entry point, it has fallen into ruin in the wake of the [[Haunting]]. From the gate, a long bridge leads to a tall, open hall containing moveable scales. These scales can be used as platforms to access a breakable wall to enter the [[Choral Chambers]]. The scales can be tipped either by standing on the elevated ends or striking them from below with an upward attack.
 
@@ -140,4 +140,5 @@ Alternatively, if Hornet entered the Citadel from the east side via [[Sinner's R
 {{SS Nav Areas}}
 [[Category:The Citadel]]
 
+[[fr:Grand Portail]]
 [[zh:巨扉圣门]]

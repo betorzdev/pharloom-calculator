@@ -15,17 +15,17 @@ Crafting new Plasmium Phials no longer requires a reserve.
 | Hr = SS
 }}
 
-The <b>Plasmium Gland</b> is an [[Items (Silksong)#Equipment)|equipment item]] in <i>[[Hollow Knight: Silksong]]</i>. 
+The <b>Plasmium Gland</b> is an [[Items (Silksong)#Equipment)|equipment item]] in <i>[[Hollow Knight: Silksong]]</i>. It is a pulsating organ of [[Alchemist Zylotol]] that allows [[Hornet (Silksong)|Hornet]] to refill her [[Plasmium Phial]].
 
 == Function ==
-The Plasmium Gland acts as an endless reserve of Plasmium when crafting [[Plasmium Phial]]s at [[Bench (Silksong)|benches]]. Before acquiring it, replenishing the Plasmium reserve requires visiting [[Alchemist Zylotol]] and paying him {{R|50}}.
+The Plasmium Gland acts as an endless reserve of Plasmium when crafting [[Plasmium Phial]]s at [[Bench (Silksong)|benches]].
 
 == How to Acquire ==
-Obtained as a reward for completing the <i>[[Advanced Alchemy]]</i> [[wish]].
+Obtained as the reward for completing the <i>[[Advanced Alchemy]]</i> [[wish]]. The wish is only accessible in [[Act 3]].
 
 {{Gallery
 |Image1 = Mapshot SS Alchemist Zylotol 01.png!Location in the [[Wormways]]
-|Image2 = Screenshot SS Wormways 08.png! Alchemist Zylotol holding the Plasmium Gland within himself 
+|Image2 = Screenshot SS Wormways 08.png!The Plasmium Gland within Alchemist Zylotol 
 |Image3 = Screenshot SS Alchemist Zylotol 02.png!Zylotol with the Plasmium Gland taken
 }}
 

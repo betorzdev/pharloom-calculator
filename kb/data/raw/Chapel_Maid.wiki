@@ -125,7 +125,9 @@ The Chapel Maid is first found above the Ruined Chapel east of [[Bone Bottom]]. 
 }}
 
 == Trivia==
-*The Chapel Maid was originally named the Church Keeper.<ref>[https://youtu.be/Y8lvHT_IQbM?t=418 Hollow Knight: Silksong Gameplay - Nintendo Treehouse: Live | E3 2019]</ref>
+* The Chapel Maid was originally named the Church Keeper.<ref>[https://youtu.be/Y8lvHT_IQbM?t=418 Hollow Knight: Silksong Gameplay - Nintendo Treehouse: Live | E3 2019]</ref>
+* Her staff appears to be a wind instrument, similar to [[Garmond]]'s hornlance.
+
 {{Localisation
 |DEname=Kapellenjungfer
 |DEmeaning = Chapel Maiden

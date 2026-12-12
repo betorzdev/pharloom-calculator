@@ -14,15 +14,23 @@
    Curvesickle, Druid's Eye and Eyes, Claw Mirror and Mirrors, Dead Bug's Purse and Shell
    Satchel) are one point (js/collectibles.js, COUNTED).
 
+   Sea of Sorrow (1.1.33339, 11-Dec-2026) took it past 100: the game's PlayerData.CountGameCompletion,
+   read in its code on 12-Dec-2026, adds one per new Tool (five: Trextant, Salt Satchel, Deep Pearl,
+   Linecaster, Saltpillo, js/collectibles.js COUNTED), one for the Seafarer Crest (a Crest like the
+   rest) and one for evolving it (upgradedSeafarerCrest): 107 in all. The six 1.1.33339 saves of
+   the author's (100% to 106%) match. Each point goes in its category, as the game counts it and as
+   the Hollow Knight site does its 112 (design/03-redesign.md, step 1g: Tools 56, Crests 8 with the evolution), and the
+   whole is out of 107 (max).
+
    The input is js/savefile.js's game(): { tools, crests, skills, arts, masks, spools, hearts,
-   needle, kit, pouch, everbloom }. */
+   needle, kit, pouch, everbloom, seafarerUp }. */
 (() => {
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
   const CO = SS.collectibles || require('./collectibles.js');
 
   // The Crests that count: every one but the Hunter's, which Hornet starts with.
-  const CRESTS = Object.freeze(['reaper', 'wanderer', 'beast', 'witch', 'architect', 'shaman']);
+  const CRESTS = Object.freeze(['reaper', 'wanderer', 'beast', 'witch', 'architect', 'shaman', 'seafarer']);
   const SKILLS = Object.freeze(['silkspear', 'thread-storm', 'cross-stitch', 'sharpdart', 'rune-rage', 'pale-nails']);
   // The seven abilities of the 100% (the cloaks aren't among them: Drifter's and Faydown).
   const ARTS = Object.freeze(['needolin', 'swift-step', 'cling-grip', 'clawline', 'silk-soar', 'sylphsong', 'needle-strike']);
@@ -30,25 +38,29 @@
   const upTo = (v, max) => Math.max(0, Math.min(max, Number(v) || 0));
   /* The categories in the wiki's order: id, what it's out of, and what the game counts. */
   const CATEGORIES = Object.freeze([
-    { id: 'tools', max: 51, got: (g) => CO.COUNTED.filter((ids) => ids.some((id) => g.tools.includes(id))).length },
+    { id: 'tools', max: CO.COUNTED.length, got: (g) => CO.COUNTED.filter((ids) => ids.some((id) => g.tools.includes(id))).length },
     { id: 'spools', max: 9, got: (g) => upTo(g.spools, 9) },
     { id: 'upgrades', max: 8, got: (g) => upTo(g.kit, 4) + upTo(g.pouch, 4) },
     { id: 'arts', max: 7, got: (g) => ARTS.filter((id) => g.arts.includes(id)).length },
     { id: 'skills', max: 6, got: (g) => SKILLS.filter((id) => g.skills.includes(id)).length },
-    { id: 'crests', max: 6, got: (g) => CRESTS.filter((id) => g.crests.includes(id)).length },
+    // The Crests, and the Seafarer's evolution: its own point (the game's upgradedSeafarerCrest).
+    { id: 'crests', max: CRESTS.length + 1, got: (g) => CRESTS.filter((id) => g.crests.includes(id)).length + (g.seafarerUp ? 1 : 0) },
     { id: 'masks', max: 5, got: (g) => upTo(g.masks, 5) },
     { id: 'needle', max: 4, got: (g) => upTo(g.needle, 4) },
     { id: 'hearts', max: 3, got: (g) => upTo(g.hearts, 3) },
     { id: 'items', max: 1, got: (g) => (g.everbloom ? 1 : 0) },
   ]);
 
-  const EMPTY = { tools: [], crests: [], skills: [], arts: [], masks: 0, spools: 0, hearts: 0, needle: 0, kit: 0, pouch: 0, everbloom: false };
+  const EMPTY = { tools: [], crests: [], skills: [], arts: [], masks: 0, spools: 0, hearts: 0, needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false };
+
+  // What the game's % goes up to: 107 with Sea of Sorrow (100 before it).
+  const MAX = CATEGORIES.reduce((a, c) => a + c.max, 0);
 
   /* A game → { total, max, categories: [{ id, got, max }] }. */
   function count(game) {
     const g = { ...EMPTY, ...(game || {}) };
     const categories = CATEGORIES.map((c) => ({ id: c.id, got: c.got(g), max: c.max }));
-    return { total: categories.reduce((a, c) => a + c.got, 0), max: 100, categories };
+    return { total: categories.reduce((a, c) => a + c.got, 0), max: MAX, categories };
   }
 
   /* A Hunter's Journal entry is complete when the save lists it with its kills done. An entry
@@ -85,6 +97,6 @@
     };
   }
 
-  SS.completion = { CATEGORIES, CRESTS, SKILLS, ARTS, count, journalDone, wayOf };
+  SS.completion = { CATEGORIES, CRESTS, SKILLS, ARTS, MAX, count, journalDone, wayOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.completion;
 })();

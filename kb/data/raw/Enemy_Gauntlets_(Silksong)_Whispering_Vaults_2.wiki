@@ -38,3 +38,5 @@
 [[File:HJ_Vaultkeeper.png|35x35px|link=Vaultkeeper]] Vaultkeeper x2, left and right
 |If fought in Act 3, both Vaultkeepers become black-threaded shortly after arriving.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

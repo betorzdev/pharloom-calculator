@@ -9,7 +9,9 @@
 [[Moss Grotto]],
 [[the Mist]],
 [[Wisp Thicket]],
-[[Red Memory]])</sub>
+[[Red Memory]],
+[[Pharloom Bay]],
+[[Undersea]])</sub>
 <div style="margin-bottom:8px; margin-top:8px">{{Hr|SS}}</div>
 <div style="margin-bottom:8px;"><center>{{Typography|type=h2|text=[[The Citadel]]}}</center></div>
 {{SS Citadel Map}}

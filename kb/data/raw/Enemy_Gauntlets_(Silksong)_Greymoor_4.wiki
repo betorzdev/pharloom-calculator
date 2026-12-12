@@ -32,3 +32,5 @@
 [[File:HJ_Skarr Stalker.png|35x35px|link=Skarr Stalker]] Skarr Stalker, bottom right
 | Skarrgard bursts in from right wall, increasing arena size. Skarrgard can also destroy any platforms it hits with its swings.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

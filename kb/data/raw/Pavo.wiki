@@ -150,8 +150,8 @@ After [[Widow]] is defeated, Pavo can be found next to the bench in [[Bellhart]]
 {{Localisation
 |DEname = Pavo
 |DEmeaning = —
-|ESname = Pavo
-|ESmeaning = —
+|ESname = Pabo
+|ESmeaning = Pavo<br><small>While pronounced identically to how "Pavo" would be, the spelling <i>pavo</i> means "turkey" or "peacock" in Spanish, whereas <i>pabo</i> has no meaning.</small>
 |FRname = Pavo
 |FRmeaning = —
 |ITname = Pavo
@@ -166,7 +166,7 @@ After [[Widow]] is defeated, Pavo can be found next to the bench in [[Bellhart]]
 |PTmeaning = —
 |RUname = Паво
 |RUromanised = Pavo
-|RUmeaning =Pavo
+|RUmeaning = Pavo
 |TWname = 帕沃
 |TWromanised = Pàwò
 |TWmeaning = same

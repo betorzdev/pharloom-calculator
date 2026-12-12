@@ -109,7 +109,9 @@ test('an extra\'s card says how it\'s had: who sells it, the fight, the person o
     assert.strictEqual(extra(flag)[5].shop, 'frey', flag);
     assert.strictEqual(extra(flag)[5].price, price, flag);
   }
-  assert.deepEqual(extra('BelltownFurnishingGramaphone')[5].needs, ['BelltownHouseVisited', 'LibrarianCollectionComplete', 'BelltownFurnishingDesk']);
+  // In the game's order. Since 1.1.33339 it also asks HasMelodyLibrarian, the melody Cardinius teaches
+  // once his collection is complete: the card's Cardinius chip says it (tools/gen-spots.js NEEDS).
+  assert.deepEqual(extra('BelltownFurnishingGramaphone')[5].needs, ['BelltownHouseVisited', 'BelltownFurnishingDesk', 'LibrarianCollectionComplete']);
   assert.deepEqual(extra('Grey Memento')[5].how, { kind: 'boss', foe: 'watcher-at-the-edge' });
   assert.deepEqual(extra('Memento Garmond')[5].how, { kind: 'boss', foe: 'lost-garmond' });
   assert.deepEqual(extra('Crowman Memento')[5].how, { kind: 'boss', foe: 'crawfather' });

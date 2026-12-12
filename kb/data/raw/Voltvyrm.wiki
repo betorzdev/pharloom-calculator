@@ -91,7 +91,7 @@ Voltvyrm is found at the end of [[Voltnest]] in the northern part of [[Sands of 
 |RUmeaning = Portmanteau of {{lang|ru|червей}} <i>červej</i> (worm) and {{lang|ru|вольт}} <i>vol't</i> (volt).
 |TWname = 雷電維姆
 |TWromanised = Léidiàn wéimǔ
-|TWmeaning = Lighting Vyrm<br><small>{{lang|zh-Hant|維姆 <i>wéimǔ</i>}} (vyrm) is based on {{lang|zh-Hant|沃姆 <i>wòmǔ</i>}} (wyrm).</small>
+|TWmeaning = Lightning Vyrm<br><small>{{lang|zh-Hant|維姆 <i>wéimǔ</i>}} (vyrm) is based on {{lang|zh-Hant|沃姆 <i>wòmǔ</i>}} (wyrm).</small>
 |ZHname = 伏特维姆
 |ZHromanised = Fútè wéimǔ
 |ZHmeaning = Voltvyrm<br><small>{{lang|zh-Hans|伏特 <i>fútè</i>}} (volt) is an English loanword. {{lang|zh-Hans|维姆 <i>wéimǔ</i>}} (vyrm) is based on {{lang|zh-Hans|沃姆 <i>wòmǔ</i>}} (wyrm).</small>

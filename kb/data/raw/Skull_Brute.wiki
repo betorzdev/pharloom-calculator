@@ -61,7 +61,7 @@ Skull Brutes can be found primarily in [[the Marrow]], but they also appear in t
 *Skull Brutes had more HP as of 2019, taking 7 hits to kill at base Needle (~35 HP).<ref name="e3">[https://www.youtube.com/watch?v=Y8lvHT_IQbM Hollow Knight: Silksong Gameplay - Nintendo Treehouse: Live <nowiki>|</nowiki> E3 2019]</ref>
 {{Localisation
 |DEname = Schädelstürmer
-|DEmeaning = Skull Striker
+|DEmeaning = Skull Striker<br><small><i>Stürmer</i> is primarily used in sport for aggressive roles (such as a striker in football)</small>
 |ESname = Cráneo salvaje
 |ESmeaning = Savage Skull or Wild Skull
 |FRname = Gros Cornusque

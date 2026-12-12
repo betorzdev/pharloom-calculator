@@ -75,3 +75,5 @@
 [[File:HJ_Choir Clapper.png|35x35px|link=Choir Clapper]] Choir Clapper x2, left and right
 | Both drop down from the ceiling. The duo Choir Clappers have unique behaviour where only one can attack at a time while the other backs away.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

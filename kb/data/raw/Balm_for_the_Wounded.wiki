@@ -28,7 +28,7 @@ The wish can be acquired from [[Songclave]]'s [[wishwall]] after meeting [[Sherm
 == Wish ==
 To complete the wish, [[Hornet (Silksong)|Hornet]] must locate Sherma, who has gone to the Whiteward in search of medical supplies. Upon promising the wish, a small doorway opens in the eastern part of the Whiteward, granting access to a room where Sherma can be found.
 
-Upon talking to Sherma, Hornet is ambushed by the [[Enemy Gauntlets (Silksong)/Whiteward 1|enemy gauntlet]]. Defeating the enemies and talking to Sherma once more completes the wish.
+Upon talking to Sherma, Hornet is ambushed by an [[Enemy Gauntlets (Silksong)/Whiteward|enemy gauntlet]]. Defeating the enemies and talking to Sherma once more completes the wish.
 
 {{Gallery
 |Image1 = Mapshot SS Sherma 08.png!Sherma's location in the Whiteward

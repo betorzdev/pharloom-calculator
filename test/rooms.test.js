@@ -66,13 +66,14 @@ test('an interior the map does not draw goes where its door is; every gauntlet a
   // Then the Flea Caravan's two benches of its own (Greymoor, the Blasted Steps), Fleatopia's and
   // the Songclave's, the Bellhome's (lit once the house is unlocked) and the Border Caves' (lit in Act 3),
   // then the Flea Caravan's own pin at each of its stops, after the rest so the pins before keep their index (js/map-fixes.js).
-  assert.deepEqual(kinds, { bench: 84, bellway: 12, ventrica: 8, caravan: 4 });
-  assert.deepEqual(M.PINS.slice(98).map((p) => p[3]), ['Aqueduct_05', 'Coral_Judge_Arena', 'Greymoor_08', 'Song_Enclave', 'Belltown_Room_Spare', 'Cradle_Destroyed_Challenge_Bench',
+  // Pharloom Bay's bench (Bay_01_Main, Sea of Sorrow) is the 85th; the open sea's wait (tools/extract-map.py SEA_LATER).
+  assert.deepEqual(kinds, { bench: 85, bellway: 12, ventrica: 8, caravan: 4 });
+  assert.deepEqual(M.PINS.slice(99).map((p) => p[3]), ['Aqueduct_05', 'Coral_Judge_Arena', 'Greymoor_08', 'Song_Enclave', 'Belltown_Room_Spare', 'Cradle_Destroyed_Challenge_Bench',
     'Bone_10_left', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05']);
   const count = (g) => R.pinsOn(g).reduce((o, p) => ({ ...o, [p[0]]: (o[p[0]] || 0) + 1 }), {});
-  assert.deepEqual(count(null), { bench: 82, bellway: 12, ventrica: 7, caravan: 4 });
-  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true })), { bench: 79, bellway: 12, ventrica: 7, caravan: 1 });
-  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true, HasWhiteFlower: true })), { bench: 80, bellway: 12, ventrica: 7, caravan: 1 });
+  assert.deepEqual(count(null), { bench: 83, bellway: 12, ventrica: 7, caravan: 4 });
+  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true })), { bench: 80, bellway: 12, ventrica: 7, caravan: 1 });
+  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true, HasWhiteFlower: true })), { bench: 81, bellway: 12, ventrica: 7, caravan: 1 });
   // A caravan's bench shows only where your caravan is (CaravanTroupeLocation: 1 Greymoor, 2 the
   // Blasted Steps); with no game, both.
   const caravan = (at, kind = 'bench') => R.pinsOn({ ...world({}), caravan: at }).filter((p) => p[5] && p[0] === kind).map((p) => p[3]);
@@ -225,7 +226,9 @@ test('where each Journal entry is: the game\'s own placements, each scene in one
      case name, as the bundles have it. */
   const scenes = [...new Set(Object.values(JR).flat().map(([s]) => s))];
   const noArea = scenes.filter((s) => !CO.AREAS[R.areaOf(s)]);
-  assert.ok(noArea.every((s) => s === 'memory_red' || (R.roomOf(s) || {}).area === 'Surface'), `no area: ${noArea.join(' ')}`);
+  // The Bay's rooms (1.1.33339) get their area with the site's Bay (design/00-study.md §9).
+  const later = (s) => /^Bay_/i.test(s);
+  assert.ok(noArea.every((s) => s === 'memory_red' || later(s) || (R.roomOf(s) || {}).area === 'Surface'), `no area: ${noArea.join(' ')}`);
   assert.strictEqual(R.roomOf('bone_05_boss').scene, 'Bone_05');
   assert.strictEqual(R.areaOf('Greymoor_04'), 'GREYMOOR');
   assert.strictEqual(R.areaOf('Tut_01'), 'MOSSCAVE');

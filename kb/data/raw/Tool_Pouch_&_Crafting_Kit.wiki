@@ -35,7 +35,7 @@
 |[[Forge Daughter]]
 }}
 
-The <b>Tool Pouch</b> and the <b>Crafting Kit</b> are [[Items (Silksong)#Equipment|equipment items]] in <i>[[Hollow Knight: Silksong]]</i> used by [[Hornet (Silksong)|Hornet]]. The Tool Pouch holds her [[Tools]] and {{S|[[Shell Shards]]}}, and she uses her Crafting Kit to craft stronger Tools.
+The <b>Tool Pouch</b> and the <b>Crafting Kit</b> are [[Items (Silksong)#Equipment|equipment items]] in <i>[[Hollow Knight: Silksong]]</i>. The Tool Pouch holds [[Hornet (Silksong)|Hornet]]'s [[Shell Shards]] and [[Tools]], and the Crafting Kit to allows her to craft stronger Tools.
 
 == Function ==
 The Tool Pouch and the Crafting Kit can be upgraded separately up to four times each. Each of these upgrades offer different improvements to [[Hornet (Silksong)|Hornet]]'s Tools.

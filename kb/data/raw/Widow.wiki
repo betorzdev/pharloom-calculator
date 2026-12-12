@@ -118,7 +118,8 @@ Widow can be found in [[Bellhart]] above the town after entering and traversing 
 
 == Creation and Development ==
 [[File:Cut Weaver Memory Spinner.png|thumb|250px|<code>memory_spinner</code> spritesheet]]
-Widow's arena first appeared on the map around September 2019.<ref>[[Cut Content (Silksong)#Gallery|Early <i>Silksong</i> development maps]]</ref> A [[Cut Content (Silksong)/Graphics#Weaver Memory Cutscenes|much lengthier memory]] for Widow was planned, which showcased her having her mask removed and Silk bound by pins. Initially, Widow also did not give the Needolin upon defeat, as it was found in the later-cut [[Cut Content (Silksong)/Areas#Weavenest|Weavenest]] area, which was reworked into the multiple [[Weavenest|Weavenests]]. Widow has Needolin dialogue available during her battle, despite the Needolin ability not being accessible before defeating her, likely due to this older progression. 
+[[File:Screenshot SS Widow 07.png|thumb|250px|Unused Needolin response]]
+Widow's arena first appeared on the map around September 2019.<ref>[[Cut Content (Silksong)#Gallery|Early <i>Silksong</i> development maps]]</ref> A [[Cut Content (Silksong)/Graphics#Weaver Memory Cutscenes|much lengthier memory]] for Widow was planned, which showcased her having her mask removed and Silk bound by pins. Widow also did not give the Needolin upon defeat initially, as it was found in the later-cut [[Cut Content (Silksong)/Areas#Weavenest|Weavenest]] area, which was reworked into the multiple [[Weavenest|Weavenests]]. Widow has Needolin dialogue available during her battle, despite the Needolin ability not being accessible before defeating her, likely due to this older progression.
 {{SS Needolin|columns=2|
 * The last... The last...
 * Eternity... Alone...
@@ -127,8 +128,8 @@ Widow's arena first appeared on the map around September 2019.<ref>[[Cut Content
 * The gift, of strength and Silk...
 * For you, holy mother... all for you...
 }} 
-
 [[Christopher Larkin]] described Widow's boss theme as a "''bit of an experiment''". Deviating from what he normally did, he went to the recording session and recorded "Widow" before giving the song to [[Team Cherry]] and gaining their approval. He expected Team Cherry to "''reject it straight away''", and was surprised that they liked it. His vision was for it to "''push this idea of the string instruments being like guitars in a metal band''", since he thinks that "''strings can be just as cool and as hip as electric guitars.''". After showcasing the recorded song to Team Cherry, they told Larkin that the boss had a second phase and asked him to make a faster variant.<ref>[https://daily.bandcamp.com/features/christopher-larkin-hollow-knight-silksong-interview Christopher Larkin Doesn’t Just Score Video Games, He Creates Worlds] on ''Bandcamp''</ref><ref>[https://www.abc.net.au/listen/programs/game-show/game-show-interview-christopher-larkin/106109340 Game Show Interview - Christopher Larkin] on ''ABC''</ref>
+{{Clear}}
 
 == Gallery ==
 {{Gallery
@@ -152,13 +153,9 @@ Widow's arena first appeared on the map around September 2019.<ref>[[Cut Content
 == Trivia ==
 * Widow's pre-fight dialogue can be skipped if Hornet uses the [[Challenge]] ability.
 * If Widow is skipped using glitches, she will automatically die by [[Act 3]]; the Needolin will automatically play in all of its required sequences ([[Threefold Melody]], [[Trail's End]], and ending Grand Mother Silk's fight) even without earning the item. Unlike [[Fourth Chorus]], Widow's [[Hunter's Journal (Silksong)|journal]] entry is not automatically granted, making her entry unobtainable if she was skipped.
-
 * Faint whispering can be heard near Widow, the same heard near [[Weaver Burial Spire]]s. It ceases once Widow stops playing to address Hornet.
 * Widow is one of only a few bosses in the series to completely replace their entire move-set with a new one following a phase change. The other two are [[Soul Master]], and [[Radiance]] (along with their respective rematches).
-
-{{Gallery
-|Image1 = Screenshot SS Widow 07.png!Needolin Response
-}}
+* Widow's memory seems to play in the Cradle, as evidenced by the silk-covered husks and the Weaver harps.
 
 {{Localisation
 |DEname = Witwe

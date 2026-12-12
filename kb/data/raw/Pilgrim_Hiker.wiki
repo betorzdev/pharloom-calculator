@@ -1,7 +1,6 @@
 {{SS Infobox Enemy
 |image1 = <gallery>
 B Pilgrim Hiker.png|Hunter's Journal
-Pilgrim Hiker Idle.png|Idle
 Pilgrim Hiker Blocking.png|Blocking
 Pilgrim Hiker Without Shawl.png|Without Shawl
 </gallery>
@@ -16,25 +15,24 @@ Pilgrim Hiker Without Shawl.png|Without Shawl
 |numbers_required = 10
 |singnum=2
 }}
+
 {{Quote
 |Hr = Journal
 |Hard-shelled bug with a climber's pin. Their pin, once aid, has become a weapon, though the bug is unrefined in its use.<hr/>
-A bug once frail, pushed by twisted thread beyond its mortal limits. 
+A bug once frail, pushed by twisted thread beyond its mortal limits.
 }}
 
-<b>Pilgrim Hikers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are hard-shelled bugs who use a climber's pin as both a walking stick and a weapon.<ref>Pilgrim Hiker [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Hard-shelled bug with a climber's pin. Their pin, once aid, has become a weapon, though the bug is unrefined in its use."</i></ref>
+<b>Pilgrim Hikers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are hard-shelled bugs who use climber's pins as a weapon.<ref>Pilgrim Hiker [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Hard-shelled bug with a climber's pin. Their pin, once aid, has become a weapon, though the bug is unrefined in its use."</i></ref>
 
 == Behaviour and Tactics ==
-Pilgrim Hikers either slowly wander back and forth, or are hiding in their shells in place, and do not make any attempt to pursue Hornet. Once Hornet is in range, they may use any of the following moves:
+Pilgrim Hikers are found hiding in their shells or walking back and forth, pausing occasionally. Once [[Hornet (Silksong)|Hornet]] is near, they may use any of the following moves:
 * <b>Triple Thrust:</b> Thrusts forward with their pin thrice.
-* <b>Slash:</b> Raises its pin before doing a large outwards slash that also hits slightly above themselves.
-* <b>Shell Retreat:</b> Tucks itself into its shell for 1.5 seconds, blocking any Needle strikes and most Tools; if they successfully block an attack, they will immediately respond with either of the 2 moves listed above.
+* <b>Slash:</b> Raises their pin before doing a large outwards slash that also hits slightly above themself.
+* <b>Shell Retreat:</b> Tucks into their hard shell, becoming immune to [[Needle]] attacks and most [[Tools]]. If they successfully block an attack, they immediately respond with either of the two moves listed above.
 * <b>Leap:</b> Leaps either backwards or forwards to reposition, shortening their Leap to not fall off an edge.
 
-Their inferior attacks frequently leave them very exposed, creating many openings for counterattack. Plus, they are not exactly adept at protecting themselves from above.
-
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Pilgrim Hikers have their health tripled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Pilgrim Hikers have their health tripled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin| columns = 2|
@@ -52,26 +50,32 @@ Their inferior attacks frequently leave them very exposed, creating many opening
 }}
 
 == Location ==
-Pilgrim Hikers can be found exclusively in [[Blasted Steps]], namely in the top part of the vertical room east of the [[Bellways|Bellway]].<br>
-In [[Act 3]], one can be found in [[Lumble the Lucky]]'s room before <i>[[Hero's Call]]</i>. The Hiker outside [[Last Judge]]'s arena spawns alongside a [[Void Mass]] and will disappear when the mass is killed.
+Pilgrim Hikers can be found in the [[Blasted Steps]].
+
+In [[Act 3]], one can be found in [[Lumble the Lucky]]'s room until the <i>[[Hero's Call]]</i> wish is promised. Pilgrim Hiker outside [[Last Judge]]'s arena spawns alongside a [[Void Mass]] and disappears when the mass is killed.
 
 {{Gallery
-|Image1 = Mapshot SS Pilgrim Hiker 01.png!Location in the Blasted Steps in Act 1-2
-|Image3 = Mapshot SS Pilgrim Hiker 02.png!Location in the Blasted Steps in Act 3
+|Image1 = Mapshot SS Pilgrim Hiker 01.png!Locations in the Blasted Steps
+|Image3 = Mapshot SS Pilgrim Hiker 02.png!Locations in the Blasted Steps in Act 3
 }}
 
 ==Gallery==
 {{Gallery
 |Image1=Screenshot SS Pilgrim Hiker 01.png!Hiding in their shell
-|Image2=Screenshot SS Pilgrim Hiker 02.png!Idle in the Blasted Steps
+|Image2=Screenshot SS Pilgrim Hiker 02.png!Idle
 |Image3=Screenshot SS Pilgrim Hiker 03.png!In Lumble the Lucky's room in Act 3
-|Image4=Screenshot SS Pilgrim Hiker 04.png!Triple Thrust attack
-|Image5=Screenshot SS Pilgrim Hiker 05.png!Slash attack
-|Image6=Screenshot SS Pilgrim Hiker 06.png!Shell retreat
+|Image4=Screenshot SS Pilgrim Hiker 04.png!Triple Thrust
+|Image5=Screenshot SS Pilgrim Hiker 05.png!Slash
+|Image6=Screenshot SS Pilgrim Hiker 06.png!Shell Retreat
 |Image7=Screenshot SS Pilgrim Hiker 07.png!Leap
-|Image8=Screenshot SS Pilgrim Hiker 08.png!Responding to the Needolin
-|Image9=Screenshot SS Pilgrim Hiker 09.png!Without shawl during <i>[[Garb of the Pilgrims]]</i>
+|Image8=Screenshot SS Pilgrim Hiker 08.png!Reacting to the Needolin
+|Image9=Screenshot SS Pilgrim Hiker 09.png!Without shawl during the <i>[[Garb of the Pilgrims]]</i> wish
 }}
+
+== Trivia ==
+* Pilgrim Hikers share their [[Needolin]] dialogue with most other pilgrim enemies and with the unhaunted [[Winged Pilgrim]]s found in settlements.
+* Pilgrim Hikers were originally intended to drop [[Rosary String]]s upon death.<ref><code>HealthManager.ItemDropProbability</code></ref>
+* Pilgrim Hikers have a cut ambush behaviour.<ref>[https://youtu.be/0rivR2lbTyQ?t=470 Nearly All Silksong Enemy Cut Content and Unused Behaviour] (7:50)</ref>
 
 {{Localisation
 |DEname = Pilgerwanderer
@@ -101,6 +105,7 @@ In [[Act 3]], one can be found in [[Lumble the Lucky]]'s room before <i>[[Hero's
 |ZHmeaning = Hiking Pilgrim
 |CODEname=PILGRIM_HIKER
 }}
+
 {{Refs|hr=ss}}
 
 {{SS Nav Enemies}}

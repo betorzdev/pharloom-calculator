@@ -384,6 +384,9 @@ def main(game):
             needs = [h[1]['m_Name'] for h in (ref(af, r) for r in tt.get('requiredCompleteQuests', [])) if h]
             gs = [h[1]['m_Name'] for h in (ref(af, r) for r in tt.get('requiredCompleteTotalGroups', [])) if h]
             e = {'name': name(tt['displayName'].get('Key')), 'main': b.endswith('mainquests.bundle')}
+            # Sea of Sorrow's (1.1.33339): its text is in the expansion's own sheet, Bay, the game's own mark.
+            if tt['displayName'].get('Sheet') == 'Bay':
+                e['expansion'] = True
             loc = name((tt.get('location') or {}).get('Key'))
             if not loc and not e['main']:
                 loc = name(re.sub(r'_(TITLE|NAME)$', '_LOC', tt['displayName'].get('Key') or ''))

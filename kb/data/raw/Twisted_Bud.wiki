@@ -15,7 +15,7 @@ Twisted Bud Selected.png|Selected
 The <b>Twisted Bud</b> is a [[Items (Silksong)#Deliverable|deliverable item]] in <i>[[Hollow Knight: Silksong]]</i>.
 
 == Use ==
-The <b>Twisted Bud</b> can be given to [[Greyroot]] in [[Shellwood]] to start and complete the <i>[[Rite of Rebirth]]</i> wish. 
+The Twisted Bud can be given to [[Greyroot]] in [[Shellwood]] to start and complete the <i>[[Rite of Rebirth]]</i> wish. 
 
 Completing this wish leads to the <i>[[Infestation Operation]]</i> wish, begun by speaking to [[Yarnaby]] in [[Greymoor]].
 

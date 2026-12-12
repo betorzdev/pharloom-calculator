@@ -53,7 +53,7 @@ So will you chain me again? Herd me by point of your blade, and knowingly return
 Then, then... Sula is free? At least to run? By your mercy, bug, these legs must move, quick, quick and far, far!
 | Title1_Event3 = Playing the [[Needolin]]
 | Title1_Dialogue3 = [n]Cruel as steel!<br>
-The masters' sight...<br>
+The Masters' sight...<br>
 Escape! Escape!<br>
 The spires... and beneath...<br>
 Always to watch...<br>

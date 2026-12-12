@@ -26,7 +26,7 @@ Far Fields Map Ruin Clean.png|Unmarked
 |[[Shakra]]
 }}
 
-The <b>Far Fields</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is characterised by expansive grassy caverns and wind updrafts.
+<b>Far Fields</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is a sparse, grassy and scorched caverns located besides lakes of lava within the eastern lowlands of [[Pharloom]].
 
 == Description ==
 The Far Fields is a large area in the eastern lowlands of [[Pharloom]], known for grassy caverns and wind updrafts. Many passages are unreachable without the [[Drifter's Cloak]], which allows [[Hornet (Silksong)|Hornet]] to ride the strong currents of air rising through the caverns. The caves give way to treacherous lava pools on the lower floors that deal {{Damage|2|type=Fire}} upon contact.
@@ -373,5 +373,5 @@ The Far Fields' old "Scorchlands" iteration was showcased in the February 2019 <
 
 {{SS Nav Areas}}
 
-[[fr:Champs Lointains]]
+[[fr:Terres Lointaines]]
 [[zh:远野]]

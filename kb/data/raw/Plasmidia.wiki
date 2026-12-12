@@ -1,0 +1,80 @@
+{{WIP}}
+
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Boss
+| location = [[Drowned Depths]]
+|drops = [[Deep Pearl]]
+| health = Total: 1750
+| damage_modifiers = 200% / 150% / 120% / 110% / 100%
+| numbers_required = 1
+| singnum=2
+}}
+{{Quote
+|Hr = Journal
+|A once mortal bug cursed to eternal unlife by Plasmium.<hr/>
+This one I could not kill. I managed only to cut away the last remnant of its mortal shell. The true bulk of the beast has fled into the ocean's deepest depths.
+}}
+
+<b>Plasmidia</b> is a [[Bosses (Silksong)|boss]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. It is a being cursed to eternal unlife by [[Lifeblood|Plasmium]], hiding within the deepest depths of the [[Undersea]].<ref>Plasmidia Hunter's Journal Entry: <i>"A once mortal bug cursed to eternal unlife by Plasmium."</i></ref> Upon its defeat it drops the [[Deep Pearl]].
+
+== Background ==
+Plasmidia is a being who was once a mortal bug, but through high exposure to [[Plasmium]] was cursed with unlife, same as [[Plasmalax]].
+
+== In-game Events ==
+Plasmidia can be encountered in the deepest body of water of [[Drowned Depths]], being lured in by the [[Lifeblood Lure]].
+
+Upon its defeat, its body explodes, leaving a blue orb holding the [[Deep Pearl]] to be taken by [[Hornet (Silksong)|Hornet]]. Its defeat is only the death of the last of its mortal shell, its true form having retreated to the deepest depths once more.<ref>Plasmidia Hunter's Journal Entry: <i>"This one I could not kill. I managed only to cut away the last remnant of its mortal shell. The true bulk of the beast has fled into the ocean's deepest depths."</i></ref>
+
+== Behaviour and Tactics ==
+{{AttackDisclaimer}}
+Plasmidia's fight takes place over a body of water, only occasionally having platforms to stand on. it floats around the arena while using the following attacks:
+
+=== Phase 1 ===
+*<b>Needle Burst:</b> Plasmidia summons four closely packed bubbles that transform into needles. They track Hornet shortly before launching at her direction. Each fired needle does {{Damage|1}} damage.
+*<b>Needle Swarm:</b> Plasmidia lets out a shriek as it summons fifteen bubbles above the arena spread out. The needles act identically to ones used in <i>Needle Burst</i> and deals {{Damage|1}}.
+*<b>Needle Rain:</b> Plasmidia lets out a shriek before 3-4 clusters of bubbles appear at the top of the arena evenly spaced out. A ray of light shines signaling their direction of attack before they rain a cluster of needles down. The trajectory of the needles slowly curves towards Hornet as they fire. The needles deal {{Damage|2}}. 
+*<b>Deep Dive:</b> Plasmidia rises up before diving down into the water, destroying any platforms in the way. Three platforms then fall from the ceiling indicted by falling rubble. Plasmidia then rises from below the platforms indicted by water splashing. The falling platforms deal {{Damage|2}}.
+*<b>Expelling Burst:</b> Plasmidia disappears before appearing in the background slowly tracking Hornet. It charges up momentarily before sending out a burst of energy that deals {{Damage|2}}.
+*<b>Plasmium Cocoon:</b> Plasmidia encases itself in a blue bubble as it slowly heals itself. Hitting the bubble five times breaks it stuning Plasmidia for a brief moment. Touching the bubble knocks Hornet back. 
+*<b>Teleport:</b> Plasmidia teleports around the arena during and inbetween attacks to reposition. 
+
+=== Phase 2 ===
+When Plasmidia reaches 1312 HP, it disappears before letting out a roar. The rate of its attacks increases along with gaining two new attacks. 
+
+*<b>Entranced:</b> Three rings circle around Hornet while trailing her. Striking when all three connect. If Hornet is caught in the rings, a short cutscene plays as Plasmidia deals {{Damage|3}} in a single slash. This attack is always used at the beginning of Phase 2.
+*<b>Land Spike:</b> A column of blue light appears from a number of platforms and raises into the ceiling. Deals {{Damage|2}} if Hornet is in their way when it rises. 
+
+=== Phase 3 ===
+When Plasmidia reaches 875 HP, it stops using <b>Deep Dive</b>, and uses <b>Land Spike</b> to remove any remaining platforms, leaving the fight to fully take place in water beyond this point.
+<hr />
+{{Stagger
+| Plasmidia falls, being stunned if landing on a platform, or cutting the stagger short if it falls into the water.
+| {{MissingInfo}}
+| game = SS
+}}
+<hr />
+<b>Notes and Strategies:</b>
+* The [[Injector Band]] is particularly useful for this fight, the increased Binding speed is fast enough to allow for healing in-between the quick attacks.
+
+== Location ==
+Plasmidia can be found within the body of water at the very bottom of [[Drowned Depths]]. It reveals itself once [[Hornet (Silksong)|Hornet]] uses the [[Linecaster]] with the [[Lifeblood Lure]] within the water.
+{{Gallery
+|Image1= Mapshot SS Plasmidia 01.png!Location in Drowned Depths
+}}
+
+== Gallery ==
+{{Gallery
+
+|Image1 = Screenshot SS Plasmidia 01.png!Needle Swarm
+|Image2 = Screenshot SS Plasmidia 02.png!Expelling Burst
+|Image3 = Screenshot SS Plasmidia 03.png!Needle Rain
+|Image4 = Screenshot SS Plasmidia 04.png!Lifeblood Cocoon
+|Image5 = Screenshot SS Plasmidia 00.png!Needle Burst
+|Image6 = Screenshot SS Plasmidia 06.png!Unlife Redeath Startup
+|Image7 = Screenshot SS Plasmidia 05.png!Unlife Redeath 
+}}
+
+{{Refs|hr=ss}}
+
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

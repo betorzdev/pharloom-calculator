@@ -52,3 +52,5 @@
 [[File:HJ_Cogwork Defender.png|35x35px|link=Cogwork Defender]] Cogwork Defender, left
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

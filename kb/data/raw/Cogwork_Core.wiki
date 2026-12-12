@@ -16,8 +16,8 @@ Cogwork_Core_Map_Ruin_Clean.png|Unmarked
 [https://www.youtube.com/watch?v=GivJqT7ml0M Atmos Citadel Outside] (Act 3)<br>
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3] (Act 3)
 | main = [https://www.youtube.com/watch?v=vQim4Fcbwpk Cogwork Core]
-| action = [https://youtu.be/y5O2l_VQI-k?si=-ySU0KPAHesaPM9C Cut Through]<br>
-[https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]<br>
+| action = [https://youtu.be/y5O2l_VQI-k Cut Through]<br>
+[https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]<br>
 [https://www.youtube.com/watch?v=NRJe8xGWGK4 Dark Descent] (Act 3)
 }}
 {{Quote
@@ -25,7 +25,7 @@ Cogwork_Core_Map_Ruin_Clean.png|Unmarked
 | [[Twelfth Architect]]
 |Hr=SS
 }}
-The <b>Cogwork Core</b>, shortened to <b>Cog Core</b>, is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. It serves as the mechanical heart of the Citadel. It was designed and maintained by the [[Architects]] during the Citadel's prime. The Cogwork Core also serves as the main entry point to [[the Cradle]], where [[Grand Mother Silk]] slumbers.
+<b>Cogwork Core</b>, shortened to <b>Cog Core</b>, is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. It is the mechanical heart of the Citadel, designed and maintained by the [[Architects]] during the city's prime.
 
 == Description ==
 The Cogwork Core serves as the heart of [[the Citadel]]. It is a large vertical area containing cogs of multiple sizes arranged into complex machinery, some of which move back and forth in a set rhythm. This area also features Cogwork enemies. [[Hornet (Silksong)|Hornet]] must traverse many platforming challenges to reach the top of the area. There, she must solve the puzzle to learn the Architect's Melody as part of the [[Threefold Melody]] objective. Entrance to the Cogwork Core is accessed by defeating the [[Cogwork Dancers]], twin automated dancers that guard the Citadel's Core with deadly force.<ref>[[Cogwork Dancers]] [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Automatons of impeccable construction, welcoming entrants to their chamber with a display of deadly dance."</i></ref>
@@ -118,8 +118,9 @@ To access the upper half of the area, Hornet has to perform a number of platform
 }}
 
 ==Trivia==
-*The broken central room in [[Act 3]] does not appear on the map unless the map of [[the Cradle]] is obtained. {{MissingImage}}
-*Multiple rooms around and within the Cogwork Core can be seen being actively reconstructed for the expansion of the Core.
+* The broken central room in [[Act 3]] does not appear on the map unless the map of [[the Cradle]] is obtained. {{MissingImage}}
+* Multiple rooms around and within the Cogwork Core can be seen being actively reconstructed for the expansion of the Core.
+
 {{History
 |game = SS
 |1.0.28497 (Patch 1): Cogwork hazards had their damage reduced from 1+1 damage to 1.
@@ -162,3 +163,4 @@ To access the upper half of the area, Hornet has to perform a number of platform
 [[Category:The Citadel]]
 
 [[zh:机枢核心]]
+[[fr:Noyau Mécanique]]

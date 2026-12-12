@@ -155,21 +155,21 @@ Aye... Maybe, yes. I can barely bear to tell it... But there's an idea, one rare
 | Title2_Dialogue3 = Bellringer... Re-thinkin' on that trap, are ya? It's a mad method, for sure, but you'd be just the hunter to set it, if'n you're dare enough to try...
 | Title2_Event4 = Accepting wish 
 | Title2_Dialogue4 =
-<b>If the [[Seeker's Soul]] and the [[Soul Snare]] haven't been acquired:</b><br>
+<b>If the [[Seeker's Soul]] and the [[Snare Setter]] haven't been acquired:</b><br>
 {{HTalk|Grant me your aid, sir. If your trap provides a path to freedom, both for myself and your land's bugs, I may indeed choose to trigger it.}}<br>
 {{HTalk|What work do you require of me now to see your service made?}}<br>
 It's my family's strength you'll need be seeking, bellringer, us three ol' bugs still alive, spread 'cross this kingdom, and one poor cousin dead and drained in swamps choked rotten.<br>
 Each has power. Raw, savage stuff! For you, they'll give it, if for their fascination at the act, or the thrill of defiance... or because they have no choice at all.<br>
 And last, as the base, seek a weapon of Weavers past. Should still be one left, down there in their largest nest, a snare to set a rune'o searing Silk. Our own trap'll be woven tight about it.
 <hr/>
-<b>If the [[Seeker's Soul]] has been acquired but the [[Soul Snare]] hasn't:</b><br>
+<b>If the [[Seeker's Soul]] has been acquired but the [[Snare Setter]] hasn't:</b><br>
 {{HTalk|Grant me your aid, sir. If your trap provides a path to freedom, both for myself and your land's bugs, I may indeed choose to trigger it.}}<br>
 {{HTalk|What work do you require of me now to see your service made?}}<br>
 It's my family's strength you'll need be seeking, bellringer, us three ol' bugs still alive, spread 'cross this kingdom, and that sad soul you're already carryin' there, the last of my poor cousin, dead and drained in those rotten swamps.<br>
 Each of my family has power, raw, savage stuff. For you, they'll give it, if for their fascination at the act, or the thrill of defiance... or because they have no choice at all.<br>
 And last, as the base, seek a weapon of Weavers past. Should still be one left, down there in their largest nest, a snare to set a rune'o searing Silk. Our own trap'll be woven tight about it.
 <hr/>
-<b>If the [[Seeker's Soul]] hasn't been acquired but the [[Soul Snare]] has:</b><br>
+<b>If the [[Seeker's Soul]] hasn't been acquired but the [[Snare Setter]] has:</b><br>
 {{HTalk|Grant me your aid, sir. If your trap provides a path to freedom, both for myself and your land's bugs, I may indeed choose to trigger it.}}<br>
 {{HTalk|What work do you require of me now to see your service made?}}<br>
 It's my family's strength you'll need be seeking, bellringer, us three ol' bugs still alive, spread 'cross this kingdom, and one poor cousin dead and drained in swamps choked rotten.<br>
@@ -177,7 +177,7 @@ Each has power. Raw, savage stuff! For you, they'll give it, if for their fascin
 For the last part, I'll also be needin' that rune setter you're carryin'. Clever old Weaver tool, that thing, and the perfect base on which to stretch our power.<br>
 Once you've collected for yourself the other critical parts, I'll ask you pass it over as well.
 <hr/>
-<b>If both the [[Seeker's Soul]] and the [[Soul Snare]] have been acquired:</b><br>
+<b>If both the [[Seeker's Soul]] and the [[Snare Setter]] have been acquired:</b><br>
 {{HTalk|Grant me your aid, sir. If your trap provides a path to freedom, both for myself and your land's bugs, I may indeed choose to trigger it.}}<br>
 {{HTalk|What work do you require of me now to see your service made?}}<br>
 It's my family's strength you'll need be seeking, bellringer, us three ol' bugs still alive, spread 'cross this kingdom, and that sad soul you're already carryin' there, the last of my poor cousin, dead and drained in those rotten swamps.<br>
@@ -193,7 +193,7 @@ Once you've collected for yourself the other critical parts, I'll ask you pass i
 <hr/>
 <b>If [[Seeker's Soul]] has not been acquired</b>: Find the husk of my cousin, claimed by the scorned bugs of the swamps. A careless fool to let himself be taken, and dead they might be, but some glimmer of his soul can still be sensed.<br>
 <hr/>
-<b>If the [[Soul Snare]] has not been acquired</b>: For the base, we'll be needin' a weapon of Weavers past. Search down low, aside the paths of bone, inside their largest nest. S'a snare device, one to set a rune'o searing Silk.
+<b>If the [[Snare Setter]] has not been acquired</b>: For the base, we'll be needin' a weapon of Weavers past. Search down low, aside the paths of bone, inside their largest nest. S'a snare device, one to set a rune'o searing Silk.
 | Title2_Event6 = After acquiring all items
 | Title2_Dialogue6 = {{HTalk|Sir, I have the items requested. Craft me your trap that we may see these lands free.}}
 | Title2_Event7 = Not handing over the items

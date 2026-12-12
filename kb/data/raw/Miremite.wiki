@@ -9,7 +9,6 @@ Miremite Idle.png|Idle
 |health = 30
 |damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1.1|1|1|1}}
 |numbers_required = 20
-|singnum=1
 }}
 
 {{Quote
@@ -41,7 +40,7 @@ Miremites can be found throughout [[Bilewater]].
 |Image2 = Mapshot SS Miremite 02.png!Locations in Bilewater in Act 3
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Miremite 01.png!On wall
 |Image2 = Screenshot SS Miremite 02.png!On ground
@@ -50,6 +49,9 @@ Miremites can be found throughout [[Bilewater]].
 |Image5 = Screenshot SS Miremite 06.png!Corpse in Act 3
 |Image6 = Screenshot SS Miremite 05.png!Killed by [[Shakra]]'s master
 }}
+
+== Trivia ==
+* Earlier in development, their blood was referred to as "muckblood" and was intended to be extracted for [[Alchemist Zylotol]]'s [[Cut Content (Silksong)#Wishes|cut wish]].<ref>[https://youtu.be/0rivR2lbTyQ?t=57 Nearly All Silksong Enemy Cut Content and Unused Behaviour] (0:57)</ref>
 
 {{Localisation
 |DEname = Sumpfmilbe

@@ -2,7 +2,7 @@
 |image1 = <gallery>
 B Splinterhorn.png|Hunter's Journal
 Splinterhorn Attacking.png|Attacking
-Splinterhorn Hidden.png|Hidden
+Splinterhorn Hidden.png|Disguised
 </gallery>
 | hasdrop = true
 | sh1 = 4-6
@@ -20,22 +20,18 @@ Splinterhorn Hidden.png|Hidden
 Its shell gives it the advantage of surprise, but also forces it into a slender, brittle shape that cannot withstand a heavy attack.
 }}
 
-<b>Splinterhorns</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are lanky, quadrupedal members of the [[Splinter Tribe]] with bulging eyes and a split-horn head.
+<b>Splinterhorns</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are members of the [[Splinter Tribe]] with retractable horns atop their heads.<ref>Splinterhorn [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Insect formed to imitate a branch, born with sharp, retractable horns atop its head."</i></ref>
 
 == Behaviour and Tactics ==
-Splinterhorns hide as background branches, shaking and popping up once Hornet gets close. They can only walk forwards to close the distance between themselves and Hornet, and are much more aggressive than [[Splinter]]s. Once in range, they use one of two attacks:
-* <b>Whirling Jump:</b> Tenses in place and extends its sharp horns before leaping upwards whilst spinning wildly. Getting hit by this attack at any time causes Hornet to be comboed for {{Damage|1+1}}.
-* <b>Horn Ram:</b> Extends its horns and charges at Hornet, stopping once she is behind it.
-
-Splinterhorns deal {{Damage|1}} with Horn Ram and upon contact.
+Splinterhorns hide as branches, shaking and emerging once [[Hornet (Silksong)|Hornet]] gets close. They can only walk forwards to close the distance between themselves and Hornet, and are much more aggressive than [[Splinter]]s. Once in range, they use one of two attacks:
+* <b>Whirling Jump</b>: Tenses in place and extends its sharp horns before leaping upwards while spinning wildly. Getting hit by this attack at any time causes Hornet to be comboed for {{Damage|1+1}}.
+* <b>Horn Ram</b>: Extends its horns and charges at Hornet, stopping once she is behind it.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Splinterhorns have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Splinterhorns have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
-{{SS Needolin
-| columns = 2
-|
+{{SS Needolin|columns=2|
 * Hidey, hidey, here I lay!
 * Monster, monster, run away!
 * Brother, brother, time to play!
@@ -43,25 +39,25 @@ Splinterhorns deal {{Damage|1}} with Horn Ram and upon contact.
 }}
 
 == Location ==
-Splinterhorns can be found in [[Shellwood]]. One may appear in the room to the top left of the rightmost [[Shellwood]] bench room.
+Splinterhorns can be found in [[Shellwood]]. Two are encountered during the [[Enemy Gauntlets (Silksong)/Shellwood 1|enemy gauntlet]] in the eastern part of the area.
 
 {{Gallery
-|Image1 = Mapshot SS Splinterhorn 01.png!Locations in [[Shellwood]]
+|Image1 = Mapshot SS Splinterhorn 01.png!Locations in Shellwood
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Splinterhorn 01.png!Disguised
-|Image2 = Screenshot SS Splinterhorn 02.png!Splinterhorn in Shellwood
+|Image2 = Screenshot SS Splinterhorn 02.png!Alerted
 |Image3 = Screenshot SS Splinterhorn 03.png!Horn Ram
 |Image4 = Screenshot SS Splinterhorn 04.png!Whirling Jump
-|Image5 = Screenshot SS Splinterhorn 05.png!Singing
-|Image6 = Screenshot_SS_Void_Mass_18.jpg![[Void Mass]] of Splinterhorns and [[Splinter|Splinters]]
+|Image5 = Screenshot SS Splinterhorn 05.png!Reacting to the Needolin
+|Image6 = Screenshot SS Void Mass 18.png!In a [[Void Mass]]
 }}
 
-==Trivia==
-* Splinterhorns have the same Needolin dialogue as the [[Splinter]].
-* Splinterhorns have the same set of disguised sprites as the [[Splinter]].
+== Trivia ==
+* Splinterhorns share their [[Needolin]] dialogue with [[Splinter]]s and [[Splinterbark]]s.
+* Splinterhorns have the same set of disguised sprites as Splinters.
 
 {{Localisation
 |DEname = Splitterhorn
@@ -88,6 +84,7 @@ Splinterhorns can be found in [[Shellwood]]. One may appear in the room to the t
 |ZHmeaning = Sharp-Horned Splinterer
 |CODEname= STICK_INSECT_CHARGER
 }}
+
 {{Refs|hr=ss}}
 
 {{SS Nav Enemies}}

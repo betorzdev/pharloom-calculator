@@ -1,15 +1,15 @@
 {{SS Infobox Enemy
-|drops = None
-|numbers_required = 25
 |image1 = <gallery>
 B Phacia.png|Hunter's Journal
 Phacia Extended.png|Attacking
 Phacia Disguised.png|Disguised
 </gallery>
 |health = 15/{{BT|30}} 
+|drops = None
 |damage_modifiers = {{SS Spaced Damage Modifiers|1|0.75|0.75|0.75|0.75}}
-|singnum = 1
+|numbers_required = 25
 }}
+
 {{Quote
 | Hr = Journal
 |Drifting bug disguised as a flower. Disperses crackling clouds of pollen if threatened.<hr/>
@@ -29,9 +29,7 @@ They may sometimes be found disguised as flowers, only revealing themselves when
 [[Black-threaded]] Phacias have their health doubled. They gain the [[Black-Threading#Movesets|Void Blades]] attack, which replaces their normal pollen cloud.
 
 == [[Needolin]] Dialogue ==
-{{SS Needolin
-| columns = 2
-|
+{{SS Needolin|columns = 2|
 * Drifting, dancing, falling seeds...
 * Thirsty roots creeping down...
 * Sleeping... Sleeping...
@@ -41,23 +39,25 @@ They may sometimes be found disguised as flowers, only revealing themselves when
 == Location ==
 Phacias can be found in [[Shellwood]], the [[Memorium]], and the [[Grand Gate]].
 
+Three are encountered during the [[Enemy Gauntlets (Silksong)/Shellwood 1|enemy gauntlet]] in the eastern side of Shellwood.
+
 {{Gallery
 |Image1 = Mapshot SS Phacia 01.png!Locations in Shellwood
 |Image2 = Mapshot SS Phacia 02.png!Locations in the Memorium
-|Image3 = Mapshot SS Phacia 03.png!Locations in the Grand Gate
+|Image3 = Mapshot SS Phacia 03.png!Locations in the Grand Gate in Act 3
 }}
 
 == Gallery ==
 {{Gallery
-|Image1 = Screenshot SS Phacia 01.png!Disguised
-|Image2 = Screenshot SS Phacia 02.png!In Shellwood
-|Image3 = Screenshot SS Phacia 03.png!Reacting to the Needolin
-|Image4 = Screenshot SS Phacia 04.png!Attacking
-|Image5 = Screenshot SS Phacia 05.png!In Memorium
-|Image6 = Screenshot SS Phacia 06.png!In the Grand Gate
+|Image1 = Screenshot SS Phacia 02.png!In Shellwood
+|Image2 = Screenshot SS Phacia 05.png!In the Memorium
+|Image3 = Screenshot SS Phacia 06.png!In the Grand Gate
+|Image4 = Screenshot SS Phacia 01.png!Disguised
+|Image5 = Screenshot SS Phacia 04.png!Attacking
+|Image6 = Screenshot SS Phacia 03.png!Reacting to the Needolin
 |Image7 = Screenshot SS Phacia 07.png!Disguised while black-threaded
 |Image8 = Screenshot SS Phacia 08.png!Attacking while black-threaded
-|Image9 = Screenshot SS Void Mass 10.jpg![[Void Mass]] of Phacias
+|Image9 = Screenshot SS Void Mass 10.png![[Void Mass]] of Phacias
 }}
 
 {{Localisation
@@ -86,6 +86,7 @@ Phacias can be found in [[Shellwood]], the [[Memorium]], and the [[Grand Gate]].
 |ZHmeaning = Illusory Flower Horsefly
 |CODEname= FLOWER_DRIFTER
 }}
+
 {{Refs|hr=ss}}
 
 {{SS Nav Enemies}}

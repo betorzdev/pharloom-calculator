@@ -1,9 +1,7 @@
 {{SS Infobox Tool
 | type = Red
-| damage = 7/11/15/20/24<br>Instant kill<br> ([[Plasmid]]s and [[Plasmidas]]es)<br>250 (to [[Plasmified Zango]])
+| damage = 7/11/15/20/24<br>Instant kill ([[Plasmid]]s and [[Plasmidas]]es)<br>250 ([[Plasmified Zango]])
 | max = Infinite
-| refill_type = Repair
-| refill = N/A
 | effect = Used to collect [[Plasmium]] and [[Plasmified Blood]]
 | location = [[Wormways]]
 | description = Tool designed to extract and store fluids.<hr>To pierce its target, the Needle Phial must first be charged to full tension.

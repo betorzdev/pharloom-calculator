@@ -21,7 +21,7 @@ Few creatures of that Silk stricken place would find nourishment enough to grow 
 <b>Giant Drapemites</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are fully-grown [[Drapemite]]s garbed in old curtains.<ref>Giant Drapemite [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Full-sized mite of the Citadel cloaked in an old curtain."</i></ref>
 
 == Behaviour and Tactics ==
-Giant Drapemites are disguised as large rags among piles of rags and sheets, emerging once Hornet gets near, as indicated by rustling and dust being kicked up. In certain locations they will wait until after Hornet has passed by and ambush her from behind. Giant Drapemites will walk towards Hornet between attacks, turning around at edges. Once Hornet is in range, they will use one of two moves: 
+Giant Drapemites are disguised as large rags among piles of rags and sheets, emerging once Hornet gets near, as indicated by rustling and dust being kicked up. In certain locations they will wait until after Hornet has passed by and ambush her from behind. Giant Drapemites will walk towards Hornet between attacks, turning around at platform edges. Once Hornet is in range, they will use one of two moves: 
 * <b>Wild Swipes:</b> Primes its claws and then lunges forward, slashing wildly in front of itself. Combos Hornet for {{Damage|1+1}} if she's hit by the attack. Due to Giant Drapemites often being in very tight areas, dashing backwards is often the only means of not getting hit.
 * <b>Retreat:</b> Scuttles backwards a set distance, often used after missing Wild Swipes and when Hornet is close. Note that it does not always do this, and may sometimes immediately perform another Wild Swipes.
 

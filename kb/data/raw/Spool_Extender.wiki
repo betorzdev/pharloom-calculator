@@ -47,7 +47,7 @@ Purchased from [[Jubilana]] in [[Songclave]] for {{R|720}} after completing the 
 |}
 {{Localisation
 |DEname = Spulen-Verlängerung
-|DEmeaning = Spool Lengthener
+|DEmeaning = Spool Extension
 |ESname = Extensor de carrete
 |ESmeaning = Spool Extender
 |FRname = Extenseur de bobine

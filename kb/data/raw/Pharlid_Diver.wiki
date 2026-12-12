@@ -33,14 +33,15 @@ The windup of their attacks allows for dodging or avoiding by maintaining a cons
 }}
 
 == Location ==
-Pharlid Divers can be found in the outside section of the [[Whispering Vaults]], the eastern [[Underworks]], [[Weavenest Atla]], [[Verdania]], [[Wisp Thicket]], and the [[Border Caves]] above [[the Cradle]].
+Pharlid Divers can be found in the outside section of the [[Whispering Vaults]], the eastern [[Underworks]], [[Weavenest Atla]], [[Verdania]], [[Wisp Thicket]], [[Putrified Ducts]], and the [[Border Caves]] above [[the Cradle]].
 {{Gallery
 |Image1 = Mapshot SS Pharlid Diver 01.png!Locations in Weavenest Atla
 |Image2 = Mapshot SS Pharlid Diver 04.png!Location in the Underworks
 |Image3 = Mapshot SS Pharlid 06.png!Location in the Whispering Vaults
 |Image4 = Mapshot SS Pharlid Diver 06.png!Locations in the Wisp Thicket
-|Image5 = Mapshot SS Pharlid Diver 05.png!Location in Verdania
-|Image6 = Mapshot SS Pharlid Diver 02.png!Location in the Border Caves
+|Image5 = Mapshot SS Pharlid Diver 07.png!Location in Putrified Ducts
+|Image6 = Mapshot SS Pharlid Diver 05.png!Location in Verdania
+|Image7 = Mapshot SS Pharlid Diver 02.png!Location in the Border Caves
 }}
 
 ==Gallery==

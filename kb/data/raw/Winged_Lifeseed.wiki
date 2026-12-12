@@ -47,7 +47,7 @@ Winged Lifeseeds are released when a [[Plasmium Cocoon]] is broken. One can be f
 
 {{Localisation
 |DEname = Geflügelter Lebenskeim
-|DEmeaning = Winged Lifeseed
+|DEmeaning = Winged Lifegerm<br><small><i>Keim</i> can refer to an infectious germ, but also the first germ of life (especially for plants, the first sprout out of a seed)</small>
 |ESname = Germen de vida alado
 |ESmeaning = Winged Germ of Life
 |FRname = Graine de Vie Ailée

@@ -37,7 +37,7 @@ Found in a hidden cave above [[Craw Lake]], on the eastern edge of [[Greymoor]].
 }}
 
 ==Trivia==
-*The Threefold Pins were originally called Tri-Pins, and were a modified version of the Straight Pins.<ref>[https://pocketmags.com/edge-magazine/february-2021 Edge Magazine February 2021 edition], p. 57.</ref> They also had a different icon.<ref>[https://pocketmags.com/edge-magazine/february-2021 Edge Magazine February 2021 edition], p. 53.</ref>
+*The Threefold Pins were originally called Tri-Pins, and were a modified version of the Straight Pins.<ref>{{cite|edge|page=57}}</ref> They also had a different icon.<ref>{{cite|edge|page=53}}</ref>
 *[[Squatcraw]]s throw their pins in a similar fashion. Additionally, before picking up the item, it looks identical to their pins.
 
 {{Gallery

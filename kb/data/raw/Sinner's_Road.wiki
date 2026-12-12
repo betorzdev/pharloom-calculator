@@ -13,8 +13,8 @@ Sinner's Road Map Clean.png|Unmarked
 | ambience = [https://www.youtube.com/watch?v=04rQ_V7y02o Atmos Dust]<br>
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]
 | main = [https://www.youtube.com/watch?v=gXLZRiF8VN8 Sinner's Road]
-| action = [https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]<br>
-[https://youtu.be/y5O2l_VQI-k?si=-ySU0KPAHesaPM9C Cut Through]
+| action = [https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]<br>
+[https://youtu.be/y5O2l_VQI-k Cut Through]
 }}
 
 {{Quote
@@ -23,7 +23,7 @@ Sinner's Road Map Clean.png|Unmarked
 |Hr=SS
 }}
 
-<b>Sinner's Road</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Located between [[Greymoor]] and [[Bilewater]], it formerly served as a breeding ground for [[Muckroach]]es, where they were cooked and prepared as food for the [[moorbugs]] below.<ref name=dustpens>[[Creige]]: <i>"You visited them pens up above here, miss? Horrid place, once all about growing meat or some such. Meant to keep us moorbugs livin', and working, it's told..."</i></ref> It is heavily polluted and heavily populated with roaches and their former keepers, who have been ensnared by the [[Haunting]].<ref>[[Shakra]]: <i>"There is fair combat here against the roach-beasts and their keepers, but the air is sickly and the water writhes with parasites."</i></ref><ref>Creige: <i>"That damned place's long gone to the Haunting. Now the meat's running feral and free."</i></ref> 
+<b>Sinner's Road</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Located between [[Greymoor]] and [[Bilewater]], it is tight set of filthy and polluted passages formerly serving as a breeding ground for [[Muckroach]]es, cooked and prepared as food by [[Roach Tenders|their wranglers]] for the [[moorbugs]] below.
 
 == Description ==
 [[File:Screenshot SS Sinner's Road 17.png|thumb|200px|left|Cages near infested water]]
@@ -32,7 +32,7 @@ The area is lined with cages used to keep the tenacious muckroaches in captivity
 Sinner's Road is described as filthy and its waters are infested with [[Muckmaggot]]s, similarly to the area that neighbours it, [[Bilewater]].
 
 == History ==
-Before the Haunting, Muckroaches were bred in Sinner's Road to feed the bugs of [[Greymoor]].<ref name=dustpens />
+Before the Haunting, Muckroaches were bred in Sinner's Road to feed the bugs of [[Greymoor]].<ref name=dustpens>[[Creige]]: <i>"You visited them pens up above here, miss? Horrid place, once all about growing meat or some such. Meant to keep us moorbugs livin', and working, it's told..."</i></ref>
 [[Muckroach]]es were chosen despite their tough and pungent meat, voracious appetite, and hostility because they could rapidly breed, making them a steady supply of meat.<ref>Muckroach [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Starved pack bug with an insatiable appetite. Despite their tough hide and pungent meat, roaches breed rapidly so are sometimes farmed for food."</i></ref> [[Roachserver]]s would then prepare the Muckroach meat for consumption.<ref>Roachserver Hunter's Journal entry: <i>"Brutish cook responsible for dicing Muckroach meat into edible portions."</i></ref>
 
 At some point, vines started to grow around the mechanisms of a [[Bench (Silksong)#Paid Benches|toll bench]] in that area, eventually jamming them, and forcing [[Hornet (Silksong)|Hornet]] to go through a hidden platforming section in order to sit on it, in addition for payment.
@@ -84,14 +84,14 @@ The main entrance to Sinner's Road is located north-east of the [[Halfway Home]]
 |Loot8_FileName = Steel Spines
 |Loot8_Description = sold by [[Crull and Benjin]] during the <i>[[Infestation Operation]]</i> wish, or looted from their corpses in Act 3
 
-|EnemyGauntletsSource = Sinner's Road 1, Lugoli
+|EnemyGauntletsSource = Sinner's Road, Lugoli
 }}
 
 
 == Creation and Development ==
 {{Main|Cut Content (Silksong)/Areas#Dustroach Pens}}
 [[File:Dustroach Pens Water.png|thumb|220px|Dustroach Pens featuring clear waters]]
-Sinner's Road was originally conceptualised as a sub-area for [[Greymoor]], known then as the "Dustroach Pens" (Dustroach being the original name for the [[Muckroach]]es). First appearing on development maps around October 2017, its first rooms were created around June 2019, and it was offhandedly mentioned in blog post released that month.<ref name="blog">[https://www.teamcherry.com.au/blog/post-e3-wrap-silksong-systems-update Team Cherry blog post] of June 25th, 2019</ref>
+Sinner's Road was conceptualized as "Dustroach Pens" (Dustroach being the original name for the [[Muckroach]]es). First appearing on development maps around October 2017, its first rooms were created around June 2019, and it was offhandedly mentioned in blog post released that month.<ref name="blog">[https://www.teamcherry.com.au/blog/post-e3-wrap-silksong-systems-update Team Cherry blog post] of June 25th, 2019</ref>
 
 While the layout of Dustroach Pens remained mostly intact until its reworking into Sinner's Road, its visuals were much more different. The original Dustroach Pens lacked the [[Muckmaggot]]-infested waters, instead having clear waters and being filled with white dust similar to [[the Mist]], befitting its original name. While cut-early in development, an area known as the "Mansion of the Moor" was also planned to be connected to the Dustroach Pens. 
 
@@ -147,6 +147,7 @@ Dustroach Pens was reworked into Sinner's Road around 2022, with its colours and
 }}
 
 {{hr|ss}}
+
 == Notes ==
 <references group="Note"/>
 {{Refs|hr=false}}

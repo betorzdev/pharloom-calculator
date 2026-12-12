@@ -1593,12 +1593,6 @@ kbd {
 .pg-split-seg + .pg-split-seg { box-shadow: inset 1px 0 0 var(--scene-bg); }
 .pg-split-seg i { position: absolute; inset: 0 auto 0 0; background: var(--accent); box-shadow: 0 0 6px color-mix(in oklab, var(--spotlight) 45%, transparent); }
 .pg-split-seg + .pg-split-seg i { left: 1px; }
-.pg-split-half { position: absolute; top: calc(-1 * var(--sp-2)); bottom: calc(-1 * var(--sp-2)); width: 1px; background: color-mix(in oklab, var(--filigree) 70%, transparent); }
-.pg-split-half::before, .pg-split-half::after {
-  content: ''; position: absolute; left: 50%; width: var(--diamond); height: var(--diamond); background: var(--filigree); transform: translate(-50%, -50%) rotate(45deg);
-}
-.pg-split-half::before { top: 0; }
-.pg-split-half::after { top: 100%; }
 .pg-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1) var(--sp-4); margin: var(--sp-4) 0 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--muted); }
 .pg-legend b { font-family: var(--font-num); font-weight: 600; color: var(--ink-strong); }
 /* A part's title with the masthead's filigree under it (design/75, 6 B). */

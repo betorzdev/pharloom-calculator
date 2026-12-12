@@ -46,6 +46,7 @@ Shell Shards can be gained in several different ways:
 ** Destroying Shell Shard chests in the [[Underworks]], the [[Whispering Vaults]], and the [[High Halls]] grants {{S|15}}.
 ** Destroying Shell Shard strings in [[Hunter's March]] and the [[Far Fields]] grants {{S|9}}.
 ** Destroying regular heat lamps in [[Mount Fay]] grants {{S|0-2}}, while large ones grant {{S|3-4}}.
+** Destroying certain tables and hanging shells found in the Deep Docks and the Underworks grants {{S|1-4}}.
 ** The statue built by [[Flick the Fixer]] after completing the <i>[[An Icon of Hope]]</i> [[wish]] can be broken for {{S|38}}. Once destroyed, the ground below it can be hit to get {{S|0-2}}, functioning similarly to the fossilised surfaces of natural deposits.
 * Several items can be broken into Shell Shards.
 ** Breaking a [[Shard Bundle]] grants {{S|80}}.

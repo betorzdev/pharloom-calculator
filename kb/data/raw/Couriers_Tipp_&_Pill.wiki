@@ -154,7 +154,7 @@ Many bugs helped by us couriers, me and brother Pill. Special now when danger gr
 | Title2_Event3 = Exhausted dialogue when [[Great Taste of Pharloom]] is active
 | Title2_Dialogue3 = {{HTalk| Tipp, I have promised a wish to an old bug of the Citadel, ingredients for a dish to stir a gourmand's stomach.}}<br>
 {{HTalk| Do you hold in your belongings a Courier's Rasher? It seems a key element.}}<br>
-Courier's Rasher! Not me, miss savings! Smelly, fatty foods, good for most. Not good for my sensitive stomach!<br>
+Courier's Rasher! Not me, miss saving! Smelly, fatty foods, good for most. Not good for my sensitive stomach!<br>
 You want-want my brother, Pill! Pill is big. Pill loves rashers! Can prepare them fresh for you, but first, Pill must be found, saved, safe-safe!
 | Title2_Event4 = When [[My Missing Brother]] is available
 | Title2_Dialogue4 = My brother, Pill, still out there. Help-help others he must be, taking good-goods all across. I'm is only hope he stay safe-safe, but gone long is Pill. Too long!<br>
@@ -339,7 +339,7 @@ After promising the [[wish]] <i>[[My Missing Courier]]</i>, Tipp can be found in
 ==Trivia==
 *The sign for Tipp & Pill's courier service (placed near them after rescuing both) is made from half of the sign for [[Frey]]'s shop.
 *Tipp & Pill can be hit with the [[Needle]], hitting them while they're asleep will wake them up.
-*Early in development, Tipp was planned to appear in the later-cut [[Cut Content (Silksong)/Areas#Red Coral Gorge|Red Coral Gorge]] area.
+*Early in development, Tipp seems to have been planned to appear in the later-cut [[Cut Content (Silksong)/Areas#Red Coral Gorge|Red Coral Gorge]] area.
 {{History
 |game = SS
 |1.0.28497 (Patch 1): Fixed courier deliveries sometimes being inaccessible in the late game.

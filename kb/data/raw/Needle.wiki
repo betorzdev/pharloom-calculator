@@ -58,6 +58,9 @@ The Needle is the signature weapon of [[Hornet (Silksong)|Hornet]], the princess
 
 By the time Hornet enters [[Pharloom]], the Needle's blade has been greatly dulled by time and use.<ref>Needle description: <i>Long sewing tool, uniquely balanced for combat. The blade is marked by time and use.</i></ref><ref>Hornet and [[Pinmaster Plinney]] dialogue:<br>Hornet: <i>"This is fine service, pinmaster. It has been a long age since I have seen my needle such. I had not remembered the finesse of its forging."</i></ref>
 
+== Damage ==
+{{Main|Damage Values and Enemy Health (Silksong)#Damage Values}}
+
 == Crests ==
 Each [[Crest]] provides a unique set of Needle attacks. The basic attacks differ in speed and range, while [[Needle Strike]]s differ in range, damage and the number of hits per attack.
 
