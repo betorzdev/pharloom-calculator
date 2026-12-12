@@ -465,7 +465,7 @@
     const mains = all.filter((x) => x.main);
     const walls = WALLS.map(([scene, id, area]) => {
       const list = all.filter((x) => x.src.wall === scene);
-      return list.length ? `<section class="pg-wall" data-wall="${id}" style="--area-line:var(--area-${area.toLowerCase()}-line, var(--spotlight));--area-fill:var(--area-${area.toLowerCase()}-fill, var(--scene-glow))">
+      return list.length ? `<section class="pg-wall" data-wall="${id}"${App.areaLight(area)}>
           <div class="pg-wall-fig"><img src="assets/icons/wishes/wall-${id}.webp" alt="" loading="lazy"><h4${NT}>${esc(areaName(area))}</h4><img class="pg-wall-fil" src="assets/icons/tasks/spacer.webp" alt="" loading="lazy">${tally(list, g)}</div>
           ${taskList(list)}</section>` : '';
     }).join('');
@@ -487,7 +487,7 @@
       const area = (p.area || '').toLowerCase();
       for (const x of p.list) { const l = x.loc.toLowerCase(); if (area && l.includes(area) && words.some((w) => l.includes(w))) x.loc = ''; }
     }
-    const lit = (p) => (p.key ? ` style="--area-line:var(--area-${p.key.toLowerCase()}-line, var(--spotlight));--area-fill:var(--area-${p.key.toLowerCase()}-fill, var(--scene-glow))"` : '');
+    const lit = (p) => (p.key ? App.areaLight(p.key) : '');
     const fig = (p) => `<span class="pg-person-fig">${p.art ? `<img src="${p.art}" alt="" loading="lazy">` : '<span class="pg-person-none" aria-hidden="true"><i></i></span>'}</span>`;
     const marks = (list) => { const parts = [[list.filter((x) => !x.got && x.later), 'pgTasksLater'], [list.filter((x) => x.got), 'pgTasksDone']].filter(([l]) => l.length);
       return parts.length ? `<div class="pg-person-pics">${parts.map(([l, k]) => `<span class="sr-only">${esc(t(k))}</span><ul class="pg-pics">${l.map(pic).join('')}</ul>`).join('')}</div>` : ''; };

@@ -176,6 +176,19 @@
   --area-grove-fill: #163420; --area-grove-line: #5fa879;   /* Verdania */
   --area-mistmaze-fill: #494949; --area-mistmaze-line: #9d9d9d;   /* The Mist */
   --area-wisp-fill: #132f1b;   /* Wisp Thicket */
+  /* Sea of Sorrow's, measured on the game's own map pieces (design/02-silksong.md §4): the Bay and six
+     of its isles share one blue. */
+  --area-pharloom-bay-fill: #1b3642; --area-pharloom-bay-line: #54abd5;   /* Pharloom Bay */
+  --area-bay-location-twins-fill: #1b3642; --area-bay-location-twins-line: #54abd5;   /* Twin Isles */
+  --area-bay-location-tavern-fill: #1b3642; --area-bay-location-tavern-line: #54abd5;   /* The Salty Shell */
+  --area-bay-location-clam-fill: #1b3642; --area-bay-location-clam-line: #54abd5;   /* Clambite Cove */
+  --area-bay-location-reef-fill: #1b3642; --area-bay-location-reef-line: #54abd5;   /* Sharpshoal Reef */
+  --area-bay-location-pillars-fill: #1b3642; --area-bay-location-pillars-line: #54abd5;   /* The Pillars */
+  --area-bay-location-mansion-fill: #1b3642; --area-bay-location-mansion-line: #54abd5;   /* Saltbreak Manor */
+  --area-bay-location-fort-fill: #242d3f; --area-bay-location-fort-line: #7290c3;   /* Scourer's Fort */
+  --area-bay-location-blueisland-fill: #15243f; --area-bay-location-blueisland-line: #4275cc;   /* Gamorga */
+  --area-area-pirate-flagship-fill: #152a42; --area-area-pirate-flagship-line: #4884d5;   /* The Dauntilus */
+  --area-bay-deepcave-fill: #183c39; --area-bay-deepcave-line: #51c0b4;   /* Drowned Depths */
 
   /* Traffic light for the deltas and conditional notices */
   --good: #7fc7a0;
