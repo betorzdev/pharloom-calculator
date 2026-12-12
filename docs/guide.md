@@ -112,6 +112,12 @@ code is drawn when the plate opens (Project Nayuki's QR Code generator, MIT, ven
 `js/vendor/qrcodegen.js` and loaded only then), and drawn again when the profile changes while it's
 open (the live link read a new save).
 
+A profile imported from a 1.1 save before the site read Sea of Sorrow (before 12 December 2026) has
+none of its Tools or its Crest, and the site doesn't keep the file to read them again: while the
+game's own completion is above the site's, a notice above every screen («Mar del Pesar») says so,
+with both figures, and its **Import** button imports the save again into that profile; it goes once
+that's done (`js/app-saves.js`, `staleSos`; such a slot has no `seafarerUp`, which every import since writes).
+
 What travels is the profile's game as the site reads it (`gameOf`), packed against the site's own
 data: every list the data has (pieces, ways, wishes, checks, rooms, Tools, Crests, quests, bosses,
 gauntlets…) as one bit per thing, the Journal's kills as short numbers, the rest as JSON, deflated
