@@ -23,8 +23,9 @@ What it writes (read on 28-Sep-2026, patch 1.0.30000):
           every PlayMakerFSM whose raw data names it (a set or a test: gen-spots picks).
   npcs    an object name the NPCS pattern list matches → [scene, object]: where each of them is.
   objects the objects kb/data/game/wanted.json asks for (tools/spots-wanted.js: the ones a save's
-          sceneData check names) → { scene: { name: [x, y] } }, the first of each name: an
-          object of that name, else a saved item whose own ID it is.
+          sceneData check names) → { scene: { name: [x, y] } }, the first of each name: the
+          object saved under it there, else the first so named (12-Dec-2026: Shellwood_25's first
+          «Shellwood Twig Wall» only reads Mosstown_03's, at the scene's origin; the wall is another).
   benches each scene's RestBench → [x, y], which tools/gen-spots.js sets against the map's own
           bench pins to check how a point is placed on the map.
   respawns where the game wakes Hornet: each scene's RespawnMarkers (a bench's RestBench, a room's
@@ -68,18 +69,22 @@ What it writes (read on 28-Sep-2026, patch 1.0.30000):
             shortcut  a way opened from one side: one-way walls, planks, ladders, floors, the
                       Citadel's plug gates (SHORTCUT)
             silkwall  the thick silk vines Silkspear cuts (SILK)
+            wall      a wall struck down (WALL: the Breakable Walls, the plank walls, Clambite Cove's
+                      crust): the base game's are the completionist's, which lacks Sea of Sorrow's.
+                      Not those the Dauntilus's escape knocks down (under its Scene Control/Escape):
+                      they stand only while Hornet runs, nothing to look for (12-Dec-2026)
           The doors the Needolin opens (Song_Gate_set) keep nothing in the save, and the levers of
           trapdoors and flip bridges that close again neither: not here. Nor a DialDoorBridge (the
           Citadel's Song_20b): its levers turn it either way and its bool is where it stands, not
           a way opened (true, then false again, in the author's saves; 14-Oct-2026). A demo's (Demo States/Demo)
-          and an unused one ("… old") aren't either, nor the two the scene leaves off (OFF).
+          and an unused one ("… old") aren't either, nor the three the scene leaves off (OFF).
   pd      each playerData flag of PD_WAYS (what opens a way that the save keeps there) → [scene,
           component, object, x, y]: every component whose raw data names it.
   kept    the rest the save keeps per room that the Map shows, by kind (KEPT: loose rosaries, the
           small silk cocoons, lifts, the masks that hide a room) → [[Scene, id, bool or int, x, y]]:
           each saved bool or int of its own on an object with that component, kept as the doors are.
   caches  each rosary or shell shard cache whose save is an int (a PersistentIntItem beside a
-          RosaryCache, RosaryCacheHanging, RosaryCacheString or BreakableHolder, kept as the doors are)
+          RosaryCache, RosaryCacheHanging, RosaryCacheString, RosaryCacheShrine or BreakableHolder, kept as the doors are)
           → [[Scene, id, component, emptied, last, x, y]]: the int from which it's emptied, up to the
           last it can hold (read in Assembly-CSharp 1.0.30000 and against the author's saves,
           12-Oct-2026), and where it is (its place, from 21-Oct-2026: what the completionist's list
@@ -89,6 +94,10 @@ What it writes (read on 28-Sep-2026, patch 1.0.30000):
           when it's emptied (emptied and last its hitStates' count - 1). A RosaryCacheString adds a
           state a hit up to maxHits (maxHits + 1 states once awake), and its last rosaries fly a
           step before that, at maxHits - 1 (emptied maxHits - 1, last maxHits).
+  stashes each rosary or shell shard cache whose save is a bool → [[Scene, id, 'rosaries' or 'shards',
+          x, y]]: a chest, by what its «Chest Control» FSM pays (its Geo and Shards counts; one that
+          only lets an item fall pays none and isn't here), and the rosaries piled in a nest
+          (nest_rosary_pile: a Breakable that drops them). Read on 12-Dec-2026.
   maps    each area map found rather than bought (a FakeCollectable with isMap, in the bundles
           above, its pickup under items) → [the Has<Area>Map flag it sets, its words' key].
   lying   each item lying in a room whose pickup keeps a bool of its own (a CollectableItemPickup
@@ -97,6 +106,8 @@ What it writes (read on 28-Sep-2026, patch 1.0.30000):
           gen-spots takes the rosaries and shell shards among them).
   patch   the game's version the scan read ("1.0.30000"), as tools/extract-gating.py writes it too:
           npm run data stops if the two differ (tools/gating.js)
+A pickup under a «Linecaster Snaggable Pickup» is at that object's place, where it's reeled in from:
+the pickup itself is parked off the scene until then (Bay_Cave_07's Psalm Cylinder, 12-Dec-2026).
 Every [scene, …] above ends with the object's place in the world, [x, y] (its Transforms composed
 from the scene's root, their turns counted: tools/scene_place.py), where there's one. Scene names are the bundles', lower case; js/rooms.js
 finds them on the map either way. """
@@ -172,10 +183,15 @@ PD_WAYS = ['openedCitadelSpaLeft', 'openedCitadelSpaRight', 'greatBoneGateOpened
 KEPT = [('bead', {'GeoControl'}), ('cocoon', {'SilkGrubCocoon'}), ('lift', {'LiftControl', 'LiftPlatform', 'ManualLift'}),
         ('hidden', {'Remasker', 'Unmasker'})]
 # The caches whose int the save keeps (caches, above).
-CACHES = {'RosaryCache', 'RosaryCacheHanging', 'RosaryCacheString', 'BreakableHolder'}
+CACHES = {'RosaryCache', 'RosaryCacheHanging', 'RosaryCacheString', 'RosaryCacheShrine', 'BreakableHolder'}
+# The ones a bool keeps (stashes): the nests' rosary piles, by name; the chests by their FSM.
+PILE = re.compile(r'nest_rosary_pile.*')
+CHEST = 'Chest Control'
+# What the Linecaster reels in: its pickup is parked elsewhere until then.
+SNAG = re.compile(r'Linecaster Snaggable Pickup')
 # The people the Map shows, by their objects' names in the scenes (without the copy's " (1)").
 NPCS = r'Pinsmith.*|Seamstress.*|Pinstress.*|Crest Upgrade Shrine|Ladybug.*|Dice Pilgrim.*|Flea ?Master.*|Caravan Troupe Leader.*|' \
-       r'Mapper.*|Shakra.*|Quest Board.*|Questboard.*|Relic ?Dealer.*|Belltown Shop NPC|Grindle.*|Mort.*|Frey.*|Pebb.*|Jubilana.*|' \
+       r'Mapper.*|Shakra.*|Quest[ _]Board.*|Questboard.*|Relic ?Dealer.*|Belltown Shop NPC|Grindle.*|Mort.*|Frey.*|Pebb.*|Jubilana.*|' \
        r'Architect NPC|Forge Daughter.*|Mottled.*|City Merchant.*|Bone ?town Merchant.*|Nuu|Couriers Quest Giver'
 # The doors' kinds (doors above): by a component on the object, else by its name (without the copy's " (1)").
 LEVER = {'Lever', 'Lever_tk2d'}
@@ -185,15 +201,17 @@ PLATE = re.compile(r'Hornet_pressure_plate.*|Plate|Plaque Pressure Plate|Shrine 
 LOCK = re.compile(r'Slab Lock( [LR])?|aspid_sealed_gate_stone|Prince Cell Door|bank_door|dock_sealed_gate|Diving Bell Door|Architect Shrine Door|'
                   r'lock_machine|door_slabCaged')
 BREAKABLE = re.compile(r'jail_door')
-# What an FSM works rather than a component, by name: the levers (the Cogwork Core's; Greymoor_06's,
+WALL = re.compile(r'Breakable Wall|plank_wall_cluster.*|Crust Wall Clam .*')
+# What an FSM works rather than a component, by name: the levers (the Cogwork Core's and Gamorga's; Greymoor_06's,
 # whose bool is on the platform its Lever drops) and the gates (Clawline's rings, Bone_04's).
-LEVERS = re.compile(r'cog_lever|belltown_lever_drop_plat')
+LEVERS = re.compile(r'cog_lever(_\d+)?|belltown_lever_drop_plat')
 GATES = re.compile(r'slide_gate_ring|slab_break_weaver_gate_ring|Bone Gate')
-# Two the scene leaves off, which none of the author's saves has opened (read on 12-Oct-2026):
+# Three the scene leaves off, which none of the author's saves has opened (read on 12-Oct-2026):
 # Cog_Bench's spare cog_lever (its object switched off: the pressure plate beside it opens that
-# way) and Library_11b's plug gate (its Lever switched off). Switched off alone says nothing:
-# the game switches on many a door it starts with off.
-OFF = {('cog_bench', 'cog_lever (2)'), ('library_11b', 'Plug_Gate')}
+# way) and Library_11b's plug gate (its Lever switched off); and Gamorga's basement's wall (its
+# object switched off, its bool in none of the five saves that entered the room, 12-Dec-2026).
+# Switched off alone says nothing: the game switches on many a door it starts with off.
+OFF = {('cog_bench', 'cog_lever (2)'), ('library_11b', 'Plug_Gate'), ('bay_island_basement', 'Breakable Wall')}
 SHORTCUT = re.compile(r'One Way (Wall|VineWall|Wall Crystal)|drop_planks|drop_planks_horizontal|attic_ladder|greystore_floor_shortcut|cog_05_shortcut|'
                       r'BreakableWallSwampBenchShortcut|Breakable Wall Swamp Shortcut|Breakable Floor_basic.*|Junk Hatch|Pipe_Vent_Hatch Broken|'
                       r'Plug_Gate')
@@ -209,6 +227,7 @@ def door_kind(comps, name):
     if GATES.fullmatch(n): return 'gate'
     if SHORTCUT.fullmatch(n): return 'shortcut'
     if comps & GATE: return 'gate'
+    if WALL.fullmatch(n): return 'wall'
     return None
 
 
@@ -295,11 +314,11 @@ def game_patch(game):
 
 def main(game, cache):
     got = pickle.load(open(cache, 'rb')) if cache and os.path.exists(cache) else None
-    if not got or len(got) != 17:   # none, or one kept before the doors, … the records, the fleas, the locks or the respawns
+    if not got or len(got) != 18:   # none, or one kept before the doors, … the fleas, the locks, the respawns or the stashes
         got = scan(game)
         if cache:
             pickle.dump(got, open(cache, 'wb'))
-    items, fields, npcs, objects, benches, sizes, doors, lying, maps, pd, kept, caches, battles, records, fleas, locks, respawns = got
+    items, fields, npcs, objects, benches, sizes, doors, lying, maps, pd, kept, caches, battles, records, fleas, locks, respawns, stashes = got
     r2 = lambda v: [round(x, 2) if isinstance(x, float) else x for x in v]
     srt = lambda v: sorted({tuple(r2(x)) for x in v}, key=lambda x: tuple(str(y) for y in x))
     out = {'items': {k: {'class': c, 'at': srt(v)} for (k, c), v in sorted(items.items())},
@@ -314,6 +333,7 @@ def main(game, cache):
            'pd': {k: srt(v) for k, v in sorted(pd.items())},
            'kept': {k: srt(v) for k, v in sorted(kept.items())},
            'caches': srt(caches),
+           'stashes': srt(stashes),
            'battles': {s: srt(v) for s, v in sorted(battles.items())},
            'records': {k: srt(one_each(v)) for k, v in sorted(records.items())},
            'fleas': {s: srt(v) for s, v in sorted(fleas.items())},
@@ -326,6 +346,8 @@ def main(game, cache):
         sys.exit('extract-pickups: too few maps found lying: the fake collectables need reading again')
     if len(out['caches']) < 300:
         sys.exit('extract-pickups: too few caches: CACHES needs reading again')
+    if len(out['stashes']) < 8:
+        sys.exit('extract-pickups: too few chests: CHEST needs reading again')
     if len(out['battles']) < 40 or len(out['records']) < 200 or len(out['fleas']) < 20:
         sys.exit('extract-pickups: too few arenas, Journal records or fleas: BattleScene, RECORDS or FLEA need reading again')
     if len(out['respawns']) < 120 or sum(p[2] is None for v in out['respawns'].values() for p in v.values()) > 5:
@@ -400,7 +422,7 @@ def scan(game):
     copy = lambda n: re.sub(r'\s*\(\d+\)$', '', n or '').strip()
     items, fields, npcs = defaultdict(list), defaultdict(list), defaultdict(list)
     objects, benches, sizes, doors, lying = defaultdict(dict), {}, {}, defaultdict(list), defaultdict(list)
-    pd, kept, caches = defaultdict(list), defaultdict(list), []
+    pd, kept, caches, stashes = defaultdict(list), defaultdict(list), [], []
     battles, records, fleas, locks = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     respawns = defaultdict(dict)
     pd_re = re.compile(rb'(?<![A-Za-z0-9_])(' + b'|'.join(re.escape(f.encode()) for f in sorted(PD_WAYS, key=len, reverse=True)) + rb')(?![A-Za-z0-9_])')
@@ -442,19 +464,25 @@ def scan(game):
             mid = lambda v: sorted(v)[len(v) // 2]
             return [*([mid(xs), mid(ys)] if xs else at), d.get('setPDBoolOnEnd') or '', *([tuple(sorted(cores))] if cores else [])]
         world = world_of(T, of_go)   # its place, its parents' turns counted (tools/scene_place.py)
+        def pickup_at(gid):
+            """Where a pickup is had: its own place, or the Linecaster's snag's it hangs from."""
+            t = of_go.get(gid)
+            up = T.get(t.m_Father.m_PathID) if t is not None and t.m_Father.m_PathID else None
+            snag = up is not None and SNAG.fullmatch(copy(up.m_GameObject.read().m_Name))
+            return world(up.m_GameObject.m_PathID if snag else gid)
         want = wanted.get(scene, set())
-        tag_of = {}   # GameObject's path id → its tag
+        tag_of, first = {}, {}   # GameObject's path id → its tag; a wanted name → the object its place is
         for o in env.objects:
             if o.type.name == 'GameObject':
                 g = o.read()
                 n = g.m_Name
                 tag_of[o.path_id] = g.m_Tag
                 if n in want and n not in objects[scene]:
-                    objects[scene][n] = world(o.path_id)
+                    objects[scene][n], first[n] = world(o.path_id), o.path_id
                 if FLEA.fullmatch(n):
                     fleas[scene].append((n, *world(o.path_id)))
         tilemaps = []   # (how sure, order, size): the one the game reads first
-        door_comps, bools, pickup_of, ints, comps_of, pd_hits, cache_of = defaultdict(set), [], {}, [], defaultdict(set), [], {}
+        door_comps, bools, pickup_of, ints, comps_of, pd_hits, cache_of, chests = defaultdict(set), [], {}, [], defaultdict(set), [], {}, {}
         for o in env.objects:
             if o.type.name != 'MonoBehaviour':
                 continue
@@ -493,7 +521,9 @@ def scan(game):
                 gid, go = ref.m_PathID, ref.read().m_Name
             except Exception:
                 gid, go = None, None
-            at = world(gid) if gid else []
+            at = (pickup_at if comp == 'CollectableItemPickup' else world)(gid) if gid else []
+            if comp == 'PlayMakerFSM' and CHEST.encode() in raw:
+                chests[gid] = o
             if comp == 'RestBench':
                 benches.setdefault(scene, at)
                 continue
@@ -545,17 +575,36 @@ def scan(game):
                     f = t.m_Father.m_PathID
                     t = T.get(f) if f else None
                 return '/'.join(reversed(out))
+            def stash(gid, name):
+                """What a cache a bool keeps pays (stashes): 'rosaries', 'shards' or None."""
+                if PILE.fullmatch(copy(name)):
+                    return 'rosaries'
+                f = chests[gid].read_typetree()['fsm'] if gid in chests else {}
+                if f.get('name') != CHEST:
+                    return None
+                n = {v['name']: v['value'] for v in f['variables']['intVariables']}
+                if any(v for k, v in n.items() if 'Geo' in k):
+                    return 'rosaries'
+                return 'shards' if n.get('Shards') else None
             own = NAMES.get(scene)
-            # A wanted id that's a saved item's own ID rather than its object's name (a wall saved
-            # as "Act3_Bellway_01_Breakable_wall"): its place is that object's.
+            # A wanted id is the object's whose saved item it is, by the item's own ID (a wall saved as
+            # "Act3_Bellway_01_Breakable_wall") or, with none, its object's name; not another's of that
+            # name that saves nothing of this scene.
+            holds = defaultdict(list)
             for gid, o in (bools + ints if want else []):
-                bid = (o.read_typetree().get('itemData') or {}).get('ID')
-                if bid in want and bid not in objects[scene]:
-                    objects[scene][bid] = world(gid)
+                d = o.read_typetree()
+                it = d.get('itemData') or {}
+                if it.get('IsSemiPersistent') or d.get('dontSave') or (it.get('SceneName') and it['SceneName'].lower() != scene):
+                    continue
+                holds[it.get('ID') or name_of(gid)].append(gid)
+            for bid, gids in holds.items():
+                if bid in want and first.get(bid) not in gids:
+                    objects[scene][bid] = world(gids[0])
             for gid, o in bools:
                 name = name_of(gid)
                 kind = door_kind(door_comps.get(gid, set()), name) if (scene, name) not in OFF else None
-                if not kind and gid not in pickup_of:
+                pays = stash(gid, name)
+                if not kind and not pays and gid not in pickup_of:
                     continue
                 d = o.read_typetree()
                 it = d.get('itemData') or {}
@@ -566,10 +615,14 @@ def scan(game):
                     continue
                 if not own:
                     sys.exit(f'extract-pickups: {scene} has no name in catalog.bin')
+                if pays:
+                    stashes.append((own, bid, pays, *world(gid)))
+                if kind == 'wall' and '/Escape/' in path(gid):
+                    continue
                 if kind:
                     doors[kind].append((own, bid, *world(gid)))
                 for item in pickup_of.get(gid, ()):
-                    lying[item].append((own, bid, *world(gid)))
+                    lying[item].append((own, bid, *pickup_at(gid)))
             # The rest kept per room (KEPT): each saved bool or int of its own, by a component beside it.
             for typ, lst in (('bool', bools), ('int', ints)):
                 for gid, o in lst:
@@ -625,7 +678,7 @@ def scan(game):
                 if feet is None:
                     marks[name] = (x, y, ground_under(edges, x, y), up)
     return (dict(items), dict(fields), dict(npcs), dict(objects), benches, sizes, dict(doors), dict(lying), maps, dict(pd), dict(kept), caches,
-            dict(battles), dict(records), dict(fleas), dict(locks), dict(respawns))
+            dict(battles), dict(records), dict(fleas), dict(locks), dict(respawns), stashes)
 
 
 if __name__ == '__main__':

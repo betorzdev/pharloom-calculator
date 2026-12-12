@@ -96,9 +96,11 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   // After them, only the maps and what came after them, the ways kept in playerData (a flag each) and,
   // the doors a key opens no mark had (kb/data/game/gating.json receptacles: Ward_01's) and, last of
   // all, what the completionist's list lacks of the game's own: Dock_01's two rosary strings, Bay_Fort_04's and Under_20's Silkeaters.
-  // And after those, Sea of Sorrow's ten (tools/gen-spots.js SEA_EXTRAS).
-  const end = SP.EXTRAS.length - 10;
-  assert.deepEqual(SP.EXTRAS.slice(end).map((x) => [x[0], x[2][x[2].length - 1], x[3]].join(' ')), [
+  // And after those, Sea of Sorrow's ten (tools/gen-spots.js SEA_EXTRAS), then the walls and caches
+  // the completionist's list lacks (their own test, below).
+  const end = SP.EXTRAS.findIndex((x) => x[2][1] === 'Bone Record Bay Fort');
+  assert.ok(SP.EXTRAS.slice(end + 10).every((x) => ['wall', 'rosary-cache', 'shard-cache'].includes(x[0])), 'only walls and caches after them');
+  assert.deepEqual(SP.EXTRAS.slice(end, end + 10).map((x) => [x[0], x[2][x[2].length - 1], x[3]].join(' ')), [
     'bone-scroll Bone Record Bay Fort Bay_Fort_07', 'psalm-cylinder Psalm Cylinder Bay Kelp Caves Bay_Cave_07',
     'choral-commandment Seal Chit Bay Mansion Basement Bay_Mansion_Basement', 'key Collectable Item Pickup Bay_Island_Lab',
     'key collectedFortCellKey Bay_Island_Test', 'key BayMansionAttendantGaveKey Bay_Mansion_Interior', 'keyitem hasLavaLure Bay_Mansion_Interior',
@@ -788,4 +790,31 @@ test('The Forgotten Sea is done too by who found the Bay without it, and each th
     { persistentBools: { serializedList: bools.map(([SceneName, ID]) => ({ SceneName, ID, Value: true })) } }).tasks;
   assert.deepEqual(chimes.filter((i) => tasks([['Bay_Island_Test', 'Chime Sequence']]).includes(i)), chimes.slice(0, 3), 'the last waits for the telescope');
   assert.deepEqual(chimes.filter((i) => tasks([], ['Bay Crest Pt3']).includes(i)), chimes);
+});
+
+test('the walls and caches the completionist lacks: Sea of Sorrow\'s and the four rosary shrines, each by the save, at its own point', () => {
+  const from = SP.EXTRAS.findIndex((x) => x[2][1] === 'Bone Record Bay Fort') + 10, own = SP.EXTRAS.slice(from);
+  const idOf = (x) => (x[2][0] === 'any' ? x[2][1] : x[2]);
+  const n = (kind) => own.filter((x) => x[0] === kind).length;
+  assert.deepEqual([n('wall'), n('rosary-cache'), n('shard-cache')], [32, 22, 22]);
+  own.forEach((x, i) => {
+    assert.ok(SP.XY['extra:' + (from + i)], `${x[3]} ${idOf(x)[2]} at its own point`);
+    assert.ok(/^bay_/i.test(x[3]) || /^rosary_shrine/.test(idOf(x)[2]), `${x[3]} ${idOf(x)[2]}: not Sea of Sorrow's, nor a shrine`);
+  });
+  // A shrine keeps its state: -1 untouched, 2 once it has paid (in every one of the author's saves that emptied one).
+  assert.deepEqual(own.filter((x) => /^rosary_shrine/.test(idOf(x)[2])).map((x) => [x[3], x[2][3]]),
+    [['Bone_01b', 2], ['Bone_10', 2], ['Bonetown', 2], ['Greymoor_07', 2]]);
+  // Ant_05b's fifth is off its scene, above the room: nobody can reach it.
+  // Not what only stands while Hornet flees the Dauntilus, nor what only holds an item.
+  assert.ok(!own.some((x) => /^Bay_Ship/.test(x[3]) && x[0] === 'wall'), 'the escape\'s planks');
+  assert.ok(!own.some((x) => /item_string|scissor_string/.test(idOf(x)[2])));
+  // A wall a mask sits in is its own mark too, and the mask is uncovered with it.
+  const twins = SP.EXTRAS.find((x) => x[0] === 'masked' && x[3] === 'Bay_Island_Twins');
+  assert.match(JSON.stringify(twins[2]), /"Bay_Island_Twins","Breakable Wall"/);
+  assert.ok(own.some((x) => x[0] === 'wall' && x[3] === 'Bay_Island_Twins'));
+});
+
+test('one door, one mark: a gate a key opens is that key\'s lock, not a gate on the same point (Bay_Fort_08)', () => {
+  const at = SP.EXTRAS.filter((x) => JSON.stringify(x[2]).includes('bay_simple_key_gate'));
+  assert.deepEqual(at.map((x) => x[0]), ['lock']);
 });

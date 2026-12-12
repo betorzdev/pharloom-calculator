@@ -82,6 +82,9 @@ const neverHad = (c) => { const b = savedOf(c); return b.length > 0 && b.every((
 const leftOut = [];
 const norm = (s) => String(s).toLowerCase().replace(/[’']/g, "'").trim();
 const onMap = (scene) => !!(scene && R.roomOf(scene));
+// One rule for the generators (tools/map-point.js): a scene loaded over its room has the room's
+// coordinates, an interior is at its door, one just outside its room is brought in to the edge.
+const { hostOf, toMap, toRoom, doorAt, ROOM_OF } = require('./map-point.js')(P.sizes, P.patch);
 
 /* ── Where the game has a thing: the scenes whose components point at its save name ── */
 const LYING = /^(CollectableItemPickup|SilkGrubCocoon|SprintRaceController)$/;
@@ -654,18 +657,25 @@ const KIND_WAS = new Set(['slab_16|jail gate door - persistent', 'bone_12|jail_d
 // What opens a way: the doors and the breakable walls (the save checks' rules, below, are for these).
 const WAY_KINDS = new Set([...DOOR_KINDS, 'wall']);
 const DOOR_BY_FLAG = new Set(['song_27/song_lever_side']);
+/* A way whose object is only the holder of its parts, at its scene's origin (the room's corner): the
+   part that stands for it, its point in the scene (read on 12-Dec-2026). Bay_Island_Test's «Chime
+   Sequence»: the spyglass its four chimes raise. Any other at its origin stops the run (below). */
+const HOLDER = { 'Bay_Island_Test/Chime Sequence': [739.48, 13.74] };
 const SCENE_AT = new Map();
 {
   const doors = P.doors || fail('pickups.json has no doors: run tools/extract-pickups.py again');
   const had = new Set(EXTRAS.map((x) => JSON.stringify(x[2]).toLowerCase()));
+  /* A gate a key opens is that key's lock (gating.json receptacles, below), not a gate too: the
+     Scourer's Fort's bay_simple_key_gate, the two on one point until 12-Dec-2026. */
+  const keyed = new Set((GATING.receptacles || []).filter((r) => r[2]).map((r) => `${r[0]}/${r[2]}`.toLowerCase()));
   for (const kind of DOOR_KINDS) {
     for (const [scene, id, x, y] of doors[kind] || fail(`pickups.json has no ${kind}`)) {
       const c = ['bool', scene, id], k = JSON.stringify(c).toLowerCase();
-      if (had.has(k) || DOOR_BY_FLAG.has(`${scene}/${id}`.toLowerCase())) continue;
+      if (had.has(k) || DOOR_BY_FLAG.has(`${scene}/${id}`.toLowerCase()) || (kind === 'gate' && keyed.has(`${scene}/${id}`.toLowerCase()))) continue;
       if (!onMap(scene)) { unplaced.push(`${kind} ${scene} ${id}`); continue; }
       if (neverHad(c) || gateOf(scene, id).battle) { leftOut.push(`${kind} ${scene} ${id}`); continue; }
       had.add(k);
-      if (typeof x === 'number') SCENE_AT.set(EXTRAS.length, [x, y]);
+      if (typeof x === 'number') SCENE_AT.set(EXTRAS.length, HOLDER[`${scene}/${id}`] || [x, y]);
       EXTRAS.push([MARK_KIND[kind] || kind, 0, c, scene, ...(KIND_WAS.has(`${scene}|${id}`.toLowerCase()) ? [null, { wasKind: 'lock' }] : [])]);
     }
   }
@@ -939,7 +949,8 @@ const LIFT_OUT = new Set(['Organ_01 Hornet_cage_rect_lift_organ (1)']);
      that takes it away (Bone_01's Secret Mask goes once its gate is opened). A mask the game never
      switches on, the demo's, or one only one mode has (Coral_37's Steel Soul mask) isn't asked for:
      the room is uncovered once the rest are. */
-  const ways = new Set(EXTRAS.filter((x) => WAY_KINDS.has(x[0])).flatMap((x) => boolsOf(x[2])).map((c) => (c[1] + '|' + c[2]).toLowerCase()));
+  const ways = new Set([...EXTRAS.filter((x) => WAY_KINDS.has(x[0])).flatMap((x) => boolsOf(x[2])), ...P.doors.wall.map(([s, id]) => ['bool', s, id])]
+    .map((c) => (c[1] + '|' + c[2]).toLowerCase()));
   for (const [scene, list] of rooms) {
     const leaves = [];
     for (const [id] of list) {
@@ -949,7 +960,10 @@ const LIFT_OUT = new Set(['Organ_01 Hornet_cage_rect_lift_organ (1)']);
       leaves.push(also.length ? ['any', ['bool', scene, id], ...also] : ['bool', scene, id]);
     }
     if (!leaves.length) continue;
-    const pts = list.filter((r) => typeof r[1] === 'number');
+    // Their middle: those on the map (tools/map-point.js). One well off its scene doesn't count: Under_23's
+    // second covers the rock above the room, 54 units off its side.
+    const placed = list.filter((r) => typeof r[1] === 'number'), seen = placed.filter((r) => toMap(scene, r[1], r[2]));
+    const pts = seen.length ? seen : placed;
     if (pts.length) SCENE_AT.set(EXTRAS.length, [pts.reduce((a, r) => a + r[1], 0) / pts.length, pts.reduce((a, r) => a + r[2], 0) / pts.length]);
     const check = leaves.length > 1 ? ['all', ...leaves] : leaves[0];
     // The room's check before the save checks (every mask by its own bool), for slots kept before (WAS).
@@ -1140,6 +1154,48 @@ const SEA_EXTRAS = [
   }
 }
 
+/* The breakable walls and caches the save keeps that the completionist's list lacks, last of all (so
+   no index js/map-fixes.js keys moves; read in the game's scenes and against the author's saves,
+   12-Dec-2026, 1.1.33339):
+     wall          pickups.json doors wall: Sea of Sorrow's, all of them (the list has none), each its
+                   own mark even where one breaks the next, as the base game's
+     rosary-cache  Sea of Sorrow's strings, barnacles and pearl clams (a clam's is the big pearl a
+                   barnacle's large one gives), its nest piles and a chest; and the base game's four
+                   rosary shrines (RosaryCacheShrine: the list had none, 2 once emptied)
+     shard-cache   Sea of Sorrow's fossils and barrels, and a chest
+   Left out: what the list leaves out of the base game too, what pays nothing and only holds an item
+   (an «item_string»: HELD, above; the Chapel of the Reaper's scissor_strings, whose last
+   state is their first), what is off its scene (Ant_05b's fifth shrine, 18 units above the room,
+   untouched in all 88 of the author's saves that entered it) and The Forgotten Sea's wall (Aqueduct_05), which that wish's mark stands on. */
+{
+  const lc = (x) => String(x).toLowerCase();
+  // Not a hidden corner's: its check names the wall it sits in too.
+  const has = new Set(EXTRAS.filter((x) => x[0] !== 'masked').flatMap((x) => savedOf(x[2]).map(([, sc, id]) => lc(sc) + '|' + lc(id))));
+  const WISHED = new Set(['aqueduct_05|breakable wall']);
+  const base = [], n = {};
+  const put = (kind, c, scene, id, x, y) => {
+    const k = lc(scene) + '|' + lc(id);
+    if (has.has(k) || WISHED.has(k)) return;
+    has.add(k);
+    if (!onMap(scene)) { unplaced.push(`${kind} ${scene} ${id}`); return; }
+    const size = P.sizes[lc(scene)];
+    if (neverHad(c) || (size && (x < 0 || y < 0 || x > size[0] || y > size[1]))) { leftOut.push(`${kind} ${scene} ${id}`); return; }
+    if (!/^bay_/.test(lc(scene))) base.push(`${scene} ${id}`);
+    if (typeof x === 'number') SCENE_AT.set(EXTRAS.length, [x, y]);
+    EXTRAS.push([kind, 0, c, scene]);
+    n[kind] = (n[kind] || 0) + 1;
+  };
+  for (const [scene, id, x, y] of P.doors.wall) put('wall', ['bool', scene, id], scene, id, x, y);
+  for (const [scene, id, comp, , to, x, y] of P.caches) {
+    if ((comp !== 'BreakableHolder' && to < 1) || /_item_string/.test(id)) continue;
+    put(/Fossil|Barrel/.test(id) ? 'shard-cache' : 'rosary-cache', cacheCheck(['int', scene, id]), scene, id, x, y);
+  }
+  for (const [scene, id, pays, x, y] of P.stashes) put(pays === 'rosaries' ? 'rosary-cache' : 'shard-cache', ['bool', scene, id], scene, id, x, y);
+  const want = ['Bone_01b', 'Bone_10', 'Bonetown', 'Greymoor_07'].map((s) => s + ' rosary_shrine_small');
+  if (JSON.stringify(base) !== JSON.stringify(want)) fail(`the base game's walls and caches the completionist lacks are now ${base.join(', ') || 'none'}: read them again`);
+  console.log(`walls and caches of the game's own: ${Object.entries(n).map(([k, v]) => `${v} ${k}`).join(', ')}`);
+}
+
 /* A door a key opens takes its key's Act when every mark of that key has one (the key's marks, above:
    the Diving Bell Key's Act 3 dates Dock_12's Diving Bell door). */
 for (const x of EXTRAS) {
@@ -1326,9 +1382,6 @@ for (const k of [...Object.keys(Q.LOCKS), ...EXTRAS.filter((x) => x[0] === 'lock
    (pickups.json sizes). Checked on the benches: each RestBench, placed so, has to fall by the
    bench pin the map itself draws (js/map.js PINS; the game sets those by hand, a few pixels off). */
 const M = SS.map;
-// One rule for the generators (tools/map-point.js): a scene loaded over its room has the room's
-// coordinates, an interior is at its door, one just outside its room is brought in to the edge.
-const { hostOf, toMap, toRoom, doorAt, ROOM_OF } = require('./map-point.js')(P.sizes, P.patch);
 {
   const errs = [];
   for (const pin of M.PINS) {
@@ -1572,6 +1625,12 @@ EXTRAS.forEach((x, i) => {
   const c = x[2];
   if (LATE_XY.has(i)) { put2('extra:' + i, LATE_XY.get(i)()); return; }
   const door = SCENE_AT.get(i);
+  if (door && !door[0] && !door[1]) {
+    /* At its scene's origin: where the game drops it, the arena that gives it once won (below:
+       Cog_07's Pristine Core), not the room's corner. */
+    if (!(x[5] && x[5].fight)) fail(`${x[3]} ${JSON.stringify(c)} is at its scene's origin: read where it stands (HOLDER)`);
+    return;
+  }
   put2('extra:' + i, objectAt(c) || (c[0] === 'relic' || c[0] === 'memento' ? itemAt(c[1], x[3]) : door ? toMap(x[3], door[0], door[1]) : null));
 });
 /* An extra whose own object is in a room the map draws, yet off its scene: parked until the game
@@ -1585,7 +1644,7 @@ const PARKED = new Set(['Dock_03c/Breakable Wall_Silhouette', 'Dock_03d/Breakabl
 {
   const parked = [];
   EXTRAS.forEach((x, i) => {
-    if (XY['extra:' + i] || LATE_XY.has(i)) return;
+    if (XY['extra:' + i] || LATE_XY.has(i) || (x[5] && x[5].fight)) return;
     // A way whose check also takes the save's flags (any) is still named by its own object.
     const c = x[2][0] === 'any' ? x[2].slice(1).find((y) => ['bool', 'int', 'geo'].includes(y[0])) || x[2] : x[2], door = SCENE_AT.get(i);
     const own = door || (['bool', 'int', 'geo'].includes(c[0]) && (P.objects[lower(c[1])] || {})[c[2]]);
@@ -1599,7 +1658,8 @@ const PARKED = new Set(['Dock_03c/Breakable Wall_Silhouette', 'Dock_03d/Breakabl
 for (const [id, obj] of Object.entries(PEOPLE_OBJ)) put2('person:' + id, entryAt(P.npcs[obj], PEOPLE[id]));
 for (const [field, scene] of BELLS) { const b = P.benches[lower(scene)]; put2('bell:' + field, b && toMap(scene, b[0], b[1])); }
 for (const [quest, f] of Object.entries(Q.FROM)) {
-  if (f.board) put2('board:' + lower(f.board), entryAt(P.npcs['Quest Board Pivot'], f.board));
+  // The Bay's has no pivot: the board itself («Quest_Board Bay Variant», the same before and after the assault).
+  if (f.board) put2('board:' + lower(f.board), entryAt(P.npcs['Quest Board Pivot'], f.board) || entryAt(P.npcs['Quest_Board Bay Variant'], f.board) || fail(`no Wishwall in ${f.board} (pickups.json npcs)`));
 }
 
 /* ── What has no object of its own: where whoever stands for it is (Albert's choice, 13-Oct-2026,
@@ -1863,6 +1923,8 @@ for (const g of SS.gauntlets.GAUNTLETS) {
   const host = hostOf(g.scene);   // a boss scene's room (bay_01_boss)
   put2('gaunt:' + g.id, b && inScene(host, b[1], b[2]) ? toMap(host, b[1], b[2]) : null);
 }
+// What an arena drops once won, with no place of its own until then: in it.
+EXTRAS.forEach((x, i) => { if (x[5] && x[5].fight && !XY['extra:' + i]) put2('extra:' + i, XY['gaunt:' + x[5].fight] || fail(`${x[3]}: no point for the arena ${x[5].fight}`)); });
 // Whatever stands at a vendor who moves in Act 3 (SHOP_ACT3): its ':act3' point, theirs there.
 {
   let moved = 0;

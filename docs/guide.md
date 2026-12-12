@@ -644,7 +644,9 @@ leaves those off.
   (one an arena drops once won says which: the Whispering Vaults' Heavy Rosary Necklace, the
   Cogwork Core's Pristine Core), and the ones given: the Fixer's Hornet Statuette in Bone Bottom and the Sprintmaster's two race
   prizes (a Rosary Necklace and a Beast Shard). The caches leave out the four ant strings and the
-  Deep Docks chest that only hold an item (that item has its own mark); a loose rosary is one
+  Deep Docks chest that only hold an item (that item has its own mark), and count Sea of Sorrow's
+  (the barnacles, pearl clams, nest piles, fossils, barrels and chests that pay) and the four little
+  rosary shrines; a loose rosary is one
   bead, cut from the game's picture of the Rosaries, so it doesn't look like a cache. Caches and
   loose rosaries are so many that, as the Secrets, they're drawn one by one only close up.
   And the **Key items** lying in a room (the Cogheart Pieces, Farsight, the Materium, and the
@@ -809,7 +811,8 @@ while the wish is on, as the game shows him one at a time; the rescues and
 - **Secrets**, off at first: the breakable walls (the
   one-way ones are among the shortcuts; Bone_12's two cell doors, struck open with no key, among
   them; each wall its own mark, even where breaking one breaks the next, as three in the Sands of
-  Karak do) and the **Hidden corners** (what
+  Karak do; Sea of Sorrow's too, but the planks that only stand while Hornet flees the Dauntilus)
+  and the **Hidden corners** (what
   covers part of a room until you walk in, one mark per room, its card saying how many are in it, gone once all of it is uncovered: a
   cover inside a breakable wall counts once the wall is broken, one the game takes away once it's
   gone, and one only the other mode has isn't asked for), so many
