@@ -108,8 +108,6 @@ test('9 A: every door a key opens is a mark with a check, and the demo\'s isn\'t
   const locks = SP.EXTRAS.filter((x) => x[0] === 'lock');
   for (const [k, scenes] of Object.entries(Q.LOCKS)) for (const sc of scenes) {
     if (k === 'Dock Demo Key') { assert.ok(!locks.some((x) => x[3].toLowerCase() === sc.toLowerCase()), 'the demo\'s door'); continue; }
-    // A door on Sea of Sorrow's open sea, which the Map doesn't draw yet (tools/extract-map.py SEA_LATER).
-    if (!require('../js/rooms.js').roomOf(sc)) { assert.ok(/^Bay_/.test(sc), `${k}'s door in ${sc}: no room`); continue; }
     assert.ok(locks.some((x) => x[3].toLowerCase() === sc.toLowerCase()), `${k}'s door in ${sc}`);
   }
   const ward = locks.find((x) => x[3] === 'Ward_01');
@@ -242,7 +240,10 @@ test('Dock_01\'s two rosary strings and Under_20\'s Silkeater are marks, emptied
   assert.ok(F.game(base, both).extras.includes(med) && F.game(base, both).extras.includes(half));
   assert.ok(!F.game(base, ints(['Dock_01', 'rosary_string_medium', 1])).extras.includes(med));
   const eater = SP.EXTRAS.findIndex((x) => x[0] === 'silkeater' && x[3] === 'Under_20');
-  assert.equal(SP.EXTRAS.filter((x) => x[0] === 'silkeater').length, 10);
+  // Ten from the completionist's list, and Under_20's and Bay_Fort_04's (Scourer's Fort) the game's own.
+  assert.equal(SP.EXTRAS.filter((x) => x[0] === 'silkeater').length, 11);
+  const fort = SP.EXTRAS.findIndex((x) => x[0] === 'silkeater' && x[3] === 'Bay_Fort_04');
+  assert.ok(fort > 0 && SP.EXTRAS[fort][1] === null && done({}, bools(['Bay_Fort_04', 'Silk Grub Large Cocoon']), fort), 'its room\'s Act, broken by its own bool');
   assert.equal(SP.EXTRAS[eater][1], 2, 'the Chapel of the Architect: Act 2');
   assert.ok(done({}, bools(['Under_20', 'Silk Grub Large Cocoon']), eater));
 });

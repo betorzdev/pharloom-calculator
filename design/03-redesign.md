@@ -56,6 +56,7 @@ the work up reads it first, then the step it's on.
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov), gone 12 Dec (its place went to the donation's ask, step 1d) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
+| 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2925,3 +2926,48 @@ data (Tools from js/collectibles.js COUNTED, 56; the Crests 7 and the evolution)
 107 %», the ring to 107, the bar without the Tools' half notch (56 of 107 is no half), and the Crests'
 row with «Navegante, evolución 2» (its art, Seafarer_v2's). All 93 of Albert's saves match the
 game's figure (npm run check-pack), the six of 1.1.33339 at 100 to 106.
+
+## Step 6d · Sea of Sorrow's open sea on the Map
+
+### What there was (12 December 2026)
+
+Phase 1 of Sea of Sorrow drew Pharloom Bay, which joins the map east of Bilewater, and left the open
+sea out (tools/extract-map.py SEA_LATER): ten islands in five zones, each a
+`GameMapIsolatedSceneGroup`, whose places lie over one another because the game never shows two.
+Its pause map draws only the island Hornet stands on, alone (`GameMap.EnableUnlockedAreas`,
+`IsOnIslandMap`), and its overview of the sea is the Seaswimmer's travel map, a chart of its stops
+(design/00-study.md §9 has the code read). The save reader also lacked the Bay's and the islands'
+maps (`HasBayTownMap`, `HasBaySeaMap`…), so the Bay showed faint for every save.
+
+### The options (drawn in `127-open-sea-map-variants.html`, the real Map with a prototype of the extractor, Albert's 106% save, an earlier one and Free mode)
+
+1. Where the sea goes. **A** one map: the islands in the black east of Pharloom, each at the game's
+   scale and named as the game names it, the layout the site's; B the game's way, one island at a
+   time, picked from the Seaswimmer's list; C insets in the map's corner; D the Seaswimmer's chart as
+   a view of its own (Pharloom / Undersea).
+2. «Whole map» off. **A** each island as any area (in colour once its map is bought and its rooms
+   mapped); B only the island Hornet stands on, as the game.
+3. The Seaswimmer's stops. **A** a mark per stop in Places, faint until found; B none.
+
+### Decision (12 December 2026)
+
+Albert chose **1A**, **2A** and **3A**. Built: tools/extract-map.py reads each island as an area of
+its own (root / island / piece), named by its own map's `areaNameOverride` (js/map.js ZONES' name;
+js/collectibles.js AREAS has the game's text for each, BAY_LOCATION_TWINS…, and js/rooms.js areaOf
+names their rooms by it), and lays it out where SEA_PLACE says, in two columns east of the Bay (the
+small isles beside it, Gamorga, Scourer's Fort and the Dauntilus beyond, the Drowned Depths under
+both), each named over its drawing and spaced so that, from the whole map, a stop at one island's
+waterline clears the next one's name; the map grows east and down (3795 × 2237 px) to hold them and
+the widest name, Pharloom's pixels unchanged, and the fitted view holds it all on a wide screen. The stops are the game's own map pin (`Boat Pin`, the Seaswimmer's `pin_sub`, in the
+round badge of the Bellway and Ventrica pins) in each mooring room, rather than the chart's ring the
+page drew: the game has a pin for them, in the place the ring was being guessed. They're lit as the
+travel map shows each stop (`DiscoveredLocation_*`), named by their island, and ridden between like
+the Bellway's stations when the site counts rooms to the nearest thing (js/rooms.js walk). Their pins and the
+islands' benches come after every other, so no index moves. js/savefile.js reads the six maps. With the islands' rooms on the map, tools/gen-spots.js places
+what lies in them: 54 marks (levers, plates, shortcuts, beads, rosaries, remaskers, three key
+doors, Scourer's Fort's Silkeater…), each with its save check, and Gamorga's two Plasmium pustules
+for Alchemist's Assistant.
+The islands' open-air rooms are drawn filled, fading at their edges: that is the game's own drawing
+(their full sprites are the open air around the island, with the same material, renderer and tint
+rules as every other room).
+

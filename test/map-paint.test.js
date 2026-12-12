@@ -79,7 +79,8 @@ test('the view is drawn on whole pixels, the tiles meeting on one line', () => {
   const view = R.mapView(null);
   const comp = P.compose(view, {}, 2, 0.45, made().make);
   const out = fake(1000, 800);
-  P.paint(out.ctx, [comp], { x: 1200.3, y: 900.7, w: 500.2, h: 400.16 }, 1000, 800);
+  // A view across the middle of the map, where its four tiles meet.
+  P.paint(out.ctx, [comp], { x: M.W / 2 - 171.7, y: 900.7, w: 500.2, h: 400.16 }, 1000, 800);
   assert.equal(out.ctx.calls.length, 4);
   for (const c of out.ctx.calls) for (const v of c.a.slice(4)) assert.ok(Number.isInteger(v), v);
   // Side by side, one tile ends where the next begins.

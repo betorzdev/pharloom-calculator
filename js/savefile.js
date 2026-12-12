@@ -579,12 +579,16 @@
   const scenes = (l) => [...new Set(Array.isArray(l) ? l : [])].filter((x) => typeof x === 'string' && /^[\w ()-]{1,64}$/.test(x)).sort();
   // A point and a size (the cocoon's): four finite numbers, the size above zero, else none.
   const fourNumbers = (a) => (Array.isArray(a) && a.length === 4 && a.every(Number.isFinite) && a[2] > 0 && a[3] > 0 ? a : []);
-  // The 28 maps Shakra sells, as the save flags them (checked on the author's saves).
+  /* The area maps, as the save flags them: the 28 of Pharloom (checked on the author's saves), then
+     Sea of Sorrow's six (1.1.33339, GameMap.mapZoneInfo: Pharloom Bay's, the Undersea's six isles',
+     Gamorga's, Scourer's Fort's, the Dauntilus's, the Drowned Depths'), last so a list kept before
+     reads as it did. Without them the Bay and the islands showed faint for every save. */
   const MAP_FLAGS = Object.freeze(['HasMossGrottoMap', 'HasWildsMap', 'HasBoneforestMap', 'HasDocksMap', 'HasGreymoorMap',
     'HasBellhartMap', 'HasShellwoodMap', 'HasCrawlMap', 'HasHuntersNestMap', 'HasJudgeStepsMap', 'HasDustpensMap', 'HasSlabMap',
     'HasPeakMap', 'HasCitadelUnderstoreMap', 'HasCoralMap', 'HasSwampMap', 'HasCloverMap', 'HasAbyssMap', 'HasHangMap',
     'HasSongGateMap', 'HasHallsMap', 'HasWardMap', 'HasCogMap', 'HasLibraryMap', 'HasCradleMap', 'HasArboriumMap',
-    'HasAqueductMap', 'HasWeavehomeMap']);
+    'HasAqueductMap', 'HasWeavehomeMap',
+    'HasBayTownMap', 'HasBaySeaMap', 'HasBlueIslandMap', 'HasBayFortMap', 'HasBayGalleonMap', 'HasBayKelpForestMap']);
   /* The endings, as the game keeps them seen in playerData.CompletedEndings: its CompletionState
      flags (Assembly-CSharp, read on 28-Sep-2026: Act2Regular 1, Act2Cursed 2, Act2SoulSnare 4,
      Act3Ending 8), in the wiki's order (Endings (Silksong)) and named by the game's text

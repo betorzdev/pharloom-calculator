@@ -66,14 +66,18 @@ test('an interior the map does not draw goes where its door is; every gauntlet a
   // Then the Flea Caravan's two benches of its own (Greymoor, the Blasted Steps), Fleatopia's and
   // the Songclave's, the Bellhome's (lit once the house is unlocked) and the Border Caves' (lit in Act 3),
   // then the Flea Caravan's own pin at each of its stops, after the rest so the pins before keep their index (js/map-fixes.js).
-  // Pharloom Bay's bench (Bay_01_Main, Sea of Sorrow) is the 85th; the open sea's wait (tools/extract-map.py SEA_LATER).
-  assert.deepEqual(kinds, { bench: 85, bellway: 12, ventrica: 8, caravan: 4 });
+  // Pharloom Bay's bench (Bay_01_Main, Sea of Sorrow) is the 85th; then, after every other pin, the
+  // open sea's ten benches and the Seaswimmer's stops, the Bay's and one per island but the Dauntilus.
+  assert.deepEqual(kinds, { bench: 95, bellway: 12, ventrica: 8, caravan: 4, seaswimmer: 10 });
   assert.deepEqual(M.PINS.slice(99).map((p) => p[3]), ['Aqueduct_05', 'Coral_Judge_Arena', 'Greymoor_08', 'Song_Enclave', 'Belltown_Room_Spare', 'Cradle_Destroyed_Challenge_Bench',
-    'Bone_10_left', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05']);
+    'Bone_10_left', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05', 'Bay_Cave_07_top', 'Bay_Cave_11_bot', 'Bay_Cave_Sub', 'Bay_Fort_12', 'Bay_Fort_14',
+    'Bay_Island_Basement', 'Bay_Island_Tavern_Interior', 'Bay_Mansion_Interior_top', 'Bay_Ship_01', 'Bay_Ship_09', 'Bay_01_Main', 'Bay_Island_Pillars',
+    'Bay_Island_Tavern_Bot', 'Bay_Island_Twins_Left', 'Bay_Island_Clam_Bot', 'Bay_Island_Test_Left', 'Bay_Mansion_Left', 'Bay_Island_Left', 'Bay_Fort_01_Main', 'Bay_Cave_01']);
+  assert.ok(M.PINS.filter((p) => p[0] === 'seaswimmer').every((p) => R.areaOf(p[3])), 'a stop named by its island');
   const count = (g) => R.pinsOn(g).reduce((o, p) => ({ ...o, [p[0]]: (o[p[0]] || 0) + 1 }), {});
-  assert.deepEqual(count(null), { bench: 83, bellway: 12, ventrica: 7, caravan: 4 });
-  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true })), { bench: 80, bellway: 12, ventrica: 7, caravan: 1 });
-  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true, HasWhiteFlower: true })), { bench: 81, bellway: 12, ventrica: 7, caravan: 1 });
+  assert.deepEqual(count(null), { bench: 93, bellway: 12, ventrica: 7, caravan: 4, seaswimmer: 10 });
+  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true })), { bench: 90, bellway: 12, ventrica: 7, caravan: 1, seaswimmer: 10 });
+  assert.deepEqual(count(world({ act3MapUpdated: true, SeenDivingBellGoneAbyss: true, HasWhiteFlower: true })), { bench: 91, bellway: 12, ventrica: 7, caravan: 1, seaswimmer: 10 });
   // A caravan's bench shows only where your caravan is (CaravanTroupeLocation: 1 Greymoor, 2 the
   // Blasted Steps); with no game, both.
   const caravan = (at, kind = 'bench') => R.pinsOn({ ...world({}), caravan: at }).filter((p) => p[5] && p[0] === kind).map((p) => p[3]);
@@ -211,7 +215,12 @@ test('from every bench, on foot, the rest of Pharloom: the Cradle by the Cogwork
   assert.ok(R.steps('Tut_01', 'Cradle_03', []) > 0, 'Grand Mother Silk is reached on foot');
   const benches = [...new Set([...Object.keys(B.scenes), ...M.PINS.filter((p) => p[0] === 'bench').map((p) => p[3])])];
   assert.ok(benches.length > 100, `${benches.length} benches`);
-  assert.deepEqual(benches.filter((s) => !R.walk(s, []).has('Bonetown')), []);
+  /* The open sea's islands have no door to the rest: their benches by the Seaswimmer's stops, open.
+     The Dauntilus's (Galleon) not even so: it's boarded from Hatchery Rock (Bay_Armada), a stop
+     with no room on the map. */
+  const stops = M.PINS.filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
+  const sea = (s) => (M.ZONES[(R.roomOf(s) || {}).area] || {}).name;
+  assert.deepEqual(benches.filter((s) => !R.walk(s, sea(s) ? stops : []).has('Bonetown')).map((s) => R.roomOf(s).area), ['Galleon', 'Galleon']);
 });
 
 test('where each Journal entry is: the game\'s own placements, each scene in one of the game\'s areas', () => {
@@ -271,11 +280,12 @@ test('every Journal entry has a place, the 29 the game makes at run time too, an
   // Checked against the wiki (kb/data/raw/): the Muckmaggots only where their waters are on
   // (Sinner's Road, Bilewater, Putrified Ducts, Wisp Thicket; Dust_09 is the Exhaust Organ, inside
   // Sinner's Road on the wiki and an area of its own in the game, as its Lost Flea says), the
-  // Sandcarvers in the sand.
-  assert.deepEqual([...areas('NAME_MAGGOTS')].sort(), ['AQUEDUCTS', 'DUSTPENS', 'ORGAN', 'SHADOW', 'WISP']);
+  // Sandcarvers in the sand. Sea of Sorrow added them to two of Pharloom Bay's rooms (Bay_04, Bay_06:
+  // the game's placements; the wiki's page predates it).
+  assert.deepEqual([...areas('NAME_MAGGOTS')].sort(), ['AQUEDUCTS', 'DUSTPENS', 'ORGAN', 'PHARLOOM_BAY', 'SHADOW', 'WISP']);
   assert.deepEqual([...areas('NAME_SAND_CENTIPEDE')].sort(), ['CORAL_RIVER', 'CORAL_STEPS']);
   assert.deepEqual([...areas('NAME_SHELLWOOD_GNAT')].sort(), ['ARBORIUM', 'SHELLWOOD']);
-  assert.deepEqual([...areas('NAME_LIFEBLOOD_FLY')].sort(), ['BONEBOTTOM', 'CRAWL']);
+  assert.deepEqual([...areas('NAME_LIFEBLOOD_FLY')].sort(), ['BAY_LOCATION_BLUEISLAND', 'BONEBOTTOM', 'CRAWL']);   // Gamorga's: by its Plasmium pustules (Sea of Sorrow)
   assert.deepEqual([...areas('NAME_GLOOMFLY')], ['ABYSS']);
   // A duel only where it's fought; the Void Mass not on the Wishes' board or in the title screen.
   assert.deepEqual(JR.NAME_SHAKRA.map(([s]) => s), ['greymoor_08_mapper']);

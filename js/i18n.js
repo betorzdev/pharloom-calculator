@@ -307,6 +307,7 @@
     mapPlace_bench1:{ es: 'Banco', en: 'Bench' },   // KEY_BENCH
     mapPlace_bellway:{ es: 'Vía Campana', en: 'Bellway' },   // KEY_BELLWAY
     mapPlace_ventrica:{ es: 'Ventrica', en: 'Ventrica' },   // KEY_TUBE
+    mapPlace_seaswimmer:{ es: 'Nadamarino', en: 'Seaswimmer' },   // BAY_SUBMERSIBLE
     // A Ventrica station by its name in the game, by its scene (js/app-map.js TUBE).
     mapTube_arborium: { es: 'Memorium', en: 'Memorium' },   // TUBE_NAME_ARBORIUM
     mapTube_city:     { es: 'Gran Vía Campana', en: 'Grand Bellway' },   // TUBE_NAME_CITYBELLWAY
@@ -319,6 +320,8 @@
     mapRespawn:     { es: 'Tu punto de reaparición', en: 'Your respawn point' },
     mapClosed:      { es: 'sin abrir', en: 'not open yet' },
     mapToll:        { es: 'sin pagar el peaje', en: 'toll not paid' },
+    // A Seaswimmer stop its travel map doesn't show yet (DiscoveredLocation_*): no game text, written for the context.
+    mapNotFound:    { es: 'aún sin descubrir', en: 'not found yet' },
     mapGroup_upgrades: { es: 'Mejoras', en: 'Upgrades' },
     mapGroup_crest:   { es: 'Blasón', en: 'Crest' },   // PANE_TOOLS
     mapGroup_items:   { es: 'Objetos', en: 'Items' },

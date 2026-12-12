@@ -117,10 +117,39 @@ UnityPy.config.FALLBACK_UNITY_VERSION = '6000.0.50f1'
 PPU = 48                # pixels per world unit on the site's map (the whole map is ~73 × 54 units)
 HD = 2                  # pieces-hd.webp: twice as fine (the game draws its map at 100 pixels a unit)
 NOT_AREAS = {'Pan Audio Loop', 'Main Quest Pins', 'Compass Icon', 'Shade Pos', 'Map Markers', 'Flea Tracker Markers'}
-# Sea of Sorrow's open sea (1.1.33339): five areas east of the Bay, laid over one another on the
-# game's map, their rooms a level deeper (Galleon / Galleon / Bay_Ship_01). Left out, said, until the
-# site's design for them (design/00-study.md §9); Pharloom_Bay, which joins the rest, is drawn.
-SEA_LATER = {'Undersea', 'BlueIsland', 'Bay_Fort', 'Galleon', 'Kelp_Forest'}
+# Sea of Sorrow's open sea (1.1.33339, read on 12-Dec-2026; design/00-study.md §9): five zones east
+# of the Bay (Undersea, BlueIsland, Bay_Fort, Galleon, Kelp_Forest) holding ten islands, each a
+# GameMapIsolatedSceneGroup (Undersea / Bay_Island_Twins / Bay_Island_Twins_Left), with the name the
+# game gives it (areaNameOverride) and its zone's map (HasBaySeaMap…). The game never shows two: its
+# map draws only the island Hornet stands on, alone (GameMap.EnableUnlockedAreas, IsOnIslandMap), so
+# their places lie over one another. Here each island is an area of its own, read as root / island
+# / piece, and the site lays them out on Pharloom's map in the black east of it, each at the game's
+# own scale (Albert's choice, design/03-redesign.md step 6d, 1A): SEA_PLACE, the top left corner of
+# its drawing in the map's pixels, the place the site's and not the game's. Their pins come after
+# every other (none before moves), and the map grows east to hold them with SEA_MARGIN to spare.
+# What lies in one of the five zones outside an island (Bay_Raft: no drawing) is left out, said.
+SEA = {'Undersea', 'BlueIsland', 'Bay_Fort', 'Galleon', 'Kelp_Forest'}
+SEA_PLACE = {
+    # West column, beside the Bay: the small isles, top to bottom, 130 px apart: from the whole map
+    # (1440 px wide), room for an island's Seaswimmer stop at its waterline and the next one's name
+    # over it (js/app-map.js AREA_NAMES).
+    'Bay_Island_Pillars': (2810, 170), 'Bay_Island_Tavern': (2835, 442), 'Bay_Island_Twins': (2790, 658),
+    'Bay_Island_Clam': (2780, 885), 'Bay_Island_Test': (2680, 1181), 'Bay_Mansion': (2770, 1366),
+    # East column: the large ones; under both, the Drowned Depths (Kelp_Forest), the deep one.
+    'Bay_Island': (3140, 130), 'Bay_Fort': (3160, 620), 'Galleon': (3160, 1080), 'Kelp_Forest': (2560, 1668),
+}
+SEA_MARGIN = 5          # world units east of the sea's drawings to the map's edge (the rest has 2 to 5): room for
+                        # the east islands' names, wider than them («Fortaleza de los Saqueadores» from afar)
+# The Seaswimmer's stops (the "Boat Pin" in each island's mooring room, and the Bay's): the game's own
+# pin, drawn once Hornet has been carried by the Boatbug or the Seaswimmer. The site lights each as its
+# travel map shows the stop (the Bay Sub Travel Map's BaySubTravelMapButton playerDataBool): the Bay,
+# the Twin Isles, Clambite Cove and the Salty Shell always, the rest once found. Hatchery Rock (Armada,
+# the Dauntilus's stop) has no room on the map, nor a pin.
+BOAT_PIN = re.compile(r'^Boat Pin( \(\d+\))?$')
+STOP_LIT = {'Bay_Island_Test': 'DiscoveredLocation_Reef', 'Bay_Island_Pillars': 'DiscoveredLocation_Pillars',
+            'Bay_Island': 'DiscoveredLocation_Blue', 'Bay_Fort': 'DiscoveredLocation_Fort',
+            'Bay_Mansion': 'DiscoveredLocation_Mansion', 'Kelp_Forest': 'DiscoveredLocation_DeepCave'}
+STOP_ALWAYS = {'Pharloom_Bay', 'Bay_Island_Twins', 'Bay_Island_Clam', 'Bay_Island_Tavern'}
 ICONS = ('pin_', 'quest_map_icon', 'Map_Arrow')
 PIN = re.compile(r'^(Bench|Bellway|Tube) Pin( Toll| Bellshrine| Swamp Shaman| Caravan| Pre)?( \(\d+\))?$')
 PIN_KIND = {'Bench': 'bench', 'Bellway': 'bellway', 'Tube': 'ventrica'}
@@ -152,6 +181,7 @@ FREE = {
     'HasJudgeStepsMap': True,         # Coral_19_base, on with the Blasted Steps' map (only mapAllRooms draws it)
     'CurrentCrestID': 'Hunter',       # the Slab where it is (it moves with the Cloakless crest)
     'MazeEntranceScene': '',          # the Dust Maze where it is
+    'BaySubmersibleDidFirstTravel': True,   # the Bay's sea after the Seaswimmer's first trip (1.1.33339)
 }
 
 
@@ -376,6 +406,7 @@ def bounds_box(p, ox, oy, ppu):
         raise ValueError(f'{p["scene"]}: a scaled area above the piece: the box needs its scale')
     rs = root.m_LocalScale
     wx, wy = root.m_LocalPosition.x + lx * rs.x, root.m_LocalPosition.y + ly * rs.y
+    wx, wy = wx + p.get('dx', 0), wy + p.get('dy', 0)   # an island where the site lays it (SEA_PLACE)
     cx, cy = (wx - ox) * ppu, (oy - wy) * ppu
     s = p['full'] if p['state'] == ROUGH and p['full'] is not None else p['own']
     if s is None:
@@ -514,10 +545,23 @@ def main(game):
                 if len(ns) == 2 and ns[0] == 'Game_Map_Hornet':
                     zone_moves[ns[1]] = [[rule(q['Condition']), q['Offset']['x'], q['Offset']['y'], q['Scale']['x'], q['Scale']['y']]
                                          for q in tree['positionsOrdered']]
+    # The open sea's islands (SEA): each GameMapIsolatedSceneGroup, root / zone / island, shown by
+    # its zone's map, and named as the game names it on its own map (areaNameOverride).
+    isles = {}
+    for gid, bs in behaviours.items():
+        for cls, tree, o in bs:
+            if cls == 'GameMapIsolatedSceneGroup':
+                ns = names_of(go_name[gid])
+                if len(ns) != 3 or ns[1] not in SEA:
+                    raise ValueError(f'an island off the open sea\'s zones: {"/".join(ns)}')
+                isles[ns[2]] = {'zone': ns[1], 'name': tree['areaNameOverride']['Key']}
+                zone_bool[ns[2]] = zone_bool.get(ns[1])
+    if set(isles) != set(SEA_PLACE):
+        raise ValueError(f'the open sea\'s islands are {sorted(isles)}: SEA_PLACE needs reading again')
 
     # The pieces: Game_Map_Hornet / <area> / <piece>, with the GameMapScene's rules.
-    pieces, pins, caravans = [], [], []
-    sea_later = set()
+    pieces, pins, caravans, stops = [], [], [], []
+    sea_out = set()
     by_id = {}
     for o in env.objects:
         if o.type.name != 'GameObject':
@@ -534,8 +578,21 @@ def main(game):
         # an area of its own, as before; its transforms stay in ts, for its place on the map.
         if len(names) >= 3 and names[0] == 'Game_Map_Hornet' and names[2] in zone_bool and names[2] != names[1]:
             names = [names[0]] + names[2:]
-        if len(names) >= 2 and names[0] == 'Game_Map_Hornet' and names[1] in SEA_LATER:
-            sea_later.add(names[1])
+        # An island: root / zone / island / … read as root / island / …, an area of its own; anything
+        # else in the sea's zones, left out.
+        if len(names) >= 2 and names[0] == 'Game_Map_Hornet' and names[1] in SEA:
+            if len(names) < 3 or names[2] not in isles:
+                if len(names) == 3:
+                    sea_out.add('/'.join(names[1:]))
+                continue
+            names = [names[0]] + names[2:]
+        # A Seaswimmer stop: Game_Map_Hornet / <area> / <room> / … / Boat Pin.
+        if BOAT_PIN.match(go.m_Name) and sr is not None and len(names) >= 4 and names[0] == 'Game_Map_Hornet':
+            area = names[1]
+            if area not in STOP_LIT and area not in STOP_ALWAYS:
+                raise ValueError(f'a Seaswimmer stop in {area}: STOP_LIT needs reading again')
+            x, y, _, _ = world(ts)
+            stops.append({'scene': names[2], 'area': area, 'x': x, 'y': y, 'lit': ['flag', STOP_LIT[area]] if area in STOP_LIT else None})
             continue
         # A pin: Game_Map_Hornet / <area> / <room> / … / <kind> Pin.
         m = PIN.match(go.m_Name)
@@ -550,7 +607,7 @@ def main(game):
             if caravan and not here:
                 raise ValueError(f'a caravan bench that never goes: {"/".join(names)}')
             x, y, _, _ = world(ts)
-            pins.append({'kind': PIN_KIND[m.group(1)], 'scene': names[2], 'x': x, 'y': y, 'lit': lit, 'here': here, 'caravan': caravan})
+            pins.append({'kind': PIN_KIND[m.group(1)], 'scene': names[2], 'area': names[1], 'x': x, 'y': y, 'lit': lit, 'here': here, 'caravan': caravan})
             continue
         if CARAVAN_PIN.match(go.m_Name) and sr is not None and len(names) >= 4 and names[0] == 'Game_Map_Hornet':
             test = next((tree['test'] for cls, tree, _ in behaviours.get(o.path_id, []) if cls == 'DeactivatePlayerDataTest'), None)
@@ -626,13 +683,40 @@ def main(game):
             p['looks']['rough'] = (p['own'], p['color'] if p['full'] else GREY)
 
     # The map's frame, as before (the same pixels for ROOMS, PINS and the marks): the free-mode
-    # drawing of every piece with one, 4 units of margin.
+    # drawing of every piece of Pharloom with one, 4 units of margin. The islands are laid out in it
+    # after (SEA_PLACE), and the frame grows to hold them.
     drawn = [p for p in pieces if p['looks']]
-    minx = min(p['x'] for p in drawn) - 4
-    maxx = max(p['x'] for p in drawn) + 4
-    miny = min(p['y'] for p in drawn) - 4
-    maxy = max(p['y'] for p in drawn) + 4
+    land = [p for p in drawn if p['area'] not in isles]
+    minx = min(p['x'] for p in land) - 4
+    maxx = max(p['x'] for p in land) + 4
+    miny = min(p['y'] for p in land) - 4
+    maxy = max(p['y'] for p in land) + 4
     W, H = round((maxx - minx) * PPU), round((maxy - miny) * PPU)
+
+    # Each island where the site lays it: its drawing's box (every piece's whole drawing, as with no
+    # save) moved, by whole pixels, to its SEA_PLACE; its pieces, pins and stops with it.
+    def ink(p):
+        key = f'{len(p["sprites"]) - 1},{len(p["colors"]) - 1}'
+        s, c = p['looks'].get(key) or next(iter(p['looks'].values()))
+        im, px, py = placed(s, c, p['x'], p['y'], p['sx'], p['sy'], minx, maxy, PPU)
+        bb = im.getchannel('A').point(lambda v: 255 if v > 4 else 0).getbbox()
+        return bb and (px + bb[0], py + bb[1], px + bb[2], py + bb[3])
+    shift = {}
+    for isle, (tx, ty) in SEA_PLACE.items():
+        bbs = [b for b in (ink(p) for p in drawn if p['area'] == isle) if b]
+        if not bbs:
+            raise ValueError(f'{isle}: no drawing to lay out')
+        x0, y0 = min(b[0] for b in bbs), min(b[1] for b in bbs)
+        shift[isle] = ((tx - x0) / PPU, -(ty - y0) / PPU)
+    for p in pieces:
+        if p['area'] in shift:
+            p['dx'], p['dy'] = shift[p['area']]
+            p['x'] += p['dx']
+            p['y'] += p['dy']
+    for q in pins + stops:
+        if q['area'] in shift:
+            q['x'] += shift[q['area']][0]
+            q['y'] += shift[q['area']][1]
 
     # Each drawing at both sizes, placed on the map (in its own pixels at that size).
     raw, boxes = [], {}
@@ -667,10 +751,14 @@ def main(game):
         hd = hd.crop((x0 * HD - hpx, y0 * HD - hpy, x1 * HD - hpx, y1 * HD - hpy))
         p['cells'][key] = len(looks)
         looks.append({'x': x0, 'y': y0, 'w': w, 'h': h, 'im': im.crop((x0 - px, y0 - py, x1 - px, y1 - py)), 'hd': hd,
-                      'rank': rank[p['gid']]})
+                      'rank': rank[p['gid']], 'area': p['area']})
     for p in pieces:
         if not p['looks']:
             boxes.setdefault(p['scene'], bounds_box(p, minx, maxy, PPU) + [p['area']])   # no drawing: its point
+    # The frame grows east (and down) to hold the islands, SEA_MARGIN to spare.
+    sea = [lk for lk in looks if lk['area'] in isles]
+    W = max(W, max(lk['x'] + lk['w'] for lk in sea) + round(SEA_MARGIN * PPU))
+    H = max(H, max(lk['y'] + lk['h'] for lk in sea) + round(SEA_MARGIN * PPU))
     # Where two pieces meet edge to edge, each drawing's pixel on the line is partly covered, and
     # drawn one over the other they cover it less than whole: a dark line along every such join.
     joined = close_joins(looks, 'im', 1, W), close_joins(looks, 'hd', HD, W)
@@ -741,6 +829,8 @@ def main(game):
             ax, ay = t.m_LocalPosition.x, t.m_LocalPosition.y
             z['at'] = [round((ax - minx) * PPU, 2), round((maxy - ay) * PPU, 2)]
             z['moves'] = [[c, round(dx * PPU, 2), round(-dy * PPU, 2), sx, sy] for c, dx, dy, sx, sy in zone_moves[area]]
+        if area in isles:
+            z['name'] = isles[area]['name']
         ZONES[area] = z
 
     # The pins in the map's pixels; one of a kind per spot and piece rule (a room's two states can
@@ -749,17 +839,19 @@ def main(game):
     # bench's spot, which the game always pins; Fleatopia's "Pre" and caravan benches make one).
     rule_of = {p['scene']: json.dumps([p['hide'], p['off']]) for p in pieces}
     either = lambda a, b: None if a is None or b is None or a == ['not', b] or b == ['not', a] else ['any', a, b]
-    PINS, here = [], {}
-    for q in sorted(pins, key=lambda q: (q['caravan'], q['kind'], q['scene'], q['x'], q['y'])):
-        px, py = round((q['x'] - minx) * PPU), round((maxy - q['y']) * PPU)
-        same = next((i for i, o in enumerate(PINS) if o[0] == q['kind'] and abs(o[1] - px) < 12 and abs(o[2] - py) < 12
-                     and rule_of.get(o[3]) == rule_of.get(q['scene'])), None)
-        if same is not None:
-            here[same] = either(here[same], q['here'])
-            continue
-        here[len(PINS)] = q['here']
-        PINS.append([q['kind'], px, py, q['scene']] + ([q['lit']] if q['lit'] else []))
-    for i, h in here.items():
+    PINS, heres = [], {}
+    def add_pins(qs):
+        for q in sorted(qs, key=lambda q: (q['caravan'], q['kind'], q['scene'], q['x'], q['y'])):
+            px, py = round((q['x'] - minx) * PPU), round((maxy - q['y']) * PPU)
+            same = next((i for i, o in enumerate(PINS) if o[0] == q['kind'] and abs(o[1] - px) < 12 and abs(o[2] - py) < 12
+                         and rule_of.get(o[3]) == rule_of.get(q['scene'])), None)
+            if same is not None:
+                heres[same] = either(heres[same], q['here'])
+                continue
+            heres[len(PINS)] = q['here']
+            PINS.append([q['kind'], px, py, q['scene']] + ([q['lit']] if q['lit'] else []))
+    add_pins([q for q in pins if q['area'] not in isles])
+    for i, h in heres.items():
         if h:
             PINS[i] += ([None] if len(PINS[i]) == 4 else []) + [h]
     # The benches the game doesn't pin: at their RestBench, placed as the game places a point of a
@@ -791,6 +883,17 @@ def main(game):
         raise ValueError(f'the caravan\'s pins are not one per stop: {caravans}')
     for s, x, y, here, lit in sorted(caravans, key=lambda c: c[3][2]):
         PINS.append(['caravan', round((x - minx) * PPU), round((maxy - y) * PPU), s, lit, here])
+    # The open sea's last (1.1.33339), so no pin before moves: the islands' benches, then the
+    # Seaswimmer's stops (kind seaswimmer), the Bay's first, the islands' as SEA_PLACE lists them.
+    n = len(PINS)
+    add_pins([q for q in pins if q['area'] in isles])
+    if any(heres.get(i) for i in range(n, len(PINS))):
+        raise ValueError('a Flea Caravan bench at sea: its here needs writing')
+    order = ['Pharloom_Bay'] + list(SEA_PLACE)
+    if sorted(q['area'] for q in stops) != sorted(order[:1] + [a for a in SEA_PLACE if a != 'Galleon']):
+        raise ValueError(f'the Seaswimmer\'s stops are {sorted(q["area"] for q in stops)}: STOP_LIT needs reading again')
+    for q in sorted(stops, key=lambda q: order.index(q['area'])):
+        PINS.append(['seaswimmer', round((q['x'] - minx) * PPU), round((maxy - q['y']) * PPU), q['scene']] + ([q['lit']] if q['lit'] else []))
 
     out = os.path.join(ROOT, 'assets', 'map')
     os.makedirs(out, exist_ok=True)
@@ -817,7 +920,9 @@ def main(game):
            "   here follows). A pin is there when its scene's piece is; a Flea Caravan bench's here is\n"
            "   where the caravan has to be, a rule over CaravanTroupeLocation. The caravan's come after\n"
            "   the rest, then the Songclave's and the Bellhome's benches, which the game doesn't pin, then\n"
-           "   the Flea Caravan's own pin at each of its four stops (kind: caravan; lit once seen).\n"
+           "   the Flea Caravan's own pin at each of its four stops (kind: caravan; lit once seen). The open\n"
+           "   sea's come last: its islands' benches, then the Seaswimmer's stops (kind: seaswimmer; lit as\n"
+           "   its travel map shows the stop, DiscoveredLocation_*).\n"
            "   PIECES: each map piece, in the order the game draws them (the farthest first): s its\n"
            "   scene, a its area, st its first state (0 Hidden, 1 Rough,\n"
            "   2 Full); w its whole drawing, a CELLS index per sprite (ws: the rules of all but the last)\n"
@@ -829,7 +934,9 @@ def main(game):
            "   CELLS: [x, y, w, h, sx, sy]: a drawing's box on the map and its place in\n"
            "   assets/map/pieces.webp (SW × SH; pieces-hd.webp is twice as big).\n"
            "   ZONES: area → { bool: the playerData bool that shows it (none: never shown), at: the\n"
-           "   point it scales from and moves: [rule, dx, dy, scale x, scale y], the first that holds }.\n"
+           "   point it scales from and moves: [rule, dx, dy, scale x, scale y], the first that holds;\n"
+           "   name: an island's, the game's text key it's named by (the open sea's ten, each an area of\n"
+           "   its own, laid out east of Pharloom by the site: the game shows one at a time) }.\n"
            "   VARS: the playerData fields the rules read; FREE: their values with no save. */\n"
            "(() => {\n  'use strict';\n  const SS = globalThis.SS || (globalThis.SS = {});\n"
            f"  SS.map = {json.dumps(data, separators=(',', ':'))};\n"
@@ -843,8 +950,8 @@ def main(game):
         sys.exit('js/map.js not written: a fix in js/map-fixes.js can\'t follow its pin')
     os.replace(new, os.path.join(ROOT, 'js', 'map.js'))
     kb = lambda f: os.path.getsize(os.path.join(out, f)) // 1024
-    print(f'left out, the open sea (SEA_LATER): {", ".join(sorted(sea_later))}')
-    print(f'{len(PINS)} pins ({", ".join(f"{sum(q[0] == k for q in PINS)} {k}" for k in PIN_KIND.values())}), '
+    print(f'left out, in the open sea\'s zones but on no island: {", ".join(sorted(sea_out)) or "nothing"}')
+    print(f'{len(PINS)} pins ({", ".join(f"{sum(q[0] == k for q in PINS)} {k}" for k in [*PIN_KIND.values(), "caravan", "seaswimmer"])}), '
           f'{len(PIECES)} pieces ({len(cells)} drawings), {len(boxes)} rooms, {len(ZONES)} areas, map {W} × {H} px; '
           f'assets/map/pieces.webp {SW} × {SH} ({kb("pieces.webp")} KB), pieces-hd.webp ({kb("pieces-hd.webp")} KB); '
           f'rules read {", ".join(sorted(VARS))}; joins closed: {joined[0]} pixels, {joined[1]} close up')

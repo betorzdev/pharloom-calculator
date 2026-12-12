@@ -69,7 +69,7 @@ test('the Witch Crest: Infestation Operation at Yarnaby, after Rite of Rebirth (
   assert.ok(has(RQ.WISHES['Doctor Curse Cure'], 'wish', ['quest', 'Wood Witch Curse']), 'Infestation Operation waits for Rite of Rebirth');
   const rite = RQ.WISHES['Wood Witch Curse'];
   const bud = (rite || []).find((r) => r.kind === 'item' && r.name.en === 'Twisted Bud');
-  assert.ok(bud && bud.to === 'task:40' && JSON.stringify(RQ.CHECKS[bud.check]).includes('"Wood Witch Item"'), 'Rite of Rebirth asks the Twisted Bud, where it lies');
+  assert.ok(bud && bud.to === 'task:41' && JSON.stringify(RQ.CHECKS[bud.check]).includes('"Wood Witch Item"'), 'Rite of Rebirth asks the Twisted Bud, where it lies');
   assert.ok(has(rite, 'boss', ['flag', 'spinnerDefeated']), 'and Widow beaten');
   const pollip = has(rite, 'wish', ['quest', 'Shell Flowers']);
   assert.ok(pollip && pollip.to === 'giver:room_witch', 'and Rite of the Pollip done, at Greyroot');

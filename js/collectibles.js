@@ -436,6 +436,17 @@
     MEMORY_RED: { es: 'Memoria roja', en: 'Red Memory', key: 'MEMORY_RED' },
     MISTMAZE: { es: 'La Niebla', en: 'The Mist', key: 'DUST_MAZE' },
     MOSSTOWN: { es: 'Hogar Musgoso', en: 'Mosshome', key: 'MOSSTOWN' },
+    PHARLOOM_BAY: { es: 'Bahía de Telalejana', en: 'Pharloom Bay', key: 'PHARLOOM_BAY' },
+    BAY_LOCATION_FORT: { es: 'Fortaleza de los saqueadores', en: 'Scourer\'s Fort', key: 'BAY_LOCATION_FORT' },
+    BAY_LOCATION_BLUEISLAND: { es: 'Gamorga', en: 'Gamorga', key: 'BAY_LOCATION_BLUEISLAND' },
+    BAY_LOCATION_CLAM: { es: 'Cala Mordialmeja', en: 'Clambite Cove', key: 'BAY_LOCATION_CLAM' },
+    BAY_LOCATION_PILLARS: { es: 'Los pilares', en: 'The Pillars', key: 'BAY_LOCATION_PILLARS' },
+    BAY_LOCATION_TAVERN: { es: 'La Concha Salada', en: 'The Salty Shell', key: 'BAY_LOCATION_TAVERN' },
+    BAY_LOCATION_REEF: { es: 'Arrecife Punzante', en: 'Sharpshoal Reef', key: 'BAY_LOCATION_REEF' },
+    BAY_LOCATION_TWINS: { es: 'Islas Gemelas', en: 'Twin Isles', key: 'BAY_LOCATION_TWINS' },
+    BAY_LOCATION_MANSION: { es: 'Mansión Rompesal', en: 'Saltbreak Manor', key: 'BAY_LOCATION_MANSION' },
+    AREA_PIRATE_FLAGSHIP: { es: 'El Bravilus', en: 'The Dauntilus', key: 'AREA_PIRATE_FLAGSHIP' },
+    BAY_DEEPCAVE: { es: 'Profundidades Ahogadas', en: 'Drowned Depths', key: 'BAY_DEEPCAVE' },
   };
 
   const WHERE = {

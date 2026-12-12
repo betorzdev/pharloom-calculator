@@ -1003,7 +1003,7 @@ for (const [id, save, scene, comp, check] of GIVEN_PURSE) {
   }
   const demoOnly = new Set((GATING.receptacles || []).filter((r) => r[4]).map((r) => r[0].toLowerCase()));
   for (const [k, scenes] of Object.entries(Q.LOCKS)) for (const sc of scenes) {
-    if (!onMap(sc)) continue;   // a room the site doesn't draw (Sea of Sorrow's open sea): its lock is in `unplaced`
+    if (!onMap(sc)) continue;   // a room the site doesn't draw: its lock is in `unplaced`
     if (!hasLock.has(sc.toLowerCase()) && !demoOnly.has(sc.toLowerCase())) fail(`${k}'s door in ${sc} has no mark: gating.json receptacles need reading again`);
   }
 }
@@ -1020,7 +1020,8 @@ for (const [id, save, scene, comp, check] of GIVEN_PURSE) {
      silkeater  a Silkeater lying in its room (pickups.json kept, a «Silk Grub Large Cocoon»'s own
                 bool) that no extra has: Under_20's, beside the three small cocoons there, in the
                 Chapel of the Architect (the Architect's Key: Act 2, js/collectibles.js WHERE's
-                Architect Crest). Its room is an interior, so it goes at the room's point. */
+                Architect Crest), and Bay_Fort_04's, in Scourer's Fort (Sea of Sorrow: no Act of its
+                own, its room's, as the open sea's other marks). An interior goes at the room's point. */
 {
   const lc = (x) => String(x).toLowerCase();
   const has = new Set(EXTRAS.flatMap((x) => savedOf(x[2]).map(([, sc, id]) => lc(sc) + '|' + id)));
@@ -1036,12 +1037,12 @@ for (const [id, save, scene, comp, check] of GIVEN_PURSE) {
   for (const [scene, id, type, x, y] of (P.kept || {}).cocoon || []) {
     if (type !== 'bool' || !/Large Cocoon/.test(id) || has.has(lc(scene) + '|' + id)) continue;
     if (!onMap(scene)) { unplaced.push(`silkeater ${scene} ${id}`); continue; }
-    const act = lc(scene) === 'under_20' ? CO.WHERE.crests.architect[0] : fail(`a Silkeater in ${scene} the completionist lacks: read its Act`);
+    const act = lc(scene) === 'under_20' ? CO.WHERE.crests.architect[0] : /^bay_/.test(lc(scene)) ? null : fail(`a Silkeater in ${scene} the completionist lacks: read its Act`);
     if (typeof x === 'number') SCENE_AT.set(EXTRAS.length, [x, y]);
     EXTRAS.push(['silkeater', act, ['bool', scene, id], scene, null]);
     added.push(`${scene} ${id}`);
   }
-  const want = ['Dock_01 rosary_string_medium', 'Dock_01 rosary_string_small_half', 'Under_20 Silk Grub Large Cocoon'];
+  const want = ['Dock_01 rosary_string_medium', 'Dock_01 rosary_string_small_half', 'Bay_Fort_04 Silk Grub Large Cocoon', 'Under_20 Silk Grub Large Cocoon'];
   if (JSON.stringify(added) !== JSON.stringify(want)) fail(`the game's own caches and Silkeaters the completionist lacks are now ${added.join(', ') || 'none'}: read them again`);
 }
 

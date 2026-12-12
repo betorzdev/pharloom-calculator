@@ -3058,6 +3058,8 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 .mp-name:focus { outline: none; }
 .mp-name:is(:hover, :focus-visible, .is-sel) { fill: var(--ink-strong); }
 .mp-name.is-unmapped { fill: color-mix(in oklab, var(--muted) 70%, transparent); }
+/* An island of the open sea named over it (js/app-map.js AREA_NAMES): the name's foot at its point. */
+.mp-name.is-over { dominant-baseline: text-after-edge; }
 /* From afar, a name that would overlap a larger area's waits for the zoom (js/app-map.js unclutter). */
 .mp-name.is-crowded { display: none; }
 /* The caches and walls from afar: per room, a mark per layer with how many in a corner. */

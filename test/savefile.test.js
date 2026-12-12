@@ -140,6 +140,24 @@ test('an area map\'s marks are had by the maps the slot keeps, also in a slot fr
   assert.deepEqual(before.extras, had);
 });
 
+test('Sea of Sorrow\'s maps are read: the Bay and its islands in colour once bought, not faint', () => {
+  const M = require('../js/map.js');
+  const R = require('../js/rooms.js');
+  const pd = { ...BASE, HasBayTownMap: true, HasBaySeaMap: true, HasBlueIslandMap: true, HasCrawlMap: true };
+  const g = F.game(pd, {});
+  assert.deepEqual(g.maps, ['Crawl', 'BayTown', 'BaySea', 'BlueIsland']);
+  // Every room of the Bay and of an Undersea isle mapped: drawn in colour; Scourer's Fort's map isn't bought: faint.
+  const isle = (a) => M.PIECES.filter((e) => e.a === a).map((e) => e.s);
+  const game = { ...g, mapped: [...isle('Pharloom_Bay'), ...isle('Bay_Island_Twins'), ...isle('Bay_Fort')], mappedRead: true, quill: true };
+  const view = R.mapView(game, { all: true }).pieces;
+  const faint = (a) => view.filter((p) => p.e.a === a).map((p) => p.faint);
+  for (const a of ['Pharloom_Bay', 'Bay_Island_Twins']) assert.ok(faint(a).length && faint(a).every((f) => !f), a);
+  assert.ok(faint('Bay_Fort').length && faint('Bay_Fort').every((f) => f), 'Bay_Fort');
+  // A Seaswimmer stop is lit once its travel map shows it.
+  assert.ok(F.game({ ...pd, DiscoveredLocation_Reef: true }, {}).lit.includes('seaswimmer Bay_Island_Test_Left'));
+  assert.ok(!g.lit.includes('seaswimmer Bay_Island_Test_Left'));
+});
+
 test('the map\'s pins lit: a Bellway station unlocked, a toll bench paid; kept in the slot by what they are', () => {
   const pd = { ...BASE, UnlockedFastTravel: true, UnlockedDocksStation: true };
   const sd = { persistentBools: { serializedList: [{ SceneName: 'Dock_01', ID: 'bell_toll_machine', Value: true }] } };

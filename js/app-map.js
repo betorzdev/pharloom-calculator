@@ -135,6 +135,7 @@
     L('bellway', () => t('mapPlace_bellway'), PIN('pin_stag_station')),
     L('ventrica', () => t('mapPlace_ventrica'), PIN('pin_tube_station')),
     L('caravan', () => t('mapLayer_caravan'), PIN('pin_flea')),   // the game's map key has it apart (KEY_CARAVAN)
+    L('seaswimmer', () => t('mapPlace_seaswimmer'), PIN('pin_sub')),   // the Seaswimmer's stops (Sea of Sorrow)
     L('bellshrine', () => t('mapLayer_bells'), PIN('quest_map_icon_grand_gate_final')),
     L('shop', () => t('mapLayer_shops'), PIN('pin_shop')),
     L('lift', () => t('mapLayer_lifts'), null),   // the glyph
@@ -201,7 +202,7 @@
     ['crest', ['tools', 'crests', 'eva', 'skills']],   // PANE_TOOLS
     ['extras', ['memory-locket', 'flea', 'old-heart', 'melody', 'everbloom', 'relics', 'memento', 'bellhome']],
     ['items', ['craftmetal', 'pale-oil', 'mossberry', 'silkeater', 'map', 'keyitem', 'coin', 'shard']],
-    ['places', ['bench', 'bellway', 'ventrica', 'caravan', 'shop', 'cocoon']],
+    ['places', ['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'cocoon']],
     ['passage', ['lever', 'gate', 'lock', 'key', 'shortcut', 'silkwall', 'lift']],   // design/03-redesign.md, step 6, Passages
     ['fights', ['gauntlet', 'boss', 'void-mass', 'journal']],
     ['people', ['shakra', 'person', 'npc']],
@@ -218,9 +219,9 @@
   const HUNDRED = ['mask-shard', 'spool-fragment', 'silk-heart', 'needle', 'tool-pouch', 'crafting-kit', 'arts', 'tools-red', 'tools-blue',
     'tools-yellow', 'crests', 'skills', 'everbloom'];
   /* On at first: the whole 100%, the abilities outside it, what leads to it (Memory Lockets, Lost
-     Fleas, Old Hearts, Melodies, Craftmetal, Pale Oil), the stations, the Flea Caravan, the gauntlets
-     and bosses, and your cocoon. */
-  const FIRST_ON = [...HUNDRED, 'arts-other', 'memory-locket', 'flea', 'old-heart', 'melody', 'craftmetal', 'pale-oil', 'bellway', 'ventrica', 'caravan', 'gauntlet', 'boss', 'cocoon'];
+     Fleas, Old Hearts, Melodies, Craftmetal, Pale Oil), the stations (the Seaswimmer's stops among
+     them), the Flea Caravan, the gauntlets and bosses, and your cocoon. */
+  const FIRST_ON = [...HUNDRED, 'arts-other', 'memory-locket', 'flea', 'old-heart', 'melody', 'craftmetal', 'pale-oil', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'gauntlet', 'boss', 'cocoon'];
   // So many they'd hide the map: drawn only close up; from afar, a count per room.
   const FINE = new Set(['rosary-cache', 'shard-cache', 'wall', 'bead', 'masked']);
   // The layers that only a save can say anything about.
@@ -279,6 +280,13 @@
     else if (!prefs.mapCaravan) {
       if (!prefs.mapLayers.includes('caravan')) prefs.mapLayers = [...prefs.mapLayers, 'caravan'];
       prefs.mapCaravan = true;
+      savePrefs();
+    }
+    // The Seaswimmer's stops (Sea of Sorrow, 1.1) as well: on in a stored list once, with the stations.
+    if (!Array.isArray(prefs.mapLayers)) prefs.mapSeaswimmer = true;
+    else if (!prefs.mapSeaswimmer) {
+      if (!prefs.mapLayers.includes('seaswimmer')) prefs.mapLayers = [...prefs.mapLayers, 'seaswimmer'];
+      prefs.mapSeaswimmer = true;
       savePrefs();
     }
     if (Array.isArray(prefs.mapLayers)) return prefs.mapLayers.flatMap((k) => (k === 'tools' ? ['tools-red', 'tools-blue', 'tools-yellow'] : [k])).filter((k) => LAYER.has(k));
@@ -595,15 +603,17 @@
     // cls ' is-off'). A bench with a seat rests on its floor, where Hornet sits (js/rooms.js
     // benchSeat; rests: layout). The caravan's is at the stop your save has it at (js/rooms.js pinsOn).
     const lit = new Set(own ? own.lit : []);
-    const PIN_ART = { bench: 'pin_bench', bellway: 'pin_stag_station', ventrica: 'pin_tube_station', caravan: 'pin_flea' };
+    const PIN_ART = { bench: 'pin_bench', bellway: 'pin_stag_station', ventrica: 'pin_tube_station', caravan: 'pin_flea', seaswimmer: 'pin_sub' };
     R.pinsOn(own).forEach((p) => {
       const open = !p[4] || !own || lit.has(pinKey(p));
       const tube = p[0] === 'ventrica' && TUBE[lower(p[3])];
-      const name = t(tube || (p[0] === 'bench' ? 'mapPlace_bench1' : p[0] === 'caravan' ? 'mapLayer_caravan' : 'mapPlace_' + p[0]));
-      const shut = open ? '' : t(p[0] === 'caravan' ? 'mapNotMet' : p[0] === 'bench' && /bell_toll_machine/.test(JSON.stringify(p[4])) ? 'mapToll' : 'mapClosed');
+      // A Seaswimmer stop goes by its island's name, as the Seaswimmer's travel map names it.
+      const stop = p[0] === 'seaswimmer' && areaName(R.areaOf(p[3]));
+      const name = stop || t(tube || (p[0] === 'bench' ? 'mapPlace_bench1' : p[0] === 'caravan' ? 'mapLayer_caravan' : 'mapPlace_' + p[0]));
+      const shut = open ? '' : t(p[0] === 'caravan' ? 'mapNotMet' : p[0] === 'seaswimmer' ? 'mapNotFound' : p[0] === 'bench' && /bell_toll_machine/.test(JSON.stringify(p[4])) ? 'mapToll' : 'mapClosed');
       const seat = R.benchSeat(p);
       out.push({ key: 'pin:' + M.PINS.indexOf(p), layer: p[0], scene: p[3], at: seat || { x: p[1], y: p[2] }, rests: !!seat, got: false, off: !open, pinData: p,
-        name, shut, sub: [tube ? t('mapPlace_ventrica') : '', shut].filter(Boolean).join(' · '),
+        name, shut, sub: [tube ? t('mapPlace_ventrica') : stop ? t('mapPlace_seaswimmer') : '', shut].filter(Boolean).join(' · '),
         draw: (s, ti, k, c) => pin(p[0], PIN_ART[p[0]], s, ti, k, c + (open ? '' : ' is-off')) });
     });
     /* A gauntlet won by beating its boss (its check is the boss's: Lugoli's, the Coral Tower's four
@@ -1084,10 +1094,30 @@
       const s = sum[a] || (sum[a] = [0, 0, 0, []]);
       s[0] += r[0] + r[2] / 2; s[1] += r[1] + r[3] / 2; s[2]++; s[3].push(scene);
     }
-    return (areaNames = Object.entries(sum).filter(([id, s]) => s[2] > 3 || hundred.has(id)).map(([id, s]) => ({ id, x: s[0] / s[2], y: s[1] / s[2], rooms: s[3] })));
+    /* The open sea's islands are named however few their rooms (The Pillars has two), each over its
+       island's drawing (over: the name's foot on its top; a room's box reaches past what's drawn),
+       clear of its rooms and of its Seaswimmer stop at the waterline below. */
+    const ink = (id) => {
+      const zone = Object.keys(M.ZONES).find((z) => M.ZONES[z].name === id), b = [Infinity, Infinity, -Infinity];
+      for (const e of M.PIECES) {
+        if (e.a !== zone) continue;
+        for (const c of [...e.w.flat(), e.r]) if (c >= 0) { const [x, y, w] = M.CELLS[c]; b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x + w); }
+      }
+      return b;
+    };
+    return (areaNames = Object.entries(sum).filter(([id, s]) => s[2] > 3 || hundred.has(id) || ISLE_MAP[id])
+      .map(([id, s]) => {
+        if (!ISLE_MAP[id] || id === 'PHARLOOM_BAY') return { id, x: s[0] / s[2], y: s[1] / s[2], rooms: s[3] };
+        const b = ink(id);
+        return { id, x: (b[0] + b[2]) / 2, y: b[1] - 4, over: true, rooms: s[3] };
+      }));
   }
   const mapped = (own) => new Set((own ? own.maps : []).map((f) => SP.MAPS[f]).filter(Boolean));
   const MAPPABLE = new Set(Object.values(SP.MAPS));
+  /* The Bay's and the islands' maps (HasBayTownMap…: no mark of their own yet, so not in SP.MAPS):
+     each named area → its map, as the save keeps it (savefile MAP_FLAGS, without Has and Map). */
+  const ISLE_MAP = Object.fromEntries(Object.values(M.ZONES).filter((z) => z.name && z.bool).map((z) => [z.name, z.bool.slice(3, -3)])
+    .concat(M.ZONES.Pharloom_Bay && M.ZONES.Pharloom_Bay.bool ? [['PHARLOOM_BAY', M.ZONES.Pharloom_Bay.bool.slice(3, -3)]] : []));
 
   /* The map's own marks, for Your game's lists (js/app-home.js): a piece's disc, a gauntlet's
      badge with its champion, a wish's. */
@@ -1192,7 +1222,7 @@
   window.addEventListener('resize', () => { if (document.querySelector('.hmB-canvas')) areaPaint(); });
 
   /* The layers whose things aren't had (a bench, a shop, a person): a count, not had of total. */
-  const PLAIN = new Set(['bench', 'bellway', 'ventrica', 'caravan', 'shop', 'shakra', 'person', 'npc', 'cocoon']);
+  const PLAIN = new Set(['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'shakra', 'person', 'npc', 'cocoon']);
   const CARET = '<svg class="mp-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1 L8 5 L3 9 Z" fill="currentColor"/></svg>';
   // The groups open: as left (prefs.mapOpen); at first all of them, on a phone the first two.
   /* «Your game» (the cocoon and the Journal) was a group before they went to Places and Fights: its
@@ -1244,9 +1274,9 @@
     // An area whose map isn't bought: its name struck through; with only what the game shows,
     // not there, as in the game.
     const namesSvg = names ? AREA_NAMES().map((a) => {
-      const unmapped = own && MAPPABLE.has(a.id) && !bought.has(a.id);
+      const unmapped = own && (ISLE_MAP[a.id] ? !(own.maps || []).includes(ISLE_MAP[a.id]) : MAPPABLE.has(a.id) && !bought.has(a.id));
       if (unmapped && exact) return '';
-      return `<text class="mp-name${unmapped ? ' is-unmapped' : ''}${sel('area:' + a.id)}" x="${n2(a.x)}" y="${n2(a.y)}" data-mk="area:${a.id}" data-rooms="${a.rooms.length}" role="button" tabindex="0"${NT}>`
+      return `<text class="mp-name${a.over ? ' is-over' : ''}${unmapped ? ' is-unmapped' : ''}${sel('area:' + a.id)}"x="${n2(a.x)}" y="${n2(a.y)}" data-mk="area:${a.id}" data-rooms="${a.rooms.length}" role="button" tabindex="0"${NT}>`
         + `${unmapped ? `<title>${esc(t('mapUnmapped'))}</title>` : ''}${esc(areaName(a.id))}</text>`;
     }).join('') : '';
 
@@ -1503,11 +1533,13 @@
   let pinPx = 22;  // a pin's size on screen (applyView)
   let full = false;   // the map in full screen (setFull)
   const nodes = () => { const sec = App.screenOf('map'); return sec ? { v: sec.querySelector('.mp-view'), m: sec.querySelector('.mp-svg') } : {}; };
-  // The whole map fitted to a box of that shape: a wide box shows it all; a tall one (a phone)
-  // fills its height, to be slid sideways.
+  // The whole map fitted to a box of that shape: a wide box shows it all (by its height, or by its
+  // width once the open sea made the map wider than the box); a tall one (a phone) fills its height,
+  // to be slid sideways.
   function fitView(bw, bh) {
     const ratio = bw / bh;
     if (ratio >= M.W / M.H) { const w = M.H * ratio; return { x: -(w - M.W) / 2, y: 0, w, h: M.H }; }
+    if (ratio >= 1) { const h = M.W / ratio; return { x: 0, y: -(h - M.H) / 2, w: M.W, h }; }
     const h = M.H * 0.92, w = h * ratio;
     return { x: (M.W - w) / 2, y: (M.H - h) / 2, w, h };
   }
@@ -2107,7 +2139,7 @@
     } else if (kind === 'pin') {
       if (m.off) card.states = state(m.shut);
       card.tags = [];
-      card.subs = [m.layer === 'ventrica' ? t('mapPlace_ventrica') : ''];
+      card.subs = [m.layer === 'ventrica' || m.layer === 'seaswimmer' ? t('mapPlace_' + m.layer) : ''];
     } else if (kind === 'gaunt') {
       const x = m.gauntlet, n = x.waves.length;
       card.tags = [t(n === 1 ? 'ftWaves1' : 'ftWaves', { n: num(n) })];
