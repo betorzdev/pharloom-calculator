@@ -135,8 +135,9 @@ SEA_PLACE = {
     # over it (js/app-map.js AREA_NAMES).
     'Bay_Island_Pillars': (2810, 170), 'Bay_Island_Tavern': (2835, 442), 'Bay_Island_Twins': (2790, 658),
     'Bay_Island_Clam': (2780, 885), 'Bay_Island_Test': (2680, 1181), 'Bay_Mansion': (2770, 1366),
-    # East column: the large ones; under both, the Drowned Depths (Kelp_Forest), the deep one.
-    'Bay_Island': (3140, 130), 'Bay_Fort': (3160, 620), 'Galleon': (3160, 1080), 'Kelp_Forest': (2560, 1668),
+    # East column: the large ones (Scourer's Fort high enough for its name, the widest in Spanish, to
+    # clear the Twin Isles'); under both, the Drowned Depths (Kelp_Forest), the deep one.
+    'Bay_Island': (3140, 130), 'Bay_Fort': (3160, 570), 'Galleon': (3160, 1080), 'Kelp_Forest': (2560, 1668),
 }
 SEA_MARGIN = 5          # world units east of the sea's drawings to the map's edge (the rest has 2 to 5): room for
                         # the east islands' names, wider than them («Fortaleza de los Saqueadores» from afar)

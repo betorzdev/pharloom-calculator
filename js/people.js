@@ -73,8 +73,8 @@
       art: 'people/bay-boatbug',
       spots: [
         ['bay_01', 2408.2, 898.9],
-        ['bay_fort_01', 3207, 935.8],
-        ['bay_fort_11', 3412.8, 859.7],
+        ['bay_fort_01', 3207, 885.8],
+        ['bay_fort_11', 3412.8, 809.7],
         ['bay_island', 3283.5, 275],
         ['bay_island_clam', 2828.2, 1042.3],
         ['bay_island_pillars', 2861.5, 306.3],
@@ -88,7 +88,7 @@
       id: 'bay-brig-bug',
       name: { es: 'Garp', en: 'Garp', key: 'BAY_BRIG_BUG_MAIN' },
       art: 'people/bay-brig-bug',
-      spots: [['bay_fort_11', 3402.8, 858]],
+      spots: [['bay_fort_11', 3402.8, 808]],
     },
     {
       id: 'bay-greeter',
@@ -124,13 +124,13 @@
         key: 'BAY_PIRATE_BOSS_SUPER+BAY_PIRATE_BOSS_MAIN',
       },
       art: 'people/bay-pirate-boss',
-      spots: [['bay_01_boss', 2388.7, 898.8], ['bay_fort_12', 3305, 717.2]],
+      spots: [['bay_01_boss', 2388.7, 898.8], ['bay_fort_12', 3305, 667.2]],
     },
     {
       id: 'bay-smeebug',
       name: { es: 'Meego', en: 'Meego', key: 'BAY_SMEEBUG_MAIN' },
       art: 'people/bay-smeebug',
-      spots: [['bay_fort_12', 3305, 717.2]],
+      spots: [['bay_fort_12', 3305, 667.2]],
     },
     {
       id: 'bay-tavern-bartender',
