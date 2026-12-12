@@ -320,13 +320,13 @@
     let nums = '';
     if (w.kind === 'skill') {
       const k = r.skills.find((s) => s.id === w.id);
-      nums = `<b>${num(k.total)}</b>${[hitsText(k.each), t('ctSilkCost', { n: num(x.silk) })].filter(Boolean).map((v) => `<span>${esc(v)}</span>`).join('')}`;
+      nums = `<b>${num(k.total)}</b>${[t('ctDamage'), hitsText(k.each), t('ctSilkCost', { n: num(x.silk) })].filter(Boolean).map((v) => `<span>${esc(v)}</span>`).join('')}`;
     } else {
       const worn = r.tools.find((k) => k.id === w.id) || E.compute(E.normalize({ ...st, tools: [...st.tools, w.id] })).tools.find((k) => k.id === w.id);
       const a = worn && worn.attacks[0];
       // A second damage of its own (the Saltpillo's cloud), by its name.
       const more = ((x.attacks || [])[1] || {}).bonus && worn && worn.attacks[1];
-      const extra = worn ? [a ? hitsText(a.each) : '', more ? t('ctCloud', { name: pick(x.attacks[1].name), hits: hitsText(more.each) }) : '', worn.ammo ? t(worn.ammo === 1 ? 'ctAmmo1' : 'ctAmmo', { n: num(worn.ammo) }) : '', worn.load ? t('ctLoad', { n: num(worn.load) }) : '',
+      const extra = worn ? [a ? t('ctDamage') : '', a ? hitsText(a.each) : '', more ? t('ctCloud', { name: pick(x.attacks[1].name), hits: hitsText(more.each) }) : '', worn.ammo ? t(worn.ammo === 1 ? 'ctAmmo1' : 'ctAmmo', { n: num(worn.ammo) }) : '', worn.load ? t('ctLoad', { n: num(worn.load) }) : '',
         worn.refill ? t('ctRefill', { n: num(worn.refill) }) : ''].filter(Boolean) : [];
       nums = (a ? `<b>${num(a.total)}</b>` : '') + extra.map((v) => `<span>${esc(v)}</span>`).join('');
     }
