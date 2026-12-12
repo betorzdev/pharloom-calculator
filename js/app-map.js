@@ -431,9 +431,9 @@
   const WISH_FIGHT = { 'Pinstress Battle': 'pinstress', 'Steel Sentinel': 'summoned-saviour', 'Tormented Trobbio': 'tormented-trobbio',
     'Song Knight': 'second-sentinel', 'Garmond Black Threaded': 'lost-garmond' };
   /* The Journal as its own tab counts it, had of total (design/64, 1 A): every entry of this game's
-     mode, the bosses' included, whose marks are their boss's. */
+     mode and version, the bosses' included, whose marks are their boss's. */
   function journalTally(own) {
-    const steel = !!(App.gameMeta() || {}).steel, es = J.BOOK.filter((e) => !e.steel || steel), had = es.filter((e) => complete(own, e)).length;
+    const m = App.gameMeta(), es = J.BOOK.filter((e) => SS.completion.inBook(e, m)), had = es.filter((e) => complete(own, e)).length;
     return { all: es.length, had, shown: es.length - had };
   }
   /* What the game has taken away from this game (design/03-redesign.md, step 6, the save checks, 3 A):
@@ -821,7 +821,7 @@
        Journal (journalTally). */
     const bossEntries = new Set(SP.BOSSES.map(([foe]) => (bookOfFoe(foe) || {}).id).filter(Boolean));
     if (own) for (const e of J.BOOK) {
-      if ((e.steel && !steelGame) || bossEntries.has(e.id) || OWN_SWITCH.has(e.key)) continue;
+      if (!SS.completion.inBook(e, App.gameMeta()) || bossEntries.has(e.id) || OWN_SWITCH.has(e.key)) continue;
       const rooms = (SS.journalRooms[e.key] || []).map(([sc]) => sc).filter((sc) => R.roomOf(sc));
       const side = (sc) => inAct(e.key, sc, own.act >= 3);
       const scene = rooms.find((sc) => side(sc) === 1) || rooms.find((sc) => Array.isArray(side(sc)) && !wavesWon(side(sc)))
@@ -835,7 +835,7 @@
        through a focus (App.mapBeast), never by a switch. A room this game's Act doesn't have them in,
        or only in the waves of a gauntlet won, is dimmed; its card says why (D25). */
     for (const e of J.BOOK) {
-      if (own && e.steel && !steelGame) continue;
+      if (own && !SS.completion.inBook(e, App.gameMeta())) continue;
       for (const [scene, n] of SS.journalRooms[e.key] || []) {
         const w = (JW[e.key] || {})[scene] || [1, 1], now = own ? w[own.act >= 3 ? 1 : 0] : null;
         const waves = own ? (Array.isArray(now) ? now : null) : [w[0], w[1]].find(Array.isArray) || null;

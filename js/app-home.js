@@ -192,7 +192,7 @@
         ${rest('')}
         <div class="hm-figs">
           ${fig(t('completion'), unknown)}
-          ${fig(t('homeJournal'), `${unknown}<span class="u">/${num(App.bookTotal(false))}</span>`, true)}
+          ${fig(t('homeJournal'), `${unknown}<span class="u">/${num(SS.completion.bookNeed(null))}</span>`, true)}
           ${fig(t('cat_masks'), unknown)}
           ${fig(t('rosaries'), unknown, true)}
         </div>

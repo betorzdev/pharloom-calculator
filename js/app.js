@@ -373,7 +373,7 @@
     const g = App.game ? App.game() : null, m = g && App.gameMeta ? App.gameMeta() : null;
     const pg = el.nav.querySelector('#nav-pg .nav-num'), hj = el.nav.querySelector('#nav-hj .nav-num');
     if (pg) pg.textContent = g ? App.NF[0].format(Math.floor(SS.completion.count(g).total)) + pctSpace() : '';
-    if (hj) hj.textContent = g && m ? App.bookDone(g.journal, m.steel) + '/' + App.bookTotal(m.steel) : '';
+    if (hj) hj.textContent = g && m ? SS.completion.bookDone(g.journal, m) + '/' + SS.completion.bookNeed(m) : '';
   }
 
   /* ── Ornaments ───────────────────────────────────────────────────────── */

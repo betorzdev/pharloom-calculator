@@ -243,7 +243,7 @@
       saltpillo: [{ kind: 'found' }],
       linecaster: [{ kind: 'npc', npc: 'scratch' }],
       'salt-satchel': [{ kind: 'wish', wish: 47, quest: 'Retrieve Fishing Hooks' }],
-      'deep-pearl': [{ kind: 'found' }],
+      'deep-pearl': [{ kind: 'boss', foe: 'plasmidia' }],
       trextant: [{ kind: 'shop', vendor: 'squill', price: 350, item: 'Bay Treasure Tracker' }],
     },
     crests: {

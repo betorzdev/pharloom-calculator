@@ -283,17 +283,18 @@ test('where each Journal entry is: the game\'s own placements, each scene in one
   assert.strictEqual(R.areaOf('song_enclave'), 'ENCLAVE');
 });
 
-test('every Journal entry has a place, the 29 the game makes at run time too, and a way there', () => {
+test('every Journal entry has a place, the 33 the game makes at run time too, and a way there', () => {
   const JR = require('../js/journal-rooms.js');
   const J = require('../js/journal.js');
   const CO = require('../js/collectibles.js');
   const HOW = globalThis.SS.journalHow, LOADS = globalThis.SS.journalLoads;
-  // All 237: 208 placed, 29 by what names or spawns them (tools/extract-journal-rooms.py RUNTIME).
+  // All 265: 232 placed, 33 by what names or spawns them (tools/extract-journal-rooms.py RUNTIME).
   assert.deepEqual(J.BOOK.filter((e) => !(JR[e.key] || []).length).map((e) => e.key), []);
-  assert.strictEqual(Object.keys(HOW).length, 29);
+  assert.strictEqual(Object.keys(HOW).length, 33);
   for (const [k, how] of Object.entries(HOW)) assert.ok(['record', 'spawn', 'duel'].includes(how), `${k}: ${how}`);
   // Every one is reached from the first room with every station open, so "nearest" has an answer.
-  const lit = M.PINS.filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
+  // Sea of Sorrow's too, with the Seaswimmer: Captain Blueblood's by the voyage's end, at Hatchery Rock.
+  const lit = [...M.PINS, ...R.SEA].filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
   const w = R.walk('Tut_01', lit);
   const off = Object.keys(HOW).filter((k) => !JR[k].some(([s]) => w.has(R.graphScene(s))));
   assert.deepEqual(off, []);

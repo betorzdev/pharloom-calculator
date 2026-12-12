@@ -14,7 +14,7 @@
 (() => {
   'use strict';
   const SS = globalThis.SS;
-  const S = SS.saves, F = SS.savefile, L = SS.live, CP = SS.completion, D = SS.data, J = SS.journal;
+  const S = SS.saves, F = SS.savefile, L = SS.live, CP = SS.completion, D = SS.data;
   const App = SS.app;
   const { t, pick, NT, esc, FLEURS, ART, prefs, savePrefs, brackets, screenHead, render, actions, here, PAGE_LANG, toast, track, pctSpace, screenOf } = App;
   const el = { get saves() { return screenOf('saves'); }, get home() { return screenOf('home'); } };
@@ -65,14 +65,11 @@
     const [y, m, d] = ymd.split('/').map(Number);
     try { return new Date(y, m - 1, d).toLocaleDateString(App.prefs.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ymd; }
   };
-  /* The Hunter's Journal as Nuu counts it: the required entries with their kills done (230, or
-     231 in Steel Soul, js/journal.js). The Journal screen (phase 4) refines it: the entries
-     completed some other way. */
-  const bookTotal = (steel) => J.REQUIRED[steel ? 'steel' : 'classic'];
-  const bookDone = (book, steel) => J.BOOK.filter((e) => !e.optional && (!e.steel || steel) && CP.journalDone(e, book)).length;
+  /* The Hunter's Journal as Nuu counts it: the required entries with their kills done, of the ones
+     the save's own game asks for (js/completion.js inBook: its mode and version). */
   function summary(snap) {
     const g = F.gameOf(snap), m = F.metaOf(snap);
-    return { g, m, masks: 5 + g.masks, done: CP.count(g).total, journal: bookDone(g.journal, m.steel), bookMax: bookTotal(m.steel) };
+    return { g, m, masks: 5 + g.masks, done: CP.count(g).total, journal: CP.bookDone(g.journal, m), bookMax: CP.bookNeed(m) };
   }
   const needleName = (n) => pick(D.NEEDLES[Math.max(0, Math.min(4, n))].name);
   const masksHtml = (n) => Array.from({ length: n }, (_, i) => `<img src="${ART.mask}" alt="" style="--r:${n - 1 - i}">`).join('');
@@ -867,13 +864,23 @@
     const game = Math.floor(Number(m && m.completion) || 0), site = Math.floor(CP.count(g).total);
     return game > site ? { n, game, site } : null;
   };
+  /* The same for the Journal (12-Dec-2026, later): a 1.1 save read before the site had the
+     expansion's entries kept no kills of them, and its count is short of them. Every import since
+     writes how many entries it read (pharloom.meta book). */
+  const staleBook = () => {
+    const n = activeSlot();
+    if (!store || !n) return null;
+    const m = F.metaOf(S.snapshot(store));
+    return m.version && !CP.beforeSos(m) && !Number.isInteger(m.book) ? { n } : null;
+  };
   const staleBanner = () => {
-    const s = staleSos();
-    if (!s) return '';
+    const s = staleSos(), b = s || staleBook(), name = `<span${NT}>${esc(t('sosName'))}</span>`;
+    if (!b) return '';
+    const text = s ? t('sosStale', { name, game: num(s.game) + pctSpace(), site: num(s.site) + pctSpace() }) : t('sosStaleBook', { name });
     return `<div class="banner is-hint" role="status">
       <span class="banner-tag"${NT}>${esc(t('sosName'))}</span>
-      <span class="banner-text">${t('sosStale', { name: `<span${NT}>${esc(t('sosName'))}</span>`, game: num(s.game) + pctSpace(), site: num(s.site) + pctSpace() })}</span>
-      <button type="button" class="btn btn-primary" data-act="saveImport" data-value="${s.n}">${esc(t('saveImportShort'))}</button>
+      <span class="banner-text">${text}</span>
+      <button type="button" class="btn btn-primary" data-act="saveImport" data-value="${b.n}">${esc(t('saveImportShort'))}</button>
     </div>`;
   };
   // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.
@@ -909,5 +916,5 @@
     return `<a class="mh-save${lv ? ' is-' + lv.state : ''}" href="${here(App.hashFor('saves'))}" data-act="view" data-value="saves"${prefs.view === 'saves' ? ' aria-current="page"' : ''}
       aria-label="${esc(label + (lv ? ', ' + st : ''))}" title="${esc(title)}"><span class="mh-save-fig"><span class="mh-save-light" aria-hidden="true"></span><img src="${ART.resting}" alt="">${phone}</span><span class="mh-save-lbl">${FLEURS}${phone}${esc(label)}${liveHtml}</span><span class="mh-save-short" aria-hidden="true">${esc(n ? label : t('savesTitle'))}</span></a>`;
   };
-  Object.assign(App, { activeSlot, liveStart, refreshSlots, isDesktop, bookDone, bookTotal });
+  Object.assign(App, { activeSlot, liveStart, refreshSlots, isDesktop });
 })();

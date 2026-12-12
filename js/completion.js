@@ -28,6 +28,7 @@
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
   const CO = SS.collectibles || require('./collectibles.js');
+  const J = SS.journal || (typeof require === 'function' ? require('./journal.js') : null);
 
   // The Crests that count: every one but the Hunter's, which Hornet starts with.
   const CRESTS = Object.freeze(['reaper', 'wanderer', 'beast', 'witch', 'architect', 'shaman', 'seafarer']);
@@ -97,6 +98,17 @@
     };
   }
 
-  SS.completion = { CATEGORIES, CRESTS, SKILLS, ARTS, MAX, count, journalDone, wayOf };
+  /* The Hunter's Journal a game has, by its profile (js/savefile.js metaOf: its mode and the version
+     that saved it): the Summoned Saviour only in Steel Soul, and Sea of Sorrow's entries only since
+     1.1, which asks every game for them (js/journal.js REQUIRED: 258, 259 in Steel Soul; before it,
+     230 and 231). With no version known, the game's as it is today. bookNeed: how many Nuu asks for;
+     bookDone: how many of those are complete. */
+  const beforeSos = (m) => /^1\.0(\.|$)/.test((m && m.version) || '');
+  const inBook = (e, m) => (!e.steel || !!(m && m.steel)) && (!e.expansion || !beforeSos(m));
+  const asked = (m) => J.BOOK.filter((e) => !e.optional && inBook(e, m));
+  const bookNeed = (m) => asked(m).length;
+  const bookDone = (journal, m) => asked(m).filter((e) => journalDone(e, journal)).length;
+
+  SS.completion = { CATEGORIES, CRESTS, SKILLS, ARTS, MAX, count, journalDone, beforeSos, inBook, bookNeed, bookDone, wayOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.completion;
 })();
