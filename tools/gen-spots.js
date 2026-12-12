@@ -2366,7 +2366,7 @@ const STEPS = [], GOAL_ACT = {};
    first), needs (what else the shop waits for: NEEDS below) }. Then HOW: the ones a fight drops, a
    person gives or a challenge awards (read in their scenes, design/00-study.md, 21 Oct): more.how
    { kind: 'boss', foe } | { kind: 'npc' | 'challenge', who } | { kind: 'speed' } (the Weavenest's
-   timed run in the Far Fields) | { kind: 'chapel', place, wish } (Shellwood's Weaver Effigy, reached
+   timed run in the Far Fields) | { kind: 'reelbugs', who, n } (Scratch's, for n species) | { kind: 'chapel', place, wish } (Shellwood's Weaver Effigy, reached
    through the Chapel of the Witch after Rite of Rebirth: wiki Weaver Effigy). */
 {
   // What Frey's furnishings wait for that the site names (js/shop.js needs): the Bellhome entered, a
@@ -2393,6 +2393,10 @@ const STEPS = [], GOAL_ACT = {};
     'Memento Seth': { kind: 'challenge', who: N.text('SETH_NPC_MAIN') },   // Aqueduct_05_festival: once SethJoinedFleatopia, his scores beaten
     'Hunter Memento': { kind: 'npc', who: N.text('HUNTER_FAN_MAIN') },     // Halfway_01: Nuu, the Journal complete
     'Sprintmaster Memento': { kind: 'challenge', who: N.text('SPEEDMASTER_SUPER+SPEEDMASTER_MAIN') },   // his last race
+    // Scratch's, for the species of reelbug brought to him (Bay_Mansion_Interior «Give Lure», «Give Key?», «Completed Boards?»).
+    hasLavaLure: { kind: 'reelbugs', who: N.text('BAY_MANSION_ATTENDANT_MAIN'), n: 22 },
+    BayMansionAttendantGaveKey: { kind: 'reelbugs', who: N.text('BAY_MANSION_ATTENDANT_MAIN'), n: 36 },
+    'Reelbug Memento': { kind: 'reelbugs', who: N.text('BAY_MANSION_ATTENDANT_MAIN'), n: 60 },   // every one
     'Weaver Record Sprint_Challenge': { kind: 'speed' },               // Bone_East_Weavehome: it rises once the run is won
     'Weaver Totem Witch': { kind: 'chapel', place: N.text('CHAPEL_WITCH_SUPER+CHAPEL_WITCH_MAIN'), wish: witch },   // Shellwood_25
   };

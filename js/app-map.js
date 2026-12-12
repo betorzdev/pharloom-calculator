@@ -538,6 +538,7 @@
      it, the challenge that awards it, the speed run, the way through the chapel. */
   const howExtra = (h) => (h.kind === 'boss' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
     : h.kind === 'challenge' ? t('howChallenge', { npc: pick(h.who) }) : h.kind === 'speed' ? t('mapSpeedPrize')
+      : h.kind === 'reelbugs' ? t('mapReelPrize', { npc: pick(h.who), n: num(h.n) })
       : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) }) : '');
   // Nothing left to do with a mark: had, or taken away.
   const closed = (m, g) => !!g && (m.got || !!m.lost);

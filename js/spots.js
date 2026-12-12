@@ -7307,7 +7307,14 @@
       ['flag', 'BayMansionAttendantGaveKey'],
       'Bay_Mansion_Interior',
       { es: 'Llave de alcoba', en: 'Bedchamber Key', key: 'INV_NAME_MANSION_BEDROOM_KEY' },
-      { icon: 'bay_mansion_key' },
+      {
+        icon: 'bay_mansion_key',
+        how: {
+          kind: 'reelbugs',
+          who: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
+          n: 36,
+        },
+      },
     ],
     [
       'keyitem',
@@ -7315,7 +7322,14 @@
       ['flag', 'hasLavaLure'],
       'Bay_Mansion_Interior',
       { es: 'Señuelo de lava', en: 'Lava Lure', key: 'INV_NAME_LAVA_LURE' },
-      { icon: 'i_catchers_net_lure_duo' },
+      {
+        icon: 'i_catchers_net_lure_duo',
+        how: {
+          kind: 'reelbugs',
+          who: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
+          n: 22,
+        },
+      },
     ],
     [
       'keyitem',
@@ -7331,6 +7345,13 @@
       ['memento', 'Reelbug Memento'],
       'Bay_Mansion_Interior',
       { es: 'Recuerdo de faenante', en: 'Reeler\'s Memento', key: 'INV_NAME_MEMENTO_REELBUG' },
+      {
+        how: {
+          kind: 'reelbugs',
+          who: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
+          n: 60,
+        },
+      },
     ],
     [
       'rosaries',
