@@ -227,7 +227,6 @@
      line with the time, Hornet at her bench with her summary either side (the summary round: C, A,
      C, A), and the 100% as one figure into Progress. Under it what changed since the previous save,
      short. What another tab owns isn't repeated here. */
-  const areaId = (a) => a.toLowerCase().replace(/_/g, '-');
   /* Where she rests, by the scene she's in (js/rooms.js sceneIn: inside the Seaswimmer, where it's
      moored): its area, whose light and map these are; a place the Map doesn't draw (Hatchery Rock,
      the Reelers' Raft), by its own name (placeOf), with the light and map of the one beside it,
@@ -240,7 +239,7 @@
      .hm:has(.hm-scene); design/03-redesign.md, step 3, one light). */
   const lightOf = (g) => {
     const home = g && homeOf(g);
-    return home ? ` style="--area-line:var(--area-${areaId(home)}-line, var(--spotlight));--area-fill:var(--area-${areaId(home)}-fill, var(--scene-glow))"` : '';
+    return home ? App.areaLight(home) : '';
   };
   /* Hornet between what she is and what she wears (design/03-redesign.md, step 3, the summary
      round): on her left the game's act card (ACT_n_SUPER over ACT_n_NAME) and her masks and silk as

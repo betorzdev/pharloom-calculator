@@ -1805,6 +1805,8 @@
   const markSrc = (m) => { const s = m && /src="([^"]+)"/.exec(m.draw('', '', '', '')); return s ? s[1] : null; };
   // An area's light: its map line (css/tokens.css --area-*), the spotlight's bone where none was measured.
   const areaVar = (a, part) => `var(--area-${String(a).toLowerCase().replace(/_/g, '-')}-${part}, var(${part === 'line' ? '--spotlight' : '--scene-glow'}))`;
+  // A block lit by its area (its --area-line and --area-fill): Your game, Progress's walls and people.
+  App.areaLight = (a) => ` style="--area-line:${areaVar(a, 'line')};--area-fill:${areaVar(a, 'fill')}"`;
   // The card's seal: the map's tick (TICK_SHAPE), scaled to its picture as a mark (design/120, 1 A).
   const SEAL = `<svg class="mp-card-seal" viewBox="-0.25 -0.25 0.5 0.5" aria-hidden="true">${TICK_SHAPE}</svg>`;
   // A wish's emblem, as the pane «Tareas» draws it (js/app-progress.js App.wishIcon).

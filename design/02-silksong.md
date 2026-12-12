@@ -104,6 +104,20 @@ the **fill** is the commonest drawn colour and the **line** the brightest cluste
 | Wisp Thicket | `#132F1B` | `#F0E6D2`? | the line's hue (40°) doesn't match the fill's (137°): probably a map icon, to check by eye |
 | Wormways | `#2B251C` | `#988873` | H 34 S 24 V 60 |
 
+**Sea of Sorrow's** (12 December 2026), on the game's own map pieces (`assets/map/pieces-hd.webp`):
+the fill is the commonest opaque colour in the area's rooms, the line the commonest among their
+brightest 4%. The same reading of Pharloom's areas lands by the wiki's figures above (Deep Docks
+`#422D15` and `#D29048`, The Slab `#36393F` and `#ABB4C3`). Sharpshoal Reef's brightest is
+`#4884D5`, but its fill is the Bay's and it takes the Bay's line.
+
+| Area | Fill | Line | Line HSV |
+|---|---|---|---|
+| Pharloom Bay, Twin Isles, The Salty Shell, Clambite Cove, Sharpshoal Reef, The Pillars, Saltbreak Manor | `#1B3642` | `#54ABD5` | H 200 S 61 V 84 |
+| Scourer's Fort | `#242D3F` | `#7290C3` | H 218 S 42 V 76 |
+| Gamorga | `#15243F` | `#4275CC` | H 218 S 68 V 80 |
+| The Dauntilus | `#152A42` | `#4884D5` | H 214 S 66 V 84 |
+| Drowned Depths | `#183C39` | `#51C0B4` | H 174 S 58 V 75 |
+
 The Red Memory has no map of its own on the wiki (404). The wiki's area list has 35 pages;
 the Citadel is a hub over five of them and isn't measured apart.
 
