@@ -95,6 +95,7 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .screen[data-view="progress"] { --tab: var(--tab-progress); }
 .screen[data-view="map"] { --tab: var(--tab-map); }
 .screen[data-view="journal"] { --tab: var(--tab-journal); }
+.screen[data-view="reelbugs"] { --tab: var(--tab-reelbugs); }
 .screen[data-view="tools"] { --tab: var(--tab-tools); }
 .screen[data-view="fight"] { --tab: var(--tab-fight); }
 .screen .frame-line {
@@ -500,6 +501,15 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .about-bar i span { position: absolute; top: calc(100% + var(--sp-1)); left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-size: var(--fs-2xs); color: var(--muted); }
 .about-reward { color: var(--ink); }
 .about-text { display: grid; gap: var(--sp-3); max-width: 70ch; margin: 0 auto; }
+/* The reelbugs' page: every species by region, in columns. */
+.about-bugs > h2 { text-align: center; }
+.about-bugs-by { columns: 240px; column-gap: var(--sp-8); }
+.about-bugs-by > section { break-inside: avoid; padding-bottom: var(--sp-4); }
+.about-bugs-by h3 { margin: 0 0 var(--sp-1); font-family: var(--font-display); font-size: var(--fs-sm); color: var(--filigree); }
+.about-bugs-by ul { list-style: none; margin: 0; padding: 0; }
+.about-bugs-by li { padding: var(--sp-1) 0; border-bottom: 1px solid color-mix(in oklab, var(--filigree) 12%, transparent); font-size: var(--fs-sm); }
+.about-bugs-by b { font-weight: 400; color: var(--ink); }
+.about-bugs-by span { color: var(--muted); font-size: var(--fs-xs); }
 /* Folded: what's said in words that the figures above already show. */
 .about-details > summary, .about-faq summary { list-style: none; cursor: pointer; }
 .about-details > summary::-webkit-details-marker, .about-faq summary::-webkit-details-marker { display: none; }
@@ -681,12 +691,12 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   .nav-tabs { gap: var(--sp-1) var(--sp-4); }
   /* No room beside a tab for Hornet here (js/app-hornet.js): the rule marks the tab. */
   .nav-tabs > .hn { display: none; }
-  /* Seven tabs don't fit: the tools fold into one, Build, and the Inventory under Your game;
+  /* Seven tabs don't fit: the tools fold into one, Build, the Inventory under Your game and the Reelbugs under the Journal;
      while you're in either pair a second row switches between its two. */
-  .nav-tool, .nav-sep, .nav-inv { display: none; }
+  .nav-tool, .nav-sep, .nav-inv, .nav-rb { display: none; }
   .nav-tools { display: inline-flex; }
   .nav-tabs { flex-wrap: nowrap; justify-content: space-between; }
-  .nav-home.is-parent { color: var(--ink-strong); box-shadow: inset 0 -2px 0 var(--accent); }
+  .nav-tabs > .nav-tab.is-parent { color: var(--ink-strong); box-shadow: inset 0 -2px 0 var(--accent); }
   .nav-sub:not([hidden]) { display: flex; justify-content: center; gap: var(--sp-8); border-top: 1px solid var(--line-row); }
   .nav-sub .nav-tab { min-height: var(--ctl); font-size: var(--fs-md); }
   /* The bar's height follows its rows. */
@@ -1868,7 +1878,7 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 .pg-place { display: grid; justify-items: end; gap: var(--sp-half); text-align: right; }
 .pg-where { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
 .pg-where span + span::before { content: '·'; margin-right: var(--sp-2); }
-:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet) .pg-onmap { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line-ctl); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where) .pg-onmap { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line-ctl); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 :is(.pg-item, .pg-head) .pg-onmap.is-none { border: 0; cursor: default; }
 /* A shelf's, a loose piece's or an area's pin (design/106, 2 A and 3 A): the same round pin, smaller,
    at the end of its head's line (after its rule and count) or after the piece's count. */
@@ -1877,8 +1887,8 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 :is(.inv-pin, .hj-pin):is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
 .ct-h :is(.inv-pin, .hj-pin) { order: 4; margin-left: var(--sp-1); }
 .inv-mat-v { display: inline-flex; align-items: center; gap: var(--sp-2); }
-:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet) .pg-onmap .ic { width: 10px; }
-:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet) .pg-onmap:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
+:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where) .pg-onmap .ic { width: 10px; }
+:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where) .pg-onmap:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
 .pg > .pg-buy { text-align: center; }
 .pg-item.is-got .pg-name { color: var(--ink-2); }
 .pg-item.is-later { opacity: 0.55; }
@@ -3228,4 +3238,125 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .mp-hornet.hn {
   --hn-h: var(--hn-map); z-index: 2; translate: calc(-1 * var(--hn-map) * 62 / 120) calc(-1 * var(--hn-map) * 116 / 120);
   filter: drop-shadow(0 0 8px color-mix(in oklab, var(--spotlight) 60%, transparent)); transition: none;
+}
+
+/* ── The Reelbugs (js/app-reelbugs.js; design/03-redesign.md, the fishing) ─────────────────────
+   The Journal's screen (.hj) with its own shelf: the regions side by side while they fit, each as
+   wide as what it holds. */
+.rb-grid { --rb-col: 124px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--rb-col)), 1fr)); gap: var(--sp-1) var(--sp-3); }
+/* A species: picture, name and where, each on the same line as its neighbours'. */
+.rb-tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: center; align-content: start; min-width: 0; padding-bottom: var(--sp-4); text-align: center; }
+.rb-pic { position: relative; display: grid; place-items: center; width: 100%; height: 116px; padding: 0; border: 0; background: radial-gradient(closest-side, var(--area-spot), transparent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rb-pic > img:first-child { max-width: 92%; height: 108px; object-fit: contain; transition: transform var(--dur) var(--ease); }
+.rb-pic:focus { outline: none; }
+.rb-pic:focus-visible { outline: 1px solid var(--accent); }
+@media (hover: hover) { .rb-pic:hover > img:first-child { transform: scale(1.07); } }
+.rb-tile.is-given .rb-pic > img:first-child { opacity: var(--mp-had-dim); }
+.rb-lure { position: absolute; right: 8%; bottom: 0; width: 30px; height: 30px; object-fit: contain; }
+.rb-tick { position: absolute; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); border: 1px solid var(--good); border-radius: 50%; background: var(--scene-bg); color: var(--good); }
+.rb-name { font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
+.rb-tile.is-given .rb-name { color: var(--muted); }
+.rb-where { display: grid; justify-items: center; align-content: start; gap: var(--sp-half); font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
+.rb-at { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.rb-at b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
+.rb-tile.is-net .rb-where, .rb-tile.is-net .rb-at b { color: var(--ink-strong); }
+.rb-tile.is-net .rb-at b { font-family: inherit; font-weight: 400; }
+/* The round pin, with a finger's room around it where there's no mouse. */
+.rb-at .pg-onmap { position: relative; }
+@media (hover: none) { .rb-at .pg-onmap::after { content: ''; position: absolute; inset: calc(var(--sp-2) * -1); } }
+/* A region with one left has no pin of its own: its head as tall as the others'. */
+.rb-region .ct-h { min-height: var(--sp-6); }
+@media (min-width: 600px) {
+  .rb-shelf { --cap: 4; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 124px), 1fr)); grid-auto-flow: dense; gap: var(--sp-6) var(--sp-4); }
+  .rb-shelf > :not(.rb-region) { grid-column: 1 / -1; }
+  .rb-region { grid-column: span min(var(--n), var(--cap)); grid-template-columns: subgrid; align-content: start; }
+  .rb-region > * { grid-column: 1 / -1; min-width: 0; }
+  .rb-region .rb-grid { grid-template-columns: subgrid; column-gap: var(--sp-4); }
+  .rb-region .ct-h > span:first-child { white-space: nowrap; }
+  /* A region one species wide: its name on two lines, the head as high as its neighbours'. */
+  .rb-region.is-one .ct-h { height: var(--sp-6); }
+  .rb-region.is-one .ct-h::after { flex-basis: 0; }
+  .rb-region.is-one .ct-h > span:first-child { white-space: normal; line-height: 1.05; letter-spacing: 0; }
+}
+@media (min-width: 900px) { .rb-shelf { --cap: 5; } }
+@media (min-width: 1200px) { .rb-shelf { --cap: 7; } }
+/* On top: the count and Scratch's rewards on one thread, each at its count. */
+.hj-hero.rb-hero { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; }
+.hj-hero.rb-hero:not(:has(.hj-memento)) { grid-template-columns: minmax(0, 1fr); }
+.rb-road { min-width: 0; }
+.rb-road .ct-h { margin-top: 0; }
+.rb-give { order: 4; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--accent-line); background: var(--picked); font: inherit; font-family: var(--font-body); font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; color: var(--ink-strong); cursor: pointer; }
+.rb-give:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); outline: none; }
+.rb-give .ic { width: 9px; height: 12px; }
+.rb-give-pics { display: inline-flex; }
+.rb-give-pics img { width: 26px; height: 26px; object-fit: contain; }
+.rb-give-pics img + img { margin-left: calc(var(--sp-2) * -1); }
+.rb-gifts { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rb-gift { position: relative; }
+.rb-gift::before { content: ''; position: absolute; top: 79px; left: -50%; width: 100%; height: 1px; background: linear-gradient(90deg, var(--accent) calc(var(--f) * 100%), var(--line-ctl) 0); }
+.rb-gift:first-child::before { left: 0; width: 50%; }
+.rb-gift button { position: relative; display: grid; justify-items: center; gap: var(--sp-half); width: 100%; padding: 0 var(--sp-1); border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.rb-gift-art { display: grid; place-items: center; height: 68px; }
+.rb-gift-art img { max-width: 64px; height: 60px; object-fit: contain; }
+.rb-gift-dia { width: 11px; height: 11px; margin: 3px 0 var(--sp-1); border: 1px solid var(--line-ctl); background: var(--scene-bg); transform: rotate(45deg); }
+.rb-gift.is-got .rb-gift-dia { border-color: var(--accent); background: var(--accent); box-shadow: var(--glow); }
+.rb-gift.is-next .rb-gift-dia { border-color: var(--accent); }
+.rb-gift.is-got .rb-gift-art img { opacity: var(--mp-had-dim); }
+.rb-gift-n { font-family: var(--font-num); font-weight: 600; font-size: var(--fs-lg); line-height: 1.1; color: var(--ink-2); }
+.rb-gift.is-next .rb-gift-n, .rb-gift.is-next b { color: var(--ink-strong); }
+.rb-gift b { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-sm); line-height: 1.2; }
+.rb-gift-left { font-size: var(--fs-xs); color: var(--ink-2); }
+.rb-gift button:is(:hover, :focus-visible) { outline: none; color: var(--accent); }
+/* A species' page. */
+.rb-st { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-1) var(--sp-2); margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.rb-st.is-got { color: var(--good); }
+.rb-st .pg-step-ic { width: 28px; height: 28px; object-fit: contain; }
+.rb-sheet .hj-art { min-height: 300px; }
+.rb-sheet .hj-art img { width: min(70%, 260px); height: auto; max-height: 300px; object-fit: contain; }
+.rb-waters { display: grid; gap: var(--sp-2); justify-self: stretch; }
+.rb-waters .lbl { margin: 0; }
+.rb-waters ul { list-style: none; margin: 0; padding: 0; }
+.rb-waters li { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0; border-bottom: 1px solid var(--line-row); text-align: left; font-size: var(--fs-sm); }
+.rb-waters li b { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink-strong); }
+.rb-all { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.rb-all .ic { width: 10px; }
+.rb-facts { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+/* Its card on the Map: what else bites in that water, a row each, its way to its page. */
+.rb-c-l { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; }
+.rb-c-l .mp-ab { min-height: var(--sp-6); }
+.rb-c { list-style: none; margin: 0; padding: 0; display: grid; min-width: 200px; }
+.rb-c li + li { border-top: 1px solid var(--line-row); }
+.rb-c button { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 36px; padding: 0 var(--sp-1) 0 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.rb-c button:is(:hover, :focus-visible) { background: var(--picked); outline: none; }
+.rb-c button > img:first-child { width: 34px; height: 34px; object-fit: contain; }
+.rb-c .ic { width: 10px; }
+.rb-c-n { font-size: var(--fs-sm); color: var(--ink-strong); }
+.rb-c b { margin-left: auto; font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: var(--fs-xs); color: var(--ink-2); }
+.rb-c-t { color: var(--good); }
+.rb-c-lure { width: 20px; height: 20px; object-fit: contain; }
+.rb-c .is-had :is(.rb-c-n, b) { color: var(--muted); }
+.rb-c .is-had button > img:first-child { opacity: var(--mp-had-dim); }
+.rb-ab-n { color: var(--ink-strong); }
+/* Reeler's Rite's count on Progress, with what it gives. */
+.pg-meter-n:has(.pg-meter-gift) { display: inline-flex; align-items: center; white-space: nowrap; }
+.pg-meter-gift { width: 22px; height: 22px; margin-left: var(--sp-1); object-fit: contain; }
+@media (max-width: 899px) {
+  .rb-hero .ct-h { flex-wrap: wrap; }
+  .hj-hero.rb-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .rb-road { width: 100%; }
+}
+@media (max-width: 599px) {
+  .rb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-1); }
+  .rb-tile { padding-bottom: var(--sp-2); }
+  /* «Bichos capturables» whole in its plaque. */
+  .screen[data-view="reelbugs"] .screen-head { padding-inline: var(--sp-6); }
+  .screen[data-view="reelbugs"] .screen-title { font-size: var(--fs-md); letter-spacing: 0; }
+  .rb-pic { height: 92px; }
+  .rb-pic > img:first-child { height: 84px; }
+  .rb-name { font-size: var(--fs-xs); margin-inline: calc(var(--sp-1) * -1); overflow-wrap: anywhere; } /* «Marrowmunda», the longest word, whole at 390 */
+  .rb-where { font-size: var(--fs-2xs); }
+  .rb-gift b { font-size: var(--fs-2xs); letter-spacing: 0; }
+  .rb-gift-left { font-size: var(--fs-2xs); }
+  .rb-sheet .hj-art { min-height: 160px; }
+  .rb-sheet .hj-art img { max-height: 170px; }
 }

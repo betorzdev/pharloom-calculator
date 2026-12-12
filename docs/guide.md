@@ -10,12 +10,12 @@ language and **Share**, and on the right the profile you're in (Hornet at a benc
 **Profiles**. The language is a dropdown, as the sibling's: the one chosen and a chevron (its name,
 its code on a phone) open a list of the site's languages, each in its own name; Esc closes it
 and the arrows walk it. **Share** copies the site's address, nothing more: no screen, build or
-language. The screen bar has six screens in a row, in the order the site matters: Your game, Map,
-Progress, Journal, Inventory and Crest.
-With a profile loaded, Progress carries your completion and Journal the entries Nuu counts
-(`63%`, `120/258`); in Free mode the bar only has the names. On a phone the six don't fit, so
-Inventory folds under Your game: while you're in either, a second row under the bar switches
-between the two.
+language. The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
+Progress, Journal, Reelbugs, Inventory and Crest.
+With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
+Reelbugs the species Scratch has (`63%`, `120/258`, `12/60`); in Free mode the bar only has the
+names. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
+Journal: while you're in either of a pair, a second row under the bar switches between the two.
 
 **Combat is hidden for now**: the site is about following your game, and it may come back. Its
 tab, its pages (the damage calculator and the bosses') and the Map's «Fight it in Combat» are
@@ -147,7 +147,8 @@ again; a broken one, to scan again; a browser without `DecompressionStream`, to 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
 Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
 empty profile. Under it, **Sea of Sorrow's band**: the expansion's own poster and icon from the game's
-menu (`tools/extract-sea-art.py`), its name in its own blue and what of it the site has; it opens the
+menu (`tools/extract-sea-art.py`), its name in its own blue and what of it the site has (its islands, its Journal entries and reelbugs
+counted from the data, the road to 107%); it opens the
 Map on the Bay and its islands. Then four doors with the game's art, each the way into a screen that works
 without a save: the **Map**, **Progress**, the **Journal** and the **Crest** (the one Free mode
 wears). The map's picture is its own (`assets/map/door.webp`, `tools/door-map.py`): the sheet the
@@ -374,6 +375,34 @@ tap one to read it. Nearness goes by the game's doors, the Cogwork Core's lift t
 the stations you've opened; Verdania, the Mist and the caravan by the ways the game decides as you
 go, and a memory (the Coral Tower's, the Hunter Queen's) from the room you enter it from. Only the
 Red Memory, which isn't on the map, has no place and no distance.
+
+### Reelbugs
+
+Sea of Sorrow's fishing: the sixty reelbugs («Bichos capturables»), each where it bites best. On
+top, how many Saltservant Scratch has as a ring (and, dimmer, with the ones in your net), and his
+rewards on a thread at their counts: the Memory Locket that ends Reeler's Rite (12), the Lava Lure
+(22), the Bedchamber Key (36) and the Reeler's Memento (60), the next one lit with how many are
+left. Each is a way to it on the Map. With something in the net, a button says how many there are
+to give and leads to Scratch. None of it counts for the 107%, and Progress doesn't say it does.
+
+Under it the species **by region**, in the game's order, each region with its count and a round pin
+that takes every one you still lack to the Map (one species alone has its own pin under it). A species
+is its picture, its name, the area of its best water with its share of the bites there, and a round
+pin to that water; the small lure by the picture says it needs the Lava Lure or the Lifeblood Lure.
+One in the net says «Take it to Scratch», with the pin to him; one given has a tick. Beside the
+search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
+Journal. In Free mode, the sixty as a guide.
+
+Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
+area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
+and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
+named, with the way to the Boatbug, who takes you. Two more waters aren't listed because you can't
+go back to them and the game gives them no name: the open sea where she sends you to catch Flinn
+(Flinnlin too) and the island of the expansion's end (Red Grendis); every species bites somewhere on the Map.
+
+The share is the game's own odds for that water with the lure the species takes, by its files: of
+two waters as likely the nearest to you goes first, and lava counts only once you have the Lava
+Lure, but for the eight that live in nothing else.
 
 ### Combat
 
@@ -934,7 +963,11 @@ island alone. Here they are all on the one map, in the black east of Pharloom, e
 own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
-map» work there as anywhere. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
+map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
+water on the waves, ticked once you've caught it; search finds them with the layer off. Its card says the share of the
+bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
+water it lives in. Scratch's card has what there is to give him and the count, which opens the list,
+and each of his rewards how far it is. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
 marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
 the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at
 Hatchery Rock, which the game's map doesn't draw: Progress says the wish that ends there.
@@ -1287,10 +1320,12 @@ the Silk Hearts).
 
 The site is one page, and each search it answers has an address of its own, in each language:
 the save analyzer, the 100% checklist, the map, Sea of Sorrow, the Hunter's Journal, the Tools and
-Crests calculator (`save-analyzer/`, `es/analizador-partida/`…). Sea of Sorrow's (`sea-of-sorrow/`)
+Crests calculator, the reelbugs (`save-analyzer/`, `es/analizador-partida/`…). Sea of Sorrow's (`sea-of-sorrow/`)
 opens the Map on Pharloom Bay and its islands (`<html data-area="sea">`) and answers how to start it,
 how to reach each island, its maps, its bosses and what it counts; its Spanish page says both «Mar del
-Pesar» and the English name, the one people search for. Each is the
+Pesar» and the English name, the one people search for. The reelbugs' (`reelbugs/`,
+`es/bichos-capturables/`) opens their screen and lists the sixty by region in its text, from the data
+(`tools/pages-reelbugs.js`), with how fishing starts, the lures and Scratch's rewards. Each is the
 whole site opened on its screen, with its own title, description and a short text with
 questions, and `sitemap.xml` lists them. `npm run pages` writes them from `index.html` and
 `tools/pages-text.js`, with `robots.txt` and `CNAME` (the site lives at `pharloomcalculator.com`:
@@ -1362,7 +1397,8 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
 - **Sprites and icons**: Hornet, the masks, the spool, the five Needles, the benches (`npm run art`) and the
   inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's
   portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project;
-  Sea of Sorrow's 28 portraits come from the installed game (`tools/extract-journal-art.py`).
+  Sea of Sorrow's 28 portraits and its sixty reelbugs come from the installed game
+  (`tools/extract-journal-art.py`, `tools/extract-reelbugs.py`).
 - **The map**: the pieces of the game's own map screen and their rules, extracted from the
   installed game's files by `tools/extract-map.py` (`assets/map/pieces.webp`, `pieces-hd.webp`,
   `js/map.js`), shown as the Hollow Knight site shows its map, as a fan project.

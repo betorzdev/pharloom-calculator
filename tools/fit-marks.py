@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, 'js', 'mark-fit.js')
 THRESHOLD = 40            # alpha (0-255) over which a pixel counts as the picture's
 # Every folder a mark, its legend picture or a list's mark takes its picture from (js/app-map.js).
 FOLDERS = ['assets/icons/arts', 'assets/icons/crests', 'assets/icons/extras', 'assets/icons/items',
-           'assets/icons/journal', 'assets/icons/pieces', 'assets/icons/skills', 'assets/icons/tools',
+           'assets/icons/journal', 'assets/icons/pieces', 'assets/icons/reelbugs', 'assets/icons/skills', 'assets/icons/tools',
            'assets/map/pins', 'assets/map/icons', 'assets/map/people', 'assets/crests']
 # The pictures the Map draws turned, and by how much (degrees, clockwise): the Needle, a long thin line
 # laid across the disc (artOf in js/app-map.js).

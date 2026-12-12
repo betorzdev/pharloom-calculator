@@ -1210,6 +1210,7 @@
     lumble: 'people/dice-pilgrim',
     mooshka: 'people/fleamaster',
     plinney: 'people/pinsmith',
+    scratch: 'people/bay-mansion-attendant',
   };
 
   const VARS = [

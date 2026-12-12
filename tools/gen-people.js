@@ -60,7 +60,7 @@ function fail(msg) { throw new Error('gen-people: ' + msg); }
    PEOPLE); the vendors of js/shop.js (Places, Shops); the Couriers, a shop of wishes in Bellhart
    (TRADERS). Each person in one switch only. */
 const ELSEWHERE = {
-  MAPPER: 'shakra', CREST_UPG_SHRINE: 'person', PINSTRESS: 'person', LADYBUG_LARGE: 'person', DICE_PILGRIM: 'person',
+  MAPPER: 'shakra', CREST_UPG_SHRINE: 'person', PINSTRESS: 'person', BAY_MANSION_ATTENDANT: 'person', LADYBUG_LARGE: 'person', DICE_PILGRIM: 'person',
   DICE_PILGRIM_DEFEATED: 'person', FLEAMASTER: 'person', BELLHART_RELICDEALER: 'person', PINSMITH: 'person',
   BB_SHOPKEEP: 'shop', BELLHART_SHOPKEEP: 'shop', PILGRIM_REST_SHOP: 'shop', FORGEDAUGHTER: 'shop', GRINDLE: 'shop',
   CITY_MERCHANT: 'shop', ANT_MERCHANT: 'shop', ARCHITECT: 'shop',

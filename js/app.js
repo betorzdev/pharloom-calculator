@@ -39,17 +39,17 @@
   const hoverable = matchMedia('(hover: hover) and (pointer: fine)');
 
   /* The screens, in two groups: your game as the save says it (Your game, the Inventory,
-     Progress, the Map, the Journal) and the tools (the Crest screen and Combat). And the save
+     Progress, the Map, the Journal, the Reelbugs) and the tools (the Crest screen and Combat). And the save
      slots, which aren't in the bar: the header opens them.
      The screens in OFF are hidden for now: the site is about following your game, and Combat may
      come back. Their script still loads, but out of VIEWS no tab, link, hash or saved preference
      reaches them. tools/pages.js leaves their pages out the same way (its own OFF). */
   const OFF = ['fight'];
-  const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'tools', 'fight', 'saves'].filter((v) => !OFF.includes(v));
+  const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'reelbugs', 'tools', 'fight', 'saves'].filter((v) => !OFF.includes(v));
   const TOOLS = ['tools', 'fight'].filter((v) => !OFF.includes(v));
   // Which phase of the plan (design/00-study.md §9) brings each screen, while it isn't built.
-  const PHASE = { home: 2, game: 2, progress: 2, map: 6, journal: 4, tools: 3, fight: 5, saves: 2 };
-  const VIEW_KEY = { home: 'navHome', game: 'navGame', progress: 'navProgress', map: 'navMap', journal: 'navJournal',
+  const PHASE = { home: 2, game: 2, progress: 2, map: 6, journal: 4, reelbugs: 8, tools: 3, fight: 5, saves: 2 };
+  const VIEW_KEY = { home: 'navHome', game: 'navGame', progress: 'navProgress', map: 'navMap', journal: 'navJournal', reelbugs: 'navReelbugs',
     tools: 'navTools', fight: 'navFight', saves: 'savesTitle' };
 
   /* ── Utilities ───────────────────────────────────────────────────────── */
@@ -348,12 +348,14 @@
       </details>`;
   }
 
-  /* The screen bar: Your game, the Inventory, Progress, the Map, the Journal and the Crest
+  /* The screen bar: Your game, the Inventory, Progress, the Map, the Journal, the Reelbugs and the Crest
      screen, in a row (with Combat hidden, see OFF, the tools are one and no longer a group of
-     their own). On a phone the six don't fit, so the Inventory folds under Your game as the
-     sibling's do: while you're in either a second row switches between them (#nav-sub-game).
+     their own). On a phone they don't fit, so the Inventory folds under Your game, as the
+     sibling's do, and the Reelbugs under the Journal: while you're in either of a pair a second row
+     switches between its two (#nav-sub-game, #nav-sub-hj).
      With Combat back, the tools fold into one tab, Build (#nav-tools, #nav-sub), the same way. With a save,
-     Progress carries your completion and the Journal the entries Nuu counts. It lives in
+     Progress carries your completion, the Journal the entries Nuu counts and the Reelbugs those given
+     to Scratch. It lives in
      index.html and here only its texts and which one is active change: repainted whole, the
      focus would be lost when switching screens. */
   function renderNav() {
@@ -370,6 +372,9 @@
     }
     const home = el.nav.querySelector('#nav-home');
     if (home) home.classList.toggle('is-parent', prefs.view === 'game');
+    const hj = el.nav.querySelector('#nav-hj'), subHj = el.nav.querySelector('#nav-sub-hj');
+    if (hj) hj.classList.toggle('is-parent', prefs.view === 'reelbugs');
+    if (subHj) { subHj.hidden = prefs.view !== 'journal' && prefs.view !== 'reelbugs'; subHj.setAttribute('aria-label', t('navJournal')); }
     const sub = el.nav.querySelector('#nav-sub'), subGame = el.nav.querySelector('#nav-sub-game');
     if (sub) { sub.hidden = !TOOLS.includes(prefs.view); sub.setAttribute('aria-label', t('navBuild')); }
     if (subGame) { subGame.hidden = prefs.view !== 'home' && prefs.view !== 'game'; subGame.setAttribute('aria-label', t('navHome')); }
@@ -378,9 +383,10 @@
   // The figures on the bar: only with a save, empty in free mode.
   function paintNavNums() {
     const g = App.game ? App.game() : null, m = g && App.gameMeta ? App.gameMeta() : null;
-    const pg = el.nav.querySelector('#nav-pg .nav-num'), hj = el.nav.querySelector('#nav-hj .nav-num');
+    const pg = el.nav.querySelector('#nav-pg .nav-num'), hj = el.nav.querySelector('#nav-hj .nav-num'), rb = el.nav.querySelector('#nav-rb .nav-num');
     if (pg) pg.textContent = g ? App.NF[0].format(Math.floor(SS.completion.count(g).total)) + pctSpace() : '';
     if (hj) hj.textContent = g && m ? SS.completion.bookDone(g.journal, m) + '/' + SS.completion.bookNeed(m) : '';
+    if (rb) rb.textContent = g && g.reelRead ? g.reelGiven.length + '/' + SS.reelbugs.BUGS.length : '';
   }
 
   /* ── Ornaments ───────────────────────────────────────────────────────── */

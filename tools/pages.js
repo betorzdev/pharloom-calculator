@@ -34,6 +34,12 @@ const LANGS = ['en', 'es'];
 
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const plain = (s) => s.replace(/<[^>]+>/g, '');
+// `[id|words]` in a text: a link to another of the site's pages.
+const linked = (s, lang) => s.replace(/\[([a-z]+)\|([^\]]+)\]/g, (m, id, words) => {
+  const p = PAGES.find((x) => x.id === id);
+  if (!p) throw new Error(`pages-text.js: no page ${id}`);
+  return `<a href="${rel(p, lang)}" data-page>${words}</a>`;
+});
 /* A page's path from the site's root: '' for the English home, 'es/' for the Spanish one. */
 const rel = (page, lang) => (lang === 'es' ? 'es/' : '') + (page.slug[lang] ? page.slug[lang] + '/' : '');
 const url = (page, lang) => SITE + rel(page, lang);
@@ -89,8 +95,16 @@ ${folded ? '' : `      <a class="about-cta" href="#" data-act="aboutUp">${cta} â
 ${rest.map((p) => `    <p>${p[lang]}</p>`).join('\n')}
   </details>` : `
   <div class="about-text">
-${rest.map((p) => `    <p>${p[lang]}</p>`).join('\n')}
+${rest.map((p) => `    <p>${linked(p[lang], lang)}</p>`).join('\n')}
   </div>`) : '';
+  // The reelbugs' page: the sixty by region, each with its best water and its lure (tools/pages-reelbugs.js).
+  const bugs = page.bugs ? `
+  <section class="about-bugs">
+    <h2>${LABELS.bugs[lang]}</h2>
+    <div class="about-bugs-by">
+${page.bugs.map((r) => `      <section><h3>${r.name[lang]}</h3><ul>${r.bugs.map((b) => `<li><b>${b.name[lang]}</b> <span>${b.area[lang]}, ${b.pct[lang]}${b.lure ? ` Â· ${b.lure[lang]}` : ''}</span></li>`).join('')}</ul></section>`).join('\n')}
+    </div>
+  </section>` : '';
   const faq = page.faq.map((f, i) => `    <details${i ? '' : ' open'}><summary><h3>${f.q[lang]}</h3></summary><p>${f.a[lang]}</p></details>`).join('\n');
   const li = (p) => `      <li><a href="${rel(p, lang) || './'}" data-page>${p.icon ? `<img src="${p.icon}" alt="" loading="lazy">` : ''}<span>${p.link[lang]}</span></a></li>`;
   const face = (p) => `      <li><a href="${rel(p, lang)}" data-page title="${attr(p.link[lang])}"><span class="hj-ring is-done" style="--f:1"><img src="${p.guide.icon}" alt="" loading="lazy"></span><span>${p.link[lang]}</span></a></li>`;
@@ -107,7 +121,7 @@ ${BOSS_PAGES.filter((p) => p !== page).map(face).join('\n')}
   // Indented to sit in index.html's .shell, where the region's markers are.
   return `<!-- about -->
 <section class="about${folded ? ' is-plain is-folded' : ''}" id="about" lang="${lang}" aria-labelledby="about-h">
-${hero}${figs}${two}${text}
+${hero}${figs}${two}${text}${bugs}
   ${CROWN}
   <div class="about-faq">
     <h2>${LABELS.faq[lang]}</h2>

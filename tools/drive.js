@@ -15,7 +15,7 @@
      --slot <file>   a slot as an older version of the site kept it: a JSON object of its keys
                      (pharloom.owned, pharloom.progress…), seeded as is in slot 1 with no save
                      kept behind it, to see how today's code reads it (instead of --save)
-     --view <list>   home, game, progress, map, journal, tools, fight, saves (default home)
+     --view <list>   home, game, progress, map, journal, reelbugs, tools, fight, saves (default home)
      --width <list>  viewport widths in px; under 700 emulates a phone (default 1440,390)
      --lang <list>   en, es (default en,es)
      --out <dir>     where the PNGs go (default a new temp dir, printed; never the repo)
@@ -40,7 +40,7 @@ const F = require('../js/savefile.js');
 const S = require('../js/saves.js');
 
 const ROOT = path.resolve(__dirname, '..');
-const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'tools', 'fight', 'saves'];
+const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'reelbugs', 'tools', 'fight', 'saves'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function usage(msg) {

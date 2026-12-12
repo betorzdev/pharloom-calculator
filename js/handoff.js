@@ -4,8 +4,9 @@
    the site read: what gameOf() makes of the slot, in as few bytes as a single code holds.
      · Every list of things the site knows by its own data goes as one bit per thing, in the order
        of that data: the pieces, wishes, ways and tasks (js/collectibles.js, js/spots.js), the
-       checks (js/requires.js), the rooms visited and mapped (js/map.js), the Tools, Crests,
-       skills, wishes taken and done, bosses, gauntlets, lit stations, openings and maps. What a
+       checks (js/requires.js), the reelbugs (js/reelbugs.js), the rooms visited and mapped
+       (js/map.js), the Tools, Crests, skills, wishes taken and done, bosses, gauntlets, lit
+       stations, openings and maps. What a
        list has that the data doesn't goes by its name in the rest, but for the rooms visited and
        mapped: the site reads those only against the Map's rooms (js/rooms.js mapView, and the
        area's rooms counted in js/app-map.js, which ignores case), so a room the Map doesn't have
@@ -44,6 +45,7 @@
   const SP = SS.spots || require('./spots.js');
   const RQ = SS.requires || require('./requires.js');
   const PE = SS.people || require('./people.js');
+  const RB = SS.reelbugs || require('./reelbugs.js');
 
   const FORMAT = 1;
   const HEAD = 10;                       // format, fingerprint (4), id (5)
@@ -66,6 +68,7 @@
       quests: { u: quests }, taken: { u: quests }, bosses: { u: bosses }, coming: { u: bosses }, gauntlets: { u: ids(GA.GAUNTLETS) },
       lit: { u: F.LIGHTS }, opens: { u: Object.keys(SP.OPENS || {}) }, maps: { u: F.MAP_AREAS },
       visited: { u: rooms, rooms: lower }, mapped: { u: rooms, rooms: lower }, steelSpots: { u: rooms },
+      reelGiven: { u: ids(RB.BUGS) }, reelNet: { u: ids(RB.BUGS) },
       journal: { kills: Object.keys(CO.JOURNAL) }, peopleHere: { here: F.HERE_KEYS },
       peopleVars: { dict: PE.VARS }, mapVars: { dict: MAP.VARS }, purse: { dict: CO.PURSE.map((p) => p[0]) }, items: { dict: F.HELD },
       posting: { dict: F.POSTING }, sentinel: { dict: F.SENTINEL },
