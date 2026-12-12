@@ -37,8 +37,8 @@
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },
     docTitle:       { es: 'Tu partida de Silksong: el 100 %, el mapa y las herramientas · Calculadora de Telalejana', en: 'Silksong save tracker, 100% checklist, map and Tools · Pharloom Calculator' },
-    metaDescription:{ es: 'Importa tu partida de Hollow Knight: Silksong y mira qué te falta para el 100 %, en el mapa del propio juego, y cómo cambia Hornet con cada herramienta y blasón.',
-                      en: 'Import your Hollow Knight: Silksong save and see what\'s missing for 100%, on the game\'s own map, and how each Tool and Crest changes Hornet.' },
+    metaDescription:{ es: 'Importa tu partida de Hollow Knight: Silksong y mira qué te falta para el 100 % (107 % con Sea of Sorrow), en el mapa del propio juego, y cómo cambia Hornet con cada herramienta.',
+                      en: 'Import your Hollow Knight: Silksong save and see what\'s missing for 100% (107% with Sea of Sorrow), on the game\'s own map, and how each Tool and Crest changes Hornet.' },
 
     /* The screen bar: the pages of the game's pause menu, with the game's own names where it has them. */
     navLabel:       { es: 'Pantallas', en: 'Screens' },

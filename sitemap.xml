@@ -73,4 +73,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pharloomcalculator.com/es/herramientas-y-blasones/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pharloomcalculator.com/tools-and-crests/"/>
   </url>
+  <url>
+    <loc>https://pharloomcalculator.com/sea-of-sorrow/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharloomcalculator.com/sea-of-sorrow/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pharloomcalculator.com/es/sea-of-sorrow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharloomcalculator.com/sea-of-sorrow/"/>
+  </url>
+  <url>
+    <loc>https://pharloomcalculator.com/es/sea-of-sorrow/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharloomcalculator.com/sea-of-sorrow/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pharloomcalculator.com/es/sea-of-sorrow/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharloomcalculator.com/sea-of-sorrow/"/>
+  </url>
 </urlset>

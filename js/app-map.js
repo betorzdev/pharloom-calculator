@@ -1620,13 +1620,26 @@
       if (!!el._away !== away) { el._away = away; el.classList.toggle('is-away', away); }
     }
   }
+  /* Sea of Sorrow's page (tools/pages-text.js, <html data-area="sea">) opens the Map on the Bay and its
+     islands, once: its button, or coming out of the whole window, fits the whole map as on any other. */
+  let opensOn = document.documentElement.dataset.area || '';
+  function firstView(r) {
+    const sea = opensOn === 'sea';
+    opensOn = '';
+    const boxes = sea ? Object.entries(M.ROOMS).filter(([scene, b]) => /^Bay_/.test(scene) && b[2] && b[3]).map(([, b]) => b) : [];
+    if (!boxes.length) return null;
+    const x0 = Math.min(...boxes.map((b) => b[0])), y0 = Math.min(...boxes.map((b) => b[1]));
+    const x1 = Math.max(...boxes.map((b) => b[0] + b[2])), y1 = Math.max(...boxes.map((b) => b[1] + b[3]));
+    const k = r.height / r.width, w = Math.max(x1 - x0, (y1 - y0) / k) * 1.06, h = w * k;
+    return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h };
+  }
   function applyView() {
     const { v, m } = nodes();
     if (!v || !m) return;
     const r = m.getBoundingClientRect();
     if (!r.width) return;
     const fit = fitView(r.width, r.height);
-    if (!vb) vb = { ...fit };
+    if (!vb) vb = firstView(r) || { ...fit };
     // The view keeps the box's shape, and between the whole map and eight times closer.
     const w = Math.min(fit.w * 1.1, Math.max(fit.w / 8, vb.w)), h = w * (r.height / r.width);
     vb = { x: vb.x + (vb.w - w) / 2, y: vb.y + (vb.h - h) / 2, w, h };

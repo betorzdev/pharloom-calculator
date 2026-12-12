@@ -2144,6 +2144,12 @@ have it, so a bench on any island reaches the rest; js/savefile.js lit carries t
 says. Not placed: Bay Saltpilo (in no stock), Reelers' Raft and Hatchery Rock (no room on the map;
 told on the Boatbug's and the Dauntilus's cards).
 
+**Found by a search** (12 December 2026, Albert's choice: publish what's done now, the fishing and the
+rest as they're ready). The pages' titles and texts name the expansion and the 107%, and it has its own
+page, `sea-of-sorrow/` (tools/pages-text.js `sos`), the Map opened on the Bay. Its names, fares, maps'
+prices and counts are checked against the data by test/pages.test.js. The fishing page (the 60
+reelbugs and where each is) goes with the fishing.
+
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
 is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
 Act 3:
