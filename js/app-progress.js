@@ -301,12 +301,14 @@
      Journal's entries), and once she has it all the game's line for handing it in (CHAIN ready).
      A delivery is ready from the moment it's taken: she carries it. A stage before it taken (a
      board's Pre) promises it with nothing counted yet. The main objectives are the road's. */
+  const RITE = SS.reelbugs.GIFTS.find((x) => x.quest === 'Bay Linecaster');
   function wishState(w, taken, g) {
     const q = wishQuest(w) || TASK_QUEST[w[2][1]];
     if (!q || !taskStages(q).some((s) => taken.has(s))) return null;
     const e = QU.CHAIN[q] || {}, all = taken.has(q) ? e.asks || [] : [];
     const delivery = all.length === 1 && !!all[0].delivery;
-    const asks = delivery ? [] : all.map((a) => (a.kind === 'item' ? { name: pick(a.name), n: a.n, have: (g.carried || {})[a.save] || 0 }
+    // Reeler's Rite asks what Scratch counts: the species given him, and those in the net to give.
+    const asks = q === 'Bay Linecaster' && taken.has(q) && g.reelRead ? [{ name: t('navReelbugs'), n: RITE.n, have: g.reelGiven.length + g.reelNet.length, act: 'rbList', gift: 'assets/icons/items/memory-locket.webp' }] : delivery ? [] : all.map((a) => (a.kind === 'item' ? { name: pick(a.name), n: a.n, have: (g.carried || {})[a.save] || 0 }
       : a.kind === 'journal' ? { name: pick(item('hunters-journal').name), n: a.n, have: Object.keys(g.journal || {}).length }
         : { name: pick(item(a.kind === 'shards' ? 'shell-shards' : 'rosaries').name), n: a.n, have: a.kind === 'shards' ? g.shards : g.rosaries }));
     const ready = delivery || (asks.length > 0 && asks.every((a) => a.have >= a.n));
@@ -353,7 +355,7 @@
       // One thing asked has its count alone: a single dot says nothing more.
       const meter = a.n === 1 ? '' : a.n <= METER_DOTS ? `<span class="pg-dots">${Array.from({ length: a.n }, (_, k) => `<i class="${k < h ? 'is-on' : ''}"></i>`).join('')}</span>`
         : `<span class="pg-bar">${h ? `<i style="width:${(100 * h / a.n).toFixed(1)}%"></i>` : ''}</span>`;
-      return `<span class="pg-meter"><span${NT}>${esc(a.name)}</span><span class="pg-meter-n"><b>${num(h)}</b>/${num(a.n)}</span>${meter}</span>`; }).join('')}</span>` : '';
+      return `<span class="pg-meter">${a.act ? `<button type="button" class="pg-step" data-act="${a.act}"><span${NT}>${esc(a.name)}</span></button>` : `<span${NT}>${esc(a.name)}</span>`}<span class="pg-meter-n"><b>${num(h)}</b>/${num(a.n)}${a.gift ? `<img class="pg-meter-gift" src="${a.gift}" alt="">` : ''}</span>${meter}</span>`; }).join('')}</span>` : '';
   }
   /* A wish not on its Wishwall yet (wishNext; design/117, 1 A, 2 A, 3 A): its picture dimmed and,
      with a save, its next step alone on one line, a way to it on the Map (the row's pin goes there

@@ -173,6 +173,8 @@
     L('wall', () => t('mapExtra_wall'), null),   // the glyph
     L('bead', () => t('mapExtra_beads'), 'assets/icons/extras/rosary-bead.webp'),
     L('masked', () => t('mapExtra_hidden'), null),   // the glyph
+    // Sea of Sorrow's fishing, each species at its best water (js/app-reelbugs.js reelMarks).
+    L('reelbug', () => t('navReelbugs'), 'assets/icons/tools/linecaster.webp'),
     L('cocoon', () => t('mapLayer_cocoon'), PIN('shade_pin')),
     L('journal', () => t('mapLayer_journal'), ICON('hornet_inv_pane_icons_0003_journal')),
     // The wishes and the main objectives (js/spots.js TASKS): a wish's emblem, a thing it asks for,
@@ -201,7 +203,7 @@
   const GROUPS = [
     ['upgrades', ['mask-shard', 'spool-fragment', 'silk-heart', 'needle', 'tool-pouch', 'crafting-kit', 'abilities']],
     ['crest', ['tools', 'crests', 'eva', 'skills']],   // PANE_TOOLS
-    ['extras', ['memory-locket', 'flea', 'old-heart', 'melody', 'everbloom', 'relics', 'memento', 'bellhome']],
+    ['extras', ['memory-locket', 'flea', 'old-heart', 'melody', 'everbloom', 'relics', 'memento', 'bellhome', 'reelbug']],
     ['items', ['craftmetal', 'pale-oil', 'mossberry', 'silkeater', 'map', 'keyitem', 'coin', 'shard']],
     ['places', ['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'cocoon']],
     ['passage', ['lever', 'gate', 'lock', 'key', 'shortcut', 'silkwall', 'lift']],   // design/03-redesign.md, step 6, Passages
@@ -536,9 +538,8 @@
      no picture says it (cardHtml draws who sells it, the fight that drops it, the gauntlet it's the
      reward of; its Needs the wishes first and what else the shop waits for): the person who gives
      it, the challenge that awards it, the speed run, the way through the chapel. */
-  const howExtra = (h) => (h.kind === 'boss' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
+  const howExtra = (h) => (h.kind === 'boss' || h.kind === 'reelbugs' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
     : h.kind === 'challenge' ? t('howChallenge', { npc: pick(h.who) }) : h.kind === 'speed' ? t('mapSpeedPrize')
-      : h.kind === 'reelbugs' ? t('mapReelPrize', { npc: pick(h.who), n: num(h.n) })
       : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) }) : '');
   // Nothing left to do with a mark: had, or taken away.
   const closed = (m, g) => !!g && (m.got || !!m.lost);
@@ -844,6 +845,8 @@
           draw: (s, ti, k, c) => badge('journal', portrait(e.id), s, ti, k, c) });
       }
     }
+    // The reelbugs, and each one's other waters, which show only in a focus.
+    if (App.reelMarks) App.reelMarks(add, own, dot);
     return fixed(out);
   }
   /* js/map-fixes.js, last of all (and in the admin mode, js/app-map-admin.js, its unsaved
@@ -867,7 +870,7 @@
   let cache = null;
   function all() {
     const own = App.game(), g = own || (App.freeView ? App.freeView() : null);
-    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length]
+    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length]
       : App.freeGame ? App.freeGame() : null, prefs.lang]);
     if (!cache || cache.stamp !== stamp) cache = { stamp, list: things(g, own), g, own };
     return cache;
@@ -1978,6 +1981,7 @@
       else if (o.freed) { const e = BOOK_KEY.get(o.freed); add({ kind: 'event', name: pick(e.name), tpl: 'mapNeedFree', icon: FACE(e.id), to: null }); }
       if (read) for (const n of out.slice(n0)) n.met = !!yes;
     }
+    if (m.bug) App.reelNeeds(m, own).forEach((n) => add({ ...n, to: has(n.to) ? n.to : null }));
     // The wishes still open on the card: the ones each waits for (App.wishWaits; a Wishwall's own steps say them).
     const quests = [...new Set([...(m.quests || []), ...(m.quest ? [m.quest] : [])])].filter((q) => !wishDone(g, q));
     if (App.wishWaits && m.layer !== 'wishwall') {
@@ -2283,6 +2287,7 @@
       // How it's had: who sells it and the price, the fight that drops it, the gauntlet it's the reward of.
       if (more.shop) card.how = wayHtml({ kind: 'shop', vendor: more.shop, price: more.price });
       else if (more.vendor) card.how = wayHtml({ kind: 'shop', vendor: more.vendor, price: more.price });
+      else if (more.how && more.how.kind === 'reelbugs' && App.reelWho) card.how = hi(App.reelWho());
       else if (more.how && more.how.kind === 'boss') card.how = hi(bossItem(more.how.foe));
       else if (more.fight) { const gx = list.find((y) => y.key === 'gaunt:' + more.fight);
         card.how = hi({ icon: gx ? markSrc(gx) : null, name: App.gauntletName(more.fight), to: gx ? gx.key : null }); }
@@ -2324,6 +2329,8 @@
       card.note = wavesNote(m.waves);
       card.states = killsState(e, k);
       card.acts = journalAb(e.id);
+    } else if (m.bug) {
+      App.reelCard(m, card, own, state);
     } else if (kind === 'cocoon') {
       card.note = m.note || '';
     }
@@ -2338,6 +2345,12 @@
     }
     card.subs = card.subs.filter((x) => !said.has(x));
     card.needs = needsHtml(needsOf(key, own).filter((n) => !(n.kind === 'wish' && said.has(n.name)) && notBoat(card)(n)), own);
+    // A water's, before what else bites in it: the lure is what you need there first.
+    if (m.bug) { card.steps = card.needs + card.steps; card.needs = ''; }
+    // Scratch's rewards: how many he has of how many, a way to the list; on his own card, what's in the net for him.
+    if (App.reelPrize) card.acts += App.reelPrize(key, own);
+    const sc = App.reelScratch && App.reelScratch(key, own, state);
+    if (sc) { card.states = sc.states; card.acts += sc.acts; }
     return cardShell(card);
   }
   // What an area's card waits for: js/requires.js AREAS, when the build carries it.
@@ -2526,7 +2539,7 @@
     const seen = new Set();
     for (const m of list) {
       // What the map can show: in a save, only what's missing (whatever its layer or the filters), and what's had with "Show Completed".
-      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
+      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
       // One result per name, layer and area (Shakra's many spots in one area are one).
       const area = areaName(R.areaOf(m.scene) || m.area);
       const id = m.name + '|' + m.layer + '|' + area;

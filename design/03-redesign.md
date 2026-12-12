@@ -2984,6 +2984,39 @@ The islands' open-air rooms are drawn filled, fading at their edges: that is the
 (their full sprites are the open air around the island, with the same material, renderer and tint
 rules as every other room).
 
+## Step 6e · Sea of Sorrow's fishing
+
+12 December 2026. The sixty reelbugs had no place on the site: Progress counted Reeler's Rite with
+nothing on how it goes, and Scratch's later rewards said only their number. The game keeps them in a
+pane of its own with a hint of a region each; which water each bites in, and how often, is only in its files
+(design/00-study.md §9, The fishing).
+
+### The options (drawn in `131-fishing-variants.html`, the real site with Albert's save, one with ten in the net and Free mode)
+
+1. Where the list of sixty lives. A a tab of Progress; B inside the Journal, beside its bugs; **C** a
+   screen of its own, beside the Journal in the bar and under it on a phone.
+2. A mark on the Map. A every water, with the rarest you lack and how many; B every water, one same
+   icon and how many; **C** each species once, at its best water.
+3. What bites, in a water's card. **A** rows with names and their share; B pictures alone.
+4. The layer at first. **A** off; B on.
+5. How the list reads. **A** by region, as the game's own hints; B by lure; C the closest first.
+
+Drawn without a choice: Scratch's rewards on a thread, a species' page in the Journal's sheet, Reeler's
+Rite counted while it's under way, and Scratch's cards with the save's count.
+
+### Decision (12 December 2026)
+
+Albert chose the recommended one of each: **1C, 2C, 3A, 4A and 5A**. Of the list he took out the pins with
+no circle: the area and its share are plain text and the site's round pin (`.pg-onmap`) ends the tile, the
+same for «Take it to Scratch»; only the boxed «1 to give» keeps a bare one. And every water's mark goes on
+its surface where a cast reaches it, checked room by room against the drawing, not on the room's middle.
+
+Built: `js/app-reelbugs.js` (the screen, the species' page and what the Map's cards say), view `reelbugs`,
+tab colour `--tab-reelbugs`. A region with one species left has no pin: it would be the same as the one
+under it. The counts are of what's given, everywhere; the ring's dim arc adds the net. A species likelier
+at Reelers' Raft than on the Map (Flinnlin) says so first on its page, with the way to the Boatbug.
+The front page's band (step 1i) names the sixty too.
+
 ## Step 1h · Sea of Sorrow being added
 
 12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)

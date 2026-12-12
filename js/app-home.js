@@ -216,7 +216,7 @@
     return `<nav class="hm-doors" aria-label="${esc(t('homeDoors'))}">
         <a class="hm-sea" href="${App.seaPage()}" data-act="sea" title="${esc(t('sosWithHint'))}">
           <span class="hm-sea-art" aria-hidden="true"></span>
-          <span class="hm-sea-tx"><span class="hm-sea-name"${NT}>${esc(t('sosName'))}</span><span class="hm-sea-line">${esc(t('sosHas', { n: num(sea), max: pct(CP.MAX) }))}</span></span>
+          <span class="hm-sea-tx"><span class="hm-sea-name"${NT}>${esc(t('sosName'))}</span><span class="hm-sea-line">${esc(t('sosHas', { n: num(sea), r: num(SS.reelbugs.BUGS.length), max: pct(CP.MAX) }))}</span></span>
           <img src="assets/sea-of-sorrow/compass.webp" alt="" width="46" height="46"></a>
         <div class="hm-doors-row">
           ${door('map', 'navMap', t('homeDoorMap'), pic('assets/map/door.webp', 1))}

@@ -2081,8 +2081,7 @@ their Act and the road's points. Read in the scenes, the FSMs and the quest asse
   scene, and the wiki doesn't name it: left out, its point too (the game's 33.5 is 32.5 to be had).
   `gen-collectibles.js` stops if a patch ever offers it.
 - **On no map**, so without a mark: Hatchery Rock, where Sea of Sorrow ends, and the open water
-  where Bugs Adrift's raft is (its mark is the Boatbug's, who takes you). Reeler's Rite's twelve
-  reelbugs have no mark either.
+  where Bugs Adrift's raft is (its mark is the Boatbug's, who takes you).
 - **A person in several places** holds one at a time by the save (tools/gen-people.js HAND): the
   Fisher by his walk's timer, the raiders' captain, Meego, Seth by `SethNpcLocation`…
 
@@ -2153,8 +2152,31 @@ game, the nearest and the steps; moored at `Bay_Armada` the site puts her on the
 **Found by a search** (12 December 2026, Albert's choice: publish what's done now, the fishing and the
 rest as they're ready). The pages' titles and texts name the expansion and the 107%, and it has its own
 page, `sea-of-sorrow/` (tools/pages-text.js `sos`), the Map opened on the Bay. Its names, fares, maps'
-prices and counts are checked against the data by test/pages.test.js. The fishing page (the 60
-reelbugs and where each is) goes with the fishing.
+prices and counts are checked against the data by test/pages.test.js. The fishing has its own,
+`reelbugs/` and `es/bichos-capturables/` (`reelbugs` there; the list of the sixty from the data,
+tools/pages-reelbugs.js), linked from this one.
+
+**The fishing** (12 December 2026, feat/fishing; 1.1.33339; the options and Albert's picks in
+design/03-redesign.md, step 6e). The sixty reelbugs (`Collectable Item Reelbug` assets), what each water
+holds with its weights, and where each water is, from the game's files: `tools/extract-reelbugs.py` →
+`kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 161 waters in
+149 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
+`reelNet`), and they travel in the phone hand-off.
+- **The odds** are of a bite, each weight over its group's with the lure the species takes. The Lava Lure
+  is for the eight that live only in lava, the Lifeblood Lure for five; the other 47 take the Linecaster's own.
+- **Scratch's rewards**: 12 (Reeler's Rite, the third Memory Locket), 22 Lava Lure, 36 Bedchamber Key,
+  60 Reeler's Memento and the achievement. None of it counts for the 107%.
+- **Where a water's mark goes** (`waterAt`): on its surface where a cast reaches it. The extractor gives
+  each water's open stretches (no terrain in them and three units of air above); the generator cuts
+  them to what the Map draws of the room (`tools/map-drawn.py` → `map-drawn.json`, `tools/map-point.js`
+  `drawn`), drops those less than half as wide as the widest, and takes the one nearest the room's middle.
+  One mark per room and group, its widest pool.
+- **By hand**, in gen-reelbugs.js, each with its reason, and one that stops being needed stops the run:
+  `AS` (a room the Map draws under another's name: Clover_01b, Under_13), `OPEN` (Bay_Cave_10's
+  stretch), `AT` (three rooms the Map draws nothing of, at the one point the game puts them;
+  and the Craw Lake's second room, at the first's door), `DRY` (eight waters no cast reaches: lava under the floor, a flood that
+  hasn't come, past the room's end, a shaft climbed once) and `OFF` (Bay_Open_Sea, Bay_Raft,
+  Bay_Treasure_Island: on no map; no species depends on them).
 
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
 is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for

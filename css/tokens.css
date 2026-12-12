@@ -369,6 +369,7 @@
   --tab-progress: color-mix(in oklab, var(--area-bonebottom-line) 55%, var(--area-bonebottom-fill));
   --tab-map: color-mix(in oklab, var(--area-greymoor-line) 55%, var(--area-greymoor-fill));
   --tab-journal: color-mix(in oklab, var(--area-mountain-line) 55%, var(--area-mountain-fill));
+  --tab-reelbugs: color-mix(in oklab, var(--area-aqueducts-line) 55%, var(--area-aqueducts-fill));
   --tab-tools: color-mix(in oklab, var(--area-bellhart-line) 55%, var(--area-bellhart-fill));
   --tab-fight: color-mix(in oklab, var(--area-docks-line) 55%, var(--area-docks-fill));
   --tab-light: 38%;     /* the light from the top, inside */

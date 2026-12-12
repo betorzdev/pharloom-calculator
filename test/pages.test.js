@@ -29,7 +29,7 @@ test('each page points at itself and at its other language, both ways', () => {
 });
 
 test('each page opens on a real screen, and its base reaches the root', () => {
-  const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'tools', 'saves'];   // js/app.js's, without OFF
+  const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'reelbugs', 'tools', 'saves'];   // js/app.js's, without OFF
   for (const { page, lang } of EVERY) {
     const html = read(P.file(page, lang));
     const view = (html.match(/<html [^>]*data-view="([a-z]+)"/) || [])[1] || null;
@@ -134,4 +134,34 @@ test("Sea of Sorrow's page says what the data says", () => {
     assert.ok(start && bosses && counts.includes(String(completion.MAX)), lang);
   }
   for (const lang of P.LANGS) assert.match(read(P.file(page, lang)), /<html lang="(en|es)" data-view="map" data-area="sea">/);
+});
+
+/* The fishing's: its figures and names by hand are the data's, and every species is in the text. */
+test("the reelbugs' page says what the data says, and lists the sixty", () => {
+  for (const f of ['data', 'collectibles', 'completion', 'shop', 'reelbugs']) require(`../js/${f}.js`);
+  const { data, collectibles: C, completion, shop, reelbugs: RB } = globalThis.SS;
+  const PR = require('../tools/pages-reelbugs.js');
+  const page = PAGES.find((p) => p.id === 'reelbugs');
+  assert.deepStrictEqual(RB.GIFTS.map((x) => x.n), [12, 22, 36, 60]);
+  assert.strictEqual(RB.BUGS.length, 60);
+  assert.deepStrictEqual(['lava', 'lifeblood', 'base'].map((k) => PR.takes(k).length), [8, 5, 47]);
+  const manor = shop.BOAT.find((b) => b.name === 'BAY_LOCATION_MANSION');
+  for (const lang of P.LANGS) {
+    const html = read(P.file(page, lang)), has = (text, x) => assert.ok(text.includes(x), `${lang}: ${x}`);
+    assert.match(html, /<html lang="(en|es)" data-view="reelbugs">/);
+    const bugs = html.slice(html.indexOf('class="about-bugs"'), html.indexOf('about-faq'));
+    assert.strictEqual((bugs.match(/<li>/g) || []).length, 60, lang);
+    for (const b of RB.BUGS) {
+      const w = RB.watersOf(b.id)[0];
+      has(bugs, `<li><b>${b.name[lang]}</b> <span>${C.AREAS[w.area][lang]}, ${Math.round(w.chance * 100)}`);
+    }
+    const [unlock, gifts, lures, need, counts] = page.faq.map((f) => f.a[lang]);
+    for (const x of [C.AREAS.BAY_LOCATION_MANSION[lang], String(manor.price), C.WISHES.find((w) => w[2][1] === 'Bay Linecaster')[4][lang], data.TOOLS.find((t) => t.id === 'linecaster').name[lang]]) has(unlock, x);
+    for (const n of [12, 22, 36, 60]) has(gifts, ` ${n}`);
+    has(lures, '22'); has(lures, '36');
+    for (const b of RB.BUGS) assert.strictEqual(need.split(/: |, | y |\. | and /).includes(b.name[lang]), RB.lureOf(b.id) !== 'base', `${lang}: ${b.name[lang]}`);
+    has(page.faq[4].q[lang], String(completion.MAX)); assert.match(counts, /^No\./);
+    // Sea of Sorrow's page says the sixty and leads here.
+    has(read(P.file(PAGES.find((p) => p.id === 'sos'), lang)), `<a href="${P.rel(page, lang)}" data-page>60 `);
+  }
 });
