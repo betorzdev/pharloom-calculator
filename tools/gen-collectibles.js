@@ -234,11 +234,52 @@ for (const k of Object.keys(EN).sort()) if (QUEST_KEY.test(k)) { const n = qnorm
 const WISH_TYPE_KEY = { 'Main Objectives': null, Wayfarer: 'TYPE_WAYFARER_1_TITLE', Gather: 'TYPE_GATHER_1_TITLE', Donate: 'TYPE_DONATE_1_TITLE',
   Hunt: 'TYPE_HUNT_1_TITLE', 'Grand Hunt': 'TYPE_HUNT_2_TITLE', Delivery: 'TYPE_COURIER_TITLE', Learn: 'TYPE_JOURNAL_TITLE',
   Collect: null, Sprint: 'TYPE_SPRINT_TITLE', Witness: 'TYPE_HERALD_TITLE', Steel: 'TYPE_STEELSENTINEL_TITLE' };
+/* Sea of Sorrow's, which the completionist doesn't list: type → [act, check, area, title key], each
+   after its type's. The check is the quest (js/quests.js CHAIN) that ends the wish, its area the
+   one it's done or handed in, as the completionist files the others; their Act is the first they
+   can be done in, the wiki's Wishes page too (actsAgainstWiki below). Read in the game's files on
+   12-Dec-2026.
+     The Forgotten Sea: whoever enters the Bay without taking it can't take it any more (its
+       Wishwall asks for bayIntroSequenceCompleted to be false), and Tipp and Pill hear of the Bay
+       all the same (their talk sets BelltownCouriersOpenedBay, as the wish's end does): done too.
+     Reeler's Rite is the one wish of a type of its own, Catch, put after the rest but Steel's.
+     Not here, and on no list of the site: Rebuilding the Bay (Bay Donation 2, «Reconstrucción de la
+       bahía»). The game has it whole, but no board lists it and no one offers it: both of the Bay's
+       Wishwalls, before the scourers' attack and after, show the same five wishes without it. Nor
+       is it on the wiki's page. The run stops the day the game offers it. */
+const BAY_WISHES = {
+  'Main Objectives': [[2, ['quest', 'Bay Crest Pt3'], 'BAY_LOCATION_FORT', 'MQ_BAY_CREST_NAME']],
+  Wayfarer: [
+    [2, ['quest', 'Bay Final Treasure Final'], 'PHARLOOM_BAY', 'QUEST_BAY_FINAL_TREASURE'],
+    [2, ['quest', 'Obtain Lightning Shield'], 'BAY_LOCATION_TAVERN', 'QUEST_OBTAIN_LIGHTNING_SHIELD_NAME'],
+    [3, ['any', ['quest', 'Courier Bay Access Pt2'], ['flag', 'BelltownCouriersOpenedBay']], 'BELLHART', 'QUEST_COURIER_BAY_ACCESS_TITLE'],
+  ],
+  Gather: [
+    [2, ['quest', 'Bay Gull Eggs'], 'PHARLOOM_BAY', 'QUEST_GULLEGGS_TITLE'],
+    [2, ['quest', 'Retrieve Fishing Hooks'], 'PHARLOOM_BAY', 'QUEST_FISHERGEAR_TITLE'],
+  ],
+  Donate: [[2, ['quest', 'Bay Donation 1'], 'PHARLOOM_BAY', 'QUEST_BAY_DONATE_1_TITLE']],
+  'Grand Hunt': [[2, ['quest', 'Giant Gull Hunt'], 'BAY_LOCATION_PILLARS', 'QUEST_GIANT_GULL_TITLE']],
+  Delivery: [[2, ['quest', 'Courier Delivery Bay'], 'PHARLOOM_BAY', 'QUEST_COURIER_BAY_NAME']],
+  Catch: [[2, ['quest', 'Bay Linecaster'], 'BAY_LOCATION_MANSION', 'QUEST_ROD_TITLE']],
+};
+const QT = require('../js/quests.js') && globalThis.SS.quests;
+if (QT.FROM['Bay Donation 2']) fail('Rebuilding the Bay (Bay Donation 2) is offered now: give it its row in BAY_WISHES');
 const WISH_TYPES = [], WISHES = [], usedWishFix = new Set();
+const typeId = (type) => type.toLowerCase().replace(/[^a-z]+/g, '-');
+const bayWishes = (type) => {
+  for (const [act, c, area, key] of BAY_WISHES[type] || []) {
+    const quest = c[0] === 'quest' ? c[1] : c[1][1];
+    if (!(QT.CHAIN[quest] || {}).expansion) fail(`BAY_WISHES: ${quest} isn't a Sea of Sorrow quest (js/quests.js)`);
+    WISHES.push([typeId(type), act, c, area, N.text(key)]);
+  }
+};
+const catches = () => { WISH_TYPES.push({ id: 'catch', name: N.text('QUEST_TYPE_CATCH_TITLE') }); bayWishes('Catch'); };
 for (const sec of sections('tasks.ts')) {
   const type = sec.name.replace(/^Wishes · /, '');
   if (!(type in WISH_TYPE_KEY)) fail(`a wish type the generator doesn't know: ${type}`);
-  const id = type.toLowerCase().replace(/[^a-z]+/g, '-');
+  if (type === 'Steel') catches();
+  const id = typeId(type);
   WISH_TYPES.push({ id, name: WISH_TYPE_KEY[type] ? N.text(WISH_TYPE_KEY[type]) : undefined });
   for (const it of sec.items) {
     const en = it.name.split(' / ')[0].replace(/\s*\(ACT \d\)$/i, '');
@@ -250,7 +291,9 @@ for (const sec of sections('tasks.ts')) {
     if (fix) usedWishFix.add(JSON.stringify(c));
     WISHES.push([id, actOf(it), fix || c, areaOf(it.completionDetails, false), name, mode]);
   }
+  bayWishes(type);
 }
+for (const type of Object.keys(BAY_WISHES)) if (!WISH_TYPES.some((t) => t.id === typeId(type))) fail(`BAY_WISHES: no type ${type}`);
 for (const k of Object.keys(C.WISH_FIX)) if (!usedWishFix.has(k)) fail(`WISH_FIX ${k}: no wish has that check now (tools/completionist.js)`);
 const unnamed = WISHES.filter((w) => !w[4].key).map((w) => w[4].en);
 
@@ -347,6 +390,7 @@ for (const z of ['ABYSS', 'BELLHART', 'BONEBOTTOM', 'COGWORK_CORE', 'CORAL_TOWER
    areaOf names their rooms so. */
 const ISLES = Object.values(require('../js/map.js').ZONES).map((z) => z.name).filter(Boolean);
 for (const z of ['PHARLOOM_BAY', ...ISLES]) if (!AREAS[z]) AREAS[z] = zoneText(z) || fail(`no name for the area ${z}`);
+for (const [, , area] of Object.values(BAY_WISHES).flat()) if (!AREAS[area]) fail(`BAY_WISHES: no area ${area}`);
 
 /* ── The purse: what breaks into rosaries or shell shards ──
    [site item id, the Collectable's name in playerData.Collectables, the wiki page]. The save names

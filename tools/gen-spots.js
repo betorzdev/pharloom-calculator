@@ -1619,12 +1619,14 @@ const GIVER = { Belltown_Room_pinsmith: 'PINSMITH', Bone_East_Umbrella: 'SEAMSTR
   Belltown_Room_doctor: 'DOCTOR', Crawl_08: 'BLUE_SCIENTIST', aqueduct_05_festival: 'FLEAMASTER', Song_09b: 'GOURMAND_SERVANT',
   Room_Huntress: 'HUNTRESS', Mosstown_02c: 'MOSSCREEP', Aqueduct_05: null, Room_Pinstress: 'PINSTRESS', Dust_Shack: 'DUST_TRADERS_1',
   Bone_10: 'FLEAMASTER', Room_Witch: 'SHELLWOOD_WITCH', Song_Enclave: 'CHURCHKEEPER', Sprintmaster_Cave: 'SPEEDMASTER',
-  Coral_37: 'STEEL_SENTINEL', Bone_Steel_Servant: 'STEEL_SERVANT' };
+  Coral_37: 'STEEL_SENTINEL', Bone_Steel_Servant: 'STEEL_SERVANT',
+  // Sea of Sorrow's: Meego atop the Scourer's Fort, Saltservant Scratch, Peep outside the Salty Shell and Gurly inside.
+  Bay_Fort_12: 'BAY_SMEEBUG', Bay_Mansion_Interior: 'BAY_MANSION_ATTENDANT', Bay_Island_Tavern: 'BAY_TAVERN_LOOKOUT',
+  Bay_Island_Tavern_Interior: 'BAY_TAVERN_BARTENDER' };
 // A wish someone else than the room's GIVER offers there, a mark of their own: Nuu's (the Journal) in
 // Creige's Halfway House.
 const GIVER_QUEST = { Journal: 'HUNTER_FAN' };
-// Sea of Sorrow's wishes (js/quests.js CHAIN expansion) wait for the site's Bay (design/00-study.md §9).
-for (const [q, f] of Object.entries(Q.FROM)) if (!(Q.CHAIN[q] || {}).expansion) for (const n of f.npc || []) if (!(n in GIVER)) fail(`nobody stands for the wishes offered in ${n}: GIVER needs reading again`);
+for (const f of Object.values(Q.FROM)) for (const n of f.npc || []) if (!(n in GIVER)) fail(`nobody stands for the wishes offered in ${n}: GIVER needs reading again`);
 // The first of a person's spots in a room, where the game places it (null in an interior); they have to stand there.
 const personAt = (key, scene) => {
   const spots = ((PP.people[key] || fail(`${key} isn't in people.json`)).spots).filter(([sc]) => lower(sc) === lower(scene));
@@ -1764,7 +1766,7 @@ for (const [scene] of PLACES['tools:flea-brew'].at) put2('tools:flea-brew:' + lo
    any (Albert's choice, 15-Oct-2026: each person once in a room): a person of PEOPLE, a vendor of
    VENDORS, or one of the traders js/people.js adds to the shops (tools/gen-people.js TRADERS, the
    first of their spots). The Map lists the wishes on that mark instead of drawing another. */
-const TRADER = { COURIERS_SHOP: 'couriers', MOSSCREEP: 'druid', HH_BARTENDER: 'creige' };
+const TRADER = { COURIERS_SHOP: 'couriers', MOSSCREEP: 'druid', HH_BARTENDER: 'creige', BAY_TAVERN_BARTENDER: 'gurly' };
 const sameRoom = (a, b) => !!(a && b) && lower((R.roomOf(a) || {}).scene || a) === lower((R.roomOf(b) || {}).scene || b);
 /* Whose name a giver's mark carries, when it isn't their people.json key's: Songclave's «Enclave
    Caretaker» object is filed under CHURCHKEEPER (the Chapel Maid's title), but the wish it offers
@@ -1884,6 +1886,8 @@ const TASKS = [], HUNTS = {}, ASKS = {};
   for (const s of Object.keys(M.ROOMS)) PROPER.set(s.toLowerCase(), s);
   const proper = (s) => PROPER.get(s.toLowerCase()) || null;
   const isWish = (q) => CO.WISHES.some((w) => w[2][0] === 'quest' && w[2][1] === q);
+  // A wish's earlier stage that asks for a thing (Sea of Sorrow's Lodestone): the wish is its last stage.
+  const isStage = (q) => { for (let n = q; n; n = Object.keys(Q.CHAIN).find((x) => Q.CHAIN[x].prev === n)) if (isWish(n)) return true; return false; };
   const art = (n) => { if (!fs.existsSync(path.join(__dirname, '..', 'assets', 'map', n + '.webp'))) fail(`assets/map/${n}.webp is missing`); return n; };
   const steel = (q) => (WI.quests[q] || {}).type === 'Steel Sentinel' ? 'steel' : null;
   const task = (kind, quest, check, scene, x, y, icon, name, pick, alt) => {
@@ -1906,8 +1910,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
   // What a wish asks for.
   const wants = (save) => WISH_OF[save] ? [WISH_OF[save]] : Object.keys(WI.quests).filter((q) => !WI.quests[q].main && WI.quests[q].targets.includes(save));
   for (const [save, at] of Object.entries(WI.items)) {
-    if (wants(save).length && wants(save).every((w) => (Q.CHAIN[w] || {}).expansion)) continue;   // Sea of Sorrow's: with the site's Bay
-    const q = wants(save).find(isWish) || fail(`no wish asks for ${save}`);
+    const q = wants(save).find(isWish) || wants(save).find(isStage) || fail(`no wish asks for ${save}`);
     const name = N.text(WI.names[save] || fail(`no name for ${save}`)), icon = art('icons/' + WI.icons[save]);
     const seen = new Set();
     /* One enemy in two places (tools/extract-wishes.py's { dead, needs }: the Flintbeetle whose
@@ -2083,6 +2086,30 @@ const TASKS = [], HUNTS = {}, ASKS = {};
     const [scene, , x, y] = at.find((e) => e[0] === scenes[0]);
     task('wspot', q, ['quest', q], scene, x, y, art('icons/' + WI.quests[q].emblem));
   }
+  /* Sea of Sorrow's, which the game's map draws no pin for (none of wishes.json pins is the Bay's),
+     where its scenes do each step (read on 12-Dec-2026):
+       Strength of the Sea  the riddle in the scourers' camp on the landward isle (Bay_Island_Test's
+         «Inspect Region Pirate Riddle Variant», which begins Pt2); the four chimes it speaks of (its
+         «Chime Sequence», a HitSequence of 2, 3, 1 and 1 hits whose bool is saved once it's right),
+         each named by the riddle's own line, the last beside the telescope they raise, which begins
+         Pt3; and the shrine in Bay_Fort_08 whose Crest ends it («Crest Get Shrine», Finish Quest)
+       The Forgotten Sea    the wall out of Fleatopia (Aqueduct_05 right1, to Bay_05), what the wish
+         is after; done once the Bay is entered (bayIntroSequenceCompleted, its first scene's end)
+       Bugs Adrift          the raft is out on the open sea, on no map: the Boatbug who takes Hornet
+         there, as the wish says. Not here: the last stage of Sea of Sorrow, Hatchery Rock, on no map
+         either and reached from any of the Seaswimmer's docks. */
+  const line = (i) => { const t = Q.CHAIN['Bay Crest Pt2'].desc, at = (x) => x.split('\n')[i + 2] || fail('MQ_BAY_CREST_PT2_DESC is no longer the riddle of four chimes'); return { es: at(t.es), en: at(t.en) }; };
+  const CHIMES = ['bool', 'Bay_Island_Test', 'Chime Sequence'];
+  const from = (...qs) => ['any', ...qs.map((q) => ['quest', Q.CHAIN[q] ? q : fail(`no quest ${q}`)])];
+  const crest = art('pins/quest_map_icon_round_style');
+  task('goal', 'Bay Crest', from('Bay Crest', 'Bay Crest Pt2', 'Bay Crest Pt3'), 'Bay_Island_Test', 566.3, 19.21, crest);
+  [[308.84, 64.54], [535.74, 56.96], [402.17, 36.98]].forEach(([x, y], i) => task('goal', 'Bay Crest Pt2', ['any', CHIMES, ...from('Bay Crest Pt2', 'Bay Crest Pt3').slice(1)], 'Bay_Island_Test', x, y, crest, line(i)));
+  task('goal', 'Bay Crest Pt2', from('Bay Crest Pt2', 'Bay Crest Pt3'), 'Bay_Island_Test', 737.89, 17.55, crest, line(3));
+  task('goal', 'Bay Crest Pt3', from('Bay Crest Pt3'), 'Bay_Fort_08', 57.05, 38.15, crest);
+  const ways = ['any', ['flag', 'bayIntroSequenceCompleted'], ['quest', 'Courier Bay Access Pt2'], ['flag', 'BelltownCouriersOpenedBay']];
+  task('wspot', 'Courier Bay Access', ways, 'Aqueduct_05', 331.5, 17, art('icons/' + WI.quests['Courier Bay Access'].emblem));
+  task('wspot', 'Obtain Lightning Shield', ['any', ['flag', 'pickedUpLightningBulb'], ['quest', 'Obtain Lightning Shield']], 'Bay_01',
+    personAt('BAY_BOATBUG', 'Bay_01') || fail('the Boatbug no longer waits in Bay_01'), null, art('icons/' + WI.quests['Obtain Lightning Shield'].emblem));
   // More than the Waterwheel's: a station's pin no longer falls in its station's room.
   if (unstationed > 1) fail(`${unstationed} Bellbeast pins in no Bellway station's room`);
   const n = (k) => TASKS.filter((x) => x[0] === k).length;
@@ -2099,7 +2126,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
     const ask = ((Q.CHAIN[q] || {}).asks || []).find((a) => a.kind === 'item') || fail(`the hunt ${q} asks for no item in js/quests.js`);
     const at = [];
     for (const [key, scenes] of Object.entries(es)) {
-      // An enemy of Sea of Sorrow's only (in the Bay's rooms alone) waits for the site's Journal of it.
+      // An enemy of Sea of Sorrow's only (in the Bay's rooms alone) the site's Journal doesn't have yet.
       if (!J.BOOK.some((e) => e.key === key) && Object.keys(scenes).every((sc) => /^bay_/i.test(sc))) continue;
       if (!J.BOOK.some((e) => e.key === key)) fail(`the hunt ${q}: no Journal entry ${key}`);
       const rooms = new Map((SS.journalRooms[key] || []).map(([s]) => [lower(s), s]));
@@ -2381,7 +2408,10 @@ const STEPS = [], GOAL_ACT = {};
   const goals = TASKS.map((x, i) => i).filter((i) => TASKS[i][0] === 'goal' && XY['task:' + i]);
   const depth = (q) => { let n = 0; for (let c = Q.CHAIN[q]; c && c.prev; c = Q.CHAIN[c.prev]) n++; return n; };
   const past = (q, root) => { for (let k = (Q.CHAIN[q] || {}).prev; k; k = (Q.CHAIN[k] || {}).prev) if (k === root) return true; return q === root && root === 'Black Thread Pt0'; };
-  const wish = (q) => (CO.WISHES.find((w) => JSON.stringify(w[2]) === JSON.stringify(['quest', q])) || [])[1] || 1;
+  const own = (q) => (CO.WISHES.find((w) => JSON.stringify(w[2]) === JSON.stringify(['quest', q])) || [])[1];
+  // A stage with no row of its own takes its objective's, the next stage of the same name (Strength of the Sea's three).
+  const next = (q) => Object.keys(Q.CHAIN).find((n) => Q.CHAIN[n].prev === q && Q.CHAIN[n].name.key === Q.CHAIN[q].name.key);
+  const wish = (q) => { for (let n = q; n; n = next(n)) if (own(n)) return own(n); return 1; };
   for (const j of goals) GOAL_ACT[j] = Math.max(past(TASKS[j][1], 'Black Thread Pt0') ? 3 : past(TASKS[j][1], 'Citadel Seeker') ? 2 : 1, wish(TASKS[j][1]));
   const used = new Set();
   for (const i of goals) {
@@ -2474,6 +2504,7 @@ const ACT2_DOORS = [
   ['Coral_35', 'Coral_35b', 'wiki Sands of Karak: the Clawline\'s rings are «the only entry point», the shortcuts open from within'],
   ['Greymoor_06', 'Wisp_04', 'wiki Wisp Thicket: «The Faydown Cloak is required to enter this area»'],
   ['Shadow_01', 'Aqueduct_04', 'wiki Putrified Ducts: the Bilewater way is opened from within, «the rest ... through the Memorium entrance»'],
+  ['Shadow_23', 'Bay_04', 'the one-way wall breaks from the Bay\'s side alone (its bool, bay04_brokeReturnWall, is the one Bay_04 sets: read in both scenes, 12-Dec-2026)'],
   ['Room_Caravan_Spa', 'aqueduct_05_caravan', 'the Flea Caravan settles in Fleatopia only once Hornet has seen it (js/acts.js)'],
 ];
 const ROOM_ACT = {}, AREA_ACT = {};
@@ -2495,6 +2526,8 @@ const ROOM_ACT = {}, AREA_ACT = {};
   for (const g of SS.gauntlets.GAUNTLETS) if (g.act === 1) ones.push(g.scene);
   for (const x of EXTRAS) if (x[1] === 1) ones.push(x[3]);
   TASKS.forEach((x, i) => {
+    // A thing a wish of Act 1 asks for may lie in the Bay too (Alchemist's Assistant's Plasmium, under Gamorga): no proof the room is open then.
+    if (/^bay_/i.test(x[3]) && !(Q.CHAIN[x[1]] || {}).expansion) return;
     const w = CO.WISHES.find((v) => JSON.stringify(v[2]).includes(JSON.stringify(x[1])));
     if ((x[0] === 'goal' ? GOAL_ACT[i] : w && w[1]) === 1) ones.push(x[3]);
   });
@@ -2508,10 +2541,7 @@ const ROOM_ACT = {}, AREA_ACT = {};
   const one = new Set(seeds), todo = [...seeds];
   while (todo.length) {
     const n = todo.pop();
-    // Not through Sea of Sorrow's rooms (bay_*): the Bay joins Bilewater (Shadow_23) to the Aqueduct
-    // (Aqueduct_05), round the Grand Gate, and what opens its ways is read with the site's Bay
-    // (design/00-study.md §9); until then the Acts stay the base game's.
-    for (const m of adj.get(n) || []) if (!one.has(m) && !shut.has(n + '|' + m) && !act3Only(m) && !/^bay_/.test(m)) { one.add(m); todo.push(m); }
+    for (const m of adj.get(n) || []) if (!one.has(m) && !shut.has(n + '|' + m) && !act3Only(m)) { one.add(m); todo.push(m); }
   }
   for (const [a, b, why] of ACT2_DOORS) if (one.has(low(a)) && one.has(low(b))) fail(`ACT2_DOORS: ${a} ↔ ${b} (${why}) is open in Act 1 on both sides: read it again`);
   for (const s of [...adj.keys()].sort()) { const v = act3Only(s) ? 3 : one.has(s) ? 1 : 2; if (v > 1) ROOM_ACT[s] = v; }

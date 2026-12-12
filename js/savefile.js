@@ -359,7 +359,12 @@
                           (defeatedCogworkDancers), clawline (hasHarpoonDash), enclave (visitedEnclave),
                           shakra (ShakraFinalQuestAppear), groal (DefeatedSwampShaman), sherma
                           (metShermaEnclave), ward (visitedWard), balm (shermaQuestActive), clave2
-                          (enclaveDonation2_Available) }; {} in a slot kept before the site read them
+                          (enclaveDonation2_Available), and Sea of Sorrow's, bay saying the slot has
+                          them: couriersMet (BelltownCouriersMet), abyss (visitedAbyss), entered
+                          (bayIntroSequenceCompleted), couriers (BelltownCouriersOpenedBay), sub
+                          (UnlockedBaySubmersible), attack (defeatedBayTownAssault), meego
+                          (smeebugSentQuest), gamorga (DiscoveredLocation_Blue) }; {} in a slot kept
+                          before the site read them
      and what the Map's cards read for what a mark still asks (js/requires.js):
        needs              the indices of js/requires.js CHECKS that hold in this save: a requirement
                           whose check is among them is met, and the card leaves it out; needsRead
@@ -479,7 +484,10 @@
         house: Math.max(0, int(pd.BelltownHouseState)), halfway: pd.citadelHalfwayComplete === true, dancers: pd.defeatedCogworkDancers === true,
         clawline: pd.hasHarpoonDash === true, enclave: pd.visitedEnclave === true, shakra: pd.ShakraFinalQuestAppear === true,
         groal: pd.DefeatedSwampShaman === true, sherma: pd.metShermaEnclave === true, ward: pd.visitedWard === true, balm: pd.shermaQuestActive === true,
-        clave2: pd.enclaveDonation2_Available === true },
+        clave2: pd.enclaveDonation2_Available === true,
+        bay: true, couriersMet: pd.BelltownCouriersMet === true, abyss: pd.visitedAbyss === true, entered: pd.bayIntroSequenceCompleted === true,
+        couriers: pd.BelltownCouriersOpenedBay === true, sub: pd.UnlockedBaySubmersible === true, attack: pd.defeatedBayTownAssault === true,
+        meego: pd.smeebugSentQuest === true, gamorga: pd.DiscoveredLocation_Blue === true },
       // For the Map: the rooms entered and the rooms the game has mapped (scenesMapped: what its
       // map draws, behind what's entered until Hornet sits at a bench or with the Quill), the
       // Quill (hasQuill: without it the game draws nothing it has mapped), mapAllRooms, the areas
@@ -764,7 +772,8 @@
     return out;
   }
   // The posting fields that are bools (house is a number).
-  const POSTING = ['relic', 'pavo', 'greeter', 'halfway', 'dancers', 'clawline', 'enclave', 'shakra', 'groal', 'sherma', 'ward', 'balm', 'clave2'];
+  const POSTING = ['relic', 'pavo', 'greeter', 'halfway', 'dancers', 'clawline', 'enclave', 'shakra', 'groal', 'sherma', 'ward', 'balm', 'clave2',
+    'bay', 'couriersMet', 'abyss', 'entered', 'couriers', 'sub', 'attack', 'meego', 'gamorga'];
   const metaOf = (snap) => ({ version: '', time: 0, completion: 0, rosaries: 0, shards: 0, steel: false, dead: false, saved: null,
     ...parse((snap || {})['pharloom.meta']) });
 

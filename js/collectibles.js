@@ -783,6 +783,7 @@
     { id: 'collect' },
     { id: 'sprint', name: { es: 'Sprint', en: 'Sprint', key: 'TYPE_SPRINT_TITLE' } },
     { id: 'witness', name: { es: 'Testigo', en: 'Witness', key: 'TYPE_HERALD_TITLE' } },
+    { id: 'catch', name: { es: 'Captura', en: 'Catch', key: 'QUEST_TYPE_CATCH_TITLE' } },
     { id: 'steel', name: { es: 'Acero', en: 'Steel', key: 'TYPE_STEELSENTINEL_TITLE' } },
   ];
 
@@ -986,6 +987,13 @@
       undefined,
     ],
     [
+      'main-objectives',
+      2,
+      ['quest', 'Bay Crest Pt3'],
+      'BAY_LOCATION_FORT',
+      { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
+    ],
+    [
       'wayfarer',
       1,
       ['quest', 'Save the Fleas'],
@@ -1130,6 +1138,27 @@
       undefined,
     ],
     [
+      'wayfarer',
+      2,
+      ['quest', 'Bay Final Treasure Final'],
+      'PHARLOOM_BAY',
+      { es: 'Mar del Pesar', en: 'Sea of Sorrow', key: 'QUEST_BAY_FINAL_TREASURE' },
+    ],
+    [
+      'wayfarer',
+      2,
+      ['quest', 'Obtain Lightning Shield'],
+      'BAY_LOCATION_TAVERN',
+      { es: 'Bichos a la deriva', en: 'Bugs Adrift', key: 'QUEST_OBTAIN_LIGHTNING_SHIELD_NAME' },
+    ],
+    [
+      'wayfarer',
+      3,
+      ['any', ['quest', 'Courier Bay Access Pt2'], ['flag', 'BelltownCouriersOpenedBay']],
+      'BELLHART',
+      { es: 'El mar olvidado', en: 'The Forgotten Sea', key: 'QUEST_COURIER_BAY_ACCESS_TITLE' },
+    ],
+    [
       'gather',
       1,
       ['quest', 'Mossberry Collection 1'],
@@ -1176,6 +1205,20 @@
       'CRAWL',
       { es: 'Alquimia avanzada', en: 'Advanced Alchemy', key: 'QUEST_EXTRACTOR_B2_NAME' },
       undefined,
+    ],
+    [
+      'gather',
+      2,
+      ['quest', 'Bay Gull Eggs'],
+      'PHARLOOM_BAY',
+      { es: 'Recogida de huevos', en: 'Egg Gathering', key: 'QUEST_GULLEGGS_TITLE' },
+    ],
+    [
+      'gather',
+      2,
+      ['quest', 'Retrieve Fishing Hooks'],
+      'PHARLOOM_BAY',
+      { es: 'Recolección de cebos', en: 'Retrieve Squib Jigs', key: 'QUEST_FISHERGEAR_TITLE' },
     ],
     [
       'donate',
@@ -1244,6 +1287,17 @@
         key: 'QUEST_SONGCLAVE_DONATE_2_TITLE',
       },
       undefined,
+    ],
+    [
+      'donate',
+      2,
+      ['quest', 'Bay Donation 1'],
+      'PHARLOOM_BAY',
+      {
+        es: 'Piedad para los saqueados',
+        en: 'Mercy for the Scoured',
+        key: 'QUEST_BAY_DONATE_1_TITLE',
+      },
     ],
     [
       'hunt',
@@ -1350,6 +1404,13 @@
       undefined,
     ],
     [
+      'grand-hunt',
+      2,
+      ['quest', 'Giant Gull Hunt'],
+      'BAY_LOCATION_PILLARS',
+      { es: 'Abersham el Insaciable', en: 'Abersham the Insatiable', key: 'QUEST_GIANT_GULL_TITLE' },
+    ],
+    [
       'delivery',
       2,
       ['quest', 'Courier Delivery Bonebottom'],
@@ -1426,6 +1487,17 @@
       undefined,
     ],
     [
+      'delivery',
+      2,
+      ['quest', 'Courier Delivery Bay'],
+      'PHARLOOM_BAY',
+      {
+        es: 'Suministros para la bahía de Telalejana',
+        en: 'Pharloom Bay Supplies',
+        key: 'QUEST_COURIER_BAY_NAME',
+      },
+    ],
+    [
       'learn',
       1,
       ['quest', 'Journal'],
@@ -1460,6 +1532,13 @@
       'AQUEDUCTS',
       { es: 'Cambio de era', en: 'Passing of the Age', key: 'QUEST_MRMUSHROOM_TITLE' },
       undefined,
+    ],
+    [
+      'catch',
+      2,
+      ['quest', 'Bay Linecaster'],
+      'BAY_LOCATION_MANSION',
+      { es: 'Rito de faenante', en: 'Reeler\'s Rite', key: 'QUEST_ROD_TITLE' },
     ],
     [
       'steel',

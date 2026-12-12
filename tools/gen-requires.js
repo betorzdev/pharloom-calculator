@@ -142,12 +142,12 @@ const EVENTS = {
   'lace-citadel': ['foe:lace', null, ['flag', 'laceMeetCitadel']],
   'caretaker-met': ['pe:caretaker', 'npc:caretaker:song_enclave', ['flag', 'metCaretaker']],
   // Mister Mushroom at each spot before (Passing of the Age, MushroomQuestFound1..6; js/spots.js TASKS).
-  'mushroom-1': ['pe:mr-mushroom', 'task:91', ['flag', 'MushroomQuestFound1']],
-  'mushroom-2': ['pe:mr-mushroom', 'task:92', ['flag', 'MushroomQuestFound2']],
-  'mushroom-3': ['pe:mr-mushroom', 'task:93', ['flag', 'MushroomQuestFound3']],
-  'mushroom-4': ['pe:mr-mushroom', 'task:94', ['flag', 'MushroomQuestFound4']],
-  'mushroom-5': ['pe:mr-mushroom', 'task:95', ['flag', 'MushroomQuestFound5']],
-  'mushroom-6': ['pe:mr-mushroom', 'task:96', ['flag', 'MushroomQuestFound6']],
+  'mushroom-1': ['pe:mr-mushroom', 'task:103', ['flag', 'MushroomQuestFound1']],
+  'mushroom-2': ['pe:mr-mushroom', 'task:104', ['flag', 'MushroomQuestFound2']],
+  'mushroom-3': ['pe:mr-mushroom', 'task:105', ['flag', 'MushroomQuestFound3']],
+  'mushroom-4': ['pe:mr-mushroom', 'task:106', ['flag', 'MushroomQuestFound4']],
+  'mushroom-5': ['pe:mr-mushroom', 'task:107', ['flag', 'MushroomQuestFound5']],
+  'mushroom-6': ['pe:mr-mushroom', 'task:108', ['flag', 'MushroomQuestFound6']],
   // Moorwing seen, so Garmond talks of it (garmondMoorwingConvoReady; Garmond_and_Zaza.wiki).
   'moorwing-seen': ['foe:moorwing', 'boss:moorwing', ['flag', 'garmondMoorwingConvoReady']],
   'skarr-dead': ['npc:mottled-skarr', 'shop:mottled-skarr:0', ['flag', 'antMerchantKilled']],
@@ -166,13 +166,13 @@ const EVENTS = {
   'visited-ward': ['area:WARD', 'extra:1075', ['flag', 'visitedWard']],
   'chapel-maid-met': ['pe:churchkeeper', 'npc:churchkeeper:tut_03', ['flag', 'churchKeeperIntro']],
   // Ballow gone to the diving bell (The Dark Below) and to the sauna (js/people.js here; Ballow.wiki).
-  'ballow-bell': ['pe:ballow', 'task:78', ['flag', 'BallowMovedToDivingBell']],
+  'ballow-bell': ['pe:ballow', 'task:90', ['flag', 'BallowMovedToDivingBell']],
   'ballow-sauna': ['pe:ballow', 'npc:ballow:dock_10', ['flag', 'BallowInSauna']],
   // The Second Sentinel woken with the three Cogheart Pieces, and its wish posted (js/app-progress.js knightPosts).
   'sentinel-woken': ['pe:song-knight', 'npc:song-knight:cog_10', ['flag', 'wokeSongChevalier']],
   'sentinel-ready': ['pe:song-knight', null, ['flag', 'songChevalierQuestReady']],
   // The Threefold Melody played at the Cogwork Core's statues: the lift to the Cradle (The_Cradle.wiki).
-  'melody-lift': ['wish:Citadel Ascent Melodies', 'task:64', ['flag', 'UnlockedMelodyLift']],
+  'melody-lift': ['wish:Citadel Ascent Melodies', 'task:76', ['flag', 'UnlockedMelodyLift']],
   // The Vaultborn freed, so the Whispering Vaults' second gauntlet is on (js/spots.js OPENS freed).
   'vaultborn-freed': ['text:NAME_SCHOLAR', null, ['flag', 'scholarAcolytesReleased']],
   // Eva's Vesticrest and its second slot (js/spots.js EXTRAS eva).
@@ -216,6 +216,14 @@ const EVENTS = {
   // The Drowned Depths and Hatchery Rock (the Dauntilus), from Meego: his wish taken; the Lodestone given.
   'drowned-depths': ['wish:Bay Final Treasure', ['giver:bay_fort_12', 'npc:bay-smeebug:bay_fort_12'], ['flag', 'DiscoveredLocation_DeepCave'], 'wish'],
   'hatchery-rock': ['text:INV_NAME_BAY_WAYSTONE', ['giver:bay_fort_12', 'npc:bay-smeebug:bay_fort_12'], ['flag', 'DiscoveredLocation_Armada'], 'item'],
+  // Abersham driven off The Salty Shell, the first half of his wish; beaten at the Pillars says it too.
+  'abersham-tavern': ['wish:Giant Gull Hunt Pre', 'board:bay_01', ['any', ['flag', 'bayHugeGullChasedFromTavern'], ['quest', 'Giant Gull Hunt']], 'wish'],
+  /* What its wishes ask (read in the Bay's scenes): the Abyss entered; the Bay known to the Couriers
+     (The Forgotten Sea done, or told of it having got there first); the scourers' attack on the Bay's
+     town won. Peep won't ask before Gamorga is seen (Bay_Island_Tavern's «Tavern Lookout NPC»): spy-blue. */
+  'visited-abyss': ['area:ABYSS', null, ['flag', 'visitedAbyss']],
+  'couriers-bay': ['area:PHARLOOM_BAY', 'shop:couriers:0', ['flag', 'BelltownCouriersOpenedBay']],
+  'bay-attack': ['pe:bay-pirate-boss', null, ['flag', 'defeatedBayTownAssault']],
 };
 
 /* WHEN: a wish's playerData test (js/quests.js CHAIN when) → refs, for the fields no rule below
@@ -263,6 +271,13 @@ const WHEN = {
   ArchitectMentionedWebShot: ['extra:1080'],
   // The four Soul Snare tests (js/quests.js GROUPS): the Bellhome's key from Pavo.
   BelltownGreeterHouseFullDlg: ['key:bellhome'],
+  // Sea of Sorrow's. Meego's note is posted once the attack's won and a rest away from the Bay (GameManager.TimePasses).
+  BelltownCouriersMet: ['wish:Save Courier Tall'],
+  visitedAbyss: ['ev:visited-abyss'],
+  BelltownCouriersOpenedBay: ['ev:couriers-bay'],
+  UnlockedBaySubmersible: ['ev:seaswimmer'],
+  defeatedBayTownAssault: ['ev:bay-attack'],
+  smeebugSentQuest: ['ev:bay-attack'],
 };
 
 /* HAND_WISH: what a wish's wiki infobox asks besides the game's test, where the game's data has
@@ -288,6 +303,8 @@ const HAND_WISH = {
   'Mr Mushroom': ['act:3', 'art:silk-soar'],
   // The_Lost_Merchant.wiki: Strengthening Songclave among the five, the Faydown Cloak.
   'Save City Merchant Bridge': ['wish:Songclave Donation 2', 'art:faydown-cloak'],
+  // Peep's own script (Bay_Island_Tavern): nothing asked until Gamorga's been seen.
+  'Obtain Lightning Shield': ['ev:spy-blue'],
 };
 // Delivery_Wishes.wiki: My Missing Brother "Unlocks Delivery Wishes" (the Couriers' own).
 for (const q of Object.keys(QU.CHAIN)) if (q.startsWith('Courier Delivery ')) (HAND_WISH[q] = HAND_WISH[q] || []).push('wish:Save Courier Tall');
@@ -485,7 +502,6 @@ function deriveWishes() {
   const out = {};
   const add = (q, refs, why) => { for (const r of refs) (out[q] = out[q] || []).push({ ref: r, why }); };
   for (const [q, e] of Object.entries(QU.CHAIN)) {
-    if (e.expansion) continue;   // Sea of Sorrow's wishes: with the site's Bay (design/00-study.md §9)
     add(q, whenRefs(e.when, q), 'js/quests.js CHAIN when');
     for (const n of e.needs || []) add(q, ['wish:' + n], 'js/quests.js CHAIN needs');
     for (const g of e.groups || []) {
@@ -1195,64 +1211,64 @@ const HAND = {
   // Grass Doll (The Hidden Hunter): Grass_Doll.wiki ("picked up after defeating Gurr the Outcast"); kb/data/game/gating.json Bone_East_18b|Collectable Item Pickup inside ant_item_string
   'task:0': ['boss:gurr-the-outcast'],
   // Horn Fragment (Savage Beastfly): Horn_Fragment.wiki
-  'task:1': ['boss:savage-beastfly-far-fields'],
+  'task:8': ['boss:savage-beastfly-far-fields'],
   // Broodmother's Eye (The Wailing Mother): Broodmother's_Eye.wiki
-  'task:2': ['boss:broodmother'],
+  'task:9': ['boss:broodmother'],
   // Courier's Rasher (Great Taste of Pharloom): Courier's_Rasher.wiki How to Acquire ("After unlocking delivery wishes through Tipp & Pill"); js/people.js HERE.couriers (both couriers saved)
-  'task:4': ['wish:Save Courier Tall'],
+  'task:11': ['wish:Save Courier Tall'],
   // Pickled Muckmaggot (Great Taste of Pharloom): Pickled_Muckmaggot.wiki ("dropped by Disgraced Chef Lugoli"); kb/data/game/gating.json Dust_Chef|Return Pickup inside Battle Scene
-  'task:7': ['boss:disgraced-chef-lugoli'],
+  'task:19': ['boss:disgraced-chef-lugoli'],
   // Plasmium (Alchemist's Assistant): Plasmium.wiki How to Acquire; js/spots.js ASKS["Extractor Blue"]; Alchemist's_Assistant.wiki ("He gives her his Needle Phial")
-  'task:9': ['tool:needle-phial'],
+  'task:21': ['tool:needle-phial'],
   // Plasmium (Alchemist's Assistant): Plasmium.wiki How to Acquire; js/spots.js ASKS["Extractor Blue"]; Alchemist's_Assistant.wiki ("He gives her his Needle Phial")
-  'task:10': ['tool:needle-phial'],
+  'task:22': ['tool:needle-phial'],
   // Plasmium (Alchemist's Assistant): Plasmium.wiki How to Acquire; js/spots.js ASKS["Extractor Blue"]; Alchemist's_Assistant.wiki ("He gives her his Needle Phial")
-  'task:11': ['tool:needle-phial'],
+  'task:23': ['tool:needle-phial'],
   // Crown Fragment (The Terrible Tyrant): Crown_Fragment.wiki How to Acquire ("dropped after slaying the Skull Tyrant in the Marrow before Act 3"); Skull_Tyrant.wiki
-  'task:36': ['boss:skull-tyrant'],
+  'task:48': ['boss:skull-tyrant'],
   // Seeker's Soul (Silk and Soul): Seeker's_Soul.wiki ("found at Bilehaven ... after defeating Groal the Great")
-  'task:39': ['boss:groal-the-great'],
+  'task:51': ['boss:groal-the-great'],
   // Grand Gate: js/quests.js BELLSHRINES; Acts.wiki Grand Gate ("Journey to the five Bellshrines")
-  'task:57': ['bell:bellShrineBoneForest', 'bell:bellShrineWilds', 'bell:bellShrineGreymoor', 'bell:bellShrineBellhart', 'bell:bellShrineShellwood'],
+  'task:69': ['bell:bellShrineBoneForest', 'bell:bellShrineWilds', 'bell:bellShrineGreymoor', 'bell:bellShrineBellhart', 'bell:bellShrineShellwood'],
   // The Great Citadel: Acts.wiki Act 1 ("Hornet acquires her first objective after speaking to the Chapel Maid")
-  'task:68': ['ev:chapel-maid-met'],
-  // Bone Bottom Supplies (task:69): the wiki's Bell Beast isn't the game's test (only "not Act 3"), not kept.
+  'task:80': ['ev:chapel-maid-met'],
+  // Bone Bottom Supplies (task:81): the wiki's Bell Beast isn't the game's test (only "not Act 3"), not kept.
   // Queen's Egg: js/quests.js CHAIN["Courier Delivery Dustpens Slave"].when; Queen's_Egg_(Wish).wiki prerequisite
-  'task:70': ['ev:styx-grub'],
+  'task:82': ['ev:styx-grub'],
   // Fleatopia Supplies: js/quests.js CHAIN["Courier Delivery Fleatopia"].when; Fleatopia_Supplies.wiki prerequisite
-  'task:72': ['ev:caravan-3'],
-  // Great Taste of Pharloom: js/spots.js TASKS[73] (GourmandGivenMeat); Courier's_Rasher.wiki
-  'task:73': ['item:Courier Supplies Gourmand'],
+  'task:84': ['ev:caravan-3'],
+  // Great Taste of Pharloom: js/spots.js TASKS[85] (GourmandGivenMeat); Courier's_Rasher.wiki
+  'task:85': ['item:Courier Supplies Gourmand'],
   // Liquid Lacquer: js/quests.js CHAIN["Courier Delivery Mask Maker"].when hasDoubleJump; Liquid_Lacquer_(Wish).wiki prerequisite; js/quests.js CHAIN["Courier Delivery Mask Maker"].when UnlockedMelodyLift; Liquid_Lacquer_(Wish).wiki ("Play the Threefold Melody"); js/quests.js CHAIN["Courier Delivery Mask Maker"].when SlaveDeliveryQuestCompleted
-  'task:74': ['art:faydown-cloak', 'ev:melody-lift', 'wish:Courier Delivery Dustpens Slave'],
+  'task:86': ['art:faydown-cloak', 'ev:melody-lift', 'wish:Courier Delivery Dustpens Slave'],
   // Pilgrim's Rest Supplies: Pilgrim's_Rest_Supplies.wiki prerequisite
-  'task:75': ['wish:Save Courier Tall'],
+  'task:87': ['wish:Save Courier Tall'],
   // The Threadspun Town: Bellhart.wiki ("accessible through Greymoor's western entrance after defeating Moorwing"); Bellhart.wiki ("or by saving five Fleas and travelling with the Flea Caravan")
-  'task:80': ['boss:moorwing|a', 'fleas:5|b'],
+  'task:92': ['boss:moorwing|a', 'fleas:5|b'],
   // Soul Snare: Acts.wiki ("Accessible after completing Silk and Soul"); js/quests.js GROUPS ("Soul Snare opens the wish Silk and Soul"); Acts.wiki ("Defeat Grand Mother Silk with the Needolin")
-  'task:82': ['wish:Soul Snare', 'art:needolin'],
+  'task:94': ['wish:Soul Snare', 'art:needolin'],
   // A Vassal Lost: js/quests.js CHAIN["Steel Sentinel Pt2"].prev Steel Sentinel; A_Vassal_Lost.wiki Reward
-  'task:89': ['boss:summoned-saviour'],
+  'task:101': ['boss:summoned-saviour'],
   // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom")
-  'task:91': ['art:needolin'],
-  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[92] alt.at (MushroomQuestFound1..1); the wiki ("visit in order")
-  'task:92': ['art:needolin', 'ev:mushroom-1'],
-  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[93] alt.at (MushroomQuestFound1..2); the wiki ("visit in order")
-  'task:93': ['art:needolin', 'ev:mushroom-2'],
-  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[94] alt.at (MushroomQuestFound1..3); the wiki ("visit in order")
-  'task:94': ['art:needolin', 'ev:mushroom-3'],
-  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[95] alt.at (MushroomQuestFound1..4); the wiki ("visit in order")
-  'task:95': ['art:needolin', 'ev:mushroom-4'],
-  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[96] alt.at (MushroomQuestFound1..5); the wiki ("visit in order")
-  'task:96': ['art:needolin', 'ev:mushroom-5'],
-  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[97] alt.at (MushroomQuestFound1..6); the wiki ("visit in order")
-  'task:97': ['art:needolin', 'ev:mushroom-6'],
+  'task:103': ['art:needolin'],
+  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[104] alt.at (MushroomQuestFound1..1); the wiki ("visit in order")
+  'task:104': ['art:needolin', 'ev:mushroom-1'],
+  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[105] alt.at (MushroomQuestFound1..2); the wiki ("visit in order")
+  'task:105': ['art:needolin', 'ev:mushroom-2'],
+  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[106] alt.at (MushroomQuestFound1..3); the wiki ("visit in order")
+  'task:106': ['art:needolin', 'ev:mushroom-3'],
+  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[107] alt.at (MushroomQuestFound1..4); the wiki ("visit in order")
+  'task:107': ['art:needolin', 'ev:mushroom-4'],
+  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[108] alt.at (MushroomQuestFound1..5); the wiki ("visit in order")
+  'task:108': ['art:needolin', 'ev:mushroom-5'],
+  // Passing of the Age: Passing_of_the_Age_(Wish).wiki ("playing the Needolin summons Mister Mushroom"); js/spots.js TASKS[109] alt.at (MushroomQuestFound1..6); the wiki ("visit in order")
+  'task:109': ['art:needolin', 'ev:mushroom-6'],
   // The Lost Merchant: The_Lost_Merchant.wiki prerequisite
-  'task:101': ['art:faydown-cloak'],
+  'task:114': ['art:faydown-cloak'],
   // Balm for the Wounded: Whiteward.wiki ("the path down to the main area is blocked by a lift that requires the White Key"); js/quests.js LOCKS["Ward Key"] Ward_01
-  'task:104': ['key:white'],
+  'task:117': ['key:white'],
   // Trail's End: Trail's_End.wiki ("requires Hornet to play the Needolin")
-  'task:105': ['art:needolin'],
+  'task:118': ['art:needolin'],
   // Eva: Eva.wiki ("found in Weavenest Atla after Hornet obtains the Needolin"); Weavenest_Atla.wiki ("accessed through a Needolin door in the east of Moss Grotto")
   'person:eva': ['art:needolin'],
   // Loddie: Loddie.wiki In-game Events ("After defeating Widow, Loddie ... takes up residence in the prison in the Marrow")
@@ -1488,7 +1504,7 @@ const HAND = {
   // Psalm Cylinder of the Drowned Depths: Bay_Cave_07, a snag only the Linecaster pulls out («Collectable Item Pickup Snag»)
   'extra:1473': ['tool:linecaster'],
   // Brig Key: Bay_Island_Test «airship states»: there once upgradedSeafarerCrest, which Sea of Sorrow's end gives (and Abersham chased from the Salty Shell, bayHugeGullChasedFromTavern); Brig_Key.wiki
-  'extra:1476': ['wish:Bay Final Treasure Final'],
+  'extra:1476': ['wish:Bay Final Treasure Final', 'ev:abersham-tavern'],
   // Bedchamber Key and Lava Lure: Scratch's, for 36 and 22 kinds of reelbug brought to him (Bay_Mansion_Interior «Give Key?»); Reeler's Memento for every one
   'extra:1477': ['tool:linecaster'],
   'extra:1478': ['tool:linecaster'],

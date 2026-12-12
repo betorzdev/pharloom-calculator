@@ -349,22 +349,20 @@ test('how to get each thing of the 100%: every one has a way, and every way join
   const COUNTS = new Set(['mask-shard', 'spool-fragment', 'crafting-kit', 'tool-pouch', 'needle', 'silk-heart']);
   const want = {
     tools: CO.COUNTED.map((g) => g[0]), crests: CP.CRESTS, skills: CP.SKILLS, arts: CP.ARTS,
-    // and the one melody learned from someone (the Vaultkeeper's, from Cardinius), and the Memory Lockets a shop sells.
-    pieces: CO.PIECES.map((p, i) => (COUNTS.has(p[0]) || (p[0] === 'memory-locket' && /^Purchased/.test(p[2][1])) || (p[0] === 'melody' && p[2][1] === 'HasMelodyLibrarian') ? String(i) : null)).filter((i) => i !== null),
+    // and the one melody learned from someone (the Vaultkeeper's, from Cardinius), and the Memory Lockets a shop sells or a wish gives.
+    pieces: CO.PIECES.map((p, i) => (COUNTS.has(p[0]) || (p[0] === 'memory-locket' && (p[2][0] === 'quest' || /^Purchased/.test(p[2][1]))) || (p[0] === 'melody' && p[2][1] === 'HasMelodyLibrarian') ? String(i) : null)).filter((i) => i !== null),
   };
   const ways = [];
   for (const [cat, ids] of Object.entries(want)) {
     assert.deepEqual(Object.keys(H.HOW[cat]).sort(), [...ids].sort(), cat);
     for (const id of ids) {
-      // Two of Sea of Sorrow's wait for their source (tools/gen-how.js PENDING: a wish, Squill's shop).
-      if (!H.HOW[cat][id].length && cat === 'tools' && ['salt-satchel', 'trextant'].includes(id)) continue;
       assert.ok(H.HOW[cat][id].length, `${cat}.${id} has no way`);
       H.HOW[cat][id].forEach((w) => ways.push([`${cat}.${id}`, w]));
     }
   }
   // 56 Tools (51 and Sea of Sorrow's 5), 7 Crests (6 and the Seafarer), 6 Silk Skills, 7 abilities;
-  // 20 + 18 + 4 + 4 + 4 + 3 pieces, a melody and the three Memory Lockets sold.
-  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 57]);
+  // 20 + 18 + 4 + 4 + 4 + 3 pieces, a melody, the three Memory Lockets sold and the wish's.
+  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 58]);
   assert.ok(H.HOW.everbloom.length);
   H.HOW.everbloom.forEach((w) => ways.push(['everbloom', w]));
   for (const [where, w] of ways) {

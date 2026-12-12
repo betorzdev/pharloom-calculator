@@ -1005,6 +1005,9 @@
     pgAfter:        { es: 'tras', en: 'after' },
     pgPostedLater:  { es: 'Sale más tarde', en: 'Posted later' },
     pgWhy:          { es: 'Por qué', en: 'Why' },
+    pgStepSub:      { es: 'Consigue el Nadamarino', en: 'Acquire the Seaswimmer' },   // BAY_GET_SUB_DESC
+    pgStepBeat:     { es: 'Vence al {foe} en la {area}', en: 'Beat the {foe} in {area}' },
+    pgStepSpot:     { es: 'Avista {area} desde el telescopio de {from}', en: 'Spot {area} from the telescope in {from}' },
     pgStepRelic:    { es: 'Vende una reliquia a {npc}', en: 'Sell a relic to {npc}' },
     pgStepTalk:     { es: 'Habla con {npc}', en: 'Talk to {npc}' },
     pgStepRestOut:  { es: 'Descansa en un banco fuera de {area}', en: 'Rest at a bench outside {area}' },

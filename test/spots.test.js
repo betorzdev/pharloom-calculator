@@ -20,9 +20,7 @@ const onMap = (scene) => !!(scene && R.roomOf(scene));
 
 test('every piece, Tool, Crest, Silk Skill, ability and the Everbloom has a room on the map', () => {
   CO.PIECES.forEach((p, i) => assert.ok(onMap(SP.AT.pieces[i]), `piece ${i} (${p[0]}) has no room`));
-  // Two of Sea of Sorrow's Tools wait for their source (tools/gen-how.js PENDING: a wish, Squill's shop).
-  const pending = (id) => ['salt-satchel', 'trextant'].includes(id) && !HW.HOW.tools[id].length;
-  for (const ids of CO.COUNTED) if (!pending(ids[0])) assert.ok(onMap(SP.AT.tools[ids[0]]), `Tool ${ids[0]} has no room`);
+  for (const ids of CO.COUNTED) assert.ok(onMap(SP.AT.tools[ids[0]]), `Tool ${ids[0]} has no room`);
   for (const cat of ['crests', 'skills', 'arts']) for (const id of Object.keys(CO.WHERE[cat])) assert.ok(onMap(SP.AT[cat][id]), `${cat} ${id} has no room`);
   assert.ok(onMap(SP.AT.everbloom));
 });
@@ -316,8 +314,7 @@ test('a board\'s Pre sends you to who offers the next stage in person: Fatal Res
      lead there first. Fatal Resolve: Bellhart's Pre, the note in Room_Pinstress, the fight in Peak_07. */
   const pres = Object.entries(Q.CHAIN).filter(([, e]) => e.prev && Q.FROM[e.prev] && Q.FROM[e.prev].board);
   assert.ok(pres.length >= 7, pres.length);
-  // Sea of Sorrow's wait for the site's Bay (js/quests.js CHAIN expansion; design/00-study.md §9).
-  for (const [q, e] of pres) if (!e.expansion) assert.ok((Q.FROM[q].npc || []).some(onMap), `${e.prev} → ${q}: offered in person on the Map`);
+  for (const [q, e] of pres) assert.ok((Q.FROM[q].npc || []).some(onMap), `${e.prev} → ${q}: offered in person on the Map`);
   assert.deepEqual(Q.FROM['Pinstress Battle Pre'], { board: 'Belltown' });
   assert.deepEqual(Q.FROM['Pinstress Battle'].npc, ['Room_Pinstress']);
   assert.strictEqual(SP.GIVER.Room_Pinstress[2], 'person:pinstress');
@@ -728,13 +725,13 @@ test('the Sacred Cylinder is a mark of its own, named and drawn as the game does
   assert.ok(m && m[0] === 'melody' && m[2][1] === 'HasMelodyLibrarian');
 });
 
-/* Tasks as the three Wishwalls (js/app-progress.js wishSource, giverOf; design/104): every wish is
-   posted on Bone Bottom's, Bellhart's or the Songclave's wall, or offered in person by someone the
+/* Tasks as the four Wishwalls (js/app-progress.js wishSource, giverOf; design/104): every wish is
+   posted on Bone Bottom's, Bellhart's, the Songclave's or the Bay's wall, or offered in person by someone the
    tab can name and draw. A patch that moves a wish elsewhere shows here. */
-test('every wish is on one of the three Wishwalls or asked in person by someone with a name and a figure', () => {
+test('every wish is on one of the four Wishwalls or asked in person by someone with a name and a figure', () => {
   const fs = require('fs');
   const path = require('path');
-  const WALLS = new Set(['Bonetown', 'Belltown', 'Song_Enclave']);
+  const WALLS = new Set(['Bonetown', 'Belltown', 'Song_Enclave', 'Bay_01']);
   const NO_FIGURE = new Set(['SHELLWOOD_WITCH']);   // Greyroot
   const NOBODY = { Aqueduct_05: 'mr-mushroom' };   // the tablet in Fleatopia
   const quest = (w) => (w[2][0] === 'quest' ? w[2][1] : w[2][0] === 'any' ? (w[2].slice(1).find((c) => c[0] === 'quest') || [])[1] : null);
@@ -747,7 +744,7 @@ test('every wish is on one of the three Wishwalls or asked in person by someone 
       if (f.board) wall = f.board;
       else if (f.npc && !npc) npc = f.npc[0];
     }
-    if (wall) { assert.ok(WALLS.has(wall), `${w[4].en} is on a fourth wall, ${wall}`); continue; }
+    if (wall) { assert.ok(WALLS.has(wall), `${w[4].en} is on another wall, ${wall}`); continue; }
     assert.ok(npc, `${w[4].en} is neither on a wall nor offered by anyone`);
     const gv = SP.GIVER[(SP.QUEST_GIVER || {})[q] || npc] || SP.GIVER[npc];
     if (!gv) { assert.ok(NOBODY[npc], `nobody stands for ${w[4].en} (${npc})`); continue; }
@@ -755,4 +752,40 @@ test('every wish is on one of the three Wishwalls or asked in person by someone 
     const art = path.join(__dirname, '..', 'assets', 'map', 'people', gv[0].toLowerCase().replace(/_/g, '-') + '.webp');
     assert.ok(fs.existsSync(art), `${gv[1].en} (${w[4].en}) has no figure: ${art}`);
   }
+});
+
+/* Sea of Sorrow's wishes on the Map (read in the Bay's scenes, 12-Dec-2026): what each asks for,
+   where its stages are done, who asks, and the Act all of it is in. */
+test('Sea of Sorrow\'s wishes: their things, their steps and who asks stand on the Map, in Act 2 or 3', () => {
+  const bay = (q) => !!(Q.CHAIN[q] || {}).expansion;
+  const of = SP.TASKS.map((x, i) => [x, i]).filter(([x]) => bay(x[1]));
+  const n = (kind, q) => of.filter(([x]) => x[0] === kind && x[1] === q).length;
+  assert.deepEqual(['Bay Gull Eggs', 'Retrieve Fishing Hooks', 'Giant Gull Hunt', 'Bay Final Treasure'].map((q) => n('qitem', q)), [6, 4, 1, 1]);
+  assert.deepEqual(['Bay Crest', 'Bay Crest Pt2', 'Bay Crest Pt3'].map((q) => n('goal', q)), [1, 4, 1]);
+  assert.deepEqual(['Courier Delivery Bay', 'Courier Bay Access', 'Obtain Lightning Shield'].map((q) => n('wspot', q)), [1, 1, 1]);
+  for (const [x, i] of of) assert.ok(SP.XY['task:' + i], `${x[1]} in ${x[3]} has no point of its own`);
+  for (const [x, i] of of) if (x[0] === 'goal') assert.strictEqual(SP.GOAL_ACT[i], 2, x[1]);
+  // The four chimes say the riddle's lines, the game's.
+  const riddle = Q.CHAIN['Bay Crest Pt2'].desc, said = of.filter(([x]) => x[1] === 'Bay Crest Pt2').map(([x]) => x[5]);
+  for (const l of ['es', 'en']) assert.deepEqual(said.map((s) => s[l]), riddle[l].split('\n').slice(2));
+  // Who asks in person.
+  assert.deepEqual(['Bay_Fort_12', 'Bay_Mansion_Interior', 'Bay_Island_Tavern', 'Bay_Island_Tavern_Interior'].map((s) => SP.GIVER[s][1].en),
+    ['Meego', 'Saltservant Scratch', 'Peep', 'Gurly']);
+  // The Bay is entered from Fleatopia, Act 2's: Bilewater's way opens from the Bay's side alone.
+  for (const s of ['bay_01', 'bay_04', 'bay_05', 'bay_island_test', 'bay_fort_08', 'bay_cave_11']) assert.strictEqual(SP.ROOM_ACT[s], 2, s);
+  assert.ok(!SP.ROOM_ACT.shadow_23, 'Bilewater stays Act 1');
+});
+
+test('The Forgotten Sea is done too by who found the Bay without it, and each thing by its own check', () => {
+  const F = require('../js/savefile.js');
+  const at = (key) => CO.WISHES.findIndex((w) => w[4].key === key);
+  const sea = at('QUEST_COURIER_BAY_ACCESS_TITLE');
+  assert.ok(sea >= 0);
+  assert.ok(!F.game({ silk: 0 }).wishes.includes(sea));
+  assert.ok(F.game({ silk: 0, BelltownCouriersOpenedBay: true }).wishes.includes(sea));
+  const chimes = SP.TASKS.map((x, i) => [x, i]).filter(([x]) => x[1] === 'Bay Crest Pt2').map(([, i]) => i);
+  const tasks = (bools, quests = []) => F.game({ silk: 0, QuestCompletionData: { savedData: quests.map((Name) => ({ Name, Data: { IsAccepted: true, IsCompleted: true } })) } },
+    { persistentBools: { serializedList: bools.map(([SceneName, ID]) => ({ SceneName, ID, Value: true })) } }).tasks;
+  assert.deepEqual(chimes.filter((i) => tasks([['Bay_Island_Test', 'Chime Sequence']]).includes(i)), chimes.slice(0, 3), 'the last waits for the telescope');
+  assert.deepEqual(chimes.filter((i) => tasks([], ['Bay Crest Pt3']).includes(i)), chimes);
 });

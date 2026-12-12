@@ -54,8 +54,8 @@ What it reads (read on 11-Oct-2026, patch 1.0.30000):
         offer): [scene, object, x, y]; or the corpse an enemy of the scene leaves
         (EnemyDeathEffectsRegular's corpsePrefab or altCorpses) when a prefab's FSM ends a quest
         (below): [scene, enemy, x, y, 'corpse'], the wish done by that fight;
-      - what offers each wish: a PlayMakerFSM action QuestYesNo(V2), BeginQuest(V2) or
-        CanBeginQuest whose quest parameter is that wish (offers: [scene, object, x, y]), so a wish
+      - what offers each wish: a PlayMakerFSM action QuestYesNo(V2), BeginQuest(V2),
+        CanBeginQuest or UnlockTelescopeLocation (its UpdateQuest) whose quest parameter is that wish (offers: [scene, object, x, y]), so a wish
         nobody offers in person (Fleatopia's Mr Mushroom Tablet) is marked where it's taken;
       - the FSMs that name a playerData field MushroomQuestFound<n> (the Herald's seven spots).
   every other bundle (the prefabs)  each PlayMakerFSM that ends a quest, as a scene's: the
@@ -88,7 +88,7 @@ OUT = os.path.join(HERE, '..', 'kb', 'data', 'game', 'wishes.json')
 ICONS = os.path.join(HERE, '..', 'assets', 'map', 'icons')
 DATA = ['questsystem/quests.bundle', 'questsystem/mainquests.bundle', 'questsystem/types.bundle', 'collectables/collectableitems.bundle',
         'enemyjournal/journalrecords.bundle', 'questsystem/proxies.bundle', 'tools/toolitems.bundle']
-ATLASES = ['inventory', 'inventory_furniture_items']
+ATLASES = ['inventory', 'inventory_furniture_items', 'inventory_patch']   # inventory_patch: Sea of Sorrow's
 # A target that is kills of a Journal entry (Dark Hearts: 12 Black Thread Cores), and the FSM action
 # that records one (each core's «FSM», Death Stagger).
 KILL = 'EnemyJournalRecord'
@@ -103,7 +103,7 @@ ALT_AT = {'FleaGamesIsJugglingChampion': 'Flea Game - Juggling/Flea Games Host N
 DLL = os.path.join('Hollow Knight Silksong_Data', 'Managed', 'Assembly-CSharp.dll')
 END = {'EndQuest', 'EndQuestV2', 'TryEndQuest', 'TryEndQuestV2'}
 # The actions that offer a quest (as tools/extract-quests.py maps an offer to its scene).
-OFFER = {'QuestYesNo', 'QuestYesNoV2', 'BeginQuest', 'BeginQuestV2', 'CanBeginQuest'}
+OFFER = {'QuestYesNo', 'QuestYesNoV2', 'BeginQuest', 'BeginQuestV2', 'CanBeginQuest', 'UnlockTelescopeLocation'}
 GIVE = {'CollectableItemCollect', 'SavedItemGet', 'SavedItemGetV2'}
 # A delivery a wish asks for outside a courier wish (STANDALONE: the Courier's Rasher, the Great
 # Gourmand's) is handed over where an FSM compares it (ObjectCompare): the Couriers' «Couriers Quest

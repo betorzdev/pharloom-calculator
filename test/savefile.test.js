@@ -98,10 +98,13 @@ test('what posts Final Audience: the Second Sentinel woken and met, Songclave\'s
 
 test('what posts the other late wishes: each quest\'s own test and what a rest sets (js/app-progress.js wishNext)', () => {
   const pd = { ...BASE, BelltownRelicDealerGaveRelic: true, BelltownGreeterConvo: 1, BelltownGreeterMetTimePassed: false, BelltownHouseState: 1,
-    citadelHalfwayComplete: true, metShermaEnclave: true, visitedWard: false, shermaQuestActive: false, enclaveDonation2_Available: true };
+    citadelHalfwayComplete: true, metShermaEnclave: true, visitedWard: false, shermaQuestActive: false, enclaveDonation2_Available: true,
+    BelltownCouriersMet: true, UnlockedBaySubmersible: true, smeebugSentQuest: false };
   const g = F.game(pd);
   assert.deepEqual(g.posting, { read: true, relic: true, pavo: true, greeter: false, house: 1, halfway: true, dancers: false, clawline: false,
-    enclave: false, shakra: false, groal: false, sherma: true, ward: false, balm: false, clave2: true });
+    enclave: false, shakra: false, groal: false, sherma: true, ward: false, balm: false, clave2: true,
+    // Sea of Sorrow's: the slot has them (bay), and each flag.
+    bay: true, couriersMet: true, abyss: false, entered: false, couriers: false, sub: true, attack: false, meego: false, gamorga: false });
   assert.deepEqual(F.gameOf(F.toSnapshot(pd)).posting, g.posting);
   // A slot kept before the site read them says nothing: Free mode's «Posted later» is shown.
   assert.deepEqual(F.gameOf({ 'pharloom.progress': JSON.stringify({ posting: { relic: true } }) }).posting, {});
