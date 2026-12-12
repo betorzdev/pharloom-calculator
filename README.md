@@ -174,7 +174,7 @@ What's read from the installed game (each script's header says how):
 | `tools/extract-graph.py` | `js/graph.js` | How the rooms connect |
 | `tools/extract-entrances.py` | `kb/data/game/entrances.json` | Where each room's doors are, so what's inside an interior sits at its door on the Map |
 | `tools/extract-battles.py` | | The arenas, and how a save marks each gauntlet cleared |
-| `tools/extract-benches.py` | `js/benches.js` | Which bench each bench room has |
+| `tools/extract-benches.py` | `js/benches.js`, `assets/benches/` | Which bench each bench room has, and the pictures drawn from the game |
 | `tools/extract-crests.py` | `assets/crests/`, `js/crest-slots.js` | Each Crest's art and where its slots sit |
 | `tools/extract-hero.py` | `js/hero.js` | Each Crest's slash timings |
 | `tools/extract-hornet.py` | `assets/hornet/` | The frames of the Hornet who walks the page |

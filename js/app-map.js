@@ -1169,7 +1169,7 @@
   let areaCtx = null;   // { view, box, at }: what the figure on screen draws, and her bench's point
   App.mapAreaHtml = (g) => {
     areaCtx = null;
-    const room = g && g.bench ? R.roomOf(g.bench) : null;
+    const room = R.roomOf(R.mapScene(R.sceneIn(g)));
     if (!room) return '';
     const view = R.mapView(g, { all: !prefs.mapGame });
     const box = areaView(room.area, view);
@@ -1496,9 +1496,10 @@
     const f = groupFocus.get(id), own = App.game();
     if (!f) return;
     let keys = f.keys;
-    if (own && own.bench) {
-      const w = R.walk(own.bench, own.lit), by = new Map(all().list.map((m) => [m.key, m]));
-      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(own.bench, m.scene, own.lit, w) : null; };
+    const from = R.sceneIn(own);
+    if (from) {
+      const w = R.walk(from, own.lit), by = new Map(all().list.map((m) => [m.key, m]));
+      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(from, m.scene, own.lit, w) : null; };
       keys = keys.map((k, n) => ({ k, n, d: d(k) })).sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.n - b.n).map((e) => e.k);
     }
     App.mapFocus(keys, f.name);
@@ -1633,13 +1634,20 @@
     const k = r.height / r.width, w = Math.max(x1 - x0, (y1 - y0) / k) * 1.06, h = w * k;
     return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h };
   }
+  /* The fitted view, slid sideways until Hornet is in it: a tall box (a phone) cuts the map's sides,
+     and with the open sea on it she may rest on an island past its edge. */
+  function withHornet(fit, v) {
+    const h = v.querySelector('.mp-hornet'), x = h ? +h.dataset.x : NaN, edge = fit.w * 0.08;
+    if (!Number.isFinite(x) || fit.w >= M.W || (x >= fit.x + edge && x <= fit.x + fit.w - edge)) return { ...fit };
+    return { ...fit, x: Math.min(M.W - fit.w, Math.max(0, x - fit.w / 2)) };
+  }
   function applyView() {
     const { v, m } = nodes();
     if (!v || !m) return;
     const r = m.getBoundingClientRect();
     if (!r.width) return;
     const fit = fitView(r.width, r.height);
-    if (!vb) vb = firstView(r) || { ...fit };
+    if (!vb) vb = firstView(r) || withHornet(fit, v);
     // The view keeps the box's shape, and between the whole map and eight times closer.
     const w = Math.min(fit.w * 1.1, Math.max(fit.w / 8, vb.w)), h = w * (r.height / r.width);
     vb = { x: vb.x + (vb.w - w) / 2, y: vb.y + (vb.h - h) / 2, w, h };

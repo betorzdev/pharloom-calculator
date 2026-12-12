@@ -208,6 +208,18 @@ test('the map\'s pins lit: a Bellway station unlocked, a toll bench paid; kept i
   assert.deepEqual(F.gameOf({ ...snap, 'pharloom.progress': JSON.stringify({ ...old, lit: ['bellway Nowhere', 'bench Dock_01'] }) }).lit, ['bench Dock_01']);
 });
 
+test('where the Seaswimmer is moored (BaySubmersibleLocation): kept in the slot; 0 in a save or a slot without it', () => {
+  const pd = { ...BASE, respawnScene: 'Bay_Submersible', respawnMarkerName: 'RestBench', respawnType: 1, BaySubmersibleLocation: 6 };
+  const snap = F.toSnapshot(pd, null);
+  assert.equal(F.gameOf(snap).moored, 6);
+  assert.equal(F.game(BASE).moored, 0);
+  const { moored, ...old } = JSON.parse(snap['pharloom.progress']);
+  assert.equal(moored, 6);
+  const was = F.gameOf({ ...snap, 'pharloom.progress': JSON.stringify(old) });
+  assert.deepEqual([was.bench, was.moored], ['Bay_Submersible', 0]);
+  assert.equal(F.gameOf({ ...snap, 'pharloom.progress': JSON.stringify({ ...old, moored: 'Bay_Fort' }) }).moored, 0);
+});
+
 test('where Hornet wakes: a bench (respawnType 1), or a room\'s own respawn marker; a slot from before says a bench', () => {
   const bench = F.game({ ...BASE, respawnScene: 'Bonetown', respawnMarkerName: 'RestBench', respawnType: 1 });
   assert.equal(bench.bench, 'Bonetown');

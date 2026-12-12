@@ -1425,8 +1425,8 @@
     const free = own ? null : App.freeGame();
     const g = own || (free ? freeView(free) : null);
     marking = !!free;
-    const w = g && g.bench ? R.walk(g.bench, g.lit) : null;
-    away = (scene) => (w ? R.steps(g.bench, scene, g.lit, w) : null);
+    const from = R.sceneIn(g), w = from ? R.walk(from, g.lit) : null;
+    away = (scene) => (w ? R.steps(from, scene, g.lit, w) : null);
     cur = g;
     const all = things(g);
     const c = g ? CP.count(g) : null;

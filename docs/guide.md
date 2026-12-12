@@ -159,7 +159,10 @@ game shows» included, never smaller than the map's own size, so a phone shows t
 her, and fading out to the scene's edges: a picture, with no marks; the Map tab is where you look
 things up); the room's area under the name when it's another (Coral Tower in the
 Sands of Karak) and the time played; Hornet sitting on that very bench (each room's
-bench is read from the game's files; one it doesn't know shows Bone Bottom's). When the save was
+bench is read from the game's files; one it doesn't know shows Bone Bottom's). Resting inside the
+**Seaswimmer**, the area and the map are those of the place it's moored at, with her on its chair.
+At Hatchery Rock the name is the game's for it, with the map of the Dauntilus when she's moored
+beside it, and none on its last shore; the Reelers' Raft has its name and no map. When the save was
 written where the game wakes her at a room's own respawn point instead (a restore point after a
 boss or an ability), it says **Your respawn point** over that area and shows her standing with no
 bench. On her left, what she is: the Act as the game titles it («ACT 3» over «ABYSS»), and her
@@ -896,7 +899,11 @@ where the bench's own feet are in the game's files (not on the game's bench pin,
 hand a little above the bench, and in a few rooms far off it); when the save was written where the
 game wakes her at a room's own respawn point, as a restore point after a boss or an ability is, she
 stands on the ground under that point: «Your respawn point». A bench in a room the map doesn't
-draw (an interior, the Pilgrim's Rest, the Sprintmaster's cave) has her on its pin. The benches'
+draw (an interior, the Pilgrim's Rest, the Sprintmaster's cave) has her on its pin. Resting inside
+the Seaswimmer, she's at the island it's moored at, where the game's own map puts her. Hatchery Rock
+isn't on the Map, nor on the game's: moored there, she's on the Dauntilus, where the way on leads;
+on its last shore, on the raft or out on the open water there's no Hornet, as in the game. On a phone, whose
+screen cuts the map's sides, the Map opens slid to where she is. The benches'
 marks are on that same ground: each rests on its bench's feet, its bottom on the floor, so she sits
 over her bench's mark; a bench the map draws no room for keeps the game's pin. Each room is drawn by its parts, as the game maps them (most rooms have two or three:
 Greymoor_02, its top, its middle), and what your game's map draws is in colour: the parts the
@@ -1347,7 +1354,8 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   its `Managed/*.dll` with TypeTreeGeneratorAPI), shown as a fan project.
 - **The benches**: which bench each room has, read from the installed game's files by
   `tools/extract-benches.py` (`js/benches.js`); their pictures are the wiki's
-  (`assets/benches/`, `npm run art`).
+  (`assets/benches/`, `npm run art`), and those it doesn't give (Sea of Sorrow's and seven of
+  Pharloom's) are drawn from the game's own sprites by the same tool.
 - **Sprites and icons**: Hornet, the masks, the spool, the five Needles, the benches (`npm run art`) and the
   inventory icons of the Tools, Crests, Silk Skills, abilities and items and the Journal's
   portraits (`npm run icons`, fitted into 256 px as WebP) are the game's, downloaded from the wiki and shown as a fan project;

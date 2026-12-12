@@ -34,15 +34,10 @@
   const R = SS.rooms, CO = SS.collectibles, EN = SS.enemies, JR = SS.journalRooms || {}, LOADS = SS.journalLoads || {};
   const HUNTS = 4;
   const areaName = (a) => (a && CO.AREAS[a] ? pick(CO.AREAS[a]) : '');
-  /* Places the site's areas don't name: the map's Surface branch holds the Border Caves (their
-     scenes, Cradle_Destroyed_Challenge_*, by the game's name for them), and the Bell Eater's arena
-     is loaded by every Bellway station, so it's met on the Bellways. */
-  const PLACE = [[/^Cradle_Destroyed_Challenge/i, { es: 'Cuevas Fronterizas', en: 'Border Caves' }],   // ABOVE_CRADLE
-    // Sea of Sorrow's places off the Map: the raft and the Captain's last island, by the game's names.
-    [/^bay_raft$/i, { es: 'Balsa de faenantes', en: 'Reelers\' Raft' }],   // BAY_LOCATION_RAFT
-    [/^bay_(armada|treasure_island)$/i, { es: 'Roca Eclosión', en: 'Hatchery Rock' }]];   // BAY_LOCATION_ARMADA
+  /* The Bell Eater's arena is loaded by every Bellway station, so it's met on the Bellways. The
+     places the site's areas don't name are js/rooms.js's (placeOf). */
   const LOADED_PLACE = { bellway_centipede_arena: () => t('mapPlace_bellway') };
-  const placeOf = (scene) => areaName(R.areaOf(scene)) || pick((PLACE.find(([re]) => re.test(scene)) || [])[1] || { es: '', en: '' });
+  const placeOf = (scene) => areaName(R.areaOf(scene)) || pick(R.placeOf(scene) || { es: '', en: '' });
   // Its rooms in this game: a save from before 1.1 has none of Sea of Sorrow's, where some of the base game's bugs are too.
   const roomsOf = (e) => { const r = JR[e.key] || []; return App.game() && SS.completion.beforeSos(App.gameMeta()) ? r.filter(([s]) => !/^bay_/i.test(s)) : r; };
   // Where an entry is: its places, the one with the most first; with no scene, its boss infobox's.
@@ -58,11 +53,12 @@
   // The nearest place it's in from your bench: { place, n } or null.
   let walked = null;
   function nearest(e, g) {
-    if (!g || !g.bench) return null;
-    if (!walked || walked.bench !== g.bench) walked = { bench: g.bench, w: R.walk(g.bench, g.lit) };
+    const from = R.sceneIn(g);
+    if (!from) return null;
+    if (!walked || walked.from !== from) walked = { from, w: R.walk(from, g.lit) };
     let best = null;
     for (const [scene] of roomsOf(e)) {
-      const n = R.steps(g.bench, scene, g.lit, walked.w);
+      const n = R.steps(from, scene, g.lit, walked.w);
       if (n != null && (!best || n < best.n)) best = { n, place: placeOf(scene) };
     }
     return best;

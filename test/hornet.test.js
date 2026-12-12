@@ -119,6 +119,22 @@ test('on the Map she is where the game wakes her, her feet on the ground under i
   assert.ok(stood >= 25, `${stood} markers stood at`);
 });
 
+test("every bench Your game knows has its picture, its size and its seat; Sea of Sorrow's are all known", () => {
+  const B = require('../js/benches.js');
+  const used = new Set(Object.values(B.scenes));
+  assert.deepEqual(Object.keys(B.art).sort(), [...used].sort());
+  for (const [id, [w, h, seat]] of Object.entries(B.art)) {
+    assert.deepEqual(size(`assets/benches/${id}.png`), [w, h], id);
+    assert.ok(seat >= 0 && seat < h, `${id}: seat ${seat} of ${h}`);
+  }
+  // Every room of the game's with a RestBench of Sea of Sorrow's (bay_*).
+  const P = JSON.parse(read('kb/data/game/pickups.json'));
+  const sea = Object.keys(P.respawns).filter((s) => /^bay_/.test(s) && Object.keys(P.respawns[s]).some((n) => /^RestBench/.test(n)));
+  assert.ok(sea.length >= 20, `${sea.length} of the Bay's`);
+  assert.deepEqual(sea.filter((s) => !B.scenes[s]), []);
+  assert.equal(B.scenes.bay_submersible, 'seaswimmer');
+});
+
 test("a bench's mark rests on the floor where she sits at it, not on the pin the game sets by hand", () => {
   const R = require('../js/rooms.js');
   const M = require('../js/map.js');

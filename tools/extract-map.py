@@ -150,6 +150,11 @@ BOAT_PIN = re.compile(r'^Boat Pin( \(\d+\))?$')
 STOP_LIT = {'Bay_Island_Test': 'DiscoveredLocation_Reef', 'Bay_Island_Pillars': 'DiscoveredLocation_Pillars',
             'Bay_Island': 'DiscoveredLocation_Blue', 'Bay_Fort': 'DiscoveredLocation_Fort',
             'Bay_Mansion': 'DiscoveredLocation_Mansion', 'Kelp_Forest': 'DiscoveredLocation_DeepCave'}
+# Where the game draws Hornet when she's inside the Seaswimmer (Bay_Submersible, on no map): the place
+# it's moored at, by a point of its own named after that scene (GameMap.GetSceneName, 1.1.33339, read
+# on 12-Dec-2026: BaySubmersibleLocation's scene, FastTravelScenes, and "_sub"). Kept in ROOMS as any
+# room with no drawing. Hatchery Rock's two (Bay_Armada, Bay_Treasure_Island) have none.
+MOORED = re.compile(r'^Bay_\w+_sub$')
 STOP_ALWAYS = {'Pharloom_Bay', 'Bay_Island_Twins', 'Bay_Island_Clam', 'Bay_Island_Tavern'}
 ICONS = ('pin_', 'quest_map_icon', 'Map_Arrow')
 PIN = re.compile(r'^(Bench|Bellway|Tube) Pin( Toll| Bellshrine| Swamp Shaman| Caravan| Pre)?( \(\d+\))?$')
@@ -561,7 +566,7 @@ def main(game):
         raise ValueError(f'the open sea\'s islands are {sorted(isles)}: SEA_PLACE needs reading again')
 
     # The pieces: Game_Map_Hornet / <area> / <piece>, with the GameMapScene's rules.
-    pieces, pins, caravans, stops = [], [], [], []
+    pieces, pins, caravans, stops, moored = [], [], [], [], []
     sea_out = set()
     by_id = {}
     for o in env.objects:
@@ -594,6 +599,11 @@ def main(game):
                 raise ValueError(f'a Seaswimmer stop in {area}: STOP_LIT needs reading again')
             x, y, _, _ = world(ts)
             stops.append({'scene': names[2], 'area': area, 'x': x, 'y': y, 'lit': ['flag', STOP_LIT[area]] if area in STOP_LIT else None})
+            continue
+        # Where the Seaswimmer is moored: Game_Map_Hornet / <area> / <room>_sub, a point with no drawing.
+        if MOORED.match(go.m_Name) and sr is None and len(names) == 3 and names[0] == 'Game_Map_Hornet':
+            x, y, _, _ = world(ts)
+            moored.append({'scene': names[2], 'area': names[1], 'x': x, 'y': y})
             continue
         # A pin: Game_Map_Hornet / <area> / <room> / … / <kind> Pin.
         m = PIN.match(go.m_Name)
@@ -714,7 +724,7 @@ def main(game):
             p['dx'], p['dy'] = shift[p['area']]
             p['x'] += p['dx']
             p['y'] += p['dy']
-    for q in pins + stops:
+    for q in pins + stops + moored:
         if q['area'] in shift:
             q['x'] += shift[q['area']][0]
             q['y'] += shift[q['area']][1]
@@ -756,6 +766,8 @@ def main(game):
     for p in pieces:
         if not p['looks']:
             boxes.setdefault(p['scene'], bounds_box(p, minx, maxy, PPU) + [p['area']])   # no drawing: its point
+    for q in moored:
+        boxes.setdefault(q['scene'], [round((q['x'] - minx) * PPU, 1), round((maxy - q['y']) * PPU, 1), 0, 0, q['area']])
     # The frame grows east (and down) to hold the islands, SEA_MARGIN to spare.
     sea = [lk for lk in looks if lk['area'] in isles]
     W = max(W, max(lk['x'] + lk['w'] for lk in sea) + round(SEA_MARGIN * PPU))
@@ -914,7 +926,8 @@ def main(game):
            "   branch of the map: Bone, Crawl, Dock…): the box the game places a point of the scene by\n"
            "   (GameMap.GetMapPosition: its piece's BoundsSprite by its scale, centred on its place; the\n"
            "   drawing's canvas), to a tenth of a pixel; w = h = 0 for a room with no drawing of its own,\n"
-           "   a point where the game places it.\n"
+           "   a point where the game places it (Bay_01_sub and its kind: Hornet inside the Seaswimmer\n"
+           "   moored there, js/rooms.js sceneIn).\n"
            "   PINS: [kind, x, y, scene, lit?, here?]: the game's own pins for the benches, the Bellways and\n"
            "   the Ventrica stations (kind: bench, bellway, ventrica), and what lights one (the station\n"
            "   unlocked, the toll paid) in js/collectibles.js's form; a plain bench has none (null when\n"
