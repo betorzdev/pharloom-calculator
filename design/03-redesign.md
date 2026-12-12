@@ -52,8 +52,8 @@ the work up reads it first, then the step it's on.
 | 6c | The Map's people: everyone in the world and every place that sells | **Built** (11 Oct) | `30-map-people-variants.html` (kept out of the repo) |
 | 6b | The Map's admin mode (`#view=map&admin=1`): the panel, adding, the save check, hide and delete, the marks | **Built** (11 Oct) | `30-map-admin-variants.html` (kept out of the repo) |
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
-| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html` (kept out of the repo) |
-| 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
+| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov; the ask in the bar, no flea, 12 Dec) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html`, `128-kofi-clear-variants.html`, `128b-kofi-bar-variants.html` (kept out of the repo) |
+| 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov), gone 12 Dec (its place went to the donation's ask, step 1d) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 
@@ -2803,6 +2803,31 @@ visit from Act 3 or once at 100%; there the frame has no flea, it came down. The
 their hover text («Donar en Ko-fi para mantener la web al día»; Albert found the long label ugly,
 `123-kofi-label-variants.html`); the footer says «Dona en Ko-fi para mantener la web al día». Its clicks are
 `support` with `at: 'ask'`.
+
+### Fourth round: the flea says nothing (12 December 2026)
+
+Footworn, 18 October to 12 December, both sites: 213 `support` clicks and still no donation. 161 are
+the frame's flea (the sister's, its grub), 28 the plaque under Your 100%, 24 the header's link. The
+flea carries no word until it's hovered, and none ever on a phone; on the Map it's the very face of
+the Lost Fleas' marks, dozens of them without a save; 39% of its clicks come with no save loaded.
+Since 1 December, on Pharloom, the plaque is clicked in about 2% of Your game's visits, the flea in
+0.5% of the screens it's on. (Both send most people back within the minute, so Ko-fi's own page may
+be part of it.) `128-kofi-clear-variants.html` drew: 1 · on the screens, **A** the whole plaque on
+the frame's line, B only the word, C the plaque at the screen's end, D nothing; 2 · its picture,
+**A** the rosaries, the game's money, B a cup, C none, D the flea; 3 · the header on a phone, **A**
+"Donate", B "Ko-fi". Albert took the rosaries and "Donate", and for the first asked for another
+place: Sea of Sorrow's notice goes, the ask takes its spot in the bar, and the header's link goes.
+`128b-kofi-bar-variants.html` drew it: 1 · its look, **A** the plaque, B the notice's lettering with
+the why on hover, C both lines with no frame; 2 · on a phone (and under 1100px), **A** "Donate" in
+the header, B a row under the tabs; 3 · Your game, **A** the plaque stays under Your 100% and the
+bar's steps aside, B both, C only the bar's.
+
+### Decision (12 December 2026)
+
+A in every row. One plaque (`askLink` in `js/app.js`, `.ask`), at the right of the tabs from 1100px
+and under Your 100%, never both at once; under 1100px the header's "Donate". The bar's rosaries hop
+once when the page opens and on hover, not on each screen. Its clicks are `support` with
+`at: 'bar'`; `frame` ends here. Sea of Sorrow's notice (step 1e) is gone, code, strings and art.
 
 ## Step 1e · Sea of Sorrow's notice
 

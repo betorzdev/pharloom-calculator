@@ -368,43 +368,29 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   content: ''; position: absolute; top: 50%; left: calc(var(--tools-gap) / -2 - 0.5px);
   width: 1px; height: var(--sp-4); transform: translateY(-50%); background: var(--line-ctl);
 }
-.support-short { display: none; }
-/* The flea from the caravan (assets/icons/pieces/flea.webp; design/03-redesign.md, step 1d, second
-   round): on every screen's frame by its top-right corner (js/app.js, renderPerch), sitting on the
-   frame's line. */
-.support-perch { position: absolute; z-index: 3; top: calc(var(--frame-inset) - 38px); right: calc(var(--frame-corner) + var(--sp-4)); line-height: 0; text-decoration: none; }
-.support-perch img { position: relative; width: 64px; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 0 var(--sp-2) color-mix(in oklab, var(--filigree) 18%, transparent)); }
-/* Its halo: the soft light the game's interactables carry. */
-.support-perch::before {
-  content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--sp-16) * 2); height: calc(var(--sp-16) * 2); translate: -50% -50%;
-  border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--filigree) 16%, transparent) 0%, transparent 65%); pointer-events: none;
+/* From 1100px the ask is the plaque in the bar (.nav-ask), and the header's link goes. */
+@media (min-width: 1100px) { .mh-support { display: none; } }
+/* The ask (js/app.js, askLink; design/03-redesign.md, step 1d, fourth round): the game's rosaries,
+   the word and what for, in a small plaque. At the right of the tabs (.nav-ask) and under Your 100%
+   (.hm-ask). */
+.ask {
+  display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1);
+  border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg);
+  color: var(--ink-strong); text-decoration: none; font-size: var(--fs-xs); letter-spacing: var(--track-label); white-space: nowrap;
+  transition: border-color var(--dur) var(--ease);
 }
-/* Its name, on hover or focus: a small plaque left of it, on the frame's line (38px down the
-   perch), so it clears every screen's controls (they start under the line) and the title's
-   plaque (centred); in front of all of them. Its word, «Donar»,
-   is as short as "Ko-fi" since design/121, so it says it at every width. */
-.support-say {
-  position: absolute; z-index: 5; top: 38px; right: calc(100% + var(--sp-1)); translate: 0 -50%;
-  padding: var(--sp-1) var(--sp-3); border: 1px solid color-mix(in oklab, var(--filigree) 55%, transparent); background: var(--inv-bg);
-  font-size: var(--fs-xs); line-height: 1.4; letter-spacing: var(--track-label); white-space: nowrap; color: var(--ink-strong);
-  opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
-}
-.support-perch:is(:hover, :focus-visible) .support-say { opacity: 1; }
-/* Smaller where the screen bar comes closer to the frame (the Inventory's second row, under 900px). */
-@media (max-width: 899px) {
-  .support-perch { top: calc(var(--frame-inset) - 24px); }
-  .support-perch img { width: 38px; }
-  .support-perch::before { width: var(--sp-16); height: var(--sp-16); }
-  .support-say { top: 24px; }
-}
-/* It hops once (the header's when the page opens, the frame's when a screen is arrived at) and on
-   hover; still otherwise, and always with reduced motion. */
+.ask img { width: 34px; height: 34px; padding: 2px; object-fit: contain; transform-origin: 50% 100%; }
+.ask-t { display: grid; justify-items: start; line-height: 1.3; }
+.ask-t span { font-size: var(--fs-2xs); color: var(--muted); }
+.ask:is(:hover, :focus-visible) { border-color: var(--filigree); }
+/* The rosaries hop once when they first show (the bar's when the page opens, Your game's when it's
+   arrived at) and on hover; still otherwise, and always with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .support-perch.is-hop img, .hm-ask img { animation: flea-hop 0.9s var(--ease) 0.6s 1; }
-  .support-perch:is(:hover, :focus-visible) img, .hm-ask:is(:hover, :focus-visible) img { animation: flea-hop-again 0.9s var(--ease) 1; }
+  .ask.is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
+  .ask:is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
 }
-@keyframes flea-hop { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
-@keyframes flea-hop-again { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
+@keyframes ask-hop { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
+@keyframes ask-hop-again { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
 .lang-btn[aria-expanded="true"] { color: var(--ink-strong); text-decoration-color: var(--accent); }
 .lang-code { display: none; }
 .lang-menu {
@@ -567,30 +553,9 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .nav-num:empty { display: none; }
 /* The two groups: your game, then the tools after a thin rule. */
 .nav-sep { width: 1px; height: 1.4em; align-self: center; background: var(--line-ctl); }
-/* Sea of Sorrow's notice (js/app.js, renderSea; design/03-redesign.md, step 1e): at the right of the
-   tabs, its meaning on hover in a small plaque under it; under 1100px the copy under the bar shows
-   instead, a row of its own with both lines. */
-.sos-wrap { display: flex; justify-content: center; }
-.nav > .sos-wrap { margin-left: auto; align-self: center; }
-.shell > .sos-wrap { display: none; }
-.sos { display: inline-flex; align-items: center; gap: var(--sp-3); color: var(--ink); text-decoration: none; }
-.sos-m { flex: none; width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in oklab, var(--filigree) 55%, transparent), 0 0 var(--sp-4) color-mix(in oklab, var(--spotlight) 22%, transparent); }
-.sos-x { position: relative; display: grid; gap: 2px; text-align: left; }
-.sos-t { font-family: var(--font-display); font-size: var(--fs-sm); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink-strong); white-space: nowrap; }
-.sos-s { font-size: var(--fs-2xs); color: var(--muted); letter-spacing: 0.02em; }
-.nav .sos-s {
-  position: absolute; z-index: 5; top: calc(100% + var(--sp-2)); right: 0; padding: var(--sp-1) var(--sp-2);
-  border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg); white-space: nowrap;
-  opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease);
-}
-.sos:is(:hover, :focus-visible) .sos-s { opacity: 1; }
-.sos:is(:hover, :focus-visible) .sos-t { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1099px) {
-  .nav > .sos-wrap { display: none; }
-  .shell > .sos-wrap { display: flex; }
-  .sos-m { width: 40px; height: 40px; }
-}
-@media (max-width: 699px) { .sos-t { font-size: var(--fs-xs); } }
+/* The ask at the right of the tabs (.ask, above); under 1100px the header's link is there instead. */
+.nav > .nav-ask { margin-left: auto; align-self: center; }
+@media (max-width: 1099px) { .nav > .nav-ask { display: none; } }
 /* The phone's fold (js/app.js, renderNav): the Build tab and the second rows only show there. */
 .nav-tools, .nav-sub { display: none; }
 
@@ -729,12 +694,6 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   .masthead:has(.mh-sister-row) .mh-tools { order: 3; align-self: flex-end; }
   .lang-name { display: none; }
   .lang-code { display: inline; }
-  .support-long { display: none; }
-  .support-short { display: inline; }
-  /* The flea on the frame's corner; no name beside it: a phone has no hover, and on the line it
-     would meet the title's plaque (the link keeps its title and label). */
-  .support-perch { right: calc(var(--frame-corner) - var(--sp-4)); }
-  .support-say { display: none; }
   /* At the right edge, the list opens leftwards. */
   .lang-menu { left: auto; right: calc(var(--sp-4) * -1); }
   .title { font-size: var(--fs-lg); text-align: left; letter-spacing: var(--track-title); }
@@ -1361,18 +1320,8 @@ kbd {
 .hm-pct-go::after { content: ' →'; display: inline-block; color: var(--accent); transition: transform var(--dur) var(--ease); }
 .hm-pct:is(:hover, :focus-visible) .hm-pct-go { color: var(--ink-strong); }
 .hm-pct:is(:hover, :focus-visible) .hm-pct-go::after { transform: translateX(var(--sp-1)); }
-/* The ask under it (js/app.js, askHtml; design/03-redesign.md, step 1d, third round): the frame's
-   flea come down, in a small plaque framed like the frame's name for it. */
-.hm-ask {
-  display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-1); padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1);
-  border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg);
-  color: var(--ink-strong); text-decoration: none; font-size: var(--fs-xs); letter-spacing: var(--track-label);
-  transition: border-color var(--dur) var(--ease);
-}
-.hm-ask img { width: 34px; height: auto; transform-origin: 50% 100%; }
-.hm-ask-t { display: grid; justify-items: start; line-height: 1.3; }
-.hm-ask-t span { font-size: var(--fs-2xs); color: var(--muted); }
-.hm-ask:is(:hover, :focus-visible) { border-color: var(--filigree); }
+/* The ask under it (js/app.js, askHtml; .ask, above). */
+.hm-ask { margin-top: var(--sp-1); }
 /* Since the previous save, under the scene: the one list, at a list's measure. */
 .hm-since { display: grid; gap: var(--sp-3); align-content: start; max-width: var(--column); margin-inline: auto; }
 .hm-since > .text-btn { justify-self: start; font-size: var(--fs-sm); }
