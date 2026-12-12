@@ -323,10 +323,10 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
   assert.equal(missing.length, 7);
 });
 
-test('the shops, from the game: nine vendors, prices in rosaries, every piece bought joined to its flag', () => {
+test('the shops, from the game: ten vendors, prices in rosaries, every piece bought joined to its flag', () => {
   const S = require('../js/shop.js');
-  assert.deepEqual(Object.keys(S.VENDORS).sort(), ['forge-daughter', 'frey', 'grindle', 'jubilana', 'mort', 'mottled-skarr', 'pebb', 'shakra', 'twelfth-architect']);
-  // Bay Saltpilo, Sea of Sorrow's, is in no stock either (1.1.33339); the Bay's own is left for its vendor.
+  assert.deepEqual(Object.keys(S.VENDORS).sort(), ['forge-daughter', 'frey', 'grindle', 'jubilana', 'mort', 'mottled-skarr', 'pebb', 'shakra', 'squill', 'twelfth-architect']);
+  // Bay Saltpilo, Sea of Sorrow's, is in no stock either (1.1.33339), Squill's included.
   assert.deepEqual(S.UNSOLD, ['Bay Saltpilo', 'Belltown Tool Pouch', 'Forge Tacks Tool', 'Grindle Reserve Bind']);
   for (const x of S.SHOP) {
     assert.ok(S.VENDORS[x.vendor], x.item);
@@ -349,8 +349,8 @@ test('how to get each thing of the 100%: every one has a way, and every way join
   const COUNTS = new Set(['mask-shard', 'spool-fragment', 'crafting-kit', 'tool-pouch', 'needle', 'silk-heart']);
   const want = {
     tools: CO.COUNTED.map((g) => g[0]), crests: CP.CRESTS, skills: CP.SKILLS, arts: CP.ARTS,
-    // and the one melody learned from someone (the Vaultkeeper's, from Cardinius).
-    pieces: CO.PIECES.map((p, i) => (COUNTS.has(p[0]) || (p[0] === 'melody' && p[2][1] === 'HasMelodyLibrarian') ? String(i) : null)).filter((i) => i !== null),
+    // and the one melody learned from someone (the Vaultkeeper's, from Cardinius), and the Memory Lockets a shop sells.
+    pieces: CO.PIECES.map((p, i) => (COUNTS.has(p[0]) || (p[0] === 'memory-locket' && /^Purchased/.test(p[2][1])) || (p[0] === 'melody' && p[2][1] === 'HasMelodyLibrarian') ? String(i) : null)).filter((i) => i !== null),
   };
   const ways = [];
   for (const [cat, ids] of Object.entries(want)) {
@@ -363,8 +363,8 @@ test('how to get each thing of the 100%: every one has a way, and every way join
     }
   }
   // 56 Tools (51 and Sea of Sorrow's 5), 7 Crests (6 and the Seafarer), 6 Silk Skills, 7 abilities;
-  // 20 + 18 + 4 + 4 + 4 + 3 pieces and a melody.
-  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 54]);
+  // 20 + 18 + 4 + 4 + 4 + 3 pieces, a melody and the three Memory Lockets sold.
+  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 57]);
   assert.ok(H.HOW.everbloom.length);
   H.HOW.everbloom.forEach((w) => ways.push(['everbloom', w]));
   for (const [where, w] of ways) {

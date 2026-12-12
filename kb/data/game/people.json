@@ -10,6 +10,7 @@
   "BAY_MANSION_ATTENDANT": "Bay Mansion Attendant Cln/idle_left0000",
   "BAY_MOLLUSC": "Bay Tavern NPC Cln/tavern_npc_large0006",
   "BAY_PIRATE_BOSS": "Bay Smeebug Cln/SB_collapse0016",
+  "BAY_SHOPKEEP": "Bay Shopkeeper Cln/BS_emerge_idle0009",
   "BAY_SMEEBUG": "Bay Smeebug Cln/SB_collapse0016",
   "BAY_TAVERN_BARTENDER": "Bay Tavern NPC Cln/tavern_npc_bartender0012",
   "BAY_TAVERN_DICE": "Tavern Dice Game Cln/game_sit_hold0000",
@@ -1158,6 +1159,44 @@
      "Bay Defeat NPC",
      295.0,
      57.78
+    ]
+   ]
+  },
+  "BAY_SHOPKEEP": {
+   "fields": [
+    "CustomText",
+    "Label",
+    "Leave",
+    "LookDownToIdle",
+    "NpcVoiceTableOverride",
+    "Peeking",
+    "Shake",
+    "Spoken",
+    "StartAnimationControl",
+    "StopOffsetY",
+    "StoreObject",
+    "Submerge",
+    "Submerged",
+    "Tentacles",
+    "TextColor",
+    "Unpeek",
+    "WaitForFinishedEnteringScene",
+    "bayShopkeep_assaultConvo",
+    "bayShopkeep_endConvo",
+    "bayShopkeep_met",
+    "defeatedBayTownAssault",
+    "falseBool",
+    "stopAction",
+    "trueBool",
+    "upgradedSeafarerCrest",
+    "withChildren"
+   ],
+   "spots": [
+    [
+     "bay_shop",
+     "Bay Shopkeeper",
+     18.39,
+     8.52
     ]
    ]
   },

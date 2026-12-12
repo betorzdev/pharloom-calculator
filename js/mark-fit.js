@@ -489,6 +489,7 @@
     "assets/map/people/bay-mansion-attendant.webp": [72, 72, 36.0, 36.0, 72, 49.5],
     "assets/map/people/bay-mollusc.webp": [72, 72, 36.0, 36.0, 72, 44.6],
     "assets/map/people/bay-pirate-boss.webp": [72, 72, 36.0, 35.0, 72, 49.5],
+    "assets/map/people/bay-shopkeep.webp": [72, 72, 36.0, 37.5, 72, 49.2],
     "assets/map/people/bay-smeebug.webp": [72, 72, 36.0, 35.0, 72, 49.5],
     "assets/map/people/bay-tavern-bartender.webp": [72, 72, 36.0, 36.0, 72, 50.2],
     "assets/map/people/bay-tavern-dice.webp": [72, 72, 36.5, 36.5, 71, 44.2],

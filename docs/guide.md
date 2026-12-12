@@ -624,8 +624,9 @@ leaves those off.
   With a save the mark is where your game has it (the Act 3 room in Act 3 while not had, or once
   the locket was picked up there; the first room otherwise); with none, at both, counted once.
 - **Items**: Craftmetal and Pale Oil (on at first), then, off at first, Mossberries, Silkeaters (each drawn as the item), the
-  **Maps**: the fourteen area maps had in a room, found lying there (the Weavenest Atla Map, the
-  Slab's…) or sold by one of the Citadel's map machines (its card says for how many rosaries), each
+  **Maps**: the twenty area maps marked where they're had: lying in a room (the Weavenest Atla Map, the
+  Slab's, the Dauntilus's…), sold by one of the Citadel's map machines (its card says for how many
+  rosaries) or by Squill (Pharloom Bay's and the islands' one), each
   gone once your save has it. The Cradle's has two marks, one per Act: its machine in Act 2 (crossed
   out in an Act 3 game, which can't reach it), and in Act 3 the map found free by the broken
   machine by Ventrica's Terminus. The fourteen Shakra sells have no mark of their own
@@ -650,7 +651,8 @@ leaves those off.
   (Sea of Sorrow: the game's own pin, in the Bay and in each island's mooring room, named by its
   island; on at first, dimmed until the Seaswimmer's travel map shows the stop, as the game
   reveals each one; the Twin Isles, Clambite Cove and the Salty Shell are there from the start, and
-  Hatchery Rock, the Dauntilus's stop, has no room on the map), the **Flea Caravan**
+  Hatchery Rock, the Dauntilus's stop, has no room on the map, so the Dauntilus's own card says
+  it's reached by there), the **Flea Caravan**
   itself (the game's own pin for it, on at first): with a save, one mark at the stop your caravan
   is at (the Marrow, Greymoor, the Blasted Steps or Fleatopia), dimmed until you've seen it; with
   none, at its four stops, as a guide. The Vendors (the game's map key), and with a save **your
@@ -664,13 +666,15 @@ leaves those off.
   Songclave (the Forum's after its battle), not while The Lost Merchant is taken, never in Act 3.
   Where the two wishes find her is those wishes' place. The shops are the
   game's own (its ShopOwners: Pebb, Frey, Mort, the Forge Daughter, Grindle, Jubilana, the
-  Mottled Skarr, the Twelfth Architect, Shakra) and those who trade outside them: the Couriers' delivery
-  wishes in Bellhart, the Moss Druid, who buys Mossberries, Creige's drinks and Scrounge, who buys
-  the relics. With a save, the others come and go by the game's rules too: Pebb not while the
+  Mottled Skarr, the Twelfth Architect, Squill in Pharloom Bay, Shakra) and those who trade outside them: the Couriers' delivery
+  wishes in Bellhart, the Moss Druid, who buys Mossberries, Creige's drinks (and Gurly's, in The Salty Shell), the Boatbug, who sails to the islands, and
+  Scrounge, who buys the relics. With a save, the others come and go by the game's rules too: Pebb not while the
   Skull Tyrant has invaded Bone Bottom, during its funeral, once he's sold everything and left,
   or in Act 3; Mort not in Act 3 (Grindle sells what they had left then); the Mottled Skarr only
   while he's alive; Frey from the Widow's fall; the Couriers' shop once both are found; the
-  Twelfth Architect not once he's gone. In Free mode, every one. A shop's card pictures what it
+  Twelfth Architect not once he's gone; the Boatbug until the Seaswimmer is had, held in the brig of Scourer's Fort (its key in her Needs) once
+  the Drowned Depths are entered, and back in the Bay once it's opened (her card says her fares, then
+  what she does now). In Free mode, every one. A shop's card pictures what it
   sells still missing, as your game has it sell now (Pebb's and Mort's wares on Grindle's card
   in Act 3, not before).
   Places is the game's own map legend, its switches named as it names them, one thing each (Bench,
@@ -912,7 +916,14 @@ each one goes is the site's, the game has no place for them together. Search, th
 map» work there as anywhere. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
 marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
 the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at
-Hatchery Rock, which the game's map doesn't draw: Progress says the wish that ends there. Each island follows the rule of any area: in colour once its map is
+Hatchery Rock, which the game's map doesn't draw: Progress says the wish that ends there.
+How each is reached is on its card and its stop's: the Boatbug and her
+fare, until your game has the Seaswimmer (free, by the lever in Gamorga's basement), the island
+whose spyglass finds it, and in Needs what else puts it within reach (the Lightning Bulb for
+Gamorga, Abersham driven off The Salty Shell for The Pillars, Meego's wish for the Drowned Depths,
+the Lodestone for the Dauntilus). Reelers' Raft has no room on the map: the Boatbug's card says
+when she goes there. «Nearest» rides them as you can: by the Boatbug through the Bay, or by the
+Seaswimmer between any two stops found. Each island follows the rule of any area: in colour once its map is
 bought (the Undersea's for the six small isles, its own for the other four) and its rooms mapped,
 faint as a guide until then, and with «Whole map» off not there at all. The outdoor rooms around
 an island are the open air and sea Hornet moves through, so the game draws them filled, fading out

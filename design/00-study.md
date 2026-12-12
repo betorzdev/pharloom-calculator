@@ -2093,9 +2093,27 @@ them (3795 × 2237 px, Pharloom's pixels unchanged; 54 new marks in the islands'
 other pin. FREE has `BaySubmersibleDidFirstTravel`; js/savefile.js MAP_FLAGS reads the Bay's and
 the five sea maps (the Bay had shown faint for every save); js/collectibles.js AREAS has the Bay's
 and the islands' names from the game's text. The islands' outdoor rooms are filled and fade at
-their edges: the game's own sprites (the open air around each island), not a backdrop. Left: Bay_Raft
-(Reelers' Raft, in Undersea but on no island, no drawing), Hatchery Rock (no room on the map), and
-and where the six maps are had (their marks), with the Bay's shop.
+their edges: the game's own sprites (the open air around each island), not a backdrop.
+
+**The Bay's shop, its travel and the sea's maps** (12 December 2026): built, from the game's files
+(1.1.33339). `tools/extract-shops.py` reads Squill's stock (`Bay Shopkeeper Stock`: seven things, no
+conditions) and the Boatbug's fares (`BayBoatbugShop` → js/shop.js BOAT). The six maps are marks: the
+Bay's (80) and the Undersea's (120) at Squill's, the other four lying in Gamorga (Bay_Island_Lab),
+the fort (Bay_Fort_11), the Dauntilus (Bay_Ship_01; two more rooms carry stray copies of it, outside
+their bounds) and the Drowned Depths (Bay_Cave_08). Three Memory Lockets join the 20 (Squill's,
+Bay_Fort_Sub's and Reeler's Rite's). The travel: the Boatbug goes between the Bay and an island for
+rosaries, from the start; each farther island by another's spyglass (Twin Isles → Sharpshoal Reef →
+Scourer's Fort → Saltbreak Manor; Clambite Cove → Gamorga, with the Lightning Bulb, had on Reelers'
+Raft in Bugs Adrift). The lever in Bay_Island_Basement_03 drops the Seaswimmer
+(`UnlockedBaySubmersible`): free, from any stop to any other, and the Boatbug is gone: from the
+Drowned Depths' first visit she's in Scourer's Fort's brig (Bay_Fort_11), whose lock, opened with the
+Brig Key, brings her back (`BoatbugReturned`), no longer to travel but to catch Flinn. The Pillars (Gurly, with Abersham driven off), the Drowned Depths (Meego, Bay Final
+Treasure taken) and Hatchery Rock (Meego, the Lodestone given) are the Seaswimmer's alone. From
+Hatchery Rock it won't leave: the way back is the Dauntilus's end (Bay_Ship_03 → Bay_Ship_Escape →
+Bay_Treasure_Island), and its stop goes with `upgradedSeafarerCrest`. js/rooms.js `SEA` and `walk`
+have it, so a bench on any island reaches the rest; js/savefile.js lit carries the four checks no pin
+says. Not placed: Bay Saltpilo (in no stock), Reelers' Raft and Hatchery Rock (no room on the map;
+told on the Boatbug's and the Dauntilus's cards).
 
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
 is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
