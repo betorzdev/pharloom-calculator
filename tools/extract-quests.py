@@ -41,9 +41,10 @@ Where each wish is taken (FROM, read on 28-Sep-2026):
       The scene that places it is the one whose QuestBoardInteractable's questList names it
       (Bellhart, Bone Bottom, Songclave; Pilgrim's Rest's list is empty and placed nowhere).
   scenes_scenes_scenes/*.bundle  an NPC's offer is a PlayMakerFSM action that takes the quest:
-      QuestYesNo(V2), BeginQuest(V2), CanBeginQuest (the other quest actions only check or end
-      one). The quest is an FsmObject parameter (PlayMaker's ParamDataType 24), mapped to its
-      action by actionStartIndex, or an object variable the parameter names. An FSM built from a
+      QuestYesNo(V2), BeginQuest(V2), CanBeginQuest, or UnlockTelescopeLocation, which begins its
+      UpdateQuest as it names a place (Sea of Sorrow: Gurly's «Giant Gull Hunt»; read in the game's
+      code, 12-Dec-2026); the other quest actions only check or end one. The quest is an FsmObject
+      parameter (PlayMaker's ParamDataType 24), mapped to its action by actionStartIndex, or an object variable the parameter names. An FSM built from a
       template (fsmtemplates_*.bundle: the Huntress's, Zylotol's) offers what the template's
       actions offer, in the scene of the FSM that uses it. The couriers of Bellhart hand theirs
       through a SimpleQuestsShopOwner (its quests), used only for a quest no FSM offers (Great
@@ -175,7 +176,11 @@ def tests(t):
     return out
 
 
-OFFER = {'QuestYesNo', 'QuestYesNoV2', 'BeginQuest', 'BeginQuestV2', 'CanBeginQuest'}
+OFFER = {'QuestYesNo', 'QuestYesNoV2', 'BeginQuest', 'BeginQuestV2', 'CanBeginQuest', 'UnlockTelescopeLocation'}
+# A wish's later stage that begins by itself in a room, with nobody offering it: The Forgotten Sea's
+# last, on reaching the Bay (Bay_House's «door_wakeOnGround», Shadow_23's «Progress Courier Bay
+# Quest»; read on 12-Dec-2026). Not in FROM: nobody stands there for it.
+BY_ITSELF = {'Courier Bay Access Pt2'}
 FSM_OBJECT = 24   # PlayMaker's ParamDataType.FsmObject
 SCRIPT_AT = 20    # a MonoBehaviour's raw data: its m_Script's path id, as tools/extract-graph.py reads it
 
@@ -346,7 +351,7 @@ def givers(game, objs, ref):
             out.setdefault(q, {})['board'] = name(next(iter(at)))
     for q in sorted({n for m in quests.values() for n in m.values()}):
         npc = offer_at.get(q) or shop_at.get(q)
-        if npc:
+        if npc and q not in BY_ITSELF:
             out.setdefault(q, {})['npc'] = sorted(name(s) for s in npc)
     return dict(sorted(out.items())), {k: sorted(name(s) for s in v) for k, v in sorted(locks.items())}
 

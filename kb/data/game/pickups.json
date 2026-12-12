@@ -23141,6 +23141,12 @@
     7.27
    ]
   },
+  "bay_fort_sub": {
+   "BayFortMemoryLocket": [
+    12.51,
+    7.2
+   ]
+  },
   "bellshrine_coral": {
    "Coral Crust Wall Sphere (2)": [
     17.44,
@@ -26515,6 +26521,92 @@
     40.14
    ]
   ],
+  "BoatbugReturned": [
+   [
+    "bay_01",
+    "ActivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    164.0,
+    6.45
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataFalse",
+    "Bay Boatbug Game Pre",
+    149.72,
+    11.88
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataFalse",
+    "Catching Game",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataTrue",
+    "Bay Boatbug Shop",
+    149.72,
+    11.88
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataTrue",
+    "Closed",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataTrue",
+    "Open",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataTrue",
+    "lightning_rod",
+    163.19,
+    7.65
+   ],
+   [
+    "bay_01",
+    "DeactivatePlayerDataTest",
+    "bay_travel_boat",
+    164.0,
+    6.45
+   ],
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "Hermit Man",
+    113.18,
+    10.63
+   ],
+   [
+    "bay_01_boss",
+    "DeactivateIfPlayerdataTrue",
+    "Closed",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_fort_11",
+    "PlayMakerFSM",
+    "Bay Fort Lock",
+    75.41,
+    12.26
+   ],
+   [
+    "bay_fort_11",
+    "PlayMakerFSM",
+    "Boatbug Cell",
+    95.33,
+    10.04
+   ]
+  ],
   "BonePlazaOpened": [
    [
     "bone_11",
@@ -26603,6 +26695,365 @@
     "greymoor_flip_bridge (3)",
     3.0,
     177.55
+   ]
+  ],
+  "UnlockedBaySubmersible": [
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataFalse",
+    "Closed",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataTrue",
+    "Bay Boatbug Shop",
+    149.72,
+    11.88
+   ],
+   [
+    "bay_01",
+    "DeactivateIfPlayerdataTrue",
+    "Open",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_01",
+    "DeactivatePlayerDataTest",
+    "bay_travel_boat",
+    164.0,
+    6.45
+   ],
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    166.86,
+    9.61
+   ],
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "Bay Boatbug Shop",
+    149.72,
+    11.88
+   ],
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "Hermit Man",
+    113.18,
+    10.63
+   ],
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "pirate states",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_01",
+    "PlayMakerFSM",
+    "submersible_outer",
+    46.28,
+    7.69
+   ],
+   [
+    "bay_01",
+    "SceneAdditiveLoadConditional",
+    "invasion loader",
+    105.97,
+    6.51
+   ],
+   [
+    "bay_01_boss",
+    "DeactivateIfPlayerdataFalse",
+    "Closed",
+    156.46,
+    5.37
+   ],
+   [
+    "bay_02",
+    "PlayMakerFSM",
+    "invasion effects",
+    0.0,
+    0.0
+   ],
+   [
+    "bay_armada",
+    "PlayMakerFSM",
+    "submersible_outer",
+    59.91,
+    6.19
+   ],
+   [
+    "bay_cave_01",
+    "PlayMakerFSM",
+    "submersible_outer",
+    18.52,
+    29.38
+   ],
+   [
+    "bay_fort_01",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    331.29,
+    4.95
+   ],
+   [
+    "bay_fort_01",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    328.43,
+    8.11
+   ],
+   [
+    "bay_fort_01",
+    "PlayMakerFSM",
+    "submersible_outer",
+    330.6,
+    6.19
+   ],
+   [
+    "bay_house",
+    "PlayMakerFSM",
+    "invasion effects",
+    0.0,
+    0.0
+   ],
+   [
+    "bay_island",
+    "DeactivateIfPlayerdataFalse",
+    "blue island ground lightning sub",
+    197.82,
+    10.36
+   ],
+   [
+    "bay_island",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    201.35,
+    4.95
+   ],
+   [
+    "bay_island",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    198.49,
+    8.11
+   ],
+   [
+    "bay_island",
+    "PlayMakerFSM",
+    "submersible_outer",
+    198.91,
+    6.19
+   ],
+   [
+    "bay_island_basement_03",
+    "Lever",
+    "bay_lever",
+    53.28,
+    10.06
+   ],
+   [
+    "bay_island_basement_03",
+    "PlayMakerFSM",
+    "submersible_outer",
+    40.73,
+    12.83
+   ],
+   [
+    "bay_island_clam",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    288.03,
+    4.95
+   ],
+   [
+    "bay_island_clam",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    285.17,
+    8.11
+   ],
+   [
+    "bay_island_clam",
+    "PlayMakerFSM",
+    "submersible_outer",
+    284.91,
+    6.19
+   ],
+   [
+    "bay_island_pillars",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    90.0,
+    5.55
+   ],
+   [
+    "bay_island_pillars",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    92.86,
+    8.71
+   ],
+   [
+    "bay_island_pillars",
+    "PlayMakerFSM",
+    "submersible_outer",
+    89.61,
+    6.79
+   ],
+   [
+    "bay_island_tavern",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    247.34,
+    4.95
+   ],
+   [
+    "bay_island_tavern",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    244.48,
+    8.11
+   ],
+   [
+    "bay_island_tavern",
+    "PlayMakerFSM",
+    "submersible_outer",
+    243.47,
+    6.19
+   ],
+   [
+    "bay_island_test",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    250.08,
+    4.95
+   ],
+   [
+    "bay_island_test",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    247.22,
+    8.11
+   ],
+   [
+    "bay_island_test",
+    "PlayMakerFSM",
+    "submersible_outer",
+    245.93,
+    6.19
+   ],
+   [
+    "bay_island_twins",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    142.33,
+    4.95
+   ],
+   [
+    "bay_island_twins",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    139.47,
+    8.11
+   ],
+   [
+    "bay_island_twins",
+    "PlayMakerFSM",
+    "submersible_outer",
+    138.96,
+    6.19
+   ],
+   [
+    "bay_mansion",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    308.03,
+    4.95
+   ],
+   [
+    "bay_mansion",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    301.76,
+    8.11
+   ],
+   [
+    "bay_mansion",
+    "PlayMakerFSM",
+    "submersible_outer",
+    305.91,
+    6.19
+   ],
+   [
+    "bay_open_sea",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    139.47,
+    8.11
+   ],
+   [
+    "bay_raft",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    319.75,
+    4.95
+   ],
+   [
+    "bay_raft",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    316.89,
+    8.11
+   ],
+   [
+    "bay_raft",
+    "PlayMakerFSM",
+    "submersible_outer",
+    316.94,
+    6.19
+   ],
+   [
+    "bay_submersible",
+    "PlayMakerFSM",
+    "Machine",
+    27.79,
+    7.84
+   ],
+   [
+    "bay_treasure_island",
+    "DeactivateIfPlayerdataTrue",
+    "bay_travel_boat",
+    164.0,
+    53.56
+   ],
+   [
+    "bay_treasure_island",
+    "PlayMakerFSM",
+    "Bay Boatbug Boat",
+    166.86,
+    56.72
+   ],
+   [
+    "bay_treasure_island",
+    "PlayMakerFSM",
+    "submersible_outer",
+    215.12,
+    5.48
+   ],
+   [
+    "bay_treasure_island",
+    "PlayMakerFSM",
+    "submersible_outer",
+    266.8,
+    54.09
    ]
   ],
   "antMerchantShortcut": [

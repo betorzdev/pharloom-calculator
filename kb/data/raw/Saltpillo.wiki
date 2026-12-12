@@ -15,7 +15,7 @@
 <b>Saltpillo</b> is a {{CrestSlot|Red|1}} in <i>[[Hollow Knight: Silksong]]</i>, released as part of <i>[[Sea of Sorrow]]</i>.<ref name="launch" />
 
 == Usefulness ==
-{{MissingInfo}}
+The Saltpillo explodes and creates an area of salt which damages enemies upon hitting the floor or an enemy. If used with the pollip pouch, it will deal more damage.
 
 == How to Acquire ==
 The Saltpillo is acquired in [[Scourer's Fort]].{{MissingInfo}}
@@ -31,6 +31,36 @@ The leftover version in the files was fully functional. When used, the Dustpillo
 == Gallery ==
 {{Gallery
 |Image1=Screenshot SS Sea of Sorrow Dustpillo.png!<i>Sea of Sorrow</i> launch trailer
+}}
+
+{{Localisation
+|DEname = Salpillo
+|DEmeaning = Saltpillo
+|ESname = Salpillo
+|ESmeaning = Saltpillo
+|FRname = Pillo de Sel
+|FRmeaning = 
+|ITname = Salinnolo
+|ITmeaning = 
+|JAname = シオピロー
+|JAromanised = 
+|JAmeaning = 
+|KOname = 소금 자루
+|KOromanised = 
+|KOmeaning = 
+|PTname = Bombasal
+|PTmeaning = 
+|RUname = Сольдушка
+|RUromanised = 
+|RUmeaning = 
+|TWname = 鹽爆彈
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 盐爆弹
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = SALTPILO
+|CODEmeaning = 
 }}
 
 {{Refs|hr=SS}}

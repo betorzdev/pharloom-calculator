@@ -238,6 +238,9 @@
     ctAtt_slash:    { es: 'Tajo', en: 'Slash' },
     ctAtt_down:     { es: 'Tajo hacia abajo', en: 'Down-slash' },
     ctAtt_run:      { es: 'Tajo en carrera', en: 'Run-slash' },
+    ctRend:         { es: 'Desgarramiento', en: 'Rend' },   // the Seafarer's follow-up, as CREST_SEAFARER_V2_DESC calls it
+    ctRendUp:       { es: '{n} con una carga de Enlazar, con el blasón mejorado', en: '{n} with a Bind\'s charge, once the Crest is upgraded' },
+    ctCloud:        { es: '{name}: {hits}', en: '{name}: {hits}' },   // a Tool's second damage: the Saltpillo's cloud
     ctBracket:      { es: '{base} × {x}', en: '{base} × {x}' },
     ctCrit:         { es: 'Golpe crítico', en: 'Critical hit' },
     ctCritChance:   { es: '{p} % de los golpes', en: '{p}% of hits' },
@@ -443,7 +446,6 @@
     // Inside the Rosaries' and Shell Shards' sets, the strings and bundles by the game's item for them.
     mapLayer_strings:  { es: 'Ristra de rosarios', en: 'Rosary String' },   // INV_NAME_COIN_SET_S
     mapLayer_bundles:  { es: 'Manojo de fragmentos', en: 'Shard Bundle' },   // INV_NAME_SHARD_POUCH
-    mapMapShakra:   { es: '{npc} lo vende por {price} rosarios desde que la ves en esta zona.', en: '{npc} sells it for {price} rosaries once you\'ve seen her in this area.' },   // {npc}: MAPPER_MAIN
     mapMapMachine:  { es: 'Máquina de mapas: {price} rosarios', en: 'Map machine: {price} rosaries' },   // the machine's own prompt, CITADEL_MAP_PROMPT, says what it is; written for context (design/118, 8 A)
     // The keys, key items, lifts, loose rosaries, small cocoons and hidden corners: the game names
     // none of these groups, so written for context (each key and item carries its own game name).
@@ -460,6 +462,7 @@
     mapHiddenNote:  { es: '{n} en esta sala', en: '{n} in this room' },
     // Eva's rewards: {npc} CREST_UPG_SHRINE_MAIN, {crest} CREST_HUNTER_NAME, {vest} UI_MSG_TITLE_EXTRASLOT_NAME.
     mapExtra_eva:   { es: 'Lo que da {npc}', en: 'What {npc} gives' },
+    pgHatchery:     { es: 'Roca Eclosión', en: 'Hatchery Rock' },   // BAY_LOCATION_ARMADA: no area of the Map's
     crestEvolved:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },   // the Seafarer's: the game names it as the Crest
     mapEvaHunter:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },
     mapEvaYellow:   { es: '{vest}: ranura amarilla', en: '{vest}: yellow slot' },
@@ -473,6 +476,15 @@
     mapNotMet:      { es: 'Aún no os habéis visto', en: 'Not met yet' },
     mapTrade_couriers: { es: 'Ofrecen deseos de entrega.', en: 'Offer delivery wishes.' },   // the wish type: TYPE_COURIER_TITLE
     mapTrade_druid:    { es: 'Cambia bayas musgosas por rosarios.', en: 'Trades Mossberries for rosaries.' },
+    // The Boatbug (BAY_BOATBUG_MAIN), who sails from Pharloom Bay until Hornet has the Seaswimmer, then only catches Flinn (BOATBUG_GAME_*).
+    mapTrade_boatbug: { es: 'Lleva a las islas por entre {a} y {b} rosarios.', en: 'Sails to the islands for {a} to {b} rosaries.' },
+    mapTrade_boatbugCell: { es: 'En el calabozo: vuelve a la bahía al abrirlo.', en: 'In the brig: back in the Bay once it\'s opened.' },   // the brig, «el calabozo»: INV_DESC_FORT_CELL_KEY
+    mapTrade_boatbugBack: { es: 'Paga rosarios por capturar aletines.', en: 'Pays rosaries for catching Flinn.' },
+    // How one of the sea's islands is reached: {place} BAY_LOCATION_*, {wish} QUEST «Bugs Adrift», {swim} BAY_SUBMERSIBLE.
+    mapSeaRaft:    { es: 'A la {place}, por {n}, solo con «{wish}» en marcha.', en: '{place}, for {n}, only while {wish} is on.' },
+    mapSeaSpy:     { es: 'Se descubre con el catalejo de otra isla.', en: 'Found through another island\'s spyglass.' },   // «catalejo», "spyglass": BOATBUG_DISCOVERED_FORT
+    mapSeaLever:   { es: 'Consigue el Nadamarino', en: 'Acquire the Seaswimmer' },   // BAY_GET_SUB_DESC
+    mapSeaFrom:    { es: 'Se llega por {place}, parada del {swim}.', en: 'Reached by {place}, a stop of the {swim}.' },
     mapCocoonNote:  { es: 'Donde caíste por última vez: tus rosarios te esperan ahí.', en: 'Where you last fell: your rosaries wait there.' },
     mapUnmapped:    { es: 'Aún no tienes su mapa', en: 'You don\'t have its map yet' },
     mapAreaRooms:   { es: '{n} de {m} salas visitadas', en: '{n} of {m} rooms visited' },
@@ -523,6 +535,8 @@
     mapCardinius:   { es: 'Guardián de las Bóvedas Cardinius', en: 'Vaultkeeper Cardinius' },   // LIBRARIAN_RELIC_SUPER+LIBRARIAN_RELIC_MAIN
     // How an extra is had when no one sells it (js/spots.js EXTRAS more.how).
     mapSpeedPrize:  { es: 'Premio de un reto de velocidad', en: 'A speed challenge\'s prize' },
+    // Scratch's rewards for the reelbugs, «bichos capturables» (COLLECTION_HEADING_REELBUGS, QUEST_ROD_DESC).
+    mapReelPrize:   { es: 'Premio de {npc} por entregarle {n} especies de bichos capturables', en: '{npc}\'s reward for {n} species of reelbug' },
     mapThroughChapel: { es: 'Por la {place}, tras «{wish}»', en: 'Through the {place}, after "{wish}"' },
     // An objective's steps the game pins on one point (js/spots.js STEPS).
     mapSteps:       { es: 'Pasos: {list}', en: 'Steps: {list}' },
@@ -993,6 +1007,9 @@
     pgAfter:        { es: 'tras', en: 'after' },
     pgPostedLater:  { es: 'Sale más tarde', en: 'Posted later' },
     pgWhy:          { es: 'Por qué', en: 'Why' },
+    pgStepSub:      { es: 'Consigue el Nadamarino', en: 'Acquire the Seaswimmer' },   // BAY_GET_SUB_DESC
+    pgStepBeat:     { es: 'Vence al {foe} en la {area}', en: 'Beat the {foe} in {area}' },
+    pgStepSpot:     { es: 'Avista {area} desde el telescopio de {from}', en: 'Spot {area} from the telescope in {from}' },
     pgStepRelic:    { es: 'Vende una reliquia a {npc}', en: 'Sell a relic to {npc}' },
     pgStepTalk:     { es: 'Habla con {npc}', en: 'Talk to {npc}' },
     pgStepRestOut:  { es: 'Descansa en un banco fuera de {area}', en: 'Rest at a bench outside {area}' },

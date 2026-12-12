@@ -873,11 +873,15 @@
  },
  "icons": {
   "Ant Trapper Item": "gilly_doll",
+  "Bay Gull Egg": "hornet_icon_bay_egg",
+  "Bay Wayfinder Stone": "lodestone_kelptype",
   "Beastfly Remains": "m_crest",
   "Broodmother Remains": "brood_mother_eye_icon",
   "Coral Ingredient": "_0007_quest_coral_nut",
   "Courier Supplies Gourmand": "icon_courier_supplies_meat_sack",
   "Extractor Machine Pins": "hornet_extractor_pins",
+  "Fishing Hook": "reelbug_lure",
+  "Giant Gull Remains": "bay_groll_plume",
   "Mossberry Stew": "mossberry_stew",
   "Pickled Roach Egg": "century_maggot_icon",
   "Plasmium": "icon_inv_blue_health_jar_0001_3",
@@ -1802,6 +1806,20 @@
     54.82
    ]
   ],
+  "Bay Final Treasure Final": [
+   [
+    "bay_fort_12",
+    "Bay Smeebug",
+    47.3,
+    54.82
+   ],
+   [
+    "bay_fort_12",
+    "Bay Smeebug (Working)",
+    52.71,
+    54.82
+   ]
+  ],
   "Bay Linecaster": [
    [
     "bay_mansion_interior",
@@ -1876,6 +1894,14 @@
     "Caravan_States",
     127.27,
     7.78
+   ]
+  ],
+  "Giant Gull Hunt": [
+   [
+    "bay_island_tavern_interior",
+    "Tavern Bartender NPC",
+    29.64,
+    8.21
    ]
   ],
   "Great Gourmand": [
@@ -2866,7 +2892,7 @@
   },
   "Bay Linecaster": {
    "counts": [],
-   "emblem": null,
+   "emblem": "qi_catch",
    "main": false,
    "targets": [],
    "type": "Catch"

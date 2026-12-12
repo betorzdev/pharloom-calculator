@@ -33,6 +33,7 @@
   const HELD = D.ITEMS.filter((x) => x.had || x.of);
   const GA = SS.gauntlets || require('./gauntlets.js');
   const MAP = SS.map || require('./map.js');
+  const SEA = (SS.rooms || require('./rooms.js')).SEA;
   const QU = SS.quests || require('./quests.js');
   // js/spots.js, the Map's extras and bosses; a page without it reads none.
   const SP = SS.spots || (() => { try { return require('./spots.js'); } catch (e) { return { EXTRAS: [], BOSSES: [] }; } })();
@@ -57,7 +58,8 @@
   const HERE_KEYS = new Set(HERE.map(([k]) => k));
   // The map's pins that light up (a station, a toll bench), by what they are: "bellway Bellway_02".
   const pinKey = (p) => p[0] + ' ' + p[3];
-  const LIGHTS = MAP.PINS.filter((p) => p[4]);
+  // After them, what the open sea's travel needs that no pin says (js/rooms.js SEA).
+  const LIGHTS = [...MAP.PINS.filter((p) => p[4]), ...SEA];
   // Every thing a wish asks to be brought, by its save name (the game's), for «carried».
   const ASKED = [...new Set(Object.values(QU.CHAIN).flatMap((e) => (e.asks || []).filter((a) => a.kind === 'item').map((a) => a.save)))];
 
@@ -357,7 +359,12 @@
                           (defeatedCogworkDancers), clawline (hasHarpoonDash), enclave (visitedEnclave),
                           shakra (ShakraFinalQuestAppear), groal (DefeatedSwampShaman), sherma
                           (metShermaEnclave), ward (visitedWard), balm (shermaQuestActive), clave2
-                          (enclaveDonation2_Available) }; {} in a slot kept before the site read them
+                          (enclaveDonation2_Available), and Sea of Sorrow's, bay saying the slot has
+                          them: couriersMet (BelltownCouriersMet), abyss (visitedAbyss), entered
+                          (bayIntroSequenceCompleted), couriers (BelltownCouriersOpenedBay), sub
+                          (UnlockedBaySubmersible), attack (defeatedBayTownAssault), meego
+                          (smeebugSentQuest), gamorga (DiscoveredLocation_Blue) }; {} in a slot kept
+                          before the site read them
      and what the Map's cards read for what a mark still asks (js/requires.js):
        needs              the indices of js/requires.js CHECKS that hold in this save: a requirement
                           whose check is among them is met, and the card leaves it out; needsRead
@@ -477,7 +484,10 @@
         house: Math.max(0, int(pd.BelltownHouseState)), halfway: pd.citadelHalfwayComplete === true, dancers: pd.defeatedCogworkDancers === true,
         clawline: pd.hasHarpoonDash === true, enclave: pd.visitedEnclave === true, shakra: pd.ShakraFinalQuestAppear === true,
         groal: pd.DefeatedSwampShaman === true, sherma: pd.metShermaEnclave === true, ward: pd.visitedWard === true, balm: pd.shermaQuestActive === true,
-        clave2: pd.enclaveDonation2_Available === true },
+        clave2: pd.enclaveDonation2_Available === true,
+        bay: true, couriersMet: pd.BelltownCouriersMet === true, abyss: pd.visitedAbyss === true, entered: pd.bayIntroSequenceCompleted === true,
+        couriers: pd.BelltownCouriersOpenedBay === true, sub: pd.UnlockedBaySubmersible === true, attack: pd.defeatedBayTownAssault === true,
+        meego: pd.smeebugSentQuest === true, gamorga: pd.DiscoveredLocation_Blue === true },
       // For the Map: the rooms entered and the rooms the game has mapped (scenesMapped: what its
       // map draws, behind what's entered until Hornet sits at a bench or with the Quill), the
       // Quill (hasQuill: without it the game draws nothing it has mapped), mapAllRooms, the areas
@@ -763,7 +773,8 @@
     return out;
   }
   // The posting fields that are bools (house is a number).
-  const POSTING = ['relic', 'pavo', 'greeter', 'halfway', 'dancers', 'clawline', 'enclave', 'shakra', 'groal', 'sherma', 'ward', 'balm', 'clave2'];
+  const POSTING = ['relic', 'pavo', 'greeter', 'halfway', 'dancers', 'clawline', 'enclave', 'shakra', 'groal', 'sherma', 'ward', 'balm', 'clave2',
+    'bay', 'couriersMet', 'abyss', 'entered', 'couriers', 'sub', 'attack', 'meego', 'gamorga'];
   const metaOf = (snap) => ({ version: '', time: 0, completion: 0, rosaries: 0, shards: 0, steel: false, dead: false, saved: null,
     ...parse((snap || {})['pharloom.meta']) });
 

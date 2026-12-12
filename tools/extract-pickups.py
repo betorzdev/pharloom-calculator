@@ -165,7 +165,8 @@ PD_WAYS = ['openedCitadelSpaLeft', 'openedCitadelSpaRight', 'greatBoneGateOpened
            'laceTowerDoorOpened', 'wardBossHatchOpened', 'opened_cog_06_door', 'cog7_gateOpened', 'BelltownHouseUnlocked',
            'explodeWallMosstown3', 'Bone_East_04b_ExplodeWall', 'explodeWallBoneEast18c', 'crawl03_oneWayWall', 'shellwoodTwigShortcut',
            'shellwood13_BellWall', 'shellwoodBellshrineTwigWall', 'sethShortcut', 'antMerchantShortcut', 'openedCauldronShortcut',
-           'song_11_oneway', 'arborium_09_oneWay', 'arborium_08_oneWay', 'CollectedDustCageKey']
+           'song_11_oneway', 'arborium_09_oneWay', 'arborium_08_oneWay', 'CollectedDustCageKey',
+           'UnlockedBaySubmersible', 'BoatbugReturned']   # Sea of Sorrow: the lever that drops the Seaswimmer, the brig's lock
 # The rest the save keeps per room (sceneData) and the Map shows, by a component on the object with
 # the saved bool or int (kept, below).
 KEPT = [('bead', {'GeoControl'}), ('cocoon', {'SilkGrubCocoon'}), ('lift', {'LiftControl', 'LiftPlatform', 'ManualLift'}),

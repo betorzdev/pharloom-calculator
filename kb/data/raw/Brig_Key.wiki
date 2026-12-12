@@ -1,6 +1,7 @@
 {{WIP}}
 {{SS CP Header|Sea of Sorrow}}
 {{SS Infobox Item
+| image = Brig Key.png
 | effects = Unlocks a rusty iron lock with a wide keyhole
 | source = [[Sharpshoal Reef]]
 | description = 
@@ -10,12 +11,39 @@
 The <b>Brig Key</b> is an [[Items (Silksong)#Keys|item]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in [[Sea of Sorrow]].
 
 == Use ==
-Used to open the locked door in the bottom half of [[Scourer's Fort]], revealing captured [[Boatbug]] inside.
+Used to open the locked door in the bottom half of [[Scourer's Fort]], revealing the captured [[Boatbug]] inside.
 
 == How to Acquire ==
-After defeating [[Captain Blueblood]] at the [[Hatchery Rock]], return to [[Sharpshoal Reef]] at the far end of which it will be held by a dead bug. Approaching it will trigger a gauntlet, after which [[Hornet]] can take the key.
+After defeating [[Captain Blueblood]] at the [[Hatchery Rock]], return to [[Sharpshoal Reef]] at the far end of which it will be held by a dead bug. Approaching it will trigger a gauntlet, after which [[Hornet (Silksong)|Hornet]] can take the key.
 
 {{Localisation
+|DEname = Gefängnisschlüssel
+|DEmeaning = Jail Key
+|ESname = Llave del calabozo
+|ESmeaning = Brig Key
+|FRname = Clé de la cellule du navire
+|FRmeaning = 
+|ITname = Chiave della cella
+|ITmeaning = 
+|JAname = 営倉の鍵
+|JAromanised = 
+|JAmeaning = 
+|KOname = 구금실 열쇠
+|KOromanised = 
+|KOmeaning = 
+|PTname = Chave da Prisão
+|PTmeaning = 
+|RUname = Ключ от карцера
+|RUromanised = 
+|RUmeaning = 
+|TWname = 牢房鑰匙
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 牢房钥匙
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = FORT_CELL_KEY
+|CODEmeaning = 
 }}
 
 {{Refs|hr=SS}}

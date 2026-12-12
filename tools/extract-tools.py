@@ -20,7 +20,20 @@ the three Silkshots' key is an object of its own, kept as #<file>:<path id>).
 temptools.bundle (a test Tool with no name) is left out. dataassets/tools/crestitems.bundle, one
 ToolCrest per Crest: m_Name the save's (playerData ToolEquips), displayName, isHidden (the Cursed
 and Cloakless states) and previousVersion (an evolution: Hunter_v2, Seafarer_v2); the game counts
-the Crests that are base versions and not hidden (GetUnlockedCrestsCount). """
+the Crests that are base versions and not hidden (GetUnlockedCrestsCount).
+
+And the figures a wiki page that isn't finished leaves out (12-Dec-2026, for Sea of Sorrow's;
+tools/gen-data.js checks each rule against every base Tool the wiki does give). How the game uses
+them was read in its code the same day (Assembly-CSharp.dll, its IL):
+  storage   baseStorageAmount, the uses with no Tool Pouch upgrade; what ToolItemManager
+            .GetToolStorageAmount adds is floor(storage x 0.25 x upgrades).
+  damage    per Tool (DAMAGE below). burst: a DamageReference's value (damages.bundle), one hit,
+            x (1 + 0.6 x Crafting Kit), DamageEnemies.DoDamage. tick: a DamageTag
+            (damagetags.bundle): its damageAmount, x the Kit's the same (DamageTag.OnHit), every
+            delayPerHit seconds; how many ticks is the prefab's time or the tag's limit. strike:
+            a NailImbuementConfig (profiles.bundle): NailDamageMultiplier, added into the Needle's
+            own bracket like the Flintslate's, and with OnlyAffectNailArts on Needle Strikes only;
+            with a DamageTag its LagHits aren't used (DoEnemyDamageNailImbuement). """
 import json, os, sys
 import UnityPy
 
@@ -28,6 +41,15 @@ UnityPy.config.FALLBACK_UNITY_VERSION = '6000.0.50f1'   # Unity 6 strips its ver
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'kb', 'data', 'game', 'tools.json')
 COLORS = {0: 'red', 1: 'blue', 2: 'yellow', 3: 'skill'}
+
+
+# save name -> what hurts with it: [figure, bundle, asset, the fields of it kept]
+DAMAGE = {
+    'Dustpilo': [('burst', 'damages', 'Tool_dustpilo_core_explosion DamageEnemies', ['value']),
+                 ('tick', 'damagetags', 'Dust Cloud', ['damageAmount', 'delayPerHit', 'isToolDamage'])],
+    'Salt Satchel': [('strike', 'profiles', 'Salt Nail', ['NailDamageMultiplier', 'OnlyAffectNailArts', 'DamageTagTicksOverride']),
+                     ('tick', 'damagetags', 'Salt', ['damageAmount', 'delayPerHit', 'isToolDamage'])],
+}
 
 
 def objects(path, field):
@@ -64,7 +86,18 @@ def main(game):
         to = ck.get('m_PathID') or 0
         group = (by_id[to] if not ck.get('m_FileID') and to in by_id else f'#{ck.get("m_FileID")}:{to}') if to else None
         tools.append({'save': d['m_Name'], 'key': key, 'sheet': sheet, 'color': COLORS[d['type']],
-                      'counted': bool(d['isCounted']), 'countsAs': group})
+                      'counted': bool(d['isCounted']), 'countsAs': group,
+                      'storage': d.get('baseStorageAmount') or 0})
+    # The figures (DAMAGE): each asset by its name, in its own bundle, wherever the catalogue keeps it.
+    paths = {f: os.path.join(dp, f) for dp, _, fn in os.walk(os.path.join(base, '..', '..', '..')) for f in fn if f.endswith('.bundle')}
+    for save, wants in DAMAGE.items():
+        t = next((x for x in tools if x['save'] == save), None) or sys.exit(f'extract-tools: no Tool {save} for its damage')
+        t['damage'] = {}
+        for figure, bundle, asset, fields in wants:
+            found = [d for _, d in objects(paths.get(bundle + '.bundle') or sys.exit(f'extract-tools: no {bundle}.bundle'), fields[0]) if d['m_Name'] == asset]
+            if len(found) != 1:
+                sys.exit(f'extract-tools: {len(found)} {asset} in {bundle}.bundle, not one')
+            t['damage'][figure] = {k: round(found[0][k], 4) for k in fields}
     raw = list(objects(os.path.join(base, 'crestitems.bundle'), 'displayName'))
     by_id = {pid: d['m_Name'] for pid, d in raw}
     crests = []

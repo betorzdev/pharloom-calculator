@@ -119,10 +119,13 @@ test('what posts Final Audience: the Second Sentinel woken and met, Songclave\'s
 
 test('what posts the other late wishes: each quest\'s own test and what a rest sets (js/app-progress.js wishNext)', () => {
   const pd = { ...BASE, BelltownRelicDealerGaveRelic: true, BelltownGreeterConvo: 1, BelltownGreeterMetTimePassed: false, BelltownHouseState: 1,
-    citadelHalfwayComplete: true, metShermaEnclave: true, visitedWard: false, shermaQuestActive: false, enclaveDonation2_Available: true };
+    citadelHalfwayComplete: true, metShermaEnclave: true, visitedWard: false, shermaQuestActive: false, enclaveDonation2_Available: true,
+    BelltownCouriersMet: true, UnlockedBaySubmersible: true, smeebugSentQuest: false };
   const g = F.game(pd);
   assert.deepEqual(g.posting, { read: true, relic: true, pavo: true, greeter: false, house: 1, halfway: true, dancers: false, clawline: false,
-    enclave: false, shakra: false, groal: false, sherma: true, ward: false, balm: false, clave2: true });
+    enclave: false, shakra: false, groal: false, sherma: true, ward: false, balm: false, clave2: true,
+    // Sea of Sorrow's: the slot has them (bay), and each flag.
+    bay: true, couriersMet: true, abyss: false, entered: false, couriers: false, sub: true, attack: false, meego: false, gamorga: false });
   assert.deepEqual(F.gameOf(F.toSnapshot(pd)).posting, g.posting);
   // A slot kept before the site read them says nothing: Free mode's «Posted later» is shown.
   assert.deepEqual(F.gameOf({ 'pharloom.progress': JSON.stringify({ posting: { relic: true } }) }).posting, {});
@@ -262,7 +265,7 @@ test('the purse: what is held of each Collectable, the two currencies, the Farsi
   assert.equal(g.purse['rosary-necklace'], 2);
   assert.equal(g.purse['pale-rosary-necklace'], 0);
   assert.equal(g.purse['growstone'], 0);
-  assert.equal(Object.keys(g.purse).length, 10);
+  assert.equal(Object.keys(g.purse).length, 11);
   assert.deepEqual([g.rosaries, g.shards, g.farsight, g.hasJournal], [1402, 744, true, true]);
   // Assembled in the Bellhome, nothing carried: still had.
   assert.equal(F.game({ ...BASE, ConstructedFarsight: true }, null).farsight, true);
@@ -287,7 +290,11 @@ test('the keys and lasting items: held, or spent at their door; kept in a slot',
     Collectables: { savedData: [held('Simple Key', 1), held('Architect Key', 0), held('Materium', 1), held('Craw Summons', 0)] } };
   const g = F.game(pd, null);
   assert.deepEqual(g.items, { 'plasmium-gland': 0, materium: 1, crawbell: 0, 'simple-key': 2, 'slab-keys': 2, 'white-key': 1,
-    'surgeons-key': 0, 'architects-key': 1, 'diving-bell-key': 0, 'bellhome-key': 0, 'craw-summons': 1 });
+    'surgeons-key': 0, 'architects-key': 1, 'diving-bell-key': 0, 'bellhome-key': 0, 'craw-summons': 1,
+    'researchers-key': 0, 'brig-key': 0, 'bedchamber-key': 0 });
+  // Sea of Sorrow's three: held, or what having each did.
+  const sea = F.game({ ...BASE, collectedFortCellKey: true, BayMansionAttendantGaveKey: true, Collectables: { savedData: [held('Bay Island Lab Key', 1)] } }, null).items;
+  assert.deepEqual([sea['researchers-key'], sea['brig-key'], sea['bedchamber-key']], [1, 1, 1]);
   // The Karak corpse's key, by its room's pickup.
   const sd = { persistentBools: { serializedList: [{ SceneName: 'Bellshrine_Coral', ID: 'Collectable Item Pickup', Value: true }] } };
   assert.equal(F.game(BASE, sd).items['simple-key'], 1);

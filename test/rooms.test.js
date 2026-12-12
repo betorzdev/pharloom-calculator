@@ -192,8 +192,8 @@ test('getting around: the game\'s doors, and the stations a save has opened; eve
   // A map piece of a room walks as its room; an interior as its door.
   assert.strictEqual(R.graphScene('Bone_05_right'), 'Bone_05');
   assert.strictEqual(R.graphScene('Nowhere'), null);
-  // From the first room, on foot, every loose piece's room can be reached.
-  const w = R.walk('Tut_01', []);
+  // From the first room, on foot, every loose piece's room can be reached (Scourer's Fort, once found, by the Boatbug).
+  const w = R.walk('Tut_01', ['seaswimmer Bay_Fort_01_Main']);
   const pieces = [...new Set(CO.PIECES.map((p) => R.sceneOf(p[2])).filter(Boolean))];
   assert.deepEqual(pieces.filter((s) => !w.has(R.graphScene(s))), []);
   // The path starts and ends where asked and each step is a door or a ride; stations shorten it.
@@ -216,11 +216,38 @@ test('from every bench, on foot, the rest of Pharloom: the Cradle by the Cogwork
   const benches = [...new Set([...Object.keys(B.scenes), ...M.PINS.filter((p) => p[0] === 'bench').map((p) => p[3])])];
   assert.ok(benches.length > 100, `${benches.length} benches`);
   /* The open sea's islands have no door to the rest: their benches by the Seaswimmer's stops, open.
-     The Dauntilus's (Galleon) not even so: it's boarded from Hatchery Rock (Bay_Armada), a stop
-     with no room on the map. */
-  const stops = M.PINS.filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
+     The Dauntilus's, by its end: the escape, and the shore where the Seaswimmer waits. */
+  const stops = [...M.PINS, ...R.SEA].filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
   const sea = (s) => (M.ZONES[(R.roomOf(s) || {}).area] || {}).name;
-  assert.deepEqual(benches.filter((s) => !R.walk(s, sea(s) ? stops : []).has('Bonetown')).map((s) => R.roomOf(s).area), ['Galleon', 'Galleon']);
+  assert.deepEqual(benches.filter((s) => !R.walk(s, sea(s) ? stops : []).has('Bonetown')).map((s) => R.roomOf(s).area), []);
+});
+
+test('the open sea: the Boatbug from the Bay and back, then the Seaswimmer from any stop to any other', () => {
+  const SH = require('../js/shop.js');
+  // Her stops are the game's own list (js/shop.js BOAT): always there, or by the same flag.
+  assert.deepEqual(Object.keys(R.BOAT).sort(), SH.BOAT.map((x) => x.scene).sort());
+  for (const x of SH.BOAT) {
+    const k = R.BOAT[x.scene], p = k && [...M.PINS, ...R.SEA].find((y) => y[0] + ' ' + y[3] === k);
+    assert.strictEqual(!!k, !!x.flag, x.scene);
+    for (const f of [x.flag, x.needs].filter(Boolean)) assert.ok(JSON.stringify(p[4]).includes(`"${f}"`), `${x.scene} by ${f}`);
+  }
+  // With nothing found: the three she offers from the start, one ride away, and from one to another by the Bay.
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Twins', []), 1);
+  assert.strictEqual(R.steps('Bay_Island_Twins', 'Bay_Island_Clam', []), 2);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Test', []), null);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Test', ['seaswimmer Bay_Island_Test_Left']), 1);
+  // Gamorga asks for the Lightning Bulb too; the Pillars, the Seaswimmer.
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island', ['seaswimmer Bay_Island_Left']), null);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island', ['seaswimmer Bay_Island_Left', 'boatbug Bay_Island']), 1);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Island_Pillars', ['seaswimmer Bay_Island_Pillars']), null);
+  const sub = ['seaswimmer Bay_Submersible', 'seaswimmer Bay_Island_Pillars'];
+  assert.strictEqual(R.steps('Bay_Island_Twins', 'Bay_Island_Pillars', sub), 1);
+  // A game saved aboard it starts from there; Hatchery Rock takes Hornet in and doesn't let her back out that way.
+  assert.ok(R.steps('Bay_Submersible', 'Bonetown', sub) > 1);
+  const all = [...M.PINS, ...R.SEA].filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Ship_01', sub), null);
+  assert.strictEqual(R.steps('Bay_01', 'Bay_Ship_01', all), 2);
+  assert.ok(R.path('Bay_Ship_01', 'Bay_01', all).includes('bay_treasure_island'));
 });
 
 test('where each Journal entry is: the game\'s own placements, each scene in one of the game\'s areas', () => {
@@ -235,7 +262,7 @@ test('where each Journal entry is: the game\'s own placements, each scene in one
      case name, as the bundles have it. */
   const scenes = [...new Set(Object.values(JR).flat().map(([s]) => s))];
   const noArea = scenes.filter((s) => !CO.AREAS[R.areaOf(s)]);
-  // The Bay's rooms (1.1.33339) get their area with the site's Bay (design/00-study.md §9).
+  // Rooms of the Bay the map doesn't draw (Reelers' Raft, the Dauntilus's end).
   const later = (s) => /^Bay_/i.test(s);
   assert.ok(noArea.every((s) => s === 'memory_red' || later(s) || (R.roomOf(s) || {}).area === 'Surface'), `no area: ${noArea.join(' ')}`);
   assert.strictEqual(R.roomOf('bone_05_boss').scene, 'Bone_05');
@@ -266,17 +293,17 @@ test('every Journal entry has a place, the 33 the game makes at run time too, an
   assert.strictEqual(Object.keys(HOW).length, 33);
   for (const [k, how] of Object.entries(HOW)) assert.ok(['record', 'spawn', 'duel'].includes(how), `${k}: ${how}`);
   // Every one is reached from the first room with every station open, so "nearest" has an answer.
-  const lit = M.PINS.filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
+  // Sea of Sorrow's too, with the Seaswimmer: Captain Blueblood's by the voyage's end, at Hatchery Rock.
+  const lit = [...M.PINS, ...R.SEA].filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
   const w = R.walk('Tut_01', lit);
-  // All but Captain Blueblood, whose entry is had at Hatchery Rock, where the voyage goes and no door does.
   const off = Object.keys(HOW).filter((k) => !JR[k].some(([s]) => w.has(R.graphScene(s))));
-  assert.deepEqual(off, ['NAME_PIRATE_BOSS']);
+  assert.deepEqual(off, []);
   // So is every placed one, a memory by the room it's entered from (its lower-case name too); the
   // Red Memory, which no door reaches, by the room that loads it (the Wingmoulds', Tut_04).
   assert.strictEqual(R.graphScene('memory_coral_tower'), 'Coral_Tower_01');
   assert.deepEqual(JR.NAME_WHITE_PALACE_FLY.map(([s]) => s), ['Tut_04']);
   const lost = J.BOOK.filter((e) => !JR[e.key].some(([s]) => w.has(R.graphScene(s)))).map((e) => e.key);
-  assert.deepEqual(lost, ['NAME_PIRATE_BOSS']);
+  assert.deepEqual(lost, []);
   const areas = (k) => new Set(JR[k].map(([s]) => R.areaOf(s)).filter(Boolean));
   // Checked against the wiki (kb/data/raw/): the Muckmaggots only where their waters are on
   // (Sinner's Road, Bilewater, Putrified Ducts, Wisp Thicket; Dust_09 is the Exhaust Organ, inside

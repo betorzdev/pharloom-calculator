@@ -86,11 +86,46 @@
     const cut = scene.lastIndexOf('_');
     return cut > 0 ? graphScene(scene.slice(0, cut)) : null;
   }
+  /* Sea of Sorrow's travel (read in the game's files on 12-Dec-2026): the islands have no door to
+     the rest. Two take Hornet over: the Boatbug, in Pharloom Bay from the start and for rosaries
+     (js/shop.js BOAT), only from the Bay to an island and back; and, once the lever in Gamorga's
+     basement drops it (UnlockedBaySubmersible), the Seaswimmer, free, from any of its stops to any
+     other, and the Boatbug is gone. What they need that no pin of the map says, as the pins are
+     (js/savefile.js LIGHTS: [kind, null, null, scene, check]): the Seaswimmer itself; Hatchery Rock
+     (Bay_Armada, the Dauntilus's landing, not drawn on the map), until the Crest is remade; Reelers'
+     Raft (bay_raft, not drawn either), the Boatbug's alone while its wish is on; and Gamorga, where
+     she won't go without the Lightning Bulb. */
+  const SEA = [
+    ['seaswimmer', null, null, 'Bay_Submersible', ['flag', 'UnlockedBaySubmersible']],
+    ['seaswimmer', null, null, 'Bay_Armada', ['all', ['flag', 'DiscoveredLocation_Armada'], ['not', ['flag', 'upgradedSeafarerCrest']]]],
+    ['boatbug', null, null, 'Bay_Raft', ['flag', 'DiscoveredLocation_Raft']],
+    ['boatbug', null, null, 'Bay_Island', ['all', ['flag', 'DiscoveredLocation_Blue'], ['flag', 'pickedUpLightningBulb']]],
+  ];
+  // The Boatbug's stops: the island's room → what lights it (null: from the start).
+  const BOAT = { Bay_Island_Twins: null, Bay_Island_Clam: null, Bay_Island_Tavern: null, Bay_Island_Test: 'seaswimmer Bay_Island_Test_Left',
+    Bay_Raft: 'boatbug Bay_Raft', Bay_Island: 'boatbug Bay_Island', Bay_Fort_01: 'seaswimmer Bay_Fort_01_Main', Bay_Mansion: 'seaswimmer Bay_Mansion_Left' };
+  /* The Seaswimmer won't leave Hatchery Rock (its doorway is js/graph.js's); the way out of the
+     Dauntilus is its end: from Bay_Ship_03 its scripts carry Hornet through the escape to the last
+     shore, where the Seaswimmer waits. One-way rides, which tools/extract-graph.py leaves out. */
+  const SEA_SHUT = { Bay_Armada: 'Bay_Submersible' };
+  const SEA_WAYS = { Bay_Ship_03: 'bay_ship_escape', bay_ship_escape: 'bay_treasure_island' };
+  function seaRides(lit) {
+    const on = (k) => !k || (lit || []).includes(k), ride = new Map();
+    const link = (a, b) => ride.set(a, [...(ride.get(a) || []), b]);
+    if (on('seaswimmer Bay_Submersible')) {
+      const stops = [...new Set([...M.PINS, ...SEA].filter((p) => p[0] === 'seaswimmer' && (!p[4] || on(p[0] + ' ' + p[3]))).map((p) => graphScene(p[3])))].filter((s) => s && s !== 'Bay_Submersible');
+      for (const a of ['Bay_Submersible', ...stops]) if (!SEA_SHUT[a]) for (const b of stops) if (b !== a) link(a, b);
+    } else {
+      for (const [s, k] of Object.entries(BOAT)) if (on(k)) { const g = graphScene(s); link('Bay_01', g); link(g, 'Bay_01'); }
+    }
+    for (const [a, b] of Object.entries(SEA_WAYS)) link(a, b);
+    return ride;
+  }
   /* The ways out of a scene: its doors, and from a station a save has opened (lit: the map's
      pins by savefile.pinKey, "bellway Bellway_02"), every other open station of its kind; the
-     Seaswimmer's stops so too (Sea of Sorrow: the islands have no door to the rest). */
+     open sea's by its own rules (seaRides). */
   function stationsOf(lit) {
-    const by = { bellway: [], ventrica: [], seaswimmer: [] };
+    const by = { bellway: [], ventrica: [] };
     for (const p of M.PINS) {
       if (!by[p[0]] || (p[4] && !(lit || []).includes(p[0] + ' ' + p[3]))) continue;
       const g = graphScene(p[3]);
@@ -106,14 +141,14 @@
     const seen = new Map();
     if (!start) return seen;
     const st = stationsOf(lit);
-    const ride = new Map();
+    const ride = seaRides(lit);
     for (const list of Object.values(st)) for (const a of list) ride.set(a, [...(ride.get(a) || []), ...list.filter((b) => b !== a)]);
     seen.set(start, { steps: 0, prev: null });
     const q = [start];
     while (q.length) {
       const x = q.shift(), d = seen.get(x).steps;
       for (const y of [...(G[x] || []), ...(ride.get(x) || [])]) {
-        if (!seen.has(y)) { seen.set(y, { steps: d + 1, prev: x }); q.push(y); }
+        if (!seen.has(y) && SEA_SHUT[x] !== y) { seen.set(y, { steps: d + 1, prev: x }); q.push(y); }
       }
     }
     return seen;
@@ -347,6 +382,6 @@
     return best && { x: best.x, y: best.y };
   }
 
-  SS.rooms = { ENTRANCE, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat };
+  SS.rooms = { ENTRANCE, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.rooms;
 })();

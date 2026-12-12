@@ -1620,11 +1620,11 @@ kbd {
 .pg-track-row li.is-done img { opacity: 1; filter: none; }
 .pg-track-row li.is-now { outline: 1px solid var(--accent); outline-offset: 2px; }
 .pg-track-row li.is-now img { opacity: 0.8; filter: none; }
-/* The three walls: each its figure in its town, larger, lit from behind and standing on a pool of
+/* The four walls (Sea of Sorrow's Bay the fourth): each its figure in its town, larger, lit from behind and standing on a pool of
    its area's light (--area-line, --area-fill: set inline, as Your game's bench card), its town's
-   name over the filigree. Under 1000 px one under another. */
-.pg-walls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-.pg-wall { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; padding: var(--sp-2) var(--sp-4) var(--sp-4);
+   name over the filigree. Two by two under 1240 px, one under another under 1000. */
+.pg-walls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.pg-wall { display: grid; gap: var(--sp-2); align-content: start; min-width: 0; padding: var(--sp-2) var(--sp-2) var(--sp-4);
   background: radial-gradient(ellipse 70% calc(var(--sp-16) * 2.2) at 50% 0, color-mix(in oklab, var(--area-fill) 55%, transparent), transparent); }
 .pg-wall + .pg-wall { border-left: 1px solid color-mix(in oklab, var(--filigree) 12%, transparent); }
 .pg-wall-fig { position: relative; display: grid; justify-items: center; gap: var(--sp-1); padding-bottom: var(--sp-2); text-align: center; }
@@ -1634,6 +1634,10 @@ kbd {
   filter: drop-shadow(0 var(--sp-2) var(--sp-4) color-mix(in oklab, var(--area-fill) 90%, transparent)); }
 .pg-wall-fig h4 { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 400; letter-spacing: var(--track-title); color: var(--ink-strong); }
 .pg-wall-fil { width: min(100%, calc(var(--sp-16) * 3.5)); height: auto; opacity: var(--filigree-art); }
+@media (min-width: 1001px) and (max-width: 1240px) {
+  .pg-walls { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-6); }
+  .pg-wall:nth-child(odd) { border-left: 0; }
+}
 @media (max-width: 1000px) {
   .pg-walls { grid-template-columns: minmax(0, 1fr); }
   .pg-wall + .pg-wall { border-left: 0; border-top: 1px solid color-mix(in oklab, var(--filigree) 12%, transparent); padding-top: var(--sp-6); }
@@ -1643,6 +1647,7 @@ kbd {
    pane counts it (its slim bar, or a dot each for twelve or fewer: assets/icons/tasks,
    tools/extract-wish-icons.py). */
 .pg-tasks .pg-item { grid-template-columns: var(--sp-3) 44px minmax(0, 1fr) 28px; gap: 0 var(--sp-2); padding: var(--sp-2) var(--sp-1); border-bottom: 0; }
+.pg-wall .pg-tasks .pg-item { padding-inline: 0; }   /* four walls side by side: the longest word of a wish's name fits whole */
 .pg-tasks .pg-art { width: 44px; height: 44px; }
 .pg-tasks .pg-art img { max-width: 42px; max-height: 42px; }
 .pg-tasks .pg-name { white-space: normal; }

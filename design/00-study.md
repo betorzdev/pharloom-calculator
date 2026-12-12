@@ -2070,6 +2070,22 @@ Phase 2 (all of Sea of Sorrow's content, through /orchestrate): the open sea's m
 round first), the Bay's wishes and people, the Journal's new entries, the Tools' and Crest's ways,
 rooms and Acts, Squill's shop, the Bay's travel (the Boatbug, the submersible's map).
 
+**The Bay's wishes and people: done** (feat/bay-wishes). The 19 quests are ten tasks (`BAY_WISHES`,
+tools/gen-collectibles.js): the main objective Strength of the Sea (Bay Crest, three parts) and nine
+wishes, with their giver or the Bay's own Wishwall, what they ask for on the Map, what posts them,
+their Act and the road's points. Read in the scenes, the FSMs and the quest assets of 1.1.33339:
+- **What opens the Bay**: Aqueduct_05's wall, from Fleatopia, so it's Act 2's; Bilewater's way
+  (Shadow_23) opens only from the Bay's side. `gen-spots.js` ACT2_DOORS has that one and the Act 1
+  flood leaves the bay_* rooms to the ways, as any other.
+- **Rebuilding the Bay** (`Bay Donation 2`) has its asset and its texts but nobody offers it in any
+  scene, and the wiki doesn't name it: left out, its point too (the game's 33.5 is 32.5 to be had).
+  `gen-collectibles.js` stops if a patch ever offers it.
+- **On no map**, so without a mark: Hatchery Rock, where Sea of Sorrow ends, and the open water
+  where Bugs Adrift's raft is (its mark is the Boatbug's, who takes you). Reeler's Rite's twelve
+  reelbugs have no mark either.
+- **A person in several places** holds one at a time by the save (tools/gen-people.js HAND): the
+  Fisher by his walk's timer, the raiders' captain, Meego, Seth by `SethNpcLocation`…
+
 **How the game shows the open sea** (read from Assembly-CSharp and the map prefabs, 1.1.33339; the
 design round is design/03-redesign.md, step 6d). The sea is ten **isolated groups** under four zone
 maps, each a `GameMapIsolatedSceneGroup` (its `quickMapPosition`, its `areaNameOverride`):
@@ -2106,9 +2122,54 @@ them (3795 × 2237 px, Pharloom's pixels unchanged; 54 new marks in the islands'
 other pin. FREE has `BaySubmersibleDidFirstTravel`; js/savefile.js MAP_FLAGS reads the Bay's and
 the five sea maps (the Bay had shown faint for every save); js/collectibles.js AREAS has the Bay's
 and the islands' names from the game's text. The islands' outdoor rooms are filled and fade at
-their edges: the game's own sprites (the open air around each island), not a backdrop. Left: Bay_Raft
-(Reelers' Raft, in Undersea but on no island, no drawing), Hatchery Rock (no room on the map), and
-and where the six maps are had (their marks), with the Bay's shop.
+their edges: the game's own sprites (the open air around each island), not a backdrop.
+
+**The Bay's shop, its travel and the sea's maps** (12 December 2026): built, from the game's files
+(1.1.33339). `tools/extract-shops.py` reads Squill's stock (`Bay Shopkeeper Stock`: seven things, no
+conditions) and the Boatbug's fares (`BayBoatbugShop` → js/shop.js BOAT). The six maps are marks: the
+Bay's (80) and the Undersea's (120) at Squill's, the other four lying in Gamorga (Bay_Island_Lab),
+the fort (Bay_Fort_11), the Dauntilus (Bay_Ship_01; two more rooms carry stray copies of it, outside
+their bounds) and the Drowned Depths (Bay_Cave_08). Three Memory Lockets join the 20 (Squill's,
+Bay_Fort_Sub's and Reeler's Rite's). The travel: the Boatbug goes between the Bay and an island for
+rosaries, from the start; each farther island by another's spyglass (Twin Isles → Sharpshoal Reef →
+Scourer's Fort → Saltbreak Manor; Clambite Cove → Gamorga, with the Lightning Bulb, had on Reelers'
+Raft in Bugs Adrift). The lever in Bay_Island_Basement_03 drops the Seaswimmer
+(`UnlockedBaySubmersible`): free, from any stop to any other, and the Boatbug is gone: from the
+Drowned Depths' first visit she's in Scourer's Fort's brig (Bay_Fort_11), whose lock, opened with the
+Brig Key, brings her back (`BoatbugReturned`), no longer to travel but to catch Flinn. The Pillars (Gurly, with Abersham driven off), the Drowned Depths (Meego, Bay Final
+Treasure taken) and Hatchery Rock (Meego, the Lodestone given) are the Seaswimmer's alone. From
+Hatchery Rock it won't leave: the way back is the Dauntilus's end (Bay_Ship_03 → Bay_Ship_Escape →
+Bay_Treasure_Island), and its stop goes with `upgradedSeafarerCrest`. js/rooms.js `SEA` and `walk`
+have it, so a bench on any island reaches the rest; js/savefile.js lit carries the four checks no pin
+says. Not placed: Bay Saltpilo (in no stock), Reelers' Raft and Hatchery Rock (no room on the map;
+told on the Boatbug's and the Dauntilus's cards).
+
+**Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
+is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
+Act 3:
+- **Saltpillo** lies in Bay_Fort_11. **Linecaster**: Saltservant Scratch (Bay_Mansion_Interior) gives
+  it on taking Reeler's Rite, not at its end. **Deep Pearl**: left by Plasmidia in Bay_Cave_10, who
+  only rises to the Linecaster with the Lifeblood Lure, past the lock of Scratch's Bedchamber Key (36
+  kinds of reelbug). **Seafarer**: the shrine of Bay_Fort_08. tools/gen-how.js HAND, tools/gen-spots.js
+  HAND, tools/gen-collectibles.js WHERE_SEA, tools/gen-requires.js HAND.
+- **Salt Satchel** (the wish Retrieve Fishing Hooks) and **Trextant** (Squill, Bay_Shop, 350
+  rosaries) get their way and mark by themselves once js/collectibles.js WISHES and js/shop.js SHOP
+  have their source: gen-how's PENDING names the two, and any other without a way stops the run.
+- **The evolution** has no mark: its shrine is at Hatchery Rock (bay_treasure_island), no room of
+  the map. Progress names its wish (Sea of Sorrow) and the place.
+- **Ten marks the completionist's list lacks** (gen-spots SEA_EXTRAS, last of the extras): three
+  Relics, three keys, the two lures, Reeler's Memento and the Pearl Cluster (a purse item now, 480
+  rosaries; the keys join the Inventory). Left for their own work: the wishes' things (Lodestone,
+  Groll Plume, Lightning Bulb, the squib jigs, the eggs), the keepsakes (Bright Shells, the Lookout's,
+  Scourer's Flag) and the Brig's lock (it keeps BoatbugReturned: the Boatbug's).
+- **Figures from the game's files** where the wiki has none (tools/extract-tools.py DAMAGE, its header
+  says how the game's code uses each; gen-data.js GAME_FIGURES, which checks the ammo and refill rules
+  against every base red Tool): the Saltpillo's uses, refill, burst and cloud; the Salt Satchel's +20%
+  on the Needle Strike, in the modifiers' sum, and its tick; the Seafarer's Bind (3 x 1 mask, 2.01 s)
+  and rends (1x; charged 1x + 3 x 0.333). From the wiki: her Needle Strike, the Linecaster's damage.
+  Not given: the Deep Pearl's and the Trextant's, said by their own text (the Pearl's shield comes
+  back after 7 needle hits or a bench; whether it takes a two-mask hit whole wasn't read), and how
+  fast a rend follows.
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about

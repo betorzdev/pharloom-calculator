@@ -214,7 +214,8 @@
       skills: named(D.SKILLS, CP.SKILLS, CO.WHERE.skills, 'skills').sort(byAct),
       // The Crests and the Seafarer's evolution, its own point of the game's % (design/03-redesign.md, step 1g, 1 A).
       crests: [...named(D.CRESTS, CP.CRESTS, CO.WHERE.crests, 'crests'), { name: t('crestEvolved', { crest: pick(D.CRESTS.find((x) => x.id === 'seafarer').name), n: num(2) }),
-        got: !!g && !!g.seafarerUp, ...where(CO.WHERE.crests, 'seafarer'), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort(byAct),
+        // Its shrine is the end of Sea of Sorrow, at Hatchery Rock, which the game's map doesn't draw: said by its wish.
+        got: !!g && !!g.seafarerUp, act: CO.WHERE.crests.seafarer[0], area: null, sub: [t('pgHatchery')], how: t('howWish', { wish: pick(SS.quests.CHAIN['Bay Final Treasure Final'].name) }), icon: 'assets/icons/crests/seafarer-2.webp', mark: 'seafarer-up' }].sort((a, b) => a.act - b.act || !a.area - !b.area || byAct(a, b)),
       masks: pieces('mask-shard').sort(byAct),
       needle: pieces('needle', (k) => pick(D.NEEDLES[k + 1].name)),
       hearts: pieces('silk-heart').sort(byAct),
@@ -319,7 +320,8 @@
   /* Where a wish is posted: its Wishwall (the first stage of it a board lists: the Lost Fleas' is on
      Bone Bottom's, though Mooshka offers it too), else who offers it in person, as js/spots.js GIVER
      keys them (a room, or 'room:who'). */
-  const WALLS = [['Bonetown', 'bonebottom', 'BONEBOTTOM'], ['Belltown', 'bellhart', 'BELLHART'], ['Song_Enclave', 'songclave', 'ENCLAVE']];
+  const WALLS = [['Bonetown', 'bonebottom', 'BONEBOTTOM'], ['Belltown', 'bellhart', 'BELLHART'], ['Song_Enclave', 'songclave', 'ENCLAVE'],
+    ['Bay_01', 'bay', 'PHARLOOM_BAY']];
   function wishSource(q) {
     let npc = null;
     for (let x = q; x; x = QU.CHAIN[x] && QU.CHAIN[x].prev) {
@@ -410,10 +412,12 @@
   // A section's head as the pane's: a centred title over its filigree (design/80, E), and its count.
   const tasksHead = (title, list, g) => `<div class="pg-tasks-head"><h3>${esc(title)}</h3><img src="assets/icons/tasks/spacer.webp" alt="" loading="lazy">${tally(list, g)}</div>`;
   /* The main objectives: the one you're on (those of your Act not done, two at most; in Free mode
-     the first not marked), large with the pane's words, and all 21 on a line by Act, the done lit. */
+     the first not marked), large with the pane's words, and all of them on a line by Act, the done lit. */
   function mainHtml(list, g) {
     const open = list.filter((x) => !x.got);
     const now = (g ? open.filter((x) => !x.later) : open).slice(0, 2);
+    // Sea of Sorrow's runs beside the story's: shown too once it's under way.
+    for (const x of g ? open : []) if (x.on && x.beside && !now.includes(x)) now.push(x);
     const cur = now.length ? now : open.slice(0, 1);
     const track = [1, 2, 3].map((a) => `<li class="pg-track-act"><span class="pg-track-n">${esc(t('saveAct', { n: num(a) }))}</span><ul class="pg-track-row">${list.filter((x) => x.act === a)
       .map((x) => `<li class="${x.got ? 'is-done' : ''}${cur.includes(x) ? ' is-now' : ''}" title="${esc(x.name)}"><img src="${x.icon}" alt="${esc(x.name)}" loading="lazy">${x.got ? `<span class="sr-only">${esc(t('pgGot'))}</span>` : ''}</li>`).join('')}</ul></li>`).join('');
@@ -434,9 +438,11 @@
     const all = CO.WISHES.map((w, i) => ({ w, i })).filter(({ w }) => !mode || !w[5] || w[5] === mode).map(({ w, i }) => {
       const main = w[0] === 'main-objectives', q = wishQuest(w) || TASK_QUEST[w[2][1]], e = (q && QU.CHAIN[q]) || {};
       const got = !!g && g.wishes.includes(i);
-      return { i, name: pick(w[4]), got, act: w[1], icon: taskIcon(w), main, src: main || !q ? {} : wishSource(q), loc: q ? wishLoc(q) : '',
+      // An objective of several stages says the one it's on (Strength of the Sea's three).
+      const beside = main && !!e.expansion, stage = beside ? QU.CHAIN[taskStages(q).find((s) => !(g && (g.quests || []).includes(s))) || q] : e;
+      return { i, beside, on: main && taskStages(q).some((s) => taken.has(s)), name: pick(w[4]), got, act: w[1], icon: taskIcon(w), main, src: main || !q ? {} : wishSource(q), loc: q ? wishLoc(q) : '',
         next: got || main || !q ? null : wishNext(q, g, own, onMap),
-        desc: e.desc ? pick(e.desc).split('\n')[0] : '', later: !!g && !got && w[1] > g.act,
+        desc: stage.desc ? pick(stage.desc).split('\n')[0] : '', later: !!g && !got && w[1] > g.act,
         focus: got ? null : pin(w, i), promise: !g || got || main ? null : wishState(w, taken, g),
         posts: got || main || !q ? { lines: [] } : wishPosts(q, g) };
     });
@@ -731,6 +737,14 @@
        Strengthening    enclaveLevel 2 (Building Up Songclave done) and enclaveDonation2_Available
                         (4 of Songclave's board done, then a rest outside it)
        Final Audience   songChevalierQuestReady (above, knightPosts)
+       Sea of Sorrow's (read 12-Dec-2026, patch 1.1.33339; posting.bay, in the slots read since):
+       The Forgotten Sea  BelltownCouriersMet (My Missing Brother), visitedAbyss, Act 3 and the Bay
+                        not entered yet; entered without it, it's never posted: Tipp and Pill are told
+       Pharloom Bay Supplies  BelltownCouriersOpenedBay (The Forgotten Sea handed in, or they're told)
+       Abersham         Mercy for the Scoured done and UnlockedBaySubmersible (the Seaswimmer)
+       Sea of Sorrow    smeebugSentQuest: the scourers' attack on the Bay beaten (it comes once the
+                        Crest of Strength of the Sea is had and the Seaswimmer freed), then a rest away
+       Bugs Adrift      DiscoveredLocation_Blue: Gamorga seen from Clambite Cove's telescope
      and the wishes another waits for (App.wishWaits). Each step: { icon, text, n, of, done, keys
      (its marks on the Map, nearest first when the pin opens it), wish (a wish step: that wish's
      WISHES index) }. With a save that read these, { posted: true } once its wall shows it, else
@@ -740,7 +754,9 @@
     pavo: 'assets/map/people/bellhart-greeter.webp', maps: 'assets/map/icons/i_map.webp', cloak: 'assets/icons/arts/faydown-cloak.webp',
     groal: 'assets/icons/journal/groal-the-great.webp', dancers: 'assets/icons/journal/cogwork-dancers.webp', sherma: 'assets/map/people/sherma.webp',
     ward: 'assets/map/icons/i_key_whiteward.webp', board: 'assets/icons/wishes/board.webp', cog: 'assets/map/icons/cog_heart_pieces.webp',
-    sentinel: 'assets/icons/journal/second-sentinel.webp', melody: 'assets/icons/pieces/melody-conductor.webp' };
+    sentinel: 'assets/icons/journal/second-sentinel.webp', melody: 'assets/icons/pieces/melody-conductor.webp',
+    couriers: 'assets/map/people/couriers-shop.webp', abyss: 'assets/icons/journal/void-mass.webp', sub: 'assets/map/pins/pin_sub.webp',
+    captain: 'assets/map/people/bay-pirate-boss.webp' };
   // Where the Second Sentinel walks once woken (js/people.js song-knight's spots, its Cog_10 one aside).
   const KNIGHT_SPOTS = ['npc:song-knight:hang_02', 'npc:song-knight:hang_07', 'npc:song-knight:song_07', 'npc:song-knight:song_24'];
   const CLAVE_BOARD =Object.keys(QU.FROM || {}).filter((q) => QU.FROM[q].board === 'Song_Enclave');
@@ -801,7 +817,22 @@
             keys: KNIGHT_SPOTS },
         { icon: STEP_IC.bench, text: t('pgStepRest'), done: !!s.ready }];
     },
+    'Courier Bay Access Pt2': (g, p) => (p.entered ? [{ icon: STEP_IC.couriers, text: t('pgStepTalk', { npc: personName('couriers') }), done: p.couriers, keys: ['shop:couriers:0'] }] : [
+      { wish: wishAt('Save Courier Tall'), done: p.couriersMet },
+      { icon: STEP_IC.abyss, text: t('pgStepEnter', { area: areaName('ABYSS') }), done: p.abyss }]),
+    'Courier Delivery Bay': (g, p) => [{ wish: wishAt('Courier Bay Access Pt2'), done: p.couriers }],
+    'Giant Gull Hunt': (g, p) => [
+      { wish: wishAt('Bay Donation 1'), done: (g.quests || []).includes('Bay Donation 1') },
+      { icon: STEP_IC.sub, text: t('pgStepSub'), done: p.sub }],
+    'Bay Final Treasure Final': (g, p) => [
+      { wish: wishAt('Bay Crest Pt3'), done: (g.quests || []).includes('Bay Crest Pt3') },
+      { icon: STEP_IC.sub, text: t('pgStepSub'), done: p.sub },
+      { icon: STEP_IC.captain, text: t('pgStepBeat', { foe: personName('bay-pirate-boss'), area: areaName('PHARLOOM_BAY') }), done: p.attack, keys: ['npc:bay-pirate-boss:'] },
+      { icon: STEP_IC.bench, text: t('pgStepRestOut', { area: areaName('PHARLOOM_BAY') }), done: p.meego }],
+    'Obtain Lightning Shield': (g, p) => [{ icon: STEP_IC.maps, text: t('pgStepSpot', { area: areaName('BAY_LOCATION_BLUEISLAND'), from: areaName('BAY_LOCATION_CLAM') }), done: p.gamorga }],
   };
+  // Sea of Sorrow's: their rules read only in a slot that has its fields (posting.bay).
+  const BAY_STEPS = new Set(['Courier Bay Access Pt2', 'Courier Delivery Bay', 'Giant Gull Hunt', 'Bay Final Treasure Final', 'Obtain Lightning Shield']);
   // Whether its wall shows it now, by the quest's own test (above).
   const POSTED = {
     'Belltown House Start': (g, p) => g.needle > 0 && p.relic && p.greeter,
@@ -810,6 +841,11 @@
     'Save Sherma': (g, p) => p.balm,
     'Songclave Donation 2': (g, p, s) => (s.clave || 0) >= 2 && p.clave2,
     'Song Knight': (g, p, s) => !!s.ready,
+    'Courier Bay Access Pt2': (g, p) => p.couriersMet && p.abyss && g.act === 3 && !p.entered,
+    'Courier Delivery Bay': (g, p) => p.couriers,
+    'Giant Gull Hunt': (g, p) => (g.quests || []).includes('Bay Donation 1') && p.sub,
+    'Bay Final Treasure Final': (g, p) => p.meego,
+    'Obtain Lightning Shield': (g, p) => p.gamorga,
   };
   // The Map's marks now, by key, for the steps' ways (wishNext keeps those there and not had).
   const onMapNow = () => new Map((App.mapApi ? App.mapApi.list() : []).map((m) => [m.key, m]));
@@ -821,12 +857,12 @@
     return id;
   }
   function wishNext(q, g, own, marks = new Map()) {
-    if (own && ((own.quests || []).includes(q) || (own.taken || []).includes(q))) return null;
+    if (own && ((own.quests || []).includes(q) || taskStages(q).some((x) => (own.taken || []).includes(x)))) return null;
     const waits = App.wishWaits(wishAt(q), own);
     if (!STEPS[q] && !waits.length) return null;
     const p = own && own.posting && own.posting.read ? own.posting : null;
     const s = (own && own.sentinel && own.sentinel.read ? own.sentinel : null) || {};
-    const read = q === 'Song Knight' ? !!s.read : !!p;
+    const read = q === 'Song Knight' ? !!s.read : !!p && (!BAY_STEPS.has(q) || !!p.bay);
     if (own && read && STEPS[q] && POSTED[q](own, p || {}, s)) return { posted: true };
     const base = own && read ? own : { quests: [], pieces: [], maps: [], needle: 0 };
     const steps = [...waits.map((j) => ({ wish: j, done: false })), ...(STEPS[q] ? STEPS[q](base, p || {}, own && read ? s : {}) : [])].map((x) => {
@@ -994,7 +1030,7 @@
   function groupRows(name, g, required) {
     // cur: the game the Tasks tab reads (a save, Free mode's marks or none), so the pins agree.
     const done = new Set(g ? g.quests : []), pin = taskPin(cur);
-    return QU.GROUPS[name].quests.filter((q) => q.required === required)
+    return QU.GROUPS[name].quests.filter((q) => q.required === required && (A.offered(q.quest) || done.has(q.quest)))
       .map((q) => wishRow(A.missing(q.quest, done, required ? undefined : q.value), done.has(q.quest), done, g, pin)).sort(byAct);
   }
   /* The caravan, while it isn't in Fleatopia (js/acts.js LEGS, caravanOf): its next move, from the
@@ -1099,7 +1135,7 @@
   const QUEST = (n) => `assets/map/pins/quest_map_icon_${n}.webp`;
   const PORTRAIT = (id) => `assets/icons/journal/${id}.webp`;
   const BOARD = 'assets/icons/wishes/board.webp';
-  const WISH_ICON = new Set(['wayfarer', 'gather', 'donate', 'hunt', 'grand-hunt', 'delivery', 'learn', 'sprint', 'witness', 'steel']);
+  const WISH_ICON = new Set(['wayfarer', 'gather', 'donate', 'hunt', 'grand-hunt', 'delivery', 'learn', 'sprint', 'witness', 'catch', 'steel']);
   const wishArt = (i) => { const ty = i >= 0 ? CO.WISHES[i][0] : null; return WISH_ICON.has(ty) ? `assets/icons/wishes/${ty}.webp` : BOARD; };
   const TASK_ART = (q) => `assets/icons/tasks/main-${slug(q)}.webp`;
   const END_ART = { fall: 'Black Thread Pt0', chapel: 'Black Thread Pt1 Shamans', 'bell-eater': 'Bellbeast Rescue', 'dark-below': 'Black Thread Pt2 Abyss',

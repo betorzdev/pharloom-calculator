@@ -56,7 +56,8 @@ The order, and why:
 
 1. `text`, `wiki`, `completionist`: the network sources (`--offline` skips them).
 2. `items`, then `wiki-data`: `tools/extract-tools.py` lists the game's own Tools and Crests
-   (`kb/data/game/tools.json`: save names, name keys, colours, which count for the %), which the
+   (`kb/data/game/tools.json`: save names, name keys, colours, which count for the %, and the figures the wiki leaves
+   TBD for Sea of Sorrow's), which the
    generators fall back on when the wiki or the completionist trails a patch (Sea of Sorrow's five
    Tools, 12-Dec-2026), and `tools/extract-journal.py` its Journal (`kb/data/game/journal.json`: the
    entries in order, the kills each needs, which Nuu's reward needs, and the health and modifiers of

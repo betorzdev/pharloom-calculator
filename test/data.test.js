@@ -50,12 +50,13 @@ test('the Tools: 20 red, 21 blue and 12 yellow, plus the upgraded twins, the Ste
   assert.equal(barbed.color, 'yellow');
   assert.equal(barbed.name.es, 'Cilicio');
   // Every red Tool has ammo per Tool Pouch level, but the Needle Phial and the Linecaster, which
-  // have no limit, and Saltpillo, whose page doesn't give it per level yet.
+  // have no limit; Saltpillo's is the game's own (tools/gen-data.js GAME_FIGURES).
   for (const t of D.TOOLS.filter((x) => x.color === 'red')) {
     if (t.id === 'needle-phial' || t.id === 'linecaster') assert.equal(t.ammo, null);
-    else if (t.id === 'saltpillo') assert.equal(t.ammo, undefined);
     else assert.equal(t.ammo.length, 5, t.id);
   }
+  const salt = D.TOOLS.find((t) => t.id === 'saltpillo');
+  assert.deepEqual([salt.ammo, salt.refill], [[5, 6, 7, 8, 10], { shards: 8 }]);
 });
 
 test('Tool damage is read into hits that add up to the wiki\'s totals', () => {
@@ -70,6 +71,12 @@ test('Tool damage is read into hits that add up to the wiki\'s totals', () => {
   assert.deepEqual(spear.hits.map(total), [23, 38, 53, 62, 77]);
   assert.deepEqual(tool('silkshot').attacks.map((a) => a.id).sort(), ['architect', 'forge', 'original']);
   assert.ok(tool('flintslate').attacks[0].bonus && tool('pollip-pouch').attacks[0].bonus);
+  // Sea of Sorrow's, from the game's files where the wiki has no row: the Saltpillo's burst and five
+  // ticks of its cloud, the Satchel's one tick a Needle Strike, the Linecaster's infobox.
+  assert.deepEqual(tool('saltpillo').attacks.map((a) => a.hits.map(total)), [[6, 10, 13, 17, 20], [10, 15, 20, 30, 35]]);
+  assert.ok(tool('saltpillo').attacks[1].bonus && tool('salt-satchel').attacks[0].bonus);
+  assert.deepEqual(tool('salt-satchel').attacks[0].hits.map(total), [1, 2, 2, 3, 3]);
+  assert.deepEqual(tool('linecaster').attacks[0].hits.map(total), [2, 2, 2, 3, 3]);
   const storm = D.SKILLS.find((s) => s.id === 'thread-storm');
   assert.deepEqual(storm.attacks.map((a) => a.hits.map(total)), [[17, 30, 43, 56, 69], [23, 36, 55, 74, 93]]);
 });
@@ -78,9 +85,11 @@ test('the Crests: seven, with every locked slot opened by the 20 Memory Lockets,
   assert.deepEqual(D.CRESTS.map((c) => c.id), ['hunter', 'reaper', 'wanderer', 'beast', 'witch', 'architect', 'shaman', 'seafarer']);
   const locked = D.CRESTS.filter((c) => !c.expansion).reduce((a, c) => a + c.slots.red[1] + c.slots.blue[1] + c.slots.yellow[1], 0);
   assert.equal(locked, 20);
-  // The Seafarer: its page's slots, the game's name, no Needle Strike until the damage page has one
+  // The Seafarer: its page's slots, the game's name, the damage page's Needle Strike (5 or 6 hits) and the rend
   const sea = D.CRESTS.find((c) => c.id === 'seafarer');
-  assert.deepEqual([sea.expansion, sea.key, sea.name.es, sea.strike], [true, 'CREST_SEAFARER', 'Navegante', undefined]);
+  assert.deepEqual([sea.expansion, sea.key, sea.name.es, sea.strike.minHits], [true, 'CREST_SEAFARER', 'Navegante', 5]);
+  assert.deepEqual(sea.strike.hits, [[[3, 6]], [[5, 6]], [[7, 6]], [[9, 6]], [[12, 6]]]);
+  assert.deepEqual(sea.rend.hits, [[1, 1]]);
   assert.deepEqual(sea.slots, { skill: 1, red: [1, 1], blue: [1, 1], yellow: [1, 1] });
   const hunter = D.CRESTS[0];
   assert.deepEqual(hunter.strike.hits[4], [[29, 2]]);   // 29 × 2 at the Pale Steel Needle
@@ -331,10 +340,10 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
   assert.equal(missing.length, 7);
 });
 
-test('the shops, from the game: nine vendors, prices in rosaries, every piece bought joined to its flag', () => {
+test('the shops, from the game: ten vendors, prices in rosaries, every piece bought joined to its flag', () => {
   const S = require('../js/shop.js');
-  assert.deepEqual(Object.keys(S.VENDORS).sort(), ['forge-daughter', 'frey', 'grindle', 'jubilana', 'mort', 'mottled-skarr', 'pebb', 'shakra', 'twelfth-architect']);
-  // Bay Saltpilo, Sea of Sorrow's, is in no stock either (1.1.33339); the Bay's own is left for its vendor.
+  assert.deepEqual(Object.keys(S.VENDORS).sort(), ['forge-daughter', 'frey', 'grindle', 'jubilana', 'mort', 'mottled-skarr', 'pebb', 'shakra', 'squill', 'twelfth-architect']);
+  // Bay Saltpilo, Sea of Sorrow's, is in no stock either (1.1.33339), Squill's included.
   assert.deepEqual(S.UNSOLD, ['Bay Saltpilo', 'Belltown Tool Pouch', 'Forge Tacks Tool', 'Grindle Reserve Bind']);
   for (const x of S.SHOP) {
     assert.ok(S.VENDORS[x.vendor], x.item);
@@ -357,22 +366,20 @@ test('how to get each thing of the 100%: every one has a way, and every way join
   const COUNTS = new Set(['mask-shard', 'spool-fragment', 'crafting-kit', 'tool-pouch', 'needle', 'silk-heart']);
   const want = {
     tools: CO.COUNTED.map((g) => g[0]), crests: CP.CRESTS, skills: CP.SKILLS, arts: CP.ARTS,
-    // and the one melody learned from someone (the Vaultkeeper's, from Cardinius).
-    pieces: CO.PIECES.map((p, i) => (COUNTS.has(p[0]) || (p[0] === 'melody' && p[2][1] === 'HasMelodyLibrarian') ? String(i) : null)).filter((i) => i !== null),
+    // and the one melody learned from someone (the Vaultkeeper's, from Cardinius), and the Memory Lockets a shop sells or a wish gives.
+    pieces: CO.PIECES.map((p, i) => (COUNTS.has(p[0]) || (p[0] === 'memory-locket' && (p[2][0] === 'quest' || /^Purchased/.test(p[2][1]))) || (p[0] === 'melody' && p[2][1] === 'HasMelodyLibrarian') ? String(i) : null)).filter((i) => i !== null),
   };
   const ways = [];
   for (const [cat, ids] of Object.entries(want)) {
     assert.deepEqual(Object.keys(H.HOW[cat]).sort(), [...ids].sort(), cat);
     for (const id of ids) {
-      // Sea of Sorrow's Tools and Crest get theirs with the site's Bay (design/00-study.md §9).
-      if (!H.HOW[cat][id].length && ((D[cat.toUpperCase()] || []).find((x) => x.id === id) || {}).expansion) continue;
       assert.ok(H.HOW[cat][id].length, `${cat}.${id} has no way`);
       H.HOW[cat][id].forEach((w) => ways.push([`${cat}.${id}`, w]));
     }
   }
   // 56 Tools (51 and Sea of Sorrow's 5), 7 Crests (6 and the Seafarer), 6 Silk Skills, 7 abilities;
-  // 20 + 18 + 4 + 4 + 4 + 3 pieces and a melody.
-  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 54]);
+  // 20 + 18 + 4 + 4 + 4 + 3 pieces, a melody, the three Memory Lockets sold and the wish's.
+  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 58]);
   assert.ok(H.HOW.everbloom.length);
   H.HOW.everbloom.forEach((w) => ways.push(['everbloom', w]));
   for (const [where, w] of ways) {
@@ -524,14 +531,14 @@ test('how bosses stagger, from the game: the wiki\'s hit count is the maximum pl
 
 test("the purse: every item has its game text, what breaks into what, and the Shell Shards' capacity", () => {
   const ids = new Set(D.ITEMS.map((x) => x.id));
-  assert.equal(CO.PURSE.length, 10);
+  assert.equal(CO.PURSE.length, 11);
   for (const [id, save, cur, worth, max] of CO.PURSE) {
     assert.ok(ids.has(id), `no item ${id}`);
     assert.ok(save && ['rosaries', 'shards'].includes(cur) && worth >= 0 && max >= 1, id);
   }
-  // The wiki's values: the strings 30, 60, 120, 220 and 340 rosaries; the shards' things 80, 140, 220 and 60.
+  // The wiki's values: the strings 30, 60, 120, 220 and 340 rosaries, Sea of Sorrow's Pearl Cluster 480; the shards' things 80, 140, 220 and 60.
   const worth = Object.fromEntries(CO.PURSE.map((p) => [p[0], p[3]]));
-  assert.deepEqual(['frayed-rosary-string', 'rosary-string', 'rosary-necklace', 'heavy-rosary-necklace', 'pale-rosary-necklace'].map((k) => worth[k]), [30, 60, 120, 220, 340]);
+  assert.deepEqual(['frayed-rosary-string', 'rosary-string', 'rosary-necklace', 'heavy-rosary-necklace', 'pale-rosary-necklace', 'pearl-cluster'].map((k) => worth[k]), [30, 60, 120, 220, 340, 480]);
   assert.deepEqual(['shard-bundle', 'beast-shard', 'pristine-core', 'hornet-statuette'].map((k) => worth[k]), [80, 140, 220, 60]);
   // 400 shards at the base, 100 more per Tool Pouch level: 800 at the top.
   assert.deepEqual(D.HORNET.shells, { base: 400, perPouch: 100 });
