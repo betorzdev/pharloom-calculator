@@ -2033,10 +2033,10 @@ completion past 100% and the refresh first, then all the expansion's content, sp
   place yet for phase 2, said in their output: the wishes' givers and requirements, the Bay's
   shop (Squill's, `extract-shops.py` LATER), the Journal's 28 new entries (their rooms and damage
   are read, not written), the Tools' ways and rooms.
-- **The open sea isn't drawn yet**: the game's map has six new areas. Pharloom Bay joins the rest
-  (east of Bilewater) and is drawn; five (Undersea, BlueIsland, Bay_Fort, Galleon, Kelp_Forest)
-  lie over one another east of it, each shown by its own map (`HasBaySeaMap`…), their rooms a
-  level deeper. `tools/extract-map.py` SEA_LATER leaves them out until their design. The Bay joins
+- **The open sea wasn't drawn yet** (it is since phase 2, below): the game's map has six new
+  areas. Pharloom Bay joins the rest (east of Bilewater) and is drawn; five (Undersea, BlueIsland,
+  Bay_Fort, Galleon, Kelp_Forest) lie over one another east of it, each shown by its own map
+  (`HasBaySeaMap`…), their rooms a level deeper. `tools/extract-map.py` left them out. The Bay joins
   Bilewater (Shadow_23) to the Aqueduct (Aqueduct_05), round the Grand Gate: gen-spots' Act 1 flood
   doesn't go through bay_* rooms until what opens them is read.
 - **The base game moved too**: the High Halls' area (`Hang`) is inside Cog on the map now
@@ -2056,6 +2056,46 @@ completion past 100% and the refresh first, then all the expansion's content, sp
 Phase 2 (all of Sea of Sorrow's content, through /orchestrate): the open sea's map (a design
 round first), the Bay's wishes and people, the Journal's new entries, the Tools' and Crest's ways,
 rooms and Acts, Squill's shop, the Bay's travel (the Boatbug, the submersible's map).
+
+**How the game shows the open sea** (read from Assembly-CSharp and the map prefabs, 1.1.33339; the
+design round is design/03-redesign.md, step 6d). The sea is ten **isolated groups** under four zone
+maps, each a `GameMapIsolatedSceneGroup` (its `quickMapPosition`, its `areaNameOverride`):
+Undersea's six (Bay_Island_Twins, _Clam, _Test, _Pillars, _Tavern and Bay_Mansion: Twin Isles,
+Clambite Cove, Sharpshoal Reef, The Pillars, The Salty Shell, Saltbreak Manor; `HasBaySeaMap`),
+BlueIsland's Bay_Island (Gamorga, `HasBlueIslandMap`), Bay_Fort (Scourer's Fort, `HasBayFortMap`),
+Galleon (The Dauntilus, `HasBayGalleonMap`) and Kelp_Forest (Drowned Depths, `HasBayKelpForestMap`).
+Their parents sit on top of one another east of the Bay (Undersea, BlueIsland, Bay_Fort and Galleon
+at one point, Kelp_Forest near it), because **the game never shows two at once**:
+`GameMap.EnableUnlockedAreas` always turns the isolated groups off on the pause map, and
+`GameMap.IsOnIslandMap` (the current scene's `GameMapScene` has a `ParentSceneGroup` whose map is
+unlocked) shows that one group alone, with every other zone and the main quest pins off;
+`IsIslandMapZone` names the zones (14, 42, 43, 44: the Bay, Kelp_Forest, Bay_Fort, Undersea).
+The wide map does the same: `InventoryWideMap.get_PositionOffset` centres it on
+`soloIslandPosition`, and `InventoryItemWideMapZone.get_IsUnlocked` lets only the item of zone 44
+(Wide_map_Undersea, east of Wide_map_Bay) through on an island, hidden everywhere else. Nothing of
+the open sea is drawn on Pharloom's map: Bay_Raft (Reelers' Raft) and the `*_sub` pieces have no
+sprite. The sea's overview is the **Seaswimmer's travel map** ("Bay Sub Travel Map", title
+`BAY_SUB_MAP_TITLE` «UNDERSEA», art in the `Bay_Undersea_Map` atlas): its `FastTravelMap*` pieces are
+the islands' outlines and each stop is a `BaySubTravelMapButton` (enum `BaySubTravelLocations`)
+shown by a bool: Bay, Twins, Clam and Tavern always, the rest once found
+(`DiscoveredLocation_Reef`, `_Pillars`, `_Blue`, `_Fort`, `_Mansion`, `_DeepCave`, `_Armada`;
+Armada, Hatchery Rock, the Dauntilus's stop, gone with `upgradedSeafarerCrest`).
+Each island also has the game's own Seaswimmer pin: a "Boat Pin" in its mooring room (and the
+Bay's in Bay_01), drawn once Hornet has travelled by Boatbug or Seaswimmer, its sprite `pin_boat`
+(the Boatbug) until `BaySubmersibleDidFirstTravel` and `pin_sub` after; the Dauntilus has none.
+
+**The open sea on the Map** (12 December 2026, design/03-redesign.md step 6d, Albert's 1A 2A 3A):
+built. `tools/extract-map.py` reads each island as an area of its own (root / island / piece, its
+zone's bool its map, its `areaNameOverride` its name in ZONES), lays it out on Pharloom's map at
+SEA_PLACE (the site's layout: east of the Bay, at the game's scale), grows the frame east to hold
+them (3795 × 2237 px, Pharloom's pixels unchanged; 54 new marks in the islands' rooms) and puts their benches and the ten Seaswimmer stops
+(kind `seaswimmer`, lit by `DiscoveredLocation_*` as the travel map reveals them) after every
+other pin. FREE has `BaySubmersibleDidFirstTravel`; js/savefile.js MAP_FLAGS reads the Bay's and
+the five sea maps (the Bay had shown faint for every save); js/collectibles.js AREAS has the Bay's
+and the islands' names from the game's text. The islands' outdoor rooms are filled and fade at
+their edges: the game's own sprites (the open air around each island), not a backdrop. Left: Bay_Raft
+(Reelers' Raft, in Undersea but on no island, no drawing), Hatchery Rock (no room on the map), and
+and where the six maps are had (their marks), with the Bay's shop.
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about

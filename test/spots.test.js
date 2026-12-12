@@ -96,11 +96,12 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   const LATER = new Set(['map', 'rosaries', 'shards', 'key', 'keyitem', 'bead', 'silk-cocoon', 'lift', 'masked', 'eva']);
   // After them, only the maps and what came after them, the ways kept in playerData (a flag each) and,
   // the doors a key opens no mark had (kb/data/game/gating.json receptacles: Ward_01's) and, last of
-  // all, what the completionist's list lacks of the game's own: Dock_01's two rosary strings, Under_20's Silkeater.
+  // all, what the completionist's list lacks of the game's own: Dock_01's two rosary strings, Bay_Fort_04's and Under_20's Silkeaters.
   const tail = SP.EXTRAS.length - SP.EXTRAS.slice().reverse().findIndex((x) => !['rosary-cache', 'silkeater'].includes(x[0]));
   const ids = (c) => (c[0] === 'any' ? ids(c[1]) : c[1] + ' ' + c[2]);
   assert.deepEqual(SP.EXTRAS.slice(tail).map((x) => x[0] + ' ' + ids(x[2])),
-    ['rosary-cache Dock_01 rosary_string_medium', 'rosary-cache Dock_01 rosary_string_small_half', 'silkeater Under_20 Silk Grub Large Cocoon']);
+    ['rosary-cache Dock_01 rosary_string_medium', 'rosary-cache Dock_01 rosary_string_small_half', 'silkeater Bay_Fort_04 Silk Grub Large Cocoon',
+      'silkeater Under_20 Silk Grub Large Cocoon']);
   const last = tail - SP.EXTRAS.slice(0, tail).reverse().findIndex((x) => !(x[0] === 'lock'));
   assert.ok(SP.EXTRAS.slice(after, last).every((x) => LATER.has(x[0]) || (DOORS.has(x[0]) && x[2][0] === 'flag')), 'only the maps and what came after them');
   // What opens a way that the save keeps in playerData: a flag each, once.
@@ -411,7 +412,13 @@ test('the Flintgems are three Flintbeetles in four places: Bone_04 or Bone_06 by
 
 test("Alchemist's Assistant's three Plasmium buds, each had by its own bool, none by the Plasmium held", () => {
   // As restoreData19 of the author's folder: the wish taken, one Plasmium extracted in Crawl_03.
-  const buds = SP.TASKS.map((x, i) => (x[0] === 'qitem' && x[1] === 'Extractor Blue' ? i : -1)).filter((i) => i >= 0);
+  const all = SP.TASKS.map((x, i) => (x[0] === 'qitem' && x[1] === 'Extractor Blue' ? i : -1)).filter((i) => i >= 0);
+  /* Sea of Sorrow added two pustules in Gamorga's basement with no bool of their own (no
+     PersistentBoolItem: they grow back), one mark, done with the wish alone. */
+  const gamorga = all.filter((i) => SP.TASKS[i][3] === 'Bay_Island_Basement');
+  assert.equal(gamorga.length, 1);
+  assert.deepEqual(SP.TASKS[gamorga[0]][2], ['any', ['quest', 'Extractor Blue']]);
+  const buds = all.filter((i) => !gamorga.includes(i));
   assert.deepEqual(buds.map((i) => SP.TASKS[i][3]), ['Crawl_03', 'Crawl_07', 'Crawl_09']);
   assert.ok(buds.every((i) => SP.XY['task:' + i]), 'each at the bud in its room');
   assert.ok(buds.every((i) => !JSON.stringify(SP.TASKS[i][2]).includes('held')));

@@ -30,7 +30,7 @@
     sisterHint:     { es: 'Calculadora de Hallownest: tu partida de Hollow Knight, el 112 %, el mapa y los amuletos', en: 'Hallownest Calculator: your Hollow Knight save, the 112%, the map and the Charms' },
     // Sea of Sorrow, still being added on the Map and the Journal (js/app.js, sosNote): its name as the game's text.
     sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
-    sosMap:         { es: '{name}: sus islas y lo que hay en ellas aún no están en el Mapa. Las estamos añadiendo.', en: '{name}: its islands and what\'s on them aren\'t on the Map yet. We\'re adding them.' },
+    sosMap:         { es: '{name}: sus Herramientas, su Blasón y sus deseos aún no están en el Mapa. Los estamos añadiendo.', en: '{name}: its Tools, its Crest and its wishes aren\'t on the Map yet. We\'re adding them.' },
     sosJournal:     { es: '{name}: sus entradas aún no están en el Diario. Las estamos añadiendo.', en: '{name}: its entries aren\'t in the Journal yet. We\'re adding them.' },
     sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
                       en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
@@ -314,6 +314,7 @@
     mapPlace_bench1:{ es: 'Banco', en: 'Bench' },   // KEY_BENCH
     mapPlace_bellway:{ es: 'Vía Campana', en: 'Bellway' },   // KEY_BELLWAY
     mapPlace_ventrica:{ es: 'Ventrica', en: 'Ventrica' },   // KEY_TUBE
+    mapPlace_seaswimmer:{ es: 'Nadamarino', en: 'Seaswimmer' },   // BAY_SUBMERSIBLE
     // A Ventrica station by its name in the game, by its scene (js/app-map.js TUBE).
     mapTube_arborium: { es: 'Memorium', en: 'Memorium' },   // TUBE_NAME_ARBORIUM
     mapTube_city:     { es: 'Gran Vía Campana', en: 'Grand Bellway' },   // TUBE_NAME_CITYBELLWAY
@@ -326,6 +327,8 @@
     mapRespawn:     { es: 'Tu punto de reaparición', en: 'Your respawn point' },
     mapClosed:      { es: 'sin abrir', en: 'not open yet' },
     mapToll:        { es: 'sin pagar el peaje', en: 'toll not paid' },
+    // A Seaswimmer stop its travel map doesn't show yet (DiscoveredLocation_*): no game text, written for the context.
+    mapNotFound:    { es: 'aún sin descubrir', en: 'not found yet' },
     mapGroup_upgrades: { es: 'Mejoras', en: 'Upgrades' },
     mapGroup_crest:   { es: 'Blasón', en: 'Crest' },   // PANE_TOOLS
     mapGroup_items:   { es: 'Objetos', en: 'Items' },

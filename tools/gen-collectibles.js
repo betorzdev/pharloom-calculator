@@ -315,6 +315,12 @@ for (const [k, want] of [['mask-shard', 20], ['spool-fragment', 18], ['memory-lo
 for (const z of ['ABYSS', 'BELLHART', 'BONEBOTTOM', 'COGWORK_CORE', 'CORAL_TOWER', 'CRADLE', 'CRAWL', 'DOCKS', 'GRANDGATE',
   'GREYMOOR', 'GROVE', 'HALLS', 'HANG', 'HUNTERS_MARCH', 'LIBRARY', 'MEMORY_RED', 'MISTMAZE', 'MOSSCAVE', 'MOSSTOWN',
   'MOUNTAIN', 'SHELLWOOD', 'SLAB', 'UNDERSTORE', 'WILDS']) if (!AREAS[z]) AREAS[z] = zoneText(z) || fail(`no name for the area ${z}`);
+/* Sea of Sorrow's (1.1.33339): Pharloom Bay, which joins the rest of the map (its MapZone,
+   PHARLOOM_BAY), and the open sea's ten islands, each named by its own map (js/map.js ZONES' name,
+   tools/extract-map.py: BAY_LOCATION_TWINS…, AREA_PIRATE_FLAGSHIP, BAY_DEEPCAVE); js/rooms.js
+   areaOf names their rooms so. */
+const ISLES = Object.values(require('../js/map.js').ZONES).map((z) => z.name).filter(Boolean);
+for (const z of ['PHARLOOM_BAY', ...ISLES]) if (!AREAS[z]) AREAS[z] = zoneText(z) || fail(`no name for the area ${z}`);
 
 /* ── The purse: what breaks into rosaries or shell shards ──
    [site item id, the Collectable's name in playerData.Collectables, the wiki page]. The save names

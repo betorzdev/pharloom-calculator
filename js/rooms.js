@@ -87,9 +87,10 @@
     return cut > 0 ? graphScene(scene.slice(0, cut)) : null;
   }
   /* The ways out of a scene: its doors, and from a station a save has opened (lit: the map's
-     pins by savefile.pinKey, "bellway Bellway_02"), every other open station of its kind. */
+     pins by savefile.pinKey, "bellway Bellway_02"), every other open station of its kind; the
+     Seaswimmer's stops so too (Sea of Sorrow: the islands have no door to the rest). */
   function stationsOf(lit) {
-    const by = { bellway: [], ventrica: [] };
+    const by = { bellway: [], ventrica: [], seaswimmer: [] };
     for (const p of M.PINS) {
       if (!by[p[0]] || (p[4] && !(lit || []).includes(p[0] + ' ' + p[3]))) continue;
       const g = graphScene(p[3]);
@@ -138,8 +139,10 @@
      other scene takes its branch's, the area most of the branch's carry. Four branches carry none
      and are named here; Surface has no area of its own. The Songclave's room
      is named here too: nothing lies in it, but it's an area of its own in the Song branch, and all
-     it hands you is filed under it (its shop's Mask Shard and Spool Fragment, Sherma's). */
-  const AREA_FALLBACK = { Abyss: 'ABYSS', Cradle: 'CRADLE', 'Dust Maze': 'MISTMAZE', Tut: 'MOSSCAVE' };
+     it hands you is filed under it (its shop's Mask Shard and Spool Fragment, Sherma's). Pharloom
+     Bay (Sea of Sorrow) carries none yet. The open sea's islands are each named by the game itself
+     (js/map.js ZONES' name, its own map's areaNameOverride), whatever lies in them. */
+  const AREA_FALLBACK = { Abyss: 'ABYSS', Cradle: 'CRADLE', 'Dust Maze': 'MISTMAZE', Tut: 'MOSSCAVE', Pharloom_Bay: 'PHARLOOM_BAY' };
   const AREA_ROOM = { song_enclave: 'ENCLAVE' };
   let AREA_OF = null, AREA_AT = null;
   const most = (v) => Object.entries(v).sort((a, b) => b[1] - a[1])[0][0];
@@ -162,7 +165,8 @@
       AREA_AT = new Map([...Object.entries(at).map(([k, v]) => [k, most(v)]), ...Object.entries(AREA_ROOM)]);
     }
     const r = roomOf(scene);
-    return r ? AREA_AT.get(scene.toLowerCase()) || AREA_OF[r.area] || null : null;
+    const isle = r && (M.ZONES[r.area] || {}).name;
+    return r ? isle || AREA_AT.get(scene.toLowerCase()) || AREA_OF[r.area] || null : null;
   }
 
   /* ── The map as the game draws it ─────────────────────────────────────

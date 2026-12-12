@@ -471,7 +471,7 @@ and 8 × Silkspear" against something bigger.
 
 ### Map
 
-While Sea of Sorrow's islands aren't on it yet, a notice under the title says so, with the
+While Sea of Sorrow's Tools, Crest and wishes aren't on it yet, a notice under the title says so, with the
 expansion's medallion; its × closes it for good in this browser, on the Journal too (`pharloom.sosNote`).
 
 The map fills the screen. Drag it to move it; the wheel, a pinch or a double click zoom where you
@@ -645,7 +645,11 @@ leaves those off.
 - **Places**: benches (off at first: there are 82, the game's own bench pins, the Songclave's, the Bellhome's (dimmed until the house is unlocked) and the Border Caves' (dimmed until Act 3),
   which its map doesn't pin; the Flea Caravan's two of its own, in Greymoor and the Blasted Steps,
   only while your caravan is there), Bellway and Ventrica stations (dimmed while
-  your game hasn't opened them: a station not unlocked, a toll not paid), the **Flea Caravan**
+  your game hasn't opened them: a station not unlocked, a toll not paid), the **Seaswimmer**'s stops
+  (Sea of Sorrow: the game's own pin, in the Bay and in each island's mooring room, named by its
+  island; on at first, dimmed until the Seaswimmer's travel map shows the stop, as the game
+  reveals each one; the Twin Isles, Clambite Cove and the Salty Shell are there from the start, and
+  Hatchery Rock, the Dauntilus's stop, has no room on the map), the **Flea Caravan**
   itself (the game's own pin for it, on at first): with a save, one mark at the stop your caravan
   is at (the Marrow, Greymoor, the Blasted Steps or Fleatopia), dimmed until you've seen it; with
   none, at its four stops, as a guide. The Vendors (the game's map key), and with a save **your
@@ -896,7 +900,19 @@ Cogwork Core and the Ventrica hub are drawn destroyed, as the game redraws them 
 benches and station); the Abyss's diving bell is broken, gone or mended with the Everbloom;
 Verdania takes its colours once its Dancers are beaten; Whiteward's pit opens after the
 Unravelled; and with the Cloakless crest the Slab moves, as the game moves it. In Free mode it's
-the whole map, the world before Act 3. Where each thing is comes from
+the whole map, the world before Act 3.
+
+**Sea of Sorrow's open sea.** Pharloom Bay joins the map east of Bilewater, as in the game. The
+game's map never shows the ten islands beyond it with the rest: standing on one, it shows that
+island alone. Here they are all on the one map, in the black east of Pharloom, each at the game's
+own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
+The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
+each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
+map» work there as anywhere. Each island follows the rule of any area: in colour once its map is
+bought (the Undersea's for the six small isles, its own for the other four) and its rooms mapped,
+faint as a guide until then, and with «Whole map» off not there at all. The outdoor rooms around
+an island are the open air and sea Hornet moves through, so the game draws them filled, fading out
+at their edges. Where each thing is comes from
 the game's files too: the pickups lying in each room, the vendors, the Wishwalls and their
 givers, the bosses' arenas, the scripts that give an ability.
 
