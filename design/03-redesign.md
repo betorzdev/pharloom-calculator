@@ -39,7 +39,7 @@ the work up reads it first, then the step it's on.
 |---|---|---|---|
 | 1 | **The shell**: header, screen bar (desktop and phone), the screen's frame and title, footer and About, the atmosphere | **Built** (28 Sep) | [`04-shell-variants.html`](04-shell-variants.html) |
 | 2 | **The components**: the four buttons, choose-one, on/off, search, lists and rows, tags, notices, empty states, the toast | **Built** (28 Sep) | [`05-components-variants.html`](05-components-variants.html) |
-| 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html` |
+| 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct; the doors without a save, 12 Dec) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html`, `132-home-free-variants.html` (kept out of the repo) |
 | 3b | Game Pass in Saves' import view: a fourth system tab, the picker without its filter there, the error's hint | **Built** (30 Nov; Albert chose 1A, 2C, 3C) | `125-gamepass-import-variants.html` (kept out of the repo) |
 | 3c | Saves' import view in few words, and following the game told by what it gives: the steps as keys in a row (no lead, no folder paragraph), under «Choose file» Hornet resting at her bench → the profile with one line («updates itself every time you rest at a bench»), greyed where the browser can't follow the file with where it can as tags (Chrome, Edge, Opera on Windows, macOS; «Not on Linux»); the preview's on/off one line | **Built** (1 Dec; first round, 120, none; second round Albert chose 1A, 2A, 3A, 4A) | `120-live-unsupported-variants.html`, `121-live-unsupported-variants.html` (kept out of the repo) |
 | 4 | Inventory (`game`) | **Built** (28 Sep; purse, masks and silk 11 Oct; Free mode's start 13 Oct; third round 13 Oct; the materials and the lent Tools 14 Oct; the review's round 14 Oct; the Silkeater 18 Oct) | [`07-inventory-variants.html`](07-inventory-variants.html), `29-inventory-variants.html`, `42-free-mode-start-variants.html`, `43-inventory-round3-variants.html`, `49-inventory-materials-variants.html`, `51-lent-tools-variants.html`, `62-inventory-variants.html`, `91-silkeater-variants.html` |
@@ -431,6 +431,17 @@ Albert chose **1 C, 2 A, 3 C, 4 A**. Built:
 - `js/app-tools.js`: `App.wornNow()` gives the worn Crest as the Crest screen draws it, still
   (`crestHtml(…, still)`: the slots are spans, no arrows), and the masks and silk from the engine.
 - `css/tokens.css`: `--hm-crest-k` (24 px, 19 on a phone) and `--hm-mask` (26 px, 20).
+
+### The doors without a save (12 December 2026)
+
+Albert: in Free mode, what's under the card is too much: a huge text, a drawing of Hornet and a
+second Import button (the About block). `132-home-free-variants.html`: 1 · what goes there: **B ·
+four doors** with the game's art (Map, Progress, Journal, Crest), chosen; A nothing, C nothing and
+the map of Pharloom behind the card, D a thin row of links. 2 · the text search engines read: **A ·
+folded in one line**, as it was with a save, chosen; B gone, C only the questions. Then, on seeing
+it: no heading over the doors, no Needle in Progress's. Built: `doors()` in `js/app-home.js`
+(`.hm-doors`), `tools/door-map.py` (a step of `npm run refresh`), the block on Your game's two pages
+with only its words (`tools/pages.js`, `.about.is-plain`), folded from the first paint.
 
 ## Step 4 · Inventory
 

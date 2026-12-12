@@ -145,7 +145,11 @@ again; a broken one, to scan again; a browser without `DecompressionStream`, to 
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
 Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
-empty profile.
+empty profile. Under it, four doors with the game's art, each the way into a screen that works
+without a save: the **Map**, **Progress**, the **Journal** and the **Crest** (the one Free mode
+wears). The map's picture is its own (`assets/map/door.webp`, `tools/door-map.py`): the sheet the
+Map draws from is too heavy for a first screen. The text about the site, the one search engines
+read, is folded under them into «About this site».
 
 In a save, a calm scene that says only what no other tab says: **Resting at** the area of the
 bench Hornet sits at, the whole screen lit by that area's own colour on the game's map (its
@@ -169,7 +173,7 @@ are a point each, so a game with everything shows 107%. The site counts as the g
 on 93 real saves (0% to 106%, five patches, Steel Soul): whole masks and spools, not loose shards
 and fragments (two shards are still 0%), and a Tool and its upgrade (Curveclaw and Curvesickle) are
 one point; if a save's own figure ever differed, Progress says so. With a save loaded, the text
-about the site under the screen folds into «About this site».
+about the site folds into «About this site» under every screen.
 
 What the other tabs show isn't repeated here: the parts of the 100% and the road to the next Act
 are in Progress, the Journal's count in the Journal (and on the bar), the shards, fragments and

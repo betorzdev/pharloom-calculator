@@ -180,6 +180,12 @@
     homeRest:       { es: 'Descansando en', en: 'Resting at' },
     homeKingdom:    { es: 'Telalejana', en: 'Pharloom' },   // MQ_BELLSHRINES_LOC
     homeGhost:      { es: 'Aquí irá tu partida', en: 'Your game goes here' },
+    // The doors under it, what the site is without a save.
+    homeDoors:      { es: 'Más en la web', en: 'More on the site' },   // read aloud only
+    homeDoorMap:    { es: 'Cada fragmento de máscara, herramienta y jefe, en su sala', en: 'Every Mask Shard, Tool and boss, in its room' },
+    homeDoorProgress: { es: 'Todo lo que cuenta para el {max}, pieza a pieza', en: 'Everything that counts for {max}, piece by piece' },
+    homeDoorJournal: { es: 'Las {n} entradas, y dónde está cada una', en: 'All {n} entries, and where each one is' },
+    homeDoorCrest:  { es: 'El daño de Hornet con cada herramienta y blasón', en: 'Hornet\'s damage with each Tool and Crest' },
     homeAllParts:   { es: 'Todo en Progreso', en: 'Everything in Progress' },
     homeGoProgress: { es: 'Lo que te falta para el {max}', en: 'What\'s missing for {max}' },
     aboutFold:      { es: 'Sobre esta web', en: 'About this site' },
