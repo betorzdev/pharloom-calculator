@@ -2057,6 +2057,22 @@ Phase 2 (all of Sea of Sorrow's content, through /orchestrate): the open sea's m
 round first), the Bay's wishes and people, the Journal's new entries, the Tools' and Crest's ways,
 rooms and Acts, Squill's shop, the Bay's travel (the Boatbug, the submersible's map).
 
+**The Bay's wishes and people: done** (feat/bay-wishes). The 19 quests are ten tasks (`BAY_WISHES`,
+tools/gen-collectibles.js): the main objective Strength of the Sea (Bay Crest, three parts) and nine
+wishes, with their giver or the Bay's own Wishwall, what they ask for on the Map, what posts them,
+their Act and the road's points. Read in the scenes, the FSMs and the quest assets of 1.1.33339:
+- **What opens the Bay**: Aqueduct_05's wall, from Fleatopia, so it's Act 2's; Bilewater's way
+  (Shadow_23) opens only from the Bay's side. `gen-spots.js` ACT2_DOORS has that one and the Act 1
+  flood leaves the bay_* rooms to the ways, as any other.
+- **Rebuilding the Bay** (`Bay Donation 2`) has its asset and its texts but nobody offers it in any
+  scene, and the wiki doesn't name it: left out, its point too (the game's 33.5 is 32.5 to be had).
+  `gen-collectibles.js` stops if a patch ever offers it.
+- **On no map**, so without a mark: Hatchery Rock, where Sea of Sorrow ends, and the open water
+  where Bugs Adrift's raft is (its mark is the Boatbug's, who takes you). Reeler's Rite's twelve
+  reelbugs have no mark either.
+- **A person in several places** holds one at a time by the save (tools/gen-people.js HAND): the
+  Fisher by his walk's timer, the raiders' captain, Meego, Seth by `SethNpcLocation`…
+
 **How the game shows the open sea** (read from Assembly-CSharp and the map prefabs, 1.1.33339; the
 design round is design/03-redesign.md, step 6d). The sea is ten **isolated groups** under four zone
 maps, each a `GameMapIsolatedSceneGroup` (its `quickMapPosition`, its `areaNameOverride`):

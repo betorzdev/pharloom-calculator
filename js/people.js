@@ -72,7 +72,6 @@
       name: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
       art: 'people/bay-boatbug',
       spots: [
-        ['bay_01', 2408.2, 898.9],
         ['bay_fort_01', 3207, 885.8],
         ['bay_fort_11', 3412.8, 809.7],
         ['bay_island', 3283.5, 275],
@@ -89,22 +88,14 @@
       name: { es: 'Garp', en: 'Garp', key: 'BAY_BRIG_BUG_MAIN' },
       art: 'people/bay-brig-bug',
       spots: [['bay_fort_11', 3402.8, 808]],
+      gone: ['visitedKelpCaves'],
     },
     {
       id: 'bay-greeter',
       name: { es: 'Brack', en: 'Brack', key: 'BAY_GREETER_MAIN' },
       art: 'people/bay-greeter',
       spots: [['bay_01', 2379.6, 899.8]],
-    },
-    {
-      id: 'bay-mansion-attendant',
-      name: {
-        es: 'Sirviente de la Sal Scratch',
-        en: 'Saltservant Scratch',
-        key: 'BAY_MANSION_ATTENDANT_SUPER+BAY_MANSION_ATTENDANT_MAIN',
-      },
-      art: 'people/bay-mansion-attendant',
-      spots: [['bay_mansion_interior', 2868, 1455.5]],
+      met: ['bayTownGreeter_met'],
     },
     {
       id: 'bay-mollusc',
@@ -115,6 +106,8 @@
       },
       art: 'people/bay-mollusc',
       spots: [['bay_island_tavern_interior', 2889.4, 511.1]],
+      met: ['tavernMollusc_met'],
+      gone: ['tavernMollusc_left'],
     },
     {
       id: 'bay-pirate-boss',
@@ -125,30 +118,26 @@
       },
       art: 'people/bay-pirate-boss',
       spots: [['bay_01_boss', 2388.7, 898.8], ['bay_fort_12', 3305, 667.2]],
-    },
-    {
-      id: 'bay-smeebug',
-      name: { es: 'Meego', en: 'Meego', key: 'BAY_SMEEBUG_MAIN' },
-      art: 'people/bay-smeebug',
-      spots: [['bay_fort_12', 3305, 667.2]],
-    },
-    {
-      id: 'bay-tavern-bartender',
-      name: { es: 'Gurly', en: 'Gurly', key: 'BAY_TAVERN_BARTENDER_MAIN' },
-      art: 'people/bay-tavern-bartender',
-      spots: [['bay_island_tavern_interior', 2888.9, 514.2]],
+      here: {
+        bay_01_boss: [
+          'all',
+          ['flag', 'UnlockedBaySubmersible'],
+          ['flag', 'completedMemory_seafarer'],
+          ['not', ['flag', 'defeatedBayTownAssault']],
+        ],
+        bay_fort_12: [
+          'all',
+          ['all', ['accepted', 'Bay Final Treasure'], ['not', ['quest', 'Bay Final Treasure']]],
+          ['held', 'Bay Wayfinder Stone'],
+        ],
+      },
     },
     {
       id: 'bay-tavern-dice',
       name: { es: 'Gree y Gammel', en: 'Gree & Gammel', key: 'BAY_TAVERN_DICE_MAIN' },
       art: 'people/bay-tavern-dice',
       spots: [['bay_island_tavern_interior', 2888.7, 508.6]],
-    },
-    {
-      id: 'bay-tavern-lookout',
-      name: { es: 'Oteo', en: 'Peep', key: 'BAY_TAVERN_LOOKOUT_MAIN' },
-      art: 'people/bay-tavern-lookout',
-      spots: [['bay_island_tavern', 2887.1, 462.4]],
+      met: ['TavernDiceGameMet'],
     },
     {
       id: 'bb-pilgrim-horned',
@@ -369,6 +358,24 @@
         ['shellwood_01', 1060, 1231.3],
       ],
       gone: ['blackThreadWorld'],
+      here: {
+        belltown: [
+          'all',
+          ['all', ['flag', 'spinnerDefeated'], ['flag', 'visitedBellhartSaved']],
+          ['not', ['min', 'FisherWalkerTimer', 20.8]],
+        ],
+        belltown_07: [
+          'all',
+          ['all', ['flag', 'spinnerDefeated'], ['flag', 'visitedBellhartSaved']],
+          ['min', 'FisherWalkerTimer', 20.8],
+          ['not', ['min', 'FisherWalkerTimer', 44.8]],
+        ],
+        shellwood_01: [
+          'all',
+          ['all', ['flag', 'spinnerDefeated'], ['flag', 'visitedBellhartSaved']],
+          ['min', 'FisherWalkerTimer', 44.8],
+        ],
+      },
     },
     {
       id: 'fixer',
@@ -784,7 +791,13 @@
         ['shellwood_20', 946.6, 1134],
       ],
       met: ['MetSethNPC'],
-      at: [['SethJoinedFleatopia', true, 'aqueduct_05_festival']],
+      here: {
+        greymoor_02: ['is', 'SethNpcLocation', 1],
+        shellwood_20: ['is', 'SethNpcLocation', 2],
+        coral_10: ['is', 'SethNpcLocation', 3],
+        aqueduct_05_festival: ['is', 'SethNpcLocation', 4],
+        bay_01: ['is', 'SethNpcLocation', 5],
+      },
     },
     {
       id: 'sherma',
@@ -1214,7 +1227,8 @@
     'MetMaskMaker',
     'MetSethNPC',
     'MetTroupeHunterWild',
-    'SethJoinedFleatopia',
+    'TavernDiceGameMet',
+    'bayTownGreeter_met',
     'blackThreadWorld',
     'churchKeeperIntro',
     'encounteredSongChevalierBoss',
@@ -1231,6 +1245,9 @@
     'songChevalierEncounters',
     'songChevalierRestingMet',
     'soulSnareReady',
+    'tavernMollusc_left',
+    'tavernMollusc_met',
+    'visitedKelpCaves',
   ];
 
   SS.people = { PEOPLE, STEP, TRADE, HERE, GIVERS, VARS };

@@ -139,8 +139,10 @@ const WHEN = {
    given by Grishkin, the troupe's short member, at the caravan's later stops: his «Behaviour» FSM,
    state «Give Brew» (SetToolUnlocked), in greymoor_08_caravan, coral_judge_arena and
    aqueduct_05_caravan, never in Bone_10 (read on 21-Oct-2026; the wiki: "talking to Grishkin" once
-   the caravan is in Greymoor). Its way is his, not the wish's (HAND below). */
-const NOT_REWARD = { 'flea-brew': 'Save the Fleas' };
+   the caravan is in Greymoor). Its way is his, not the wish's (HAND below). And
+   the wish Sea of Sorrow, whose reward the wiki links to the Seafarer Crest: it's the Crest evolved
+   (upgradedSeafarerCrest), given to who has it already (read on 12-Dec-2026). */
+const NOT_REWARD = { 'flea-brew': 'Save the Fleas', seafarer: 'Bay Final Treasure Final' };
 const HAND = {
   tools: {
     'flea-brew': [{ kind: 'npc', npc: 'grishkin' }],

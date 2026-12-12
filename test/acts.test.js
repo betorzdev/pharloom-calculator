@@ -40,8 +40,9 @@ test('every field a rule tests is one the site reads, and every wish in a rule j
     for (const t of g.tests.flat()) assert.ok(A.FIELDS[t.field], t.field);
     for (const q of g.quests) {
       assert.ok(Q.CHAIN[q.quest] && Q.CHAIN[q.quest].name, q.quest);
-      // Sea of Sorrow's join the pane with the site's Bay (design/00-study.md §9); their points count already.
-      if (!Q.CHAIN[q.quest].expansion) assert.ok(A.missing(q.quest, new Set()).wish >= 0, q.quest);
+      // All but the one the game has and nobody offers: Sea of Sorrow's Rebuilding the Bay.
+      assert.strictEqual(A.missing(q.quest, new Set()).wish >= 0, q.quest !== 'Bay Donation 2', q.quest);
+      assert.strictEqual(A.offered(q.quest), q.quest !== 'Bay Donation 2', q.quest);
     }
   }
   for (const b of Q.BELLSHRINES) assert.ok(CO.AREAS[b.field.replace(/^bellShrine/, '').toUpperCase()], b.field);
@@ -98,8 +99,9 @@ test("a real Act 2 save with all but Pavo's talk: the key is the one check left,
   assert.deepEqual(road.steps.map((s) => s.id), ['unlock', 'offer', 'pieces', 'ready', 'silk']);
   const u = step(road, 'unlock');
   assert.deepEqual([u.ok, u.done, u.total], [false, 14, 15]);
-  // The max is the game's: 25 points of the base game's wishes and 8.5 of Sea of Sorrow's (1.1.33339).
-  assert.deepEqual([u.required.done, u.required.total, u.points.got, u.points.need, u.points.max], [10, 10, 21, 17, 33.5]);
+  // The max is what can be had: 25 points of the base game's wishes and 7.5 of Sea of Sorrow's, the
+  // game's 8.5 without Rebuilding the Bay's, which nobody offers (1.1.33339).
+  assert.deepEqual([u.required.done, u.required.total, u.points.got, u.points.need, u.points.max], [10, 10, 21, 17, 32.5]);
   assert.deepEqual(u.tests.map((t) => [t.id, t.ok]), [['caravan', true], ['doubleJump', true], ['laceTower', true], ['bellhomeKey', false]]);
   const key = u.tests[3].key;
   assert.deepEqual([key.glory, key.got, key.need, key.ready], [true, 4, 2, true]);
@@ -281,7 +283,7 @@ test('where each wish is taken: the game\'s Wishwalls and the NPCs who offer the
       assert.equal(board, /Wishwall/.test(f.location), `${f.id} (${q}): ${f.location}`);
     }
   }
-  assert.equal(checked, 54);   // the wiki's 53 entries that are the pane's, and Runtfeast
+  assert.equal(checked, 63);   // the wiki's 62 entries that are the pane's, nine of them Sea of Sorrow's, and Runtfeast
   // A few by name: Creige after Bellhart's board; Zylotol's two, through his FSM template; the
   // Huntress's through hers; the couriers' deliveries; Mergwin's, not the couriers'.
   assert.deepEqual(Q.FROM['Crow Feathers Pre'], { board: 'Belltown' });
@@ -290,6 +292,10 @@ test('where each wish is taken: the game\'s Wishwalls and the NPCs who offer the
   assert.deepEqual(Q.FROM['Huntress Quest'], { npc: ['Room_Huntress'] });
   assert.deepEqual(Q.FROM['Courier Delivery Songclave'], { npc: ['Belltown'] });
   assert.deepEqual(Q.FROM['Great Gourmand'], { npc: ['Song_09b'] });
+  // Sea of Sorrow's later stages: Gurly and Meego begin theirs as they name a place; reaching the Bay begins the couriers' last, and nobody stands for it.
+  assert.deepEqual(Q.FROM['Giant Gull Hunt'], { npc: ['Bay_Island_Tavern_Interior'] });
+  assert.deepEqual(Q.FROM['Bay Final Treasure Final'], { npc: ['Bay_Fort_12'] });
+  assert.equal(Q.FROM['Courier Bay Access Pt2'], undefined);
 });
 
 test("Act 3's road to the end: the main objectives in the game's order, the Old Hearts any three", () => {

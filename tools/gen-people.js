@@ -18,6 +18,8 @@
      unsure 'always': the save can't say where (Garmond: his garmondIn<Room> flags stay set after he
             moves on, and in Act 3 his encounters wait on a cooldown): every spot, and the card
             says so.
+     stays  true: there with or without the wish done on their spot (the Bay's greeter), so drawn
+            beside its mark
      act3   [scene…]: the spots only Act 3 has, for the Map's Act filter: the ones whose here needs
             blackThreadWorld or a field of Act 3's own (gillyLocationAct3), and those HAND names
             (Ballow at the Diving Bell)
@@ -126,6 +128,8 @@ const SAUNA = all(flag('BallowInSauna'), not(flag('BallowLeftSauna')), NOT_ACT3)
 // The Second Sentinel resting in a room (Song Knight Control): sent there, not met there yet.
 const knight = (room) => all(flag('songChevalierActiveIn' + room), not(flag('songChevalierSeenIn' + room)),
   not(flag('songChevalierEncounterCooldown')), not(flag('songChevalierQuestReady')));
+// Reed on her walk: once the Widow's beaten and Bellhart entered again.
+const REED = all(flag('spinnerDefeated'), flag('visitedBellhartSaved'));
 const HAND = {
   ANT_ENTRY_PILGRIM: { here: { bone_08: all(flag('ant02GuardDefeated'), not(flag('hasDash'))) } },
   // At the Diving Bell once he moves there for The Dark Below's chain (Diving Bell Pt2 Ballow, after After the Fall).
@@ -152,7 +156,27 @@ const HAND = {
   // Their Act 3 figure is the one people.json keeps; the Level's is under Enclave States (reads: its FSM's).
   ENCLAVE_PILGRIM_ACT3: { here: { song_enclave: any(ACT3, ENCLAVE(3)) }, reads: ['enclaveLevel'] },
   ENCLAVE_PILGRIM_LARGE_ACT3: { here: { song_enclave: any(ACT3, ENCLAVE(2)) }, reads: ['enclaveLevel'] },
-  FISHER_NPC: { gone: ['blackThreadWorld'] },
+  /* Reed walks from Bellhart to Shellwood and back (CrossSceneWalker, FisherWalkerTimer in the save,
+     0 to 68.5: each of her three spots has its stretch of it), once the Widow's beaten and Bellhart
+     seen again (read 12-Dec-2026). */
+  FISHER_NPC: { gone: ['blackThreadWorld'], reads: ['FisherWalkerTimer', 'spinnerDefeated', 'visitedBellhartSaved'], here: {
+    belltown: all(REED, not(min('FisherWalkerTimer', 20.8))),
+    belltown_07: all(REED, min('FisherWalkerTimer', 20.8), not(min('FisherWalkerTimer', 44.8))),
+    shellwood_01: all(REED, min('FisherWalkerTimer', 44.8)) } },
+  /* Sea of Sorrow's (read 12-Dec-2026). Meego dies once the Lodestone's told its place (the stage
+     that begins then); the scourers' captain fights in the Bay's town from the Seafarer's memory on,
+     once the Seaswimmer's free, and comes to Meego's rooms while Hornet brings the Lodestone there. */
+  BAY_SMEEBUG: { met: ['smeebug_met'], here: { bay_fort_12: not(['accepted', 'Bay Final Treasure Final']) } },
+  BAY_PIRATE_BOSS: { reads: ['UnlockedBaySubmersible'], here: {
+    bay_01_boss: all(flag('UnlockedBaySubmersible'), flag('completedMemory_seafarer'), not(flag('defeatedBayTownAssault'))),
+    bay_fort_12: all(taken('Bay Final Treasure'), ['held', 'Bay Wayfinder Stone']) } },
+  // She takes Tipp and Pill's supplies in and stays there after.
+  BAY_GREETER: { met: ['bayTownGreeter_met'], stays: true },
+  BAY_BRIG_BUG: { gone: ['visitedKelpCaves'] },
+  BAY_MANSION_ATTENDANT: { met: ['MetBayMansionAttendant'] },
+  BAY_MOLLUSC: { met: ['tavernMollusc_met'], gone: ['tavernMollusc_left'] },
+  BAY_TAVERN_DICE: { met: ['TavernDiceGameMet'] },
+  BAY_TAVERN_LOOKOUT: { met: ['tavernLookout_met'] },
   FIXER: { here: { bone_10: ACT3, bonetown: all(NOT_ACT3, any(flag('defeatedBellBeast'), flag('visitedShellwood')), not(flag('skullKingInvaded')),
     not(all(flag('skullKingKilled'), not(flag('skullKingBenchMended')))), not(all(flag('boneBottomFuneral'), not(flag('boneBottomFuneralComplete'))))) } },
   SHERMA: { met: ['metSherma'], here: {
@@ -212,7 +236,11 @@ const HAND = {
   FLEAMEMBER_SHORT: { met: ['MetCaravanTroupeLeader'], at: CAMP },
   // Varga stays in the caravan at the other two camps, and stands in Fleatopia in Act 3 only.
   FLEAMEMBER_TALL: { met: ['MetCaravanTroupeLeader'], at: [CAMP[0], CAMP[3]], here: { aqueduct_05_caravan: ACT3 } },
-  SETH_NPC: { met: ['MetSethNPC'], at: [['SethJoinedFleatopia', true, 'aqueduct_05_festival']] },
+  /* Seth by SethNpcLocation (the game's SethNpcLocations: 0 nowhere, 1 Greymoor, 2 Shellwood, 3 the
+     Citadel's steps, 4 Fleatopia, 5 the Bay, where he goes from Fleatopia once its way back is open
+     and the scourers' attack won; read 12-Dec-2026: SethJoinedFleatopia stays set at the Bay). */
+  SETH_NPC: { met: ['MetSethNPC'], here: { greymoor_02: is('SethNpcLocation', 1), shellwood_20: is('SethNpcLocation', 2), coral_10: is('SethNpcLocation', 3),
+    aqueduct_05_festival: is('SethNpcLocation', 4), bay_01: is('SethNpcLocation', 5) } },
 };
 
 /* Shakra (MAPPER, her own layer, js/spots.js VENDORS.shakra: the 17 rooms she sells in): where she
@@ -398,10 +426,12 @@ const idOf = (key) => key.toLowerCase().replace(/_/g, '-');
     const [mx, my] = SP.XY['task:' + i], room = roomKey(x[3]);
     const near = keys.filter((key) => !ELSEWHERE[key]).flatMap((key) => place(key).filter((sp) => roomKey(sp[0]) === room && sp.length === 3)
       .map((sp) => [key, Math.hypot(sp[1] - mx, sp[2] - my)])).filter(([, d]) => d <= 3).sort((p, q) => p[1] - q[1]);
-    // Not where the save follows them (HAND at): there they outlast the wish (the Second Sentinel in Song_07).
+    // Not where the save follows them (HAND at), nor who's there with or without the wish (HAND stays):
+    // there they outlast it (the Second Sentinel in Song_07, the Bay's greeter).
     const followed = (key) => [key, ...(SAME[key] || [])].some((k) => [...((HAND[k] || {}).at || []).map((a) => a[2]),
       ...Object.keys((HAND[k] || {}).here || {})].some((sc) => roomKey(sc) === room));
-    if (near.length && !(near[1] && near[1][1] - near[0][1] < 0.5) && !followed(near[0][0])) absorb(near[0][0], x[3], 'task:' + i);
+    const stays = (key) => followed(key) || (HAND[key] || {}).stays;
+    if (near.length && !(near[1] && near[1][1] - near[0][1] < 0.5) && !stays(near[0][0])) absorb(near[0][0], x[3], 'task:' + i);
   });
   const PEOPLE = [], VARS = new Set();
   // Gone also once the boss they become is beaten (HAND goneBoss): that boss's own check, a flag.
