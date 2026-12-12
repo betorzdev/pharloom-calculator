@@ -85,5 +85,5 @@ The Needle Strike can be acquired after speaking with [[Pinstress]] in [[Blasted
 
 {{SS Nav Skills}}
 
-{{#seo:|keywords=silksong, needle strike, charge attack, needle, nail art}}
+{{#seo:|keywords=silksong, needle strike, charge attack, needle, nail art, needle art}}
 [[fr:Attaque de précision]]

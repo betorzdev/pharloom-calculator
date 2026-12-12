@@ -1,9 +1,4 @@
-{{Navbar
-|page1 = Wingmould (Hollow Knight)
-|title1 = Hollow Knight
-|page2 = Wingmould (Silksong)
-|title2 = Silksong
-}}
+{{Nav Games Header}}
 
 {{SS Infobox Enemy
 | title1 = Wingmould
@@ -16,6 +11,7 @@ Wingmould Silksong Open.png|Open
 | health = 1
 | damage_modifiers = {{SS Spaced Damage Modifiers|1|1|1|1|1}}
 | numbers_required = 10<br>(Instantly completed after completing [[Red Memory]])
+| order = Wingmould (Silksong)
 }}
 {{Quote
 |Hr = Journal
@@ -44,12 +40,13 @@ Wingmoulds can only be found in certain sections of the [[Red Memory]] after obt
 }}
 
 == Trivia ==
+* While the [[Hunter's Journal (Silksong)|Hunter's Journal]] entry theoretically requires 10 kills, the Hunter's Journal is not accessible until completing the [[Red Memory]], and so the entry will always be seen in-game fully unlocked.
 * Wingmoulds do not respond to the [[Needolin]].
 * The Wingmoulds, alongside the [[Void Tendrils (Silksong)|Void Tendrils]] and [[Shadow Creeper (Silksong)|Shadow Creepers]], are one of the 3 [[Enemies (Silksong)|Enemies]] that first appeared in <i>[[Hollow Knight]]</i>.
 
 {{Localisation
 |DEname = Gussfliege
-|DEmeaning = Mould Flyer
+|DEmeaning = Mould Fly
 |ESname = Carcasa alada
 |ESmeaning = Winged Casing
 |FRname = Ombrelisse

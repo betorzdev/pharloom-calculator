@@ -167,6 +167,50 @@
      "lifeblood"
     ]
    ]
+  },
+  "NAME_GULL_SMALL": {
+   "bay_island": [
+    6,
+    [
+     "lifeblood"
+    ]
+   ]
+  },
+  "NAME_SQUID_BLUEBLOOD": {
+   "bay_island": [
+    5,
+    [
+     "lifeblood"
+    ]
+   ]
+  },
+  "NAME_WOODTOCK_LARGE": {
+   "bay_island": [
+    3,
+    [
+     "lifeblood"
+    ]
+   ],
+   "bay_island_basement": [
+    1,
+    [
+     "lifeblood"
+    ]
+   ]
+  },
+  "NAME_WOODTOCK_SMALL": {
+   "bay_island": [
+    8,
+    [
+     "lifeblood"
+    ]
+   ],
+   "bay_island_basement": [
+    2,
+    [
+     "lifeblood"
+    ]
+   ]
   }
  },
  "Fine Pins": {
@@ -429,6 +473,12 @@
    ]
   },
   "NAME_PILGRIM_02": {
+   "bone_east_10": [
+    1,
+    [
+     "corpse"
+    ]
+   ],
    "bone_east_14": [
     1,
     [

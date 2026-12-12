@@ -1003,6 +1003,7 @@ for (const [id, save, scene, comp, check] of GIVEN_PURSE) {
   }
   const demoOnly = new Set((GATING.receptacles || []).filter((r) => r[4]).map((r) => r[0].toLowerCase()));
   for (const [k, scenes] of Object.entries(Q.LOCKS)) for (const sc of scenes) {
+    if (!onMap(sc)) continue;   // a room the site doesn't draw (Sea of Sorrow's open sea): its lock is in `unplaced`
     if (!hasLock.has(sc.toLowerCase()) && !demoOnly.has(sc.toLowerCase())) fail(`${k}'s door in ${sc} has no mark: gating.json receptacles need reading again`);
   }
 }
@@ -1217,7 +1218,9 @@ const BELLS = [...Q.BELLSHRINES, ...BELL_EXTRA].map((b) => {
 });
 const KEY_TEXT = { 'Simple Key': 'INV_NAME_TOKEN_FAITH', 'Belltown House Key': 'INV_NAME_BELL_HOUSE_KEY', 'Dock Key': 'INV_NAME_DOCK_KEY',
   'Ward Key': 'INV_NAME_WARD_KEY', 'Ward Boss Key': 'INV_NAME_WARD_BOSS_KEY', 'Dock Demo Key': 'INV_NAME_DOCK_DEMO_KEY',
-  'Architect Key': 'INV_NAME_ARCHITECT_KEY' };
+  'Architect Key': 'INV_NAME_ARCHITECT_KEY',
+  // Sea of Sorrow's (1.1.33339)
+  'Bay Island Lab Key': 'INV_NAME_BAY_LAB_KEY', 'Mansion Bedroom Key': 'INV_NAME_MANSION_BEDROOM_KEY' };
 const KEYS = {};
 for (const k of Object.keys(Q.LOCKS)) KEYS[k] = N.text(KEY_TEXT[k] || fail(`no text for the key ${k}`));
 
@@ -1539,7 +1542,8 @@ const GIVER = { Belltown_Room_pinsmith: 'PINSMITH', Bone_East_Umbrella: 'SEAMSTR
 // A wish someone else than the room's GIVER offers there, a mark of their own: Nuu's (the Journal) in
 // Creige's Halfway House.
 const GIVER_QUEST = { Journal: 'HUNTER_FAN' };
-for (const f of Object.values(Q.FROM)) for (const n of f.npc || []) if (!(n in GIVER)) fail(`nobody stands for the wishes offered in ${n}: GIVER needs reading again`);
+// Sea of Sorrow's wishes (js/quests.js CHAIN expansion) wait for the site's Bay (design/00-study.md §9).
+for (const [q, f] of Object.entries(Q.FROM)) if (!(Q.CHAIN[q] || {}).expansion) for (const n of f.npc || []) if (!(n in GIVER)) fail(`nobody stands for the wishes offered in ${n}: GIVER needs reading again`);
 // The first of a person's spots in a room, where the game places it (null in an interior); they have to stand there.
 const personAt = (key, scene) => {
   const spots = ((PP.people[key] || fail(`${key} isn't in people.json`)).spots).filter(([sc]) => lower(sc) === lower(scene));
@@ -1821,6 +1825,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
   // What a wish asks for.
   const wants = (save) => WISH_OF[save] ? [WISH_OF[save]] : Object.keys(WI.quests).filter((q) => !WI.quests[q].main && WI.quests[q].targets.includes(save));
   for (const [save, at] of Object.entries(WI.items)) {
+    if (wants(save).length && wants(save).every((w) => (Q.CHAIN[w] || {}).expansion)) continue;   // Sea of Sorrow's: with the site's Bay
     const q = wants(save).find(isWish) || fail(`no wish asks for ${save}`);
     const name = N.text(WI.names[save] || fail(`no name for ${save}`)), icon = art('icons/' + WI.icons[save]);
     const seen = new Set();
@@ -2013,6 +2018,8 @@ const TASKS = [], HUNTS = {}, ASKS = {};
     const ask = ((Q.CHAIN[q] || {}).asks || []).find((a) => a.kind === 'item') || fail(`the hunt ${q} asks for no item in js/quests.js`);
     const at = [];
     for (const [key, scenes] of Object.entries(es)) {
+      // An enemy of Sea of Sorrow's only (in the Bay's rooms alone) waits for the site's Journal of it.
+      if (!J.BOOK.some((e) => e.key === key) && Object.keys(scenes).every((sc) => /^bay_/i.test(sc))) continue;
       if (!J.BOOK.some((e) => e.key === key)) fail(`the hunt ${q}: no Journal entry ${key}`);
       const rooms = new Map((SS.journalRooms[key] || []).map(([s]) => [lower(s), s]));
       for (const [s, [count]] of Object.entries(scenes)) {
@@ -2415,7 +2422,10 @@ const ROOM_ACT = {}, AREA_ACT = {};
   const one = new Set(seeds), todo = [...seeds];
   while (todo.length) {
     const n = todo.pop();
-    for (const m of adj.get(n) || []) if (!one.has(m) && !shut.has(n + '|' + m) && !act3Only(m)) { one.add(m); todo.push(m); }
+    // Not through Sea of Sorrow's rooms (bay_*): the Bay joins Bilewater (Shadow_23) to the Aqueduct
+    // (Aqueduct_05), round the Grand Gate, and what opens its ways is read with the site's Bay
+    // (design/00-study.md §9); until then the Acts stay the base game's.
+    for (const m of adj.get(n) || []) if (!one.has(m) && !shut.has(n + '|' + m) && !act3Only(m) && !/^bay_/.test(m)) { one.add(m); todo.push(m); }
   }
   for (const [a, b, why] of ACT2_DOORS) if (one.has(low(a)) && one.has(low(b))) fail(`ACT2_DOORS: ${a} ↔ ${b} (${why}) is open in Act 1 on both sides: read it again`);
   for (const s of [...adj.keys()].sort()) { const v = act3Only(s) ? 3 : one.has(s) ? 1 : 2; if (v > 1) ROOM_ACT[s] = v; }

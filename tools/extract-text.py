@@ -30,9 +30,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'kb', 'data', 'all_text.json')
 KEY = b'UKu52ePUBwetZ9wNX88o54dnfKRu0T1l'   # the saves' key (js/savefile.js)
 LANGS = ['DE', 'EN', 'ES', 'FR', 'IT', 'JA', 'KO', 'PT', 'RU', 'ZH_TW', 'ZH']   # the dump's order
-# Sheets per language in 1.0.30000, the _Deprecated one among them (ZH_TW has no _Deprecated sheet)
-SHEETS = {l: 35 if l == 'ZH_TW' else 36 for l in LANGS}
-BUNDLES = []         # Addressables bundles (under StreamingAssets/aa/StandaloneLinux64/) with sheets of their own: none yet
+# Sheets per language, the _Deprecated one among them (ZH_TW has no _Deprecated sheet): 36 in 1.0.30000,
+# 37 in 1.1.33339 (Sea of Sorrow brought <LANG>_Bay, Pharloom Bay's, in resources.assets too)
+SHEETS = {l: 36 if l == 'ZH_TW' else 37 for l in LANGS}
+BUNDLES = []         # Addressables bundles (under StreamingAssets/aa/StandaloneLinux64/) with sheets of their own: none (the *bay* ones read on 12-Dec-2026)
 PAGE = re.compile(r'<hpage>|<page(=[A-Z])?>|<Page>')
 
 

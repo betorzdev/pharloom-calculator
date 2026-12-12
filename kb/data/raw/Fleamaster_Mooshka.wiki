@@ -443,6 +443,9 @@ After finding at least 22 Fleas, they move to the easternmost room in [[Putrifie
 |Image12 = Caravan.png!Flea Caravan promotional art containing Mooshka
 }}
 
+== Trivia ==
+* Mooshka is pronounced the same as [https://en.wiktionary.org/wiki/mu%C5%A1ka#Noun_4 muška], meaning ''a little fly'' in several Slavic languages.
+
 {{Localisation
 |DEname = Flohmeister Mooshka
 |DEmeaning = Flea Master Mooshka

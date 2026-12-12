@@ -69,7 +69,7 @@
   // Free mode's «Everything maxed»: every thing marked, at the top of every ladder, the Hunter fully evolved (nothing loose or carried: a full game has spent it).
   function fullGame() {
     return { tools: D.TOOLS.map((x) => x.id), crests: D.CRESTS.map((x) => x.id), skills: D.SKILLS.map((x) => x.id),
-      arts: D.ARTS.map((x) => x.id), masks: 5, spools: 9, hearts: 3, needle: 4, kit: 4, pouch: 4, everbloom: true,
+      arts: D.ARTS.map((x) => x.id), masks: 5, spools: 9, hearts: 3, needle: 4, kit: 4, pouch: 4, everbloom: true, seafarerUp: true,
       pieces: CO.PIECES.map((p, i) => i), purse: {}, rosaries: 0, shards: 0, farsight: true, hasJournal: true,
       items: Object.fromEntries(HELD.map((x) => [x.id, x.max || 1])),
       extras: [...RELIC_AT, ...MEMENTOS], journal: {}, act: 3, build: { hunterStage: 3 } };
@@ -417,7 +417,7 @@
   function mark(f) {
     const cur = App.freeGame();
     if (!cur) return;
-    const m = { ...cur, tools: [...cur.tools], crests: [...cur.crests], skills: [...cur.skills], arts: [...cur.arts], everbloom: !!cur.everbloom, pieces: [...cur.pieces],
+    const m = { ...cur, tools: [...cur.tools], crests: [...cur.crests], skills: [...cur.skills], arts: [...cur.arts], everbloom: !!cur.everbloom, seafarerUp: !!cur.seafarerUp, pieces: [...cur.pieces],
       purse: { ...cur.purse }, rosaries: cur.rosaries || 0, shards: cur.shards || 0, farsight: !!cur.farsight, hasJournal: !!cur.hasJournal,
       items: { ...cur.items }, extras: [...cur.extras] };
     f(m);

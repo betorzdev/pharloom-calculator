@@ -76,7 +76,7 @@ Shellwood Gnats can be found primarily in [[Shellwood]], but they can also be fo
 
 {{Localisation
 |DEname = Schalenwald-Schnake
-|DEmeaning = Shellwood Cranefly
+|DEmeaning = Shellwood Cranefly<br><small><i>Wald</i> specifically refers to a forest and not the material wood. <i>Schnake</i> specifically refers to a member of the genus [[wikipedia:Tipulidae|Tipulidae]].</small>
 |ESname = Jején de Bosque Coraza
 |ESmeaning = Gnat of Shellwood
 |FRname = Moucheron de Coquibois

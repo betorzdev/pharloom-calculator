@@ -22,7 +22,7 @@ Bellhart Map Clean.png|Unmarked
 |Hr=SS
 }}
 
-<b>Bellhart</b> is a town and an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is a town almost exclusively built from the numerous bells, both large and small, of the bellvein it resides within. Bellhart serves as a safe spot for pilgrims to rest at before continuing on their pilgrimage to [[the Citadel]]. 
+<b>Bellhart</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Residing within the bellveins of [[Pharloom]], Bellhart is a town and a point of rest for pilgrims before continuing their pilgrimage to [[the Citadel]]. The town's residents are initially under the [[Haunting]], requiring [[Hornet (Silksong)|Hornet]] to save the town by defeating [[Widow|its captor]] above.
 
 == Description ==
 Bellhart is a settlement that neighbours [[Greymoor]] to the east and [[Shellwood]] to the west, and is connected to [[the Marrow]] via its bottom bellvein. It is the last settlement pilgrims can rest at before their final ascent to [[the Citadel]] through [[Shellwood]] and the [[Blasted Steps]].<ref name="friendly-stop">[[Pavo]]: <i>"Welcome, welcome, weary pilgrim! Though glorious Bellhart may be past its finest shine, it still remains the last friendly stop before the Citadel."</i></ref>  

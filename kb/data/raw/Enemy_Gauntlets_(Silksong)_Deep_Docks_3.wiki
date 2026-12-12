@@ -38,3 +38,5 @@
 [[File:HJ_Flintflame Flyer.png|35x35px|link=Flintflame Flyer]] Flintflame Flyer x2, top left and right<br/>
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

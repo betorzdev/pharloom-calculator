@@ -76,7 +76,7 @@ During [[Act 3]], a Winged Pilgrim Bellbearer can be found in [[Greymoor]] in th
 
 {{Localisation
 |DEname = Geflügelter Pilger-Glockenträger
-|DEmeaning = Winged Pilgrim Bell Carrier
+|DEmeaning = Winged Pilgrim Bellbearer
 |ESname = Peregrino portacampanas alado
 |ESmeaning = Winged Bell-bearing pilgrim
 |FRname = Pèlerin Ailé Porte-cloche

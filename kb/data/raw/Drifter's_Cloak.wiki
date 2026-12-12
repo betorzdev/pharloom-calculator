@@ -21,13 +21,13 @@
 |Hr=SS
 }}
 
-The <b>Drifter's Cloak</b> is an [[Items (Silksong)#Equipment|equipment item]] in <i>[[Hollow Knight: Silksong]]</i> which functions as an upgrade to the [[Hunter's Cloak]], replacing it in [[Hornet (Silksong)|Hornet's]] inventory.
+The <b>Drifter's Cloak</b> is an [[Items (Silksong)#Equipment|equipment item]] in <i>[[Hollow Knight: Silksong]]</i>. It is the [[Hunter's Cloak]] sewn with [[Spine Core]]s that allows [[Hornet (Silksong)|Hornet]] to soar in the air with updrafts.
 
 == Function ==
-Holding the [[Controls (Silksong)|JUMP]] button in mid-air allows Hornet to ride vertical updrafts of wind in the environment. This ability can also be used to glide down slowly from high places.
+Holding the [[Controls (Silksong)|JUMP]] button in mid-air allows Hornet to slowly glide down in the air, gliding into updrafts found throughout [[Pharloom]] allows her to ride the wind upwards and reach previously inaccessible areas. 
 
 == How to Acquire ==
-The [[Seamstress]] in the [[Far Fields]] sews an array of spines into Hornet's cloak as a reward for completing the <i>[[Flexile Spines]]</i> Wish. [[Hoker]]s must be attacked in order to collect the 25 necessary [[Spine Core]]s.
+The Drifter's Cloak can be obtained from the [[Seamstress]] in the [[Far Fields]] by completing the <i>[[Flexile Spines]]</i> Wish, completed by collecting 25 [[Spine Core]]s from [[Hoker]]s.
 
 {{Gallery
 |Image1 = Mapshot SS Seamstress 01.png!Location of Seamstress
@@ -35,6 +35,8 @@ The [[Seamstress]] in the [[Far Fields]] sews an array of spines into Hornet's c
 |Image3 = Screenshot SS Seamstress 02.png!Seamstress holding Drifter's Cloak in the cutscene
 }}
 
+== Trivia ==
+* In the <i>Silksong</i> official manual, the Drifter's Cloak is instead named as "Spine Cloak".<ref>{{cite|manualss|: <i>"Spine Cloak: Cloak sewn through with flexible spines. Float gently downwards."</i>}}</ref>
 {{History
 |game = SS
 |1.0.28497 (Patch 1): Removed the ability to override the [[Faydown Cloak]] after it was obtained, through the input "DOWN + JUMP".

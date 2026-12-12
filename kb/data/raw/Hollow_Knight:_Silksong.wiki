@@ -32,7 +32,7 @@ On June 12th, 2022, <i>Hollow Knight: Silksong</i> was shown in the Xbox & Bethe
 ===Pre-Release===
 The playable <i>Hollow Knight: Silksong</i> demo at E3 2019 received critical praise. IGN writer Tom Marks liked "its combat and movement even more than the original", and said "Silksong has the potential to be even better than the original." Following the demo, <i>Silksong</i> became one of the most anticipated indie games between 2020 and 2024, climbing to the top of Steam's wishlist charts with over 5.2 million wishlists by August 2025. It also received Unity's award for “Most Anticipated Game” in both 2021 and 2024.
 
-{{#ev:youtube|https://youtu.be/7SnMKTy_k1w?si=CPv08n_YHfM18I7v|300|right}}
+{{#ev:youtube|https://youtu.be/7SnMKTy_k1w|300|right}}
 Due to its lengthy development, fans would often hope for <i>Silksong</i> news to appear at game showcases. On 16 January 2021, the YouTube fan channel [https://www.youtube.com/c/DailySilksongNews Daily Silksong News] began tracking and reporting updates on the game's status every day, leading to more than 1600 uploads over three years. Almost every video consists of the script, "Today is [date]. This is [host name], your host for today bringing you your daily Silksong news. There has been no news to report for Silksong today. This has been your daily news for Silksong for today, [date]."
 
 ===Post-Release===
@@ -226,6 +226,34 @@ As of December 15, 2025, the game has sold over 7 million copies across all plat
 
 == Gallery == 
 {{Main|Hollow Knight: Silksong/Gallery}}
+
+{{Localisation
+|DEname = Hollow Knight: Silksong
+|DEmeaning = —
+|ESname = Hollow Knight: Silksong
+|ESmeaning = —
+|FRname = Hollow Knight: Silksong
+|FRmeaning = —
+|ITname = Hollow Knight: Silksong
+|ITmeaning = —
+|JAname = ホロウナイト: シルクソング
+|JAromanised = Horo-naito: Shirukusongu
+|JAmeaning = Hollow Knight: Silksong
+|KOname = 할로우 나이트: 실크송
+|KOromanised = Hallou naiteu: Silkeusong
+|KOmeaning = Hollow Knight: Silksong
+|PTname = Hollow Knight: Silksong
+|PTmeaning = —
+|RUname = Hollow Knight: Песнь Шёлка
+|RUromanised = Hollow Knight: Pesn' Šëlka
+|RUmeaning = Hollow Knight: Song of Silk
+|TWname = 空洞騎士：絲之歌
+|TWromanised = Kōngdòng qíshì: Sī zhī gē
+|TWmeaning = same
+|ZHname = 空洞骑士：丝之歌
+|ZHromanised = Kōngdòng qíshì: Sī zhī gē
+|ZHmeaning = Hollow Knight: Song of Silk
+}}
 
 == Notes ==
 <references group="Note"/>

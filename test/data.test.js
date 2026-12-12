@@ -36,18 +36,24 @@ test('the Needle is 5/9/13/17/21, with the game\'s names', () => {
   assert.equal(D.NEEDLES[4].name.es, 'Aguja de acero pálido');
 });
 
-test('the Tools: 20 red, 21 blue and 12 yellow, plus the upgraded twins and the Steel Soul one', () => {
-  const base = (c) => D.TOOLS.filter((t) => t.color === c && !t.upgradeOf && !t.steel).length;
+test('the Tools: 20 red, 21 blue and 12 yellow, plus the upgraded twins, the Steel Soul one and Sea of Sorrow\'s', () => {
+  const base = (c) => D.TOOLS.filter((t) => t.color === c && !t.upgradeOf && !t.steel && !t.expansion).length;
   assert.deepEqual([base('red'), base('blue'), base('yellow')], [20, 21, 12]);
+  // Sea of Sorrow's five, named by the game (BAY_TOOL_SALTPILO is «Salpillo»; the wiki's Linecaster key isn't the game's)
+  assert.deepEqual(D.TOOLS.filter((t) => t.expansion).map((t) => `${t.id} ${t.color} ${t.key}`).sort(),
+    ['deep-pearl blue DEEP_PEARL', 'linecaster red BAY_LINECASTER', 'salt-satchel blue SALT_SATCHEL', 'saltpillo red BAY_TOOL_SALTPILO', 'trextant yellow TREASURE_TRACKER']);
+  assert.equal(D.TOOLS.find((t) => t.id === 'saltpillo').name.es, 'Salpillo');
   assert.deepEqual(D.TOOLS.filter((t) => t.upgradeOf).map((t) => t.id).sort(), ['claw-mirrors', 'curvesickle', 'druids-eyes']);
   assert.equal(D.TOOLS.find((t) => t.steel).replaces, 'dead-bugs-purse');
   // «Cilicio» is yellow (the Tools page and its infobox), not blue.
   const barbed = D.TOOLS.find((t) => t.id === 'barbed-bracelet');
   assert.equal(barbed.color, 'yellow');
   assert.equal(barbed.name.es, 'Cilicio');
-  // Every red Tool has ammo per Tool Pouch level, but the Needle Phial, which has no limit.
+  // Every red Tool has ammo per Tool Pouch level, but the Needle Phial and the Linecaster, which
+  // have no limit, and Saltpillo, whose page doesn't give it per level yet.
   for (const t of D.TOOLS.filter((x) => x.color === 'red')) {
-    if (t.id === 'needle-phial') assert.equal(t.ammo, null);
+    if (t.id === 'needle-phial' || t.id === 'linecaster') assert.equal(t.ammo, null);
+    else if (t.id === 'saltpillo') assert.equal(t.ammo, undefined);
     else assert.equal(t.ammo.length, 5, t.id);
   }
 });
@@ -68,10 +74,14 @@ test('Tool damage is read into hits that add up to the wiki\'s totals', () => {
   assert.deepEqual(storm.attacks.map((a) => a.hits.map(total)), [[17, 30, 43, 56, 69], [23, 36, 55, 74, 93]]);
 });
 
-test('the Crests: seven, with every locked slot opened by the 20 Memory Lockets', () => {
-  assert.deepEqual(D.CRESTS.map((c) => c.id), ['hunter', 'reaper', 'wanderer', 'beast', 'witch', 'architect', 'shaman']);
-  const locked = D.CRESTS.reduce((a, c) => a + c.slots.red[1] + c.slots.blue[1] + c.slots.yellow[1], 0);
+test('the Crests: seven, with every locked slot opened by the 20 Memory Lockets, and Sea of Sorrow\'s Seafarer', () => {
+  assert.deepEqual(D.CRESTS.map((c) => c.id), ['hunter', 'reaper', 'wanderer', 'beast', 'witch', 'architect', 'shaman', 'seafarer']);
+  const locked = D.CRESTS.filter((c) => !c.expansion).reduce((a, c) => a + c.slots.red[1] + c.slots.blue[1] + c.slots.yellow[1], 0);
   assert.equal(locked, 20);
+  // The Seafarer: its page's slots, the game's name, no Needle Strike until the damage page has one
+  const sea = D.CRESTS.find((c) => c.id === 'seafarer');
+  assert.deepEqual([sea.expansion, sea.key, sea.name.es, sea.strike], [true, 'CREST_SEAFARER', 'Navegante', undefined]);
+  assert.deepEqual(sea.slots, { skill: 1, red: [1, 1], blue: [1, 1], yellow: [1, 1] });
   const hunter = D.CRESTS[0];
   assert.deepEqual(hunter.strike.hits[4], [[29, 2]]);   // 29 × 2 at the Pale Steel Needle
   assert.equal(D.CRESTS.find((c) => c.id === 'witch').strike.minHits, 2);
@@ -211,10 +221,15 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
   const fs = require('fs');
   const path = require('path');
   const W = require('../tools/wiki.js');
-  const keys = Object.keys(DMG.BY_KEY);
+  const journal = new Set(J.BOOK.map((e) => e.key));
+  // Sea of Sorrow's 25 enemies come with the site's Journal of them (design/00-study.md §9): each one
+  // a record of the game's, with its drawing.
+  const sea = Object.keys(DMG.BY_KEY).filter((k) => !journal.has(k));
+  assert.equal(sea.length, 25);
+  for (const k of sea) assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'journal', 'art', k.toLowerCase() + '.webp')), `${k}: no record's drawing`);
+  const keys = Object.keys(DMG.BY_KEY).filter((k) => journal.has(k));
   assert.equal(keys.length, 220);
   assert.equal(DMG.BARBED, 2);   // the Gameplay settings' barbedWireDamageTakenMultiplier
-  const journal = new Set(J.BOOK.map((e) => e.key));
   const masks = (l) => Array.isArray(l) && l.length && l.every((m, i) => Number.isInteger(m) && m >= 1 && m <= 4 && (!i || m > l[i - 1]));
   for (const k of keys) {
     const d = DMG.BY_KEY[k];
@@ -276,7 +291,9 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
   // run time closed Bone Spitter, Dock Bomber, Swamp Goomba, Swamp Mosquito, Slab Fly Small Fresh
   // and Second Sentinel, and opened Lightbearer; the enemies the game makes at run time (named by
   // their fight, a prefab or their corpse) added 18, all agreeing. Of the 45 bosses, 43 agree.
-  assert.equal(agree.max, 166);
+  // December 2026: the wiki took the {{damage|1}} off Pondcatcher, Shardillard and Splinterbark (166 → 163;
+  // contact 105 → 103): the game's figures for them didn't move.
+  assert.equal(agree.max, 163);
   assert.deepEqual(differ.max.sort(), [
     'NAME_BONE_CIRCLER_VICIOUS',        // wiki 1, game 2: its Attack Circle (the summoned one's)
     'NAME_CORAL_CONCH_DRILLER_GIANT',   // boss: wiki 1, game 2 (its body and drill)
@@ -285,7 +302,7 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
     'NAME_SLAB_FLY_MID',                // wiki 1, game 1 and 2 (placed with both)
     'NAME_SONG_THREADED_HUSK',          // wiki 1, game 2
   ]);
-  assert.equal(agree.contact, 105);
+  assert.equal(agree.contact, 103);
   // Bosses whose wiki gives 1 and 2 on contact (by phase); the game places them at 2. First Sinner
   // and Widow: a {{damage|2}} in the same sentence as "contact" is another attack's (the wiki
   // says contact is 1; Widow's debris "on contact").
@@ -300,7 +317,8 @@ test('what enemies do to Hornet (js/enemy-damage.js, the game\'s files): its sha
 test('the shops, from the game: nine vendors, prices in rosaries, every piece bought joined to its flag', () => {
   const S = require('../js/shop.js');
   assert.deepEqual(Object.keys(S.VENDORS).sort(), ['forge-daughter', 'frey', 'grindle', 'jubilana', 'mort', 'mottled-skarr', 'pebb', 'shakra', 'twelfth-architect']);
-  assert.deepEqual(S.UNSOLD, ['Belltown Tool Pouch', 'Forge Tacks Tool', 'Grindle Reserve Bind']);
+  // Bay Saltpilo, Sea of Sorrow's, is in no stock either (1.1.33339); the Bay's own is left for its vendor.
+  assert.deepEqual(S.UNSOLD, ['Bay Saltpilo', 'Belltown Tool Pouch', 'Forge Tacks Tool', 'Grindle Reserve Bind']);
   for (const x of S.SHOP) {
     assert.ok(S.VENDORS[x.vendor], x.item);
     assert.ok(Number.isInteger(x.price) && x.price > 0, `${x.item}: price ${x.price}`);
@@ -329,12 +347,15 @@ test('how to get each thing of the 100%: every one has a way, and every way join
   for (const [cat, ids] of Object.entries(want)) {
     assert.deepEqual(Object.keys(H.HOW[cat]).sort(), [...ids].sort(), cat);
     for (const id of ids) {
+      // Sea of Sorrow's Tools and Crest get theirs with the site's Bay (design/00-study.md §9).
+      if (!H.HOW[cat][id].length && ((D[cat.toUpperCase()] || []).find((x) => x.id === id) || {}).expansion) continue;
       assert.ok(H.HOW[cat][id].length, `${cat}.${id} has no way`);
       H.HOW[cat][id].forEach((w) => ways.push([`${cat}.${id}`, w]));
     }
   }
-  // 51 Tools, 6 Crests, 6 Silk Skills, 7 abilities; 20 + 18 + 4 + 4 + 4 + 3 pieces and a melody.
-  assert.deepEqual(Object.values(want).map((l) => l.length), [51, 6, 6, 7, 54]);
+  // 56 Tools (51 and Sea of Sorrow's 5), 7 Crests (6 and the Seafarer), 6 Silk Skills, 7 abilities;
+  // 20 + 18 + 4 + 4 + 4 + 3 pieces and a melody.
+  assert.deepEqual(Object.values(want).map((l) => l.length), [56, 7, 6, 7, 54]);
   assert.ok(H.HOW.everbloom.length);
   H.HOW.everbloom.forEach((w) => ways.push(['everbloom', w]));
   for (const [where, w] of ways) {
@@ -387,8 +408,8 @@ test('the keys a thing of the 100% lies behind, and the two NPCs whose names the
     assert.deepEqual(k.locks, Q.LOCKS[k.save], id);
   }
   // The game's four Simple Key doors are the wiki's four: the Wormways, the Green Prince's cell,
-  // the Rosary Bank, the lower Deep Docks.
-  assert.deepEqual(H.KEYS.simple.locks, ['Crawl_02', 'Dust_02', 'Hang_06', 'Room_Forge']);
+  // the Rosary Bank, the lower Deep Docks; and since Sea of Sorrow a fifth, in the Fort (Bay_Fort_08).
+  assert.deepEqual(H.KEYS.simple.locks, ['Bay_Fort_08', 'Crawl_02', 'Dust_02', 'Hang_06', 'Room_Forge']);
   assert.deepEqual(H.KEYS.architect.locks, ['Under_17']);
   const needs = [];
   for (const [cat, m] of Object.entries(H.NEEDS)) {

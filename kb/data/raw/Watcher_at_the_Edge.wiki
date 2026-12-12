@@ -34,16 +34,16 @@ They drop the [[Grey Memento]] on defeat.
 
 Upon being woken by the Needolin, the Watcher at the Edge roars and begins the fight with a Crashing Sands attack. On subsequent attempts of the boss, they start the fight beneath the ground and begin by leaping out into a Crashing Sands attack.
 
-Watcher at the Edge has the following attacks:
+The Watcher at the Edge has the following attacks:
 
-* <b>Crashing Sands</b>: The Watcher leaps directly upwards while swinging the blade in front of them, creating a large arc at the peak. They then fall towards [[Hornet (Silksong)|Hornet]], changing direction midair if Hornet is behind them, while bringing the blade down in front of them. 
+* <b>Crashing Sands</b>: The Watcher leaps directly upwards while swinging the blade in front of them, creating a large arc at the peak. They then fall towards [[Hornet (Silksong)|Hornet]], changing direction mid-air if Hornet is behind them, while bringing the blade down in front of them. 
 ** This attack can be performed by the Watcher burrowing into the ground and leaping out near Hornet's location. They also use this burrowing variation of the attack to close in on Hornet if she is too far from them.
 * <b>Triple Swing</b>: The Watcher swings 3 times in a row, moving forwards slightly with each. The third downwards swing is delivered much quicker and covers more distance. Additionally, the Watcher can turn around for the third swing if Hornet is behind them.
 * <b>Leaping Downslash</b>: The Watcher makes a large jump towards Hornet and performs a downslash. This attack is only performed if Hornet is a set moderate distance away from them. However, if Hornet is mid-air, they will use this attack to catch her.
 * <b>Feint</b>: The Watcher backsteps a short distance, and immediately follows up with a quick swing forwards.
-* <b>Block & Retaliate</b>: In between attacks, the Watcher raises their blade in a defensive stance when Hornet is close. If they block a hit, the Watcher follows up with one of the attacks listed above.
-* <b>Chasedown</b>: If Hornet is too far away, the Watcher quickly runs after her with incredible speed.
-* <b>Retreat</b>: If Hornet [[Bind]]s while close to the Watcher, they leap backwards to distance themselves.
+* <b>Block & Retaliate</b>: In between attacks, the Watcher raises their blade in a defensive stance when Hornet is close to them. If they block a hit, the Watcher follows up with one of the attacks listed above.
+* <b>Chasedown</b>: If Hornet is too far away from them, the Watcher quickly runs after her with incredible speed.
+* <b>Retreat</b>: If Hornet [[Bind]]s while close to the Watcher, they leap backwards to create distance.
 All of the Watcher at the Edge's blade attacks deal {{Damage|2}}, but contact damage only deals {{Damage|1}}.
 
 The Watcher's attacks can carry them off the platform into the pit of [[Sandcarver]]s on the left side of the arena. If they fall into the Sandcarvers, they take 3 damage for every .25 seconds they remain in the pit before burrowing back under the arena into a Crashing Sands attack.
@@ -94,8 +94,8 @@ Located in a hidden zone inside of [[Sands of Karak]] requiring [[Silk Soar]] to
 }}
 
 == Trivia ==
-* Watcher at the Edge is not stunned by the Needolin; their dialogue appears without stopping combat to sing.
-* Watcher at the Edge uses the generic [[Coral Tower]] Needolin dialogue with only minor punctuation differences, however they have the following [[Cut Content (Silksong)/Text|cut Needolin dialogue]]:
+* The Watcher at the Edge is not stunned by the Needolin; their dialogue appears without stopping combat to sing.
+* The Watcher at the Edge uses the generic [[Coral Tower]] Needolin dialogue with only minor punctuation differences; however, they have the following [[Cut Content (Silksong)/Text|cut Needolin dialogue]]:
 {{SS Needolin|columns=2|
 *Teeming... writhing wastes...
 *King...

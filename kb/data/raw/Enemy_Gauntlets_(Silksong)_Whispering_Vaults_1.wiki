@@ -44,3 +44,5 @@
 [[File:HJ_Vaultkeeper.png|35x35px|link=Vaultkeeper]] [[Vaultkeeper]], centre
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

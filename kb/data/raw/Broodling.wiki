@@ -11,7 +11,7 @@
 The <b>Broodling</b> is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>. She is the spawn of the [[Broodmother]] that reveals herself once she has been defeated.
 
 == Background ==
-The Broodling is a juvenile form of Broodmother, being fed by the older flies in order to grow to full maturity and produce more eggs, restarting the cycle of torture those imprisoned as sinful in [[the Slab]] face.
+The Broodling is the juvenile form of the Broodmother. It is fed by the older flies so that it can grow to full maturity and lay more eggs, restarting the cycle of torture faced by those imprisoned as sinners in [[the Slab]].
 
 == In-game Events ==
 Broodling appears in a pile of muck in the [[Broodmother]] arena a short while after defeating her.
@@ -36,9 +36,10 @@ Fill your belly with lovely eggs!
 }}
 
 == Location ==
-Broodling can be found in the northwest end of [[the Slab]], after defeating the [[Broodmother]] and returning to her arena later.<gallery>
-File:Mapshot SS Broodmother 01.png|Location of Broodling in the Slab
-</gallery>
+Broodling can be found in the northwest end of [[the Slab]], after defeating the [[Broodmother]] and returning to her arena later.
+{{Gallery
+|Image1 = Mapshot SS Broodmother 01.png!Location in the Slab
+}}
 
 == Gallery ==
 {{Gallery

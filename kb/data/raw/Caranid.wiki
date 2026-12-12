@@ -1,7 +1,7 @@
 {{SS Infobox Enemy
 |image1 = <gallery>
 B Caranid.png|Hunter's Journal
-Caranid Idle.png |Idle
+Caranid Idle.png|Idle
 </gallery>
 |health=14/{{BT|56}}
 |damage_modifiers={{SS Spaced Damage Modifiers|1|0.75|0.75|0.75|0.75}}
@@ -11,18 +11,22 @@ Caranid Idle.png |Idle
 | sh2 = 4-7
 |singnum = 1
 }}
+
 {{Quote
 |Hr = Journal
-|Common winged bug of the lowlands. Generally docile, but will attack if threats come close.<hr/>Their plump, round shape makes them well-suited for target practice. Difficult to resist testing my aim on them...
+|Common winged bug of the lowlands. Generally docile, but will attack if threats come close.<hr/>
+Their plump, round shape makes them well-suited for target practice. Difficult to resist testing my aim on them...
 }}
 
 <b>Caranids</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are weak fliers that are common throughout the lowlands of [[Pharloom]].<ref>Caranid [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Common winged bug of the lowlands. Generally docile, but will attack if threats come close."</i></ref>
 
 == Behaviour and Tactics ==
-Flies aimlessly and slowly until they spot [[Hornet (Silksong)|Hornet]], at which point they fly towards her at slow speed, trying to fly into her and deal {{Damage|1}} on contact. If Hornet moves sufficiently far away or moves for long enough, they stop following her.
+Caranids fly aimlessly and slowly in a small area until they spot [[Hornet (Silksong)|Hornet]], at which point they fly towards her at over twice their normal speed, trying to collide with her and deal {{Damage|1}} on contact. If Hornet moves sufficiently far away and the Caranid is far from its spawn point, it stops following her after 3 seconds and flies back.
+
+Caranids that attack [[Tipp]] uniquely screech every 1–4 seconds and completely ignore Hornet.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Caranids have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Caranids have their health quadrupled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -35,16 +39,18 @@ Flies aimlessly and slowly until they spot [[Hornet (Silksong)|Hornet]], at whic
 }}
 
 == Location ==
-Caranids can be mainly found throughout [[the Marrow]], [[Deep Docks]], and [[Far Fields]]. They also appear in the upper portion of [[Bone Bottom]], [[Memorium]], and the [[Chapel of the Beast]] within [[Hunter's March]], where they can also be summoned by a [[Savage Beastfly]]. Once the Savage Beastfly is defeated, one Caranid starts to spawn in the corridor below its arena.
+Caranids can mainly be found throughout [[the Marrow]], the [[Deep Docks]], and [[Far Fields]]. They also appear in [[Bone Bottom]] and the [[Memorium]]. Once the [[Savage Beastfly]] in [[Chapel of the Beast]] is defeated, one Caranid starts to spawn in the corridor below the arena.
 
-After [[Forebrothers Signis & Gron]] are defeated, three Caranids appear in the southeastern area of the Deep Docks, in the room where [[Forebrother Gron]] could previously be encountered. Two Caranids can be found harassing [[Tipp]] in the upper portion of Bone Bottom during the <i>[[My Missing Courier]]</i> [[wish]].
+After [[Forebrothers Signis & Gron]] are defeated, three Caranids appear in the southeastern area of the Deep Docks, in the room where [[Forebrother Gron]] could previously be encountered. Two Caranids near the Deep Docks [[Weaver Burial Spire]] start to spawn only after the [[Drifter's Cloak]] is acquired, and one in the room below appears only once the [[Cling Grip]] is acquired.
+
+Two Caranids can be found harassing [[Tipp]] in the upper portion of Bone Bottom during the <i>[[My Missing Courier]]</i> [[wish]].
 
 {{Gallery
-|Image1 = Mapshot SS Caranid 01.png!Location in Bone Bottom
+|Image1 = Mapshot SS Caranid 01.png!Locations in Bone Bottom
 |Image2 = Mapshot SS Caranid 04.png!Locations in the Marrow
 |Image3 = Mapshot SS Caranid 08.png!Locations in the Marrow in Act 3
-|Image4 = Mapshot SS Caranid 05.png!Locations in Deep Docks
-|Image5 = Mapshot SS Caranid 07.png!Locations in Deep Docks in Act 3
+|Image4 = Mapshot SS Caranid 05.png!Locations in the Deep Docks
+|Image5 = Mapshot SS Caranid 07.png!Locations in the Deep Docks in Act 3
 |Image6 = Mapshot SS Savage Beastfly 01.png!Location in Hunter's March
 |Image7 = Mapshot SS Caranid 03.png!Locations in Far Fields
 |Image8 = Mapshot SS Caranid 06.png!Locations in Far Fields in Act 3
@@ -55,14 +61,19 @@ After [[Forebrothers Signis & Gron]] are defeated, three Caranids appear in the 
 {{Gallery
 |Image1=Screenshot SS Caranid 01.png!In Bone Bottom
 |Image2=Screenshot SS Caranid 02.png!In the Marrow
-|Image3=Screenshot SS Caranid 03.png!In Deep Docks
-|Image4=Screenshot SS Caranid 04.png!In Far Fields
-|Image5=Screenshot SS Caranid 05.png!In the Memorium
-|Image6=Screenshot SS Caranid 06.png!Attacking
-|Image7=Screenshot SS Caranid 07.png!Reacting to Needolin
+|Image3=Screenshot SS Caranid 03.png!In the Deep Docks
+|Image4=Screenshot SS Caranid 08.png!In Hunter's March
+|Image5=Screenshot SS Caranid 04.png!In Far Fields
+|Image6=Screenshot SS Caranid 05.png!In the Memorium
+|Image7=Screenshot SS Caranid 06.png!Attacking
+|Image8=Screenshot SS Caranid 07.png!Reacting to the Needolin
+|Image9=Screenshot SS Tipp & Pill 01.png!Harassing Tipp during the<br><i>My Missing Courier</i> wish
+|Image10=Screenshot SS Caranid 09.png!Attacked by a [[Skarr Scout]]
 }}
+
 ==Trivia==
-*Caranids had less HP as of 2019, taking 2 hits to kill at base Needle (~10 HP).<ref name="e3">[https://www.youtube.com/watch?v=Y8lvHT_IQbM Hollow Knight: Silksong Gameplay - Nintendo Treehouse: Live <nowiki>|</nowiki> E3 2019]</ref>
+*Caranids had less HP as of 2019, taking two hits to kill with the base Needle (~10 HP).<ref>[https://youtu.be/Y8lvHT_IQbM?t=500 Hollow Knight: Silksong Gameplay - Nintendo Treehouse: Live | E3 2019] (8:20)</ref>
+
 {{Localisation
 |DEname = Caranide
 |DEmeaning = —

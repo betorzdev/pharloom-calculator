@@ -19,7 +19,7 @@ Cog_Conductor.png|Conductor
 The <b>Cogwork Statues</b> are a trio of [[NPCs (Silksong)#Quest NPCs|quest NPCs]] in <i>[[Hollow Knight: Silksong]]</i>. They stand at the centre of the [[Cogwork Core]] giving the final task to any pilgrims who wish to pass the final threshold to [[the Cradle]].<ref name=pilgrim/> They give the <i>[[ASCEND: Pharloom's Crown]]</i> [[Acts#Act 2: Citadel of Song|objective]].
 
 == Background ==
-The Cogwork Statues stand by the lift to [[the Cradle]], dictating the final requirements of learning the [[Threefold Melody]] to anyone who listens.<ref name="pilgrim">Cogwork Statues: <i>"Pilgrim of Pharloom eternal, you rare chosen who hath ascended to this final threshold, listen to our wish, deliver it, that you may rise above and see your pilgrimage end."</i></ref> If any pilgrim managed to provid the statues the Threefold Melody, they would grant them access to the lift to the Cradle above.<ref>Cogwork Statues: <i>"Pilgrim who would hold our song within your shell, rise above. Offer your most devout self unto our sacred heart."</i></ref>
+The Cogwork Statues stand by the lift to [[the Cradle]], dictating the final requirements of learning the [[Threefold Melody]] to anyone who listens.<ref name="pilgrim">Cogwork Statues: <i>"Pilgrim of Pharloom eternal, you rare chosen who hath ascended to this final threshold, listen to our wish, deliver it, that you may rise above and see your pilgrimage end."</i></ref> If any pilgrim managed to provide the statues with the Threefold Melody, they would grant them access to the lift to the Cradle above.<ref>Cogwork Statues: <i>"Pilgrim who would hold our song within your shell, rise above. Offer your most devout self unto our sacred heart."</i></ref>
 
 == In-game Events ==
 The Cogwork Statues appear upon defeating the [[Cogwork Dancers]], rotating into view as a large mechanism spins the room. Inspecting the placard in front of the lift triggers the statues to speak, and on first inspection, they begin the Threefold Melody objective.
@@ -61,3 +61,5 @@ The Cogwork Statues are in the centre of the [[Cogwork Core]] after defeating th
 * The full Threefold Melody's order is backwards from how it is presented by the statues, but they still light up in the same order when it is played. This results in the Architect statue playing the Conductor's Melody and the Conductor statue the Architect's Melody.
 {{Refs|hr=ss}}
 {{SS Nav NPCs}}
+
+[[fr:Statues Mécaniques]]

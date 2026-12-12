@@ -1,19 +1,24 @@
 {{SS Infobox Enemy
+|image1 = <gallery>
+B Leaf Glider.png|Hunter's Journal
+Leaf Glider Idle.png|Idle
+</gallery>
 |drops = None
 |health = 1
 |damage_modifiers = {{SS Spaced Damage Modifiers|1|1|1|1|1}}
-|numbers_required = 12<br>(Instantly completed on [[Clover Dancers]]' death)
+|numbers_required = 12<br><br>(instantly completed on the [[Clover Dancers]]' death)
 }}
+
 {{Quote
 |Hr = Journal
 |Fine winged flyer that survives in flocks.<hr/>
 So light they can rest atop still water's surface. An elegant bug indeed.
 }}
 
-<b>Leaf Gliders</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are light winged flyers that live in flocks in [[Verdania]].<ref>Leaf Glider Hunter's Journal entry: <i>"Fine winged flyer that survives in flocks. So light they can rest atop still water's surface."</i></ref>
+<b>Leaf Gliders</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are light winged flyers that live in flocks.<ref>Leaf Glider [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Fine winged flyer that survives in flocks. So light they can rest atop still water's surface."</i></ref>
 
 == Behaviour and Tactics ==
-Leaf Gliders are completely harmless, and fly away if Hornet gets in their vicinity or plays the Needolin. This alerts any other nearby Leaf Gliders to fly away as well.
+Leaf Gliders sit on water, often in flocks, and fly away if [[Hornet (Silksong)|Hornet]] approaches or makes loud noises, such as by playing the [[Needolin]] nearby. One Leaf Glider flying away alerts others nearby to fly away as well.
 
 == Location ==
 Leaf Gliders can be found in [[Lost Verdania]].
@@ -22,18 +27,22 @@ Leaf Gliders can be found in [[Lost Verdania]].
 |Image1 = Mapshot SS Leaf Glider 01.png!Locations in Lost Verdania
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
-|Image1= Screenshot SS Leaf Glider 01.png!On the water and a lily pad
-|Image2= Screenshot SS Leaf Glider 02.png!Flying away
-|Image3= Screenshot SS Lost Verdania 07.png!Near the Green Prince
+|Image1 = Screenshot SS Leaf Glider 01.png!On the water and a lily pad
+|Image2 = Screenshot SS Leaf Glider 02.png!Flying away
+|Image3 = Screenshot SS Lost Verdania 07.png!Near the [[Green Prince]]
+|Image4 = Verdania 2022.png!Pre-release screenshot
 }}
 
 == Trivia ==
-* Leaf Gliders do not have [[Needolin]] dialogue, and instead flee when it is played.
+* Leaf Gliders do not have [[Needolin]] dialogue.
+* Leaf Gliders share their voice with [[Shellwood Gnat]]s.
+* Leaf Gliders have a cut return behaviour, triggered by Hornet playing the Needolin near their spawn locations.
+
 {{Localisation
 |DEname = Blättergleiter
-|DEmeaning = Glider of Leaves
+|DEmeaning = Leaf Glider
 |ESname = Planeabriznas
 |ESmeaning = Portmanteau of <i>planear</i> (to glide) and <i>briznas</i> (strands or blades).
 |FRname = Glissefeuille
@@ -55,8 +64,9 @@ Leaf Gliders can be found in [[Lost Verdania]].
 |ZHname = 滑叶虫
 |ZHromanised = Huá yè chóng
 |ZHmeaning = Gliding Leaf Bug
-|CODEname=LILYPAD_FLY
+|CODEname=LILYPAD_FLY</code><br><code>GROVE_FLOCK_FLYER
 }}
+
 {{Refs|hr=ss}}
 
 {{SS Nav Enemies}}

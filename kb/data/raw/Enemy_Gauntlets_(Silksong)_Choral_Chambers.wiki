@@ -41,3 +41,5 @@
 [[File:HJ_Clawmaiden.png|35x35px|link=Clawmaiden]] Clawmaiden, near Hornet
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

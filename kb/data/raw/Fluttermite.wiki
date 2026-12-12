@@ -59,7 +59,7 @@ Fluttermites can be found in [[Greymoor]]. Three of them are located in the cell
 |ITmeaning = Fluttering Mite
 |JAname = パタダニ
 |JAromanised = Patadani
-|JAmeaning = Combination of {{lang|ja|パタパタ}} <i>patapata</i> (Japanese onomatopeia for flapping or fluttering) and {{lang|ja|ダニ}} <i>dani</i> (mite).
+|JAmeaning = Fluttermite<br><small>Combination of {{lang|ja|パタパタ}} <i>patapata</i> (Japanese onomatopeia for flapping or fluttering) and {{lang|ja|壁蝨}} <i>dani</i> (mite).</small>
 |KOname = 파닥진드기
 |KOromanised = Padakjindeugi
 |KOmeaning = Flutter Mite

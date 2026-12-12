@@ -51,8 +51,8 @@ During [[Act 3]], they can be found scavenging the wrecked ruins of [[Bone Botto
 |Image1 = Mapshot SS Snitchfly 04.png!Location in Bilewater
 |Image2 = Mapshot SS Snitchfly 02.png!Location in the Slab
 |Image3 = Mapshot SS Snitchfly 03.png!Location in the Choral Chambers
-|Image4 = Mapshot SS Snitchfly 05.png!Location in the High Halls
-|Image5 = Mapshot SS Flick the Fixer 01.png!Location in Bone Bottom in Act 3
+|Image4 = Mapshot SS Simple Key Use High Halls.png!Location in the High Halls
+|Image5 = Mapshot SS Pebb 01.png!Location in Bone Bottom in Act 3
 |Image6 = Mapshot SS Snitchfly 01.png!Location in the Far Fields in Act 3
 }}
 

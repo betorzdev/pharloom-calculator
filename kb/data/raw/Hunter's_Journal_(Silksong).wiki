@@ -1,4 +1,4 @@
-{{Nav Games Header|Hunter's Journal (Hollow Knight)|Hunter's Journal (Silksong)}}
+{{Nav Games Header}}
 
 {{SS Infobox Item
 | title = Hunter's Journal
@@ -955,8 +955,8 @@ In order to see the number of creatures encountered and the total number require
 |
 |-
 |[[File:HJ Lace.png|60px|link=Lace]] [[Lace]]
-|1/2
-|If the fight with Lace in the [[Deep Docks]] was skipped, her entry will be unlocked upon defeating her only once, in [[The Cradle]].
+|2 / 1
+|If the fight with Lace in the [[Deep Docks]] was skipped, her entry will be unlocked upon defeating her in [[the Cradle]].
 |-
 |[[File:HJ Grand Mother Silk.png|60px|link=Grand Mother Silk]] [[Grand Mother Silk]]
 |1
@@ -1000,7 +1000,7 @@ In order to see the number of creatures encountered and the total number require
 |TWmeaning = Hunter's Notes
 |ZHname = 猎人日志
 |ZHromanised = Lièrén rìzhì
-|ZHmeaning = Hunter Journal; while the character {{lang|zh-Hans|人 <i>rén</i>}} literally refers to a human person, it is used here in reference to Hornet.
+|ZHmeaning = Hunter Journal<br><small>While the character {{lang|zh-Hans|人 <i>rén</i>}} literally refers to a human person, it is used here in reference to Hornet.</small>
 |CODEname = JOURNAL
 }}
 

@@ -86,7 +86,7 @@ During [[Act 3]], a Pilgrim Guide can be found in Shellwood attacking [[Pinmaste
 
 {{Localisation
 |DEname = Pilgerführer
-|DEmeaning = Pilgrim Leader
+|DEmeaning = Pilgrim Guide
 |ESname = Peregrino guía
 |ESmeaning = Guide Pilgrim
 |FRname = Guide des Pèlerins

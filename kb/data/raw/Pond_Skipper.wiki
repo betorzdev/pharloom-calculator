@@ -1,4 +1,8 @@
 {{SS Infobox Enemy
+|image1 = <gallery>
+B Pond Skipper.png|Hunter's Journal
+Pond Skipper Hanging Corpse.png|Hanging Corpse
+</gallery>
 | hasdrop = true
 | sh1 = 3-5
 | sh2 = 4-7
@@ -48,7 +52,12 @@ Pond Skippers can be found primarily in [[Shellwood]], where they randomly appea
 |Image4 = Screenshot SS Pond Skipper 04.png!Diving and Emerging
 |Image5 = Screenshot SS Pond Skipper 06.png!Being hunted
 |Image6 = Screenshot SS Pond Skipper 05.png!Pond Skipper in Memorium
+|Image7 = Screenshot SS Shellwood 04.png!Corpses hung up in the [[Longpin]] [[Tools|Tool]] room in Shellwood
 }}
+
+== Trivia ==
+*Several Pond Skipper corpses can be seen hung up in a room where the [[Longpin]] [[Tools|Tool]] is found. The presence of a dead [[Pondcatcher]], as well as various vats and longpins seen used by Pondcatchers suggest they used this space to process their quarry and store their equipment. 
+
 {{Localisation
 |DEname = Teichhüpfer
 |DEmeaning = Pond Skipper

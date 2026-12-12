@@ -57,7 +57,7 @@ After clearing the [[Enemy Gauntlets (Silksong)/Hunter's March 3|gauntlet]] in t
 
 {{Localisation
 |DEname = Skarrflügler
-|DEmeaning = Winged Skarr
+|DEmeaning = Skarrwing
 |ESname = Skarr alado
 |ESmeaning = Winged Skarr
 |FRname = Skarravole

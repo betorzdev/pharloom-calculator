@@ -36,7 +36,7 @@ After Hornet defeats Tormented Trobbio, the [[Dark Mirror]] is flung out of a tr
 
 {{Localisation
 |DEname = Schmerz, Pein und Elend
-|DEmeaning = Pain, Torment and Misery
+|DEmeaning = Pain, Anguish and Misery
 |ESname = Dolor, angustia y miseria
 |ESmeaning = Pain, Anguish and Misery
 |FRname = Douleur, angoisse et misère

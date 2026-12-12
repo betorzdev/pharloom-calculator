@@ -24,7 +24,7 @@ Blasted Steps Map Ruin Clean.png|Unmarked
 |Hr=SS
 }}
 
-The <b>Blasted Steps</b> is a stormy, ruined desert [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Located on the western edge of [[Pharloom]], it is the final path up to the [[Grand Gate]] and entrance into [[the Citadel]].
+<b>Blasted Steps</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Located on the western edge of [[Pharloom]], it is a stormy desert guarded by the [[Judges]], and the final path up to the [[Grand Gate]].
 
 == Description ==
 [[File:Screenshot SS Judge 01.png|thumb|200px|left|A Judge guarding the area]]

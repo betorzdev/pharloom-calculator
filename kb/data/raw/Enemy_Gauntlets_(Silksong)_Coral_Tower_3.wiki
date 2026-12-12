@@ -94,3 +94,5 @@
 [[File:HJ_Yumama.png|35x35px|link=Yumama]] Yumama x2, top left and right
 | Yumas spawned are not counted towards, and do not affect wave progression. Yumamas are also not affected by coral spikes.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

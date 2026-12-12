@@ -31,7 +31,7 @@ Can be used from the inventory to gain {{S|60}}.
 Gifted to [[Hornet (Silksong)|Hornet]] by [[Flick the Fixer]] after completing the <i>[[An Icon of Hope]]</i> [[wish]]. Only one can ever be obtained.
 
 {{Gallery
-|Image1 = Mapshot SS Flick the Fixer 01.png!Location in Bone Bottom
+|Image1 = Mapshot SS Bone Bottom Wishwall.png!Location in Bone Bottom
 |Image2 = Screenshot SS Flick the Fixer 02.png!Flick the Fixer in Bone Bottom
 }}
 

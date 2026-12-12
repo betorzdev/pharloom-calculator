@@ -55,7 +55,7 @@ Some Skullwings also serve as targets for the [[Clawline]] or [[Needle]] bounce 
 }}
 {{Localisation
 |DEname = Schädelflügel
-|DEmeaning = Winged Skull
+|DEmeaning = Skullwing
 |ESname = Cráneo alado
 |ESmeaning = Winged Skull
 |FRname = Aile-d'os

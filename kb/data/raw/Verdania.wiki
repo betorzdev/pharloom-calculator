@@ -15,7 +15,7 @@ So many moments spent simple... joyful... free...
 |[[Green Prince]]
 |Hr=SS
 }}
-<b>Verdania</b> is an [[Areas (Silksong)|area]] in [[Hollow Knight: Silksong]] which was once home to the rulers of Verdania, the [[Clover Dancers]]. It was filled with greenery and beautiful flora of bulbous flowers and fauna of nimble bugs, but now it is a dilapidated cavern found in [[Acts|Act 3]] if [[Hornet (Silksong)|Hornet]] chooses to free the [[Green Prince]] in [[Sinner's Road]] and finds him in the room containing the [[Cogwork Dancers]]. Upon entering present-day Verdania, the Green Prince can be found standing above the corpse of a Cogwork Dancer, grieving over his partner. Hornet can enter the memory of Lost Verdania by playing the [[Elegy of the Deep]] near the Green Prince.
+<b>Verdania</b> is an [[Areas (Silksong)|area]] accessible during [[Act 3]] of <i>[[Hollow Knight: Silksong]]</i>. Only a dilapidated cavern in the present, it was once a lushful and beautiful kingdom of the [[Verdanians]], its past glory only now found within [[Verdania#Lost Verdania|the memory]] of [[Green Prince|its former ruler]].
 == Description ==
 The Verdania that is found in-game is the remains of the lost kingdom of Verdania. It is a dimly lit cave, housing ruined architectures of the lost kingdom and the lamenting [[Green Prince]]. This small corridor is devoid of collectibles, barring the Verdania Map and a bench at the end.
 
@@ -53,7 +53,7 @@ Verdania_Map_Clean.png|Unmarked
 [https://www.youtube.com/watch?v=ZzyCwfkjyCI Lake Atmos Hornet]<br>
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]
 | main = [https://www.youtube.com/watch?v=_4P3NmMap6w Lost Verdania]
-| action = [https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]
+| action = [https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]
 }}
 
 Playing the [[Elegy of the Deep]] by the Green Prince in Verdania transports [[Hornet (Silksong)|Hornet]] to <b>Lost Verdania</b>, a memory of Verdania in its prime. This is a lush, green cave that contains some puzzles where 12 glowing orbs have to be collected in a row in order to access the [[Clover Dancers]] boss fight. 7 are found in breakable statues or flowers which spawn a chain of orbs that must be collected quickly. 5 are obtained from defeating the [[Palestag]], and another 5 are obtained from activating the Sacred Shrine in the eastern-most room. If Hornet collects all 17 orbs from completing all of the puzzles, she will gain access to an additional lore tablet. Playing the [[Needolin]] highlights edges of the screen in the direction of uncollected orbs.
@@ -227,4 +227,5 @@ According to [[Ari Gibson]], Verdania was "''on the chopping block''" during the
 
 {{SS Nav Areas}}
 
+[[fr:Tréfloria]]
 [[zh:翠庭]]

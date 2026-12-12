@@ -74,7 +74,7 @@ Ministers can be found throughout the [[High Halls]], and four of them are fough
 *Ministers share their Needolin dialogue with [[Maestro]]s.
 {{Localisation
 |DEname = Ministrant
-|DEmeaning = Minister
+|DEmeaning = Altar Server
 |ESname = Ministro
 |ESmeaning = Minister
 |FRname = Prêtre

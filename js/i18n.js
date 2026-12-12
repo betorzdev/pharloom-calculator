@@ -18,24 +18,23 @@
     langGroup:      { es: 'Idioma', en: 'Language' },   // GAME_LANGUAGE
     share:          { es: 'Compartir', en: 'Share' },
     shareHint:      { es: 'Copia el enlace a la web', en: 'Copy the link to the site' },
-    // The donation link after Share (design/94b): the full label on a wide screen, Ko-fi alone on a phone.
-    // Short, the game's own word; what the money is for goes in its hint (design/03-redesign.md, step 1d, third round).
+    // The donation link (js/app.js, KOFI): short, the game's own word; what the money is for goes in its
+    // hint, and on the plaques (askLink) under it (design/03-redesign.md, step 1d).
     support:        { es: 'Donar', en: 'Donate' },   // DONATE
     supportHint:    { es: 'Donar en Ko-fi para mantener la web al día', en: 'Donate on Ko-fi to keep the site up to date' },
-    // The ask under Your 100% (js/app.js, askHtml): the game's own word, then what it's for.
-    supportAsk:     { es: 'Donar', en: 'Donate' },   // DONATE
     supportWhy:     { es: 'para mantener la web al día', en: 'to keep the site up to date' },
-    // Sea of Sorrow, Silksong's free expansion (js/app.js, renderSea): its name has no Spanish in any
-    // source yet (the game's text predates it), so it stays in English; the rest written for context.
-    seaSoon:        { es: '{name} · 11 de diciembre', en: '{name} · 11 December' },
-    seaSoonWhy:     { es: 'El mapa, el 100 % y el Diario se pondrán al día cuando salga', en: 'The map, the 100% and the Journal will be updated once it\'s out' },
-    seaOut:         { es: '{name} ya ha salido', en: '{name} is out' },
-    seaOutWhy:      { es: 'La web se está poniendo al día: el mapa, el 100 % y el Diario', en: 'The site is catching up: the map, the 100% and the Journal' },
     // The sister site's link (js/app-sister.js): the game's title, as it's sold in both languages; its
     // hint names the sister in each, as that site calls itself (its own title; «Amuletos» is Hollow
     // Knight's Spanish for Charms, PANE_CHARMS there).
     sister:         { es: 'Hollow Knight', en: 'Hollow Knight' },
     sisterHint:     { es: 'Calculadora de Hallownest: tu partida de Hollow Knight, el 112 %, el mapa y los amuletos', en: 'Hallownest Calculator: your Hollow Knight save, the 112%, the map and the Charms' },
+    // Sea of Sorrow, still being added on the Map and the Journal (js/app.js, sosNote): its name as the game's text.
+    sosName:        { es: 'Mar del Pesar', en: 'Sea of Sorrow' },   // UI_MENU_EXTRA_SOS
+    sosMap:         { es: '{name}: sus islas y lo que hay en ellas aún no están en el Mapa. Las estamos añadiendo.', en: '{name}: its islands and what\'s on them aren\'t on the Map yet. We\'re adding them.' },
+    sosJournal:     { es: '{name}: sus entradas aún no están en el Diario. Las estamos añadiendo.', en: '{name}: its entries aren\'t in the Journal yet. We\'re adding them.' },
+    sosStale:       { es: 'Tu partida se importó antes de que la web leyera {name}: el juego marca {game} y aquí sale {site}. Vuelve a importarla para que cuente todo.',
+                      en: 'Your save was imported before the site read {name}: the game shows {game} and here it\'s {site}. Import it again so everything counts.' },
+    sosClose:       { es: 'Cerrar', en: 'Close' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },
     docTitle:       { es: 'Tu partida de Silksong: el 100 %, el mapa y las herramientas · Calculadora de Telalejana', en: 'Silksong save tracker, 100% checklist, map and Tools · Pharloom Calculator' },
@@ -175,7 +174,6 @@
 
     /* Your game: the start screen (js/app-home.js) */
     homeInviteBtn:  { es: 'Importar datos de guardado', en: 'Import Save Data' },   // PS4_SAVE_IMPORT_LABEL without its «PS4™»
-    homeCompletion: { es: 'Tu 100 %', en: 'Your 100%' },
     homeDiffers:    { es: 'El juego muestra {pct}: tu archivo es de una versión que cuenta distinto, o hay un fallo. Escríbenos.',
                       en: 'The game shows {pct}: your file is from a version that counts differently, or there\'s a bug. Write to us.' },
     homeJournal:    { es: 'Diario', en: 'Journal' },   // PANE_JOURNAL
@@ -184,7 +182,7 @@
     homeKingdom:    { es: 'Telalejana', en: 'Pharloom' },   // MQ_BELLSHRINES_LOC
     homeGhost:      { es: 'Aquí irá tu partida', en: 'Your game goes here' },
     homeAllParts:   { es: 'Todo en Progreso', en: 'Everything in Progress' },
-    homeGoProgress: { es: 'Lo que te falta para el 100 %', en: 'What\'s missing for 100%' },
+    homeGoProgress: { es: 'Lo que te falta para el {max}', en: 'What\'s missing for {max}' },
     aboutFold:      { es: 'Sobre esta web', en: 'About this site' },
     cat_tools:      { es: 'Herramientas', en: 'Tools' },
     cat_spools:     { es: 'Carretes de seda', en: 'Silk Spools' },
@@ -457,6 +455,7 @@
     mapHiddenNote:  { es: '{n} en esta sala', en: '{n} in this room' },
     // Eva's rewards: {npc} CREST_UPG_SHRINE_MAIN, {crest} CREST_HUNTER_NAME, {vest} UI_MSG_TITLE_EXTRASLOT_NAME.
     mapExtra_eva:   { es: 'Lo que da {npc}', en: 'What {npc} gives' },
+    crestEvolved:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },   // the Seafarer's: the game names it as the Crest
     mapEvaHunter:   { es: '{crest}, evolución {n}', en: '{crest}, evolution {n}' },
     mapEvaYellow:   { es: '{vest}: ranura amarilla', en: '{vest}: yellow slot' },
     mapEvaBlue:     { es: '{vest}: ranura azul', en: '{vest}: blue slot' },
@@ -785,7 +784,7 @@
     pgOrder:        { es: 'Orden', en: 'Order' },
     pgByAct:        { es: 'Por acto', en: 'By Act' },
     pgNear:         { es: 'Más cerca', en: 'Nearest first' },
-    pg100:          { es: 'Para el 100 %', en: 'For 100%' },
+    pg100:          { es: 'Para el {max}', en: 'For {max}' },   // the game's most: 107% with Sea of Sorrow
     pgBeyond:       { es: 'Otros coleccionables', en: 'Other collectibles' },
     pgDone:         { es: 'Completo', en: 'Complete' },
     pgGot:          { es: 'Conseguido', en: 'Got' },
@@ -824,8 +823,8 @@
     pgHereEnd1:     { es: 'Paso {i} de {of} hacia el final: te queda {n} cosa.', en: 'Step {i} of {of} to the end: {n} thing left.' },
     pgHereEndStep:  { es: 'Paso {i} de {of} hacia el final.', en: 'Step {i} of {of} to the end.' },
     pgHereStep:     { es: 'Paso {i} de {of} hacia el Acto {m}.', en: 'Step {i} of {of} to Act {m}.' },
-    pgHere100:      { es: 'Para el 100 % te queda un {pct}.', en: '{pct} to go for 100%.' },
-    pgHereFull:     { es: 'Acto 3 y el 100 %: lo tienes todo.', en: 'Act 3 and 100%: you have it all.' },
+    pgHere100:      { es: 'Para el {max} te queda un {pct}.', en: '{pct} to go for {max}.' },
+    pgHereFull:     { es: 'Acto 3 y el {max}: lo tienes todo.', en: 'Act 3 and {max}: you have it all.' },
     pgHereNone:     { es: 'Silksong tiene tres actos. Sin un perfil cargado, esta pestaña es la guía: lo que pide el juego para pasar de uno a otro, y todo lo que cuenta para el 100 %.',
                       en: 'Silksong has three Acts. With no profile loaded, this tab is the guide: what the game asks to go from one to the next, and everything that counts for 100%.' },
     pgInviteTag:    { es: 'Sin perfil', en: 'No profile' },

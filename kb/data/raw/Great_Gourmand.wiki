@@ -45,8 +45,8 @@ The Great Gourmand can be found in the dining chamber of the [[Choral Chambers]]
 {{Achievement|game=silksong
 |Glutton}}
 {{Localisation
-|DEname = Großen Vielfraß
-|DEmeaning = Great Glutton
+|DEname = Großer Feinschmecker
+|DEmeaning = Great Gourmand
 |ESname = Gran Gourmet
 |ESmeaning = Great Gourmet
 |FRname = Grand Gourmand

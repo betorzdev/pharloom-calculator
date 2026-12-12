@@ -51,7 +51,7 @@ Loyal Mergwin
 | Title1_Dialogue1 = What an awful clattering! Would you kindly conduct yourself a little more carefully?<br>
 And why are you adorned in such an awful, livid red? By my oath, those above must make a sport of sending me the most wretched servants they can find!<br>
 {{HTalk|I am no servant, sir, rather a guest of sorts, invited by the Citadel. Tell me, is this vial of oil on display your own?}}<br>
-Nothing here is my own, you impertinent young mite! This sacred hall, and all the food contained within, belong to my most exalted master.<br>
+Nothing here is my own, you impertinent young mite! This sacred hall, and all the food contained within, belongs to my most exalted master.<br>
 The Great Gourmand! The finest connoisseur who has ever lived, the one whose tastes transcend the ages!<br>
 None are left now who venerate them as they deserve, save for the loyal, lonely bug who stands before you.<br>
 That oil is merely a small savoury to whet their appetite for the grand meal to come. A spectacular, Pharloom spanning dish that I have been planning for an age.<br>

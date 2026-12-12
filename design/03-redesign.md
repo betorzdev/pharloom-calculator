@@ -52,9 +52,11 @@ the work up reads it first, then the step it's on.
 | 6c | The Map's people: everyone in the world and every place that sells | **Built** (11 Oct) | `30-map-people-variants.html` (kept out of the repo) |
 | 6b | The Map's admin mode (`#view=map&admin=1`): the panel, adding, the save check, hide and delete, the marks | **Built** (11 Oct) | `30-map-admin-variants.html` (kept out of the repo) |
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
-| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html` (kept out of the repo) |
-| 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov) | `122-sos-notice-variants.html` (kept out of the repo) |
+| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov; the ask in the bar, no flea, 12 Dec) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html`, `128-kofi-clear-variants.html`, `128b-kofi-bar-variants.html` (kept out of the repo) |
+| 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov), gone 12 Dec (its place went to the donation's ask, step 1d) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
+| 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
+| 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo) |
 
 ## Step 1 · The shell
 
@@ -2803,6 +2805,31 @@ their hover text («Donar en Ko-fi para mantener la web al día»; Albert found 
 `123-kofi-label-variants.html`); the footer says «Dona en Ko-fi para mantener la web al día». Its clicks are
 `support` with `at: 'ask'`.
 
+### Fourth round: the flea says nothing (12 December 2026)
+
+Footworn, 18 October to 12 December, both sites: 213 `support` clicks and still no donation. 161 are
+the frame's flea (the sister's, its grub), 28 the plaque under Your 100%, 24 the header's link. The
+flea carries no word until it's hovered, and none ever on a phone; on the Map it's the very face of
+the Lost Fleas' marks, dozens of them without a save; 39% of its clicks come with no save loaded.
+Since 1 December, on Pharloom, the plaque is clicked in about 2% of Your game's visits, the flea in
+0.5% of the screens it's on. (Both send most people back within the minute, so Ko-fi's own page may
+be part of it.) `128-kofi-clear-variants.html` drew: 1 · on the screens, **A** the whole plaque on
+the frame's line, B only the word, C the plaque at the screen's end, D nothing; 2 · its picture,
+**A** the rosaries, the game's money, B a cup, C none, D the flea; 3 · the header on a phone, **A**
+"Donate", B "Ko-fi". Albert took the rosaries and "Donate", and for the first asked for another
+place: Sea of Sorrow's notice goes, the ask takes its spot in the bar, and the header's link goes.
+`128b-kofi-bar-variants.html` drew it: 1 · its look, **A** the plaque, B the notice's lettering with
+the why on hover, C both lines with no frame; 2 · on a phone (and under 1100px), **A** "Donate" in
+the header, B a row under the tabs; 3 · Your game, **A** the plaque stays under Your 100% and the
+bar's steps aside, B both, C only the bar's.
+
+### Decision (12 December 2026)
+
+A in every row. One plaque (`askLink` in `js/app.js`, `.ask`), at the right of the tabs from 1100px
+and under Your 100%, never both at once; under 1100px the header's "Donate". The bar's rosaries hop
+once when the page opens and on hover, not on each screen. Its clicks are `support` with
+`at: 'bar'`; `frame` ends here. Sea of Sorrow's notice (step 1e) is gone, code, strings and art.
+
 ## Step 1e · Sea of Sorrow's notice
 
 ### The options (30 November 2026)
@@ -2871,3 +2898,55 @@ scan again. Footworn hears `phone-open`, `phone-copy`, `phone-arrive` (`result`,
 it's ever ported). `js/handoff.js`, `js/app-handoff.js`, `js/vendor/qrcodegen.js`; docs/guide.md,
 Profiles. To try by hand: the iOS and Android cameras reading the code off a monitor.
 
+## Step 1g · Sea of Sorrow's completion past 100%
+
+### What there was (12 December 2026)
+
+Sea of Sorrow (1.1.33339, out 11 December) took the game's completion past 100: the game's own
+`PlayerData.CountGameCompletion`, read in its code, adds one per new Tool (five), one for the
+Seafarer Crest and one for evolving it (`upgradedSeafarerCrest`), 107 in all. Albert's save showed
+106% in the game and 100% on the site, with Progress's line «your file is from a version that counts
+differently». Every screen said «100%» as the whole: Your game's «Your 100%», Progress's card «For
+100%», the ring full at 100, the split bar of a hundred with its notch at the Tools' half.
+
+### The options (drawn in `126-completion-above-100-variants.html`, over the real Progress of Albert's 106% save)
+
+1. Where the seven points go. **A** in their categories, as the game counts them and as the Hollow
+   Knight site puts Grimm's and Godmaster's in its 112 (Tools 56, Crests 8 with the evolution);
+   B a row of its own, «Sea of Sorrow» 7, with its stretch on the bar after a notch at 100.
+2. The figure past 100. **A** one scale to 107: the ring fills to 107 («of 107%»), the card says «For
+   107%», Your game «Completion» and «What's missing for 107%»; B the ring full at 100 and an outer
+   arc for the seven, «Your 100%» kept.
+
+### Decision (12 December 2026)
+
+Albert chose **1A** and **2A**. Built: js/completion.js counts to 107 (`MAX`), its maxima from the
+data (Tools from js/collectibles.js COUNTED, 56; the Crests 7 and the evolution); Your game says
+«Finalización» (the game's COMPLETION) and «Lo que te falta para el 107 %»; Progress's card «Para el
+107 %», the ring to 107, the bar without the Tools' half notch (56 of 107 is no half), and the Crests'
+row with «Navegante, evolución 2» (its art, Seafarer_v2's). All 93 of Albert's saves match the
+game's figure (npm run check-pack), the six of 1.1.33339 at 100 to 106.
+
+## Step 1h · Sea of Sorrow being added
+
+12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)
+before its islands and its Journal entries: Albert asked for something that says the DLC's part is
+being added, in a notice box with a × and the expansion's medallion (step 1e's art).
+`129-sos-in-progress-variants.html` drew: 1 · where, **A** only on the screens that lack something
+(the Map, the Journal), each saying what, B the same line on every screen; 2 · the look, **A** the
+information notice (`.banner.is-hint`, the live link's) with the medallion and a × that closes it
+for good in this browser, B the medallion and a line under the title, C the box alone. The text,
+asked without a page, **A** what's missing, with no date: «Mar del Pesar: sus islas y lo que hay en
+ellas aún no están en el Mapa. Las estamos añadiendo.» (the Journal's, «sus entradas aún no están en
+el Diario»). Albert's choice: 1A, 2A, text A.
+
+Built: `js/app.js` `sosNote(view)` under the Map's and the Journal's title, `SOS_NOTE.on` to drop it
+once phase 2 is in; the × stores `pharloom.sosNote`, removes both and sends `sos-close` with `view`.
+The name is the game's (`UI_MENU_EXTRA_SOS`).
+
+**A save kept before it** (same day): the published site read 1.1 saves without the expansion's
+Tools and Crest, and keeps no file to read them again, so such a profile showed 100% where the game
+says 106%. `130-reimport-variants.html` drew where to ask for the import again: **A** the notice
+above every screen, the live link's (`.banner.is-hint`, its button importing into that profile), B
+only on Your game under its title. Albert's choice: A. Only a profile with no `seafarerUp` (written by
+every import since) whose game figure is above the site's gets it.

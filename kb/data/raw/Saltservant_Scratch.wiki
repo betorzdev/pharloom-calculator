@@ -1,0 +1,24 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox NPC 
+| area = [[Saltbreak Manor]]
+| role = [[NPCs (Silksong)#Quest NPCs|Quest NPCs]]
+| singnum = 
+}}
+
+<b>Saltservant Scratch</b> is a [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. They are the royal servant of the [[Saltbreak Manor]] and its only remaining inhabitant. They offer the <i>[[Reeler's Rite]]</i> [[Wish]] and the [[Linecaster]] for it.
+
+== Background ==
+{{MissingInfo}}
+
+== In-game Events ==
+{{MissingInfo}}
+
+== Location ==
+Scratch can be found within the lower room of the [[Saltbreak Manor]]. 
+== Gallery ==
+{{MissingInfo}}
+
+{{Refs|hr=ss}}
+{{SS Nav NPCs}}
+[[Category:Sea of Sorrow]]

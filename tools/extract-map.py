@@ -117,6 +117,10 @@ UnityPy.config.FALLBACK_UNITY_VERSION = '6000.0.50f1'
 PPU = 48                # pixels per world unit on the site's map (the whole map is ~73 × 54 units)
 HD = 2                  # pieces-hd.webp: twice as fine (the game draws its map at 100 pixels a unit)
 NOT_AREAS = {'Pan Audio Loop', 'Main Quest Pins', 'Compass Icon', 'Shade Pos', 'Map Markers', 'Flea Tracker Markers'}
+# Sea of Sorrow's open sea (1.1.33339): five areas east of the Bay, laid over one another on the
+# game's map, their rooms a level deeper (Galleon / Galleon / Bay_Ship_01). Left out, said, until the
+# site's design for them (design/00-study.md §9); Pharloom_Bay, which joins the rest, is drawn.
+SEA_LATER = {'Undersea', 'BlueIsland', 'Bay_Fort', 'Galleon', 'Kelp_Forest'}
 ICONS = ('pin_', 'quest_map_icon', 'Map_Arrow')
 PIN = re.compile(r'^(Bench|Bellway|Tube) Pin( Toll| Bellshrine| Swamp Shaman| Caravan| Pre)?( \(\d+\))?$')
 PIN_KIND = {'Bench': 'bench', 'Bellway': 'bellway', 'Tube': 'ventrica'}
@@ -363,9 +367,13 @@ def bounds_box(p, ox, oy, ppu):
     The drawings are placed by the same transforms, so the box is the drawing's canvas (every map
     sprite has its pivot in the middle). Kept to a tenth of a pixel. → [x, y, w, h] in the map's
     pixels (w = h = 0 when the piece has no BoundsSprite)."""
-    root, area, me = p['ts'][0], p['ts'][1], p['ts'][2]
-    lx = area.m_LocalPosition.x + me.m_LocalPosition.x
-    ly = area.m_LocalPosition.y + me.m_LocalPosition.y
+    # root / area / piece, or root / area / its zone / piece (1.1.33339's Hang inside Cog): every
+    # level between the root and the piece adds its place (none of them is scaled).
+    root, me = p['ts'][0], p['ts'][-1]
+    lx = sum(t.m_LocalPosition.x for t in p['ts'][1:])
+    ly = sum(t.m_LocalPosition.y for t in p['ts'][1:])
+    if any(t.m_LocalScale.x != 1 or t.m_LocalScale.y != 1 for t in p['ts'][1:-1]):
+        raise ValueError(f'{p["scene"]}: a scaled area above the piece: the box needs its scale')
     rs = root.m_LocalScale
     wx, wy = root.m_LocalPosition.x + lx * rs.x, root.m_LocalPosition.y + ly * rs.y
     cx, cy = (wx - ox) * ppu, (oy - wy) * ppu
@@ -509,6 +517,7 @@ def main(game):
 
     # The pieces: Game_Map_Hornet / <area> / <piece>, with the GameMapScene's rules.
     pieces, pins, caravans = [], [], []
+    sea_later = set()
     by_id = {}
     for o in env.objects:
         if o.type.name != 'GameObject':
@@ -521,6 +530,13 @@ def main(game):
             continue
         ts = chain(tr)
         names = [t.m_GameObject.read().m_Name for t in ts]
+        # A zone inside another (1.1.33339 put the High Halls' Hang, HasHangMap, inside Cog): read as
+        # an area of its own, as before; its transforms stay in ts, for its place on the map.
+        if len(names) >= 3 and names[0] == 'Game_Map_Hornet' and names[2] in zone_bool and names[2] != names[1]:
+            names = [names[0]] + names[2:]
+        if len(names) >= 2 and names[0] == 'Game_Map_Hornet' and names[1] in SEA_LATER:
+            sea_later.add(names[1])
+            continue
         # A pin: Game_Map_Hornet / <area> / <room> / … / <kind> Pin.
         m = PIN.match(go.m_Name)
         if m and sr is not None and len(names) >= 4 and names[0] == 'Game_Map_Hornet':
@@ -827,6 +843,7 @@ def main(game):
         sys.exit('js/map.js not written: a fix in js/map-fixes.js can\'t follow its pin')
     os.replace(new, os.path.join(ROOT, 'js', 'map.js'))
     kb = lambda f: os.path.getsize(os.path.join(out, f)) // 1024
+    print(f'left out, the open sea (SEA_LATER): {", ".join(sorted(sea_later))}')
     print(f'{len(PINS)} pins ({", ".join(f"{sum(q[0] == k for q in PINS)} {k}" for k in PIN_KIND.values())}), '
           f'{len(PIECES)} pieces ({len(cells)} drawings), {len(boxes)} rooms, {len(ZONES)} areas, map {W} × {H} px; '
           f'assets/map/pieces.webp {SW} × {SH} ({kb("pieces.webp")} KB), pieces-hd.webp ({kb("pieces-hd.webp")} KB); '

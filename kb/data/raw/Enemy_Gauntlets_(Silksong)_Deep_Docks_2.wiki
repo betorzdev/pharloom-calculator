@@ -40,3 +40,5 @@
 [[File:HJ_Beastfly.png|35x35px|link=Beastfly]] Beastfly x2, top left and right
 |Both sets of Beastflies charge out of opposite walls and bonk into each other in the centre. Second set appears shortly after the first.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

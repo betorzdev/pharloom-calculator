@@ -421,11 +421,12 @@
       const n = Number(node.dataset.value);
       // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
       if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
-      track('import-open');
       Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
       if (!imp.chosen) imp.os = detectOs();
       clearing = 0;
       if (prefs.view !== 'saves') App.go('saves'); else render();
+      // After the move: from Your game, App.go sends the `screen` of the saves first, as it happens.
+      track('import-open');
       if (el.saves.getBoundingClientRect().top < 0) el.saves.scrollIntoView({ block: 'start' });
       focusIn('.screen-title');
     },
@@ -850,9 +851,34 @@
       onState(s) { live.state = s; trackLiveState(s); render(); },
     });
   }
+  /* A save the site read before it knew Sea of Sorrow (patch 1.1, 11-Dec-2026; the site caught up
+     on 12-Dec): the published site kept a 1.1 save without the expansion's Tools and Crest, and the
+     file isn't kept, so only importing it again brings them. Such a slot has no seafarerUp (every
+     import since writes it) and the game's own figure is above the site's; a notice above the
+     screen asks for the import, into this profile, and goes once it's done. */
+  const staleSos = () => {
+    const n = activeSlot();
+    if (!store || !n) return null;
+    const snap = S.snapshot(store);
+    let p = {};
+    try { p = JSON.parse(snap['pharloom.progress'] || '{}') || {}; } catch (e) { return null; }
+    if ('seafarerUp' in p) return null;
+    const m = F.metaOf(snap), g = F.gameOf(snap);
+    const game = Math.floor(Number(m && m.completion) || 0), site = Math.floor(CP.count(g).total);
+    return game > site ? { n, game, site } : null;
+  };
+  const staleBanner = () => {
+    const s = staleSos();
+    if (!s) return '';
+    return `<div class="banner is-hint" role="status">
+      <span class="banner-tag"${NT}>${esc(t('sosName'))}</span>
+      <span class="banner-text">${t('sosStale', { name: `<span${NT}>${esc(t('sosName'))}</span>`, game: num(s.game) + pctSpace(), site: num(s.site) + pctSpace() })}</span>
+      <button type="button" class="btn btn-primary" data-act="saveImport" data-value="${s.n}">${esc(t('saveImportShort'))}</button>
+    </div>`;
+  };
   // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.
   App.liveBanner = () => {
-    if (live.state !== 'paused' && live.state !== 'lost') return '';
+    if (live.state !== 'paused' && live.state !== 'lost') return staleBanner();
     const paused = live.state === 'paused';
     return `<div class="banner is-hint" role="status">
       <span class="banner-tag">${esc(t('liveTag'))}</span>

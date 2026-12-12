@@ -64,7 +64,7 @@ Upon bringing all 60 organs to [[Runt]], they reward Hornet with the [[Longclaw]
 {{Clear}}
 
 == Trivia ==
-* Despite not dying or appearing seriously wounded, [[Pinstress]] with the appropriate damage will also drop the respective Organ if the Wish is active.
+* Despite not dying immediately after battle, defeating [[Lost Garmond]] or [[Pinstress]] with the appropriate damage will also drop the respective Organ if the Wish is active.
 
 {{Localisation
 |DEname = Winzlingsmahl

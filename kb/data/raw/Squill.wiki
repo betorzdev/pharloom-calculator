@@ -1,0 +1,121 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox NPC
+|image1 = <gallery>
+{{MissingImage}}
+</gallery>
+| area = [[Pharloom Bay]]
+| role = Merchant
+| affiliation = Pharloom Bay (shopkeeper)
+}}
+
+{{Quote|Hr=SS
+| Ye be comin' in here to snatch me up... to be devourin' me! Have mercy, ye hungry wee fiend!
+| Squill
+}}
+
+<b>Squill</b> is a [[NPCs (Silksong)#Merchants|merchant]] in <i>[[Hollow Knight: Silksong]]</i>. They sell wares at their shop in [[Pharloom Bay]] in exchange for [[Rosaries]].
+
+== Background ==
+Squill is a timid seabug who collects "crusties", items that the currents bring to her or that she finds herself while venturing out into the ocean.<ref>Squill: <i>"The currents bring me all kinds of crusties, so they do. If ye'll trade me fairly, they'll be yours!"</i></ref><ref>[[Hornet (Silksong)|Hornet]] dialogue with Squill: <i>"The captain is indeed departed and his scourers routed. Your roamings through the ocean should be safer now, ma'am"</i></ref> She treasures anything the sea holds and believes it all rightfully belongs to her, though she is willing to trade her finds with those who treat her kindly.<ref>Squill [[Needolin]] dialogue: <i>"Bring 'em to me! Crusty, crusty! Treasure's mine! Snatchy, snatchy! Nasty hooks! Sharpy, sharpy! All for me! Lucky, lucky!"</i></ref><ref>Squill: <i>"So, so! I been pickin' up little rumours while huntin' fer crusties. They be sayin' that awful king o' the hookers got swallowed up by the sea fer all his sins! All me sweetly sung prayers been answered at longly last! Begone, ye hook-lord, and let all the crusties in the sea rightfully come to me!"</i></ref><ref>Squill: <i>"Ye be returning then, pointy little urchin? Oooh, ye be coveting me crusties! If ye treat me nicely, and bring me rosaries, me crusties can be yours!"</i></ref>
+
+== Goods ==
+{| class="article-table" width="100%"
+! style="width: 8rem;" | Item
+! style="width: 5rem;" | Cost
+! Squill's Description
+|-
+! [[File:Pharloom Bay Map.png|center|72x72px]]
+{{SS CP Icon Mini|Sea of Sorrow}} [[Pharloom Bay]] Map
+| align="center" | {{R|80}}
+| <i>Ye'll be needin' charts if ye plan to explore close by. This one'll show ye the town and the caves beside.</i>
+|-
+! [[File:Island Maps.png|center|72x72px]]
+{{SS CP Icon Mini|Sea of Sorrow}} [[Undersea|Island]] Maps
+| align="center" | {{R|120}}
+| <i>Wantin' to journey out onto the waves? Then best ye be buyin' these many smaller scribblin's. A whole lotta o'the Undersea's islands're in here, drawn up best as we seabugs know'em.</i>
+|-
+! [[File:Trextant.png|center|link=Trextant|72x72px]]
+{{SS CP Icon Mini|Sea of Sorrow}} [[Trextant]]
+| align="center" | {{R|350}}
+| <i>A most complex crustie, this, made by old seabugs seeking treasures. If ye're wantin' fer more clackies, or crusties of yer own, it'll sound soft, and guide ye towards'em.</i>
+|-
+! [[File:Memory Locket Crusted.png|center|link=Memory Locket|72x72px]]
+[[Memory Locket]]
+| align="center" | {{R|320}}
+| <i>A nice round crusty, this one. Gleaming it be, and heavy with the past.</i>
+|-
+! [[File:Simple Key Crusted.png|center|link=Simple Key (Silksong)|72x72px]]
+[[Simple Key (Silksong)|Simple Key]]
+| align="center" | {{R|660}}
+| <i>Beautiful this crusty be, and very fine! The currents washed it here long ago. If only the currents would wash the lock here, too...</i>
+|-
+! [[File:Shard Bundle Crusted.png|center|link=Shard Bundle|72x72px]]
+[[Shard Bundle]]
+| align="center" | {{R|50}}
+| <i>A bunch of little shardies, wrapped up tight. Some be sharp though, so don't let 'em jab ye in a tender spot.</i>
+|-
+! [[File:Rosary Necklace.png|center|link=Rosary Necklace|72x72px]]
+[[Rosary Necklace]]
+| align="center" | {{R|140}}
+| <i>Let's get yer clacky currency tied up nice and safe. Leave 'em loose and they'll soon be spillin' into the sea!</i>
+|}
+
+{{TabbedDialogue
+|Title1 = General
+|Title1_Event1 = First encounter
+|Title1_Dialogue1 = {{HTalk|I can see you there, lurking in the water. Would you kindly emerge and speak with me?}}<br>
+Uwaagh... a beastie! It's found me!<br>
+Ye be comin' in here to snatch me up... to be devourin' me! Have mercy, ye hungry wee fiend!<br>
+{{HTalk|I've no intent to harm you, nor to eat you. You trade here, do you not? I would see your wares, nothing more.}}<br>
+Me wares... ye be wantin' to see me crusties, then? Me precious crusties?<br>
+If ye'll promise to never nibble, bite, or swallow me up... if ye'll swear it, I'll trade ye for me lovely crusties!
+|Title1_Event2 = Opening the shop after returning
+|Title1_Dialogue2 = Ye be returning then, pointy little urchin? Oooh, ye be coveting me crusties!<br>
+If ye treat me nicely, and bring me rosaries, me crusties can be yours!
+|Title1_Event3 = Opening the shop if Squill is submerged
+|Title1_Dialogue3 = {{HTalk|Shopkeep, will you emerge again and trade with me?}}<br>
+Uuugh... if ye'll keep yer promise, wee beastie, you can see me crusties...<br>
+Ye still swear it, so you do? Ye'll never eat me? If so, we can make some tradies!
+|Title1_Event4 = Opening the shop after [[the Bluebloods]]' attack on [[Pharloom Bay]] is repelled
+|Title1_Dialogue4 = Eeaaaggh... do them horrible hookers still be out there? Ohhh, have mercy on me poor hide, ye ravagin' beasts!<br>
+{{HTalk|Have no fear, ma'am. The scourers have been driven from this place and will not, I suspect, return any time soon.}}<br>
+So then, me crusties be safe? Truly?<br>
+All be well, then! And shall I show them to ye? Me lovely, most precious crusties?
+|Title1_Event5 = Opening the shop after [[Captain Blueblood]] is killed
+|Title1_Dialogue5 = So, so! I been pickin' up little rumours while huntin' fer crusties. They be sayin' that awful king o' the hookers got swallowed up by the sea fer all his sins!<br>
+All me sweetly sung prayers been answered at longly last! Begone, ye hook-lord, and let all the crusties in the sea rightfully come to me!<br>
+{{HTalk|The captain is indeed departed and his scourers routed. Your roamings through the ocean should be safer now, ma'am.}}<br>
+Aye, an' no doubt them hookers dropped plenty o' lovely crusties into the brine for me to pluck up. So let's be finishin' business quick, aye?
+|Title1_Event6 = Opening the shop again after [[Captain Blueblood]] is killed
+|Title1_Dialogue6 = Ahh, hunger ye fer me crusties, wee beastie? Flush with 'em I be, now them nasty hookers is chased away!
+|Title1_Event7 = Opening the shop after making Squill emerge by playing the Needolin
+|Title1_Dialogue7 = The currents bring me all kinds of crusties, so they do. If ye'll trade me fairly, they'll be yours!
+|Title1_Event8 = [[Needolin]] dialogue
+|Title1_Dialogue8 = [n]Bring 'em to me! Crusty, crusty!<br>
+Treasure's mine! Snatchy, snatchy!<br>
+Nasty hooks! Sharpy, sharpy!<br>
+All for me! Lucky, lucky!
+}}
+
+== Location ==
+Squill can be found inside their shop in [[Pharloom Bay]], to the right of the [[wishwall]].
+
+{{MissingImage}}
+{{Gallery
+}}
+
+== Gallery ==
+{{Gallery
+|Image1 = Screenshot SS Squill 01.png!Hidden
+|Image2 = Screenshot SS Squill 02.png!Idle
+|Image3 = Screenshot SS Squill 03.png!Singing
+}}
+
+== Trivia ==
+* Some of Squill's goods are encrusted with barnacles, but they still appear as regular items in [[Hornet (Silksong)|Hornet]]'s inventory.
+
+{{Refs|hr=ss}}
+{{SS Nav NPCs}}
+[[Category:Sea of Sorrow]]

@@ -60,7 +60,7 @@ Flintflame Flyers can be found in the southeast [[Deep Docks]], in the area unlo
 }}
 {{Localisation
 |DEname = Feuerflammen-Flieger
-|DEmeaning = Flintflame Flyer
+|DEmeaning = Fireflame Flyer
 |ESname = Portallamas
 |ESmeaning = Flame Bearer
 |FRname = Silex Ardent Ailé

@@ -19,8 +19,10 @@ const onMap = (scene) => !!(scene && R.roomOf(scene));
 
 test('every piece, Tool, Crest, Silk Skill, ability and the Everbloom has a room on the map', () => {
   CO.PIECES.forEach((p, i) => assert.ok(onMap(SP.AT.pieces[i]), `piece ${i} (${p[0]}) has no room`));
-  for (const ids of CO.COUNTED) assert.ok(onMap(SP.AT.tools[ids[0]]), `Tool ${ids[0]} has no room`);
-  for (const cat of ['crests', 'skills', 'arts']) for (const id of Object.keys(CO.WHERE[cat])) assert.ok(onMap(SP.AT[cat][id]), `${cat} ${id} has no room`);
+  // Sea of Sorrow's Tools and Crest get their room with the site's Bay (design/00-study.md §9).
+  const sea = (list, id) => !!((SS.data[list] || []).find((x) => x.id === id) || {}).expansion;
+  for (const ids of CO.COUNTED) if (!sea('TOOLS', ids[0])) assert.ok(onMap(SP.AT.tools[ids[0]]), `Tool ${ids[0]} has no room`);
+  for (const cat of ['crests', 'skills', 'arts']) for (const id of Object.keys(CO.WHERE[cat])) if (!(cat === 'crests' && sea('CRESTS', id))) assert.ok(onMap(SP.AT[cat][id]), `${cat} ${id} has no room`);
   assert.ok(onMap(SP.AT.everbloom));
 });
 
@@ -300,7 +302,8 @@ test('a board\'s Pre sends you to who offers the next stage in person: Fatal Res
      lead there first. Fatal Resolve: Bellhart's Pre, the note in Room_Pinstress, the fight in Peak_07. */
   const pres = Object.entries(Q.CHAIN).filter(([, e]) => e.prev && Q.FROM[e.prev] && Q.FROM[e.prev].board);
   assert.ok(pres.length >= 7, pres.length);
-  for (const [q, e] of pres) assert.ok((Q.FROM[q].npc || []).some(onMap), `${e.prev} → ${q}: offered in person on the Map`);
+  // Sea of Sorrow's wait for the site's Bay (js/quests.js CHAIN expansion; design/00-study.md §9).
+  for (const [q, e] of pres) if (!e.expansion) assert.ok((Q.FROM[q].npc || []).some(onMap), `${e.prev} → ${q}: offered in person on the Map`);
   assert.deepEqual(Q.FROM['Pinstress Battle Pre'], { board: 'Belltown' });
   assert.deepEqual(Q.FROM['Pinstress Battle'].npc, ['Room_Pinstress']);
   assert.strictEqual(SP.GIVER.Room_Pinstress[2], 'person:pinstress');
@@ -664,9 +667,10 @@ test('the hunt wishes whose thing only enemies give: their Journal rooms on the 
       assert.ok(n > 0);
     }
   }
-  // The pilgrims' twelve entries in 29 rooms; the Hokers' two rooms of the Far Fields.
+  // The pilgrims' twelve entries in 30 rooms (1.1.33339 gave Bone_East_10's a rag); the Hokers' two
+  // rooms of the Far Fields.
   assert.equal(new Set(SP.HUNTS['Pilgrim Rags'][1].map(([k]) => k)).size, 12);
-  assert.equal(new Set(SP.HUNTS['Pilgrim Rags'][1].map(([, s]) => s)).size, 29);
+  assert.equal(new Set(SP.HUNTS['Pilgrim Rags'][1].map(([, s]) => s)).size, 30);
   assert.deepEqual([...new Set(SP.HUNTS['Brolly Get'][1].map(([, s]) => s))].sort(), ['Bone_East_14', 'Bone_East_14b']);
   // How many Hornet has: the thing held (the quest's CompletedCount is the same in every open hunt
   // of the author's 88 saves), kept through a slot.

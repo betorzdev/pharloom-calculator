@@ -3,6 +3,7 @@
 | image = <gallery>
 Cogfly.png|Inventory
 Cogfly Poison.png|Pollip Pouch
+Cogfly Pickup.png|Pickup
 </gallery>
 | type = Red
 | damage = 3/5/7/8/10 (per hit, 5 hits) <br> 15/25/35/40/50 (total)
@@ -75,7 +76,7 @@ Cogflies are acquired by interacting with a crafting bench in [[High Halls]], co
 }}
 {{Localisation
 |DEname = Räderfliege
-|DEmeaning = Cogwork Fly
+|DEmeaning = Cogfly
 |ESname = Mosca mecánica
 |ESmeaning = Mechanical Fly
 |FRname = Mouchetille

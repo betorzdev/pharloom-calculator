@@ -1,0 +1,48 @@
+{{Navbar|icons=true
+|page1=Frayed Rosary String
+|page2=Rosary String
+|page3=Rosary Necklace
+|page4=Heavy Rosary Necklace
+|page5=Pale Rosary Necklace
+|page6=Pearl Cluster|icon6={{SS CP Icon Mini|Sea of Sorrow}}}}
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox Item
+| description = Crusted pearl mound from the mouth of an ancient clam. Can be broken into individual rosaries used to trade.<hr>Contains 480 rosaries.
+| effects = Provides {{R|480}}
+| type = [[Items (Silksong)#Consumables|Consumable]]
+| source = {{MissingInfo}}
+| max = 1
+}}
+
+<b>Pearl Clusters</b> are [[Items (Silksong)#Consumables|consumable items]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>.
+
+== Use ==
+Pearl Clusters can be used from the inventory to gain {{R|480}}.
+
+Strung Rosaries are not dropped upon death.
+
+== How to Acquire ==
+One Pearl Cluster can be found by {{MissingInfo}}.
+
+{| class="article-table" width="100%" data-tpt-table-id="pale-rosary-necklace"
+!
+! Area
+! Location
+! Map
+|-
+! 1
+| {{MissingInfo}}
+| {{MissingInfo}}
+| [[File:Mapshot SS Pearl Cluster 01.png|center|150x150px]]
+|}
+
+== Gallery ==
+{{Gallery
+|Image1 = Screenshot SS Pearl Cluster 01.png!
+}}
+
+{{SS Nav Items}}
+[[Category:Sea of Sorrow]]
+[[Category: Items (Silksong)]]

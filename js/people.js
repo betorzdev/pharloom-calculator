@@ -68,6 +68,28 @@
       },
     },
     {
+      id: 'bay-boatbug',
+      name: { es: 'Bichobarca', en: 'Boatbug', key: 'BAY_BOATBUG_MAIN' },
+      art: 'people/bay-boatbug',
+      spots: [['bay_01', 2408.2, 898.9]],
+    },
+    {
+      id: 'bay-greeter',
+      name: { es: 'Brack', en: 'Brack', key: 'BAY_GREETER_MAIN' },
+      art: 'people/bay-greeter',
+      spots: [['bay_01', 2379.6, 899.8]],
+    },
+    {
+      id: 'bay-pirate-boss',
+      name: {
+        es: 'Capitán Sangreazul',
+        en: 'Captain Blueblood',
+        key: 'BAY_PIRATE_BOSS_SUPER+BAY_PIRATE_BOSS_MAIN',
+      },
+      art: 'people/bay-pirate-boss',
+      spots: [['bay_01_boss', 2388.7, 898.8]],
+    },
+    {
       id: 'bb-pilgrim-horned',
       name: {
         es: 'Peregrino con Cuernos',
@@ -695,6 +717,7 @@
       art: 'people/seth-npc',
       spots: [
         ['aqueduct_05_festival', 2304.6, 574.2],
+        ['bay_01', 2414.4, 901],
         ['coral_10', 852.5, 891.9],
         ['greymoor_02', 1940.2, 1179.4],
         ['shellwood_20', 946.6, 1134],

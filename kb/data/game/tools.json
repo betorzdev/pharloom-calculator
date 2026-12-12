@@ -1,0 +1,657 @@
+{
+ "crests": [
+  {
+   "hidden": true,
+   "key": null,
+   "previous": null,
+   "save": "Cloakless",
+   "sheet": null
+  },
+  {
+   "hidden": true,
+   "key": "CREST_CURSE_NAME",
+   "previous": null,
+   "save": "Cursed",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_HUNTER_NAME",
+   "previous": null,
+   "save": "Hunter",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_HUNTER_NAME",
+   "previous": "Hunter",
+   "save": "Hunter_v2",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_HUNTER_NAME",
+   "previous": "Hunter_v2",
+   "save": "Hunter_v3",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_REAPER_NAME",
+   "previous": null,
+   "save": "Reaper",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_SEAFARER_NAME",
+   "previous": null,
+   "save": "Seafarer",
+   "sheet": "Bay"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_SEAFARER_V2_NAME",
+   "previous": "Seafarer",
+   "save": "Seafarer_v2",
+   "sheet": "Bay"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_SPELL_NAME",
+   "previous": null,
+   "save": "Spell",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_TOOLMASTER_NAME",
+   "previous": null,
+   "save": "Toolmaster",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_PILGRIM_NAME",
+   "previous": null,
+   "save": "Wanderer",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_WARRIOR_NAME",
+   "previous": null,
+   "save": "Warrior",
+   "sheet": "Tools"
+  },
+  {
+   "hidden": false,
+   "key": "CREST_WITCH_NAME",
+   "previous": null,
+   "save": "Witch",
+   "sheet": "Tools"
+  }
+ ],
+ "tools": [
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "BARBED_WIRE_NAME",
+   "save": "Barbed Wire",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "BELL_BIND_NAME",
+   "save": "Bell Bind",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "BONE_NECKLACE_NAME",
+   "save": "Bone Necklace",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "BROLLYSPIKE_NAME",
+   "save": "Brolly Spike",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "COGWORK_FLIER_NAME",
+   "save": "Cogwork Flier",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "COGWORK_SAW_NAME",
+   "save": "Cogwork Saw",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "COMPASS_NAME",
+   "save": "Compass",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "CONCH_DRILL_NAME",
+   "save": "Conch Drill",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "CURVE_CLAWS_NAME",
+   "save": "Curve Claws",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": "Curve Claws",
+   "key": "CURVE_CLAWS_UPG_NAME",
+   "save": "Curve Claws Upgraded",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "DAZZLE_BIND_NAME",
+   "save": "Dazzle Bind",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": "Dazzle Bind",
+   "key": "DAZZLE_BIND_UPG_NAME",
+   "save": "Dazzle Bind Upgraded",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "DEAD_MANS_PURSE_NAME",
+   "save": "Dead Mans Purse",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "DEEP_PEARL_NAME",
+   "save": "Deep Pearl",
+   "sheet": "Bay"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "BAY_TOOL_SALTPILO_NAME",
+   "save": "Dustpilo",
+   "sheet": "Bay"
+  },
+  {
+   "color": "red",
+   "counted": false,
+   "countsAs": null,
+   "key": "EXTRACTOR_NAME",
+   "save": "Extractor",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": null,
+   "save": "Flea Brew",
+   "sheet": null
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "FLEA_CHARM_NAME",
+   "save": "Flea Charm",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "FLINTSTONE_NAME",
+   "save": "Flintstone",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "FRACTURED_MASK_NAME",
+   "save": "Fractured Mask",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "HARPOON_NAME",
+   "save": "Harpoon",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "LAVA_CHARM_NAME",
+   "save": "Lava Charm",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": null,
+   "save": "Lifeblood Syringe",
+   "sheet": null
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "LIGHTNING_ROD_NAME",
+   "save": "Lightning Rod",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "BAY_LINECASTER_NAME",
+   "save": "Linecaster",
+   "sheet": "Bay"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "LONGNEEDLE_NAME",
+   "save": "Longneedle",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "MAGGOT_CHARM_NAME",
+   "save": "Maggot Charm",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "MAGNETITE_DICE_NAME",
+   "save": "Magnetite Dice",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "MOSSCREEP_TOOL_1_NAME",
+   "save": "Mosscreep Tool 1",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": "Mosscreep Tool 1",
+   "key": "MOSSCREEP_TOOL_2_NAME",
+   "save": "Mosscreep Tool 2",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "MULTIBIND_NAME",
+   "save": "Multibind",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "MUSICIAN_CHARM_NAME",
+   "save": "Musician Charm",
+   "sheet": "Tools"
+  },
+  {
+   "color": "skill",
+   "counted": true,
+   "countsAs": null,
+   "key": "INV_NAME_SKILL_PARRY",
+   "save": "Parry",
+   "sheet": "UI"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "PIMPILO_NAME",
+   "save": "Pimpilo",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "PINSTRESS_NAME",
+   "save": "Pinstress Tool",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "POISON_POUCH_NAME",
+   "save": "Poison Pouch",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "QUICK_SLING_NAME",
+   "save": "Quick Sling",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "QUICKBIND_NAME",
+   "save": "Quickbind",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "RESERVE_BIND_NAME",
+   "save": "Reserve Bind",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "REVENGE_CRYSTAL_NAME",
+   "save": "Revenge Crystal",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "ROSARYCANNON_NAME",
+   "save": "Rosary Cannon",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "ROSARY_MAGNET_NAME",
+   "save": "Rosary Magnet",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "SALT_SATCHEL_NAME",
+   "save": "Salt Satchel",
+   "sheet": "Bay"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "SCREWATTACK_NAME",
+   "save": "Screw Attack",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "SCUTTLEBRACE_NAME",
+   "save": "Scuttlebrace",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "SHAKRA_RING_NAME",
+   "save": "Shakra Ring",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": "Dead Mans Purse",
+   "key": "SHELL_SATCHEL_NAME",
+   "save": "Shell Satchel",
+   "sheet": "Tools"
+  },
+  {
+   "color": "skill",
+   "counted": true,
+   "countsAs": null,
+   "key": "INV_NAME_SKILL_SILKBOMB",
+   "save": "Silk Bomb",
+   "sheet": "UI"
+  },
+  {
+   "color": "skill",
+   "counted": true,
+   "countsAs": null,
+   "key": "INV_NAME_SKILL_SILKBOSS_NEEDLE",
+   "save": "Silk Boss Needle",
+   "sheet": "UI"
+  },
+  {
+   "color": "skill",
+   "counted": true,
+   "countsAs": null,
+   "key": "INV_NAME_SKILL_SILKDASH",
+   "save": "Silk Charge",
+   "sheet": "UI"
+  },
+  {
+   "color": "red",
+   "counted": false,
+   "countsAs": null,
+   "key": "SNARE_NAME",
+   "save": "Silk Snare",
+   "sheet": "Tools"
+  },
+  {
+   "color": "skill",
+   "counted": true,
+   "countsAs": null,
+   "key": "INV_NAME_SKILL_THROW",
+   "save": "Silk Spear",
+   "sheet": "UI"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "SPOOL_EXTENDER_NAME",
+   "save": "Spool Extender",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "SPRINTMASTER_NAME",
+   "save": "Sprintmaster",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "STING_SHARD_NAME",
+   "save": "Sting Shard",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "STRAIGHT_PIN_NAME",
+   "save": "Straight Pin",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "TACK_NAME",
+   "save": "Tack",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "THIEF_CHARM_NAME",
+   "save": "Thief Charm",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "THIEF_CLAW_NAME",
+   "save": "Thief Claw",
+   "sheet": "Tools"
+  },
+  {
+   "color": "skill",
+   "counted": true,
+   "countsAs": null,
+   "key": "INV_NAME_SKILL_SPHERE",
+   "save": "Thread Sphere",
+   "sheet": "UI"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "TREASURE_TRACKER_NAME",
+   "save": "Treasure Tracker",
+   "sheet": "Bay"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": null,
+   "key": "TRI_PIN_NAME",
+   "save": "Tri Pin",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "WALLCLING_NAME",
+   "save": "Wallcling",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": "#17:7212164810850217793",
+   "key": "SILKSHOT_NAME",
+   "save": "WebShot Architect",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": "#17:7212164810850217793",
+   "key": "SILKSHOT_NAME",
+   "save": "WebShot Forge",
+   "sheet": "Tools"
+  },
+  {
+   "color": "red",
+   "counted": true,
+   "countsAs": "#17:7212164810850217793",
+   "key": "SILKSHOT_NAME",
+   "save": "WebShot Weaver",
+   "sheet": "Tools"
+  },
+  {
+   "color": "yellow",
+   "counted": true,
+   "countsAs": null,
+   "key": "WEIGHTED_ANKLET_NAME",
+   "save": "Weighted Anklet",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "WHITE_RING_NAME",
+   "save": "White Ring",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "WISP_LANTERN_NAME",
+   "save": "Wisp Lantern",
+   "sheet": "Tools"
+  },
+  {
+   "color": "blue",
+   "counted": true,
+   "countsAs": null,
+   "key": "ZAP_IMBUEMENT_NAME",
+   "save": "Zap Imbuement",
+   "sheet": "Tools"
+  }
+ ]
+}

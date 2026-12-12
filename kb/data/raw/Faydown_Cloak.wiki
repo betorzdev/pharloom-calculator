@@ -13,17 +13,17 @@
 |I have paid my respects, and been granted her favour. Her down now fills my cloak, and does much to ward against the frost of these heights.
 |[[Hornet (Silksong)|Hornet]]}}
 
-The <b>Faydown Cloak</b> is an [[Items (Silksong)#Equipment|equipment item]] in <i>[[Hollow Knight: Silksong]]</i> which functions as an upgrade to the [[Hunter's Cloak]] and [[Drifter's Cloak]], replacing it in [[Hornet (Silksong)|Hornet's]] inventory. It allows jumping again while in mid-air.
+The <b>Faydown Cloak</b> is an [[Items (Silksong)#Equipment|equipment item]] in <i>[[Hollow Knight: Silksong]]</i>. It is the [[Drifter's Cloak]] lined with the soft feathers of a [[Fayforn]] that allows [[Hornet (Silksong)|Hornet]] to jump again mid-air and protect her from the freezing cold of [[Mount Fay]].
 
 == Function ==
 The Faydown Cloak grants Hornet two new abilities: an additional jump in mid-air, and resistance to the freezing temperatures of [[Mount Fay]], which would otherwise deal continuous damage after a certain period of time. The Faydown Cloak does not protect against damage from swimming in icy water.
 
 The additional jump will only be refreshed after landing on the ground, [[Cling Grip|clinging]] to a wall, [[Needle|Needle Bouncing]], successfully hitting a hoop or bounceable object with the [[Clawline]], or using a wind updraft.
 
-With the [[Drifter's Cloak]], Hornet must use the Faydown Cloak's extra jump first before she can float.
+The extra jump needs to be used first before Hornet can use the glide ability of the [[Drifter's Cloak]].
 
 == How to Acquire ==
-The Faydown Cloak can be acquired at the peak of [[Mount Fay]], which involves a series of platforming challenges using the Clawline to cross large gaps, bounce off obstacles, and gain altitude, all while working under the time pressure from the mountain's freezing climate. Upon reaching the peak, Hornet must play her [[Needolin]] to call down a [[Fayforn]] that grants her this item.
+The Faydown Cloak can be acquired at the peak of [[Mount Fay]], which involves a series of platforming challenges using the [[Clawline]] while working under pressure of the mountain's freezing climate. Upon reaching the peak, Hornet can play her [[Needolin]] to call down a [[Fayforn]] that grants her the Faydown Cloak.
 
 The [[Weavelight]], [[Flintslate]], [[Ascendant's Grip]] and [[Plasmium Phial]] Tools can all make the trek easier, though they are not required.
 

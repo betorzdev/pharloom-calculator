@@ -3,7 +3,8 @@
 |page2=Rosary String
 |page3=Rosary Necklace
 |page4=Heavy Rosary Necklace
-|page5=Pale Rosary Necklace}}
+|page5=Pale Rosary Necklace
+|page6=Pearl Cluster|icon6={{SS CP Icon Mini|Sea of Sorrow}}}}
 
 {{SS Infobox Item
 | description = String threaded with a mix of common and fine rosaries. Can be broken and the rosaries used to trade.<hr>Contains 220 rosaries.
@@ -38,11 +39,11 @@ Heavy Rosary Necklaces can be found by interacting with glowing spots across [[P
 |-
 ! 1
 | Rewarded after completing the Wish <i>[[Fine Pins]]</i>.
-| [[File:Mapshot SS Songclave Wishwall.png|center|200x200px]]
+| [[File:Mapshot SS Jubilana 01.png|center|200x200px]]
 |-
 ! 2
 | Rewarded after completing the Wish <i>[[Cloaks of the Choir]]</i>.
-| [[File:Mapshot SS Songclave Wishwall.png|center|200x200px]]
+| [[File:Mapshot SS Jubilana 01.png|center|200x200px]]
 |-
 ! 3
 | Rewarded after completing the Wish <i>[[The Terrible Tyrant]]</i>.
@@ -50,7 +51,7 @@ Heavy Rosary Necklaces can be found by interacting with glowing spots across [[P
 |-
 ! 4
 | Rewarded after completing the Wish <i>[[The Wailing Mother]]</i>.
-| [[File:Mapshot SS Songclave Wishwall.png|center|200x200px]]
+| [[File:Mapshot SS Jubilana 01.png|center|200x200px]]
 |-
 ! 5
 | Reward from [[Loddie]] for completing his second challenge.

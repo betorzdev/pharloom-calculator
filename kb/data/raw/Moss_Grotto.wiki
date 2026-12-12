@@ -20,7 +20,7 @@ Moss_Grotto_Map_Clean.png|Unmarked
 |[[Shakra]]
 | Hr = SS
 }}
-The <b>Moss Grotto</b> is the starting [[Areas (Silksong)|area]] of <i>[[Hollow Knight: Silksong]]</i>. Located in the lowlands of [[Pharloom]], it is a secluded, sparsely populated but largely benign cave overtaken by moss. It is part of the [[Mosslands]] alongside [[Bone Bottom]].
+<b>Moss Grotto</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Located in the lowlands of [[Pharloom]], it is a secluded, sparsely populated but largely benign cave overtaken by moss and where [[Hornet (Silksong)|Hornet]] begins her journey. It is part of the [[Mosslands]] alongside [[Bone Bottom]].
 == Description ==
 [[File:Screenshot SS Moss Grotto 25.png|thumb|200px|left|Clear green water]]
 Moss Grotto is a lush, verdant cave overgrown with plant life. Relatively secluded from the rest of the lowlands, it is covered in vivid lime-green moss and plants, with pools of clear water. A large pit in the Grotto's rough centre extends up into the enormous cavern that houses Bone Bottom, continuing past it all the way to the top of the [[Blasted Steps]]. To the left of this pit, the flora and fauna are more prominent, while to the right, the moss gives way to the foundation of bone and rock underneath.  
@@ -170,7 +170,7 @@ However, [[Ari Gibson]] and [[William Pellen]] tried to avoid didacticism, with 
 {{Localisation
 |hr=false
 |DEname = Ruinierte Kapelle
-|DEmeaning = Destroyed Chapel
+|DEmeaning = Ruined Chapel
 |ESname = Capilla en Ruinas
 |ESmeaning = Ruined Chapel
 |FRname = Ancienne Chapelle

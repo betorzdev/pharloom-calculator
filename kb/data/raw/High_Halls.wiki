@@ -20,14 +20,14 @@ High_Halls_Map_Clean.png|Unmarked
 [https://www.youtube.com/watch?v=EcGoF3Smik0 Atmos Creepy v2]<br>
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]
 | main = [https://www.youtube.com/watch?v=4mA1mWrlanI High Halls]
-| action = [https://youtu.be/Ml0UVesTc5M?si=MXXdSGH0rSw1M45d The Choir]
+| action = [https://youtu.be/Ml0UVesTc5M The Choir]
 }}
 {{Quote
 |Here we meet, high atop this twisted steel structure. I can sense fierce enemies ahead. It seems you too draw closer to your trail's end. With my own task now resolved, my rings call for combat.
 |[[Shakra]]
 |Hr=SS
 }}
-The <b>High Halls</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i> where the [[Conductors]] and the highest ranking members of [[the Choir]] used to reside.
+<b>High Halls</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. Found within the heights of the golden city, it is where the [[Conductors]] and the highest ranking members of [[the Choir]] reside.
 
 == Description ==
 The High Halls are located high atop the Citadel above the [[Choral Chambers]]. The area's interiors are wide and expansive, with waterfalls, streams, and fountains found throughout most of the halls. There are several moving wheels with rings attached to them, as well as suspended rings that allow access along the water to the higher parts of the area. The High Halls contain numerous distinct rooms, such as a [[Cogfly]] workshop where the Cogfly [[Tool]] can be found, and the [[Clawmaiden]] core room that holds the threads that suspend the Clawmaiden automatons. 
@@ -47,11 +47,10 @@ The High Halls are located above the top left portion of the Choral Chambers. Th
 {{TabbedPOI
 |Header = true
 
-|NPC1 = Jubilana
-|NPC2 = Shakra
-|NPC3 = Garmond and Zaza
-|NPC4 = Second Sentinel
-
+|NPC1 = Second Sentinel
+|NPC2 = Grindle
+|NPC3 = Shakra
+|NPC4 = Garmond and Zaza
 |Enemy1 = Snitchfly
 |Enemy2 = Drapefly
 |Enemy3 = Drapemite
@@ -104,13 +103,14 @@ The_Forum_Map_Clean.png|Unmarked
 }}
 <b>The Forum</b> features a central podium set in front of tiered rows of seating, where the husks of [[the Choir]] members rest. With its tall candelabras, hanging banners, and the grand emblem of [[the Citadel]] in the background, the room resembles Citadel churches.<ref>Modded screenshots of [[:File:Screenshot SS High Halls 20.png|the Forum]], the [[:File:Screenshot SS Vaultkeeper 07.png|Whispering Vaults church]], and the [[:File:Screenshot SS Deep Docks 08.png|Deep Docks shrine]].</ref>
 
-The [[Enemy Gauntlets (Silksong)/High Halls 1|enemy gauntlet]] with eleven waves takes place here. [[Hornet (Silksong)|Hornet]] can receive assistance from allies during this encounter. If she has spoken to [[Garmond and Zaza]] and won a friendly duel against them above the [[Whispering Vaults]], the pair will fight alongside her. Alternatively, if she has purchased all of [[Shakra]]'s maps and completed her <i>[[Trail's End]]</i> [[wish]], Shakra appears near the entrance to offer her help. If both conditions are met, Shakra's appearance takes priority over Garmond and Zaza's.
+The [[Enemy Gauntlets (Silksong)/High Halls 1|enemy gauntlet]] with eleven waves takes place here. [[Hornet (Silksong)|Hornet]] can receive assistance from allies during this encounter. If she has spoken to [[Garmond and Zaza]] and won a friendly duel against them above the [[Whispering Vaults]], the pair will fight alongside her. Alternatively, if she has completed the <i>[[Trail's End]]</i> [[wish]], [[Shakra]] appears near the entrance to offer her help. If both conditions are met, Shakra's appearance takes priority over Garmond and Zaza's.
 
 During the battle, the chandelier illuminating the room lowers slightly with each wave of [[Choir Clapper]]s before falling and shattering once the fight is completed, plunging the Forum into darkness. Hornet can then proceed to the neighboring room where [[Conductor Ballador]] resides and learn the [[Conductor's Melody]] from him.
 
 {{TabbedPOI
 
 |NPC1 = Conductor Ballador
+|NPC2 = Jubilana
 
 |Enemy1 = Envoy
 |Enemy2 = Choir Bellbearer
@@ -132,14 +132,14 @@ The Clawmaidens within the control room awaken and begin their assault once Horn
 
 Destroying the core causes all the suspended Clawmaidens in the room below to drop to the floor, with the two that were attacking Hornet also dropping [[Shell Shards]]. This permanently removes all Clawmaidens from [[the Citadel]] and grants their [[Hunter's Journal (Silksong)|Hunter's Journal]] entry.
 
-In [[Act 3]], the hidden ceiling passage to the control room is caved in, though the Clawmaidens vanish entirely regardless of whether the core was previously destroyed or not.
+In [[Act 3]], the hidden ceiling passage to the control room is caved in, though the Clawmaidens vanish entirely regardless of whether the core has previously been destroyed.
 
 === Rosary Bank ===
-This room can be found next to the Forum and requires a [[Simple Key (Silksong)|Simple Key]] to unlock and access.<ref>Inspecting the bank door: <i>"An ornate door closed with a simple lock."</i></ref> Inside, several teller booths and desks with abaci can be seen, with the husks of [[Minister]]s who used to work at them lying around. A [[Rosary String|Rosary stringing machine]] can also be found here. The passage to the vault is blocked, and the only way to get inside is through a vent shaft accessible via a breakable ceiling, which can be located by falling particles. The path through the vent shaft is hindered by numerous fans, with a [[Drapefly]], a [[Drapemite]], and a [[Giant Drapemite]] encountered along the way. Inside the vault, a total of {{R|560}} can be found, consisting of loose [[Rosaries]] on the floor or hanging from the ceiling ({{R|151}}), Rosaries inside two chests ({{R|45}} and {{R|24}}), and a [[Pale Rosary Necklace]] found in the third chest. In Act 3, four central hanging Rosary strings are lost in a partial cave-in, reducing the total by {{R|78}}.
+This room can be found next to the Forum and requires a [[Simple Key (Silksong)|Simple Key]] to unlock and access.<ref>Inspecting the bank door: <i>"An ornate door closed with a simple lock."</i></ref> Inside, several teller booths, desks, and abaci can be seen, with the husks of [[Minister]]s who used to work at them lying around. A [[Rosary String|Rosary stringing machine]] can also be found here. The passage to the vault is blocked, and the only way to get inside is through a vent shaft accessible via a breakable ceiling, which can be located by falling particles. The path is hindered by numerous fans, with a [[Drapefly]], a [[Drapemite]], and a [[Giant Drapemite]] encountered along the way. Inside the vault and the vent shaft that leads to it, a total of {{R|560}} can be found, consisting of loose [[Rosaries]] on the floor or hanging from the ceiling ({{R|151}}), Rosaries inside two chests ({{R|45}} and {{R|24}}), and a [[Pale Rosary Necklace]] found in the third chest. In Act 3, four central hanging Rosary strings are lost in a partial cave-in, reducing the total by {{R|78}}.
 
-Just before entering the vault, there is a breakable wall to the west that leads to a room containing the mechanism for the Rosary stringing machine located above. Breaking it disables the machine but allows acquisition of the [[Rosary Cannon]] [[tool]].
+Just before entering the vault, there is a breakable wall to the west that leads to a room containing the mechanism for the Rosary stringing machine above. Breaking it disables the machine but grants the [[Rosary Cannon]] [[tool]].
 
-After opening the vault door and resting on a [[Bench (Silksong)|bench]] outside the High Halls, the [[Choral Chambers]], and the [[Cogwork Core]], a [[Snitchfly]] appears inside the bank, found rummaging through a chest. This Snitchfly is not hostile and flees as soon as it spots Hornet, but can be found again in the same spot upon re-entering the room. All remaining Rosaries that were there, including the Pale Rosary Necklace, disappear.
+After the vault door is opened and the game is [[Save Data (Silksong)/Save Points|saved]] outside the High Halls, the [[Choral Chambers]], and the [[Cogwork Core]], a [[Snitchfly]] appears inside the bank, found rummaging through a chest. This Snitchfly is not hostile and flees as soon as they spot Hornet, but can be found again in the same spot upon re-entering the room. All remaining Rosaries there, including the Pale Rosary Necklace, disappear.
 
 == Creation and Development ==
 {{Main|Cut Content (Silksong)/Areas#High Halls}}
@@ -242,4 +242,5 @@ High Halls was first showcased to the public in the April 2025 Nintendo Switch 2
 {{SS Nav Areas}}
 [[Category:The Citadel]]
 
+[[fr:Grandes Galeries]]
 [[zh:高庭]]

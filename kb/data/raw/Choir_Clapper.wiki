@@ -5,7 +5,7 @@ Choir Clapper Idle.png|Idle
 Choir Clapper Silk.png|Wrapping Silk
 Choir Clapper Resting.png|Resting
 </gallery>
-|drops = [[Silk#Silk Spools|Silk Spool]]
+|drops = [[Silk#Silk Spools|Silk Spool]]<ref group="Note">Before [[Act 3]]</ref>
 |health = 230/{{BT|460}} 
 |damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1.15|1|0.9|0.9}}
 |numbers_required = 3

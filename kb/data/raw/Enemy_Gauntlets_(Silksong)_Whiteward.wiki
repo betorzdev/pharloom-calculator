@@ -27,3 +27,5 @@
 [[File:HJ_Surgeon.png|35x35px|link=Surgeon]] Surgeon x2, left and right
 |
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

@@ -23,7 +23,7 @@ Motherhood is an instinct that can push creatures beyond what seems their natura
 The <b>Moss Mother</b> is a main [[Bosses (Silksong)|boss]] in <i>[[Hollow Knight: Silksong]]</i>. She is an adult [[Mossmirs|Mossmir]] with a fully developed stinger and hardened hide, found in the [[Ruined Chapel]].<ref name="journal1">Moss Mother [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Adult Mossmir with a fully developed stinger and hardened hide."</i></ref>
 
 == Background ==
-Moss Mothers are adult [[Mossmir]]s,<ref name="journal1"/> and are native to the [[Moss Grotto]]. Their motherhood instinct pushes them to defend their offspring beyond what seems to be their natural limits.<ref>Moss Mother Hunter's Journal entry: <i>"Motherhood is an instinct that can push creatures beyond what seems their natural limits. It turns even weaker beasts like these into formidable foes."</i></ref>
+Moss Mothers are adult [[Mossmir]]s,<ref name="journal1"/> and the nesting queens of the [[Moss Grotto]].<ref>{{cite|manualss|: <i>"Nesting queen of Moss Grotto."</i>}}</ref> Their motherhood instinct pushes them to defend their offspring beyond what seems to be their natural limits.<ref>Moss Mother Hunter's Journal entry: <i>"Motherhood is an instinct that can push creatures beyond what seems their natural limits. It turns even weaker beasts like these into formidable foes."</i></ref>
 
 == In-game Events ==
 The Moss Mother is encountered in the [[Ruined Chapel]] as the first boss of the game. Two additional Moss Mothers can be found together in [[Weavenest Atla]] as an optional boss fight, with the [[Weavelight]] [[tool]] as a reward.

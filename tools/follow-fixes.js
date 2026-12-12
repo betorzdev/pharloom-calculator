@@ -1,27 +1,35 @@
 #!/usr/bin/env node
-/* tools/follow-fixes.js: makes the Map admin's fixes (js/map-fixes.js) follow their marks when a
-   generator rewrites a list they are keyed by.
-   Some fixes name a mark by its place in a list ('extra:120' is js/spots.js EXTRAS[120], 'task:16'
+/* tools/follow-fixes.js: makes what names a mark by its place in a generated list follow the mark
+   when a generator rewrites that list. Two files do:
+     js/map-fixes.js      the Map admin's fixes (data, rewritten through its own format())
+     tools/gen-requires.js  the hand-written requirements (HAND, EVENTS…: source, so only the key
+                          literals in its strings change, and the `LIST[N]` cites in its comments;
+                          the rest of the file byte for byte: tools/js-lex.js)
+   They name a mark by its place in a list ('extra:120' is js/spots.js EXTRAS[120], 'task:16'
    TASKS[16], 'piece:3' js/collectibles.js PIECES[3], 'pin:7' js/map.js PINS[7], 'shakra:2' and
    'shop:<vendor>:0' a VENDORS room, 'shop:<trader>:0' js/people.js TRADE). When a patch inserts or
-   removes an entry mid-list every later index shifts, and the fix would name another mark.
-   So each generator, just before it writes its file, calls follow(owner, newLists): it reads the
+   removes an entry mid-list every later index shifts, and the key would name another mark.
+   So each generator, just before it writes its file, calls run(owner, newLists): it reads the
    file as it is now (the previous run), pairs every old entry with its new one by what it is, not
-   where it is, and rewrites the fixes with the new keys, through the fixes file's own format().
+   where it is, and rewrites the keys of both files, in the same pass.
    The pairing goes by tiers, from the strictest identity to the loosest (an entry's kind + check +
    room, then kind + room…): identical entries pair in order; a looser tier pairs only a lone
-   leftover on each side, and says so. A fix whose mark vanished, whose pairing is ambiguous or
-   whose mark changed room (the fix says where it was made) stops the run with the list of them
-   and nothing written: remove or redo that fix in js/map-fixes.js (the admin mode) and run again.
+   leftover on each side, and says so. A key whose mark vanished or whose pairing is ambiguous
+   stops the run, and so does a fix whose mark changed room (the fix says where it was made): the
+   message names the file, the key (a line, for the source) and what it was, and nothing is
+   written, in either file: remove or redo that fix in js/map-fixes.js (the admin mode), or that
+   row in tools/gen-requires.js, and run again. One pairing, one set of rules, for both files.
    Wired in: tools/gen-collectibles.js (piece), gen-spots.js (extra, task, vendors), gen-people.js
    (traders) and, for the pins, tools/extract-map.py (node tools/follow-fixes.js map <new map.js>).
    Run by hand: node tools/follow-fixes.js <owner> <new file>   (owner: collectibles, spots, people, map) */
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { mapSource } = require('./js-lex.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const FIXES_FILE = path.join(ROOT, 'js', 'map-fixes.js');
+const REQUIRES_FILE = path.join(ROOT, 'tools', 'gen-requires.js');
 const low = (s) => (typeof s === 'string' ? s.toLowerCase() : s);
 
 /* Who owns which lists. A list: prefix (the key without its index), items, scene(item) (the room
@@ -67,11 +75,14 @@ function pair(oldList, newList) {
 
 const brief = (x) => JSON.stringify(x).slice(0, 150);
 
-/* The fixes ({ moved, hidden }) rekeyed from the old lists to the new ones (both: the owner's
-   lists(), each { prefix, items, scene?, tiers }). → { fixes, changes: [{ part, from, to, loose, of }] };
-   throws, listing every fix that can't follow. Keys of no list here are left as they are. */
-function follow(fixes, oldLists, newLists) {
-  const out = { moved: {}, hidden: {} }, changes = [], problems = [];
+/* The one place a key is followed, for every file that names marks by their place in a list.
+   followerOf(oldLists, newLists) → a function (key, { scene, check }) of one key:
+     null                                   not a key of these lists (left as it is)
+     { fail, extra?, old? }                 can't follow (stale, vanished, ambiguous, in another room)
+     { nk, old, neu, loose, of, moved }     followed to nk (`moved`: it changed, or only by a looser identity)
+   With `check`, the mark must still be in `scene` (a fix says where it was made). */
+function followerOf(oldLists, newLists) {
+  const pairs = new Map();   // prefix → pair()
   const keyOf = (key) => {
     for (const l of oldLists) {
       if (!key.startsWith(l.prefix)) continue;
@@ -80,41 +91,99 @@ function follow(fixes, oldLists, newLists) {
     }
     return null;
   };
-  const pairs = new Map();   // prefix → pair()
+  return (key, { scene: fixed, check } = {}) => {
+    const k = keyOf(key);
+    if (!k) return null;
+    const { list, i } = k;
+    const old = list.items[i];
+    if (old === undefined) return { fail: `the previous list has no entry ${i} (${list.items.length} entries): the key was stale already` };
+    const now = newLists.find((l) => l.prefix === list.prefix);
+    if (!now) return { fail: 'the list is gone', old };
+    if (!pairs.has(list.prefix)) pairs.set(list.prefix, pair(list, now));
+    const { to, how } = pairs.get(list.prefix);
+    if (!to.has(i)) {
+      const sc = now.scene && now.scene(old);
+      const near = sc === undefined ? [] : now.items.map((x, j) => [x, j]).filter(([x]) => low(now.scene(x)) === low(sc)).slice(0, 4).map(([x, j]) => `${list.prefix}${j} ${brief(x)}`);
+      return { fail: 'the mark is gone or ambiguous (no entry, or several, is the same thing now)', extra: near.length ? 'in the same room now: ' + near.join(' | ') : '', old };
+    }
+    const j = to.get(i), neu = now.items[j];
+    if (check && now.scene && now.scene(neu) !== fixed) return { fail: `the mark is in another room now (${now.scene(neu)}, the fix was made in ${fixed})`, extra: `now ${list.prefix}${j} ${brief(neu)}`, old };
+    const h = how.get(i);
+    return { nk: list.prefix + j, old, neu, loose: h.loose, of: h.of, moved: j !== i || h.loose };
+  };
+}
+
+const why = (head, r) => `${head}: ${r.fail}${r.old === undefined ? '' : '\n      was ' + brief(r.old)}${r.extra ? '\n      ' + r.extra : ''}`;
+
+/* The map admin's fixes ({ moved, hidden }) rekeyed from the old lists to the new ones (both: the
+   owner's lists(), each { prefix, items, scene?, tiers }). → { fixes, changes: [{ part, from, to,
+   loose, of }], problems: [text] }. Keys of no list here are left as they are. */
+function followFixes(fixes, oldLists, newLists) {
+  const out = { moved: {}, hidden: {} }, changes = [], problems = [];
+  const follower = followerOf(oldLists, newLists);
   for (const part of ['moved', 'hidden']) {
     for (const [key, val] of Object.entries(fixes[part] || {})) {
-      const k = keyOf(key);
-      if (!k) { out[part][key] = val; continue; }
-      const { list, i } = k;
-      const old = list.items[i];
-      const fail = (why, extra) => problems.push(`${part} ${key}: ${why}${old === undefined ? '' : '\n      was ' + brief(old)}${extra ? '\n      ' + extra : ''}`);
-      if (old === undefined) { fail(`the previous list has no entry ${i} (${list.items.length} entries): the fix was stale already`); continue; }
-      const now = newLists.find((l) => l.prefix === list.prefix);
-      if (!now) { fail('the list is gone'); continue; }
-      if (!pairs.has(list.prefix)) pairs.set(list.prefix, pair(list, now));
-      const { to, how } = pairs.get(list.prefix);
-      if (!to.has(i)) {
-        const sc = now.scene && now.scene(old);
-        const near = sc === undefined ? [] : now.items.map((x, j) => [x, j]).filter(([x]) => low(now.scene(x)) === low(sc)).slice(0, 4).map(([x, j]) => `${list.prefix}${j} ${brief(x)}`);
-        fail('the mark is gone or ambiguous (no entry, or several, is the same thing now)', near.length ? 'in the same room now: ' + near.join(' | ') : '');
-        continue;
-      }
-      const j = to.get(i), neu = now.items[j];
-      const fixed = part === 'moved' ? val[2] : val;
-      if (now.scene && now.scene(neu) !== fixed) { fail(`the mark is in another room now (${now.scene(neu)}, the fix was made in ${fixed})`, `now ${list.prefix}${j} ${brief(neu)}`); continue; }
-      const nk = list.prefix + j;
-      if (nk in out[part]) { fail(`two fixes follow to ${nk}`); continue; }
-      out[part][nk] = val;
-      const h = how.get(i);
-      if (j !== i || h.loose) changes.push({ part, from: key, to: nk, loose: h.loose, of: h.of, old, neu });
+      const r = follower(key, { scene: part === 'moved' ? val[2] : val, check: true });
+      if (!r) { out[part][key] = val; continue; }
+      if (r.fail) { problems.push(why(`${part} ${key}`, r)); continue; }
+      if (r.nk in out[part]) { problems.push(`${part} ${key}: two fixes follow to ${r.nk}`); continue; }
+      out[part][r.nk] = val;
+      if (r.moved) changes.push({ part, from: key, to: r.nk, loose: r.loose, of: r.of, old: r.old, neu: r.neu });
     }
   }
-  if (problems.length) {
-    throw new Error(`js/map-fixes.js: ${problems.length} fix${problems.length === 1 ? '' : 'es'} can't follow the regenerated lists, nothing written.\n`
-      + problems.map((p) => '  ' + p).join('\n')
-      + '\n  Remove or redo them in js/map-fixes.js (the Map admin mode, #view=map&admin=1), then run it again.');
-  }
-  return { fixes: out, changes };
+  return { fixes: out, changes, problems };
+}
+
+/* A file's problems as the run's message names them: which file, how many, what to do. */
+const complaint = (file, [one, many], problems, hint) => `${file}: ${problems.length} ${problems.length === 1 ? one : many} can't follow the regenerated lists, nothing written.\n`
+  + problems.map((p) => '  ' + p).join('\n') + '\n  ' + hint;
+const FIX = ['fix', 'fixes'], KEY = ['key', 'keys'];
+const FIXES_HINT = 'Remove or redo them in js/map-fixes.js (the Map admin mode, #view=map&admin=1).';
+const SOURCE_HINT = (file) => `Redo or remove those rows in ${file} (HAND, EVENTS…) by hand, to what the lists say now.`;
+
+// Same as followFixes, but throws when a fix can't follow.
+function follow(fixes, oldLists, newLists) {
+  const r = followFixes(fixes, oldLists, newLists);
+  if (r.problems.length) throw new Error(complaint('js/map-fixes.js', FIX, r.problems, FIXES_HINT));
+  return { fixes: r.fixes, changes: r.changes };
+}
+
+/* Hand-written source that names marks by their place in a list: tools/gen-requires.js (HAND,
+   EVENTS and the rest of it: 'piece:7', 'extra:1050', 'pin:94', 'task:56', 'shakra:2',
+   'shop:jubilana:2', also with a suffix: 'piece:100:found'). It is code, and each row's source
+   lives in the comments around it, so it isn't rewritten from data: only the key literals inside
+   its strings change (tools/js-lex.js), the rest of the file byte for byte. A comment that cites an
+   entry by its place (`EXTRAS[10]`, `TASKS[91]`, `PIECES[44]`, `PINS[7]`, or `task:68`) follows too, when its mark
+   can; one that can't is left, and is no reason to stop. → { text, changes, problems } */
+const LIST_NAMES = { 'extra:': 'EXTRAS', 'task:': 'TASKS', 'piece:': 'PIECES', 'pin:': 'PINS' };
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function followSource(text, oldLists, newLists, file) {
+  const prefixes = oldLists.map((l) => l.prefix).sort((a, b) => b.length - a.length);
+  if (!prefixes.length) return { text, changes: [], problems: [] };
+  const follower = followerOf(oldLists, newLists);
+  const keyRe = () => new RegExp(`(?<![\\w:$-])(${prefixes.map(escRe).join('|')})(\\d+)(?!\\d)`, 'g');
+  const cited = Object.keys(LIST_NAMES).filter((p) => prefixes.includes(p));
+  const refRe = () => new RegExp(`\\b(${cited.map((p) => LIST_NAMES[p]).join('|')})\\[(\\d+)\\]`, 'g');
+  const lineAt = (at) => text.slice(0, at).split('\n').length;
+  const changes = new Map(), problems = new Map();
+  const next = mapSource(text, {
+    string: (body, at) => body.replace(keyRe(), (m, pre, num, off) => {
+      const key = pre + num, r = follower(key);
+      if (!r) return m;
+      if (r.fail) {
+        if (!problems.has(key)) problems.set(key, why(`line ${lineAt(at + off)}, '${key}'`, r));
+        return m;
+      }
+      if (r.moved) { const c = changes.get(key) || { from: key, to: r.nk, loose: r.loose, of: r.of, old: r.old, neu: r.neu, n: 0 }; c.n++; changes.set(key, c); }
+      return r.nk;
+    }),
+    comment: (body) => body.replace(keyRe(), (m, pre, num) => { const r = follower(pre + num); return r && !r.fail ? r.nk : m; })
+      .replace(cited.length ? refRe() : /(?!)/g, (m, name, num) => {
+        const pre = cited.find((p) => LIST_NAMES[p] === name), r = follower(pre + num);
+        return r && !r.fail ? `${name}[${r.nk.slice(pre.length)}]` : m;
+      }),
+  });
+  return { text: next, changes: [...changes.values()], problems: [...problems.values()] };
 }
 
 // A file's exports, read fresh and with a SS of its own, so the page's modules never mix with the generator's.
@@ -134,24 +203,39 @@ function withFixes(text, fixes, MF) {
 
 /* What a generator calls right before it writes its file: `newMod` holds what it is about to write
    (the owner's names: EXTRAS, TASKS, VENDORS / PIECES / TRADE / PINS). The previous file is still
-   on disk. Prints what it rekeyed. */
-function run(owner, newMod, { fixesFile = FIXES_FILE, oldMod } = {}) {
+   on disk. Rekeys js/map-fixes.js and tools/gen-requires.js in one pass: if either has a key that
+   can't follow, neither is written and the message names both files' problems. Prints what it
+   rekeyed. `requiresFile: null` leaves the source alone. */
+function run(owner, newMod, { fixesFile = FIXES_FILE, requiresFile = REQUIRES_FILE, oldMod } = {}) {
   const O = OWNERS[owner];
   if (!O) throw new Error(`follow-fixes: unknown owner ${owner}`);
-  const MF = load(fixesFile);
   const before = oldMod || (fs.existsSync(path.join(ROOT, O.file)) ? load(path.join(ROOT, O.file)) : null);
   if (!before) return { changes: [] };
-  const { fixes, changes } = follow(MF.FIXES, O.lists(plain(before)), O.lists(plain(newMod)));
-  const text = fs.readFileSync(fixesFile, 'utf8'), next = withFixes(text, fixes, MF);
-  if (next !== text) fs.writeFileSync(fixesFile, next);
-  if (changes.length) {
-    console.log(`js/map-fixes.js  ${changes.length} fix${changes.length === 1 ? '' : 'es'} followed their marks (${O.file}):`);
-    for (const c of changes) console.log(`  ${c.from} -> ${c.to}${c.loose ? '   WARNING: matched only by a looser identity, its check or details changed: ' + brief(c.old) + ' => ' + brief(c.neu) : c.of > 1 ? `   (one of ${c.of} identical, by order)` : ''}`);
+  const oldLists = O.lists(plain(before)), newLists = O.lists(plain(newMod));
+  const MF = load(fixesFile);
+  const f = followFixes(MF.FIXES, oldLists, newLists);
+  const rel = (file) => path.relative(ROOT, file).split(path.sep).join('/');
+  const srcName = requiresFile && rel(requiresFile);
+  const src = requiresFile && fs.existsSync(requiresFile) ? fs.readFileSync(requiresFile, 'utf8') : null;
+  const q = src === null ? { text: null, changes: [], problems: [] } : followSource(src, oldLists, newLists, srcName);
+  if (f.problems.length || q.problems.length) {
+    throw new Error([f.problems.length && complaint('js/map-fixes.js', FIX, f.problems, FIXES_HINT),
+      q.problems.length && complaint(srcName, KEY, q.problems, SOURCE_HINT(srcName))].filter(Boolean).join('\n'));
   }
-  return { changes };
+  const text = fs.readFileSync(fixesFile, 'utf8'), next = withFixes(text, f.fixes, MF);
+  if (next !== text) fs.writeFileSync(fixesFile, next);
+  if (src !== null && q.text !== src) fs.writeFileSync(requiresFile, q.text);
+  const say = (file, noun, changes) => {
+    if (!changes.length) return;
+    console.log(`${file}  ${changes.length} ${changes.length === 1 ? noun[0] : noun[1]} followed ${changes.length === 1 ? 'its mark' : 'their marks'} (${O.file}):`);
+    for (const c of changes) console.log(`  ${c.from} -> ${c.to}${c.n > 1 ? ` (${c.n} uses)` : ''}${c.loose ? '   WARNING: matched only by a looser identity, its check or details changed: ' + brief(c.old) + ' => ' + brief(c.neu) : c.of > 1 ? `   (one of ${c.of} identical, by order)` : ''}`);
+  };
+  say('js/map-fixes.js', FIX, f.changes);
+  say(srcName, KEY, q.changes);
+  return { changes: f.changes, sourceChanges: q.changes };
 }
 
-module.exports = { follow, pair, run, withFixes, OWNERS };
+module.exports = { follow, followFixes, followSource, pair, run, withFixes, OWNERS };
 
 // node tools/follow-fixes.js <owner> <the new file>: for the generators that aren't JavaScript.
 if (require.main === module) {

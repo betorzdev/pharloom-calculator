@@ -1,5 +1,3 @@
-{{WIP}}
-
 {{SS Infobox Area
 | tab1 = Act 2
 | image1 = <gallery>
@@ -21,7 +19,7 @@ Putrified_Ducts_Map_Ruin_Clean.png|Unmarked
 |Sisters, spiders, watch these waters flow, Cleansing, Binding, as Silk from shell, Memories of our kingdom calm.
 |[[Lore Tablets (Silksong)|Lore Tablet]]
 |Hr=SS}}
-The <b>Putrified Ducts</b> are an [[Areas (Silksong)|area]] connected to the [[Memorium]] and [[Bilewater]] in <i>[[Hollow Knight: Silksong]]</i>. The dirty, swamp-like tunnels here have been polluted by smog from [[the Citadel]].
+<b>Putrified Ducts</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Tucked away in the western corner of [[Pharloom]], it is the dirty and rotten conduits of [[the Citadel]] polluted by its smog expelled from the [[Exhaust Organ]].
 
 == Description ==
 [[File:Screenshot SS Putrified Ducts 11.png|thumb|200px|left|Broken bridge]]
@@ -114,9 +112,9 @@ Fleatopia_Map_Ruin_Clean.png|Unmarked
 [https://www.youtube.com/watch?v=zNcy8lmv3-Q Atmos Cave Misc 4]<br>
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]<br>
 |main = [https://www.youtube.com/watch?v=Yq1Aw-ckjPg Fleatopia]<br>
-[https://youtu.be/QpnCmEsRJzI?si=NzZUkNtjOW48ZmiA Flea Festival]<br>
-[https://youtu.be/gEUNADnBcwU?si=Y_EYqjWkUQm4Ke10 Fleatopia Paired Back A]<br>
-[https://youtu.be/TsAjaZm4xd4?si=IAmJKzhHxvtAmccG Fleatopia Paired Back B]
+[https://youtu.be/QpnCmEsRJzI Flea Festival]<br>
+[https://youtu.be/gEUNADnBcwU Fleatopia Paired Back A]<br>
+[https://youtu.be/TsAjaZm4xd4 Fleatopia Paired Back B]
 |action = [https://www.youtube.com/watch?v=MV3U2RMT3R4 Flea Festival games]
 }}
 <b>Fleatopia</b> is a sub-area located at the Pale Lake. If Hornet has visited the Pale Lake and rescued 22 [[Flea|Fleas]], the [[Flea Caravan]] will move to the Pale Lake and set up a permanent residence there.

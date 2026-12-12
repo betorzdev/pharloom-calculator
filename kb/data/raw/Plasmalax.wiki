@@ -1,0 +1,78 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Boss
+|image1 = B Plasmalax.png
+|health = 
+|damage_modifiers = 
+|drops = 
+|location = [[Gamorga]]
+|numbers_required = 1
+|theme = 
+|singnum = 
+|backer = John Weaver
+}}
+
+{{Quote
+| Former master alchemist of Gamorga, reformed into enormous, furious form.<hr/>
+The amount of Plasmium this once basic bug must have consumed... Only addiction or obsession could have driven them to such lengths.
+| Hr = Journal
+}}
+
+<b>Plasmalax</b> is a [[Bosses (Silksong)|boss]] in <i>[[Hollow Knight: Silksong]]</i>. They are a mutated master alchemist fought on the isle of [[Gamorga]].
+
+== Background ==
+{{MissingInfo}}
+
+== In-game Events ==
+{{MissingInfo}}
+
+== Behaviour and Tactics ==
+{{AttackDisclaimer}}
+
+Plasmalax is immune to most{{MissingInfo}} attacks to their torso and can only be damaged by attacking their head.
+
+=== Phase 1 ===
+* <b>Charge</b>: Plasmalax lowers and charges at Hornet, dealing {{Damage|2}} on contact.
+* <b>Plasmium Barrage</b>: Droplets of Plasmium appear in the air, and grow into needles that home in on Hornet, dealing {{Damage|1}}.
+* <b>Plasmium Buds</b>: Branches bearing Plasmium Buds appear, which explode after a delay, each sending out 3 Plasmium blobs.
+* <b>Boulders</b>: Rocks fall from above, telegraphed by columns of dust, dealing {{Damage|2}}.
+
+=== Phase 2 ===
+Plasmalax gains a new attack, and some attacks gain lingering Plasmium explosions.
+
+* <b>Plasmium Bubbles</b>: Plasmalax sprays blue bubbles in a large radius around themself, which pop shortly.
+* <b>Charge</b>: A trail of harmful bubbles now follow Plasmalax.
+* <b>Plasmium Barrage</b>: Bubbles appear where the needles land. Additionally this attack may be used twice in a row.
+
+<hr />
+
+{{Stagger
+| Plasmalax drops lower, dazed.
+| {{MissingInfo}}
+| game = SS
+}}
+
+<hr />
+The most reliable way to attack is pogoing Plasmalax during their <b>Charge</b> attack, as otherwise their torso is invincible, and their head is too high to reach. Otherwise, their torso can be pogoed off of to reach the head.
+
+Due to the above being the only way to gain silk through needle, Hornet may slowly run out of silk. This can be mitigated by bringing [[Reserve Bind]] for safety, or equipping [[Weavelight]] and/or [[Egg of Flealia]] so she can have enough silk for skills.
+
+The Plasmium Buds can be destroyed to make safe spaces; Destroyed buds no longer spills blobs.
+
+[[Cogflies]] automatically target Plasmalax's head, making them a consistent source of damage.
+
+[[Delver's Drill]] can be used during Plasmalax's charge attack for damage, albeit no Silk is gained.
+
+Despite the arena having a floor of water, [[Voltvessels]] do not appear to damage Plasmalax if thrown into the water.
+
+== Needolin Dialogue ==
+{{MissingInfo}}
+
+== Location ==
+{{MissingInfo}}
+
+== Gallery ==
+{{MissingInfo}}
+
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

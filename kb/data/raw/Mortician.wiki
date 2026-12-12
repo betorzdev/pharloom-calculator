@@ -47,7 +47,7 @@ Dashing during their charge attack avoids the overhead swings. Jumping shortly a
 }}
 
 == Location ==
-Three Morticians can be found in the [[Whiteward]]'s crematorium, and two of them are fought as part of the [[Enemy_Gauntlets_(Silksong)/Whiteward 1|enemy gauntlet]] during the <i>[[Balm for the Wounded]]</i> [[wish]].
+Three Morticians can be found in the [[Whiteward]]'s crematorium, and two of them are fought as part of the [[Enemy_Gauntlets_(Silksong)/Whiteward|enemy gauntlet]] during the <i>[[Balm for the Wounded]]</i> [[wish]].
 
 {{Gallery
 |Image1 = Mapshot SS Mortician 01.png!Locations in the Whiteward

@@ -128,7 +128,7 @@ Lugoli is located towards the eastern end of [[Sinner's Road]]; reaching their a
 }}
 {{Localisation
 |DEname = Geächteter Koch Lugoli
-|DEmeaning = Banished Chef Lugoli
+|DEmeaning = Shunned Chef Lugoli
 |ESname = Lugoli, chef caída en desgracia
 |ESmeaning = Lugoli, Chef Fallen in Disgrace (feminine)
 |FRname = Chef Déshonoré Lugoli

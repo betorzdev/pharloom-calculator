@@ -74,7 +74,8 @@ def main(game):
     types = UnityPy.load(os.path.join(qs, 'types.bundle'))
     mains = UnityPy.load(os.path.join(qs, 'mainquests.bundle'))
     wish = UnityPy.load(os.path.join(atlases, 'wish.spriteatlas.bundle'))
-    inv = UnityPy.load(os.path.join(atlases, 'inventory.spriteatlas.bundle'))
+    # The inventory's atlas and its patch's (Sea of Sorrow's main quests' icons, 1.1.33339).
+    inv = UnityPy.load(*[os.path.join(atlases, f) for f in ('inventory.spriteatlas.bundle', 'inventory_patch.spriteatlas.bundle')])
     large = sprites_of(wish)
     small = sprites_of(inv, types, mains)
     here = os.path.dirname(__file__)

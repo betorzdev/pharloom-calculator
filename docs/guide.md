@@ -112,6 +112,12 @@ code is drawn when the plate opens (Project Nayuki's QR Code generator, MIT, ven
 `js/vendor/qrcodegen.js` and loaded only then), and drawn again when the profile changes while it's
 open (the live link read a new save).
 
+A profile imported from a 1.1 save before the site read Sea of Sorrow (before 12 December 2026) has
+none of its Tools or its Crest, and the site doesn't keep the file to read them again: while the
+game's own completion is above the site's, a notice above every screen («Mar del Pesar») says so,
+with both figures, and its **Import** button imports the save again into that profile; it goes once
+that's done (`js/app-saves.js`, `staleSos`; such a slot has no `seafarerUp`, which every import since writes).
+
 What travels is the profile's game as the site reads it (`gameOf`), packed against the site's own
 data: every list the data has (pieces, ways, wishes, checks, rooms, Tools, Crests, quests, bosses,
 gauntlets…) as one bit per thing, the Journal's kills as short numbers, the rest as JSON, deflated
@@ -153,10 +159,12 @@ bench. On her left, what she is: the Act as the game titles it («ACT 3» over �
 masks and silk as the game's HUD draws them (the masks in a row, the spool with its count). On her
 right, the Crest she wears with its Tools and Silk Skill in their slots (and the Vesticrest's
 beside it), drawn as the Crest tab draws it, smaller: a tap opens the Crest tab. On a phone they go
-under her, the Crest last. Under her, **your 100%** as one figure, which opens Progress («What's missing for 100%»;
-«Everything in Progress» once it's 100). The site counts as the game does, checked on 92 real
-saves (0% to 100%, four patches, Steel Soul): whole masks and spools, not loose shards and
-fragments (two shards are still 0%), and a Tool and its upgrade (Curveclaw and Curvesickle) are
+under her, the Crest last. Under her, **your completion** as one figure, «Finalización» as the game
+says it, which opens Progress («What's missing for 107%»; «Everything in Progress» once it's 107).
+Sea of Sorrow took the game's figure past 100: its five Tools, the Seafarer Crest and evolving it
+are a point each, so a game with everything shows 107%. The site counts as the game does, checked
+on 93 real saves (0% to 106%, five patches, Steel Soul): whole masks and spools, not loose shards
+and fragments (two shards are still 0%), and a Tool and its upgrade (Curveclaw and Curvesickle) are
 one point; if a save's own figure ever differed, Progress says so. With a save loaded, the text
 about the site under the screen folds into «About this site».
 
@@ -211,8 +219,8 @@ Simple Keys count of 4 and the Slab's of 3); the
 **Relics** (how many you hold of each kind) and the **Mementos**. Crests, items, what's in the
 purse, Relics and Mementos are plates with their name, and under it their count or «Not found
 yet». Every head says how many of how many, and its rule lights up that far (complete, its diamond
-fills): the Tools count as the 100% does (of 51), the Crests with the Hunter Crest you start with
-(of 7); the Relics and Mementos aren't part of the 100%. Tap anything to read the game's own text
+fills): the Tools count as the % does (of 56), the Crests with the Hunter Crest you start with
+(of 8); the Relics and Mementos aren't part of the 100%. Tap anything to read the game's own text
 under its shelf (the Hunter Crest's is the evolved one's once Eva has evolved it).
 
 In **Free mode** it's your game, marked by hand, and it starts as the game does: a New Game,
@@ -309,6 +317,9 @@ worn's (the other Crests' Tools stay in this browser). A link
 with a build opens it in Free mode; if you were in a save, the page goes to Free mode and says so.
 
 ### Journal
+
+While Sea of Sorrow's entries aren't in yet, a notice under the title says so, with the expansion's
+medallion; its × closes it for good in this browser, on the Map too (`pharloom.sosNote`).
 
 The Hunter's Journal. On top, the count for Nuu's Hunter's Memento as a ring (230 required, 231
 in Steel Soul; the bright arc is what's complete, the dim one what you've seen), and beside it the
@@ -459,6 +470,9 @@ full, as leaving a bench, and no Bind): "7 × Cogfly" against Lace, "12 × Strai
 and 8 × Silkspear" against something bigger.
 
 ### Map
+
+While Sea of Sorrow's islands aren't on it yet, a notice under the title says so, with the
+expansion's medallion; its × closes it for good in this browser, on the Journal too (`pharloom.sosNote`).
 
 The map fills the screen. Drag it to move it; the wheel, a pinch or a double click zoom where you
 point, + and − at the middle, and ⤢ opens it large, the window's whole width (⤡ back). Close up
@@ -912,7 +926,7 @@ At the top, **where you are**: the three Acts on one thread as the game titles t
 Pharloom, Act 2 Citadel of Song, Act 3 Abyss), yours marked «You are here», and one sentence:
 which Act you're in and what opening the next takes («Step 1 of 5 to Act 3: 3 things left»), in
 Act 3 what the end takes («Step 4 of 8 to the end: 2 things left»), and past it what's left of the
-100%, at 100% that you have it all.
+107%, at 107% that you have it all.
 Without a save it says what the tab is: the guide to the three Acts and to the 100%.
 
 Then three tabs, as three cards, each with its own picture of how far you are; the one you used last
@@ -992,17 +1006,19 @@ Dive, the Everbloom and Lost Lace. The route ends at «The ending · Sister of t
 save has seen it; its card then says so.
 
 **Without a save**, a notice over every tab invites you to import yours (what it would show, and
-the button), the 100% card says «100% in 10 categories», and the road tab is the three roads as a guide (to Act 2, to Act 3 and to the end),
+the button), the completion card says «107% in 10 categories», and the road tab is the three roads as a guide (to Act 2, to Act 3 and to the end),
 each under its title and what it is, as the route with no step yours: each station says how much it
 asks («5», «31») and opens, shut at first, on what the game says of it, its parts and the whole of
 its list, with no «What's missing · Everything».
 
-**For 100%** (its card: a small ring and what's left). At the top, **your 100%** in a ring that
-fills with it, as the Journal's Memento, with the game's word, «Finalización» (a line under it
-only if the game's own figure is another). Under it, how the 100% splits: one line of a hundred in
-a thin filigree frame with a diamond at each end, a stretch per category as wide as it's worth, lit
-as far as you have it, a hairline notch where each category ends and a taller one, with its
-diamonds, where the Tools' half ends; and its legend with what each category is worth. Then each
+**For 107%** (its card: a small ring and what's left; the game's most since Sea of Sorrow). At the
+top, **your completion** in a ring that fills to 107, as the Journal's Memento, with the game's
+word, «Finalización» (a line under it only if the game's own figure is another). Under it, how the
+% splits: one line of the whole in a thin filigree frame with a diamond at each end, a stretch per
+category as wide as it's worth, lit as far as you have it, a hairline notch where each category
+ends; and its legend with what each category is worth. Sea of Sorrow's points are in their
+categories, as the game counts them: its Tools among the Tools (56), the Seafarer Crest and its
+evolution («Seafarer, evolution 2») among the Crests (8). Then each
 category is a row, under a «Got / worth (%)» head: its name, its things as the game's pictures
 (what you lack dimmed; past twelve, smaller and over two lines; a gauntlet as its champion), its
 count, a ring that opens its list and, while anything of it is left, the lists' round pin: the Map
@@ -1316,32 +1332,25 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
   the link's hash, which no server receives (GitHub Pages and Footworn see only the path).
 - `pharloom.device`: four random bytes, this computer's half of a handed game's id, so the phone
   puts the same game back in the same profile; it never leaves the device but inside that code.
-- **Sea of Sorrow** (Silksong's free expansion, out 11 December 2026): at the right of the tabs, on
-  every screen and in Free mode, a round medallion cut from its announcement's art with its name and
-  date, and on hover that the map, the 100% and the Journal will be updated once it's out; under
-  1100 px a row of its own under the tabs with both lines (`renderSea` in `js/app.js`,
-  `assets/sea-of-sorrow/medal.webp`; design/03-redesign.md, step 1e). From its release it says it's
-  out and the site is catching up, until `SEA.on` goes false by hand once the site covers it. A
-  plain link to the wiki's page.
-- **Donations**: a plain link to [Ko-fi](https://ko-fi.com/betorzdev), "Donate" in the header after
-  Share (what for in its hover text) ("Ko-fi" alone on a phone), a line in the footer and the end of
-  the About block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`; design/94b).
-  A flea from the caravan (the game's own picture) perches on every screen's frame by its top-right
-  corner, a link to Ko-fi too: it hops once when a screen is arrived at and on hover, never with
-  reduced motion; on hover it shows the link's name beside it, on the frame's line (`renderPerch`
-  in `js/app.js`; design/99). On Your game the flea comes down to a small plaque under Your 100%
-  ("Donate", the game's word, and "to keep the site up to date") on the first visit after a save is read
-  (the import leaves `pharloom.fresh` in the session; leaving Your game spends it) and on every
-  visit from Act 3 or once at 100%; the frame has no flea there then (`askHtml` in `js/app.js`;
-  design/121). Never Ko-fi's widget: it loads third-party scripts,
-  and the privacy notice says there are none.
+- **Donations**: a plain link to [Ko-fi](https://ko-fi.com/betorzdev). At the right of the tabs, on
+  every screen and in Free mode, in the bar that stays on top, a small plaque: the game's rosaries
+  (its money), "Donate" (the game's word) and "to keep the site up to date". On Your game the same
+  plaque is under Your 100% instead, on the first visit after a save is read (the import leaves
+  `pharloom.fresh` in the session; leaving Your game spends it) and on every visit from Act 3 or once
+  at 100%; the bar has none while that one shows (`askLink`, `askHtml` and `renderBarAsk` in
+  `js/app.js`). Its rosaries hop once when the page opens (Your game's, each time it's arrived at)
+  and on hover, never with reduced motion. Under 1100 px the bar has no room, so it's "Donate" in the
+  header after Share, what for in its hover text. Also a line in the footer and the end of the About
+  block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`). Never Ko-fi's widget:
+  it loads third-party scripts, and the privacy notice says there are none
+  (design/03-redesign.md, step 1d).
 
 The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()` in `js/app.js`;
 `404.html` loads it too, to see which broken addresses people land on), Albert's own, on a
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `frame` (the flea on the screen's frame), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `sos-close` with `view` (`map` or `journal`: where Sea of Sorrow's notice was closed), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the

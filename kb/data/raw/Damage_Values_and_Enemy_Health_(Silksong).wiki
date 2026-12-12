@@ -139,10 +139,10 @@ For Crests whose [[Needle Strike|Needle Strikes]] deal more than one hit, the to
 |-
 ! style="text-align:left" | [[Witch Crest|Witch]] (2-4 hits)
 | 4 (8-16)
-| 7 (14-28)
-| 10 (20-40)
-| 14 (28-56)
-| 17 (34-68)
+| 6 (12-24)
+| 9 (18-36)
+| 12 (24-48)
+| 15 (30-60)
 |-
 ! style="text-align:left" | [[Architect Crest|Architect]] (5 hits)
 | 3 (15)
@@ -540,11 +540,23 @@ For the purposes of enemy-specific modifiers, the level of {{CrestSlot|Skill|1}}
 | Arena Knockout ([[Lace#The Cradle|Lace]])
 | 15
 |-
-| Lava ([[Forebrothers Signis & Gron]])
+| Lava Stream ([[Forebrothers Signis & Gron]])
 | 5
 |-
 | Boulder ([[Savage Beastfly#Far Fields|Savage Beastfly]])
 | 100
+|-
+| [[Sandcarver]]s
+| 5
+|-
+| Sandcarvers ([[Watcher at the Edge]])
+| 3
+|-
+| [[The Slab]] Buzzsaw Traps
+| 9
+|-
+| [[Gurr]] Spike Traps
+| Before Activation: 10 <br> On Activation: 100
 |-
 ! colspan="2" | Allies
 |-

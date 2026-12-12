@@ -237,6 +237,11 @@
       ],
       'silkspeed-anklets': [{ kind: 'found' }],
       'thiefs-mark': [{ kind: 'shop', vendor: 'grindle', price: 350, item: 'Grindle Thief Charm' }],
+      saltpillo: [],
+      linecaster: [],
+      'salt-satchel': [],
+      'deep-pearl': [],
+      trextant: [],
     },
     crests: {
       reaper: [{ kind: 'found' }],
@@ -245,6 +250,7 @@
       witch: [{ kind: 'wish', wish: 27, quest: 'Doctor Curse Cure', after: [25] }],
       architect: [{ kind: 'found' }],
       shaman: [{ kind: 'found' }],
+      seafarer: [],
     },
     skills: {
       silkspear: [{ kind: 'found' }],
@@ -403,7 +409,7 @@
     simple: {
       save: 'Simple Key',
       name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-      locks: ['Crawl_02', 'Dust_02', 'Hang_06', 'Room_Forge'],
+      locks: ['Bay_Fort_08', 'Crawl_02', 'Dust_02', 'Hang_06', 'Room_Forge'],
     },
     architect: {
       save: 'Architect Key',
@@ -418,7 +424,7 @@
     surgeon: {
       save: 'Ward Boss Key',
       name: { es: 'Llave del cirujano', en: 'Surgeon\'s Key', key: 'INV_NAME_WARD_BOSS_KEY' },
-      locks: ['Ward_02'],
+      locks: ['Bay_Island', 'Ward_02'],
     },
     indolent: {
       save: 'Slab Key',

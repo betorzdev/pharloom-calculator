@@ -64,7 +64,7 @@ Quiet Pilgrim can be found in [[Bone Bottom]] during [[Act 2]], sitting where [[
 
 {{Localisation
 |DEname = Stille Pilgerin
-|DEmeaning = Quiet Pilgrim
+|DEmeaning = Quiet Pilgrim (feminine)
 |ESname = Peregrina Silenciosa
 |ESmeaning = Quiet Pilgrim
 |FRname = Pèlerine Silencieuse

@@ -4,7 +4,7 @@
    Change the generator and run npm run data.
 
      TOOLS     site Tool id → its names in playerData.Tools.savedData (owned when IsUnlocked)
-     COUNTED   the 51 Tools of the 100%, as groups of site ids (a Tool and its upgrade: one point)
+     COUNTED   the Tools of the % (56 with Sea of Sorrow), as groups of site ids (a Tool and its upgrade: one point)
      CRESTS    site Crest id → its name in playerData.ToolEquips.savedData (owned when IsUnlocked)
      JOURNAL   site Journal id → its name in playerData.EnemyJournalKillData.list
      AREAS     the game's area ids (playerData.currentArea) → the game's name for them
@@ -82,6 +82,11 @@
     'spider-strings': ['Musician Charm'],
     'silkspeed-anklets': ['Sprintmaster'],
     'thiefs-mark': ['Thief Charm'],
+    saltpillo: ['Dustpilo'],
+    linecaster: ['Linecaster'],
+    'salt-satchel': ['Salt Satchel'],
+    'deep-pearl': ['Deep Pearl'],
+    trextant: ['Treasure Tracker'],
   };
 
   const COUNTED = [
@@ -136,6 +141,11 @@
     ['spider-strings'],
     ['silkspeed-anklets'],
     ['thiefs-mark'],
+    ['saltpillo'],
+    ['linecaster'],
+    ['salt-satchel'],
+    ['deep-pearl'],
+    ['trextant'],
   ];
 
   const CRESTS = {
@@ -146,6 +156,7 @@
     witch: 'Witch',
     architect: 'Toolmaster',
     shaman: 'Spell',
+    seafarer: 'Seafarer',
   };
 
   const JOURNAL = {

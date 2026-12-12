@@ -9,29 +9,29 @@ Shardillard Hidden.png|Disguised
 | sh1 = 30-38 <!-- Max: one hit for 3 + remaining 27 + max bonus 8 (because 27*0.5>8) -->
 | sh2 = 30-47 <!-- Max: one hit for 3 + (remaining 27 + max bonus 8) * 1.25 rounded up -->
 |numbers_required = 3
-|singnum=1
 }}
 
-{{Quote|Hr=Journal
+{{Quote
+|Hr = Journal
 |Devious ambusher that poses as a fossil.<hr/>
 Once roused, the bug will crash its steely shell into walls, floors and foes.
 }}
 
-<b>Shardillards</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are flying creatures that disguise themselves as fossils.
+<b>Shardillards</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are flying creatures that disguise themselves as fossils.<ref>Shardillard [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Devious ambusher that poses as a fossil."</i></ref>
 
 == Behaviour and Tactics ==
-Shardillards will start off disguised as a [[Shell Shards|Shell Shard]] cache, but once struck, they shake and unburrow from their position. This initial hit deals no damage to the Shardillard.
+Shardillards are found disguised as [[Shell Shard]] fossils. In this state, they do not deal contact damage and are immune to all attacks, but are still targeted by the [[Cogflies]], the [[Pale Nails]], and [[Wisp]]s spawned by the [[Wispfire Lantern]]. Shardillards can be awakened by the [[Needle]] hit or by loud noise. Playing the [[Needolin]] nearby makes them sing in a muffled voice without leaving their disguise, and they emerge once the stun effect ends.
 
-Shardillards fly and keep their distance from [[Hornet (Silksong)|Hornet]], before curling into a ball and launching themselves at her. They ricochet off surfaces for around 2 seconds, shorter if Hornet is further away, until stopping. Shardillards have a short cooldown between attacks, where they simply fly and keep distance before launching themselves at Hornet again.
+Once awakened, Shardillards shake and burst from their position. They start to pursue [[Hornet (Silksong)|Hornet]] while maintaining their distance from her, losing interest once she spends 3 seconds outside their patrol range (which is roughly twice as large as their attack trigger range). After losing interest, Shardillards fly slowly and aimlessly in a small area. The Shardillards in [[Greymoor]] and [[Sands of Karak]], however, first return to their spawn point. They are also confined to their caves by invisible walls and bounce off them upon contact during an attack.
 
-Shardillards deal {{Damage|1}} upon contact and with their attack.
+Shardillards attack by curling into a ball and launching themselves at Hornet, ricocheting off surfaces and Hornet's attacks. This lasts 1.5-2 seconds, ending earlier if they do not collide with anything for 0.8 seconds. Shardillards have a 1-second cooldown between attacks, but retaliate immediately upon taking damage.
 
-Uniquely, a Shardillard holds {{S|30}} upon encounter. Every time it takes damage, {{S|3}} fly off it, with the 3 being subtracted from the amount dropped on death. The remaining amount dropped on death is subject to the [[Shell Shard]] bonus percentage and [[Shard Pendant]] bonus.
+Shardillards do not burn from contact with [[Flintstone]] and become invulnerable to environmental spikes while attacking.
+
+Each Shardillard has an initial pool of {{S|30}}. Every time a Shardillard takes damage, {{S|3}} fly off it, and that amount is subtracted from the pool. The remaining Shell Shards are dropped upon death and are subject to the Shell Shard bonus percentage and the [[Shard Pendant]] bonus.
 
 == [[Needolin]] Dialogue ==
-{{SS Needolin
-| columns = 2
-|
+{{SS Needolin|columns = 2|
 * May time harden me...
 * May darkness hide me..
 * May rock sustain me...
@@ -39,7 +39,7 @@ Uniquely, a Shardillard holds {{S|30}} upon encounter. Every time it takes damag
 }}
 
 == Location ==
-Shardillards have various conditions for their appearances.
+A total of six Shardillards can be found throughout [[Pharloom]], and none of them respawn once killed.
 
 {| class="article-table" width="100%"
 ! 
@@ -49,7 +49,7 @@ Shardillards have various conditions for their appearances.
 |-
 ! 1
 | [[Deep Docks]]
-| Hanging under a floating platform in the long hall room beneath the [[Swift Step]] room. Only appears after entering [[Blasted Steps]] for the first time.
+| Hanging under a floating platform in the long room beneath the [[Weaver Burial Spire]]. Only appears after Hornet first enters the [[Blasted Steps]].
 | [[File:Mapshot SS Shardillard 03.png|center|200px]]
 |-
 ! 2
@@ -59,44 +59,47 @@ Shardillards have various conditions for their appearances.
 |-
 ! 3
 | [[Sands of Karak]]
-| Near the Eastmost bench of the zone, go left, drop down and look for a suspicious-looking Shell Shard cache.
+| In a cave hidden behind a breakable cluster of spiked coral nuts.
 | [[File:Mapshot SS Shardillard 01.png|center|200px]]
 |-
 ! 4
 | [[The Marrow]]
-| At the highest point in the Marrow, attached to the top left wall. Only appears after beating [[Lace]] in [[the Cradle]].
+| Attached to the top left wall. Only appears after Hornet beats [[Lace]] in [[the Cradle]].
 | [[File:Mapshot SS Shardillard 04.png|center|200px]]
 |-
 ! 5
 | [[The Marrow]]
-| In the long room to the right of the [[Bellway]] bench, to the left of a magnetite platform. Only appears after entering Act 2.
+| At the end of the long room to the right of the [[Bellshrine]], above a magnetite platform. Only appears after the start of [[Act 2]].
 | [[File:Mapshot SS Shardillard 05.png|center|200px]]
 |-
 ! 6
 | [[Far Fields]]
-| On the upper side of a spinal bone platform. If the spinal bone is broken go straight up. Otherwise, it is accessible by coming around top, from the direction of the [[Weavenest_Cindril|Weavenest]] to the right. Only appears after obtaining the [[Faydown Cloak]].
-| [[File:Far Fields Shardillard Map.png|center|200px]]
+| Hanging under a floating platform. Only appears after Hornet obtains the [[Faydown Cloak]]. In {{Steel Soul Icon Mini|SS}} [[Steel Soul Mode (Silksong)|Steel Soul Mode]], [[Sula]] can set up camp at this location during the <i>[[A Vassal Lost]]</i> wish, permanently preventing the Shardillard from spawning.
+| [[File:Mapshot SS Shardillard 06.png|center|200px]]
 |}
 
-==Gallery==
+== Gallery ==
 {{Gallery
-|Image1= Screenshot_SS_Shardillard_02.png ! Disguised
-|Image2= Screenshot_SS_Shardillard_04.png ! In Deep Docks
-|Image3= Screenshot SS Shardillard 01.png ! In Greymoor
-|Image4= Screenshot_SS_Shardillard_06.png ! In Sands of Karak
-|Image5= Screenshot_SS_Shardillard_03.png ! At the top of the Marrow
-|Image6= Screenshot_SS_Shardillard_07.png ! East of the Marrow Bellway
-|Image7= Screenshot_SS_Shardillard_08.png ! In Far Fields
-|Image8= Screenshot_SS_Shardillard_05.png ! Attacking
-|Image9= Screenshot_SS_Shardillard_09.png ! Responding to the Needolin
+|Image1 = Screenshot SS Shardillard 02.png!Disguised
+|Image2 = Screenshot SS Shardillard 04.png!In the Deep Docks
+|Image3 = Screenshot SS Shardillard 01.png!In Greymoor
+|Image4 = Screenshot SS Shardillard 06.png!In Sands of Karak
+|Image5 = Screenshot SS Shardillard 03.png!At the top of the Marrow
+|Image6 = Screenshot SS Shardillard 07.png!East of the Marrow Bellshrine
+|Image7 = Screenshot SS Shardillard 08.png!In the Far Fields
+|Image8 = Screenshot SS Shardillard 05.png!Attacking
+|Image9 = Screenshot SS Shardillard 09.png!Reacting to the Needolin
 }}
 
-==Trivia==
-*The Shardillard is one of the few enemies that never respawns.
+== Trivia ==
+* The seventh Shardillard was planned to spawn in the [[Wormways]], but is currently disabled.
+{{Gallery
+|Image1 = Screenshot SS Shardillard 10.png!Re-enabled Shardillard in the Wormways
+}}
 
 {{Localisation
 |DEname = Splittarde
-|DEmeaning =
+|DEmeaning = Portmanteau of <i>Splitter</i> (shard) and Shardillard.
 |ESname = Fragmentardo
 |ESmeaning = Portmanteau of <i>fragmento</i> (fragment) and Shardillard.
 |FRname = Fossillard
@@ -120,6 +123,7 @@ Shardillards have various conditions for their appearances.
 |ZHmeaning = Shell Shard Ambusher or Shell Shatterer Ambusher
 |CODEname= SHELL_FOSSIL_MIMIC
 }}
+
 {{Refs|hr=ss}}
 
 {{SS Nav Enemies}}

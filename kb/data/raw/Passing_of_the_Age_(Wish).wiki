@@ -32,7 +32,7 @@ Upon reading the tablet, Hornet speaks:
 {{HTalk|If he is here, now, then great change or a savage end is inevitable. He would care to see nothing else...}}
 
 == Riddle Tablet ==
-The seven locations of Mister Mushroom are hinted at on the Lore Tablet, although they are a bit cryptic.
+The seven locations of Mister Mushroom are hinted at on the Lore Tablet, albeit in a slightly cryptic fashion:
 
 * <i>We speak the wish of the Master Herald, he who signs an Age's end.</i>
 * <i>Under chapel fallen to the monarch's might,</i> (Just below the [[Ruined Chapel]])
@@ -54,7 +54,7 @@ The seven locations of Mister Mushroom are hinted at on the Lore Tablet, althoug
 | Image7 = Mapshot SS Mister Mushroom 04.png!Location below Nameless Town (Unofficial map by esau)
 }}
 
-At each of the first six locations, playing the [[Needolin]] summons Mister Mushroom from the ground, except for the [[Mount Fay]] location, where he appears to be talking directly to the [[Fayforn]]. After attempting to talk to him and listening to his enigmatic dialogue, he goes back underground and can be found in the next location.
+At each location is a small area of mushrooms and mushroom spores, and playing the [[Needolin]] while standing next to it summons Mister Mushroom from the ground. The exception to this is the [[Mount Fay]] location, where he is already summoned and appears to be talking directly to the [[Fayforn]]. After attempting to talk to him and listening to his dialogue, he goes back underground and can be found in the next location.
 
 == Final Location ==
 At the final location below the [[Nameless Town]], Mister Mushroom talks directly to Hornet after being summoned, and then ascends into the sky.
@@ -100,3 +100,5 @@ After the game is subsequently completed, there is a [[Endings (Silksong)#Extra 
 {{Refs|hr=SS}}
 
 {{SS Nav Wishes}}
+
+[[fr:Passage des âges]]

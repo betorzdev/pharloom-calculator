@@ -30,24 +30,27 @@ Flintstone can be found in the [[Deep Docks]], the [[Far Fields]], the [[Whitewa
 
 {{Localisation
 |DEname = Feuerstein
-|DEmeaning = 
+|DEmeaning = Flint<br><small>The German word for "flint" already includes <i>Stein</i> (stone)</small>
 |ESname = Pedernal
 |ESmeaning = Flint
 |FRname = Silex
-|FRmeaning = 
+|FRmeaning = Flint
 |ITname = Selce
 |ITmeaning = Flint
-|JAname=発火石
-|JAromanised= 
-|JAmeaning = 
+|JAname= 発火石
+|JAromanised= Hakka-seki
+|JAmeaning = Fire-starting stone
 |KOname = 부싯돌
 |KOromanised = Busitdol
-|KOmeaning = 
+|KOmeaning = Flint
 |PTname =  Rocha Ígnea
 |PTmeaning = Fiery or Igneous Rock
 |RUname = Кремень
 |RUromanised = Kremen'
 |RUmeaning = Flint
+|TWname = 燧石
+|TWromanised = Suìshí
+|TWmeaning = same
 |ZHname = 燧石
 |ZHromanised = Suìshí
 |ZHmeaning = Flint

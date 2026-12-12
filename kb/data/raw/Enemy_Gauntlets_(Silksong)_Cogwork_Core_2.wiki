@@ -25,3 +25,5 @@
 [[File:HJ_Underloft.png|35x35px|link=Underloft]] [[Underloft]], right
 | Undercrank slams down from the ceiling.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

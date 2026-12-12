@@ -25,6 +25,12 @@ Spider Strings adds a unique audio layer to the Needolin music.
 | [[File:Spider Strings Layer.ogg|center|loop|thumb|Spider Strings' layer]]
 |}
 
+== Tool Combo Tips ==
+{{SS Table Tool Interactions
+| Tool1 = Plasmium Phial
+| Tool1Desc = While plasmified, the enhanced Needolin can be used to stun enemies for long enough to let a Mask regenerate.
+}}
+
 == How to Acquire ==
 Purchased from [[Jubilana]] for {{R|320}} after completing the <i>[[The Lost Merchant]]</i> Wish.
 

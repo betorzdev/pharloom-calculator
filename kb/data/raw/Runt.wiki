@@ -110,7 +110,7 @@ Runt can be found in a hut in the southwestern part of the [[Putrified Ducts]] d
 
 {{Localisation
 |DEname = Winzling
-|DEmeaning = From <i>winzig</i> (tiny) and <i>-ling</i> (diminutive suffix).
+|DEmeaning = Pipsqueak
 |ESname = Pequeñuela
 |ESmeaning = Little One (feminine)
 |FRname = Chasserette

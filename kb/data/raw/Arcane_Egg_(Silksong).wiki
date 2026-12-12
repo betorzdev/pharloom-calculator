@@ -1,9 +1,4 @@
-{{Navbar
-|page1 = Arcane Egg (Hollow Knight)
-|title1 = Hollow Knight
-|page2 = Arcane Egg (Silksong)
-|title2 = Silksong
-}}
+{{Nav Games Header}}
 {{SS Infobox Item
 | title = Arcane Egg
 | image = Arcane Egg Silksong.png

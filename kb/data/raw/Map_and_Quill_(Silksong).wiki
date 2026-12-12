@@ -1,4 +1,4 @@
-{{Nav Games Header|Map and Quill}}
+{{Nav Games Header}}
 : <i>{{About|the in-game item and mechanics|a full map of <i>Hollow Knight: Silksong</i>|Areas (Silksong){{!}}Areas}}</i>
 {{SS Infobox Item
 | label = Map and Quill
@@ -10,7 +10,7 @@ Map & Quill Purple.png|Purple
 </gallery>
 | effects = Allows map completion
 | buy = Map: {{R|40–90}} / Free <br> Quill: {{R|50}} / Free
-| source = [[Shakra]] / [[The Stage]]
+| source = [[Shakra]]<br>[[The Stage]]
 | description = Map of Pharloom and a quill for recording one's travels. When resting at a bench or elsewhere, the map will be updated with newly discovered areas.
 
 | label2 = Map
@@ -18,7 +18,7 @@ Map & Quill Purple.png|Purple
 | image2 = Map (Silksong).png
 | effects2 = Allows map completion
 | buy2 = {{R|40–90}} / Free
-| source2 = [[Shakra]], map machines in the Citadel, various points of interest
+| source2 = [[Shakra]]<br>Map machines in [[the Citadel]]<br>Various [[Points of Interest (Silksong)|points of interest]]
 | description2 = Map of Pharloom, partially filled out. Without a quill it cannot be updated.
 
 | label3 = Prompt
@@ -36,7 +36,7 @@ Quill Red.png|Red
 Quill Purple.png|Purple
 </gallery>
 | buy4 = {{R|50}} / Free
-| source4 = [[Shakra]] / [[The Stage]]
+| source4 = [[Shakra]]<br>[[The Stage]]
 | description4 = Writing implement for recording one's travels. Can be used to update any acquired maps.
 }}
 
@@ -295,13 +295,55 @@ When equipped, the bearer's location will be marked on their map.
 |map=Mapshot SS Map and Quill (Silksong) 29.png
 }}
 {{MapEntry
-|bottom=true
 |area=The Abyss
 |altname=[[The Abyss (Silksong)|Abyss]] Map
 |description = A rune depicting the Abyss.
 |altfile=Weavenest Atla Map.png
 |obtain=Obtained from a tablet
 |map=Mapshot SS Map and Quill (Silksong) 30.png
+}}
+{{MapEntry
+|area=Pharloom Bay
+|altname={{SS CP Icon Mini|Sea of Sorrow}} [[Pharloom Bay]] Map
+|description = Ye'll be needin' charts if ye plan to explore close by. This one'll show ye the and the caves beside.
+|altfile=Pharloom Bay Map.png
+|cost=80
+|obtain=Purchase from [[Squill]]
+|map=Mapshot SS Map and Quill (Silksong) 32.png
+}}
+{{MapEntry
+|area=Undersea
+|altname={{SS CP Icon Mini|Sea of Sorrow}} [[Undersea|Island]] Maps
+|description = Wantin' to journey out onto the waves? Then ye best be buyin' these many smaller scribblin's. A whole lotta o'the Undersea's islands're in here, drawn up best as we seabugs know'em.
+|altfile=Island Maps.png
+|cost=120
+|obtain=Purchase from [[Squill]]
+|map=Mapshot SS Map and Quill (Silksong) 32.png
+}}
+{{MapEntry
+|area=Gamorga
+|altname={{SS CP Icon Mini|Sea of Sorrow}} [[Gamorga]] Map
+|description = Thick cloth displaying a map of Gamorga.
+|altfile=Gamorga Map.png
+|obtain=Obtained from a map board
+|map=Mapshot SS Map and Quill (Silksong) 33.png
+}}
+{{MapEntry
+|area=Drowned Depths
+|altname={{SS CP Icon Mini|Sea of Sorrow}} [[Drowned Depths]] Map
+|description = —
+|altfile=Drowned Depths Map.png
+|obtain={{MissingInfo}}
+|map=Mapshot SS Map and Quill (Silksong) 34.png
+}}
+{{MapEntry
+|bottom=true
+|area=Dauntilus
+|altname={{SS CP Icon Mini|Sea of Sorrow}} [[The Dauntilus|Dauntilus]] Map
+|description = —
+|altfile=Dauntilus Map.png
+|obtain={{MissingInfo}}
+|map=Mapshot SS Map and Quill (Silksong) 35.png
 }}
 
 == Map Pins ==
@@ -340,6 +382,11 @@ These pins, purchased from [[Shakra]], automatically mark the location of landma
 | align="center" | Free with Vendor Pins
 | &mdash;
 | [[File:Map Pin Flea Caravan.png|72x72px|center]]
+|-
+! [[Boatbug]] Pin
+| align="center" | Free with Vendor Pins
+| &mdash;
+| [[File:Map Pin Boatbug.png|72x72px|center]]
 |-
 | colspan="5" | The 5 markers sold by Shakra can be placed anywhere on the map from the inventory screen.<br>Each set contains 9 markers.
 |-
@@ -521,6 +568,7 @@ These pins are placed on the Map to track other, often dynamic locations.
 == Trivia ==
 * It is impossible to obtain the Purple Quill without having purchased a map, as [[Trail's End]] is a prerequisite for entering [[Acts|Act 3]].
 * According to [[Shakra]], the white quill is plucked from a creature known as a Golpeni.<ref>Quill Shop Description: <i>"With this quill, you can add any new areas you discover to the maps that you own. We pluck these quills from Golpeni hunted by my tribe. Their hollowed shafts make the perfect charting tool."</i></ref>
+* The sprite in which [[Weavenest Atla]] and [[the Abyss (Silksong)|the Abyss]] map is obtained from is formed from two seperate sprites that resembles the actual map of the two locations, layered on top of each other. 
 {{Localisation
 |DEname = Karte und Federkiel
 |DEmeaning = Map and Quill

@@ -23,7 +23,7 @@
 To complete the Wish, donate {{R|500}} to the Songclave Wishwall. <i>Strengthening Songclave</i> is a prerequisite Wish required to unlock <i>[[The Lost Merchant]]</i> and <i>[[Silk and Soul]]</i> Wishes.
 
 {{Gallery
-| Image1 = File:Mapshot SS Songclave Wishwall.png!Location of the Wishwall in Songclave
+| Image1 = Mapshot SS Jubilana 01.png!Location of the Wishwall in Songclave
 }}
 
 {{Localisation

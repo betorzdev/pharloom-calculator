@@ -1,0 +1,69 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox Enemy
+|image = B Saltspore
+|numbers_required = 30
+}}
+
+{{Quote
+|Hr = Journal
+|Bloated mollusc that discharges stored salt from within itself at any who come close.<hr/>
+Its thick, rubbery hide is able to resist my strongest strikes. Even from damage self-inflicted by salt they regenerate in mere moments. So simple, yet so strong...
+}}
+
+<b>Saltspores</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Behaviour and Tactics ==
+{{MissingInfo}}
+
+== Location ==
+Saltspores can be found in [[Pharloom Bay]], [[Sharpshoal Reef]], [[Twin Isles]], the [[Scourer's Fort]], and [[Saltbreak Manor]].
+
+{{Gallery
+|Image1 = Mapshot SS Saltspore 01.png!Location in Pharloom Bay
+|Image2 = Mapshot SS Saltspore 02.png!Location in Sharpshoal Reef
+|Image3 = Mapshot SS Saltspore 03.png!Location in Twin Isles
+|Image4 = Mapshot SS Saltspore 04.png!Location in the Scourer's Fort
+|Image5 = Mapshot SS Saltspore 05.png!Location in Saltbreak Manor
+}}
+
+== Gallery ==
+{{MissingInfo}}
+
+== Trivia ==
+* Saltspores do not react to the [[Needolin]].
+
+{{Localisation
+|DEname = Salzspore
+|DEmeaning = 
+|ESname = Esporasal
+|ESmeaning = Saltspore
+|FRname = Spore Salin
+|FRmeaning = 
+|ITname = Sporalino
+|ITmeaning = 
+|JAname = シオホウシ
+|JAromanised = 
+|JAmeaning = 
+|KOname = 소금포자
+|KOromanised = 
+|KOmeaning = 
+|PTname = Salporo
+|PTmeaning = 
+|RUname = Солеспора
+|RUromanised = 
+|RUmeaning = 
+|TWname = 鹽孢
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 盐孢
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = SALTSPORE
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+{{SS Nav Enemies}}
+[[Category:Sea of Sorrow]]

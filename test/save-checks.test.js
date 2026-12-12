@@ -108,6 +108,8 @@ test('9 A: every door a key opens is a mark with a check, and the demo\'s isn\'t
   const locks = SP.EXTRAS.filter((x) => x[0] === 'lock');
   for (const [k, scenes] of Object.entries(Q.LOCKS)) for (const sc of scenes) {
     if (k === 'Dock Demo Key') { assert.ok(!locks.some((x) => x[3].toLowerCase() === sc.toLowerCase()), 'the demo\'s door'); continue; }
+    // A door on Sea of Sorrow's open sea, which the Map doesn't draw yet (tools/extract-map.py SEA_LATER).
+    if (!require('../js/rooms.js').roomOf(sc)) { assert.ok(/^Bay_/.test(sc), `${k}'s door in ${sc}: no room`); continue; }
     assert.ok(locks.some((x) => x[3].toLowerCase() === sc.toLowerCase()), `${k}'s door in ${sc}`);
   }
   const ward = locks.find((x) => x[3] === 'Ward_01');

@@ -15,7 +15,7 @@ Underworks_Map_Clean.png|Unmarked
 [https://www.youtube.com/watch?v=fWVGhLwoNX4 Atmos Lava Near Big]<br>
 [https://www.youtube.com/watch?v=GeUHAnIixB4 Atmos Lava Far]
 | main = [https://www.youtube.com/watch?v=eDjl6qzwjdI Underworks]
-| action = [https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]
+| action = [https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]
 }}
 {{Quote
 |Me can not rest. Us works, and Citadel breathes, and thems above do sing, and all is right. And when us works enough, thems see it... Hrrr... thems see it, and us gets us holy reward...
@@ -23,7 +23,7 @@ Underworks_Map_Clean.png|Unmarked
 |Hr=SS
 }}
 
-The <b>Underworks</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is one of the first areas available to explore in [[Act 2]], connected to [[the Citadel]] via the [[Choral Chambers]] and [[Whiteward]]. 
+<b>Underworks</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. It is an industrialised and smoggy factory filled with deadly hazards that hold [[the Citadel]] above, maintained by the its tired [[Underworkers|workers]].
 
 == Description ==
 [[File:Screenshot SS Underworks 17.png|thumb|200px|left|Materials falling onto cogs]]
@@ -101,7 +101,7 @@ The_Cauldron_Map_Clean.png|Unmarked
 [https://youtu.be/LPe1Y0OKl0c Cave Atmosphere Misc. 3]<br>
 [https://www.youtube.com/watch?v=fWVGhLwoNX4 Atmos Lava Near Big]<br>
 [https://www.youtube.com/watch?v=GeUHAnIixB4 Atmos Lava Far]
-|action = [https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Enemy Battle A]
+|action = [https://youtu.be/swPmNk9_fw0 Enemy Battle A]
 }}
 <b>The Cauldron</b> is a sub-area located on the right side of the Underworks. It is home to the [[Twelfth Architect]]. It is not initially accessible from the [[Choral Chambers]] entrance to the Underworks, but can be accessed from [[Whiteward]] or the [[Whispering Vaults]]. 
 
@@ -228,7 +228,7 @@ The <b>Chapel of the Architect</b> is a small room to the north of the [[Twelfth
 {{Localisation
 |hr=false
 |DEname = Der Kessel
-|DEmeaning = The Boiler
+|DEmeaning = The Cauldron
 |ESname = El Caldero
 |ESmeaning = The Cauldron
 |FRname = Le Chaudron

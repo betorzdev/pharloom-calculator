@@ -80,7 +80,7 @@ During [[Act 3]], Pilgrim Bellbearers can be found in [[Shellwood]] attacking Pl
 
 {{Localisation
 |DEname = Pilger-Glockenträger
-|DEmeaning = Pilgrim Bell Carrier
+|DEmeaning = Pilgrim Bellbearer
 |ESname = Peregrino portacampanas
 |ESmeaning = Bell-bearing Pilgrim
 |FRname = Pèlerin Porte-cloche

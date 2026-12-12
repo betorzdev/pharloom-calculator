@@ -19,3 +19,5 @@
 [[File:HJ_Skarrgard.png|35x35px|link=Skarrgard]] [[Skarrgard]], right
 |Starts off [[Black-Threading|black-threaded]].
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

@@ -114,10 +114,11 @@ Trobbio can be found at [[the Stage]] between the [[Choral Chambers]] and the [[
 
 ==Creation and Development==
 [[File:Ari SS Sketch 02.jpg|thumb|250px|Concept sketches of Trobbio]]
+[[File:Trobbio_Cut_Title.png|thumb|250px|Cut "Red Tornado" title seen in ACMI's <i>Game Worlds</i> exhibit]]
 Prior to the reveal of <i>Silksong</i> in February 2019, [[Team Cherry]] contacted [[Matt Trobbiani]], an Australian game developer best known for creating the 2015 hacking simulator game <i>Hacknet</i> and a friend of the team, telling him that they were thinking of a character and wanted to name him Trobbio in reference to his surname, and offering him the role of being his voice actor.<ref name=edge /><ref>[https://youtu.be/3p5A7mQDlLg?t=204 Trobbio Voice Actor Matt Trobbiani talks Hollow Knight Silksong, Team Cherry & Secrets of Game Dev] (3:24): <i>"They said they had a character like this and uh were thinking about uh like naming it Trobbio and like asked if I could do the voice. I'm obviously like, "Yeah, of course"."</i></ref> He accepted and recorded his lines in what he later described in an interview as <i>"40 minutes in a little closet with a microphone"</i>.<ref>[https://youtu.be/3p5A7mQDlLg?t=90 Trobbio Voice Actor Matt Trobbiani talks Hollow Knight Silksong, Team Cherry & Secrets of Game Dev] (1:30): <i>"Like, you know, 40 minutes in a little closet with a microphone, but uh yeah, technically true. Technically, voice actor."</i></ref> 
 
 [[Ari Gibson]] came up with the easter egg of Trobbio trying to get away off-screen, faking his death once more when caught.<ref>[https://youtu.be/3p5A7mQDlLg?t=491 Trobbio Voice Actor Matt Trobbiani talks Hollow Knight Silksong, Team Cherry & Secrets of Game Dev] (8:11): <i>"Yeah, that's that's all Ari. Yeah, it's got those got those good touches in there."</i></ref> Trobbio was revealed in the <i>Silksong</i> reveal trailer, which showcased the cutscene prior to his boss fight.<ref>[https://youtu.be/pFAknD_9U7c?t=47 Hollow Knight: Silksong Reveal Trailer] (0:47)</ref> Despite being in the "new bosses" segment of the reveal trailer, in the press kit released alongside the trailer, he was labelled as an "NPC", and his artwork was less red;<ref name="2024Presskit">[https://web.archive.org/web/20241213173803/https://drive.google.com/drive/folders/1gjCKkQww45JAWMvmUXsbODrr-90Jw7pP <i>Hollow Knight: Silksong</i> press kit] as of December 13, 2024</ref> both aspects were changed in 2025, re-labelling him to a boss and updating the artwork.<ref>[https://web.archive.org/web/20251011143957/https://drive.google.com/drive/folders/1gjCKkQww45JAWMvmUXsbODrr-90Jw7pP <i>Hollow Knight: Silksong</i> press kit] as of October 11, 2025</ref> In March 2019, he was formally described in a blog post as <i>"Master of the Stage, the Brush and the Voice, the flamboyant butterfly Trobbio seeks fame and adoration throughout Pharloom."</i><ref>[https://www.teamcherry.com.au/blog/hk-physical-late-anniversary-celebration-silksong-mini-update Team Cherry blog post] of March 19th, 2019</ref> In February 2021's <i>EDGE Magazine</i> issue, Gibson described the narrative idea for Trobbio as <i>"<nowiki>'</nowiki>The hero enters'. He steps onto the stage, utterly convinced of his own brilliance - and proceeds to do a lot of stupid things"</i>.<ref name=edge /> Likely until late-development, Trobbio had the title "The Red Tornado"; it still appears in the Japanese translation and footage in ACMI's ''Game Worlds'' exhibit.<ref>[https://www.youtube.com/watch?v=kAIN8E7gtIM A violent spotlight!? Showdown between the red tornado Trobbio! [Hollow Knight: Silksong #13] on YouTube</ref>
-
+{{Clear}}
 == Gallery ==
 {{Gallery
 |Image1 = Screenshot SS Trobbio 01.png!Wondrous Whirlwind
@@ -135,7 +136,6 @@ Prior to the reveal of <i>Silksong</i> in February 2019, [[Team Cherry]] contact
 |Image13 = Trobbio reveal trailer.png!<i>Silksong</i> reveal trailer
 |Image14 = Trobbio reveal trailer wings.png!<i>Silksong</i> reveal trailer
 |Image15 = Trobbio Old.png!Early art
-|Image16 = Trobbio Cut Title.png! Trobbio's cut title
 }}
 
 == Achievements ==

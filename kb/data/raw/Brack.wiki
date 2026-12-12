@@ -1,0 +1,32 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox NPC
+|dlc = sea of sorrow
+|area = [[Pharloom Bay]]
+|image1 = Bay Hermit Crab 2.png
+}}
+
+'''Brack''' is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>.<ref name="launch">[https://www.youtube.com/watch?v=7hj4g173FhM Hollow Knight: Silksong - Sea of Sorrow - Launch Trailer] on YouTube</ref>
+
+== Location ==
+Brack appears near a [[Wishwall]] in [[Pharloom Bay]].<ref name="launch" />
+
+== Creation and development ==
+Brack was initially planned for the base game of <i>Silksong</i>. In the <i>Silksong</i> reveal trailer, they first appear tucked away in their shell, later coming out once Hornet comes closer, where they then begin to "mutter".<ref name="metadata" /><ref name="reveal trailer">[https://www.youtube.com/watch?v=pFAknD_9U7c Hollow Knight: Silksong Reveal Trailer] on YouTube</ref> The name "Bay Hermit Crab" is internally used by Team Cherry for the reveal trailer; a clip is named <code>bay-hermit-crab.avi</code>. Sketches of the character were also drawn by [[Ari Gibson]] during development.
+
+{{Gallery
+|Image3=Bay Hermit Crab Sketch.png!Concept sketches
+|Image4=Cut Mapshot SS Bay Hermit Crab.jpg!Location in Pharloom Bay (2021)
+}}
+
+== Gallery ==
+{{Gallery
+|Image1=Bay Hermit Crab 1.png!Dormant (2019)
+|Image2=Screenshot SS Pharloom Bay 01.png!<i>Sea of Sorrow</i> launch trailer
+|Image3=Screenshot SS Pharloom Bay 02.png!<i>Sea of Sorrow</i> launch trailer
+}}
+
+
+{{Refs|hr=SS}}
+{{SS Nav NPCs}}
+[[Category:Sea of Sorrow]]

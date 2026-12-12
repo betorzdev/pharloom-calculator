@@ -22,7 +22,7 @@
   const pick = (v) => I.pick(v);
 
   // Every key starts with pharloom.: the Hollow Knight site shares this origin (CLAUDE.md).
-  const KEY = { prefs: 'pharloom.prefs' };
+  const KEY = { prefs: 'pharloom.prefs', sosNote: 'pharloom.sosNote' };
   /* The page's own language: es/index.html will be the Spanish copy, with its own address so
      that search engines index the Spanish too. Read before setLang() rewrites <html lang>. */
   const PAGE_LANG = document.documentElement.lang === 'es' ? 'es' : 'en';
@@ -204,7 +204,7 @@
           <ul class="lang-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.map(langItem).join('')}</ul>
         </div>
         <button type="button" class="text-btn mh-link" data-act="share" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
-        <a class="text-btn mh-link mh-support" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}" aria-label="${esc(t('support'))}"><span class="support-long">${esc(t('support'))}</span><span class="support-short">Ko-fi</span></a>
+        <a class="text-btn mh-link mh-support" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">${esc(t('support'))}</a>
       </div>
       <a class="brand" href="${here(hashFor('home'))}" data-act="view" data-value="home" title="${esc(t('goHome'))}">
         ${CROWN}
@@ -273,16 +273,12 @@
 
   // Where donations go: a plain link, never Ko-fi's widget (it loads third-party scripts; docs/guide.md, "Privacy").
   const KOFI = 'https://ko-fi.com/betorzdev';
-  /* The flea from the caravan (design/03-redesign.md, step 1d, second and third rounds): on every
-     screen's frame by its top-right corner, a plain link to Ko-fi. It hops once when a screen is
-     arrived at and on hover; still otherwise (css/app.css, .support-perch). The header's link has
-     no flea since the third round (its clicks were a sixth of the frame's). */
-  const FLEA = 'assets/icons/pieces/flea.webp';
-  let perchView = null;
-  /* The ask (third round): the flea comes down from the frame to a line under Your 100%, on the
-     first visit to Your game after a save is read (the import sets FRESH_KEY, which the reload
-     carries; leaving Your game spends it) and on every visit from Act 3 or once at 100%, when
-     those who click are. Where it shows, the frame has no flea: it came down. */
+  /* The ask (design/03-redesign.md, step 1d): a small plaque that says «Donar» and what for, with
+     the game's rosaries (its money). It's at the right of the tabs on every screen, in the bar that
+     stays on top, and under Your 100% on the first visit to Your game after a save is read (the
+     import sets FRESH_KEY, which the reload carries; leaving Your game spends it) and on every visit
+     from Act 3 or once at 100%, when those who click are. Where that one shows, the bar's steps
+     aside: one ask at a time. Under 1100px the header's link is the one instead (css/app.css). */
   const FRESH_KEY = 'pharloom.fresh';
   let fresh = false;
   try { if (sessionStorage.getItem(FRESH_KEY)) { sessionStorage.removeItem(FRESH_KEY); fresh = true; } } catch (e) { /* no ask for the import */ }
@@ -293,17 +289,20 @@
     const pr = progressProps();
     return !!pr && (fresh || pr.act >= 3 || pr.pct >= 100);
   }
-  App.askHtml = () => (asking() ? `<a class="hm-ask" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
-      <img src="${FLEA}" alt="" width="64" height="65"><span class="hm-ask-t"><b>${esc(t('supportAsk'))}</b><span>${esc(t('supportWhy'))}</span></span></a>` : '');
-  function renderPerch() {
-    const sec = screenOf(prefs.view);
-    if (!sec) return;
-    if (asking()) { const old = sec.querySelector(':scope > .support-perch'); if (old) old.remove(); return; }
-    if (sec.querySelector(':scope > .support-perch')) return;
-    const hop = perchView !== prefs.view;
-    perchView = prefs.view;
-    sec.insertAdjacentHTML('beforeend', `<a class="support-perch${hop ? ' is-hop' : ''}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}" aria-label="${esc(t('support'))}">
-      <img src="${FLEA}" alt="" width="64" height="65"><span class="support-say" aria-hidden="true"><span class="support-long">${esc(t('support'))}</span><span class="support-short">Ko-fi</span></span></a>`);
+  const askLink = (cls) => `<a class="ask${cls}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
+      <img src="assets/icons/items/rosaries.webp" alt="" width="111" height="114"><span class="ask-t"><b>${esc(t('support'))}</b><span>${esc(t('supportWhy'))}</span></span></a>`;
+  App.askHtml = () => (asking() ? askLink(' hm-ask is-hop') : '');
+  /* The bar's: its rosaries hop once when the page opens, not again on each change of screen. It's
+     only rewritten when the language changes, so the focus and the motion aren't lost. */
+  let barHopped = false;
+  function renderBarAsk() {
+    const old = el.nav.querySelector('.nav-ask');
+    if (asking()) { if (old) old.remove(); return; }
+    if (old && old.dataset.lang === prefs.lang) return;
+    if (old) old.remove();
+    el.nav.insertAdjacentHTML('beforeend', askLink(' nav-ask' + (barHopped ? '' : ' is-hop')));
+    el.nav.lastElementChild.dataset.lang = prefs.lang;
+    barHopped = true;
   }
   // Who runs the site, for the legal notice (LSSI art. 10).
   const OWNER = 'betorzdev';
@@ -368,26 +367,6 @@
     if (sub) { sub.hidden = !TOOLS.includes(prefs.view); sub.setAttribute('aria-label', t('navBuild')); }
     if (subGame) { subGame.hidden = prefs.view !== 'home' && prefs.view !== 'game'; subGame.setAttribute('aria-label', t('navHome')); }
     paintNavNums();
-  }
-  /* Sea of Sorrow, Silksong's free expansion (design/03-redesign.md, step 1e): at the right of the
-     tabs, in the bar that stays on top, on every screen and in Free mode, a medallion cut from its
-     announcement's art (Hornet in the golden window) with its name and date, what it means for the
-     site on hover; under 1100px a row of its own under the tabs, both lines. From its release it
-     says it's out and the site is catching up, until the site covers it and `on` goes false by
-     hand. A plain link to the wiki's page, where the site's numbers come from. */
-  const SEA = { on: true, name: 'Sea of Sorrow', out: new Date(2026, 11, 11), href: 'https://hollowknight.wiki/w/Sea_of_Sorrow' };
-  function seaHtml() {
-    const out = Date.now() >= SEA.out.getTime();
-    const name = `<span${NT}>${esc(SEA.name)}</span>`;
-    return `<a class="sos" href="${SEA.href}" target="_blank" rel="noopener">
-        <img class="sos-m" src="assets/sea-of-sorrow/medal.webp" alt="" width="96" height="96">
-        <span class="sos-x"><span class="sos-t">${t(out ? 'seaOut' : 'seaSoon', { name })}</span><span class="sos-s">${esc(t(out ? 'seaOutWhy' : 'seaSoonWhy'))}</span></span></a>`;
-  }
-  function renderSea() {
-    for (const n of document.querySelectorAll('.sos-wrap')) n.remove();
-    if (!SEA.on) return;
-    el.nav.insertAdjacentHTML('beforeend', `<div class="sos-wrap">${seaHtml()}</div>`);
-    el.nav.insertAdjacentHTML('afterend', `<div class="sos-wrap">${seaHtml()}</div>`);
   }
   // The figures on the bar: only with a save, empty in free mode.
   function paintNavNums() {
@@ -507,11 +486,10 @@
     safely('about', renderAbout);
     safely('colophon', renderColophon);
     safely('nav', renderNav);
-    safely('sea', renderSea);
+    safely('ask', renderBarAsk);
     renderScreens();                        // each screen on its own (safely, above)
     safely('banner', renderBanner);
     showScreen();
-    safely('perch', renderPerch);           // the flea on the frame of the screen just shown
     restoreFocus(focus);
     if (App.hornet) safely('hornet', () => App.hornet.sync());   // Hornet takes her place on what was just painted (js/app-hornet.js)
     if (App.sister) safely('sister', () => App.sister.sync());   // and the Knight on the sister site's link (js/app-sister.js)
@@ -524,7 +502,7 @@
     if (TOOLS.includes(prefs.view)) prefs.tool = prefs.view;
     // Nor is the Map's full screen: leaving the Map leaves it (js/app-map.js).
     if (prefs.view !== was && App.mapFullOff) App.mapFullOff();
-    // Leaving Your game spends the ask that came with an import (renderPerch, above).
+    // Leaving Your game spends the ask that came with an import (asking, above).
     if (was === 'home' && prefs.view !== 'home') fresh = false;
     /* Nor is a screen's modal (the Journal's entry, which also stops drawing it off its screen):
        «See on the map» changes screens through the history API, which fires no hashchange, and a
@@ -571,6 +549,19 @@
     }, hold);
   }
 
+  /* Sea of Sorrow, still being added (design/03-redesign.md, step 1h): on the screens that still
+     lack it, the Map and the Journal, a notice with its medallion saying what's missing, and a ×
+     that closes it for good in this browser (pharloom.sosNote). SOS_NOTE.on goes false, and the
+     notice with it, once the DLC's islands and entries are in. */
+  const SOS_NOTE = { on: true, key: KEY.sosNote, text: { map: 'sosMap', journal: 'sosJournal' } };
+  const sosNote = (v) => {
+    if (!SOS_NOTE.on || !SOS_NOTE.text[v] || load(SOS_NOTE.key)) return '';
+    const name = `<b${NT}>${esc(t('sosName'))}</b>`;
+    return `<div class="banner is-hint sos-note"><img class="sos-note-m" src="assets/sea-of-sorrow/medal.webp" alt="" width="96" height="96">
+      <span class="banner-text">${t(SOS_NOTE.text[v], { name })}</span>
+      <button type="button" class="icon-btn" data-act="sosClose" aria-label="${esc(t('sosClose'))}" title="${esc(t('sosClose'))}">${cross}</button></div>`;
+  };
+
   /* ── Actions ─────────────────────────────────────────────────────────── */
   /* What each data-act does. Here, the header's and the bar's; each screen's script adds its
      own with Object.assign(actions, …). */
@@ -601,16 +592,24 @@
     view(node) { go(node.dataset.value, !node.closest('#nav, .masthead')); },
     // The About block's button (tools/pages.js): up to the screen it's about.
     aboutUp() { const m = document.querySelector('.screens'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    sosClose() {
+      save(SOS_NOTE.key, '1');
+      track('sos-close', { view: prefs.view });
+      for (const n of document.querySelectorAll('.sos-note')) n.remove();
+      // The focus was on the ×, now gone: the screen's title takes it.
+      const h = screenOf(prefs.view).querySelector('.screen-title');
+      if (h) h.focus({ preventScroll: true });
+    },
     aboutFold() { aboutOpen = true; renderAbout(); const h = el.about.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } },
   };
   // The language's list is a dropdown: a tap anywhere else closes it (and still does what it was for).
   document.addEventListener('click', (ev) => {
     if (langOpen && !ev.target.closest('.langsel')) langMenu(false);
-    /* The donation link, wherever it is: `at` says which (header, frame: the flea on the screen's
-       frame, ask: the line under Your 100%, footer, about: the About block's answer), and `other`
-       one placed nowhere of those. */
+    /* The donation link, wherever it is: `at` says which (header, bar: the plaque at the right of the
+       tabs, ask: the one under Your 100%, footer, about: the About block's answer), and `other` one
+       placed nowhere of those. */
     const kofi = ev.target.closest(`a[href="${KOFI}"]`);
-    if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.support-perch') ? 'frame'
+    if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.nav-ask') ? 'bar'
       : kofi.closest('.hm-ask') ? 'ask' : kofi.closest('#colophon') ? 'footer' : kofi.closest('#about') ? 'about' : 'other' });
     const node = ev.target.closest('[data-act]');
     if (!node) return;
@@ -652,5 +651,5 @@
 
   Object.assign(App, { t, pick, KEY, PAGE_LANG, PAGE_VIEW, $, el, hoverable, VIEWS, TOOLS, NT, esc, load, save, rebuildNF, pctSpace,
     prefs, loadPrefs, savePrefs, splitHash, hashFor, here, persist, navNow, applyNav, writeUrl, navTo, track,
-    brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
+    brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, sosNote, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
 })();

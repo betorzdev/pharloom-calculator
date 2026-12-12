@@ -76,7 +76,7 @@ In [[Act 3]], a [[black-threaded]] Underpoke is fought during the [[Enemy Gauntl
 
 {{Localisation
 |DEname = Unterstecher
-|DEmeaning = Under Shover
+|DEmeaning = Under Poker
 |ESname = Pinchón subterráneo
 |ESmeaning = Underground Stabber<br><small><i>Pinchón</i> is not a real word in Spanish and is derived from the verb <i>pinchar</i> (to stab).</small>
 |FRname = Sous-piqueur

@@ -15,7 +15,7 @@ Styx dead.png|Dead
 |Hr=SS
 }}
 
-<b>Styx</b> is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>. Once saved, he supplies [[Hornet (Silksong)|Hornet]] with [[Silkeater|Silkeaters]].
+<b>Styx</b> is an [[NPCs (Silksong)|NPC]] in <i>[[Hollow Knight: Silksong]]</i>. He is a large bug residing in [[Sinner's Road]] seeking a master to serve. Once saved, he supplies [[Hornet (Silksong)|Hornet]] with [[Silkeater]]s.
 
 == Background ==
 Styx lives in a secluded room in [[Sinner's Road]]. He believes the strong claim the weak, and that the weak must serve.<ref>Styx: <i>"No... the sss-strong claim the weak, and the weak must sss-ssserve!"</i></ref> As such, he is looking for somebody strong to protect him and eagerly wants to become their slave.<ref>Styx: <i>"You have come to claim me, and I am yourssss. I am your humble sss-ssslave! (...) I am yoursss, my mistress, and you muss-sst protect me!"</i></ref> He built a Silkeater nest to provide food for a powerful future master.<ref>Styx: <i>"Sss-ssee what I have built here! Prepared, for the coming of my mistressss. My powerful missssss-tress! (...) A ss-sslave must feed his misstress-sss. Morsss-sels will I grow."</i></ref> Above the nest, he has a room with different bug masks, including one identical to the one he is wearing. 
@@ -109,12 +109,10 @@ My strength or theirs?<br>
 }}
 
 == Location ==
-Styx can be found at the far east edge of the room at the lowest level of [[Sinner's Road]].
-
-There is a secret room that can be found by using the Silk Soar ability underneath Styx.
+Styx can be found at the far east edge of the room at the lowest level of [[Sinner's Road]]. In [[Act 3]], a secret room can be accessed by using the [[Silk Soar]] ability underneath Styx.
 
 {{Gallery
-|Image1= Mapshot SS Styx.png!Styx location in Sinner's Road
+|Image1= Mapshot SS Styx.png!Location in Sinner's Road
 }}
 
 {{Gallery

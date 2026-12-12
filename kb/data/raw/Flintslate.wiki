@@ -18,13 +18,13 @@ Flintslate Poison.png|Pollip Pouch
 == Usefulness ==
 Using Flintslate imbues [[Hornet (Silksong)|Hornet]]'s [[Needle]] with fire, causing it to deal 50% extra damage for 8 seconds. Activating the Flintslate briefly pauses Hornet's movement even if she's in the air, similarly to [[Bind]]ing. 
 
-After Hornet hits an enemy between 2-5 times in a row while Flintslate is active, the enemy will catch on fire and take 3 ticks of burning damage. There is a 20% chance for it to take between 2-5 blows; otherwise it will take between 3-4. <ref group=Source><code>DamageEnemies.DoEnemyDamageNailImbuement()</code> in <code>Assembly-CSharp.dll</code>.</ref>
+Repeatedly hitting an enemy while Flintslate is active causes it to catch on fire and take 3 ticks of burning damage. There is a 20% chance for this to take between 2-5 blows; otherwise it will take between 3-4. In either case, all values in the chosen range are equally likely, and decided as soon as the first hit is landed. <ref group=Source><code>DamageEnemies.DoEnemyDamageNailImbuement()</code> in <code>Assembly-CSharp.dll</code>.</ref>
 
 [[Crafting Kit]]s do not affect this Tool in any way.
 
 * Burning damage scales with Needle upgrades: it deals 1 damage per tick when Hornet has no Needle upgrades, 2 damage when she has one, 3 damage when she has two or three, and 4 damage when she has four. Successfully reigniting an already burning enemy resets the duration of the burning effect to the maximum.
 * Upon use, Flintslate immediately removes 25% of the frosting effect from [[Mount Fay]], and then slows the effect down by 30% while the buff is active.
-* The Flintslate's buff instantly ends if Hornet falls into water.
+* The Flintslate's buff immediately ends if Hornet rests at a [[Bench (Silksong)|bench]] or falls into water ([[Muckmaggot|infested]] or not), [[Moss Druid]]'s cauldron, or liquid [[Void]].<ref group="Note">Falling into liquid void without the possession of the [[Everbloom]] will not remove the effect.</ref>
 * It is especially useful in combination with [[Flea Brew]], as you will be able to attack more while Flintslate's damage multiplier is active.
 
 == Tool Synergies ==
@@ -32,7 +32,7 @@ After Hornet hits an enemy between 2-5 times in a row while Flintslate is active
 | Tool1 = Pollip Pouch
 | Tool1Desc = Every Needle swing inflicts [[Pollip Pouch#Usefulness|venom]], but enemies no longer catch fire and the damage increase is reduced to ~30%. The effect is no longer removed upon falling into water, {{MissingInfo}} and the duration is increased to 10 seconds.
 | Tool2 = Magnetite Dice
-| Tool2Desc = Increases the chances of a "lucky hit" (which has a chance to take fewer hits to ignite an enemy) by 2%.<ref group=Source><code>DamageEnemies.DoEnemyDamageNailImbuement()</code> in <code>Assembly-CSharp.dll</code></ref> 
+| Tool2Desc = Increases the chance of a taking 2-5 hits instead of 3-4 hits to ignite an enemy from 20% to 22%.<ref group=Source><code>DamageEnemies.DoEnemyDamageNailImbuement()</code> in <code>Assembly-CSharp.dll</code></ref> 
 | Tool3 = Wispfire Lantern
 | Tool3Desc = Flintslate and Wispfire Lantern both contribute to the combined chance of setting enemies on fire.
 }}
@@ -42,13 +42,13 @@ After Hornet hits an enemy between 2-5 times in a row while Flintslate is active
 | Tool1 = Flea Brew
 | Tool1Desc = Decreases the cooldown between Needle swings, increasing the maximum number of swings possible while Flintslate is active.
 | Tool2  = Barbed Bracelet
-| Tool2Desc = The 25% Damage buff from barbed bracelet stacks additively with the damage increase from flintslate.
+| Tool2Desc = The 25% damage buff from Barbed Bracelet stacks additively with the damage increase from Flintslate.
 | Tool3 = Hunter Crest
 | Tool3Img= Hunter Crest 3 File
-| Tool3Desc= The damage Buff from the focus mechanic stacks additively with the damage increase from flintslate.
+| Tool3Desc= The damage buff from the focus mechanic stacks additively with the damage increase from Flintslate.
 | Tool4 = Wanderer Crest
 | Tool4Img= Wanderer Crest File
-| Tool4Desc= The naturally fast swing speed of this crest allows for high DPS when combined with filntslate.
+| Tool4Desc= The naturally fast swing speed of this crest allows for high DPS when combined with Flintslate.
 }}
 
 == How to Acquire ==

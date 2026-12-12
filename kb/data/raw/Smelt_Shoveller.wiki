@@ -1,5 +1,4 @@
 {{SS Infobox Enemy
-|title1 = Smelt Shoveller
 |image1 = <gallery>
 B Smelt Shoveller.png|Hunter's Journal
 Smelt Shoveller Idle.png|Idle
@@ -9,23 +8,21 @@ Smelt Shoveller Idle.png|Idle
 | r2 = 10
 | sh1 = 3-5
 | sh2 = 4-7
-| health = 30/{{BT|120}} <br>20 (Cutscene)<ref group="Note">The one who is talking to [[Forebrother Signis]] and quickly leaves when the fight starts.</ref>
+| health = 30/{{BT|120}}
 |damage_modifiers = {{SS Multiple Damage Modifiers|Default|1.5|1|1|0.85|0.85|Cutscene|1|1|1|1|1}}
 |numbers_required = 25
-|void = 15%
-|singnum=1
 }}
 
 {{Quote
 |Hr = Journal
-|Low level worker lost to Pharloom's Haunting. Instinct keeps them at their task, though in much simpler fashion than before.<hr/>This kingdom appears more advanced in metalwork than my own ever was, in great part due to the natural heat source at its base. Working in such an environment is an impressive feat.
+|Low level worker lost to Pharloom's Haunting. Instinct keeps them at their task, though in much simpler fashion than before.<hr/>
+This kingdom appears more advanced in metalwork than my own ever was, in great part due to the natural heat source at its base. Working in such an environment is an impressive feat.
 }}
 
-<b>Smelt Shovellers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are [[Dock Workers|workers]] of the [[Deep Docks]] found shovelling [[Flintstone]].
+<b>Smelt Shovellers</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are the [[Dock Workers]] found shovelling [[Flintstone]].
 
 == Behaviour and Tactics ==
-Smelt Shovellers are usually found patrolling an area, but some may be seen stationary, either working beside [[Flintstone]] deposits or resting.<br>
-To attack, they rear their bident back before jabbing towards [[Hornet (Silksong)|Hornet]]. 
+Smelt Shovellers are usually found patrolling an area, but some may be seen stationary, either working beside [[Flintstone]] deposits or resting. To attack, they rear their bident back before jabbing towards [[Hornet (Silksong)|Hornet]]. 
 
 The bells they wear on their heads make them immune specifically to [[Needle-bounce]]s, but they are vulnerable while winding up their attacks and after they have attacked.
 
@@ -60,13 +57,13 @@ Smelt Shovellers can be found in the [[Deep Docks]] and near its entrance from [
 |Image4 = Screenshot SS Smelt Shoveller 04.png!Reacting to the Needolin
 |Image5 = Screenshot SS Deep Docks 19.png!Killed by [[Shakra]]
 |Image6 = Screenshot SS Smelt Shoveller 07.png!Shovelling Flintstone
-|Image7 = Screenshot SS Deep Docks 10.png!Being instructed by Forebrother Signis alongside a Flintstone Flyer
+|Image7 = Screenshot SS Deep Docks 10.png!Listening to [[Forebrother Signis]] alongside a [[Flintstone Flyer]]
 |Image8 = Screenshot SS Smelt Shoveller 08.png!Slacking off from work
 |Image9 = Screenshot SS Smelt Shoveller 09.png!Resting beside a chest
 |Image10 = Screenshot SS Smelt Shoveller 05.png!Two Smelt Shovellers resting
 |Image11 = Screenshot SS Smelt Shoveller 06.png!Corpses in Act 3
 |Image12 = Screenshot SS Smelt Shoveller 10.png!Black-threaded
-|Image13 = Screenshot SS Void Mass 08.jpg!In a [[Void Mass]]
+|Image13 = Screenshot SS Void Mass 08.png!In a [[Void Mass]]
 |Image14 = Screenshot SS Deep Diver 01.png!Corpse near a [[Deep Diver]]
 |Image15 = Screenshot SS Shard Bundle 02.png!Corpse with a [[Shard Bundle]]
 |Image16 = Screenshot SS Needolindocks 2.png!Needolin memory near the [[Flintslate]]
@@ -100,9 +97,6 @@ Smelt Shovellers can be found in the [[Deep Docks]] and near its entrance from [
 |CODEmeaning = <code>DOCK</code> internally refers to the Deep Docks.
 }}
 
-== Notes ==
-<references group="Note"/>
-
-{{Refs|hr=false}}
+{{Refs|hr=ss}}
 
 {{SS Nav Enemies}}

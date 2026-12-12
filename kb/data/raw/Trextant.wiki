@@ -1,0 +1,39 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox Tool
+| dlc = sea of sorrow
+| type = Yellow
+| effect = Indicates the location of valuable objects around Hornet.
+| location = [[Pharloom Bay]]
+| description = Mechanical apparatus built by seafaring bugs, tuned to detect treasure of all kinds.<hr>Signals softly when treasure is close.
+}}
+
+<b>Trextant</b> is a {{CrestSlot|Yellow|1}} in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. It indicates the location of valuable objects in [[Hornet (Silksong)|Hornet]]'s vicinity.
+
+== Usefulness ==
+Trextant causes a faint yellow circle to periodically appear around Hornet when an item of interest is present nearby, a small arrow on the circle points towards item. The rate and strength of the circle increases as Hornet gets closer to what it is pointing towards.
+
+Trextant can detect:
+* [[Rosary]] and [[Shell Shard]] deposits
+* Unclaimed glowing item spots
+* Unopened chests
+* Unbroken breakable walls
+* Undiscovered hidden passages
+* Hornet's [[Cocoon]]
+
+If multiple items of interest are present nearby, Trextant will point towards all of them.
+
+== How to Acquire ==
+Purchased from [[Squill]] in [[Pharloom Bay]] for {{R|350}}.
+
+{{Clear}}
+
+== Gallery ==
+{{MissingImage}}
+{{Gallery
+}}
+
+{{Refs|hr=SS}}
+
+{{SS Nav Tools}}
+[[Category:Sea of Sorrow]]

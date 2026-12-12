@@ -1,0 +1,50 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+The <b>Undersea</b> is an [[Areas (Silksong)|area]] added in the <i>[[Sea of Sorrow]]</i> content pack, consisting of numerous sub-regions much like [[the Citadel]].
+
+The area is not connected to the main map of Pharloom. It can only be accessed via [[Boatbug]] or the [[Seaswimmer]].
+
+== Description ==
+The Undersea is a vast stretch of salt ocean that encompasses numerous islands. 
+
+== Sub-Region: Twin Isles ==
+{{MissingInfo}}
+
+== Sub-region: Clambite Cove ==
+{{MissingInfo}}
+
+== Sub-Region: The Salty Shell ==
+{{MissingInfo}}
+
+== Sub-Region: Sharpshoal Reef ==
+{{MissingInfo}}
+
+== Sub-Region: The Pillars ==
+{{MissingInfo}}
+
+== Sub-Region: Gamorga ==
+{{MissingInfo}}
+
+== Sub-Region: Reeler's Raft ==
+{{MissingInfo}}
+
+== Sub-Region: Scourer's Fort ==
+{{MissingInfo}}
+
+== Sub-Region: Saltbreak Manor ==
+{{MissingInfo}}
+
+== Sub-Region: Drowned Depths ==
+{{MissingInfo}}
+
+== Sub-Region: The Dauntilus ==
+{{MissingInfo}}
+
+== Sub-Region: Hatchery Rock ==
+{{MissingInfo}}
+
+
+{{SS Nav Areas}}
+[[Category:Sea of Sorrow]]
+[[Category:Areas (Silksong)]]

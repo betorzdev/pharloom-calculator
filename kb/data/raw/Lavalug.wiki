@@ -5,27 +5,25 @@
 |numbers_required = 12
 |singnum=1
 }}
+
 {{Quote
 |Hr = Journal
 |Sticky mollusc that defends itself by spraying burning fluid from growths on its back.<hr/>What seems at first a purely defensive mechanism may also be necessary to rid this creature of excess heat.
 }}
 
-<b>Lavalugs</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are small molluscs that spray burning fluid in self-defence.
+<b>Lavalugs</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>. They are small molluscs that spray burning fluid in self-defence.<ref>Lavalug [[Hunter's Journal (Silksong)|Hunter's Journal]] entry: <i>"Sticky mollusc that defends itself by spraying burning fluid from growths on its back."</i></ref>
 
 == Behaviour and Tactics ==
-Lavalugs cling to surfaces – often isolated platforms – and slowly crawl along them. When approached or attacked, they stop in place and release a spray of burning orange fluid that travels in an arc and deals {{Damage|2|type=Fire}}. On death, they will stay in place and shake for a second before bursting. This deals no extra damage; the only effect of this animation is the lingering contact damage hitbox, though it disappears once they burst.
+Lavalugs cling to surfaces, often isolated platforms, and slowly crawl along them. When approached or attacked, they stop and release a spray of burning orange fluid that travels in an arc and deals {{Damage|2|type=Fire}}. On death, they stay in place and shake for a second before bursting, dealing {{Damage|1}} to [[Hornet (Silksong)|Hornet]] if she is standing right next to them.
 
-The burning spray is affected by gravity and has a very long range, especially when the Lavalugs are on the undersides of platforms (since the spray falls further before dissipating). While easy to deal with alone, they can be extremely dangerous in close quarters or when other enemies are attacking as well. Lavalugs respawn whenever Hornet leaves and reenters the room, so avoiding them may be preferable to killing them, due to their slow and predictable movement. 
-
-Since Lavalugs tend to be found on thin platforms, it is possible to attack them through the platforms with [[Needle]] attacks to dispatch them more safely.
+The burning spray is affected by gravity and has a longer range when Lavalugs are on the undersides of platforms.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Lavalugs have their health doubled. They gain one of the following [[Black-Threading#Movesets|void attacks]]: Void Blades, Void Tendrils, or Void Projectiles.
+[[Black-threaded]] Lavalugs have their health doubled. They spray [[Void]] instead of burning fluid and also gain one of the following [[Black-Threading#Movesets|Void attacks]]: Void Blades, Void Tendrils, or Void Projectiles.
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin
-| columns = 2
-|
+| columns = 2|
 * Feel its burn...
 * Deeper... Hotter...
 * Never enough...
@@ -33,24 +31,29 @@ Since Lavalugs tend to be found on thin platforms, it is possible to attack them
 }}
 
 == Location ==
-Lavalugs can be found in lower parts of the [[Deep Docks]].
+Lavalugs can be found in the lower parts of the [[Deep Docks]].
 
 {{Gallery
 |Image1 = Mapshot SS Lavalug 01.png!Locations in the Deep Docks
 |Image2 = Mapshot SS Lavalug 02.png!Locations in the Deep Docks in Act 3
 }}
 
-==Gallery==
+== Gallery ==
 {{Gallery
-|Image1 = Screenshot SS Lavalug 01.png!In Deep Docks
-|Image2 = Screenshot SS Lavalug 02.png!Burning Spray
-|Image3 = Screenshot SS Lavalug 03.png!Singing
+|Image1 = Screenshot SS Lavalug 01.png!Crawling
+|Image2 = Screenshot SS Lavalug 02.png!Attacking
+|Image3 = Screenshot SS Lavalug 03.png!Reacting to the Needolin
+|Image4 = Screenshot SS Lavalug 04.png!Death explosion
 }}
+
+== Trivia ==
+* Lavalugs share their Needolin dialogue with [[Lavalarga]]s and [[Tarmite]]s.
 
 {{History
 |game = SS
 |1.0.29909 (Patch 5): Fixed a rare instance of Lavalugs getting frozen in place.
 }}
+
 {{Localisation
 |DEname = Lavaneck
 |DEmeaning = Portmanteau of lava and <i>schnecke</i> (slug).
@@ -67,7 +70,7 @@ Lavalugs can be found in lower parts of the [[Deep Docks]].
 |KOromanised = Yongamdalpaengi
 |KOmeaning = Lava Snail
 |PTname = Lavaguento
-|PTmeaning = Combination of lava and <i>-ento<i> (suffix that indicates quality or similarity)
+|PTmeaning = Combination of lava and <i>-ento</i> (suffix that indicates quality or similarity)
 |RUname = Лавовый гребешок
 |RUromanised = Lavovyj grebešok
 |RUmeaning = Lava Scallop

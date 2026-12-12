@@ -5,7 +5,7 @@ Memorium Map Clean.png|Unmarked
 </gallery>
 | connection = [[Choral Chambers]]<br/>
 [[Putrified Ducts]]
-| action = [https://youtu.be/swPmNk9_fw0?si=u0UZUdRY-EBdPU6W Generic Enemy Battle A]
+| action = [https://youtu.be/swPmNk9_fw0 Generic Enemy Battle A]
 | ambience = [https://www.youtube.com/watch?v=76EooYpGAtY Atmos Arborium]
 [https://www.youtube.com/watch?v=L609URKFP-o Atmos Indoor Air]<br>
 [https://www.youtube.com/watch?v=UZD12AngJKg Atmos Outside Wind]<br>
@@ -27,7 +27,7 @@ What Is Remembered Is Never Lost.
 |Hr=SS
 }}
 
-The <b>Memorium</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. Located near the top of the Citadel, the Memorium was established by the [[Conductors]] to document and preserve the wildlife of [[Pharloom]].
+<b>Memorium</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. Located near the top of the Citadel, the Memorium was established by the [[Conductors]] to document and preserve the wildlife of [[Pharloom]].
 
 == Description ==
 The Memorium is a preserve located near the top of the Citadel, housing specimens of various wildlife from across Pharloom. It is divided into several floors, with rooms designed to replicate the native biomes of the specimens kept within. Both within and outside the artificial biomes, the Memorium shares architectural similarities with the rest of the Citadel, featuring intricately carved gilded structures as well as the steam pipes that run through the city.
@@ -125,11 +125,11 @@ The Memorium can be accessed from the [[Choral Chambers]], via the long hallway 
 *[[Cut Content (Silksong)/Areas#Memorium|Earlier in development]], the Memorium did not require the [[Faydown Cloak]] to access alongside other smaller differences.
 * The list of [[Enemies (Silksong)|enemies]] on display in the exhibits section are: a [[Grom]], [[Skarr Stalker]]s, a [[Silk Snipper]], [[Winged Pilgrim Bellbearer]]s, [[Savage Beastfly|Savage Beastflies]], a [[Stilkin Trapper]], and [[Pilgrim Pouncer]]s.
 ** A body of a [[Verdanir]] is also in the game files, but it cannot be found in the Memorium and appears to have been cut.
-** Along with the listed enemies, a corpse that resembles [[Cut Content (Silksong)/NPCs#Bay Hermit Crab|a cut NPC]] that would have appeared in the removed [[Cut_Content (Silksong)/Areas#Pharloom Bay|Pharloom Bay]] area is also displayed in the exhibit.
+** Along with the listed enemies, a corpse that resembles an upcoming {{SS CP Icon Mini|Sea of Sorrow}} <i>[[Sea of Sorrow]]</i> enemy is also displayed in the exhibit.
 {{Gallery
 |Image1 = Pinned bugs 0002 1.png!Cut Verdanir corpse
 |Image2 = Pharloom_Bay_hermit_npc_memorium.png!Corpse in the Memorium
-|Image3 = Silksong_Early_014.png!Cut NPC in Pharloom Bay
+|Image3 = SoS Enemy 03.png!<i>Sea of Sorrow</i> enemy
 }}
 * If the <i>[[Garb of the Pilgrims]]</i> [[Wish]] is active, a [[Pilgrim Shawl]] can be taken from the body of a [[Pilgrim Groveller]] within a glass display at the exhibits section.
 
@@ -168,3 +168,4 @@ The Memorium can be accessed from the [[Choral Chambers]], via the long hallway 
 [[Category:The Citadel]]
 
 [[zh:忆廊]]
+[[fr:Mémorium]]

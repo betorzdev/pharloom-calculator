@@ -19,7 +19,7 @@
 Pharlids move back and forth across floors and walls, dealing {{Damage|1}} on contact. When [[Hornet (Silksong)|Hornet]] comes close, they prepare an attack where they swipe and slice their claws in a large range around their bodies, dealing {{Damage|1+1}} if Hornet gets caught.
 
 === Act 3 ===
-[[Black-Threading|Black-threaded]] Pharlids have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|void attacks]].
+[[Black-threaded]] Pharlids have their health doubled. They can gain any of the standard [[Black-Threading#Movesets|Void attacks]].
 
 == [[Needolin]] Dialogue ==
 {{SS Needolin|columns=2|
@@ -30,28 +30,29 @@ Pharlids move back and forth across floors and walls, dealing {{Damage|1}} on co
 }}
 
 == Location ==
-Pharlids are most numerous in the [[Blasted Steps]]. They can also be found in many out-of-the-way portions of other areas, including the caves of [[Verdania]], parts of the [[Wisp Thicket]], the entrance to [[Sands of Karak]], the eastern [[Underworks]], the outside section of the [[Whispering Vaults]], and the [[Border Caves]] above [[the Cradle]].
+Pharlids are most numerous in the [[Blasted Steps]]. They can also be found in many out-of-the-way portions of other areas, including the caves of [[Verdania]], parts of [[Wisp Thicket]], the entrance to [[Sands of Karak]], the eastern [[Underworks]], the outside section of the [[Whispering Vaults]], underneath Pale Lake in the [[Putrified Ducts]] and [[Border Caves]] above [[the Cradle]].
 {{Gallery
-|Image2 = Mapshot SS Pharlid 01.png!Location in the Blasted Steps
-|Image3 = Mapshot SS Pharlid 05.png!Location in the Underworks
+|Image2 = Mapshot SS Pharlid 01.png!Locations in the Blasted Steps
+|Image3 = Mapshot SS Pharlid 05.png!Locations in the Underworks
 |Image4 = Mapshot SS Pharlid 06.png!Location in the Whispering Vaults
-|Image5 = Mapshot SS Pharlid 04.png!Location in the Sands of Karak
-|Image6 = Mapshot SS Pharlid 03.png!Location in the Wisp Thicket
-|Image7 = Mapshot SS Pharlid 07.png!Location in Verdania
-|Image8 = Mapshot SS Pharlid 02.png!Location in Border Caves
+|Image5 = Mapshot SS Pharlid 04.png!Locations in Sands of Karak
+|Image6 = Mapshot SS Pharlid 03.png!Location in Wisp Thicket
+|Image7 = Mapshot SS Pharlid 08.png!Locations in the Putrified Ducts
+|Image8 = Mapshot SS Pharlid 07.png!Location in Verdania
+|Image9 = Mapshot SS Pharlid 02.png!Locations in Border Caves
 }}
 
 ==Gallery==
 {{Gallery
 |Image1 = Screenshot SS Pharlid 01.png!In the Blasted Steps
 |Image2 = Screenshot SS Pharlid 02.png!In Verdania
-|Image3 = Screenshot SS Pharlid 03.png!In the Wisp Thicket
-|Image4 = Screenshot SS Pharlid 04.png!In the Sands of Karak
+|Image3 = Screenshot SS Pharlid 03.png!In Wisp Thicket
+|Image4 = Screenshot SS Pharlid 04.png!In Sands of Karak
 |Image5 = Screenshot SS Pharlid 05.png!In the Underworks
 |Image6 = Screenshot SS Pharlid 06.png!In the Whispering Vaults
-|Image7 = Screenshot SS Pharlid 07.png!In the Border Caves
+|Image7 = Screenshot SS Pharlid 07.png!In Border Caves
 |Image8 = Screenshot SS Pharlid 08.png!Attacking
-|Image9 = Screenshot SS Pharlid 09.png!Responding to the Needolin
+|Image9 = Screenshot SS Pharlid 09.png!Reacting to the Needolin
 }}
 
 {{Localisation

@@ -106,7 +106,7 @@ Mottled Skarr can be found in [[Hunter's March]], at the end of a hazardous, tra
 
 {{Localisation
 |DEname = Gefleckter Skarr
-|DEmeaning = Spotted Skarr
+|DEmeaning = Mottled Skarr
 |ESname = Skarr Moteado
 |ESmeaning = Mottled Skarr
 |FRname = Skarr Tacheté

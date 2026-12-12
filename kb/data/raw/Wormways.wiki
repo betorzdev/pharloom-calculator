@@ -20,7 +20,7 @@ Wormways Map Clean.png|Unmarked
 | Hr = SS
 }}
 
-The <b>Wormways</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Tucked away into the south-west corner of [[Pharloom]], it is a nest of tunnels filled with worms and Plasmium growths.
+<b>Wormways</b> is an [[Areas (Silksong)|area]] in <i>[[Hollow Knight: Silksong]]</i>. Tucked away into the south-west corner of [[Pharloom]], it is a nest of tunnels filled with worms and Plasmium growths.
 
 == Description ==
 [[File:Screenshot SS Wormways 11.png|thumb|200px|left|A Grom burrowing]]

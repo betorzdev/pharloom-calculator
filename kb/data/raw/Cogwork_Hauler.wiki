@@ -39,7 +39,7 @@ Cogwork Haulers can be found in the [[Underworks]], near [[the Cauldron]]. In th
 }}
 
 ==Trivia==
-* Cogwork Haulers do not have Needolin dialogue.
+* Cogwork Haulers do not have Needolin dialogue, as they explode when they hear it.
 
 {{Localisation
 |DEname = Räderwerk-Schlepper

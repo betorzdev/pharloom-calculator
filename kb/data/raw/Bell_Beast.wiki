@@ -138,6 +138,7 @@ The Bell Beast has a [[Cut Content (Silksong)/Graphics#Prompts|cut prompt icon]]
 {{Refs|hr=ss}}
 
 [[pt:Besta dos Sinos]]
+[[zh:钟道兽]]
 
 {{SS Nav Enemies}}
 {{SS Nav NPCs}}

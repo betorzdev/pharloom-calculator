@@ -23,8 +23,9 @@ def main(game):
     atl = os.path.join(aa, 'atlases_assets_assets', 'sprites', '_atlases')
     out = os.path.join(ROOT, 'assets', 'journal', 'art')
     os.makedirs(out, exist_ok=True)
+    # The drawings' atlas, and its patch's (Sea of Sorrow's entries, 1.1.33339).
     env = UnityPy.load(os.path.join(aa, 'dataassets_assets_assets', 'dataassets', 'enemyjournal', 'journalrecords.bundle'),
-                       os.path.join(atl, 'journal_enemy_images.spriteatlas.bundle'))
+                       *[os.path.join(atl, f) for f in sorted(os.listdir(atl)) if f.startswith('journal_enemy_images')])
     done = set()
     for o in env.objects:
         if o.type.name != 'MonoBehaviour':

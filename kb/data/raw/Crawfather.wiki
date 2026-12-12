@@ -62,7 +62,7 @@ Crawfather starts his trial by summoning several waves of enemies:
 === Phase 2 (Crawfather) ===
 Once all waves have been defeated, Crawfather flies in himself to deliver punishment to [[Hornet (Silksong)|Hornet]]. Crawfather shuffles around the arena and performs the following attacks:
 
-* <b>Summon Juror<!--Witness To The Stand--></b>: Crawfather screams, summoning either 2 Craw Jurors, 1 Tallcraw Juror, or 1 Squatcraw Juror. Crawfather will attempt to use Summon Juror in between all other attacks as long as there are no enemies still alive.
+* <b>Summon Juror<!--Witness To The Stand--></b>: Crawfather screams, summoning either 2 Craw Jurors, 1 Tallcraw Juror, or 1 Squatcraw Juror. Crawfather will attempt to use Summon Juror when no Jurors are left alive or after being staggered.
 ** This attack can be interrupted by bouncing on top of his metal head-piece.
 * <b>Triple Peck<!--Order In The Court--></b>: Crawfather reels his head back before pecking the ground 3 times, moving forward with each attack.
 * <b>Dive Peck<!--Justice From On High--></b>: Crawfather leaps up, fluttering horizontally for a short while to line up with Hornet, and then lunges diagonally downwards towards Hornet with his beak. Upon striking the ground, he bounces forwards slightly.

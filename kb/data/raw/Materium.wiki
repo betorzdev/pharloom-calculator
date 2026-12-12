@@ -14,9 +14,9 @@ The Materium can be assembled in a home.
 The <b>Materium</b> is an [[Items (Silksong)|item]] in <i>[[Hollow Knight: Silksong]]</i>. It can be used to display various items and materials in Hornet's [[Bellhome]].
 
 == Use ==
-After [[Hornet (Silksong)|Hornet]] acquires the Materium, it can be brought to the [[Bellhome]] and assembled to be used to record various Materials and Mementos Hornet has found throughout her journey.
+After [[Hornet (Silksong)|Hornet]] acquires the Materium, it can be brought to the [[Bellhome]] and assembled to be used to record various materials Hornet has found throughout her journey. It features entries for most currencies and [[Wishes|Wish]]-related items, allowing their descriptions to still be viewed after using or delivering the items, as well as a handful of exclusive entries mainly unlocked by inspecting material deposits found throughout Pharloom.
 
-If both the Materium and the Desk are installed, then the two furnishings combine, allowing the Desk's [[Items (Silksong)#Tradables|Relics]] and [[Psalm Cylinder]]s to be viewable in the same window as the Materium's Materials and Mementos.
+The Materium will combine with the Bellhome's Memento shelf and the Desk if present, allowing Materials, [[Items (Silksong)#Tradables|Relics]], [[Psalm Cylinder]]s and Mementos to be viewed from the same interface.
 
 {{Gallery
 |Image1 = Mapshot SS Bellhome.png!Location in Bellhart
@@ -334,6 +334,10 @@ The Materium can be found in the upper part of the [[Memorium]], in the room bef
 | <center>[[File:Craw Memento.png|link=Craw Memento|90px]]<br>[[Craw Memento]]</center>
 | align="center" | <i>Iron emblem of the Court of Craws, absolving the bearer of all crimes past and future.</i>
 | align="center" | Dropped by [[Crawfather]] after defeating him in the [[Court of Craws]].
+|-
+|<center>[[File:Reeler's Memento.png|link=Reeler's Memento|90px]]<br>[[Reeler's Memento]]</center>
+| align="center" |{{MissingInfo}}
+| align="center" |{{MissingInfo}}
 |-
 | <center><center>[[File:Encrusted Heart.png|link=Encrusted Heart|90px]]<br>[[Encrusted Heart]]</center>
 | align="center" | <i>Enlivened heart of Crust King Khann. It beats deep and slow.</i>

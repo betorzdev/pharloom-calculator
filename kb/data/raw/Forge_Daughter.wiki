@@ -18,7 +18,7 @@ Forge Daughter Laughing.png|Laughing
 <b>Forge Daughter</b> is a [[NPCs (Silksong)#Merchants|merchant]] in <i>[[Hollow Knight: Silksong]]</i>. She is one of the [[Dock Workers]] and sells wares at her shop in the [[Deep Docks]] in exchange for [[Rosaries]] and [[Craftmetal]].
 
 == Background ==
-Forge Daughter is a member of the [[Dock Workers]] and resides in the [[Deep Docks]], where she was sent on order from [[the Citadel]] to provide her services to the area.<ref name=forgehome>Forge Daughter: <i>"Sent from our Forgehome we were, at request of those holy bugs above."</i></ref> She and [[Ballow]] are the only inhabitants of the Deep Docks to be unaffected by the [[Haunting]].<ref>Forge Daughter: <i>"You've met the workers? They're all wound up! They still work at their tasks, in a simple way, but they're useless for conversation. It's only ourselves and young Ballow with any sense left."</i></ref>
+Forge Daughter is a member of the [[Dock Workers]], descending from a revered and ancient lineage.<ref>{{cite|manualss|: <i>"Craftsbug of Deep Docks, descended from a revered and ancient lineage. If the right materials are offered, she can construct new tools for Hornet."</i>}}</ref> She resides in the [[Deep Docks]], where she was sent on order from [[the Citadel]] to provide her services to the area.<ref name=forgehome>Forge Daughter: <i>"Sent from our Forgehome we were, at request of those holy bugs above."</i></ref> She and [[Ballow]] are the only inhabitants of the Deep Docks to be unaffected by the [[Haunting]].<ref>Forge Daughter: <i>"You've met the workers? They're all wound up! They still work at their tasks, in a simple way, but they're useless for conversation. It's only ourselves and young Ballow with any sense left."</i></ref>
 
 == In-game Events ==
 Forge Daughter can be found within the central Deep Docks, and aids [[Hornet (Silksong)|Hornet]] in her journey by providing a smithing service to craft Hornet new [[Tools]] in exchange for [[Rosaries]] and [[Craftmetal]].<ref>Hornet and Forge Daughter dialogue:<br><i>Hornet: "If you are as talented as you suggest, would you lend me your aid? I've lacked for my usual tools, and I suspect you could craft fine replacements."<br>Forge Daughter: "Blades and traps, no doubt? We know your type!"</i></ref>
@@ -127,7 +127,7 @@ Nevertheless, we must remain, fixed to this forge and its service. Ours is a dut
 | Title2_Dialogue2 = <b>If not previously met before Act 3:</b><br>
 Oh! Small pointy bug, why do you bother this Forge Daughter at their work?<br>
 {{HTalk|These black quakes that wrack your lands, I am seeking to see them quelled at their source, below the lakes of flame.}}<br>
-You would wish to descend so deep?... It is true these docks possess the means. Alas, we ourselves cannot help. Whether Pharoom's{{sic}} health or fall, our charge ties us to this forge, always.<br>
+You would wish to descend so deep?... It is true these docks possess the means. Alas, we ourselves cannot help. Whether Pharloom's health or fall, our charge ties us to this forge, always.<br>
 Ballow there's the bug to ask, and if our fate is as dire as your action suggests, we are sure he is only needing of some quick convincing.
 <hr/>
 <b>If previously met before Act 3:</b><br>

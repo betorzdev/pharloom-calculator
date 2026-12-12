@@ -1,0 +1,75 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+{{SS Infobox NPC 
+| title1 = Boatbug
+| area = [[Pharloom Bay]]
+| role = Merchant
+| singnum = 
+| gender = Female <ref>[[Brack]]: "<i>Where's our Boatbug? Saw her headin' out with ye, but look now!</i>"</ref>
+}}
+
+<b>Boatbug</b> is a [[NPCs (Silksong)#Merchants|merchant]] in <i>[[Hollow Knight: Silksong]]</i>, introduced in <i>[[Sea of Sorrow]]</i>. She serves as [[Hornet (Silksong)|Hornet]]'s first way of transport across the islands of the [[Undersea]].
+
+== Background ==
+{{MissingInfo}}
+
+== In-game Events ==
+Boatbug can be found in [[Pharloom Bay]] running a ferry service. She provides [[Hornet (Silksong)|Hornet]] with safe passage to and from the different islands of the [[Undersea]] at the cost of [[Rosary|Rosaries]]. 
+
+After the [[Lightning Bulb]] has been acquired, it can be given to Boatbug who will attach it to the lightpost on her boat, allowing for safe passage to [[Gamorga]]. Travelling to Gamorga and using the [[Seaswimmer]] to return to Pharloom Bay, [[Brack]] will inform Boatbug has not returned to her stall and is presumed to have died at sea.
+
+Boatbug is revealed to be alive in [[Scourer's Fort]] within a prison that can be opened with the [[Brig Key]], following her release, she returns to Pharloom Bay.
+
+Due to Hornet no longer needing her services, she instead offers Rosaries in exchange of Hornet catching [[Flinnskipper]]s for her.
+== Destinations ==
+{| class="article-table"
+! Item
+! Cost
+! Requires
+|-
+| align="center" | [[Twin Isles]] 
+| {{R|15}}
+|—
+|-
+| align="center" | [[Clambite Cove]]
+| {{R|30}}
+|—
+|-
+| align="center" | [[The Salty Shell]]
+| {{R|15}}
+|—
+|-
+| align="center" | [[Sharpshoal Reef]]
+| {{R|TBA}}
+|—
+|-
+| align="center" | [[Gamorga]]
+| {{R|70}}
+| [[Lightning Bulb]]
+|-
+| align="center" | [[Scourer's Fort]]
+| {{R|60}}
+| Completing the puzzle in Sharpshoal Reef.
+|-
+| align="center" | [[Salthbreak Manor]]
+| {{R|45}}
+| Reach the top of Scourer's Fort
+|}
+
+== Location ==
+Boatbug can be found at the furthest right stall in [[Pharloom Bay]]. Outside the bay, she can be found on the left side of the destinations she takes Hornet to.
+
+== Gallery ==
+{{MissingInfo}}
+
+
+{{Localisation
+|DEname = Die Fergin
+|DEmeaning = Dialogue suggests the gender is female hence "Die". Fergin is not a word that exists in German so the meaning is unspecified. In Icelandic "Fergin" might refer to the water horsetail plant (genus Equisetum).
+|CODEname = BAY_BOATBUG</code> or <code>BOATBUG
+}}
+
+
+{{Refs|hr=ss}}
+{{SS Nav NPCs}}
+[[Category:Sea of Sorrow]]

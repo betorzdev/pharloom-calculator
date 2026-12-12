@@ -25,7 +25,7 @@ Choral Chambers Map Ruin Clean.png|Unmarked
 |[[The Choir#Pilgrim Choirbugs|Pilgrim Choirbug]]
 | Hr = SS
 }}
-The <b>Choral Chambers</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. They are golden, [[Silk]]-lined halls that comprise the majority of [[the Citadel]]'s structure, inhabited by the [[Haunting|haunted]] members of [[the Choir]]. Entering the Choral Chambers marks the beginning of [[Act 2]].
+<b>Choral Chambers</b> is an [[Areas (Silksong)|area]] in [[the Citadel]] in <i>[[Hollow Knight: Silksong]]</i>. They are golden, [[Silk]]-lined halls that comprise the majority of [[the Citadel]]'s structure, inhabited by the [[Haunting|haunted]] members of [[the Choir]]. Entering the Choral Chambers marks the beginning of [[Act 2]].
 
 == Description ==
 [[File:Screenshot_SS_Choral_Chambers_11.png|thumb|200px|left|Eastern section of the Choral Chambers]]
@@ -305,7 +305,7 @@ Citadel_Spa_Map_Clean.png|Unmarked
 |tab2= Act 3
 | image2 = <gallery>
 Citadel_Spa_Map_Ruin_Marked.png|Marked
-Citadel_Spa_Map_Clean.png|Unmarked
+Citadel_Spa_Map_Ruin_Clean.png|Unmarked
 </gallery>
 | ambience = [https://www.youtube.com/watch?v=UdcTyq_aXXI Atmos Citadel Halls Pre Wakeup] (before awakening + Act 3)<br>
 [https://www.youtube.com/watch?v=62rByKODo9A Citadel Halls] (after awakening, Act 2)<br>
@@ -506,4 +506,5 @@ Citadel_Spa_Map_Clean.png|Unmarked
 {{SS Nav Areas}}
 [[Category:The Citadel]]
 
+[[fr:Alcôves de la Chorale]]
 [[zh:圣咏殿]]

@@ -1,5 +1,6 @@
-/* test/completion.test.js — the 100%: the wiki's ten categories, and the way the game counts
-   them (found on 92 real saves, which don't go in the repo: npm run check-pack runs on them). */
+/* test/completion.test.js, the completion: the wiki's ten categories, and the way the game counts
+   them (found on 92 real saves, which don't go in the repo: npm run check-pack runs on them), to
+   107 with Sea of Sorrow (the game's CountGameCompletion, 12-Dec-2026; its 1.1.33339 saves, 100% to 106%). */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -9,25 +10,32 @@ const CO = require('../js/collectibles.js');
 const CP = require('../js/completion.js');
 const F = require('../js/savefile.js');
 
-// The wiki's table ("Completion (Silksong)", design/00-study.md §3.4), in its order.
-const WIKI = { tools: 51, spools: 9, upgrades: 8, arts: 7, skills: 6, crests: 6, masks: 5, needle: 4, hearts: 3, items: 1 };
+// The wiki's table ("Completion (Silksong)", design/00-study.md §3.4), in its order; Sea of
+// Sorrow's seven in their categories: five Tools, the Seafarer Crest and its evolution.
+const WIKI = { tools: 51 + 5, spools: 9, upgrades: 8, arts: 7, skills: 6, crests: 6 + 2, masks: 5, needle: 4, hearts: 3, items: 1 };
 const cat = (r, id) => r.categories.find((c) => c.id === id);
 
-test("the categories are the wiki's, and they add up to 100", () => {
+test("the categories are the wiki's, and they add up to 107", () => {
   const r = CP.count({});
   assert.deepEqual(Object.fromEntries(r.categories.map((c) => [c.id, c.max])), WIKI);
-  assert.equal(r.categories.reduce((a, c) => a + c.max, 0), 100);
+  assert.equal(r.categories.reduce((a, c) => a + c.max, 0), 107);
+  assert.equal(r.max, 107);
   assert.equal(r.total, 0);
 });
 
-test('everything is 100%, and nothing counts twice or past its maximum', () => {
+test('everything is 107%, and nothing counts twice or past its maximum', () => {
   const all = {
     tools: Object.keys(CO.TOOLS), crests: ['hunter', ...CP.CRESTS], skills: CP.SKILLS.slice(),
-    arts: [...CP.ARTS, 'drifters-cloak', 'faydown-cloak'], masks: 5, spools: 9, hearts: 3, needle: 4, kit: 4, pouch: 4, everbloom: true,
+    arts: [...CP.ARTS, 'drifters-cloak', 'faydown-cloak'], masks: 5, spools: 9, hearts: 3, needle: 4, kit: 4, pouch: 4, everbloom: true, seafarerUp: true,
   };
-  assert.equal(CP.count(all).total, 100);
-  assert.equal(CP.count({ ...all, masks: 9, spools: 12, needle: 7 }).total, 100);
+  assert.equal(CP.count(all).total, 107);
+  assert.equal(CP.count({ ...all, masks: 9, spools: 12, needle: 7 }).total, 107);
+  // The base game whole, before Sea of Sorrow: 100.
+  const sea = new Set(['saltpillo', 'linecaster', 'salt-satchel', 'deep-pearl', 'trextant']);
+  assert.equal(CP.count({ ...all, tools: all.tools.filter((id) => !sea.has(id)), crests: all.crests.filter((id) => id !== 'seafarer'), seafarerUp: false }).total, 100);
 });
+
+
 
 test('a Tool and its upgrade are one point; the Hunter Crest and the cloaks are none', () => {
   assert.equal(cat(CP.count({ tools: ['curveclaw', 'curvesickle'] }), 'tools').got, 1);
@@ -50,6 +58,17 @@ const PD = {
   EnemyJournalKillData: { list: [{ Name: 'MossBone Crawler', Record: { Kills: 29 } }] },
 };
 const SD = { persistentBools: { serializedList: [{ SceneName: 'Crawl_02', ID: 'Heart Piece', Value: true }] } };
+
+test("Sea of Sorrow's points: one a Tool, one the Seafarer Crest, one its evolution (upgradedSeafarerCrest)", () => {
+  const sea = { Tools: saved([['Treasure Tracker', { IsUnlocked: true }], ['Dustpilo', { IsUnlocked: true }], ['Deep Pearl', { IsUnlocked: true, IsHidden: true }]]),
+    ToolEquips: saved([['Hunter', { IsUnlocked: true }], ['Seafarer', { IsUnlocked: true }], ['Seafarer_v2', { IsUnlocked: true }]]), upgradedSeafarerCrest: true };
+  const g = F.game({ ...PD, ...sea }, SD);
+  assert.deepEqual(g.tools.filter((id) => ['trextant', 'saltpillo', 'deep-pearl'].includes(id)).sort(), ['saltpillo', 'trextant']);
+  assert.ok(g.crests.includes('seafarer'));
+  assert.equal(g.seafarerUp, true);
+  assert.equal(cat(CP.count(g), 'crests').got, 2);
+  assert.equal(F.game({ ...PD, ...sea, upgradedSeafarerCrest: false }, SD).seafarerUp, false);
+});
 
 test("a save in the site's ids: Tools and Crests by their save names, whole masks and spools", () => {
   const g = F.game(PD, SD);
@@ -110,9 +129,11 @@ test("every thing of the 100% says the area it is in (the Everbloom is a wish's)
 test('every thing the 100% tab groups by Act has one of the three, split as the wiki splits it', () => {
   // The Progress tab heads each list by Act (js/app-progress.js things()): none may be missing or 0.
   const isAct = (a) => [1, 2, 3].includes(a);
-  for (const ids of CO.COUNTED) assert.ok(CO.WHERE.tools[ids[0]] && isAct(CO.WHERE.tools[ids[0]][0]), `tools ${ids[0]}`);
+  // Sea of Sorrow's Tools and Crest get their Act with the site's Bay (design/00-study.md §9).
+  const sea = (list, id) => !!((SS.data[list] || []).find((x) => x.id === id) || {}).expansion;
+  for (const ids of CO.COUNTED) if (!sea('TOOLS', ids[0])) assert.ok(CO.WHERE.tools[ids[0]] && isAct(CO.WHERE.tools[ids[0]][0]), `tools ${ids[0]}`);
   for (const [k, ids] of [['crests', CP.CRESTS], ['skills', CP.SKILLS], ['arts', CP.ARTS]]) {
-    for (const id of ids) assert.ok(CO.WHERE[k][id] && isAct(CO.WHERE[k][id][0]), `${k} ${id}`);
+    for (const id of ids) if (!(k === 'crests' && sea('CRESTS', id))) assert.ok(CO.WHERE[k][id] && isAct(CO.WHERE[k][id][0]), `${k} ${id}`);
   }
   assert.ok(CO.WHERE.everbloom && isAct(CO.WHERE.everbloom[0]), 'everbloom');
   // Every piece (the 100%'s and the ones beyond it: Memory Lockets, Craftmetal, fleas…) and every wish.

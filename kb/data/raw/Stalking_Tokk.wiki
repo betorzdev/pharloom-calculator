@@ -1,0 +1,67 @@
+{{WIP}}
+{{SS CP Header|Sea of Sorrow}}
+
+{{SS Infobox Enemy
+|drops = None
+|health = 80
+|damage_modifiers = {{SS Spaced Damage Modifiers|1.5|1|1|1|1}}
+|numbers_required = 6
+}}
+
+{{Quote
+|Hr = Journal
+|Pale climber swollen large by ingestion of a cursed substance. Uses its hardened beak to feed on liquid deposits buried deep within Gamorga's rocks.<hr/>
+No evidence of the bug's previous form remains upon their rock. All here has been long distorted by that liquid life.
+}}
+
+<b>Stalking Tokks</b> are [[Enemies (Silksong)|enemies]] in <i>[[Hollow Knight: Silksong]]</i>.
+
+== Behaviour and Tactics ==
+
+== Location ==
+Stalking Tokks can be found on [[Gamorga]].
+
+{{Gallery
+|Image1 = Mapshot SS Stalking Tokk 01.png!Locations on Gamorga
+}}
+
+== Gallery ==
+
+== Trivia ==
+* Stalking Tokks do not react to the [[Needolin]].
+
+{{Localisation
+|DEname = Fleuchetokk
+|DEmeaning = 
+|ESname = Acechatoc
+|ESmeaning = 
+|FRname = Toc Traqueur
+|FRmeaning = 
+|ITname = Picide Furtivo
+|ITmeaning = 
+|JAname = シノビトック
+|JAromanised = 
+|JAmeaning = 
+|KOname = 성큼성큼 똑구리
+|KOromanised = 
+|KOmeaning = 
+|PTname = Espreitokk
+|PTmeaning = 
+|RUname = Рыскающий токк
+|RUromanised = 
+|RUmeaning = 
+|TWname = 潛行啄蟲
+|TWromanised = 
+|TWmeaning = 
+|ZHname = 潜行啄虫
+|ZHromanised = 
+|ZHmeaning = 
+|CODEname = WOODTOCK_LARGE
+|CODEmeaning = 
+}}
+
+{{Refs|hr=ss}}
+
+{{SS Nav Enemies}}
+
+[[Category:Sea of Sorrow]]

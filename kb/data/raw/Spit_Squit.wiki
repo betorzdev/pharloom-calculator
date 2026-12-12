@@ -68,7 +68,7 @@ Spit Squits can be found in the [[Putrified Ducts]].
 |ITname = Sputafiele
 |ITmeaning = Bile Spitter<br><small>Inconsistent with the Squit in <i>Hollow Knight</i>, which was translated as <i>Tafide</i> (Horsefly-idae).</small>
 |JAname = ハキダシスクイット
-|JAromanised = Gakidashi sukuitto
+|JAromanised = Hakidashi sukuitto
 |JAmeaning = Squit spitter<br><small>Combination of {{lang|ja|吐き出し <i>hakidashi</i>}} (spitter) and {{lang|ja|スクイット}} <i>sukuitto</i> (squit).</small>
 |JAkatakana = foreignenemy
 |KOname = 타액 모기

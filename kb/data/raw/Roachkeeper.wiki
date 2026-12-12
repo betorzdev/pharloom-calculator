@@ -46,7 +46,7 @@ Staying on the ground makes it easier to evade a Roachkeeper's jump attacks. The
 }}
 
 == Location ==
-Roachcatchers can be found in the northern sections of [[Sinner's Road]]. The Roachkeeper at the east end of the top hallway can be permanently killed by [[Garmond and Zaza]].
+Roachkeepers can be found in the northern sections of [[Sinner's Road]]. The Roachkeeper at the east end of the top hallway can be permanently killed by [[Garmond and Zaza]].
 
 The Roachkeeper in the northeast drops a [[Simple Key (Silksong)|Simple Key]] when killed.
 

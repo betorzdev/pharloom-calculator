@@ -63,11 +63,11 @@ The Materium entry for Magnetite can be acquired in [[Brightvein]] in [[Act 3]],
 
 {{Localisation
 |DEname = Magnetit
-|DEmeaning = Magnetite
+|DEmeaning = —
 |ESname = Magnetita
-|ESmeaning = Magnetite
+|ESmeaning = —
 |FRname = Magnétite
-|FRmeaning = Magnetite
+|FRmeaning = —
 |ITname = Magnetite
 |ITmeaning = —
 |JAname=マグネタイト
@@ -76,17 +76,18 @@ The Materium entry for Magnetite can be acquired in [[Brightvein]] in [[Act 3]],
 |JAmeaning = Magnetite
 |KOname = 자철석
 |KOromanised = Jacheolseok
-|KOmeaning = 
+|KOmeaning = Magnet stone
 |PTname =  Magnetita
-|PTmeaning = Magnetite
+|PTmeaning = —
 |RUname = Магнетит
 |RUromanised = Magnetit
 |RUmeaning = Magnetite
 |ZHname = 磁悬岩
 |ZHromanised = Cí xuán yán
 |ZHmeaning = Magnetic Suspension Rock
+|TWname = 磁懸岩
+|TWromanised = Cí xuán yán
 |CODEname = MAGNETITE
-|CODEmeaning = 
 }}
 
 {{Refs|hr=SS}}

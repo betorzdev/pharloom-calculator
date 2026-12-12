@@ -29,3 +29,5 @@
 [[File:HJ_Pilgrim Pouncer.png|35x35px|link=Pilgrim Pouncer]] [[Pilgrim Pouncer]], centre left<br />
 | Pilgrim Pouncer drops out of a sack shortly after previous enemy.
 |}
+
+[[Category:Enemy Gauntlets (Silksong)]]

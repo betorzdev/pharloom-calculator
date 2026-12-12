@@ -119,9 +119,9 @@ text, never translated by hand.
 
 ## Why trust the numbers
 
-- **The 100% is the game's**: the site counts as the game does, and `npm run check-pack` checks
-  it against folders of real saves (92 so far, 0% to 100%, four patches, Steel Soul): every one
-  matches.
+- **The completion is the game's**: the site counts as the game does, up to Sea of Sorrow's 107%,
+  and `npm run check-pack` checks it against folders of real saves (93 so far, 0% to 106%, five
+  patches, Steel Soul): every one matches.
 - **Every value comes from [hollowknight.wiki](https://hollowknight.wiki/)**, with the game's
   own rounding (half to the even integer), and is checked by the tests.
 - **The game's own files**: the map, the benches, each Crest's slots and slash timings, the shops

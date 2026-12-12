@@ -138,6 +138,6 @@ This effect does not happen while plasmified.
 == Code References ==
 <references group="Source"/>
 
-{{Refs|hr=SS}}
+{{Hr|SS}}
 {{SS Nav Tools}}
 [[Category:Tools]]
