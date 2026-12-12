@@ -1634,13 +1634,20 @@
     const k = r.height / r.width, w = Math.max(x1 - x0, (y1 - y0) / k) * 1.06, h = w * k;
     return { x: (x0 + x1 - w) / 2, y: (y0 + y1 - h) / 2, w, h };
   }
+  /* The fitted view, slid sideways until Hornet is in it: a tall box (a phone) cuts the map's sides,
+     and with the open sea on it she may rest on an island past its edge. */
+  function withHornet(fit, v) {
+    const h = v.querySelector('.mp-hornet'), x = h ? +h.dataset.x : NaN, edge = fit.w * 0.08;
+    if (!Number.isFinite(x) || fit.w >= M.W || (x >= fit.x + edge && x <= fit.x + fit.w - edge)) return { ...fit };
+    return { ...fit, x: Math.min(M.W - fit.w, Math.max(0, x - fit.w / 2)) };
+  }
   function applyView() {
     const { v, m } = nodes();
     if (!v || !m) return;
     const r = m.getBoundingClientRect();
     if (!r.width) return;
     const fit = fitView(r.width, r.height);
-    if (!vb) vb = firstView(r) || { ...fit };
+    if (!vb) vb = firstView(r) || withHornet(fit, v);
     // The view keeps the box's shape, and between the whole map and eight times closer.
     const w = Math.min(fit.w * 1.1, Math.max(fit.w / 8, vb.w)), h = w * (r.height / r.width);
     vb = { x: vb.x + (vb.w - w) / 2, y: vb.y + (vb.h - h) / 2, w, h };

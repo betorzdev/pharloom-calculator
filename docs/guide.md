@@ -902,7 +902,8 @@ stands on the ground under that point: «Your respawn point». A bench in a room
 draw (an interior, the Pilgrim's Rest, the Sprintmaster's cave) has her on its pin. Resting inside
 the Seaswimmer, she's at the island it's moored at, where the game's own map puts her. Hatchery Rock
 isn't on the Map, nor on the game's: moored there, she's on the Dauntilus, where the way on leads;
-on its last shore, on the raft or out on the open water there's no Hornet, as in the game. The benches'
+on its last shore, on the raft or out on the open water there's no Hornet, as in the game. On a phone, whose
+screen cuts the map's sides, the Map opens slid to where she is. The benches'
 marks are on that same ground: each rests on its bench's feet, its bottom on the floor, so she sits
 over her bench's mark; a bench the map draws no room for keeps the game's pin. Each room is drawn by its parts, as the game maps them (most rooms have two or three:
 Greymoor_02, its top, its middle), and what your game's map draws is in colour: the parts the
