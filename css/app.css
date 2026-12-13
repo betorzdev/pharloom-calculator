@@ -3263,7 +3263,8 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-tile.is-given .rb-pic > img:first-child { opacity: var(--mp-had-dim); }
 .rb-lure { position: absolute; right: 8%; bottom: 0; width: 30px; height: 30px; object-fit: contain; }
 .rb-tick { position: absolute; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); border: 1px solid var(--good); border-radius: 50%; background: var(--scene-bg); color: var(--good); }
-.rb-name { font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
+/* At the foot of its row: with a name of two lines beside it, a short one stays by its area. */
+.rb-name { align-self: end; font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
 .rb-tile.is-given .rb-name { color: var(--muted); }
 .rb-where { display: grid; justify-items: center; align-content: start; gap: var(--sp-half); font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
 .rb-key { margin: 0 0 var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); text-align: center; }
