@@ -315,6 +315,8 @@
     map: svg('<path d="M2 3.5l3.3-1 3.4 1.5 3.3-1v8l-3.3 1-3.4-1.5-3.3 1z"/><path d="M5.3 2.5v8M8.7 4v8"/>'),
     spawn: svg('<path d="M7 2l1.5 3.2 3.5.4-2.6 2.4.7 3.5L7 9.8 3.9 11.5l.7-3.5L2 5.6l3.5-.4z"/>'),
     // A padlock (a locked door: the Slab's key is the Key of Indolent's); a lift's cage on its cable; a room's hidden corner, dashed.
+    // A fish hook: a water of the reelbugs'.
+    hook: svg('<circle cx="9.2" cy="2.2" r="1.3"/><path d="M9.2 3.6V9.2A3.1 3.1 0 0 1 3 9.2V6.6L5 8.6"/>'),
     lock: svg('<path d="M3.5 6.5h7v6h-7zM5 6.5V4.5a2 2 0 0 1 4 0v2M7 8.8v1.6"/>'),
     lift: svg('<path d="M7 1.5v3M3.5 4.5h7v8h-7zM7 7v3.5M5.5 8.5L7 7l1.5 1.5"/>'),
     masked: svg('<path d="M2 4.5V2h2.5M9.5 2H12v2.5M12 9.5V12H9.5M4.5 12H2V9.5M6 7h2"/>'),
@@ -845,8 +847,8 @@
           draw: (s, ti, k, c) => badge('journal', portrait(e.id), s, ti, k, c) });
       }
     }
-    // The reelbugs, and each one's other waters, which show only in a focus.
-    if (App.reelMarks) App.reelMarks(add, own, dot);
+    // The reelbugs; the other waters they bite in, close up; and each one's own waters, which show only in a focus.
+    if (App.reelMarks) App.reelMarks(add, own, dot, () => badge('reelspot', GLYPH.hook));
     return fixed(out);
   }
   /* js/map-fixes.js, last of all (and in the admin mode, js/app-map-admin.js, its unsaved
@@ -1014,8 +1016,10 @@
     return g ? `<svg class="mp-glyph" x="-0.3" y="-0.3" width="0.6" height="0.6" viewBox="0 0 14 14" fill="none" stroke="currentColor"
         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${g[1]}</svg>` : '';
   }
-  const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
-        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title><circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.giver ? GIVER_DISC : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
+  /* `m.size`: a mark drawn bigger or smaller than the rest, `m.tag` a figure under it, `m.lit` its rim lit
+     (a reelbug's waters, js/app-reelbugs.js). */
+  const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
+        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
   // One shape in the mark's units, centred; the card's seal draws the same (design/120, 1 A).
   const TICK_SHAPE = '<circle r="0.22"/><path d="M-0.11 0 L-0.03 0.08 L0.12 -0.09"/>';
@@ -1051,7 +1055,7 @@
       const p = m.fix || pointOf(m);
       if (!p) continue;
       placed.set(m.key, { x: p.x, y: p.y, lift: m.rests ? REST : 0 });
-      if (focusSet ? !inFocus : !on.has(m.layer)) continue;
+      if (focusSet ? !inFocus : !on.has(m.under || m.layer)) continue;   // under: the layer whose switch shows it
       if (FINE.has(m.layer) && !had && !lost) { const k = ((R.roomOf(m.scene) || {}).scene || m.key) + '|' + m.layer; const f = fine.get(k) || { ...p, m, n: 0 }; f.n++; fine.set(k, f); }
       items.push({ m, p: { x: p.x, y: p.y }, had, lost });
     }
@@ -1374,7 +1378,7 @@
     // The view as it was, once the screen shows; or the thing another screen asked for.
     requestAnimationFrame(() => {
       applyView();
-      if (focusSet && focusSet.fit) { focusSet.fit = false; fitTo(focusSet.keys); ringOn(focusSet.keys); }
+      if (focusSet && focusSet.fit) { focusSet.fit = false; fitTo(focusSet.keys); ringOn(focusSet.i < 0 ? focusSet.keys : [focusSet.keys[0]]); tidyTags(); }
       if (pending) { const k = pending; pending = ''; focusOn(k); }
     });
   };
@@ -1434,8 +1438,8 @@
     focusMarks([key], m.name, areaName(R.areaOf(m.scene) || m.area));
   };
   // The Map on these marks alone, whatever its layers and filters: one centred with its card, several fitted.
-  function focusMarks(keys, name, area = '') {
-    focusSet = { keys, name, area, i: keys.length > 1 ? -1 : 0, fit: keys.length > 1 };
+  function focusMarks(keys, name, area = '', first = false) {
+    focusSet = { keys, name, area, i: keys.length > 1 && !first ? -1 : 0, fit: keys.length > 1 };
     pick1('');
     pending = keys.length > 1 ? '' : keys[0];
     if (prefs.view === 'map') render(); else App.go('map');
@@ -1444,12 +1448,13 @@
      hallownest-calculator js/app-map.js showOnMap): the Map shows only them, whatever its layers
      and filters, fitted to them, and a line in the search's place says what they are, with ‹ i of
      n › to go through them in the order given (the nearest to the bench first: the caller's) and
-     its × back to the whole map; each of them rings. One mark is App.mapShow's. */
+     its × back to the whole map; each of them rings (`first`: only the first, the one to go to).
+     One mark is App.mapShow's. */
   let focusSet = null;   // { keys, name, area (one thing's), i (-1: none picked yet), fit } while it lasts
-  App.mapFocus = (keys, name) => {
+  App.mapFocus = (keys, name, first = false) => {
     const list = all().list, ok = [...new Set(keys)].filter((k) => list.some((m) => m.key === k));
     if (ok.length < 2) { if (ok.length) App.mapShow(ok[0]); return; }
-    focusMarks(ok, name);
+    focusMarks(ok, name, '', first);
   };
   /* A Journal entry's rooms (the 'beast' marks), the most first, from its pin in the Journal
      (design/84, A); one room is a focus of one. */
@@ -1564,7 +1569,8 @@
   function marksOf(m) {
     if (!m._marks) {
       const all = [...m.querySelectorAll('.mp-mk[data-mk], .mp-cluster')];
-      m._marks = { all, far: all.filter((el) => !el.classList.contains('is-fine')), close: all.filter((el) => !el.classList.contains('mp-cluster')) };
+      const far = all.filter((el) => !el.classList.contains('is-fine'));
+      m._marks = { all, whole: far.filter((el) => !el.classList.contains('is-reelspot')), far, close: all.filter((el) => !el.classList.contains('mp-cluster')) };
     }
     return m._marks;
   }
@@ -1577,9 +1583,9 @@
     el._at = { k, ox, oy };
     if (el._t !== t) { el._t = t; el.style.transform = t; }
   }
-  function spread(m, k, close, max) {
-    const els = close ? marksOf(m).close : marksOf(m).far;
-    const stamp = `${k.toFixed(4)}|${close}|${max.toFixed(3)}`;
+  function spread(m, k, near, close, max) {
+    const els = close ? marksOf(m).close : near ? marksOf(m).far : marksOf(m).whole;
+    const stamp = `${k.toFixed(4)}|${close}|${near}|${max.toFixed(3)}`;
     if (stamp === m._spread) return;
     m._spread = stamp;
     // In pins: where each starts (x0, y0) and where it's pushed to (x, y).
@@ -1644,6 +1650,7 @@
     if (!Number.isFinite(x) || fit.w >= M.W || (x >= fit.x + edge && x <= fit.x + fit.w - edge)) return { ...fit };
     return { ...fit, x: Math.min(M.W - fit.w, Math.max(0, x - fit.w / 2)) };
   }
+  const NEAR = 1.8;   // how close the waters with no reelbug's mark show: over a hundred, from afar they'd cover the map
   function applyView() {
     const { v, m } = nodes();
     if (!v || !m) return;
@@ -1667,18 +1674,39 @@
     // The names (and whatever else on the map isn't a mark) still take the pins' size from --k.
     for (const g of m.querySelectorAll(':scope > g:not(.mp-marks)')) g.style.setProperty('--k', String(k));
     v.classList.toggle('is-zoomed', zoom > 1.5);
-    spread(m, k, zoom > 3, SPREAD_MAX * Math.min(1, Math.max(0, (zoom - 1.5) / 2.5)));
+    v.classList.toggle('is-near', zoom > NEAR);   // the reelbugs' other waters
+    spread(m, k, zoom > NEAR, zoom > 3, SPREAD_MAX * Math.min(1, Math.max(0, (zoom - 1.5) / 2.5)));
     v.classList.toggle('is-close', zoom > 3);   // the caches and walls, one by one
     cull(m, zoom > 1.5);
     // The box measured above serves the rest: measured again, the marks just moved would be laid
     // out there and then, in the middle of the frame.
     unclutter(m, zoom > 1.5, r);
+    tidyTags();
     // Close up, the map at twice the resolution (assets/map/pieces-hd.webp, tools/extract-map.py):
     // loaded the first time the screen has more pixels than the map, and kept.
     if (r.width * (window.devicePixelRatio || 1) / vb.w > 1) wantFine = true;
     composeMap(r);
     for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
     paintCard();
+  }
+  /* The marks' figures (m.tag): of those that meet, or would cover another mark, the first in the
+     focus's order stays; closer up there's room for the rest. Once a frame, once the view has settled. */
+  let tidying = 0;
+  function tidyTags() {
+    cancelAnimationFrame(tidying);
+    const { m } = nodes();
+    if (!focusSet || !m || !m.querySelector('.mp-tag')) return;
+    tidying = requestAnimationFrame(() => {
+      const meet = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      const order = new Map(focusSet ? focusSet.keys.map((k, i) => [k, i]) : []);
+      const tags = [...m.querySelectorAll('.mp-tag')].map((el) => ({ el, i: order.get(el.parentNode.dataset.mk) ?? Infinity })).sort((a, b) => a.i - b.i);
+      for (const x of tags) x.el.classList.remove('is-hid');
+      for (const x of tags) { x.box = x.el.getBoundingClientRect(); x.disc = x.el.parentNode.querySelector('circle').getBoundingClientRect(); }
+      const kept = [];
+      for (const x of tags) {
+        if (kept.some((b) => meet(b, x.box)) || tags.some((y) => y !== x && meet(y.disc, x.box))) x.el.classList.add('is-hid'); else kept.push(x.box);
+      }
+    });
   }
   /* The area names, from afar (design/64, 2 A): one that would overlap another waits for the zoom,
      the larger area's (by its rooms) staying; zoomed in, all of them. Their size on screen is the
@@ -1981,7 +2009,7 @@
       else if (o.freed) { const e = BOOK_KEY.get(o.freed); add({ kind: 'event', name: pick(e.name), tpl: 'mapNeedFree', icon: FACE(e.id), to: null }); }
       if (read) for (const n of out.slice(n0)) n.met = !!yes;
     }
-    if (m.bug) App.reelNeeds(m, own).forEach((n) => add({ ...n, to: has(n.to) ? n.to : null }));
+    if (m.water) App.reelNeeds(m, own).forEach((n) => add({ ...n, to: has(n.to) ? n.to : null }));
     // The wishes still open on the card: the ones each waits for (App.wishWaits; a Wishwall's own steps say them).
     const quests = [...new Set([...(m.quests || []), ...(m.quest ? [m.quest] : [])])].filter((q) => !wishDone(g, q));
     if (App.wishWaits && m.layer !== 'wishwall') {
@@ -2329,7 +2357,7 @@
       card.note = wavesNote(m.waves);
       card.states = killsState(e, k);
       card.acts = journalAb(e.id);
-    } else if (m.bug) {
+    } else if (m.water) {
       App.reelCard(m, card, own, state);
     } else if (kind === 'cocoon') {
       card.note = m.note || '';
@@ -2346,7 +2374,7 @@
     card.subs = card.subs.filter((x) => !said.has(x));
     card.needs = needsHtml(needsOf(key, own).filter((n) => !(n.kind === 'wish' && said.has(n.name)) && notBoat(card)(n)), own);
     // A water's, before what else bites in it: the lure is what you need there first.
-    if (m.bug) { card.steps = card.needs + card.steps; card.needs = ''; }
+    if (m.water) { card.steps = card.needs + card.steps; card.needs = ''; }
     // Scratch's rewards: how many he has of how many, a way to the list; on his own card, what's in the net for him.
     if (App.reelPrize) card.acts += App.reelPrize(key, own);
     const sc = App.reelScratch && App.reelScratch(key, own, state);
@@ -2539,7 +2567,7 @@
     const seen = new Set();
     for (const m of list) {
       // What the map can show: in a save, only what's missing (whatever its layer or the filters), and what's had with "Show Completed".
-      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
+      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || m.layer === 'reelspot' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
       // One result per name, layer and area (Shakra's many spots in one area are one).
       const area = areaName(R.areaOf(m.scene) || m.area);
       const id = m.name + '|' + m.layer + '|' + area;

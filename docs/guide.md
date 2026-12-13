@@ -387,8 +387,9 @@ to give and leads to Scratch. None of it counts for the 107%, and Progress doesn
 
 Under it the species **by region**, in the game's order, each region with its count and a round pin
 that takes every one you still lack to the Map (one species alone has its own pin under it). A species
-is its picture, its name, the area of its best water with its share of the bites there, and a round
-pin to that water; the small lure by the picture says it needs the Lava Lure or the Lifeblood Lure.
+is its picture, its name, the area of its best water, of how many («best of 10 waters»), its share of the
+bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
+waters**, the share under each: the likeliest bigger and lit, the rest the smaller the less it bites there; the small lure by the picture says it needs the Lava Lure or the Lifeblood Lure.
 One in the net says «Take it to Scratch», with the pin to him; one given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
 Journal. In Free mode, the sixty as a guide.
@@ -400,8 +401,8 @@ named, with the way to the Boatbug, who takes you. Two more waters aren't listed
 go back to them and the game gives them no name: the open sea where she sends you to catch Flinn
 (Flinnlin too) and the island of the expansion's end (Red Grendis); every species bites somewhere on the Map.
 
-The share is the game's own odds for that water with the lure the species takes, by its files: of
-two waters as likely the nearest to you goes first, and lava counts only once you have the Lava
+The share is the game's own odds for that water with the lure the species takes, by its files: the
+best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
 Lure, but for the eight that live in nothing else.
 
 ### Combat
@@ -964,9 +965,10 @@ own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal 
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
 map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
-water on the waves, ticked once you've caught it; search finds them with the layer off. Its card says the share of the
+water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, a
+**hook** marks every other water where something you lack bites: a tap says what, and how often. Its card says the share of the
 bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in. Scratch's card has what there is to give him and the count, which opens the list,
+water it lives in, with its share under each. Scratch's card has what there is to give him and the count, which opens the list,
 and each of his rewards how far it is. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
 marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
 the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at

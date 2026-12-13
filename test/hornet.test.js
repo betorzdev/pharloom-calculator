@@ -170,6 +170,6 @@ test("a bench's mark rests on the floor where she sits at it, not on the pin the
   assert.match(src, /if \(m\.rests\) p\.oy = \(p\.oy \|\| 0\) - REST;/);
   const lift = Number(/const REST = ([\d.]+);/.exec(src)[1]);
   const r0 = Number(/<circle r="([\d.]+)"\/><circle class="mp-plate"/.exec(src)[1]);
-  const rim = Number(/\.mp-mk > circle:first-of-type \{[^}]*stroke-width: ([\d.]+)/.exec(read('css/app.css'))[1]);
+  const rim = Number(/:is\(\.mp-mk, \.mp-sized\) > circle:first-of-type:not\(\.mp-arrive\) \{[^}]*stroke-width: ([\d.]+)/.exec(read('css/app.css'))[1]);
   assert.ok(Math.abs(lift - (r0 + rim / 2)) < 1e-9, `lifted ${lift}, its bottom at ${r0 + rim / 2}`);
 });
