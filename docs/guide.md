@@ -395,7 +395,7 @@ the Map count them; the ring alone counts what's given) and a round pin
 that takes every one you still lack to the Map (one species alone has its own pin under it). A species
 is its picture, its name, the area of its best water, of how many («best of 10 waters»), its share of the
 bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
-waters**, the share under each: the likeliest bigger and lit, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
+waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
 Journal. In Free mode, the sixty as a guide.
 
@@ -996,7 +996,7 @@ each one goes is the site's, the game has no place for them together. Search, th
 map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
 water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, every
 other water where something you lack bites has its mark too: the one you lack that bites most there, with how many
-more you lack on its corner («+2»), and the best waters go bigger, with a lit ring. Its card says the share of the
+more you lack on its corner («+2»), and the best waters get a light rim. Its card says the share of the
 bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
 water it lives in, with its share under each. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
 picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's

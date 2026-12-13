@@ -3123,13 +3123,12 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 .mp-mk { transform: translate(var(--px), var(--py)) scale(var(--k, 1)) translate(var(--ox, 0px), var(--oy, 0px)); cursor: pointer; }
 :is(.mp-mk, .mp-sized) > circle:first-of-type:not(.mp-arrive) { fill: var(--scene-bg); stroke: var(--line-ctl); stroke-width: 0.06; }
 /* The reelbugs' waters (js/app-reelbugs.js reelMarks): those that are no species' best only from a
-   little closer (js/app-map.js NEAR), and the best lit then, to tell them apart; on one species'
-   own, the likeliest lit and its share under each. */
-:is(.mp-mk.is-reelspot > .mp-sized, .mp-mk.is-reelonce) > circle:first-of-type:not(.mp-arrive) { stroke: var(--tab-reelbugs); }
+   little closer (js/app-map.js NEAR), and the best with a light rim then, as thin as the rest, to
+   tell them apart; on one species' own, the likeliest, and its share under each. */
+.mp-mk:is(.is-reelspot, .is-reelonce) > circle:first-of-type:not(.mp-arrive) { stroke: var(--tab-reelbugs); }
 .mp-giver.is-hook circle { stroke: var(--tab-reelbugs); }
 .mp-view:not(.is-near) .is-reelspot { display: none; }
-.mp-mk.is-lit > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
-.mp-view:not(.is-near) .is-reelbug.is-lit > .mp-sized > circle:first-of-type { stroke: var(--line-ctl); stroke-width: 0.06; }
+:is(.mp-view.is-near .is-reelbug, .is-reelwater).is-lit > circle:first-of-type:not(.mp-arrive) { stroke: var(--accent); }
 .mp-tag { font-family: var(--font-num); font-size: 0.5px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--ink-strong); stroke: var(--scene-bg); stroke-width: 0.16px; paint-order: stroke; pointer-events: none; }
 .mp-tag.is-hid { visibility: hidden; }
 .mp-mk:is(:hover, :focus-visible, .is-sel) > circle:first-of-type:not(.mp-arrive), .mp-mk:is(:hover, :focus-visible, .is-sel) > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
