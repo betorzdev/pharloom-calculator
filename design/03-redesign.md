@@ -3122,4 +3122,9 @@ behind it fixed, not the mark:
 - **A wish outside the Bay has no places in the Bay**: Alchemist's Assistant and Advanced Alchemy
   pointed to Gamorga's plasmium. The second's reward, the Plasmium Gland, has its mark at Zylotol's.
 
-Left as they are, real or not settled: Belltown_06, Bone_East_08, Hang_06_bank.
+**The doubtful corners, settled** (same day, after the merge): Belltown_06's attic only has a door to
+Belltown_Room_Fisher, a room the game doesn't have, and Clover_10_web's cover is in the rock: both out,
+with the four that only stand in the flight off the Dauntilus. What wasn't had aboard her is lost
+(`person: 'DAUNTILUS'`) once `upgradedSeafarerCrest` takes her stop away. Two are real, with a way in
+and no save that took it: Bone_East_08's, up the shaft at its right end (the Treasure Tracker points to
+it), and Hang_06_bank's, under the hatch in the corridor's floor (struck open from above).

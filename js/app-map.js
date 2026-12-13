@@ -447,7 +447,7 @@
   const goneAct3 = (own) => (own && own.act === 3 ? { act3: true } : null);
   // Why it went with someone (js/spots.js EXTRAS more.person; tools/gen-spots.js PEOPLE_GONE): its words.
   const LOST_WITH = { GRINDLE: () => t('mapLostCell', { npc: pick(HW.NPCS.grindle), a: pick(CO.AREAS.SHELLWOOD), b: pick(CO.AREAS.WILDS),
-    boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }) };
+    boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }), DAUNTILUS: () => t('mapLostShip') };
   // What picks among the places one thing may be in (js/spots.js TASKS alt.by) → its card's words, [shut, open].
   const ALT_BY = { shortcut: ['mapAltShortcutShut', 'mapAltShortcutOpen'] };
   // A thing's ways (js/how.js HOW), by its mark's key ('piece:<i>', 'tools:<id>'…).

@@ -134,7 +134,7 @@ const EVENTS = {
   // The Green Prince's cell opened (js/spots.js EXTRAS lock of Dust_02, UnlockedDustCage; Green_Prince.wiki).
   'prince-freed': ['pe:green-prince', 'npc:green-prince:dust_02', ['flag', 'UnlockedDustCage']],
   // Eva's first gift: the Hunter Crest evolved (js/spots.js EXTRAS eva).
-  'hunter-v2': ['text:CREST_UPG_SHRINE_MAIN', 'extra:1430', ['crest', 'Hunter_v2']],
+  'hunter-v2': ['text:CREST_UPG_SHRINE_MAIN', 'extra:1428', ['crest', 'Hunter_v2']],
   // Vog met at her camp above the Putrified Ducts' Bellway, so she joins the caravan (MetTroupeHunterWild; Vog.wiki).
   'vog-met': ['pe:flea-tracker', 'npc:flea-tracker:bellway_aqueduct', ['flag', 'MetTroupeHunterWild']],
   'kratt-freed': ['pe:flea-lech', 'npc:flea-lech:greymoor_24', ['flag', 'CaravanLechReturnedToCaravan']],
@@ -176,8 +176,8 @@ const EVENTS = {
   // The Vaultborn freed, so the Whispering Vaults' second gauntlet is on (js/spots.js OPENS freed).
   'vaultborn-freed': ['text:NAME_SCHOLAR', null, ['flag', 'scholarAcolytesReleased']],
   // Eva's Vesticrest and its second slot (js/spots.js EXTRAS eva).
-  'vest-yellow': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1431', ['flag', 'UnlockedExtraYellowSlot']],
-  'vest-blue': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1432', ['flag', 'UnlockedExtraBlueSlot']],
+  'vest-yellow': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1429', ['flag', 'UnlockedExtraYellowSlot']],
+  'vest-blue': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1430', ['flag', 'UnlockedExtraBlueSlot']],
   // The Soul Snare built (soulSnareReady; Silk_and_Soul.wiki).
   'snare-ready': ['wish:Silk Defeat Snare', 'giver:song_enclave', ['flag', 'soulSnareReady']],
   'pavo-met': ['pe:bellhart-greeter', 'npc:bellhart-greeter:belltown', ['flag', 'BelltownGreeterMetTimePassed']],
@@ -1159,7 +1159,7 @@ const HAND = {
   // Materium: Materium.wiki (constructed in the Bellhome); js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS
   'extra:49': ['extra:1068', 'key:bellhome'],
   // Crawbell: Crawbell.wiki; completionist bellhome.ts; js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS
-  'extra:50': ['extra:1436', 'key:bellhome'],
+  'extra:50': ['extra:1434', 'key:bellhome'],
   // Farsight: Farsight.wiki (must be constructed in the Bellhome); js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS
   'extra:51': ['extra:1067', 'key:bellhome'],
   // Abyss Map: The_Abyss_(Silksong).wiki:42 (via the diving bell, Diving Bell Key)
@@ -1187,11 +1187,11 @@ const HAND = {
   // Silk cocoon: Sinner's_Road.wiki:41 (Sinner's Road only after Cling Grip)
   'extra:1186': ['art:cling-grip'],
   // Bellhome Key: js/quests.js GROUPS['Belltown House Key'] (with Bellhart's Glory); Bellhome_Key.wiki
-  'extra:1435': ['wish:Belltown House Mid'],
+  'extra:1433': ['wish:Belltown House Mid'],
   // Crawbell: Crawbell.wiki (after beating the Court of Craws)
-  'extra:1436': ['boss:crawfather'],
+  'extra:1434': ['boss:crawfather'],
   // Plasmium Gland: Plasmium_Gland.wiki (How to Acquire: Advanced Alchemy, Act 3); Wormways.wiki:48 (the Simple Key door cannot be bypassed)
-  'extra:1437': ['key:simple', 'wish:Extractor Blue Worms'],
+  'extra:1435': ['key:simple', 'wish:Extractor Blue Worms'],
   // Shakra: js/people.js HERE.shakra.belltown; Shakra.wiki In-game Events
   'shakra:2': ['boss:widow|a'],
   // Shakra: js/people.js HERE.shakra.bonetown; Shakra.wiki ("After the Bell Beast is defeated, she resides on a ledge on the eastern side of Bone Bottom")
@@ -1484,25 +1484,25 @@ const HAND = {
   // Second Sentinel: Second_Sentinel.wiki; js/people.js DORMANT (Cog Heart Pieces)
   'npc:song-knight:cog_10': ['ev:sentinel-woken'],
   // Hunter, evolution 2: Eva.wiki Location
-  'extra:1430': ['art:needolin'],
+  'extra:1428': ['art:needolin'],
   // Vesticrest: yellow slot: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
-  'extra:1431': ['art:needolin', 'ev:hunter-v2'],
+  'extra:1429': ['art:needolin', 'ev:hunter-v2'],
   // Vesticrest: blue slot: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
-  'extra:1432': ['art:needolin', 'ev:vest-yellow'],
+  'extra:1430': ['art:needolin', 'ev:vest-yellow'],
   // Hunter, evolution 3: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
-  'extra:1433': ['art:needolin', 'ev:vest-blue'],
+  'extra:1431': ['art:needolin', 'ev:vest-blue'],
   /* Sea of Sorrow's, read in the game's scenes (1.1.33339, 12-Dec-2026: kb/README.md); getting to
      each island is its area's, not here. */
   // Deep Pearl: Bay_Cave_10 «Surface Water Region Control»: Plasmidia only rises to the Linecaster cast with the Lifeblood Lure (LinecasterToolState 2)
-  'tools:deep-pearl': ['tool:linecaster', 'extra:1455'],
+  'tools:deep-pearl': ['tool:linecaster', 'extra:1453'],
   // Psalm Cylinder of the Drowned Depths: Bay_Cave_07, a snag only the Linecaster pulls out («Collectable Item Pickup Snag»)
-  'extra:1449': ['tool:linecaster'],
+  'extra:1447': ['tool:linecaster'],
   // Brig Key: Bay_Island_Test «airship states»: there once upgradedSeafarerCrest, which Sea of Sorrow's end gives (and Abersham chased from the Salty Shell, bayHugeGullChasedFromTavern); Brig_Key.wiki
-  'extra:1452': ['wish:Bay Final Treasure Final', 'ev:abersham-tavern'],
+  'extra:1450': ['wish:Bay Final Treasure Final', 'ev:abersham-tavern'],
   // Bedchamber Key and Lava Lure: Scratch's, for 36 and 22 kinds of reelbug brought to him (Bay_Mansion_Interior «Give Key?»); Reeler's Memento for every one
-  'extra:1453': ['tool:linecaster'],
+  'extra:1451': ['tool:linecaster'],
+  'extra:1452': ['tool:linecaster'],
   'extra:1454': ['tool:linecaster'],
-  'extra:1456': ['tool:linecaster'],
   // Lifeblood Lure: Bay_Mansion_Interior_top, past the lock the Bedchamber Key opens (bay_mansion_key_gate)
-  'extra:1455': ['key:bedchamber'],
+  'extra:1453': ['key:bedchamber'],
 };

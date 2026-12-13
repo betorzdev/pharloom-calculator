@@ -36,6 +36,13 @@ const NEVER = {
   'Dust_06|Remasker New': 'under the maggoted water Hornet only floats on',
   'Ward_03|Remasker New': 'its collider is off, with nothing that switches it on',
   'Dock_12|Remasker New Sharp Ultra': 'over a trapdoor that only opens with the cover gone (BallowMovedToDivingBell)',
+  'Belltown_06|Remasker New Sharp Ultra': 'an attic shut on all sides but its door, to Belltown_Room_Fisher, a room the game doesn\'t have',
+  'Clover_10_web|Remasker New Sharp Ultra': 'in the rock over the right wall',
+  // Only there in the flight off the Dauntilus, once (its planks and fossils are left out too), off the way out.
+  'Bay_Ship_01|Remasker New Sharp Ultra (3)': 'the flight off the Dauntilus',
+  'Bay_Ship_02|Remasker New Sharp Ultra': 'the flight off the Dauntilus',
+  'Bay_Ship_02|Remasker New Sharp Ultra (1)': 'the flight off the Dauntilus',
+  'Bay_Ship_02|Remasker New Sharp Ultra (2)': 'the flight off the Dauntilus',
 };
 const OPENED_BY = {
   'Bone_East_20|explode_wall_norck': ['DropBomb Rock'],   // its «Break Floor»
