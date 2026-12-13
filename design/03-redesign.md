@@ -3117,7 +3117,7 @@ behind it fixed, not the mark:
 - **People and boards go with their world** (`people` in gating.json): Bone Bottom's Wishwall, Crull
   and Benjin, and Mooshka's first camp are only in the world before Act 3 (`WISH_GONE`). Garmond &
   Zaza's duel is in the Vaults only until they settle in Songclave.
-- **The Court of Craws' second room** stands at the court's door, not in the Far Fields
+- **The Court of Craws' second room** stands at the court's door, not mid-air in the Craw Lake
   (`tools/map-point.js` `doorAt`: an interior behind an interior).
 - **A wish outside the Bay has no places in the Bay**: Alchemist's Assistant and Advanced Alchemy
   pointed to Gamorga's plasmium. The second's reward, the Plasmium Gland, has its mark at Zylotol's.
