@@ -40,13 +40,16 @@
   // A slot kept before the site read them says nothing of them: a guide, as in Free mode (its notice asks for the save again).
   const read = (g) => (g && g.reelRead ? g : null);
   const hasLure = (k, g) => !!g && g.extras.includes(LURES[k].i);
+  // What a water waits for (js/reelbugs.js WATERS waits): the wish's place among js/collectibles.js WISHES, and whether a game has it.
+  const wishAt = (x) => CO.WISHES.findIndex((w) => same(w[2], ['quest', x.wish]));
+  const open = (x, g) => !!g && (x.wish ? g.wishes.includes(wishAt(x)) : g.gauntlets.includes(x.gaunt));
   /* Each species' waters for this game, the best first (js/reelbugs.js watersOf): lava once it has
-     the Lava Lure, and of the equals the nearest to where she is (R.sceneIn). Worked out again when those change. */
+     the Lava Lure, one that waits once what it waits for is done, and of the equals the nearest to where she is (R.sceneIn). Worked out again when those change. */
   let memo = { k: '', m: new Map() };
   function watersOf(id) {
-    const g = App.game(), from = R.sceneIn(g), k = g ? [from, g.lit.length, hasLure('lava', g)].join('|') : '';
+    const g = App.game(), from = R.sceneIn(g), k = g ? [from, g.lit.length, hasLure('lava', g), RB.WATERS.map((w) => (w[6] && open(w[6], g) ? 1 : ''))].join('|') : '';
     if (memo.k !== k) memo = { k, m: new Map(), w: from ? R.walk(from, g.lit) : null };
-    if (!memo.m.has(id)) memo.m.set(id, RB.watersOf(id, { lava: hasLure('lava', g), ...(memo.w && { away: (s) => R.steps(from, s, g.lit, memo.w) }) }));
+    if (!memo.m.has(id)) memo.m.set(id, RB.watersOf(id, { lava: hasLure('lava', g), open: (x) => open(x, g), ...(memo.w && { away: (s) => R.steps(from, s, g.lit, memo.w) }) }));
     return memo.m.get(id);
   }
   const waterKey = (id, w) => `reelwater:${id}:${w.i}`;
@@ -200,7 +203,7 @@
      ('reelwater'), a species' own waters with its share under each: the likeliest bigger and lit,
      the rest the smaller the less it bites; the first last, drawn over the others. */
   App.reelMarks = (add, own, dot, hook) => {
-    const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: 2 }), taken = new Set();
+    const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: w.waits ? w.waits.act : 2 }), taken = new Set();
     for (const b of RB.BUGS) {
       const xs = watersOf(b.id), top = xs[0].chance, got = had(b.id, own), one = { name: pick(b.name), bug: b.id, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) };
       add({ key: 'reelbug:' + b.id, layer: 'reelbug', ...at(xs[0]), ...one, got, water: xs[0] });
@@ -219,18 +222,23 @@
       }
       for (const w of c.again.flat()) add({ key: waterKey(c.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, size: 1.1, tag: pct(w.chance) });
     }
-    RB.WATERS.forEach(([scene, x, y, kind, group], i) => {
+    RB.WATERS.forEach(([scene, x, y, kind, group, , waits], i) => {
       const ids = Object.keys(RB.GROUPS[group].bugs);
       if (taken.has(i) || !ids.length) return;
-      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y }), got: ids.every((id) => had(id, own)), size: 0.86, name: t(kind === 'lava' ? 'rbLava' : 'rbWater'),
-        sub: ids.map((id) => pick(RB.BY_ID.get(id).name)).join(', '), water: { i, scene, x, y, kind, group }, draw: hook });
+      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: ids.every((id) => had(id, own)), size: 0.86, name: t(kind === 'lava' ? 'rbLava' : 'rbWater'),
+        sub: ids.map((id) => pick(RB.BY_ID.get(id).name)).join(', '), water: { i, scene, x, y, kind, group, waits }, draw: hook });
     });
   };
-  // What a species' water waits for: the Linecaster, and the lure it bites (Needs chips).
+  // What a species' water waits for: the Linecaster, the lure it bites, and what comes before that water is there (Needs chips).
+  const waitChip = (x, own) => {
+    if (x.wish) { const i = wishAt(x); return { kind: 'wish', name: pick(CO.WISHES[i][4]), icon: App.wishIcon(i), to: null, met: open(x, own) }; }
+    const last = SS.gauntlets.GAUNTLETS.find((g) => g.id === x.gaunt).waves.at(-1)[0][0];
+    return { kind: 'boss', name: App.gauntletName(x.gaunt), icon: `assets/icons/journal/${last}.webp`, to: 'gaunt:' + x.gaunt, met: open(x, own) };
+  };
   App.reelNeeds = (m, own) => {
     const k = (m.bug && RB.BY_ID.get(m.bug).lure) || (m.water.kind === 'lava' ? 'lava' : null), tool = D.TOOLS.find((x) => x.id === 'linecaster');
     return [{ kind: 'item', name: pick(tool.name), icon: 'assets/icons/tools/linecaster.webp', to: 'tools:linecaster', met: !!own && own.tools.includes('linecaster') },
-      ...(k ? [{ kind: 'item', name: LURES[k].name(), icon: LURES[k].art, to: LURES[k].mark, met: hasLure(k, own) }] : [])];
+      ...(k ? [{ kind: 'item', name: LURES[k].name(), icon: LURES[k].art, to: LURES[k].mark, met: hasLure(k, own) }] : []), ...(m.water.waits ? [waitChip(m.water.waits, own)] : [])];
   };
   // The Map's button to the list, with how many Scratch has of n (a reward's, the sixty); in the net alone, how many to give.
   const listBtn = (own, n) => `<button type="button" class="mp-ab" data-act="rbList" aria-label="${esc(t('navReelbugs'))}" title="${esc(t('navReelbugs'))}"><img src="assets/icons/tools/linecaster.webp" alt=""><span aria-hidden="true">${esc(t('navReelbugs'))} ${own ? `<b class="rb-ab-n">${num(Math.min(own.reelGiven.length, n))}</b>/` : ''}${num(n)}</span></button>`;
