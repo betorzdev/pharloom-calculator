@@ -547,6 +547,8 @@
       // the game has on its way; comingRead as foundRead.
       coming: SP.BOSSES.filter((b) => b[4] && b[4].coming && has(b[4].coming)).map((b) => b[0]),
       comingRead: true,
+      // A boss the game has taken away, not beaten (BOSSES' more.lost: Garmond's duel, once he rests in Songclave).
+      lostBosses: SP.BOSSES.filter((b) => b[4] && b[4].lost && !has(b[2]) && has(b[4].lost)).map((b) => b[0]),
       tasks: SP.TASKS.map((x, i) => (has(x[2]) ? i : -1)).filter((i) => i >= 0),
       // Of the places one thing may be in (TASKS' alt: a Flintbeetle's two, the Bellbeast's stations
       // while its wish is on, FastTravelNPCLocation), those it isn't in this game.
@@ -689,7 +691,7 @@
     needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', moored: 0, area: '', build: {},
     quests: [], taken: [], carried: {}, bellshrines: [], bells: [], lastJudge: false, phantom: false, caravan: 0, caravanFlags: [], caravanRead: false, doubleJump: false, laceTower: false,
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
-    visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], comingRead: false,
+    visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], lostBosses: [], comingRead: false,
     tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false,
     reelGiven: [], reelNet: [], reelOnce: [], reelRead: false });
   const parse = (v) => { try { const x = JSON.parse(v); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
@@ -755,6 +757,7 @@
     out.needs = [...new Set(out.needs.map((k) => NEED_AT.get(k)).filter((i) => i !== undefined))].sort((a, b) => a - b);
     out.bosses = out.bosses.filter((id) => SP.BOSSES.some((b) => b[0] === id));
     out.coming = out.coming.filter((id) => SP.BOSSES.some((b) => b[0] === id && b[4] && b[4].coming));
+    out.lostBosses = out.lostBosses.filter((id) => !out.bosses.includes(id) && SP.BOSSES.some((b) => b[0] === id && b[4] && b[4].lost));
     // The gauntlets go by their ids, the wiki's subpages: one the list no longer has is dropped.
     out.gauntlets = out.gauntlets.filter((id) => GA.GAUNTLETS.some((x) => x.id === id));
     /* A slot kept before the save checks (design/03-redesign.md, step 6) has no word of the flags and

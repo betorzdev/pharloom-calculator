@@ -177,14 +177,24 @@ test('leftovers 1 A: Slab_16\'s jail gate is a gate, open by its bool, its own f
   assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(i));
 });
 
-test('leftovers 2 A: the Acolytes\' arena drops the Heavy Rosary Necklace, and the necklace\'s card says so', () => {
-  const vaults = GA.GAUNTLETS.find((g) => g.id === 'whispering-vaults-2');
-  assert.equal(vaults.reward && vaults.reward.key, 'INV_NAME_COIN_SET_M2', 'the game\'s reward, where the wiki says none');
-  const neck = SP.EXTRAS.find((x) => x[0] === 'rosaries' && x[3] === 'Library_02');
-  assert.ok(neck && neck[5].fight === 'whispering-vaults-2');
-  assert.deepEqual(neck[2], ['bool', 'Library_02', 'Collectable Item Pickup'], 'had by its own pickup');
+test('the Acolytes\' arena drops nothing: its Heavy Rosary Necklace is never laid (tools/gating.js NEVER)', () => {
+  assert.ok(!GA.GAUNTLETS.find((g) => g.id === 'whispering-vaults-2').reward, 'nothing, as the wiki says');
+  assert.ok(!SP.EXTRAS.some((x) => x[0] === 'rosaries' && x[3] === 'Library_02'));
   // Every arena a pickup is dropped by is a gauntlet with that very reward or one the wiki names.
   for (const x of SP.EXTRAS) if (x[5] && x[5].fight) assert.ok((GA.GAUNTLETS.find((g) => g.id === x[5].fight) || {}).reward, x[5].fight);
+});
+
+test('what wasn\'t had aboard the Dauntilus is gone once her stop is; the flight\'s own covers aren\'t asked for', () => {
+  const way = extraOf('shortcut', 'Bay_Ship_02', 'One Way Wall (1)');
+  assert.ok(way >= 0);
+  assert.ok(SP.EXTRAS.filter((x) => /^bay_ship_\d/i.test(x[3])).every((x) => x[5].person === 'DAUNTILUS'));
+  assert.ok(!F.game({ ...base }).lostExtras.includes(way), 'she can still be boarded');
+  assert.ok(F.game({ ...base, upgradedSeafarerCrest: true }).lostExtras.includes(way), 'gone with her');
+  const had = F.game({ ...base, upgradedSeafarerCrest: true }, bools(['Bay_Ship_02', 'One Way Wall (1)']));
+  assert.ok(had.extras.includes(way) && !had.lostExtras.includes(way), 'had first: had');
+  const covers = JSON.stringify(SP.EXTRAS.filter((x) => x[0] === 'masked' && /^Bay_Ship_0[12]$/.test(x[3])).map((x) => x[2]));
+  assert.ok(covers.length > 2 && !covers.includes('Remasker New Sharp Ultra (3)') && !covers.includes('Remasker New Sharp Ultra (1)'));
+  assert.ok(!SP.EXTRAS.some((x) => x[0] === 'masked' && (x[3] === 'Belltown_06' || x[3] === 'Clover_10_web')), 'shut in the rock');
 });
 
 test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes with him', () => {
@@ -199,8 +209,8 @@ test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes 
   assert.ok(broken.extras.includes(two) && !broken.lostExtras.includes(two), 'broken first: had');
   assert.deepEqual(F.gameOf(F.toSnapshot({ ...base, visitedShellwood: true })).lostExtras, away.lostExtras, 'the slot keeps it');
   assert.ok(!F.game({ ...base }).lostExtras.includes(two), 'still there');
-  // Only Grindle's: another way that goes with someone needs its own words on the card.
-  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))], ['GRINDLE']);
+  // Only Grindle's and the Dauntilus: another that goes with someone needs its own words on the card.
+  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE']);
   // A slot kept while they were locks still has them.
   const old = 'lock ' + JSON.stringify(['bool', 'Bone_12', 'jail_door (1)']);
   assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(one));
@@ -230,7 +240,7 @@ test('the Pickled Muckmaggot is had once gotPickledRoachEgg is set, the Rasher o
   assert.ok(!F.game(base).tasks.includes(rasher));
 });
 
-test('Dock_01\'s two rosary strings and Under_20\'s Silkeater are marks, emptied and broken by their own save', () => {
+test('Dock_01\'s two rosary strings and Bay_Fort_04\'s Silkeater are marks, emptied and broken by their own save', () => {
   const ints = (...xs) => ({ persistentInts: { serializedList: xs.map(([SceneName, ID, Value]) => ({ SceneName, ID, Value })) } });
   const med = SP.EXTRAS.findIndex((x) => x[0] === 'rosary-cache' && x[3] === 'Dock_01' && JSON.stringify(x[2]).includes('rosary_string_medium'));
   const half = SP.EXTRAS.findIndex((x) => x[0] === 'rosary-cache' && x[3] === 'Dock_01' && JSON.stringify(x[2]).includes('rosary_string_small_half'));
@@ -239,13 +249,11 @@ test('Dock_01\'s two rosary strings and Under_20\'s Silkeater are marks, emptied
   const both = ints(['Dock_01', 'rosary_string_medium', 3], ['Dock_01', 'rosary_string_small_half', 2]);
   assert.ok(F.game(base, both).extras.includes(med) && F.game(base, both).extras.includes(half));
   assert.ok(!F.game(base, ints(['Dock_01', 'rosary_string_medium', 1])).extras.includes(med));
-  const eater = SP.EXTRAS.findIndex((x) => x[0] === 'silkeater' && x[3] === 'Under_20');
-  // Ten from the completionist's list, and Under_20's and Bay_Fort_04's (Scourer's Fort) the game's own.
-  assert.equal(SP.EXTRAS.filter((x) => x[0] === 'silkeater').length, 11);
+  // The completionist's, and Bay_Fort_04's (Scourer's Fort) the game's own. Not Under_20's, 91 units off its room.
+  assert.equal(SP.EXTRAS.filter((x) => x[0] === 'silkeater').length, 10);
+  assert.ok(!SP.EXTRAS.some((x) => ['silkeater', 'silk-cocoon'].includes(x[0]) && x[3] === 'Under_20'));
   const fort = SP.EXTRAS.findIndex((x) => x[0] === 'silkeater' && x[3] === 'Bay_Fort_04');
   assert.ok(fort > 0 && SP.EXTRAS[fort][1] === null && done({}, bools(['Bay_Fort_04', 'Silk Grub Large Cocoon']), fort), 'its room\'s Act, broken by its own bool');
-  assert.equal(SP.EXTRAS[eater][1], 2, 'the Chapel of the Architect: Act 2');
-  assert.ok(done({}, bools(['Under_20', 'Silk Grub Large Cocoon']), eater));
 });
 
 test('the Diving Bell Key and its door are Act 3\'s, the Ruined Tool Act 1\'s', () => {
@@ -276,4 +284,61 @@ test('the Skull Tyrant\'s return to Bone Bottom: coming, beaten, and its own mar
   assert.deepEqual(back.coming, ['skull-tyrant-bone-bottom']);
   assert.equal(back.comingRead, true);
   assert.equal(F.gameOf({}).comingRead, false, 'a slot kept before says nothing');
+});
+
+test('no mark for what lies wholly off its room, what never saves, or what tools/gating.js says nothing gives', () => {
+  const G = require('../tools/gating.js'), items = G.load('test').items;
+  const at = new Map(Object.entries(items).map(([k, v]) => [k.toLowerCase(), v]));
+  const leaves = (c) => (['bool', 'int', 'geo'].includes(c[0]) ? [c] : ['any', 'all'].includes(c[0]) ? c.slice(1).flatMap(leaves) : []);
+  for (const [i, x] of SP.EXTRAS.entries()) {
+    const gs = leaves(x[2]).map((c) => at.get((c[1] + '|' + c[2]).toLowerCase()) || {});
+    if (gs.length) assert.ok(gs.some((g) => !g.never && (!g.outside || x[3] === 'Dust_02')), `extra:${i} ${JSON.stringify(x[2])}`);
+    // A hidden room asks for no cover that can't tell, unless something else tells for it (an 'any').
+    if (x[0] !== 'masked') continue;
+    for (const c of x[2][0] === 'all' ? x[2].slice(1) : [x[2]]) {
+      const g = c[0] === 'bool' ? at.get((c[1] + '|' + c[2]).toLowerCase()) || {} : {};
+      assert.ok(!g.unsaved && !g.outside && !g.never, `extra:${i} ${JSON.stringify(c)}`);
+    }
+  }
+  assert.ok(gate('Slab_03', 'Slab Lock (3)').outside && gate('Song_05', 'Remasker New').unsaved);
+});
+
+test('a thing another one breaks without saving it is done with that one', () => {
+  const wall = extraOf('wall', 'Bone_East_20', 'explode_wall_norck');
+  assert.ok(wall >= 0 && done({}, bools(['Bone_East_20', 'DropBomb Rock']), wall) && done({}, bools(['Bone_East_20', 'explode_wall_norck']), wall));
+  const twig = extraOf('masked', 'Shellwood_11', 'Remasker New Twig Wall');
+  assert.ok(twig >= 0 && done({}, bools(['Shellwood_11', 'Shellwood Twig Wall start']), twig) && !done({}, null, twig));
+  assert.ok(!SP.EXTRAS.some((x) => x[0] === 'wall' && x[2][2] === 'Remasker New Twig Wall'), 'a cover, not a wall');
+});
+
+test('the Ventrica Hub\'s second wall goes with Act 3, and its hidden corners ask no more of it', () => {
+  const wall = extraOf('wall', 'Tube_Hub', 'Breakable Wall_Silhouette');
+  assert.equal(SP.EXTRAS[wall][5].gone, 'act3');
+  const room = extraOf('masked', 'Tube_Hub', 'Remasker New Sharp Ultra (1)');
+  const leaf = SP.EXTRAS[room][2].slice(1).find((c) => JSON.stringify(c).includes('Ultra (1)'));
+  assert.deepEqual(leaf[leaf.length - 1], ['flag', 'blackThreadWorld']);
+});
+
+test('Garmond\'s duel goes once he rests in Songclave, and the bosses Act 3 takes away say so', () => {
+  const gone = SP.BOSSES.filter((b) => b[4] && b[4].gone === 'act3').map((b) => b[0]);
+  for (const id of ['garmond-and-zaza', 'great-conchfly', 'moss-mother-ruined-chapel', 'skull-tyrant-bone-bottom']) assert.ok(gone.includes(id), id);
+  for (const id of ['savage-beastfly-far-fields', 'lost-garmond', 'moorwing']) assert.ok(!gone.includes(id), id);
+  assert.deepEqual(SP.JOURNAL.NAME_GARMOND_ZAZA, { Library_09: [1, 0] }, 'nor is his entry there in Act 3');
+  const rests = F.game({ ...base, garmondInEnclave: true });
+  assert.deepEqual(rests.lostBosses, ['garmond-and-zaza']);
+  assert.deepEqual(F.gameOf(F.toSnapshot({ ...base, garmondInEnclave: true })).lostBosses, rests.lostBosses, 'the slot keeps it');
+  assert.deepEqual(F.game(base).lostBosses, []);
+  const won = { ...base, garmondInEnclave: true, EnemyJournalKillData: { list: [{ Name: 'Garmond_Zaza', Record: { Kills: 1 } }] } };
+  assert.ok(F.game(won).bosses.includes('garmond-and-zaza') && !F.game(won).lostBosses.length, 'beaten: had');
+});
+
+test('who offers wishes before Act 3 only: Crull and Benjin, Mooshka\'s first camp, Bone Bottom\'s Wishwall', () => {
+  assert.deepEqual([...SP.WISH_GONE].sort(), ['board:bonetown', 'giver:bone_10', 'giver:dust_shack']);
+});
+
+test('what lies behind two interiors is at the door the Map draws: the Crawbell, in the Craw Lake', () => {
+  const bell = SP.EXTRAS.findIndex((x) => x[0] === 'keyitem' && x[4].key === 'INV_NAME_CRAWBELL');
+  const door = require('../tools/map-point.js')(require('../kb/data/game/pickups.json').sizes);
+  assert.deepEqual(SP.XY['extra:' + bell], door.doorAt('Room_CrowCourt'));
+  assert.deepEqual(SP.XY['boss:crawfather'], SP.XY['extra:' + bell]);
 });

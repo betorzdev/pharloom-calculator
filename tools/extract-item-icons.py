@@ -1,7 +1,9 @@
 """tools/extract-item-icons.py: the game's own inventory pictures of the items js/data.js reads from a
 save (ITEMS with had / of: the keys, the Plasmium Gland, the Materium, the Crawbell), into
 assets/icons/items/<id>.webp, for the Inventory's Items shelf; and Sea of Sorrow's two others
-(GAME: the wiki had no icon file of theirs to fetch on 12-Dec-2026). The other items' pictures are the
+(GAME: the wiki had no icon file of theirs to fetch on 12-Dec-2026); and what each hunt asks for
+(js/spots.js HUNTS: the Plasmified Blood, the Roach Guts…), into assets/map/icons/hunts/<wish>.webp, for the
+Map's marks of a wish in progress. The other items' pictures are the
 wiki's (tools/fetch-icons.js, npm run icons); these the wiki refused to scripts (403, 24-Oct-2026,
 as it did the Silkshot variants'), so they come from the game, which is where the wiki's come from.
 One command, the game installed, UnityPy as tools/extract-map.py:
@@ -30,6 +32,14 @@ def main(game):
                                       cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     want = {key: id for id, key, _ in items}
     folder = {id: os.path.join(OUT, '..', art) for id, _, art in items}
+    hunts = json.loads(subprocess.run(['node', '-e', "require('./js/data.js'); const S = require('./js/spots.js'), Q = require('./js/quests.js');"
+                                       "console.log(JSON.stringify(Object.entries(S.HUNTS).map(([q, [save]]) => [q.toLowerCase().replace(/ /g, '-'),"
+                                       "Q.CHAIN[q].asks.find((a) => a.save === save).name.key])))"],
+                                      cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    for id, key in hunts:
+        want[key] = id
+        folder[id] = os.path.join(ROOT, 'assets', 'map', 'icons', 'hunts')
+    os.makedirs(os.path.join(ROOT, 'assets', 'map', 'icons', 'hunts'), exist_ok=True)
     if not set(GAME) <= set(folder):
         sys.exit('extract-item-icons: js/data.js ITEMS lacks one of GAME')
     aa = os.path.join(game, 'Hollow Knight Silksong_Data', 'StreamingAssets', 'aa', 'StandaloneLinux64')

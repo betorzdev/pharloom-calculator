@@ -75,10 +75,15 @@ const gateOf = (scene, id) => GATE.get((scene + '|' + id).toLowerCase()) || {};
 // A check's sceneData bools, wherever they are in it; its saved items of any kind (a cache's int, a rock's hits).
 const boolsOf = (c) => (c[0] === 'bool' ? [c] : c[0] === 'any' || c[0] === 'all' ? c.slice(1).flatMap(boolsOf) : []);
 const savedOf = (c) => (['bool', 'int', 'geo'].includes(c[0]) ? [c] : c[0] === 'any' || c[0] === 'all' ? c.slice(1).flatMap(savedOf) : []);
-/* A thing the game never has (11 A): only in the demo (a demo gate, "Demo States/Demo"), or switched
+/* A thing the game never has (11 A): only in the demo (a demo gate, "Demo States/Demo"), switched
    off in its scene with nothing there that switches it on (none of the author's saves has one of
-   these bools, though their rooms were entered 8 to 73 times). Left out of the Map. */
-const neverHad = (c) => { const b = savedOf(c); return b.length > 0 && b.every((x) => gateOf(x[1], x[2]).never || gateOf(x[1], x[2]).demo); };
+   these bools, though their rooms were entered 8 to 73 times), wholly off its scene (gating.json
+   outside, 13-Dec-2026: Slab_03's third lock, Under_20's cocoons), or one read by hand
+   (tools/gating.js NEVER). Left out of the Map. ON_ITS_WAY: one the file has off its scene that
+   does come in (Dust_02's gate, open in every save that entered it). */
+const ON_ITS_WAY = new Set(['dust_02|dust_02gate']);
+const goesNowhere = (scene, id) => { const g = gateOf(scene, id); return !!(g.never || g.demo || (g.outside && !ON_ITS_WAY.has((scene + '|' + id).toLowerCase()))); };
+const neverHad = (c) => { const b = savedOf(c); return b.length > 0 && b.every((x) => goesNowhere(x[1], x[2])); };
 const leftOut = [];
 const norm = (s) => String(s).toLowerCase().replace(/[’']/g, "'").trim();
 const onMap = (scene) => !!(scene && R.roomOf(scene));
@@ -566,6 +571,8 @@ const extra = (kind, it, name) => {
   if (!s || !onMap(s)) { unplaced.push(`${kind} ${it.name}`); return; }
   if (CHECK_OF[it.name]) c = CHECK_OF[it.name];
   if (neverHad(c)) { leftOut.push(`${kind} ${s} ${it.name}`); return; }
+  // A hidden corner's cover the completionist lists as a wall (Shellwood_11's): among the corners already.
+  if (kind === 'wall' && c[0] === 'bool' && /^Remasker/.test(c[2])) { leftOut.push(`${kind} ${s} ${c[2]}`); return; }
   const seen = JSON.stringify([kind, c, s.toLowerCase()]);
   if (EXTRA_SEEN.has(seen)) return;
   EXTRA_SEEN.add(seen);
@@ -770,8 +777,8 @@ const LATE_XY = new Map();   // an extra's index → its point on the map, worke
 const PRIZE = / Reward \d+$/;
 /* The gauntlet whose arena drops a pickup (gating.json inside: the pickup sits in the arena's object,
    which switches it on once won; the arena by pickups.json battles, as its mark is placed below):
-   Library_02's Heavy Rosary Necklace is the Acolytes' arena's, Cog_07's Pristine Core the Cogwork
-   Core's third (design/03-redesign.md, step 6, the leftovers, 2 A). Its card says so. */
+   Cog_07's Pristine Core is the Cogwork Core's third (design/03-redesign.md, step 6, the leftovers,
+   2 A). Its card says so. */
 function arenaDropping(scene, id) {
   const inside = gateOf(scene, id).inside;
   if (!inside) return null;
@@ -948,15 +955,19 @@ const LIFT_OUT = new Set(['Organ_01 Hornet_cage_rect_lift_organ (1)']);
      with it and the mask never saves; 16 of those 30 were ever set in the author's saves), or a flag
      that takes it away (Bone_01's Secret Mask goes once its gate is opened). A mask the game never
      switches on, the demo's, or one only one mode has (Coral_37's Steel Soul mask) isn't asked for:
-     the room is uncovered once the rest are. */
+     the room is uncovered once the rest are. Nor (13-Dec-2026) is one off its scene, or one whose
+     cover never tells its bool (gating.json unsaved), unless something else the save keeps says it;
+     and one only there before Act 3 (world 'normal') is no longer asked for once it begins. */
   const ways = new Set([...EXTRAS.filter((x) => WAY_KINDS.has(x[0])).flatMap((x) => boolsOf(x[2])), ...P.doors.wall.map(([s, id]) => ['bool', s, id])]
     .map((c) => (c[1] + '|' + c[2]).toLowerCase()));
   for (const [scene, list] of rooms) {
     const leaves = [];
     for (const [id] of list) {
       const g = gateOf(scene, id);
-      if (g.never || g.demo || g.mode) { leftOut.push(`mask ${scene} ${id}`); continue; }
-      const also = [...(g.inside && ways.has((scene + '|' + g.inside).toLowerCase()) ? [['bool', scene, g.inside]] : []), ...(g.removedBy || []).map((f) => ['flag', f])];
+      const also = [...(g.inside && ways.has((scene + '|' + g.inside).toLowerCase()) ? [['bool', scene, g.inside]] : []), ...(g.removedBy || []).map((f) => ['flag', f]),
+        ...(g.openedBy || []).map((o) => ['bool', scene, o])];
+      if (goesNowhere(scene, id) || g.mode || (g.unsaved && !also.length)) { leftOut.push(`mask ${scene} ${id}`); continue; }
+      if (g.world === 'normal') also.push(['flag', 'blackThreadWorld']);
       leaves.push(also.length ? ['any', ['bool', scene, id], ...also] : ['bool', scene, id]);
     }
     if (!leaves.length) continue;
@@ -1028,6 +1039,12 @@ const LIFT_OUT = new Set(['Organ_01 Hornet_cage_rect_lift_organ (1)']);
   const [scene, id, x, y] = (P.lying.Crawbell || fail('the Crawbell lies in no room: pickups.json lying')).find(([sc]) => onMap(sc)) || fail('the Crawbell\'s room isn\'t on the map');
   if (typeof x === 'number') SCENE_AT.set(EXTRAS.length, [x, y]);
   EXTRAS.push(['keyitem', null, ['any', ['bool', scene, id], ['held', 'Crawbell'], ['flag', 'CrawbellInstalled']], scene, N.text('INV_NAME_CRAWBELL'), { icon: 'crawbell' }]);
+  /* The Plasmium Gland, what Zylotol's second wish gives (Advanced Alchemy, Act 3: js/shop.js), at him
+     as the Plasmium Phial his first one gives is (13-Dec-2026, from Albert's list). Its icon is the
+     item's (assets/icons/items/). */
+  iconOk('plasmium-gland');
+  LATE_XY.set(EXTRAS.length, () => entryAt((P.items['Plasmium Gland'] || fail('pickups.json has no Plasmium Gland')).at, 'Crawl_08'));
+  EXTRAS.push(['keyitem', 3, ['any', ['held', 'Plasmium Gland'], ['quest', 'Extractor Blue Worms']], 'Crawl_08', N.text('INV_NAME_PLASMIUM_GLAND'), { icon: 'plasmium-gland' }]);
 }
 /* The rosaries and shards given rather than lying, after the keys an NPC gives (so no index
    js/map-fixes.js keys moves), in the rosaries' and shards' layers, each by what the save keeps
@@ -1106,12 +1123,13 @@ for (const [id, save, scene, comp, check] of GIVEN_PURSE) {
   for (const [scene, id, type, x, y] of (P.kept || {}).cocoon || []) {
     if (type !== 'bool' || !/Large Cocoon/.test(id) || has.has(lc(scene) + '|' + id)) continue;
     if (!onMap(scene)) { unplaced.push(`silkeater ${scene} ${id}`); continue; }
-    const act = lc(scene) === 'under_20' ? CO.WHERE.crests.architect[0] : /^bay_/.test(lc(scene)) ? null : fail(`a Silkeater in ${scene} the completionist lacks: read its Act`);
+    if (neverHad(['bool', scene, id])) { leftOut.push(`silkeater ${scene} ${id}`); continue; }
+    const act = /^bay_/.test(lc(scene)) ? null : fail(`a Silkeater in ${scene} the completionist lacks: read its Act`);
     if (typeof x === 'number') SCENE_AT.set(EXTRAS.length, [x, y]);
     EXTRAS.push(['silkeater', act, ['bool', scene, id], scene, null]);
     added.push(`${scene} ${id}`);
   }
-  const want = ['Dock_01 rosary_string_medium', 'Dock_01 rosary_string_small_half', 'Bay_Fort_04 Silk Grub Large Cocoon', 'Under_20 Silk Grub Large Cocoon'];
+  const want = ['Dock_01 rosary_string_medium', 'Dock_01 rosary_string_small_half', 'Bay_Fort_04 Silk Grub Large Cocoon'];
   if (JSON.stringify(added) !== JSON.stringify(want)) fail(`the game's own caches and Silkeaters the completionist lacks are now ${added.join(', ') || 'none'}: read them again`);
 }
 
@@ -1211,7 +1229,8 @@ for (const x of EXTRAS) {
      2 A  a way (DOOR_KINDS and the breakable walls) is open by its own bool or by what the save
           keeps instead (kb/data/game/gating.json): the flags its own components set (a Lever's
           playerDataBool, which never writes the lever's bool: Ant_17, Dust_05, Room_CrowCourt), the
-          other lock of its door (the Slab's cells: only the side used saves), a flag that takes it
+          other lock of its door (the Slab's cells: only the side used saves), what breaks it
+          without setting its bool (tools/gating.js OPENED_BY), a flag that takes it
           away (Mosshome's silk vines go with defeatedBellBeast, so a game cuts one, the other or
           neither, and both are open after the beast), and the playerData flags its scripts set
           (pickups.json pd: the Docks' back entrance seen from three rooms, the ant merchant's and
@@ -1254,6 +1273,7 @@ for (const x of EXTRAS) {
         const away = x[0] !== 'lock' && !g.withPerson ? g.removedBy || [] : [];
         for (const f of [...(g.flags || []), ...away, ...(PD_OF.get((s + '|' + id).toLowerCase()) || [])]) more.push(['flag', f]);
         if (g.partner) more.push(['bool', s, g.partner]);
+        for (const o of g.openedBy || []) more.push(['bool', s, o]);
         more.push(...(OPEN_WITH[(s + '|' + id).toLowerCase()] || []));
         if (g.withPerson && (g.removedBy || []).length && x[0] !== 'lock') {
           if (!PEOPLE_GONE.has(g.withPerson)) fail(`${s} ${id} goes with ${g.withPerson}: its card needs words (js/app-map.js, PEOPLE_GONE)`);
@@ -1636,11 +1656,9 @@ EXTRAS.forEach((x, i) => {
 /* An extra whose own object is in a room the map draws, yet off its scene: parked until the game
    moves it, at its room's middle. Since its parents' turns count (tools/scene_place.py, 16-Oct-2026)
    these are the only ones; a new one is read again (a turn missed, or a patch that moved it). */
-// Read on 16-Oct-2026: Dock_03c's and Dock_03d's walls above their tilemaps, Song_19_entrance's side
-// lever and Slab_21's lock past their scenes' left edge, Aqueduct_04's planks under its floor,
-// Bone_East_18c's Remasker past its right edge.
-const PARKED = new Set(['Dock_03c/Breakable Wall_Silhouette', 'Dock_03d/Breakable Wall_Silhouette', 'Song_19_entrance/Song_lever_side',
-  'Slab_21/Slab Lock', 'Aqueduct_04/drop_planks', 'Bone_East_18c/Remasker New Sharp']);
+// Read on 16-Oct-2026: Aqueduct_04's planks, under its floor (the others it had, Slab_21's lock
+// among them, are wholly off their scenes: out of the Map since 13-Dec-2026, neverHad).
+const PARKED = new Set(['Aqueduct_04/drop_planks']);
 {
   const parked = [];
   EXTRAS.forEach((x, i) => {
@@ -1857,6 +1875,23 @@ const sameRoom = (a, b) => !!(a && b) && lower((R.roomOf(a) || {}).scene || a) =
    Caretaker page gives him Silk and Soul (31-Oct-2026: the mark was named «Chapel Maid»). */
 const GIVER_NAME = { Song_Enclave: 'CARETAKER' };
 const GIVERS = {};
+/* Who offers wishes, and the Wishwalls, the game takes away when Act 3 begins (kb/data/game/gating.json
+   people: every one of them in that scene is under its «Normal World»; 13-Dec-2026): 'giver:<scene>' or
+   'board:<scene>', the Map's keys. Crull and Benjin, dead in their shack, Mooshka's first camp in the
+   Marrow and Bone Bottom's Wishwall. STAYS: one whose place another takes there, in Act 3: the Runt,
+   the Huntress's (Runtfeast). */
+const WISH_GONE = [];
+{
+  const STAYS = { Room_Huntress: 'HUNTRESS_RUNT' };
+  const world = (scene, who) => ((GATING.people || fail('gating.json has no people: run tools/extract-gating.py again'))[lower(scene)] || {})[who];
+  for (const [scene, key] of Object.entries(GIVER)) {
+    if (!key || world(scene, key) !== 'normal') continue;
+    if (STAYS[scene]) { if (world(scene, STAYS[scene]) !== 'act3') fail(`${STAYS[scene]} no longer takes ${key}'s place in ${scene}: STAYS needs reading again`); continue; }
+    WISH_GONE.push('giver:' + lower(scene));
+  }
+  for (const scene of new Set(Object.values(Q.FROM).map((f) => f.board).filter(Boolean))) if (world(scene, 'QUEST_BOARD') === 'normal') WISH_GONE.push('board:' + lower(scene));
+  for (const k of ['giver:dust_shack', 'board:bonetown']) if (!WISH_GONE.includes(k)) fail(`${k} stays in Act 3 now: the people of gating.json need reading again`);
+}
 for (const [scene, key] of Object.entries(GIVER)) {
   if (!key) { GIVERS[scene] = null; continue; }
   const named = GIVER_NAME[scene] || key;
@@ -1993,6 +2028,11 @@ const TASKS = [], HUNTS = {}, ASKS = {};
   const GIVEN = { 'Courier Supplies Gourmand': 'GourmandGivenMeat', 'Pickled Roach Egg': 'GourmandGivenEgg', 'Vintage Nectar': 'GourmandGivenNectar',
     'Mossberry Stew': 'GourmandGivenStew', 'Coral Ingredient': 'GourmandGivenCoral' };
   for (const t of (WI.quests['Great Gourmand'] || fail('no Great Gourmand in wishes.json')).targets) if (!GIVEN[t]) fail(`the Great Gourmand asks for ${t}: GIVEN needs its flag`);
+  /* A wish of Pharloom's whose thing Sea of Sorrow has in the Bay as well (13-Dec-2026, from Albert's
+     list: the plasmium buds and the infected creatures of Gamorga, for Zylotol's two): the wish sends
+     Hornet to the Wormways, and it's older than the Bay, so only its places out of the Bay are shown. */
+  const inBay = (scene) => /^bay_/i.test(scene);
+  const offBay = (q, scene) => { const f = Q.FROM[q]; return inBay(scene) && !!f && ![f.board, ...(f.npc || [])].some((s) => s && inBay(s)); };
   // What a wish asks for.
   const wants = (save) => WISH_OF[save] ? [WISH_OF[save]] : Object.keys(WI.quests).filter((q) => !WI.quests[q].main && WI.quests[q].targets.includes(save));
   for (const [save, at] of Object.entries(WI.items)) {
@@ -2007,7 +2047,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
     for (const x of at) if (x[6] && x[6].dead) sameFoe.set(x[6].dead, [...(sameFoe.get(x[6].dead) || []), x]);
     // Held says which spot only when there's one: one Pollip Heart held isn't the six flowers, nor
     // one Flintgem the three Flintbeetles (each spot keeps its own flag).
-    const spots = new Set(at.map(([scene, , obj, flag, , , foe]) => (foe && foe.dead) || scene + (flag || obj))).size;
+    const spots = new Set(at.filter(([scene]) => !offBay(q, scene)).map(([scene, , obj, flag, , , foe]) => (foe && foe.dead) || scene + (flag || obj))).size;
     /* A pickup's own bool, and the playerData flags that take it away once set (gating.json
        removedBy): those say it was picked up too. Dust_Chef's «Return Pickup», the Pickled
        Muckmaggot laid back after a death, goes with gotPickledRoachEgg, which the first one picked
@@ -2017,6 +2057,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
     const given = GIVEN[save] ? [['flag', GIVEN[save]]] : [];
     for (const [scene, comp, obj, flag, x, y, foe] of at) {
       const one = scene + (flag || obj);
+      if (offBay(q, scene)) continue;
       if (seen.has(one)) continue;   // the Crown Fragment lies twice in its room, under one flag
       seen.add(one);
       const pair = foe && foe.dead && sameFoe.get(foe.dead).length > 1 ? sameFoe.get(foe.dead) : null;
@@ -2216,7 +2257,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
       const rooms = new Map((SS.journalRooms[key] || []).map(([s]) => [lower(s), s]));
       for (const [s, [count]] of Object.entries(scenes)) {
         if (!rooms.has(s)) fail(`the hunt ${q}: ${key} in ${s}, which js/journal-rooms.js doesn't have: run tools/extract-journal-rooms.py again`);
-        if (onMap(rooms.get(s))) at.push([key, rooms.get(s), count]);
+        if (onMap(rooms.get(s)) && !offBay(q, s)) at.push([key, rooms.get(s), count]);
       }
     }
     if (!at.length) fail(`the hunt ${q} has no room on the map`);
@@ -2350,11 +2391,15 @@ const JOURNAL = {}, JOURNAL_ACT3 = [];
     return here.length && here.every((g) => JSON.stringify(g.done) === JSON.stringify(here[0].done)) ? here[0].id : '';
   };
   const when = SS.journalWhen || {};
+  /* Garmond's duel (Library_09): its fighter isn't an enemy the extractor can date (journalHow
+     'duel'), but he stands under that room's «Normal World» (gating.json people; 13-Dec-2026). */
+  if (((GATING.people || {}).library_09 || {}).GARMOND !== 'normal') fail('Library_09 no longer has Garmond before Act 3 only: his duel needs reading again');
+  const DUEL = { NAME_GARMOND_ZAZA: { Library_09: [[1, 1]] } };
   for (const e of J.BOOK) {
     const out = {};
     let before = false;
     for (const [scene] of SS.journalRooms[e.key] || []) {
-      const groups = (when[e.key] || {})[scene] || [[0, 1]];
+      const groups = ((DUEL[e.key] || when[e.key]) || {})[scene] || [[0, 1]];
       const side = (want) => {
         const gs = groups.filter((g) => g[0] === 0 || g[0] === want);
         if (!gs.length) return 0;
@@ -2379,6 +2424,23 @@ const JOURNAL = {}, JOURNAL_ACT3 = [];
     }
     for (const sc of pick) if (sc !== on[0]) put2('journal:' + e.id + ':' + lower(sc), recordAt(e, sc));
   }
+}
+/* A boss whose entry has nothing in its arena once Act 3 begins (JOURNAL) is gone if it wasn't beaten
+   (13-Dec-2026, from Albert's list: Garmond and Zaza stayed over Songclave in an Act 3 game): BOSSES
+   gets { gone: 'act3' }. The Great Conchflies, with them; the others are beaten to reach Act 3 at all.
+   BOSS_LOST: one the game takes away before that too, by the flag that does, and whose words its card
+   says (js/app-map.js LOST_WITH): Library_09's Scene Control has Garmond only while garmondInEnclave
+   is false, which GameManager.TimePasses sets with the Threefold Melody and Fine Pins done (he rests
+   in Songclave and duels no more) and StartAct3 sets at the latest. */
+const BOSS_LOST = { 'garmond-and-zaza': { lost: ['flag', 'garmondInEnclave'], person: 'GARMOND' } };
+{
+  const gone = [];
+  for (const b of BOSSES) {
+    const e = bookOf(b[0]), rooms = e && JOURNAL[e.key], side = rooms && rooms[Object.keys(rooms).find((s) => lower(s) === lower(b[1]))];
+    if (!b[4] && side && side[0] && side[1] === 0) { b.push({ gone: 'act3', ...(BOSS_LOST[b[0]] || {}) }); gone.push(b[0]); }
+  }
+  for (const id of ['great-conchfly', ...Object.keys(BOSS_LOST)]) if (!gone.includes(id)) fail(`${id} is in its arena in Act 3 now: read it again`);
+  console.log(`bosses gone in Act 3: ${gone.join(', ')}; who offers wishes: ${WISH_GONE.join(', ')}`);
 }
 
 /* ── What opens a fight (21-Oct-2026, Albert's D27), read in the game's scenes on 21-Oct-2026 ──
@@ -2506,6 +2568,18 @@ const STEPS = [], GOAL_ACT = {};
     g.forEach((j) => used.add(j));
     g.sort((a, b) => depth(TASKS[a][1]) - depth(TASKS[b][1]) || a - b);
     STEPS.push(g);
+  }
+}
+
+/* What stays aboard the Dauntilus: she's boarded once, from Hatchery Rock, a stop the Seaswimmer loses
+   with upgradedSeafarerCrest (design/00-study.md), so what wasn't had by then is gone with her. */
+{
+  const aboard = EXTRAS.filter((x) => /^bay_ship_\d/i.test(x[3]));
+  if (!aboard.length) fail('nothing aboard the Dauntilus: its rooms have another name');
+  for (const x of aboard) {
+    if (x[5] && (x[5].lost || x[5].gone)) fail(`${x[0]} ${x[3]} goes before the Dauntilus does: which says it?`);
+    while (x.length < 5) x.push(null);
+    x[5] = { ...(x[5] || {}), lost: ['flag', 'upgradedSeafarerCrest'], person: 'DAUNTILUS' };
   }
 }
 
@@ -2688,7 +2762,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as
@@ -2744,6 +2818,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               lists the wishes on theirs; tools/gen-people.js doesn't draw them again. 'room:who'
               for a wish someone else offers in that room
      QUEST_GIVER  such a wish → its 'room:who'
+     WISH_GONE  the givers and Wishwalls ('giver:<scene>', 'board:<scene>') gone once Act 3 begins
      JOURNAL  a Journal entry's key → { room: [before Act 3, Act 3] }: 1 its enemies roam there, 0 none
               there then, or [gauntlet ids]: only in their waves ('' an arena that's none of the 49);
               only the rooms that aren't 1 in both (js/journal-rooms.js has them all)
@@ -2759,7 +2834,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               Map's Act filter for the marks with no Act of their own (ACT2_DOORS, act3Only)
      AREA_ACT an area → 2 or 3 when every room of it the doors know is: a scene they don't know
               takes it`,
-'spots', [['AT', AT], ['ALSO', ALSO], ['PLACES', PLACES], ['VARIANTS', VARIANTS], ['LEFT', LEFT], ['EXTRAS', EXTRAS], ['BOSSES', BOSSES], ['VENDORS', VENDORS], ['PEOPLE', PEOPLE], ['BELLS', BELLS], ['KEYS', KEYS], ['MAPS', MAPS], ['SEA', SEA], ['TASKS', TASKS], ['HUNTS', HUNTS], ['ASKS', ASKS], ['XY', XY], ['SEATS', SEATS], ['GIVER', GIVERS], ['QUEST_GIVER', QUEST_GIVER],
+'spots', [['AT', AT], ['ALSO', ALSO], ['PLACES', PLACES], ['VARIANTS', VARIANTS], ['LEFT', LEFT], ['EXTRAS', EXTRAS], ['BOSSES', BOSSES], ['VENDORS', VENDORS], ['PEOPLE', PEOPLE], ['BELLS', BELLS], ['KEYS', KEYS], ['MAPS', MAPS], ['SEA', SEA], ['TASKS', TASKS], ['HUNTS', HUNTS], ['ASKS', ASKS], ['XY', XY], ['SEATS', SEATS], ['GIVER', GIVERS], ['QUEST_GIVER', QUEST_GIVER], ['WISH_GONE', WISH_GONE],
   ['JOURNAL', JOURNAL], ['JOURNAL_ACT3', JOURNAL_ACT3], ['OPENS', OPENS], ['STEPS', STEPS], ['GOAL_ACT', GOAL_ACT], ['ROOM_ACT', ROOM_ACT], ['AREA_ACT', AREA_ACT]]);
 const kinds = {};
 for (const x of EXTRAS) kinds[x[0]] = (kinds[x[0]] || 0) + 1;

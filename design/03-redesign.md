@@ -61,6 +61,7 @@ the work up reads it first, then the step it's on.
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
+| 6i | A wish in progress on the Map: what it asks for and a hunt's best rooms, on by themselves; each wish its own pin on the giver's card | **Built** (13 Dec) | `136-hunt-marks-variants.html` (deleted once built) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -1908,7 +1909,9 @@ with each option, real saves, 1440 and 390; kept out of the repo). **Decision: A
    on once won (its activeAfterBattle; gating.json inside). The gauntlet takes it as its reward
    where the wiki says none (`tools/gen-gauntlets.js` droppedBy), and the necklace keeps its mark,
    its card saying «Lo suelta {fight} al ganarlo.» (`{ fight }`; Cog_07's Pristine Core gets the
-   same note). B was the arena only, C the note only, D as it was.
+   same note). B was the arena only, C the note only, D as it was. **Undone on 13 December 2026**:
+   the arena is switched off once won, the necklace with it, and no save that won it has it
+   (`tools/gating.js` NEVER).
 3. **Bone_12's cell doors are breakable walls**, struck open with no key (three hits from the side,
    or one heavy hit; `tools/extract-pickups.py` BREAKABLE). Grindle's, the second, goes with his
    cell once Shellwood or Far Fields is reached or Widow beaten (gating.json withPerson: a
@@ -3101,3 +3104,43 @@ room over the tabs so the header keeps its height), both `data-act="sea"` (`js/a
 opened on the Bay and its islands, as the expansion's own page does, which is also the address they
 carry. `--sea` only for what names the expansion. `tools/extract-sea-art.py`, a step of `npm run
 refresh`.
+
+## Step 6h · Marks nobody can finish
+
+13 December 2026. A reader sent a save with everything done and a dozen marks still on the Map, and
+Albert found four more playing. Each was checked in the game's files and over 96 saves, and the rule
+behind it fixed, not the mark:
+
+- **What can't be had isn't asked for**: things wholly off their room (`outside` in gating.json),
+  covers the save never keeps (`unsaved`), and what is shut in the rock or never switched on, read
+  one by one (`tools/gating.js` NEVER, each with its reason). What goes when something else breaks or
+  opens counts as done with it (OPENED_BY).
+- **People and boards go with their world** (`people` in gating.json): Bone Bottom's Wishwall, Crull
+  and Benjin, and Mooshka's first camp are only in the world before Act 3 (`WISH_GONE`). Garmond &
+  Zaza's duel is in the Vaults only until they settle in Songclave.
+- **The Court of Craws' second room** stands at the court's door, not mid-air in the Craw Lake
+  (`tools/map-point.js` `doorAt`: an interior behind an interior).
+- **A wish outside the Bay has no places in the Bay**: Alchemist's Assistant and Advanced Alchemy
+  pointed to Gamorga's plasmium. The second's reward, the Plasmium Gland, has its mark at Zylotol's.
+
+**The doubtful corners, settled** (same day, after the merge): Belltown_06's attic only has a door to
+Belltown_Room_Fisher, a room the game doesn't have, and Clover_10_web's cover is in the rock: both out,
+with the four that only stand in the flight off the Dauntilus. What wasn't had aboard her is lost
+(`person: 'DAUNTILUS'`) once `upgradedSeafarerCrest` takes her stop away. Two are real, with a way in
+and no save that took it: Bone_East_08's, up the shaft at its right end (the Treasure Tracker points to
+it), and Hang_06_bank's, under the hatch in the corridor's floor (struck open from above).
+
+## Step 6i · A wish in progress on the Map
+
+13 December 2026. From the plasmium wishes: the first one's buds were on a layer off at first, and
+the second (a hunt) had no marks, only one «Hunt» under both wishes on Zylotol's card, which read as
+the first's while it was the second's. `136-hunt-marks-variants.html`, captures of a prototype over
+real saves (one hunt, three at once, the pilgrims' thirty rooms): 1 · when its marks show, **A** by
+themselves, a hunt's five rooms with most enemies, B by themselves, every room, C with the layer's
+switch, D only from «Hunt»; 2 · the mark, **A** the thing asked for and how many enemies, B with no
+number, C the enemy's portrait; 3 · the giver's card, **A** a round pin at each wish's end, only once
+it can be taken, B a labelled button, C as it was. Albert's choice: A in the three.
+
+Built: `inProgress()` (`js/app-map.js`), the layer `doing` («Wishes in progress»), on once in a stored
+list of layers; `wishRow()` for the card, which reads what offers a wish from `js/requires.js` WISHES;
+the hunts' pictures from the game (`tools/extract-item-icons.py`, `assets/map/icons/hunts/`).

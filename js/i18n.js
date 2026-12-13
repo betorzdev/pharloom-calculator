@@ -413,6 +413,7 @@
     mapLayer_people:{ es: 'Quien da algo del 100 %', en: 'Who gives a 100% thing' },
     // The wishes and the main objectives (js/spots.js TASKS). No game source: written for context.
     mapLayer_wspots:{ es: 'Dónde se concede un deseo', en: 'Where a wish is granted' },   // WISH_GRANTED, FIRST_WISH_DESC: the game grants wishes
+    mapLayer_doing: { es: 'Deseos en curso', en: 'Wishes in progress' },
     mapLayer_qitems:{ es: 'Lo que pide un deseo', en: 'What a wish asks for' },
     mapLayer_goals: { es: 'Objetivos', en: 'Objectives' },   // TASKLIST_INTRO_PREFIX, TASKLIST_INTRO_2
     mapLayer_cocoon:{ es: 'Tu capullo', en: 'Your cocoon' },
@@ -565,6 +566,9 @@
     mapLostArena:   { es: 'Solo se lucha en una de las dos arenas, y luchaste en {name}.', en: 'Only one of the two arenas is fought, and you fought {name}.' },
     // Grindle's cell door, gone with him (design/89-map-leftovers, 3 A): {npc} GRINDLE_MAIN, {a} SHELLWOOD_MAIN, {b} WILDS, {boss} NAME_SPINNER_BOSS.
     mapLostCell:    { es: 'La celda de {npc} se va cuando llegas a {a} o {b}, o vences a {boss}: él sale por su cuenta.', en: '{npc}\'s cell goes once you reach {a} or {b}, or beat {boss}: he gets out on his own.' },
+    // Garmond and Zaza's duel over the Whispering Vaults (js/spots.js BOSSES more.lost): {a} ENCLAVE.
+    mapLostGarmond: { es: 'Solo se baten contigo antes de instalarse en el {a}.', en: 'They only duel you before they settle in {a}.' },
+    mapLostShip:    { es: 'No se puede volver al barco una vez que escapas de él.', en: 'There\'s no going back to the ship once you\'ve escaped it.' },
 
     /* Combat: your build against one enemy (js/app-fight.js) */
     ftToWin:        { es: 'tajos para ganar', en: 'slashes to win' },

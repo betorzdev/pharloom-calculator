@@ -65,7 +65,7 @@
       pieces: { n: CO.PIECES.length }, wishes: { n: CO.WISHES.length }, extras: { n: extras }, lostExtras: { n: extras },
       tasks: { n: tasks }, elsewhere: { n: tasks }, needs: { n: RQ.CHECKS.length },
       tools: { u: tools }, gaveBack: { u: tools }, crests: { u: Object.keys(CO.CRESTS) }, skills: { u: ids(D.SKILLS) }, arts: { u: ids(D.ARTS) },
-      quests: { u: quests }, taken: { u: quests }, bosses: { u: bosses }, coming: { u: bosses }, gauntlets: { u: ids(GA.GAUNTLETS) },
+      quests: { u: quests }, taken: { u: quests }, bosses: { u: bosses }, coming: { u: bosses }, lostBosses: { u: bosses }, gauntlets: { u: ids(GA.GAUNTLETS) },
       lit: { u: F.LIGHTS }, opens: { u: Object.keys(SP.OPENS || {}) }, maps: { u: F.MAP_AREAS },
       visited: { u: rooms, rooms: lower }, mapped: { u: rooms, rooms: lower }, steelSpots: { u: rooms },
       reelGiven: { u: ids(RB.BUGS) }, reelNet: { u: ids(RB.BUGS) }, reelOnce: { u: RB.ONCE.map((o) => o[0]) },

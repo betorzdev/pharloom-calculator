@@ -137,15 +137,16 @@ function arenaOf(scene, done) {
     || (c[0] === 'flag' && b[3] === c[1]))).find(Boolean) || (all.length === 1 ? all[0] : null);
 }
 /* What an arena drops, from the game when the wiki gives no reward: the pickup lying in its scene
-   inside the arena's object (gating.json inside; the arena switches it on once won). Library_02's
-   Acolytes' arena drops a Heavy Rosary Necklace (its activeAfterBattle; the wiki says «Nothing»;
-   read on 16-Oct-2026). Its name the game's (js/data.js ITEMS, by js/collectibles.js PURSE). */
+   inside the arena's object (gating.json inside; the arena switches it on once won), unless nothing
+   ever lays it (tools/gating.js NEVER: the Heavy Rosary Necklace of Library_02's Acolytes, the wiki's
+   «Nothing» being right; read on 16-Oct-2026 as dropped, on 13-Dec-2026 as not). Its name the game's (js/data.js ITEMS, by js/collectibles.js PURSE). */
 function droppedBy(scene, done, D) {
   const arena = arenaOf(scene, done);
   if (!arena) return null;
   const got = [];
   for (const [save, at] of Object.entries(PICKUPS.lying || {})) {
     for (const [sc, id] of at) {
+      if ((GATING_LC.get((sc + '|' + id).toLowerCase()) || {}).never) continue;
       if (sc.toLowerCase() !== scene.toLowerCase() || (GATING_LC.get((sc + '|' + id).toLowerCase()) || {}).inside !== arena[0]) continue;
       const p = CO.PURSE.find((x) => x[1] === save) || fail(`${scene}: its arena drops ${save}, which js/collectibles.js PURSE doesn't name`);
       got.push((D.ITEMS.find((x) => x.id === p[0]) || fail(`no item ${p[0]}`)).name);

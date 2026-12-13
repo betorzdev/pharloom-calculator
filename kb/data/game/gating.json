@@ -51,6 +51,7 @@
   },
   "Ant_04_mid|Generic Pilgrim Horned": {
    "never": true,
+   "outside": true,
    "removedBy": [
     "hasDash"
    ]
@@ -90,6 +91,9 @@
   },
   "Ant_05b|ant_lever_persistent": {
    "world": "normal"
+  },
+  "Ant_05b|rosary_shrine_small": {
+   "outside": true
   },
   "Ant_05c|Gilly": {
    "world": "normal"
@@ -135,6 +139,9 @@
   "Arborium_07|Collectable Item Pickup Battle": {
    "inside": "Battle Scene"
   },
+  "Arborium_09|Breakable Window": {
+   "outside": true
+  },
   "Arborium_09|Moss Vine Cluster": {
    "flags": [
     "arborium_09_oneWay"
@@ -158,6 +165,7 @@
    ]
   },
   "Bay_Cave_07|Collectable Item Pickup Snag": {
+   "outside": true,
    "removedBy": [
     "collectedBayKelpPsalmCylinder"
    ]
@@ -267,6 +275,9 @@
   "Bellshrine_02|Bellshrine Sequence": {
    "world": "normal"
   },
+  "Bellshrine_05|Song_lever_side old": {
+   "outside": true
+  },
   "Belltown_Shrine|Bellshrine Sequence Bellhart": {
    "world": "normal"
   },
@@ -274,6 +285,7 @@
    "world": "act3"
   },
   "Belltown|Pilgrim Fisher NPC Walker": {
+   "outside": true,
    "world": "normal"
   },
   "Belltown|Pin Pilgrim": {
@@ -291,6 +303,9 @@
    ],
    "withPerson": "Bellway Pilgrim",
    "world": "normal"
+  },
+  "Bellway_03|Secret Mask New (1)": {
+   "unsaved": true
   },
   "Bellway_08|Sherma BellBench NPC": {
    "removedBy": [
@@ -312,7 +327,8 @@
    "inside": "Battle Scene",
    "removedBy": [
     "greatBoneGateOpened"
-   ]
+   ],
+   "unsaved": true
   },
   "Bone_02|Black_Thread_Core": {
    "world": "act3"
@@ -503,7 +519,8 @@
    "world": "act3"
   },
   "Bone_East_07|Secret Mask New (1)": {
-   "inside": "explode_wall (6)"
+   "inside": "explode_wall (6)",
+   "unsaved": true
   },
   "Bone_East_07|Secret Mask New (2)": {
    "inside": "explode_wall (7) - boneEast07_openedMidRoof"
@@ -576,6 +593,9 @@
   },
   "Bone_East_18b|Collectable Item Pickup": {
    "inside": "ant_item_string"
+  },
+  "Bone_East_18c|Remasker New Sharp": {
+   "outside": true
   },
   "Bone_East_18|Ant Chest": {
    "never": true
@@ -705,7 +725,8 @@
    "never": true
   },
   "Clover_19|thread_memory_orb_source": {
-   "never": true
+   "never": true,
+   "outside": true
   },
   "Cog_04|Black_Thread_Core": {
    "world": "act3"
@@ -855,6 +876,9 @@
   "Coral_44|Coral Crust Wall Mid (1)": {
    "breaks": "Secret Mask New Sharp Ultra"
   },
+  "Cradle_01|Inverse Remasker": {
+   "outside": true
+  },
   "Cradle_03|Abyss_Collapse_Wall": {
    "never": true
   },
@@ -920,6 +944,12 @@
     "docks_02_shortcut_right"
    ]
   },
+  "Dock_03c|Breakable Wall_Silhouette": {
+   "outside": true
+  },
+  "Dock_03d|Breakable Wall_Silhouette": {
+   "outside": true
+  },
   "Dock_03|Collectable Item Pickup": {
    "inside": "City Shard Chest"
   },
@@ -940,6 +970,15 @@
   },
   "Dock_11|Needolin Memory": {
    "inside": "Memory Orb Challenge"
+  },
+  "Dust_01|Remasker New Sharp Ultra": {
+   "outside": true
+  },
+  "Dust_01|Secret Mask New": {
+   "outside": true
+  },
+  "Dust_02|Dust_02Gate": {
+   "outside": true
   },
   "Dust_02|Prince Cell Door": {
    "flags": [
@@ -1112,17 +1151,29 @@
    ],
    "world": "normal"
   },
+  "Hang_02|Breakable Window (1)": {
+   "outside": true
+  },
+  "Hang_03_top|Breakable Window (1)": {
+   "outside": true
+  },
   "Hang_03_top|lamp_hang_top": {
    "world": "normal"
   },
   "Hang_03|Black_Thread_Core_Citadel": {
    "world": "act3"
   },
+  "Hang_03|Breakable Window (1)": {
+   "outside": true
+  },
   "Hang_04_boss|Start Range": {
    "inside": "Battle Scene"
   },
   "Hang_04|Battle Scene Act3": {
    "world": "act3"
+  },
+  "Hang_04|Breakable Window (1)": {
+   "outside": true
   },
   "Hang_04|City Merchant Scavenge Generic": {
    "world": "normal"
@@ -1147,11 +1198,26 @@
   "Hang_06_bank|rosary_string_small_half": {
    "world": "normal"
   },
+  "Hang_08|Breakable Window (1)": {
+   "outside": true
+  },
+  "Hang_09|Breakable Window (1)": {
+   "outside": true
+  },
+  "Hang_10|Breakable Window (1)": {
+   "outside": true
+  },
   "Hang_12|Collectable Item Pickup": {
    "world": "act3"
   },
   "Hang_13|Black_Thread_Core": {
    "world": "act3"
+  },
+  "Hang_13|Breakable Window (1)": {
+   "outside": true
+  },
+  "Hang_15|Breakable Window (1)": {
+   "outside": true
   },
   "Hang_17b|Collectable Item Pickup": {
    "never": true
@@ -1210,13 +1276,16 @@
    ]
   },
   "Library_11b|Needolin Memory": {
-   "inside": "Memory Orb Challenge (1)"
+   "inside": "Memory Orb Challenge (1)",
+   "outside": true
   },
   "Library_12|Remasker": {
-   "inside": "One Way Wall"
+   "inside": "One Way Wall",
+   "unsaved": true
   },
   "Library_12|Remasker (1)": {
-   "inside": "One Way Wall"
+   "inside": "One Way Wall",
+   "unsaved": true
   },
   "Library_13b|Collectable Item Pickup - Quill Purple": {
    "world": "act3"
@@ -1231,6 +1300,9 @@
   },
   "Library_16|Collectable Item Pickup": {
    "inside": "Music Box Sequence - EDITED"
+  },
+  "Memory_Ant_Queen|Col_Glow_Remasker": {
+   "unsaved": true
   },
   "Memory_Coral_Tower|Coral Warrior": {
    "never": true
@@ -1413,6 +1485,12 @@
     "metSwampMuckmen"
    ]
   },
+  "Shadow_18|Remasker": {
+   "unsaved": true
+  },
+  "Shadow_20|Remasker New (3)": {
+   "outside": true
+  },
   "Shadow_20|Swamp Muckman FG": {
    "removedBy": [
     "metSwampMuckmen"
@@ -1524,7 +1602,8 @@
    "inside": "One Way Wall"
   },
   "Slab_03|Secret Mask New": {
-   "inside": "One Way Wall (1)"
+   "inside": "One Way Wall (1)",
+   "unsaved": true
   },
   "Slab_03|Slab Lock (1)": {
    "flags": [
@@ -1535,6 +1614,9 @@
    "flags": [
     "slab_05_gateOpen"
    ]
+  },
+  "Slab_03|Slab Lock (3)": {
+   "outside": true
   },
   "Slab_05|Slab Lock (2)": {
    "flags": [
@@ -1583,7 +1665,8 @@
   "Slab_21|Slab Lock": {
    "flags": [
     "slab_17_openedGateRight"
-   ]
+   ],
+   "outside": true
   },
   "Slab_22|Remasker New": {
    "inside": "Collapser Small (2)"
@@ -1622,6 +1705,9 @@
   "Song_05|Black_Thread_Core_Citadel": {
    "world": "act3"
   },
+  "Song_05|Remasker New": {
+   "unsaved": true
+  },
   "Song_07|thread_memory": {
    "world": "normal"
   },
@@ -1654,6 +1740,9 @@
   },
   "Song_17|black_thread_impacter (2)": {
    "world": "act3"
+  },
+  "Song_19_entrance|Song_lever_side": {
+   "outside": true
   },
   "Song_24|Chest": {
    "never": true,
@@ -1751,6 +1840,9 @@
    ],
    "world": "act3"
   },
+  "Tube_Hub|Remasker (1)": {
+   "unsaved": true
+  },
   "Tube_Hub|Remasker Pre Hub Left": {
    "world": "normal"
   },
@@ -1759,6 +1851,9 @@
   },
   "Tube_Hub|Understore Lever": {
    "world": "normal"
+  },
+  "Tut_01b|remask right": {
+   "unsaved": true
   },
   "Tut_01|Bone Thumper": {
    "world": "normal"
@@ -1809,6 +1904,9 @@
   },
   "Under_01|Breakable Wall": {
    "never": true
+  },
+  "Under_01|Remasker": {
+   "unsaved": true
   },
   "Under_02|Barrel Plat Lift DROPPER": {
    "removedBy": [
@@ -1862,6 +1960,18 @@
   "Under_19b|Collectable Item Pickup - Tool Metal": {
    "inside": "tool_metal_deposit"
   },
+  "Under_20|Silk Grub Large Cocoon": {
+   "outside": true
+  },
+  "Under_20|Silk Grub Small Cocoon 1": {
+   "outside": true
+  },
+  "Under_20|Silk Grub Small Cocoon 1 (1)": {
+   "outside": true
+  },
+  "Under_20|Silk Grub Small Cocoon 2": {
+   "outside": true
+  },
   "Under_27|Black_Thread_Core": {
    "world": "act3"
   },
@@ -1913,7 +2023,8 @@
    "inside": "Boss Scene"
   },
   "Weave_08|Needolin Memory": {
-   "inside": "Memory Orb Challenge (1)"
+   "inside": "Memory Orb Challenge (1)",
+   "outside": true
   },
   "Wisp_05|Collectable Item Pickup - Tool Metal": {
    "inside": "tool_metal_deposit"
@@ -1926,6 +2037,130 @@
   }
  },
  "patch": "1.1.33339",
+ "people": {
+  "ant_04_mid": {
+   "MAPPER": "normal"
+  },
+  "belltown": {
+   "BELLHART_GREETER": "act3",
+   "FISHER_NPC": "normal"
+  },
+  "belltown_07": {
+   "FISHER_NPC": "normal"
+  },
+  "bone_09": {
+   "GARMOND": "act3"
+  },
+  "bone_10": {
+   "FIXER": "act3",
+   "FLEAMASTER": "normal",
+   "FLEA_LECH": "normal",
+   "FLEA_TRACKER": "normal",
+   "SHERMA_PILGRIM": "act3"
+  },
+  "bone_11": {
+   "GARMOND": "act3"
+  },
+  "bone_12": {
+   "GRINDLE": "normal",
+   "LADYBUG_LARGE": "normal"
+  },
+  "bone_east_02": {
+   "GARMOND": "act3"
+  },
+  "bone_east_05": {
+   "GARMOND": "act3"
+  },
+  "bone_east_10": {
+   "SHERMA_PILGRIM": "normal"
+  },
+  "bone_east_10_room": {
+   "PILGRIM_REST_SHOP": "normal"
+  },
+  "bone_east_14": {
+   "GARMOND": "act3"
+  },
+  "bonetown": {
+   "BB_PILGRIM_HORNED": "normal",
+   "BB_PILGRIM_ROUND": "normal",
+   "BB_SHOPKEEP": "normal",
+   "BONETOWN_FUNERAL_LEADER": "normal",
+   "CHURCHKEEPER": "normal",
+   "FIXER": "normal",
+   "QUEST_BOARD": "normal",
+   "SHERMA_PILGRIM": "normal"
+  },
+  "coral_02": {
+   "GARMOND": "act3"
+  },
+  "coral_judge_arena": {
+   "JUDGE_GATE_PILGRIM": "normal"
+  },
+  "dock_10": {
+   "BALLOW": "normal"
+  },
+  "dust_shack": {
+   "DUST_TRADERS_1": "normal",
+   "DUST_TRADERS_2": "normal"
+  },
+  "greymoor_05": {
+   "GARMOND": "act3"
+  },
+  "greymoor_07": {
+   "GARMOND": "normal"
+  },
+  "halfway_01": {
+   "HH_PATRON_LEFT": "normal",
+   "HH_PATRON_RIGHT": "normal",
+   "SHERMA_PILGRIM": "normal"
+  },
+  "hang_12": {
+   "LAST_CONDUCTOR": "normal"
+  },
+  "library_09": {
+   "GARMOND": "normal"
+  },
+  "peak_07": {
+   "PINSTRESS": "act3"
+  },
+  "room_huntress": {
+   "HUNTRESS": "normal",
+   "HUNTRESS_RUNT": "act3"
+  },
+  "shellwood_01": {
+   "FISHER_NPC": "normal"
+  },
+  "shellwood_04b": {
+   "GARMOND": "act3"
+  },
+  "song_01": {
+   "GARMOND": "normal"
+  },
+  "song_02": {
+   "GARMOND": "normal"
+  },
+  "song_04": {
+   "GREEN_PRINCE": "normal"
+  },
+  "song_08": {
+   "GRINDLE": "normal"
+  },
+  "song_13": {
+   "GARMOND": "normal"
+  },
+  "song_17": {
+   "GARMOND": "normal"
+  },
+  "song_enclave": {
+   "CARETAKER": "normal",
+   "ENCLAVE_PILGRIM": "normal",
+   "ENCLAVE_PILGRIM_ACT2": "normal",
+   "ENCLAVE_PILGRIM_ACT2_LARGE": "normal",
+   "ENCLAVE_PILGRIM_ACT3": "act3",
+   "ENCLAVE_PILGRIM_LARGE_ACT3": "act3",
+   "SHERMA": "normal"
+  }
+ },
  "receptacles": [
   [
    "Bay_Fort_08",
