@@ -262,3 +262,17 @@ test('a save in a slot that isn\'t active isn\'t migrated, even without ladders'
   assert.equal(S.migrateFree(s), false);
   assert.equal(S.read(s).slots[1]['pharloom.progress'], undefined);
 });
+
+// read() parses the text only when it changes (the screens ask hundreds of times a render): never an old answer, nor one a caller changed.
+test('what is read follows the storage, and each reading is its own copy', () => {
+  const four = (active, build) => JSON.stringify({ active, slots: { 3: { 'pharloom.build': build } } });
+  const s = fakeStore({ 'pharloom.saves': four(1, 'v=1&needle=1') });
+  const a = S.read(s);
+  a.active = 4; a.slots[3]['pharloom.build'] = 'changed'; a.slots[2] = {}; delete a.slots[3];
+  assert.deepEqual(S.read(s), { active: 1, slots: { 3: { 'pharloom.build': 'v=1&needle=1' } } }, 'a caller\'s changes stay its own');
+  s.setItem('pharloom.saves', four(2, 'v=1&needle=2'));   // another tab of the site
+  assert.deepEqual(S.read(s), { active: 2, slots: { 3: { 'pharloom.build': 'v=1&needle=2' } } });
+  assert.deepEqual(S.read(fakeStore()), { active: S.FREE, slots: {} }, 'nor another storage\'s');
+  s.removeItem('pharloom.saves');
+  assert.deepEqual(S.read(s), { active: S.FREE, slots: {} });
+});

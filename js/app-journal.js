@@ -264,15 +264,16 @@
     hjShow(node) { prefs.hjAll = node.dataset.value === 'all'; savePrefs(); render(); },
     hjBy(node) { prefs.hjBy = node.dataset.value; savePrefs(); render(); },
   });
+  // Each entry asks for the game: read once, as in a render (js/app-saves.js oneReading; one cached from before it hasn't it).
+  const once = (fn) => (App.oneReading ? App.oneReading(fn) : fn());
   // The search filters as you type; only the portraits are repainted, so the field keeps its focus.
   document.addEventListener('input', (e) => {
     if (!e.target.matches || !e.target.matches('[data-act="hjQuery"]')) return;
     query = e.target.value;
     const old = document.querySelector('.hj-shelf');
     if (!old) return;
-    const { g, list } = states();
     const box = document.createElement('div');
-    box.innerHTML = shelf(list, g);
+    once(() => { const { g, list } = states(); box.innerHTML = shelf(list, g); });
     old.replaceWith(box.firstElementChild);
   });
 })();

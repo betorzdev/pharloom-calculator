@@ -9,17 +9,15 @@
      flag, so it never loops); if it's still missing, boot as before and tell the counter once. */
   const PARTS = [
     ['js/i18n.js', 'i18n'], ['js/data.js', 'data'], ['js/journal.js', 'journal'], ['js/journal-rooms.js', 'journalRooms'],
-    ['js/enemies.js', 'enemies'], ['js/enemy-damage.js', 'enemyDamage'], ['js/phases.js', 'phases'],
-    ['js/gauntlets.js', 'gauntlets'], ['js/collectibles.js', 'collectibles'], ['js/map.js', 'map'], ['js/graph.js', 'graph'],
+    ['js/enemies.js', 'enemies'], ['js/gauntlets.js', 'gauntlets'], ['js/collectibles.js', 'collectibles'], ['js/map.js', 'map'], ['js/graph.js', 'graph'],
     ['js/rooms.js', 'rooms'], ['js/map-paint.js', 'mapPaint'], ['js/benches.js', 'benches'], ['js/completion.js', 'completion'],
     ['js/changes.js', 'changes'], ['js/hero.js', 'hero'], ['js/crest-slots.js', 'crestSlots'], ['js/engine.js', 'engine'],
-    ['js/stagger.js', 'stagger'], ['js/fight.js', 'fight'], ['js/codec.js', 'codec'], ['js/saves.js', 'saves'],
-    ['js/quests.js', 'quests'], ['js/acts.js', 'acts'], ['js/how.js', 'how'], ['js/spots.js', 'spots'],
+    ['js/codec.js', 'codec'], ['js/saves.js', 'saves'], ['js/quests.js', 'quests'], ['js/acts.js', 'acts'], ['js/how.js', 'how'], ['js/spots.js', 'spots'],
     ['js/people.js', 'people'], ['js/requires.js', 'requires'], ['js/reelbugs.js', 'reelbugs'], ['js/map-fixes.js', 'mapFixes'], ['js/mark-fit.js', 'markFit'],
     ['js/savefile.js', 'savefile'], ['js/live.js', 'live'], ['js/handoff.js', 'handoff'], ['js/app.js', 'app'],
     ['js/app-saves.js', 'app.activeSlot'], ['js/app-home.js', 'app.screens.home'], ['js/app-game.js', 'app.screens.game'],
     ['js/app-progress.js', 'app.freeMark'], ['js/app-tools.js', 'app.adoptBuild'], ['js/app-journal.js', 'app.screens.journal'],
-    ['js/app-fight.js', 'app.gauntletName'], ['js/app-map.js', 'app.mapHas'], ['js/app-reelbugs.js', 'app.reelMarks'], ['js/app-map-admin.js', 'app.mapFixes'],
+    ['js/app-map.js', 'app.mapHas'], ['js/app-reelbugs.js', 'app.reelMarks'], ['js/app-map-admin.js', 'app.mapFixes'],
     ['js/app-hornet.js', 'app.hornet'], ['js/knight-moves.js', 'KNIGHT'], ['js/app-sister.js', 'app.sister'],
     ['js/app-handoff.js', 'app.handoffMark'],
   ];
@@ -69,4 +67,10 @@
   // The saves read again by today's code (js/app-saves.js), and the one you're in, if it follows the game's file, starts watching it.
   if (App.refreshSlots) App.refreshSlots();
   if (App.liveStart) App.liveStart();
+  /* The Map's marks, some three thousand, that the Map, Progress, the Journal and the Inventory ask for:
+     made once the page is at rest, so the first of them you open doesn't wait for it (half of that
+     visit's time on a phone, 13-Dec-2026). A browser without requestIdleCallback (Safari) makes them then. */
+  if (window.requestIdleCallback && App.oneReading && App.mapApi && App.mapApi.byKey) {
+    addEventListener('load', () => requestIdleCallback(() => { try { App.oneReading(App.mapApi.byKey); } catch (e) { /* the screen that asks will say */ } }));
+  }
 })();
