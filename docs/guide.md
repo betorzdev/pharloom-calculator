@@ -855,12 +855,19 @@ while the wish is on, as the game shows him one at a time; the rescues and
   up, else by the shortcut), both in Free mode. Off at first.
   The hunts whose things only enemies give while the wish is taken (Garb of the Pilgrims,
   Flexile Spines, Crawbug Clearing, Roach Guts, Fine Pins, Cloaks of the Choir and Advanced
-  Alchemy) have no marks: the card of their Wishwall or of whoever asks has «Where to hunt: …»
-  for each one still open, which shows only the rooms where those enemies are, one Journal
+  Alchemy) have no marks there: they come with the wish (Wishes in progress, below). On the card of
+  their Wishwall or of whoever asks, **each wish has its own round pin**, as has a wish whose things
+  have marks, and with a save only once it can be taken (Advanced Alchemy's, not while Alchemist's
+  Assistant is still to do). A hunt's shows only the rooms where those enemies are, one Journal
   portrait per room, the room with the most first, stepped with ‹ ›. Each room's card says what
   the enemy gives there and for which wish, and with the wish taken how many you have of how many
   («You have 7 of 12»). In Progress, a hunt taken and still short has its pin open those rooms,
   the nearest first. Broodfeast's organs come from any enemy a Tool kills, so it has none.
+  **Wishes in progress**, with a save and on at first, is what the wishes you've taken still ask
+  for: their things (out of «What a wish asks for» while the wish is on) and, for a hunt, the five
+  rooms with most enemies, each mark the thing asked for with how many enemies are in the room. Its
+  card says which enemies drop it, how many you have of how many, and «Hunt» opens every room when
+  there are more. They go once you have enough.
 - **Secrets**, off at first: the breakable walls (the
   one-way ones are among the shortcuts; Bone_12's two cell doors, struck open with no key, among
   them; each wall its own mark, even where breaking one breaks the next, as three in the Sands of

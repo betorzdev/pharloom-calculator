@@ -2984,6 +2984,8 @@ html:has(.mp.is-full) { overflow: hidden; }
 /* How it's had (2 A): who, the wish, the boss, each a way to its mark; the price as the rosary and the figure. */
 .mp-card-how { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); color: var(--ink-2); }
 .mp-hi { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; }
+/* A wish of who offers it, its round pin at the row's end. */
+.mp-wish { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex: 1 0 100%; min-height: var(--sp-6); }
 button.mp-hi { cursor: pointer; color: var(--ink); }
 button.mp-hi > span { text-decoration: underline; text-decoration-color: var(--line-ctl); text-underline-offset: 3px; }
 button.mp-hi:is(:hover, :focus-visible) > span { text-decoration-color: currentColor; color: var(--ink-strong); }
@@ -3002,6 +3004,10 @@ button.mp-hi:is(:hover, :focus-visible) > span { text-decoration-color: currentC
    Tasks tab's (.pg-step); the count's figure at the line's size, not the card's name's. */
 .mp-card-steps { display: grid; gap: var(--sp-half); font-size: var(--fs-xs); color: var(--ink-2); }
 .mp-card-steps > span { display: block; }
+/* Who drops a hunt's thing in a room, each with its portrait and how many. */
+.mp-foes { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); }
+.mp-card-steps > .mp-foe { display: flex; align-items: center; gap: var(--sp-1); }
+.mp-foe img { width: calc(var(--sp-4) + var(--sp-2)); height: calc(var(--sp-4) + var(--sp-2)); object-fit: contain; flex: none; }
 .mp-card-steps .pg-step { vertical-align: bottom; }
 .mp-card-steps .pg-step-n b { font-size: inherit; }
 /* Needs (5 A, 6 A, 7 B): under how it's had, a hairline above; a chip each, the ways of an «or»

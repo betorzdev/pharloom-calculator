@@ -80,3 +80,14 @@ test('on a phone the card lies along the map, scrolling inside, never past its b
   assert.match(CSS, /max-height: var\(--card-max, none\); overflow-y: auto;/);
   assert.match(CSS, /\.mp-card-wrap\.is-sheet \{ left: var\(--sp-2\); right: var\(--sp-2\); transform: none; \}/);
 });
+
+test('a wish in progress is on the Map by itself, and each wish has its own pin on the card (step 6i)', () => {
+  assert.match(MAP, /const FIRST_ON = \[[^\]]*'doing'\]/);
+  assert.match(MAP, /const OWN_ONLY = new Set\(\[[^\]]*'doing'\]\)/);
+  // After the fixes: what fixed() skips (OWN_ONLY) would lose its place moved by hand.
+  assert.match(MAP, /return inProgress\(fixed\(out\), g, own\);/);
+  assert.ok(STR.mapLayer_doing);
+  const card = MAP.slice(MAP.indexOf("kind === 'board' || kind === 'giver'"), MAP.indexOf("} else if (kind === 'hunt')"));
+  assert.match(card, /wishRow\(x, m\.quests\)/);
+  assert.ok(!card.includes('huntAbs'), 'no «Hunt» of the whole card');
+});

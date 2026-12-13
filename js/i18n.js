@@ -413,6 +413,7 @@
     mapLayer_people:{ es: 'Quien da algo del 100 %', en: 'Who gives a 100% thing' },
     // The wishes and the main objectives (js/spots.js TASKS). No game source: written for context.
     mapLayer_wspots:{ es: 'Dónde se concede un deseo', en: 'Where a wish is granted' },   // WISH_GRANTED, FIRST_WISH_DESC: the game grants wishes
+    mapLayer_doing: { es: 'Deseos en curso', en: 'Wishes in progress' },
     mapLayer_qitems:{ es: 'Lo que pide un deseo', en: 'What a wish asks for' },
     mapLayer_goals: { es: 'Objetivos', en: 'Objectives' },   // TASKLIST_INTRO_PREFIX, TASKLIST_INTRO_2
     mapLayer_cocoon:{ es: 'Tu capullo', en: 'Your cocoon' },

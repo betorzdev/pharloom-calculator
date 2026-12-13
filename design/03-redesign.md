@@ -61,6 +61,7 @@ the work up reads it first, then the step it's on.
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
+| 6i | A wish in progress on the Map: what it asks for and a hunt's best rooms, on by themselves; each wish its own pin on the giver's card | **Built** (13 Dec) | `136-hunt-marks-variants.html` (deleted once built) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3128,3 +3129,18 @@ with the four that only stand in the flight off the Dauntilus. What wasn't had a
 (`person: 'DAUNTILUS'`) once `upgradedSeafarerCrest` takes her stop away. Two are real, with a way in
 and no save that took it: Bone_East_08's, up the shaft at its right end (the Treasure Tracker points to
 it), and Hang_06_bank's, under the hatch in the corridor's floor (struck open from above).
+
+## Step 6i · A wish in progress on the Map
+
+13 December 2026. From the plasmium wishes: the first one's buds were on a layer off at first, and
+the second (a hunt) had no marks, only one «Hunt» under both wishes on Zylotol's card, which read as
+the first's while it was the second's. `136-hunt-marks-variants.html`, captures of a prototype over
+real saves (one hunt, three at once, the pilgrims' thirty rooms): 1 · when its marks show, **A** by
+themselves, a hunt's five rooms with most enemies, B by themselves, every room, C with the layer's
+switch, D only from «Hunt»; 2 · the mark, **A** the thing asked for and how many enemies, B with no
+number, C the enemy's portrait; 3 · the giver's card, **A** a round pin at each wish's end, only once
+it can be taken, B a labelled button, C as it was. Albert's choice: A in the three.
+
+Built: `inProgress()` (`js/app-map.js`), the layer `doing` («Wishes in progress»), on once in a stored
+list of layers; `wishRow()` for the card, which reads what offers a wish from `js/requires.js` WISHES;
+the hunts' pictures from the game (`tools/extract-item-icons.py`, `assets/map/icons/hunts/`).

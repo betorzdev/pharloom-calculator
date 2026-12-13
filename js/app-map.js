@@ -182,6 +182,8 @@
     L('wspot', () => t('mapLayer_wspots'), ICON('qi_wayfarer')),
     L('qitem', () => t('mapLayer_qitems'), ICON('_0007_shell_flower_purple_icon')),
     L('goal', () => t('mapLayer_goals'), PIN('quest_map_icon_citadel_seeker')),
+    // What your wishes taken still ask for (inProgress): the things, and the hunts' best rooms.
+    L('doing', () => t('mapLayer_doing'), 'assets/icons/wishes/hunt.webp'),
   ];
   const LAYER = new Map(LAYERS.map((l) => [l.id, l]));
   /* The sets: one switch in the selector for several layers, its caret opening them one by one
@@ -210,7 +212,7 @@
     ['fights', ['gauntlet', 'boss', 'void-mass', 'journal']],
     ['people', ['shakra', 'person', 'npc']],
     // The game's Tasks (PANE_QUESTS): the wishes and the main objectives (design/03-redesign.md, step 6).
-    ['quests', ['wishwall', 'giver', 'wspot', 'qitem', 'goal', 'bellshrine']],
+    ['quests', ['wishwall', 'giver', 'doing', 'qitem', 'wspot', 'goal', 'bellshrine']],
     ['secrets', ['wall', 'masked', 'silk-cocoon']],
   ];
   // A group's switches as the legend shows them: without a save, none of the layers only a save has.
@@ -223,12 +225,12 @@
     'tools-yellow', 'crests', 'skills', 'everbloom'];
   /* On at first: the whole 100%, the abilities outside it, what leads to it (Memory Lockets, Lost
      Fleas, Old Hearts, Melodies, Craftmetal, Pale Oil), the stations (the Seaswimmer's stops among
-     them), the Flea Caravan, the gauntlets and bosses, and your cocoon. */
-  const FIRST_ON = [...HUNDRED, 'arts-other', 'memory-locket', 'flea', 'old-heart', 'melody', 'craftmetal', 'pale-oil', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'gauntlet', 'boss', 'cocoon'];
+     them), the Flea Caravan, the gauntlets and bosses, your cocoon and what your wishes ask for. */
+  const FIRST_ON = [...HUNDRED, 'arts-other', 'memory-locket', 'flea', 'old-heart', 'melody', 'craftmetal', 'pale-oil', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'gauntlet', 'boss', 'cocoon', 'doing'];
   // So many they'd hide the map: drawn only close up; from afar, a count per room.
   const FINE = new Set(['rosary-cache', 'shard-cache', 'wall', 'bead', 'masked']);
   // The layers that only a save can say anything about.
-  const OWN_ONLY = new Set(['cocoon', 'journal']);
+  const OWN_ONLY = new Set(['cocoon', 'journal', 'doing']);
   /* Passages: the extras that open a way (js/spots.js EXTRAS, from the game's scenes), each drawn
      as its layer's: the mark's name, and the game's art where it reads at a mark's size, else the
      glyph (design/03-redesign.md, step 6). A pressure plate goes among the levers; a one-way wall the completionist
@@ -290,6 +292,13 @@
     else if (!prefs.mapSeaswimmer) {
       if (!prefs.mapLayers.includes('seaswimmer')) prefs.mapLayers = [...prefs.mapLayers, 'seaswimmer'];
       prefs.mapSeaswimmer = true;
+      savePrefs();
+    }
+    // The wishes in progress came after the lists stored before them: on in them once.
+    if (!Array.isArray(prefs.mapLayers)) prefs.mapDoing = true;
+    else if (!prefs.mapDoing) {
+      if (!prefs.mapLayers.includes('doing')) prefs.mapLayers = [...prefs.mapLayers, 'doing'];
+      prefs.mapDoing = true;
       savePrefs();
     }
     if (Array.isArray(prefs.mapLayers)) return prefs.mapLayers.flatMap((k) => (k === 'tools' ? ['tools-red', 'tools-blue', 'tools-yellow'] : [k])).filter((k) => LAYER.has(k));
@@ -852,7 +861,44 @@
     }
     // The reelbugs; the other waters they bite in, close up; and each one's own waters, which show only in a focus.
     if (App.reelMarks) App.reelMarks(add, own, dot, () => badge('reelspot', GLYPH.hook));
-    return fixed(out);
+    return inProgress(fixed(out), g, own);
+  }
+  /* The wishes taken and still short (design/03-redesign.md, step 6i): what each asks for leaves the
+     layer «What a wish asks for» for its own, on at first; and a hunt (js/spots.js HUNTS) gets a mark
+     in its HUNT_BEST rooms with most enemies, as this Act has them, the thing it asks for and how many
+     enemies are there (the rest, by the card's «Hunt»). Gone once Hornet has enough, or the wish is
+     done. After the fixes, so a mark moved by hand stays where it was moved. */
+  const HUNT_BEST = 5;
+  const wishSlug = (q) => lower(q).replace(/ /g, '-');
+  const huntAsk = (q) => QU.CHAIN[q].asks.find((a) => a.save === HUNTS[q][0]);
+  function inProgress(list, g, own) {
+    if (!own) return list;
+    const doing = new Set((own.taken || []).filter((q) => QU.CHAIN[q] && !wishDone(g, q)));
+    const lacks = (a) => ((own.carried || {})[a.save] || 0) < a.n;
+    for (const m of list) {
+      if (m.layer !== 'qitem' || m.got || m.lost || !doing.has(m.quest)) continue;
+      const asks = (QU.CHAIN[m.quest].asks || []).filter((a) => a.kind === 'item' && a.save);
+      if (!asks.length || asks.some(lacks)) m.layer = 'doing';
+    }
+    const beasts = new Map(list.filter((m) => m.layer === 'beast').map((m) => [m.key, m]));
+    for (const q of Object.keys(HUNTS)) {
+      if (!doing.has(q) || !lacks(huntAsk(q))) continue;
+      const rooms = new Map();
+      for (const [key, scene, n] of HUNTS[q][1]) {
+        const e = J.BOOK.find((x) => x.key === key), b = e && beasts.get('beast:' + e.id + ':' + lower(scene));
+        if (!b || b.off) continue;
+        const r = rooms.get(lower(scene)) || { b, n: 0, foes: [] };
+        r.n += n; r.foes.push([e.id, n]); rooms.set(lower(scene), r);
+      }
+      const best = [...rooms.values()].sort((x, y) => y.n - x.n);
+      for (const r of best) r.foes.sort((x, y) => y[1] - x[1]);
+      for (const { b, n, foes } of best.slice(0, HUNT_BEST)) {
+        list.push({ key: 'hunt:' + wishSlug(q) + ':' + lower(b.scene), layer: 'doing', scene: b.scene, at: b.at, fix: b.fix, got: false, lost: null,
+          name: pick(huntAsk(q).name), sub: pick(QU.CHAIN[q].name), quest: q, n, foes, rest: best.length > HUNT_BEST,
+          draw: (s, ti, k, c) => dot('doing', `assets/map/icons/hunts/${wishSlug(q)}.webp`, s, ti, k, c) });
+      }
+    }
+    return list;
   }
   /* js/map-fixes.js, last of all (and in the admin mode, js/app-map-admin.js, its unsaved
      changes): a mark moved where it really goes (fix), one hidden (in the admin mode kept,
@@ -1050,7 +1096,7 @@
   /* `m.size`: a mark drawn bigger or smaller than the rest, `m.tag` a figure under it, `m.lit` its rim lit
      (a reelbug's waters, js/app-reelbugs.js). */
   const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
-        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
+        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? FOES_DISC(m.n) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
   // One shape in the mark's units, centred; the card's seal draws the same (design/120, 1 A).
   const TICK_SHAPE = '<circle r="0.22"/><path d="M-0.11 0 L-0.03 0.08 L0.12 -0.09"/>';
@@ -1060,6 +1106,8 @@
   const GIVER_DISC = `<g class="mp-giver" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><image href="${HERALD}" x="0.2" y="0.2" width="0.32" height="0.32"/></g>`;
   // What a water gives once (js/app-reelbugs.js): the same disc, the hook inside.
   const HOOK_DISC = `<g class="mp-giver is-hook" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><svg class="mp-glyph" x="0.23" y="0.23" width="0.26" height="0.26" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GLYPH.hook.replace(/<\/?svg[^>]*>/g, '')}</svg></g>`;
+  // How many enemies a hunt's room has (step 6i): a cluster's count, where the tick goes (it's never had).
+  const FOES_DISC = (n) => `<g class="mp-count" aria-hidden="true"><circle cx="0.36" cy="-0.36" r="0.22"/><text x="0.36" y="-0.35">${num(n)}</text></g>`;
   // What the game took away (design/86, 1 A): the tick's disc in --muted, a cross where the tick goes.
   const LOST_CROSS = '<g class="mp-cross" aria-hidden="true"><circle cx="0.36" cy="-0.36" r="0.22"/><path d="M0.29 -0.43 L0.43 -0.29 M0.43 -0.43 L0.29 -0.29"/></g>';
   const markTitle = (m) => [m.name, m.sub, m.act ? t('saveAct', { n: m.act }) : ''].filter(Boolean).join(' · ');
@@ -1266,7 +1314,7 @@
   window.addEventListener('resize', () => { if (document.querySelector('.hmB-canvas')) areaPaint(); });
 
   /* The layers whose things aren't had (a bench, a shop, a person): a count, not had of total. */
-  const PLAIN = new Set(['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'shakra', 'person', 'npc', 'cocoon']);
+  const PLAIN = new Set(['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'shakra', 'person', 'npc', 'cocoon', 'doing']);
   const CARET = '<svg class="mp-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1 L8 5 L3 9 Z" fill="currentColor"/></svg>';
   // The groups open: as left (prefs.mapOpen); at first all of them, on a phone the first two.
   /* «Your game» (the cocoon and the Journal) was a group before they went to Places and Fights: its
@@ -1332,9 +1380,9 @@
     // How many: of a layer whose things are had, had of total in a save (all of them in Free
     // mode); of the rest (places, people), how many show. A layer complete in --good.
     const tally = (ids) => {
-      // A group counts its layers but the cocoon, which isn't had nor many; the Journal's switch
+      // A group counts its layers but the cocoon and the wishes in progress, which aren't had; the Journal's switch
       // counts as the Journal does, had of total (design/64, 1 A).
-      if (ids.length > 1) ids = ids.filter((k) => k !== 'cocoon');
+      if (ids.length > 1) ids = ids.filter((k) => k !== 'cocoon' && k !== 'doing');
       const cs = ids.map((k) => count[k] || { all: 0, had: 0, shown: 0 });
       const sum = (f) => cs.reduce((a, c) => a + c[f], 0);
       if (!own) return [null, sum('all')];
@@ -1498,6 +1546,8 @@
      (js/spots.js HUNTS) have no mark; «Where to hunt» focuses the Journal's rooms of those enemies,
      one portrait per room (the entry with the most there), the room with the most first. */
   const HUNTS = SP.HUNTS || {};
+  // A thing a wish asks for, whichever layer it's in (a hunt's room isn't one).
+  const isAsked = (m) => (m.layer === 'qitem' || m.layer === 'doing') && !m.foes;
   App.mapHuntKeys = (quest) => {
     const at = (HUNTS[quest] || [])[1] || [], list = all().list, room = new Map(), total = new Map();
     for (const [key, scene, n] of at) {
@@ -2102,8 +2152,26 @@
     // Each as its emblem and name (design/119, 2 A); to: a way to where it's taken, when it's not here.
     const wishItems = (quests, to = false) => openWishes(quests).map((i) => {
       const q = questOf(i);
-      return { icon: wishIcon(i), name: pick(CO.WISHES[i][4]), to: to && q ? wishTo(q, list, g, own) : null };
+      return { i, icon: wishIcon(i), name: pick(CO.WISHES[i][4]), to: to && q ? wishTo(q, list, g, own) : null };
     });
+    /* Each wish of who offers it, with its own round pin to where it's done (step 6i, 3 A): a hunt's
+       rooms, or the things it asks for. Only once it can be: taken, or nothing known to be missing
+       before it's offered (its Act, what posts it, js/requires.js WISHES: the wish before it…). */
+    const offered = (i, q) => {
+      const n = App.wishNext ? App.wishNext(q, own) : null;
+      if (CO.WISHES[i][1] > own.act || (n && !n.posted && !n.free)) return false;
+      const rs = own.needsRead ? (((SS.requires || {}).WISHES || {})[q] || []).filter((r) => r.check != null).map((r) => ({ alt: r.alt, met: (own.needs || []).includes(r.check) })) : [];
+      const either = rs.filter((r) => r.alt);
+      return rs.every((r) => r.alt || r.met) && (!either.length || groupMet(either));
+    };
+    const wishRow = (x, quests) => {
+      const q = quests.filter((k) => wishOf(k) === x.i && !wishDone(g, k)).find((k) => HUNTS[k] || list.some((y) => y.quest === k && isAsked(y)));
+      const can = q && (!own || (own.taken || []).includes(q) || offered(x.i, q));
+      let pin = '';
+      if (can && HUNTS[q]) pin = App.mapHuntKeys(q).length ? `<button type="button" class="hj-pin" data-act="mapHunt" data-value="${esc(q)}" aria-label="${esc(t('mapHuntGo', { wish: x.name }))}" title="${esc(t('mapHuntGo', { wish: x.name }))}">${App.pin}</button>` : '';
+      else if (can) pin = App.groupPin('wish:' + q, list.filter((y) => y.quest === q && isAsked(y)).map((y) => y.key), x.name, 'hj-pin');
+      return `<span class="mp-wish">${hi(x)}${pin}</span>`;
+    };
     /* A step as the Tasks tab draws it (js/app-progress.js stepHtml; design/118, 2 A): its picture,
        its words a way to its marks on the Map (one shown, several as a focus; a wish, to where it's
        taken), its count with a save, how many it takes in Free mode. */
@@ -2222,7 +2290,7 @@
     const act = m.act ? t('saveAct', { n: m.act }) : '';
     card.tags = [act];
     // A lock's key and a silk wall's Silkspear are Needs chips; a task's wish is how it's had.
-    card.subs = [kind === 'giver' || kind === 'task' || m.lockKey || m.layer === 'silkwall' ? '' : m.sub];
+    card.subs = [kind === 'giver' || kind === 'task' || kind === 'hunt' || m.lockKey || m.layer === 'silkwall' ? '' : m.sub];
     // Had, with a save (or Free mode's marks): a tick on the picture, the words for a screen reader.
     const hadIs = (no = 'invMissing', yes = 'pgGot') => { if (g) { card.had = !!m.got; card.sr = t(m.got ? yes : no); } };
     if (kind === 'piece') {
@@ -2316,17 +2384,24 @@
       }
       // Where they are now (js/spots.js ALSO: Plinney, gone from Bellhart in Act 3).
       if (m.note) card.note = card.note ? m.note + '. ' + card.note : m.note;
-      if (m.quests) { const ws = wishItems(m.quests); card.how += ws.map(hi).join(''); left = left || ws.length > 0; card.acts += huntAbs(m.quests); }
+      if (m.quests) { const ws = wishItems(m.quests); card.how += ws.map((x) => wishRow(x, m.quests)).join(''); left = left || ws.length > 0; }
       if (g && !left && !m.trade) card.states = state(t('mapNothingLeft'));
     } else if (kind === 'board' || kind === 'giver') {
       /* A Wishwall: the wishes still open, and each one not on it yet with its next step, a way to
          it (wishSteps: design/118, 2 A). Who asks in person: their wishes, what each waits for in
          Needs. None left: a state. */
       const wall = kind === 'board', ws = wishItems(m.quests);
-      card.how = ws.slice(0, 6).map(hi).join('') + (ws.length > 6 ? `<span class="mp-hi-more">${esc(t('mapMore', { n: num(ws.length - 6) }))}</span>` : '');
+      card.how = ws.slice(0, 6).map((x) => wishRow(x, m.quests)).join('') + (ws.length > 6 ? `<span class="mp-hi-more">${esc(t('mapMore', { n: num(ws.length - 6) }))}</span>` : '');
       if (wall) card.steps = wishSteps(m.quests);
       if (g && !ws.length) card.states = state(t('mapNothingLeft'));
-      card.acts = huntAbs(m.quests);
+    } else if (kind === 'hunt') {
+      // Which wish, who drops it here (more than two kinds, as a dozen of pilgrims: their portraits
+      // alone, on one line), how many Hornet has; the rooms that have no mark, by «Hunt».
+      const few = m.foes.length <= 2, foeName = (id) => esc(pick(BOOK.get(id).name));
+      card.how = hi({ icon: wishIcon(wishOf(m.quest)), name: pick(QU.CHAIN[m.quest].name), to: wishTo(m.quest, list, g, own) });
+      card.steps = `<span class="mp-card-steps mp-foes">${m.foes.map(([id, n]) => `<span class="mp-foe" title="${foeName(id)}">${portrait(id)}<span class="${few ? '' : 'sr-only'}"${NT}>${foeName(id)}</span><span class="pg-step-n">×${num(n)}</span></span>`).join('')}</span>`;
+      card.states = state(count(m.name, (own.carried || {})[HUNTS[m.quest][0]] || 0, huntAsk(m.quest).n));
+      if (m.rest) card.acts = huntAbs([m.quest]);
     } else if (kind === 'task') {
       // What it's for (the wish, a way to where it's taken: the Wishwall, or who asks), whether it's done.
       if (!m.steps && QU.CHAIN[m.quest]) { const i = wishOf(m.quest);
@@ -2344,7 +2419,7 @@
         const cur = g ? names.find((x) => !x.done) : null;
         card.note = t('mapSteps', { list: names.map((x) => (g && x.done ? `${x.nm} (${t('mapDone')})` : x === cur ? `${x.nm} (${t('mapStepNow')})` : x.nm)).join(', ') });
       }
-      if (m.layer === 'qitem') hadIs(); else if (m.layer === 'wspot') hadIs('mapNotDone', 'mapWishGranted'); else hadIs('mapNotDone', 'mapDone');
+      if (isAsked(m)) hadIs(); else if (m.layer === 'wspot') hadIs('mapNotDone', 'mapWishGranted'); else hadIs('mapNotDone', 'mapDone');
     } else if (kind === 'extra') {
       const more = m.more || {};
       // How it's had: who sells it and the price, the fight that drops it, the gauntlet it's the reward of.
