@@ -159,7 +159,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1077,shop:jubilana:2',
+        to: 'extra:1061,shop:jubilana:2',
         check: 9,
         alt: null,
       },
@@ -298,7 +298,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de campana de buceo', en: 'Diving Bell Key', key: 'INV_NAME_DOCK_KEY' },
-        to: 'extra:1460',
+        to: 'extra:1434',
         check: 13,
         alt: null,
       },
@@ -364,7 +364,7 @@
       {
         kind: 'event',
         name: { es: 'Arrecife Punzante', en: 'Sharpshoal Reef', key: 'BAY_LOCATION_REEF' },
-        to: 'extra:882',
+        to: 'extra:872',
         check: 15,
         alt: null,
       },
@@ -426,7 +426,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1059',
+        to: 'extra:1043',
         check: 18,
         alt: null,
       },
@@ -531,7 +531,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1059',
+        to: 'extra:1043',
         check: 18,
         alt: null,
       },
@@ -554,7 +554,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1059',
+        to: 'extra:1043',
         check: 18,
         alt: null,
       },
@@ -623,7 +623,7 @@
       {
         kind: 'item',
         name: { es: 'Herramienta estropeada', en: 'Ruined Tool', key: 'INV_NAME_BROKEN_SILKSHOT' },
-        to: 'extra:1082',
+        to: 'extra:1066',
         check: 103,
         alt: null,
       },
@@ -639,7 +639,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
         check: 105,
         alt: null,
       },
@@ -648,7 +648,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
         check: 106,
         alt: 'a',
       },
@@ -682,7 +682,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
         check: 108,
         alt: null,
       },
@@ -745,7 +745,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1077,shop:jubilana:2',
+        to: 'extra:1061,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -940,7 +940,7 @@
       {
         kind: 'item',
         name: { es: 'Señuelo de saviavida', en: 'Lifeblood Lure', key: 'INV_NAME_LOCKET_LURE' },
-        to: 'extra:1481',
+        to: 'extra:1455',
         check: 127,
         alt: null,
       },
@@ -1024,21 +1024,21 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1073',
+        to: 'extra:1057',
         check: 131,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave del Hereje', en: 'Key of Heretic', key: 'INV_NAME_SLAB_KEY_B' },
-        to: 'extra:1074',
+        to: 'extra:1058',
         check: 132,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: null,
       },
@@ -1088,7 +1088,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: null,
       },
@@ -1373,7 +1373,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del cirujano', en: 'Surgeon\'s Key', key: 'INV_NAME_WARD_BOSS_KEY' },
-        to: 'extra:1078',
+        to: 'extra:1062',
         check: 150,
         alt: null,
       },
@@ -1879,6 +1879,13 @@
         check: 170,
         alt: null,
       },
+      {
+        kind: 'item',
+        name: { es: 'Ampolla con aguja', en: 'Needle Phial', key: 'EXTRACTOR_NAME' },
+        to: 'tools:needle-phial',
+        check: 171,
+        alt: null,
+      },
     ],
     'task:21': [
       {
@@ -1923,20 +1930,9 @@
     'task:23': [
       {
         kind: 'wish',
-        name: {
-          es: 'Asistente de alquimista',
-          en: 'Alchemist\'s Assistant',
-          key: 'QUEST_EXTRACTOR_B_NAME',
-        },
-        to: 'giver:crawl_08',
-        check: 170,
-        alt: null,
-      },
-      {
-        kind: 'item',
-        name: { es: 'Ampolla con aguja', en: 'Needle Phial', key: 'EXTRACTOR_NAME' },
-        to: 'tools:needle-phial',
-        check: 171,
+        name: { es: 'Pedernajos volátiles', en: 'Volatile Flintbeetles', key: 'QUEST_ROCK_ROLLERS_TITLE' },
+        to: 'board:bonetown',
+        check: 172,
         alt: null,
       },
     ],
@@ -1970,9 +1966,9 @@
     'task:27': [
       {
         kind: 'wish',
-        name: { es: 'Pedernajos volátiles', en: 'Volatile Flintbeetles', key: 'QUEST_ROCK_ROLLERS_TITLE' },
-        to: 'board:bonetown',
-        check: 172,
+        name: { es: 'Rito del pólipo', en: 'Rite of the Pollip', key: 'QUEST_SHELL_FLOWER_TITLE' },
+        to: 'giver:room_witch',
+        check: 173,
         alt: null,
       },
     ],
@@ -2024,9 +2020,9 @@
     'task:33': [
       {
         kind: 'wish',
-        name: { es: 'Rito del pólipo', en: 'Rite of the Pollip', key: 'QUEST_SHELL_FLOWER_TITLE' },
-        to: 'giver:room_witch',
-        check: 173,
+        name: { es: 'Campanas de plata', en: 'Silver Bells', key: 'QUEST_SHINY_BELL_GOOMBAS_TITLE' },
+        to: 'board:belltown',
+        check: 174,
         alt: null,
       },
     ],
@@ -2150,15 +2146,6 @@
     'task:47': [
       {
         kind: 'wish',
-        name: { es: 'Campanas de plata', en: 'Silver Bells', key: 'QUEST_SHINY_BELL_GOOMBAS_TITLE' },
-        to: 'board:belltown',
-        check: 174,
-        alt: null,
-      },
-    ],
-    'task:48': [
-      {
-        kind: 'wish',
         name: { es: 'El terrible tirano', en: 'The Terrible Tyrant', key: 'QUEST_SKULL_KING_TITLE' },
         to: 'board:bonetown',
         check: 175,
@@ -2169,6 +2156,22 @@
         name: { es: 'Cráneo tirano', en: 'Skull Tyrant', key: 'NAME_SKULL_KING' },
         to: 'boss:skull-tyrant',
         check: 176,
+        alt: null,
+      },
+    ],
+    'task:48': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'wish',
+        name: { es: 'Seda y alma', en: 'Silk and Soul', key: 'Q_SOUL_SNARE_NAME' },
+        to: 'giver:song_enclave',
+        check: 177,
         alt: null,
       },
     ],
@@ -2203,22 +2206,6 @@
         check: 177,
         alt: null,
       },
-    ],
-    'task:51': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-      {
-        kind: 'wish',
-        name: { es: 'Seda y alma', en: 'Silk and Soul', key: 'Q_SOUL_SNARE_NAME' },
-        to: 'giver:song_enclave',
-        check: 177,
-        alt: null,
-      },
       {
         kind: 'boss',
         name: { es: 'Groal el Grande', en: 'Groal the Great', key: 'NAME_SWAMP_SHAMAN' },
@@ -2227,7 +2214,7 @@
         alt: null,
       },
     ],
-    'task:52': [
+    'task:51': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2247,7 +2234,7 @@
         alt: null,
       },
     ],
-    'task:53': [
+    'task:52': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2260,6 +2247,22 @@
         name: { es: 'Rito de renacimiento', en: 'Rite of Rebirth', key: 'QUEST_WITCH_CURSE_TITLE' },
         to: 'giver:room_witch',
         check: 178,
+        alt: null,
+      },
+    ],
+    'task:53': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'wish',
+        name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
+        to: 'person:mooshka',
+        check: 179,
         alt: null,
       },
     ],
@@ -2295,23 +2298,7 @@
         alt: null,
       },
     ],
-    'task:56': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-      {
-        kind: 'wish',
-        name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
-        to: 'person:mooshka',
-        check: 179,
-        alt: null,
-      },
-    ],
-    'task:70': [
+    'task:69': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -2327,7 +2314,7 @@
         alt: null,
       },
     ],
-    'task:71': [
+    'task:70': [
       {
         kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_DIVINGBELL_3_NAME' },
@@ -2336,25 +2323,25 @@
         alt: null,
       },
     ],
-    'task:72': [
+    'task:71': [
       {
         kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_BLACKTHREAD_2_NAME' },
-        to: 'task:71',
+        to: 'task:70',
         check: 41,
         alt: null,
       },
     ],
-    'task:76': [
+    'task:75': [
       {
         kind: 'wish',
         name: { es: 'Salones silenciosos', en: 'Silent Halls', key: 'MQ_CITADEL_INVESTIGATE_NAME' },
-        to: 'task:79',
+        to: 'task:78',
         check: 51,
         alt: null,
       },
     ],
-    'task:77': [
+    'task:76': [
       {
         kind: 'wish',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
@@ -2363,16 +2350,16 @@
         alt: null,
       },
     ],
-    'task:79': [
+    'task:78': [
       {
         kind: 'wish',
         name: { es: 'La gran Ciudadela', en: 'The Great Citadel', key: 'MQ_CITADEL_SEEKER_NAME' },
-        to: 'task:80',
+        to: 'task:79',
         check: 55,
         alt: null,
       },
     ],
-    'task:81': [
+    'task:80': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2392,7 +2379,7 @@
         alt: null,
       },
     ],
-    'task:82': [
+    'task:81': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2408,7 +2395,7 @@
         alt: null,
       },
     ],
-    'task:83': [
+    'task:82': [
       {
         kind: 'wish',
         name: {
@@ -2421,7 +2408,7 @@
         alt: null,
       },
     ],
-    'task:84': [
+    'task:83': [
       {
         kind: 'wish',
         name: {
@@ -2434,7 +2421,7 @@
         alt: null,
       },
     ],
-    'task:85': [
+    'task:84': [
       {
         kind: 'wish',
         name: {
@@ -2454,7 +2441,7 @@
         alt: null,
       },
     ],
-    'task:86': [
+    'task:85': [
       {
         kind: 'wish',
         name: { es: 'Laca líquida', en: 'Liquid Lacquer', key: 'QUEST_COURIER_MASKMAKER_NAME' },
@@ -2463,7 +2450,7 @@
         alt: null,
       },
     ],
-    'task:87': [
+    'task:86': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2483,7 +2470,7 @@
         alt: null,
       },
     ],
-    'task:88': [
+    'task:87': [
       {
         kind: 'wish',
         name: {
@@ -2493,6 +2480,22 @@
         },
         to: 'shop:couriers:0',
         check: 187,
+        alt: null,
+      },
+    ],
+    'task:88': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'wish',
+        name: { es: 'A la espera del fin', en: 'Awaiting the End', key: 'MQ_BLACKTHREAD_1_NAME' },
+        to: 'task:69',
+        check: 65,
         alt: null,
       },
     ],
@@ -2506,38 +2509,38 @@
       },
       {
         kind: 'wish',
-        name: { es: 'A la espera del fin', en: 'Awaiting the End', key: 'MQ_BLACKTHREAD_1_NAME' },
-        to: 'task:70',
-        check: 65,
-        alt: null,
-      },
-    ],
-    'task:90': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-      {
-        kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_DIVINGBELL_1_NAME' },
-        to: 'task:89',
+        to: 'task:88',
         check: 66,
         alt: null,
       },
     ],
-    'task:93': [
+    'task:92': [
       {
         kind: 'wish',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
-        to: 'task:77',
+        to: 'task:76',
         check: 54,
         alt: null,
       },
     ],
+    'task:94': [
+      {
+        kind: 'wish',
+        name: { es: 'Vasallo perdido', en: 'A Vassal Lost', key: 'QUEST_STEELSENTINEL_TITLE' },
+        to: 'giver:coral_37',
+        check: 188,
+        alt: null,
+      },
+    ],
     'task:95': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
       {
         kind: 'wish',
         name: { es: 'Vasallo perdido', en: 'A Vassal Lost', key: 'QUEST_STEELSENTINEL_TITLE' },
@@ -2564,13 +2567,6 @@
     ],
     'task:97': [
       {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-      {
         kind: 'wish',
         name: { es: 'Vasallo perdido', en: 'A Vassal Lost', key: 'QUEST_STEELSENTINEL_TITLE' },
         to: 'giver:coral_37',
@@ -2578,7 +2574,7 @@
         alt: null,
       },
     ],
-    'task:98': [
+    'task:99': [
       {
         kind: 'wish',
         name: { es: 'Vasallo perdido', en: 'A Vassal Lost', key: 'QUEST_STEELSENTINEL_TITLE' },
@@ -2588,15 +2584,6 @@
       },
     ],
     'task:100': [
-      {
-        kind: 'wish',
-        name: { es: 'Vasallo perdido', en: 'A Vassal Lost', key: 'QUEST_STEELSENTINEL_TITLE' },
-        to: 'giver:coral_37',
-        check: 188,
-        alt: null,
-      },
-    ],
-    'task:101': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2619,7 +2606,7 @@
         alt: null,
       },
     ],
-    'task:102': [
+    'task:101': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2632,6 +2619,22 @@
         name: { es: 'Vasallo perdido', en: 'A Vassal Lost', key: 'QUEST_STEELSENTINEL_TITLE' },
         to: 'giver:coral_37',
         check: 188,
+        alt: null,
+      },
+    ],
+    'task:102': [
+      {
+        kind: 'wish',
+        name: { es: 'Cambio de era', en: 'Passing of the Age', key: 'QUEST_MRMUSHROOM_TITLE' },
+        to: 'giver:aqueduct_05',
+        check: 191,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Agujolín', en: 'Needolin', key: 'INV_NAME_SKILL_NEEDOLIN' },
+        to: 'arts:needolin',
+        check: 2,
         alt: null,
       },
     ],
@@ -2648,6 +2651,13 @@
         name: { es: 'Agujolín', en: 'Needolin', key: 'INV_NAME_SKILL_NEEDOLIN' },
         to: 'arts:needolin',
         check: 2,
+        alt: null,
+      },
+      {
+        kind: 'event',
+        name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
+        to: 'task:102',
+        check: 192,
         alt: null,
       },
     ],
@@ -2670,7 +2680,7 @@
         kind: 'event',
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
         to: 'task:103',
-        check: 192,
+        check: 193,
         alt: null,
       },
     ],
@@ -2693,7 +2703,7 @@
         kind: 'event',
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
         to: 'task:104',
-        check: 193,
+        check: 194,
         alt: null,
       },
     ],
@@ -2716,7 +2726,7 @@
         kind: 'event',
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
         to: 'task:105',
-        check: 194,
+        check: 195,
         alt: null,
       },
     ],
@@ -2739,7 +2749,7 @@
         kind: 'event',
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
         to: 'task:106',
-        check: 195,
+        check: 196,
         alt: null,
       },
     ],
@@ -2762,34 +2772,11 @@
         kind: 'event',
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
         to: 'task:107',
-        check: 196,
-        alt: null,
-      },
-    ],
-    'task:109': [
-      {
-        kind: 'wish',
-        name: { es: 'Cambio de era', en: 'Passing of the Age', key: 'QUEST_MRMUSHROOM_TITLE' },
-        to: 'giver:aqueduct_05',
-        check: 191,
-        alt: null,
-      },
-      {
-        kind: 'ability',
-        name: { es: 'Agujolín', en: 'Needolin', key: 'INV_NAME_SKILL_NEEDOLIN' },
-        to: 'arts:needolin',
-        check: 2,
-        alt: null,
-      },
-      {
-        kind: 'event',
-        name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
-        to: 'task:108',
         check: 197,
         alt: null,
       },
     ],
-    'task:110': [
+    'task:109': [
       {
         kind: 'wish',
         name: {
@@ -2802,7 +2789,7 @@
         alt: null,
       },
     ],
-    'task:113': [
+    'task:112': [
       {
         kind: 'wish',
         name: {
@@ -2815,7 +2802,7 @@
         alt: null,
       },
     ],
-    'task:114': [
+    'task:113': [
       {
         kind: 'wish',
         name: {
@@ -2828,7 +2815,7 @@
         alt: null,
       },
     ],
-    'task:115': [
+    'task:114': [
       {
         kind: 'wish',
         name: {
@@ -2841,7 +2828,7 @@
         alt: null,
       },
     ],
-    'task:116': [
+    'task:115': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2861,7 +2848,7 @@
         alt: null,
       },
     ],
-    'task:117': [
+    'task:116': [
       {
         kind: 'wish',
         name: {
@@ -2874,7 +2861,7 @@
         alt: null,
       },
     ],
-    'task:118': [
+    'task:117': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -2897,11 +2884,20 @@
         alt: null,
       },
     ],
+    'task:121': [
+      {
+        kind: 'wish',
+        name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
+        to: 'task:120',
+        check: 25,
+        alt: null,
+      },
+    ],
     'task:122': [
       {
         kind: 'wish',
         name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
-        to: 'task:121',
+        to: 'task:120',
         check: 25,
         alt: null,
       },
@@ -2910,7 +2906,7 @@
       {
         kind: 'wish',
         name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
-        to: 'task:121',
+        to: 'task:120',
         check: 25,
         alt: null,
       },
@@ -2919,7 +2915,7 @@
       {
         kind: 'wish',
         name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
-        to: 'task:121',
+        to: 'task:120',
         check: 25,
         alt: null,
       },
@@ -2929,20 +2925,11 @@
         kind: 'wish',
         name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
         to: 'task:121',
-        check: 25,
-        alt: null,
-      },
-    ],
-    'task:126': [
-      {
-        kind: 'wish',
-        name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
-        to: 'task:122',
         check: 26,
         alt: null,
       },
     ],
-    'task:127': [
+    'task:126': [
       {
         kind: 'wish',
         name: { es: 'El mar olvidado', en: 'The Forgotten Sea', key: 'QUEST_COURIER_BAY_ACCESS_TITLE' },
@@ -2951,7 +2938,7 @@
         alt: null,
       },
     ],
-    'task:128': [
+    'task:127': [
       {
         kind: 'wish',
         name: { es: 'Bichos a la deriva', en: 'Bugs Adrift', key: 'QUEST_OBTAIN_LIGHTNING_SHIELD_NAME' },
@@ -2964,7 +2951,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del calabozo', en: 'Brig Key', key: 'INV_NAME_FORT_CELL_KEY' },
-        to: 'extra:1478',
+        to: 'extra:1452',
         check: 205,
         alt: null,
       },
@@ -3144,7 +3131,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: 'b',
       },
@@ -3326,7 +3313,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
         check: 108,
         alt: null,
       },
@@ -3392,7 +3379,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: null,
       },
@@ -3980,14 +3967,14 @@
       {
         kind: 'item',
         name: { es: 'Herramienta estropeada', en: 'Ruined Tool', key: 'INV_NAME_BROKEN_SILKSHOT' },
-        to: 'extra:1082',
+        to: 'extra:1066',
         check: 103,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1077,shop:jubilana:2',
+        to: 'extra:1061,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4003,7 +3990,7 @@
       {
         kind: 'item',
         name: { es: 'Herramienta estropeada', en: 'Ruined Tool', key: 'INV_NAME_BROKEN_SILKSHOT' },
-        to: 'extra:1082',
+        to: 'extra:1066',
         check: 103,
         alt: null,
       },
@@ -4019,7 +4006,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1077,shop:jubilana:2',
+        to: 'extra:1061,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4206,7 +4193,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1077,shop:jubilana:2',
+        to: 'extra:1061,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4294,7 +4281,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
         check: 108,
         alt: null,
       },
@@ -4423,7 +4410,7 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
         check: 108,
         alt: null,
       },
@@ -4510,7 +4497,7 @@
       {
         kind: 'key',
         name: { es: 'Llave blanca', en: 'White Key', key: 'INV_NAME_WARD_KEY' },
-        to: 'extra:1077,shop:jubilana:2',
+        to: 'extra:1061,shop:jubilana:2',
         check: 9,
         alt: 'a',
       },
@@ -4583,12 +4570,12 @@
       {
         kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_BLACKTHREAD_2_NAME' },
-        to: 'task:71',
+        to: 'task:70',
         check: 41,
         alt: null,
       },
     ],
-    'extra:1082': [
+    'extra:1066': [
       {
         kind: 'ability',
         name: { es: 'Agujolín', en: 'Needolin', key: 'INV_NAME_SKILL_NEEDOLIN' },
@@ -4708,7 +4695,7 @@
       {
         kind: 'item',
         name: { es: 'Néctar añejo', en: 'Vintage Nectar', key: 'INV_NAME_GOURMAND_VINTAGE_NECTAR' },
-        to: 'task:52',
+        to: 'task:51',
         check: 240,
         alt: null,
       },
@@ -4771,7 +4758,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1073',
+        to: 'extra:1057',
         check: 131,
         alt: null,
       },
@@ -4787,7 +4774,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1073',
+        to: 'extra:1057',
         check: 131,
         alt: null,
       },
@@ -4803,7 +4790,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Indolente', en: 'Key of Indolent', key: 'INV_NAME_SLAB_KEY_A' },
-        to: 'extra:1073',
+        to: 'extra:1057',
         check: 131,
         alt: null,
       },
@@ -4945,7 +4932,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del cirujano', en: 'Surgeon\'s Key', key: 'INV_NAME_WARD_BOSS_KEY' },
-        to: 'extra:1078',
+        to: 'extra:1062',
         check: 150,
         alt: null,
       },
@@ -5009,14 +4996,14 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave del Hereje', en: 'Key of Heretic', key: 'INV_NAME_SLAB_KEY_B' },
-        to: 'extra:1074',
+        to: 'extra:1058',
         check: 132,
         alt: null,
       },
@@ -5291,7 +5278,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: null,
       },
@@ -5520,7 +5507,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5543,7 +5530,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5559,7 +5546,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5575,7 +5562,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5591,7 +5578,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5625,14 +5612,14 @@
       {
         kind: 'item',
         name: { es: 'Materium', en: 'Materium', key: 'INV_NAME_MATERIUM' },
-        to: 'extra:1084',
+        to: 'extra:1068',
         check: 261,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5648,14 +5635,14 @@
       {
         kind: 'item',
         name: { es: 'Nido campana', en: 'Crawbell', key: 'INV_NAME_CRAWBELL' },
-        to: 'extra:1462',
+        to: 'extra:1436',
         check: 262,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -5671,19 +5658,19 @@
       {
         kind: 'item',
         name: { es: 'Vistalejana', en: 'Farsight', key: 'INV_NAME_FARSIGHT' },
-        to: 'extra:1083',
+        to: 'extra:1067',
         check: 263,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
     ],
-    'extra:993': [
+    'extra:978': [
       {
         kind: 'boss',
         name: { es: 'Lace', en: 'Lace', key: 'NAME_LACE' },
@@ -5692,7 +5679,7 @@
         alt: null,
       },
     ],
-    'extra:1072': [
+    'extra:1056': [
       {
         kind: 'boss',
         name: { es: 'Camino del Pecador', en: 'Sinner\'s Road', key: 'DUSTPENS' },
@@ -5701,7 +5688,7 @@
         alt: null,
       },
     ],
-    'extra:1073': [
+    'extra:1057': [
       {
         kind: 'event',
         name: { es: 'Moscalcaide', en: 'Wardenfly', key: 'NAME_SLAB_FLY_LARGE' },
@@ -5712,12 +5699,12 @@
       {
         kind: 'key',
         name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
-        to: 'extra:1075',
+        to: 'extra:1059',
         check: 133,
         alt: 'b',
       },
     ],
-    'extra:1074': [
+    'extra:1058': [
       {
         kind: 'boss',
         name: { es: 'La Losa', en: 'The Slab', key: 'THE_SLAB' },
@@ -5733,7 +5720,7 @@
         alt: 'b',
       },
     ],
-    'extra:1078': [
+    'extra:1062': [
       {
         kind: 'ability',
         name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
@@ -5742,7 +5729,7 @@
         alt: null,
       },
     ],
-    'extra:1201': [
+    'extra:1185': [
       {
         kind: 'ability',
         name: { es: 'Agarre de pinza', en: 'Cling Grip', key: 'INV_NAME_WALLJUMP' },
@@ -5751,7 +5738,7 @@
         alt: null,
       },
     ],
-    'extra:1202': [
+    'extra:1186': [
       {
         kind: 'ability',
         name: { es: 'Agarre de pinza', en: 'Cling Grip', key: 'INV_NAME_WALLJUMP' },
@@ -5760,34 +5747,7 @@
         alt: null,
       },
     ],
-    'extra:1206': [
-      {
-        kind: 'key',
-        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
-        to: 'shop:twelfth-architect:0',
-        check: 129,
-        alt: null,
-      },
-    ],
-    'extra:1207': [
-      {
-        kind: 'key',
-        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
-        to: 'shop:twelfth-architect:0',
-        check: 129,
-        alt: null,
-      },
-    ],
-    'extra:1208': [
-      {
-        kind: 'key',
-        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
-        to: 'shop:twelfth-architect:0',
-        check: 129,
-        alt: null,
-      },
-    ],
-    'extra:1461': [
+    'extra:1435': [
       {
         kind: 'wish',
         name: {
@@ -5800,7 +5760,7 @@
         alt: null,
       },
     ],
-    'extra:1462': [
+    'extra:1436': [
       {
         kind: 'boss',
         name: { es: 'Padre Cuervón', en: 'Crawfather', key: 'NAME_CRAWFATHER' },
@@ -5809,12 +5769,26 @@
         alt: null,
       },
     ],
-    'extra:1473': [
+    'extra:1437': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
       {
         kind: 'key',
-        name: { es: 'Llave de los Arquitectos', en: 'Architect\'s Key', key: 'INV_NAME_ARCHITECT_KEY' },
-        to: 'shop:twelfth-architect:0',
-        check: 129,
+        name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
+        check: 108,
+        alt: null,
+      },
+      {
+        kind: 'wish',
+        name: { es: 'Alquimia avanzada', en: 'Advanced Alchemy', key: 'QUEST_EXTRACTOR_B2_NAME' },
+        to: 'giver:crawl_08',
+        check: 267,
         alt: null,
       },
     ],
@@ -5863,7 +5837,7 @@
         alt: null,
       },
     ],
-    'task:69': [
+    'task:68': [
       {
         kind: 'event',
         name: { es: 'Santuario de Campana', en: 'Bellshrine', key: 'BELLSHRINE' },
@@ -5900,21 +5874,21 @@
         alt: null,
       },
     ],
-    'task:80': [
+    'task:79': [
       {
         kind: 'event',
         name: { es: 'Doncella de la Capilla', en: 'Chapel Maid', key: 'CHURCHKEEPER_MAIN' },
         to: 'npc:churchkeeper:tut_03',
-        check: 267,
+        check: 268,
         alt: null,
       },
     ],
-    'task:92': [
+    'task:91': [
       {
         kind: 'boss',
         name: { es: 'Bestia alada del Páramo', en: 'Moorwing', key: 'NAME_VAMPIRE_GNAT' },
         to: 'boss:moorwing',
-        check: 268,
+        check: 269,
         alt: 'a',
       },
       {
@@ -5926,12 +5900,12 @@
         n: 5,
       },
     ],
-    'task:94': [
+    'task:93': [
       {
         kind: 'wish',
         name: { es: 'Seda y alma', en: 'Silk and Soul', key: 'Q_SOUL_SNARE_NAME' },
         to: 'giver:song_enclave',
-        check: 269,
+        check: 270,
         alt: null,
       },
       {
@@ -6090,7 +6064,7 @@
         kind: 'event',
         name: { es: 'Ventrica', en: 'Ventrica', key: 'KEY_TUBE' },
         to: null,
-        check: 270,
+        check: 271,
         alt: null,
       },
     ],
@@ -6298,8 +6272,8 @@
       {
         kind: 'event',
         name: { es: 'Ballow', en: 'Ballow', key: 'BALLOW_MAIN' },
-        to: 'task:90',
-        check: 271,
+        to: 'task:89',
+        check: 272,
         alt: null,
       },
     ],
@@ -6308,7 +6282,7 @@
         kind: 'event',
         name: { es: 'Pebb', en: 'Pebb', key: 'BB_SHOPKEEP_MAIN' },
         to: 'shop:pebb:0',
-        check: 272,
+        check: 273,
         alt: null,
       },
     ],
@@ -6317,7 +6291,7 @@
         kind: 'event',
         name: { es: 'Pilby', en: 'Pilby', key: 'LITTLE_PILGRIM_N_MAIN' },
         to: 'npc:little-pilgrim-n:bonetown',
-        check: 273,
+        check: 274,
         alt: null,
       },
     ],
@@ -6335,7 +6309,7 @@
         kind: 'boss',
         name: { es: 'Cráneo tirano', en: 'Skull Tyrant', key: 'NAME_SKULL_KING' },
         to: 'boss:skull-tyrant-bone-bottom',
-        check: 274,
+        check: 275,
         alt: null,
       },
     ],
@@ -6344,7 +6318,7 @@
         kind: 'event',
         name: { es: 'Trampa anímica', en: 'Soul Snare', key: 'MQ_SILK_SNARE_NAME' },
         to: 'giver:song_enclave',
-        check: 275,
+        check: 276,
         alt: null,
       },
     ],
@@ -6353,7 +6327,7 @@
         kind: 'event',
         name: { es: 'Santuario de Campana', en: 'Bellshrine', key: 'BELLSHRINE' },
         to: 'bell:bellShrineEnclave',
-        check: 276,
+        check: 277,
         alt: null,
       },
     ],
@@ -6486,7 +6460,7 @@
         kind: 'event',
         name: { es: 'Mooshka', en: 'Mooshka', key: 'FLEAMASTER_MAIN' },
         to: 'pin:106',
-        check: 277,
+        check: 278,
         alt: null,
       },
     ],
@@ -6518,7 +6492,7 @@
         kind: 'event',
         name: { es: 'Kratt', en: 'Kratt', key: 'FLEA_LECH_MAIN' },
         to: 'npc:flea-lech:greymoor_24',
-        check: 278,
+        check: 279,
         alt: null,
       },
     ],
@@ -6527,14 +6501,14 @@
         kind: 'wish',
         name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
         to: 'board:belltown',
-        check: 279,
+        check: 280,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Kratt', en: 'Kratt', key: 'FLEA_LECH_MAIN' },
         to: 'npc:flea-lech:greymoor_24',
-        check: 278,
+        check: 279,
         alt: null,
       },
     ],
@@ -6543,7 +6517,7 @@
         kind: 'event',
         name: { es: 'Kratt', en: 'Kratt', key: 'FLEA_LECH_MAIN' },
         to: 'npc:flea-lech:greymoor_24',
-        check: 278,
+        check: 279,
         alt: null,
       },
     ],
@@ -6559,7 +6533,7 @@
         kind: 'event',
         name: { es: 'Kratt', en: 'Kratt', key: 'FLEA_LECH_MAIN' },
         to: 'npc:flea-lech:greymoor_24',
-        check: 278,
+        check: 279,
         alt: null,
       },
     ],
@@ -6568,14 +6542,14 @@
         kind: 'event',
         name: { es: 'Mooshka', en: 'Mooshka', key: 'FLEAMASTER_MAIN' },
         to: 'pin:106',
-        check: 277,
+        check: 278,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Kratt', en: 'Kratt', key: 'FLEA_LECH_MAIN' },
         to: 'npc:flea-lech:greymoor_24',
-        check: 278,
+        check: 279,
         alt: null,
       },
     ],
@@ -6591,7 +6565,7 @@
         kind: 'event',
         name: { es: 'Vog', en: 'Vog', key: 'FLEA_TRACKER_MAIN' },
         to: 'npc:flea-tracker:bellway_aqueduct',
-        check: 280,
+        check: 281,
         alt: null,
       },
     ],
@@ -6600,14 +6574,14 @@
         kind: 'wish',
         name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
         to: 'board:belltown',
-        check: 279,
+        check: 280,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Vog', en: 'Vog', key: 'FLEA_TRACKER_MAIN' },
         to: 'npc:flea-tracker:bellway_aqueduct',
-        check: 280,
+        check: 281,
         alt: null,
       },
     ],
@@ -6616,7 +6590,7 @@
         kind: 'event',
         name: { es: 'Vog', en: 'Vog', key: 'FLEA_TRACKER_MAIN' },
         to: 'npc:flea-tracker:bellway_aqueduct',
-        check: 280,
+        check: 281,
         alt: null,
       },
     ],
@@ -6632,7 +6606,7 @@
         kind: 'event',
         name: { es: 'Vog', en: 'Vog', key: 'FLEA_TRACKER_MAIN' },
         to: 'npc:flea-tracker:bellway_aqueduct',
-        check: 280,
+        check: 281,
         alt: null,
       },
     ],
@@ -6641,14 +6615,14 @@
         kind: 'event',
         name: { es: 'Mooshka', en: 'Mooshka', key: 'FLEAMASTER_MAIN' },
         to: 'pin:106',
-        check: 277,
+        check: 278,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Vog', en: 'Vog', key: 'FLEA_TRACKER_MAIN' },
         to: 'npc:flea-tracker:bellway_aqueduct',
-        check: 280,
+        check: 281,
         alt: null,
       },
     ],
@@ -6657,14 +6631,14 @@
         kind: 'event',
         name: { es: 'Garmond y Zaza', en: 'Garmond And Zaza', key: 'GARMOND_MAIN+GARMOND_SUB' },
         to: 'npc:garmond:greymoor_05',
-        check: 281,
+        check: 282,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Bestia alada del Páramo', en: 'Moorwing', key: 'NAME_VAMPIRE_GNAT' },
         to: 'boss:moorwing',
-        check: 282,
+        check: 283,
         alt: null,
       },
     ],
@@ -6673,7 +6647,7 @@
         kind: 'boss',
         name: { es: 'Garmond y Zaza', en: 'Garmond & Zaza', key: 'NAME_GARMOND_ZAZA' },
         to: 'boss:garmond-and-zaza',
-        check: 283,
+        check: 284,
         alt: null,
       },
     ],
@@ -6682,7 +6656,7 @@
         kind: 'boss',
         name: { es: 'Garmond y Zaza', en: 'Garmond & Zaza', key: 'NAME_GARMOND_ZAZA' },
         to: 'boss:garmond-and-zaza',
-        check: 283,
+        check: 284,
         alt: null,
       },
     ],
@@ -6731,7 +6705,7 @@
           key: 'SQ_MELODY_ARCHITECT_NAME',
         },
         to: 'piece:118',
-        check: 284,
+        check: 285,
         alt: null,
       },
       {
@@ -6769,7 +6743,7 @@
         kind: 'event',
         name: { es: 'Gilly', en: 'Gilly', key: 'GILLY_MAIN' },
         to: 'npc:gilly:ant_05c',
-        check: 285,
+        check: 286,
         alt: null,
       },
     ],
@@ -6785,14 +6759,14 @@
         kind: 'item',
         name: { es: 'Corazón de cazadora', en: 'Hunter\'s Heart', key: 'INV_NAME_HEART_HUNTER' },
         to: 'piece:116',
-        check: 286,
+        check: 287,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Gilly', en: 'Gilly', key: 'GILLY_MAIN' },
         to: 'npc:gilly:bone_east_24',
-        check: 287,
+        check: 288,
         alt: null,
       },
     ],
@@ -6817,7 +6791,7 @@
         kind: 'event',
         name: { es: 'Gilly', en: 'Gilly', key: 'GILLY_MAIN' },
         to: 'npc:gilly:bone_east_18',
-        check: 288,
+        check: 289,
         alt: null,
       },
     ],
@@ -6886,8 +6860,8 @@
       {
         kind: 'key',
         name: { es: 'Llave sencilla', en: 'Simple Key', key: 'INV_NAME_TOKEN_FAITH' },
-        to: 'shop:pebb:0,shop:squill:0,extra:1071,extra:1072',
-        check: 289,
+        to: 'shop:pebb:0,shop:squill:0,extra:1055,extra:1056',
+        check: 290,
         alt: null,
       },
     ],
@@ -6896,14 +6870,14 @@
         kind: 'event',
         name: { es: 'Príncipe Verde', en: 'Green Prince', key: 'GREEN_PRINCE_MAIN' },
         to: 'npc:green-prince:dust_02',
-        check: 290,
+        check: 291,
         alt: null,
       },
       {
         kind: 'boss',
         name: { es: 'Cámaras Corales', en: 'Choral Chambers', key: 'HIGH_HALLS' },
         to: 'gaunt:choral-chambers',
-        check: 291,
+        check: 292,
         alt: null,
       },
     ],
@@ -6912,14 +6886,14 @@
         kind: 'event',
         name: { es: 'Creige', en: 'Creige', key: 'HH_BARTENDER_MAIN' },
         to: 'shop:creige:0',
-        check: 292,
+        check: 293,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Lace', en: 'Lace', key: 'NAME_LACE' },
         to: null,
-        check: 293,
+        check: 294,
         alt: null,
       },
     ],
@@ -6928,7 +6902,7 @@
         kind: 'event',
         name: { es: 'Creige', en: 'Creige', key: 'HH_BARTENDER_MAIN' },
         to: 'shop:creige:0',
-        check: 292,
+        check: 293,
         alt: null,
       },
       {
@@ -6944,7 +6918,7 @@
         kind: 'event',
         name: { es: 'Nuu', en: 'Nuu', key: 'HUNTER_FAN_MAIN' },
         to: 'giver:halfway_01:hunter_fan',
-        check: 294,
+        check: 295,
         alt: null,
       },
       {
@@ -6960,7 +6934,7 @@
         kind: 'event',
         name: { es: 'Nuu', en: 'Nuu', key: 'HUNTER_FAN_MAIN' },
         to: 'giver:halfway_01:hunter_fan',
-        check: 294,
+        check: 295,
         alt: null,
       },
       {
@@ -6976,7 +6950,7 @@
         kind: 'event',
         name: { es: 'Nuu', en: 'Nuu', key: 'HUNTER_FAN_MAIN' },
         to: 'giver:halfway_01:hunter_fan',
-        check: 294,
+        check: 295,
         alt: null,
       },
       {
@@ -6992,7 +6966,7 @@
         kind: 'event',
         name: { es: 'Nuu', en: 'Nuu', key: 'HUNTER_FAN_MAIN' },
         to: 'giver:halfway_01:hunter_fan',
-        check: 294,
+        check: 295,
         alt: null,
       },
       {
@@ -7016,8 +6990,8 @@
       {
         kind: 'item',
         name: { es: 'Cilindro de salmo', en: 'Psalm Cylinder', key: 'INV_NAME_R_PSALM_CYL' },
-        to: 'extra:14,extra:15,extra:16,extra:17,extra:18,extra:1475',
-        check: 295,
+        to: 'extra:14,extra:15,extra:16,extra:17,extra:18,extra:1449',
+        check: 296,
         alt: null,
       },
     ],
@@ -7026,13 +7000,13 @@
         kind: 'event',
         name: { es: 'Pilby', en: 'Pilby', key: 'LITTLE_PILGRIM_N_MAIN' },
         to: 'npc:little-pilgrim-n:bonetown',
-        check: 296,
+        check: 297,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
-        to: 'task:76',
+        to: 'task:75',
         check: 62,
         alt: 'a',
       },
@@ -7049,13 +7023,13 @@
         kind: 'event',
         name: { es: 'Pilby', en: 'Pilby', key: 'LITTLE_PILGRIM_N_MAIN' },
         to: 'npc:little-pilgrim-n:bonetown',
-        check: 296,
+        check: 297,
         alt: null,
       },
       {
         kind: 'event',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
-        to: 'task:76',
+        to: 'task:75',
         check: 62,
         alt: 'a',
       },
@@ -7094,7 +7068,7 @@
       {
         kind: 'event',
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
-        to: 'task:108',
+        to: 'task:107',
         check: 197,
         alt: null,
       },
@@ -7122,7 +7096,7 @@
         kind: 'event',
         name: { es: 'Seth', en: 'Seth', key: 'SETH_NPC_MAIN' },
         to: 'npc:seth-npc:greymoor_02',
-        check: 297,
+        check: 298,
         alt: null,
       },
     ],
@@ -7172,7 +7146,7 @@
         kind: 'event',
         name: { es: 'Lace', en: 'Lace', key: 'NAME_LACE' },
         to: null,
-        check: 293,
+        check: 294,
         alt: null,
       },
     ],
@@ -7261,34 +7235,34 @@
         alt: null,
       },
     ],
-    'extra:1457': [
+    'extra:1431': [
       {
         kind: 'event',
         name: { es: 'Eva', en: 'Eva', key: 'CREST_UPG_SHRINE_MAIN' },
-        to: 'extra:1456',
-        check: 298,
-        alt: null,
-      },
-    ],
-    'extra:1458': [
-      {
-        kind: 'event',
-        name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
-        to: 'extra:1457',
+        to: 'extra:1430',
         check: 299,
         alt: null,
       },
     ],
-    'extra:1459': [
+    'extra:1432': [
       {
         kind: 'event',
         name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
-        to: 'extra:1458',
+        to: 'extra:1431',
         check: 300,
         alt: null,
       },
     ],
-    'extra:1475': [
+    'extra:1433': [
+      {
+        kind: 'event',
+        name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
+        to: 'extra:1432',
+        check: 301,
+        alt: null,
+      },
+    ],
+    'extra:1449': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7297,12 +7271,12 @@
         alt: null,
       },
     ],
-    'extra:1478': [
+    'extra:1452': [
       {
         kind: 'wish',
         name: { es: 'Mar del Pesar', en: 'Sea of Sorrow', key: 'QUEST_BAY_FINAL_TREASURE' },
         to: 'giver:bay_fort_12',
-        check: 301,
+        check: 302,
         alt: null,
       },
       {
@@ -7313,11 +7287,11 @@
           key: 'QUEST_GIANT_GULL_TITLE',
         },
         to: 'board:bay_01',
-        check: 302,
+        check: 303,
         alt: null,
       },
     ],
-    'extra:1479': [
+    'extra:1453': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7326,7 +7300,7 @@
         alt: null,
       },
     ],
-    'extra:1480': [
+    'extra:1454': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7335,7 +7309,7 @@
         alt: null,
       },
     ],
-    'extra:1482': [
+    'extra:1456': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7344,12 +7318,12 @@
         alt: null,
       },
     ],
-    'extra:1481': [
+    'extra:1455': [
       {
         kind: 'key',
         name: { es: 'Llave de alcoba', en: 'Bedchamber Key', key: 'INV_NAME_MANSION_BEDROOM_KEY' },
-        to: 'extra:1479',
-        check: 303,
+        to: 'extra:1453',
+        check: 304,
         alt: null,
       },
     ],
@@ -7524,6 +7498,15 @@
         alt: null,
       },
     ],
+    'task:56': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
     'task:57': [
       {
         kind: 'act',
@@ -7615,15 +7598,6 @@
       },
     ],
     'task:67': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'task:68': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8118,7 +8092,7 @@
         alt: null,
       },
     ],
-    'extra:468': [
+    'extra:463': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8127,7 +8101,7 @@
         alt: null,
       },
     ],
-    'extra:483': [
+    'extra:478': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8136,7 +8110,7 @@
         alt: null,
       },
     ],
-    'extra:513': [
+    'extra:508': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8145,7 +8119,7 @@
         alt: null,
       },
     ],
-    'extra:556': [
+    'extra:551': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8154,7 +8128,7 @@
         alt: null,
       },
     ],
-    'extra:557': [
+    'extra:552': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8163,7 +8137,7 @@
         alt: null,
       },
     ],
-    'extra:558': [
+    'extra:553': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8172,7 +8146,7 @@
         alt: null,
       },
     ],
-    'extra:625': [
+    'extra:620': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8181,7 +8155,7 @@
         alt: null,
       },
     ],
-    'extra:731': [
+    'extra:723': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8190,7 +8164,7 @@
         alt: null,
       },
     ],
-    'extra:738': [
+    'extra:730': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8199,7 +8173,7 @@
         alt: null,
       },
     ],
-    'extra:742': [
+    'extra:734': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8208,7 +8182,7 @@
         alt: null,
       },
     ],
-    'extra:743': [
+    'extra:735': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8217,7 +8191,7 @@
         alt: null,
       },
     ],
-    'extra:752': [
+    'extra:744': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8226,7 +8200,7 @@
         alt: null,
       },
     ],
-    'extra:753': [
+    'extra:745': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8235,7 +8209,7 @@
         alt: null,
       },
     ],
-    'extra:754': [
+    'extra:746': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8244,7 +8218,7 @@
         alt: null,
       },
     ],
-    'extra:851': [
+    'extra:844': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8253,7 +8227,25 @@
         alt: null,
       },
     ],
-    'extra:854': [
+    'extra:908': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:936': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:972': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8262,7 +8254,7 @@
         alt: null,
       },
     ],
-    'extra:920': [
+    'extra:979': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8271,7 +8263,7 @@
         alt: null,
       },
     ],
-    'extra:951': [
+    'extra:1004': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8280,7 +8272,88 @@
         alt: null,
       },
     ],
-    'extra:987': [
+    'extra:1104': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1105': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1106': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1200': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1202': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1242': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1285': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1297': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1298': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1366': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8289,7 +8362,7 @@
         alt: null,
       },
     ],
-    'extra:994': [
+    'extra:1395': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8298,97 +8371,7 @@
         alt: null,
       },
     ],
-    'extra:1019': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1120': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1121': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1122': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1219': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1221': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1261': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1305': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1317': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1318': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1389': [
+    'extra:1400': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8397,16 +8380,7 @@
         alt: null,
       },
     ],
-    'extra:1418': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:1424': [
+    'extra:1416': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8415,16 +8389,7 @@
         alt: null,
       },
     ],
-    'extra:1440': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-    ],
-    'extra:1460': [
+    'extra:1434': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8453,7 +8418,7 @@
       {
         kind: 'wish',
         name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
-        to: 'task:121',
+        to: 'task:120',
         check: 25,
         alt: null,
       },
@@ -8462,7 +8427,7 @@
       {
         kind: 'wish',
         name: { es: 'Fuerza del mar', en: 'Strength of the Sea', key: 'MQ_BAY_CREST_NAME' },
-        to: 'task:122',
+        to: 'task:121',
         check: 26,
         alt: null,
       },
@@ -8623,7 +8588,7 @@
       {
         kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_BLACKTHREAD_2_NAME' },
-        to: 'task:71',
+        to: 'task:70',
         check: 41,
         alt: null,
       },
@@ -8632,7 +8597,7 @@
       {
         kind: 'wish',
         name: { es: 'Regreso a Telalejana', en: 'Return to Pharloom', key: 'MQ_BLACKTHREAD_3_NAME' },
-        to: 'task:72',
+        to: 'task:71',
         check: 42,
         alt: null,
       },
@@ -8714,7 +8679,7 @@
       {
         kind: 'wish',
         name: { es: 'Salones silenciosos', en: 'Silent Halls', key: 'MQ_CITADEL_INVESTIGATE_NAME' },
-        to: 'task:79',
+        to: 'task:78',
         check: 51,
         alt: null,
       },
@@ -8732,7 +8697,7 @@
       {
         kind: 'wish',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
-        to: 'task:76',
+        to: 'task:75',
         check: 53,
         alt: null,
       },
@@ -8741,7 +8706,7 @@
       {
         kind: 'wish',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
-        to: 'task:77',
+        to: 'task:76',
         check: 54,
         alt: null,
       },
@@ -8750,7 +8715,7 @@
       {
         kind: 'wish',
         name: { es: 'La gran Ciudadela', en: 'The Great Citadel', key: 'MQ_CITADEL_SEEKER_NAME' },
-        to: 'task:80',
+        to: 'task:79',
         check: 55,
         alt: null,
       },
@@ -8909,7 +8874,7 @@
       {
         kind: 'event',
         name: { es: 'Corona de Telalejana', en: 'Pharloom\'s Crown', key: 'MQ_CITADEL_ASCENT_NAME' },
-        to: 'task:76',
+        to: 'task:75',
         check: 62,
         alt: null,
       },
@@ -8981,7 +8946,7 @@
       {
         kind: 'wish',
         name: { es: 'A la espera del fin', en: 'Awaiting the End', key: 'MQ_BLACKTHREAD_1_NAME' },
-        to: 'task:70',
+        to: 'task:69',
         check: 65,
         alt: null,
       },
@@ -8990,7 +8955,7 @@
       {
         kind: 'wish',
         name: { es: 'A la espera del fin', en: 'Awaiting the End', key: 'MQ_BLACKTHREAD_1_NAME' },
-        to: 'task:70',
+        to: 'task:69',
         check: 65,
         alt: null,
       },
@@ -8999,7 +8964,7 @@
       {
         kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_DIVINGBELL_1_NAME' },
-        to: 'task:89',
+        to: 'task:88',
         check: 66,
         alt: null,
       },
@@ -9008,7 +8973,7 @@
       {
         kind: 'wish',
         name: { es: 'La oscuridad inferior', en: 'The Dark Below', key: 'MQ_DIVINGBELL_2_NAME' },
-        to: 'task:90',
+        to: 'task:89',
         check: 67,
         alt: null,
       },
@@ -9058,7 +9023,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1059',
+        to: 'extra:1043',
         check: 18,
         alt: null,
       },
@@ -9078,7 +9043,7 @@
       {
         kind: 'event',
         name: { es: 'Nadamarino', en: 'Seaswimmer', key: 'BAY_SUBMERSIBLE' },
-        to: 'extra:1059',
+        to: 'extra:1043',
         check: 18,
         alt: null,
       },
@@ -9112,7 +9077,7 @@
       {
         kind: 'wish',
         name: { es: 'A la espera del fin', en: 'Awaiting the End', key: 'MQ_BLACKTHREAD_1_NAME' },
-        to: 'task:70',
+        to: 'task:69',
         check: 65,
         alt: null,
       },
@@ -9135,7 +9100,7 @@
       {
         kind: 'wish',
         name: { es: 'A la espera del fin', en: 'Awaiting the End', key: 'MQ_BLACKTHREAD_1_NAME' },
-        to: 'task:70',
+        to: 'task:69',
         check: 65,
         alt: null,
       },
@@ -9236,7 +9201,7 @@
       {
         kind: 'event',
         name: { es: 'Ala Blanca', en: 'Whiteward', key: 'WARD' },
-        to: 'extra:1077',
+        to: 'extra:1061',
         check: 79,
         alt: null,
       },
@@ -9448,7 +9413,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -9568,7 +9533,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1461',
+        to: 'extra:1435',
         check: 93,
         alt: null,
       },
@@ -9627,7 +9592,7 @@
       {
         kind: 'item',
         name: { es: 'Cogollo retorcido', en: 'Twisted Bud', key: 'INV_NAME_WITCH_ITEM' },
-        to: 'task:53',
+        to: 'task:52',
         check: 96,
         alt: null,
       },
@@ -9738,7 +9703,7 @@
         kind: 'item',
         name: { es: 'Muñeca de hierba', en: 'Grass Doll', key: 'INV_NAME_ANT_TRAPPER_ITEM' },
         to: 'task:0',
-        check: 304,
+        check: 305,
         alt: null,
       },
     ],
@@ -9747,7 +9712,7 @@
         kind: 'item',
         name: { es: 'Piedra de calamita', en: 'Lodestone', key: 'INV_NAME_BAY_WAYSTONE' },
         to: 'task:7',
-        check: 305,
+        check: 306,
         alt: null,
       },
     ],
@@ -9756,7 +9721,7 @@
         kind: 'item',
         name: { es: 'Fragmento de cuerno', en: 'Horn Fragment', key: 'INV_NAME_BEASTFLY_REMAINS' },
         to: 'task:8',
-        check: 306,
+        check: 307,
         alt: null,
       },
     ],
@@ -9769,7 +9734,7 @@
           key: 'INV_NAME_BROODMOTHER_REMAINS',
         },
         to: 'task:9',
-        check: 307,
+        check: 308,
         alt: null,
       },
     ],
@@ -9778,7 +9743,7 @@
         kind: 'item',
         name: { es: 'Púas de acero', en: 'Steel Spines', key: 'ITEM_EXTRACTOR_PINS_NAME' },
         to: 'task:12',
-        check: 308,
+        check: 309,
         alt: null,
       },
     ],
@@ -9787,7 +9752,7 @@
         kind: 'item',
         name: { es: 'Pluma de gravioto', en: 'Groll Plume', key: 'INV_NAME_GIANT_GULL_REMAINS' },
         to: 'task:17',
-        check: 309,
+        check: 310,
         alt: null,
       },
     ],
@@ -9800,13 +9765,13 @@
           key: 'INV_NAME_GOURMAND_MOSSBERRY_STEW',
         },
         to: 'task:18',
-        check: 310,
+        check: 311,
         alt: null,
       },
       {
         kind: 'item',
         name: { es: 'Néctar añejo', en: 'Vintage Nectar', key: 'INV_NAME_GOURMAND_VINTAGE_NECTAR' },
-        to: 'task:52',
+        to: 'task:51',
         check: 240,
         alt: null,
       },
@@ -9821,14 +9786,14 @@
         kind: 'item',
         name: { es: 'Nuez de corteza', en: 'Crustnut', key: 'INV_NAME_GOURMAND_CORAL_INGREDIENT' },
         to: 'task:10',
-        check: 311,
+        check: 312,
         alt: null,
       },
       {
         kind: 'item',
         name: { es: 'Gusasucio en escabeche', en: 'Pickled Muckmaggot', key: 'INV_NAME_PICKLEDEGG' },
         to: 'task:19',
-        check: 312,
+        check: 313,
         alt: null,
       },
     ],
@@ -9836,8 +9801,8 @@
       {
         kind: 'item',
         name: { es: 'Fragmento de corona', en: 'Crown Fragment', key: 'INV_NAME_SK_FRAGMENT' },
-        to: 'task:48',
-        check: 313,
+        to: 'task:47',
+        check: 314,
         alt: null,
       },
     ],
@@ -9845,22 +9810,22 @@
       {
         kind: 'item',
         name: { es: 'Alma de la Doncella', en: 'Maiden\'s Soul', key: 'INV_NAME_SNARE_SOUL_CHURCHKEEPER' },
-        to: 'task:50',
-        check: 314,
-        alt: null,
-      },
-      {
-        kind: 'item',
-        name: { es: 'Alma del Ermitaño', en: 'Hermit\'s Soul', key: 'INV_NAME_SNARE_SOUL_BELLHERMIT' },
         to: 'task:49',
         check: 315,
         alt: null,
       },
       {
         kind: 'item',
-        name: { es: 'Alma del buscador', en: 'Seeker\'s Soul', key: 'INV_NAME_SNARE_SOUL_SWAMP' },
-        to: 'task:51',
+        name: { es: 'Alma del Ermitaño', en: 'Hermit\'s Soul', key: 'INV_NAME_SNARE_SOUL_BELLHERMIT' },
+        to: 'task:48',
         check: 316,
+        alt: null,
+      },
+      {
+        kind: 'item',
+        name: { es: 'Alma del buscador', en: 'Seeker\'s Soul', key: 'INV_NAME_SNARE_SOUL_SWAMP' },
+        to: 'task:50',
+        check: 317,
         alt: null,
       },
     ],
@@ -10350,6 +10315,7 @@
     ['any', ['bool', 'Dust_06', 'Collectable Item SimpleKey'], ['flag', 'CollectedDustCageKey']],
     ['all', ['flag', 'slab_cloak_battle_completed'], ['bool', 'Slab_03', 'door_slabCaged']],
     ['all', ['flag', 'slab_cloak_battle_completed'], ['not', ['bool', 'Slab_03', 'door_slabCaged']]],
+    ['quest', 'Extractor Blue Worms'],
     ['flag', 'churchKeeperIntro'],
     ['flag', 'defeatedVampireGnatBoss'],
     ['quest', 'Soul Snare'],

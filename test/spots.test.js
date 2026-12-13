@@ -95,7 +95,7 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   const LATER = new Set(['map', 'rosaries', 'shards', 'key', 'keyitem', 'bead', 'silk-cocoon', 'lift', 'masked', 'eva']);
   // After them, only the maps and what came after them, the ways kept in playerData (a flag each) and,
   // the doors a key opens no mark had (kb/data/game/gating.json receptacles: Ward_01's) and, last of
-  // all, what the completionist's list lacks of the game's own: Dock_01's two rosary strings, Bay_Fort_04's and Under_20's Silkeaters.
+  // all, what the completionist's list lacks of the game's own: Dock_01's two rosary strings, Bay_Fort_04's Silkeater.
   // And after those, Sea of Sorrow's ten (tools/gen-spots.js SEA_EXTRAS), then the walls and caches
   // the completionist's list lacks (their own test, below).
   const end = SP.EXTRAS.findIndex((x) => x[2][1] === 'Bone Record Bay Fort');
@@ -109,8 +109,7 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   const tail = end - SP.EXTRAS.slice(0, end).reverse().findIndex((x) => !['rosary-cache', 'silkeater'].includes(x[0]));
   const ids = (c) => (c[0] === 'any' ? ids(c[1]) : c[1] + ' ' + c[2]);
   assert.deepEqual(SP.EXTRAS.slice(tail, end).map((x) => x[0] + ' ' + ids(x[2])),
-    ['rosary-cache Dock_01 rosary_string_medium', 'rosary-cache Dock_01 rosary_string_small_half', 'silkeater Bay_Fort_04 Silk Grub Large Cocoon',
-      'silkeater Under_20 Silk Grub Large Cocoon']);
+    ['rosary-cache Dock_01 rosary_string_medium', 'rosary-cache Dock_01 rosary_string_small_half', 'silkeater Bay_Fort_04 Silk Grub Large Cocoon']);
   const last = tail - SP.EXTRAS.slice(0, tail).reverse().findIndex((x) => !(x[0] === 'lock'));
   assert.ok(SP.EXTRAS.slice(after, last).every((x) => LATER.has(x[0]) || (DOORS.has(x[0]) && x[2][0] === 'flag')), 'only the maps and what came after them');
   // What opens a way that the save keeps in playerData: a flag each, once.
@@ -424,13 +423,8 @@ test('the Flintgems are three Flintbeetles in four places: Bone_04 or Bone_06 by
 
 test("Alchemist's Assistant's three Plasmium buds, each had by its own bool, none by the Plasmium held", () => {
   // As restoreData19 of the author's folder: the wish taken, one Plasmium extracted in Crawl_03.
-  const all = SP.TASKS.map((x, i) => (x[0] === 'qitem' && x[1] === 'Extractor Blue' ? i : -1)).filter((i) => i >= 0);
-  /* Sea of Sorrow added two pustules in Gamorga's basement with no bool of their own (no
-     PersistentBoolItem: they grow back), one mark, done with the wish alone. */
-  const gamorga = all.filter((i) => SP.TASKS[i][3] === 'Bay_Island_Basement');
-  assert.equal(gamorga.length, 1);
-  assert.deepEqual(SP.TASKS[gamorga[0]][2], ['any', ['quest', 'Extractor Blue']]);
-  const buds = all.filter((i) => !gamorga.includes(i));
+  const buds = SP.TASKS.map((x, i) => (x[0] === 'qitem' && x[1] === 'Extractor Blue' ? i : -1)).filter((i) => i >= 0);
+  // Not Gamorga's basement, where Sea of Sorrow has two more: the wish sends Hornet to the lower Wormways.
   assert.deepEqual(buds.map((i) => SP.TASKS[i][3]), ['Crawl_03', 'Crawl_07', 'Crawl_09']);
   assert.ok(buds.every((i) => SP.XY['task:' + i]), 'each at the bud in its room');
   assert.ok(buds.every((i) => !JSON.stringify(SP.TASKS[i][2]).includes('held')));
@@ -440,6 +434,18 @@ test("Alchemist's Assistant's three Plasmium buds, each had by its own bool, non
   assert.deepEqual(buds.filter((i) => F.game(base, sd).tasks.includes(i)), [buds[0]]);
   const done = F.game({ ...base, QuestCompletionData: { savedData: [{ Name: 'Extractor Blue', Data: { IsCompleted: true } }] } });
   assert.deepEqual(buds.filter((i) => done.tasks.includes(i)), buds, 'the wish granted: all three');
+});
+
+test('Advanced Alchemy: its ten bloods are hunted in the Wormways, and its Plasmium Gland is at Zylotol, in Act 3', () => {
+  const rooms = new Set(SP.HUNTS['Extractor Blue Worms'][1].map(([, scene]) => scene));
+  assert.deepEqual([...rooms].sort(), ['Crawl_03', 'Crawl_03b', 'Crawl_05', 'Crawl_07', 'Crawl_09']);
+  const i = SP.EXTRAS.findIndex((x) => x[4] && x[4].key === 'INV_NAME_PLASMIUM_GLAND'), [kind, act, , scene] = SP.EXTRAS[i];
+  assert.deepEqual([kind, act, scene], ['keyitem', 3, 'Crawl_08']);
+  const at = SP.XY['extra:' + i], phial = SP.XY['tools:plasmium-phial'];
+  assert.ok(Math.hypot(at[0] - phial[0], at[1] - phial[1]) < 10, 'where the Phial is given');
+  const b = { silk: 0, silkMax: 9, maxHealth: 5 }, wish = (IsCompleted) => ({ ...b, QuestCompletionData: { savedData: [{ Name: 'Extractor Blue Worms', Data: { IsAccepted: true, IsCompleted } }] } });
+  assert.ok(F.game(wish(true)).extras.includes(i) && !F.game(wish(false)).extras.includes(i));
+  assert.ok(F.game({ ...b, Collectables: { savedData: [{ Name: 'Plasmium Gland', Data: { Amount: 1 } }] } }).extras.includes(i));
 });
 
 test("the Bellbeast's twelve stations are one check, and a save with its wish on shows the one the beast is at", () => {

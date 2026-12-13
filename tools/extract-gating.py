@@ -51,6 +51,13 @@ What it writes (read on 16-Oct-2026, patch 1.0.30000, against the 77 files of th
                      or only things never switched on themselves (Clover_04b's gates, worked by a
                      pressure plate nothing switches on). None of the author's saves has such a
                      bool, though their rooms were entered 8 to 73 times
+            unsaved  a Remasker or an Unmasker (a hidden corner's cover) whose `persistent` is unset: it
+                     never tells its saved bool it was uncovered, which stays false for good (read on
+                     13-Dec-2026; true in none of the author's saves, rooms entered up to 92 times)
+            outside  it lies wholly off its scene (its tk2dTileMap's width and height): its colliders
+                     and its parts', or its place for one with none. Left over from the scene it was copied from, or
+                     parked: Slab_03's third lock, Song_19_entrance's side lever, Under_20's cocoons
+                     91 units off its right side (read on 13-Dec-2026)
             battle   a gate a battle shuts and opens again (a BattleScene's gates, a "BG Control"
                      FSM's), not a way that stays open
             inside   the nearest saved item above it (a mask inside a breakable wall: broken from
@@ -67,12 +74,17 @@ What it writes (read on 16-Oct-2026, patch 1.0.30000, against the 77 files of th
           Ward_09, where Sherma gives a Spool Fragment, until Balm for the Wounded is; Bonegrave's
           Steel_Servant_Tunnel opens once Steel Sentinel can be handed in. tools/gen-spots.js
           gives what lies in a room every door into which a wish shuts that wish's opening (OPENS)
+  people  who stands in a scene in one world only (read on 13-Dec-2026): "scene" in lower case →
+          { the title their dialogue shows (NpcDialogueTitle): 'normal' (gone once Act 3 begins) or
+          'act3' }, when every one of that title in the scene is in that world. Crull and Benjin's
+          shack has them in its «Normal World» alone: in Act 3 only their bodies. A Wishwall
+          (QuestBoardInteractable) goes by QUEST_BOARD: Bone Bottom's is gone in Act 3
   patch   the game's version the scan read, as tools/extract-pickups.py writes it: npm run data stops
           if the two differ (tools/gating.js), so a patch re-extracts both
 Scene names are the scene's own, as the save writes them (aa/catalog.bin), as extract-pickups.py. """
 import json, os, pickle, re, struct, sys, warnings
 import UnityPy
-from scene_place import world_of
+from scene_place import placer, world_of
 
 warnings.filterwarnings('ignore')
 UnityPy.config.FALLBACK_UNITY_VERSION = '6000.0.50f1'
@@ -81,6 +93,7 @@ OUT = os.path.join(HERE, '..', 'kb', 'data', 'game', 'gating.json')
 SAVED = {'PersistentBoolItem', 'PersistentIntItem'}
 FLAG_FIELDS = {('Lever', 'playerDataBool'), ('Lever_tk2d', 'setPlayerDataBool'), ('PersistentPressurePlate', 'playerDataBool')}
 WORLD, MODE, DEMO = 'blackThreadWorld', 'permadeathMode', 'IsDemoMode'
+BOARD = 'QUEST_BOARD'   # a Wishwall, among a scene's people
 GATES = {'Gate', 'TempGate', 'Trapdoor', 'TrapBridgeExtend'}
 NEAR_DOOR = 3.0   # how far from its door a wish's wall stands (2.4 at Hang_08, 2.5 at Bonegrave)
 # A quest test's fields → the door's test (the first one set: Song_Knight_Wall tests IsAccepted alone).
@@ -167,7 +180,7 @@ def scan(game, only=None):
                     pass
     sdir = os.path.join(aa, 'scenes_scenes_scenes')
     names = sorted(f[:-7] for f in os.listdir(sdir) if f.endswith('.bundle') and f != 'menu_title.bundle' and (not only or f[:-7] in only))
-    items, receptacles, doors = {}, [], {}
+    items, receptacles, doors, people = {}, [], {}, {}
     for n, scene in enumerate(names):
         if n % 50 == 0:
             print(f'{n}/{len(names)} {scene}', file=sys.stderr, flush=True)
@@ -223,7 +236,7 @@ def scan(game, only=None):
                     if test and at and p and ((p[0] - at[0]) ** 2 + (p[1] - at[1]) ** 2) ** 0.5 <= NEAR_DOOR:
                         doors[f'{scene}|{door}'.lower()] = [quest, test]
         saved = [(gid, o) for gid, cs in comps.items() for c, o in cs if c in SAVED]
-        if not saved:
+        if not saved and not any(c in ('NpcDialogueTitle', 'QuestBoardInteractable') for cs in comps.values() for c, _ in cs):
             continue
         own = NAMES.get(scene) or fail(f'{scene} has no name in catalog.bin')
 
@@ -281,6 +294,62 @@ def scan(game, only=None):
                     if b:
                         g = pptr(d.get('objectToDeactivate'))
                         deact.setdefault(g if g in gos else gid, []).append((b, c.endswith('True')))
+        def worlds(gid):
+            """The world a thing is only in, by what stands above it: 'normal', 'act3' or None."""
+            w = None
+            for g in chain(gid):
+                for f, sp in side.get(g, []):
+                    if f == WORLD:
+                        w = 'act3' if sp else 'normal'
+                for b, on in deact.get(g, []):
+                    if b == WORLD:
+                        w = 'normal' if on else 'act3'
+            return w
+        # Who stands here in one world only, by the title their dialogue shows.
+        where = {}
+        for gid, cs in comps.items():
+            for c, o in cs:
+                if c == 'NpcDialogueTitle':
+                    for t in {t.get('Title') for t in read(o).get('titles') or [] if t.get('Title')}:
+                        where.setdefault(t, set()).add(worlds(gid))
+                elif c == 'QuestBoardInteractable':
+                    where.setdefault(BOARD, set()).add(worlds(gid))
+        one = {t: next(iter(w)) for t, w in where.items() if len(w) == 1 and None not in w}
+        if one:
+            people[scene] = dict(sorted(one.items()))
+        if not saved:
+            continue
+        # The scene's own size, and whether a thing lies wholly off it.
+        size = next(((d.get('width'), d.get('height')) for cs in comps.values() for c, o in cs if c == 'tk2dTileMap' for d in [read(o)] if d.get('width')), None)
+        place = placer(T, of_go)
+        under = {}
+        for g in gos:
+            for up in chain(g):
+                under.setdefault(up, []).append(g)
+
+        def outside(gid):
+            if not size or not place(gid).found:
+                return False
+            pts = []
+            for part, c, o in [(g, c, o) for g in under[gid] for c, o in comps.get(g, [])]:
+                at = place(part)
+                if not at.found or c not in ('BoxCollider2D', 'PolygonCollider2D', 'CircleCollider2D', 'EdgeCollider2D'):
+                    continue
+                d = read(o)
+                ox, oy = d['m_Offset']['x'], d['m_Offset']['y']
+                if c == 'BoxCollider2D':
+                    a, b = d['m_Size']['x'] / 2, d['m_Size']['y'] / 2
+                    local = [(u * a, v * b) for u in (-1, 1) for v in (-1, 1)]
+                elif c == 'CircleCollider2D':
+                    local = [(u * d['m_Radius'], v * d['m_Radius']) for u in (-1, 1) for v in (-1, 1)]
+                elif c == 'EdgeCollider2D':
+                    local = [(p['x'], p['y']) for p in d['m_Points']]
+                else:
+                    local = [(p['x'], p['y']) for path in d['m_Points']['m_Paths'] for p in path]
+                pts += [at(ox + x, oy + y) for x, y in local]
+            pts = pts or [place(gid)(0.0, 0.0)]
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            return max(xs) <= 0 or max(ys) <= 0 or min(xs) >= size[0] or min(ys) >= size[1]
         # The saved items, by gid, and their IDs.
         sid = {}
         for gid, o in saved:
@@ -413,6 +482,11 @@ def scan(game, only=None):
             up = nearest_saved(gid, False)
             if up is not None:
                 r['inside'] = sid[up]
+            masks = [read(o) for c, o in comps.get(gid, []) if c in ('Remasker', 'Unmasker')]
+            if masks and not any((d.get('persistent') or {}).get('m_PathID') for d in masks):
+                r['unsaved'] = True
+            if outside(gid):
+                r['outside'] = True
             if any(not gos[g].m_IsActive and g not in woken for g in ch):
                 r['never'] = True
         # Several objects saved under one name (Bone_18's two arenas, one in each world): the flags
@@ -428,13 +502,13 @@ def scan(game, only=None):
             gone = sorted(set.intersection(*[set(r.get('removedBy', [])) for r in rs]))
             if gone:
                 m['removedBy'] = gone
-            for k in ('partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks'):
+            for k in ('partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside'):
                 vals = [r.get(k) for r in rs]
                 if vals[0] is not None and all(v == vals[0] for v in vals):
                     m[k] = vals[0]
             if m:
                 items[key] = m
-    return items, receptacles, doors
+    return items, receptacles, doors, people
 
 
 def game_patch(game):
@@ -452,19 +526,21 @@ def game_patch(game):
 
 def main(game, only=None, cache=None):
     got = pickle.load(open(cache, 'rb')) if cache and os.path.exists(cache) and not only else None
-    items, receptacles, doors = got or scan(game, only)
+    items, receptacles, doors, people = got or scan(game, only)
     if cache and not got and not only:
-        pickle.dump((items, receptacles, doors), open(cache, 'wb'))
+        pickle.dump((items, receptacles, doors, people), open(cache, 'wb'))
     if only:   # a look at some scenes, nothing written
-        print(json.dumps({'items': items, 'receptacles': receptacles, 'doors': doors}, indent=1))
+        print(json.dumps({'items': items, 'receptacles': receptacles, 'doors': doors, 'people': people}, indent=1))
         return
-    kinds = {k: sum(1 for r in items.values() if k in r) for k in ('flags', 'removedBy', 'partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks')}
+    kinds = {k: sum(1 for r in items.values() if k in r) for k in ('flags', 'removedBy', 'partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside')}
     if kinds['flags'] < 25 or kinds['world'] < 100 or kinds['partner'] < 4 or len(receptacles) < 8:
         fail(f'too few of something ({kinds}, {len(receptacles)} receptacles): the components need reading again')
     if doors.get('hang_08|right1') != ['Song Knight', 'accepted']:
         fail('Hang_08\'s Song_Knight_Wall no longer reads as Final Audience\'s at its door: the doors need reading again')
+    if (people.get('dust_shack') or {}).get('DUST_TRADERS_1') != 'normal':
+        fail('Dust_Shack no longer has Crull and Benjin in its «Normal World» alone: the people need reading again')
     out = {'items': dict(sorted(items.items())), 'receptacles': sorted(receptacles, key=lambda r: [str(x) for x in r]),
-           'doors': dict(sorted(doors.items())), 'patch': game_patch(game)}
+           'doors': dict(sorted(doors.items())), 'people': dict(sorted(people.items())), 'patch': game_patch(game)}
     with open(OUT, 'w') as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write('\n')
