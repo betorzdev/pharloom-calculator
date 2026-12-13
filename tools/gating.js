@@ -54,6 +54,9 @@ const OPENED_BY = {
   'Ward_01|Remasker New - Left': ['Understore Lever L Main'],
   'Ward_01|Remasker New - Right': ['Understore Lever L Main'],
   'Ward_01|Remasker New - Centre': ['Understore Lever L Main'],
+  // In the floor the arena drops as its fight ends («Crumble Gate»): its «End Scene» switches the whole
+  // floor off from then on, and the next visit saves the cover as never lifted.
+  'Bone_01|Remasker New': ['Battle Scene'],
   // Parts of what breaks: gone with it.
   'Peak_04d|Remasker New Sharp Ultra': ['junk_pile_break_peak'],
   'Peak_07|Remasker New Sharp Ultra': ['sack_multi_breakable (2)'],

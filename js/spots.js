@@ -6145,7 +6145,7 @@
       null,
       [
         'all',
-        ['bool', 'Bone_01', 'Remasker New'],
+        ['any', ['bool', 'Bone_01', 'Remasker New'], ['bool', 'Bone_01', 'Battle Scene']],
         ['any', ['bool', 'Bone_01', 'Secret Mask'], ['flag', 'greatBoneGateOpened']],
       ],
       'Bone_01',

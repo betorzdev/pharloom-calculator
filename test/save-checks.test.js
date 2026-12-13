@@ -369,6 +369,13 @@ test('6k: Slab_03\'s corner is uncovered once its rubbish is cleared', () => {
   assert.ok(!done({}, rest, i) && done({ slab_03_rubbishCleared: true }, rest, i));
 });
 
+test('6k: Bone_01\'s corners are open once its fight is won, though the save takes one back', () => {
+  const i = extraOf('masked', 'Bone_01', 'Remasker New');
+  const pd = { greatBoneGateOpened: true };
+  assert.ok(!done(pd, null, i) && done(pd, bools(['Bone_01', 'Battle Scene']), i));
+  assert.ok(done(pd, bools(['Bone_01', 'Remasker New']), i));
+});
+
 test('6k: what\'s left in the High Halls\' bank goes once its Snitchfly comes', () => {
   const i = extraOf('rosary-cache', 'Hang_06_bank', 'Chest');
   const robbed = { ...base, rosaryThievesInBank: true };

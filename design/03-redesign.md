@@ -3103,7 +3103,8 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
   Curveclaw or Curvesickle (`GameManager.TimePasses`); otherwise never (js/gauntlets.js `lost`), in 55 of the saves.
   Off Progress' count as well, as the other arena of the Slab's pair, which it still asked for.
 - **The High Halls' bank**: its Snitchfly takes what's left (`rosaryThievesInBank`). **Slab_03's corner**: uncovered
-  with its rubbish (`slab_03_rubbishCleared`).
+  with its rubbish (`slab_03_rubbishCleared`). **Bone_01's corners**: one is in the floor that drops as its fight is won, and
+  the next visit saves it as covered again; the fight won says it now (72 of the saves). The only mark any save had and lost later.
 - **Two pieces of the Map for places no game gets to** (tools/extract-map.py `NOWHERE`): Bellhart's shut attic and
   Cog_11_Destroyed, faint for good. Not drawn any more.
 
