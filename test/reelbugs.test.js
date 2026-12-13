@@ -36,11 +36,11 @@ test('every reelbug has a room on the Map, its best water first, and no room hol
     const xs = B.watersOf(b.id), top = Math.max(...xs.filter((w) => w.kind === xs[0].kind).map((w) => w.chance));
     assert.ok(xs.length, b.id);
     xs.forEach((w) => assert.ok(R.roomOf(w.scene) && CO.AREAS[w.area], `${b.id} ${w.scene}`));
-    // Within three quarters of the likeliest; lava only for what lives in lava alone.
-    assert.ok(xs[0].chance >= top * 0.75, b.id);
+    // The likeliest, as the page says («best of n waters»); lava only for what lives in lava alone.
+    assert.equal(xs[0].chance, top, b.id);
     assert.equal(xs[0].kind, B.lureOf(b.id) === 'lava' ? 'lava' : 'water', b.id);
-    // Its own place's, when one there is nearly as likely.
-    const home = B.PLACES[b.place].areas, near = xs.filter((w) => w.kind === xs[0].kind && w.chance >= top * 0.75 && home.includes(w.area));
+    // Its own place's, when one there is as likely.
+    const home = B.PLACES[b.place].areas, near = xs.filter((w) => w.kind === xs[0].kind && w.chance === top && home.includes(w.area));
     if (near.length) assert.ok(home.includes(xs[0].area), b.id);
   }
   // Equally likely, the fewest rooms away (js/app-reelbugs.js gives it the bench's).

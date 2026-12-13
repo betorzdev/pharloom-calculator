@@ -58,6 +58,7 @@ the work up reads it first, then the step it's on.
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
+| 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3016,6 +3017,29 @@ tab colour `--tab-reelbugs`. A region with one species left has no pin: it would
 under it. The counts are of what's given, everywhere; the ring's dim arc adds the net. A species likelier
 at Reelers' Raft than on the Map (Flinnlin) says so first on its page, with the way to the Boatbug.
 The front page's band (step 1i) names the sixty too.
+
+## Step 6f · A reelbug's waters
+
+13 December 2026. A species bites in eight waters on average (up to 38), and the site showed only the
+best: a lake with no mark looked empty, nothing said the share was of one water among several, and
+«All its waters» drew them all alike. Albert asked how to show one or all, and how it's understood.
+
+`133-reelbug-waters-variants.html`: 1 · the Map's layer, **A** each at its best water and the other waters
+small, B only the best, C every water with what you lack and how many. 2 · one species on the Map,
+**A** all its waters with the share under each, the best bigger and lit, B only the best, C by size with no
+figure. 3 · in the list, **A** «best of 10 waters», B not said, C a bar per water. 4 · the %, **A** one line
+over the list, B «of bites» on each, C «3 in 10». Albert chose A in all four, but the small dot of 1A was
+too small and didn't look like something to tap.
+
+`133b`: 1 · that mark, **A** a hook at 0.86 of a mark, B a hook, full size, with how many you lack, C the
+reelbug you lack that bites most. 2 · with the whole map in view, A shown too, **B** hidden until you come
+closer (over a hundred). Albert chose A and B. The Linecaster's own icon was tried first: a dark blot at that size.
+
+Built: `js/app-reelbugs.js` reelMarks (layers `reelspot`, under the `reelbug` switch, and `reelwater`),
+`js/app-map.js` (a mark's `size`, `tag` and `lit`, `tidyTags`: of two figures that meet, the likelier
+stays; `NEAR`). A hook stands where nothing you lack has its mark, so a water whose best you've caught still
+shows. And the best is now always the likeliest: `watersOf` used to put the species' own region first when it
+was nearly as likely, which named a water that wasn't the best for four (Mosspuggle, Pendralin, Floonid, Greenleaf).
 
 ## Step 1h · Sea of Sorrow being added
 
