@@ -871,13 +871,21 @@
   // Where a thing of the map is, by its key, for the other screens (Progress, the Journal).
   let cache = null;
   function all() {
-    const own = App.game(), g = own || (App.freeView ? App.freeView() : null);
-    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length]
-      : App.freeGame ? App.freeGame() : null, prefs.lang]);
-    if (!cache || cache.stamp !== stamp) cache = { stamp, list: things(g, own), g, own };
+    const own = App.game(), from = own || (App.freeGame ? App.freeGame() : null);
+    // The very game it was made from (a render's one reading, js/app-saves.js): nothing to compare.
+    if (cache && from && cache.from === from && cache.lang === prefs.lang) return cache;
+    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length, (own.reelOnce || []).length]
+      : from, prefs.lang]);
+    if (!cache || cache.stamp !== stamp) {
+      const g = own || (App.freeView ? App.freeView() : null);
+      cache = { stamp, list: things(g, own), g, own };
+    }
+    cache.from = from; cache.lang = prefs.lang;
     return cache;
   }
-  App.mapHas = (key) => all().list.some((m) => m.key === key);
+  // The same marks by their keys, worked out once: Progress looks one up for every row and step.
+  const byKey = () => { const c = all(); return c.by || (c.by = new Map(c.list.map((m) => [m.key, m]))); };
+  App.mapHas = (key) => byKey().has(key);
   // The mark that stands for a key folded into another's card (else the key itself).
   App.mapKeyOf = (key) => (all(), folded.get(key) || key);
 
@@ -922,15 +930,32 @@
      nearest above what the screen needs. A window per piece let a hairline of black through where
      two pieces met. */
   const MP = SS.mapPaint;
-  const sheets = {};   // scale → { img, ready, wait }: pieces.webp (1), pieces-hd.webp (2)
+  const SHEET_SRC = { 1: 'assets/map/pieces.webp', 2: 'assets/map/pieces-hd.webp' };
+  const sheets = {};   // scale → { img (the picture, once kept), file (its bytes), wait }
+  /* Calls `then` with the sheet's picture, to draw from it there and then. A sheet is big (the fine
+     one 4096 × 3162), and the browser decodes an <img> in the page's own thread the first time a canvas
+     draws it: a quarter of a second with nothing answering, a whole one on a phone, as the Map opened
+     and just after Your game showed with a save (13-Dec-2026). Read as a file and decoded apart
+     (createImageBitmap of a Blob, not of an <img>, which decodes here too) it's the same pixels, and
+     the page goes on meanwhile. The coarse one stays decoded; of the fine one, 50 MB that way and
+     drawn from once a game, only the file. The fine one goes at low priority: a fetch goes before the
+     pictures by default, and it's 3.4 MB. Over file://, where fetch() is refused, or where any of it
+     fails, the <img>. */
+  let asImage = location.protocol === 'file:' || typeof createImageBitmap !== 'function' || typeof fetch !== 'function';
   function sheet(scale, then) {
-    let s = sheets[scale];
-    if (!s) {
-      s = sheets[scale] = { img: new Image(), ready: false, wait: [] };
-      s.img.onload = () => { s.ready = true; for (const f of s.wait.splice(0)) f(); };
-      s.img.src = `assets/map/pieces${scale === 2 ? '-hd' : ''}.webp`;
-    }
-    if (s.ready) then(); else s.wait.push(then);
+    const s = sheets[scale] || (sheets[scale] = { img: null, file: null, wait: [] });
+    if (s.img) { then(s.img); return; }
+    s.wait.push(then);
+    if (s.wait.length > 1) return;   // on its way
+    const ready = (img) => { for (const f of s.wait.splice(0)) try { f(img); } catch (e) { console.error(e); } };
+    const image = () => { const img = new Image(); img.onload = () => { s.img = img; ready(img); }; img.src = SHEET_SRC[scale]; };
+    if (asImage) { image(); return; }
+    s.file = s.file || fetch(SHEET_SRC[scale], { priority: scale === 2 ? 'low' : 'auto' }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); });
+    s.file.then((file) => createImageBitmap(file)).then((img) => {
+      if (scale === 1) s.img = img;
+      ready(img);
+      if (scale !== 1) img.close();
+    }, () => { asImage = true; image(); });
   }
   let shown = null, shownKey = '', shownStamp = 0, wantFine = false;
   // The composed maps for what's shown (shownStamp `at`): the map's own pixels with its half and
@@ -939,20 +964,23 @@
   let coarse = { at: -1, list: [] }, fine = { at: -1, comp: null };
   const faintOf = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--map-faint')) || 0.45;
   const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  /* A canvas in memory and not on the graphics card, for what takes a corner of the fine sheet (Your
+     game's backdrop): on the card, the whole sheet went up to it first, 50 MB for a few rooms. */
+  const memoryCanvas = (w, h) => { const c = makeCanvas(w, h); c.getContext('2d', { willReadFrequently: true }); return c; };
   function composeMap(r) {
     if (!shown) return;
     const at = shownStamp;
     if (coarse.at !== at) {
-      sheet(1, () => {
+      sheet(1, (img) => {
         if (shownStamp !== at || coarse.at === at) return;   // something newer is on its way, or it's done
-        coarse = { at, list: MP.levels(MP.compose(shown, sheets[1].img, 1, faintOf(), makeCanvas), makeCanvas) };
+        coarse = { at, list: MP.levels(MP.compose(shown, img, 1, faintOf(), makeCanvas), makeCanvas) };
         paintMap();
       });
     }
     if (fine.at !== at && wantFine) {
-      sheet(2, () => {
+      sheet(2, (img) => {
         if (shownStamp !== at || fine.at === at) return;
-        fine = { at, comp: MP.compose(shown, sheets[2].img, 2, faintOf(), makeCanvas) };
+        fine = { at, comp: MP.compose(shown, img, 2, faintOf(), makeCanvas) };
         paintMap();
       });
     } else if (fine.at !== at) fine = { at: -1, comp: null };   // another game's: made again when needed
@@ -1019,7 +1047,7 @@
   /* `m.size`: a mark drawn bigger or smaller than the rest, `m.tag` a figure under it, `m.lit` its rim lit
      (a reelbug's waters, js/app-reelbugs.js). */
   const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
-        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
+        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
   // One shape in the mark's units, centred; the card's seal draws the same (design/120, 1 A).
   const TICK_SHAPE = '<circle r="0.22"/><path d="M-0.11 0 L-0.03 0.08 L0.12 -0.09"/>';
@@ -1027,6 +1055,8 @@
   /* A giver's herald (round 108, C): the tick's disc mirrored onto the lower right, so it never meets
      the tick, the cross or a cluster's count (all on the upper right), the herald inside. */
   const GIVER_DISC = `<g class="mp-giver" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><image href="${HERALD}" x="0.2" y="0.2" width="0.32" height="0.32"/></g>`;
+  // What a water gives once (js/app-reelbugs.js): the same disc, the hook inside.
+  const HOOK_DISC = `<g class="mp-giver is-hook" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><svg class="mp-glyph" x="0.23" y="0.23" width="0.26" height="0.26" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GLYPH.hook.replace(/<\/?svg[^>]*>/g, '')}</svg></g>`;
   // What the game took away (design/86, 1 A): the tick's disc in --muted, a cross where the tick goes.
   const LOST_CROSS = '<g class="mp-cross" aria-hidden="true"><circle cx="0.36" cy="-0.36" r="0.22"/><path d="M0.29 -0.43 L0.43 -0.29 M0.43 -0.43 L0.29 -0.29"/></g>';
   const markTitle = (m) => [m.name, m.sub, m.act ? t('saveAct', { n: m.act }) : ''].filter(Boolean).join(' · ');
@@ -1183,7 +1213,7 @@
     if (!box) return '';
     const z = view.zones[room.area];
     const at = z ? [(room.x - z.at[0]) * z.sx + z.at[0] + z.dx, (room.y - z.at[1]) * z.sy + z.at[1] + z.dy] : [room.x, room.y];
-    areaCtx = { view, box, at, key: MP.keyOf(view, 0) };
+    areaCtx = { area: room.area, view, box, at, key: MP.keyOf(view, 0) };
     return '<figure class="hmB-map" aria-hidden="true"><canvas class="hmB-canvas"></canvas></figure>';
   };
   /* The part of the area's box the figure shows (`r`, its box on screen): the figure's shape, as
@@ -1205,25 +1235,27 @@
   /* Paints the figure just placed on the page (the screen is built whole each time, so this runs
      after every render): the pieces composed again only when what's shown changes, at the finer
      scale when the area is drawn larger than the map's own pixels. */
-  let areaComp = null, areaCompKey = '';
+  let areaComp = null, areaCompKey = '', areaCompOf = '';
   function areaPaint() {
     const cv = document.querySelector('.hmB-canvas');
     if (!cv || !areaCtx) return;
     const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
     if (!w || !h) return;
-    const { view, key, box: area } = areaCtx, box = areaCut(r);
+    const { view, key, box: area, area: of } = areaCtx, box = areaCut(r);
     // Composed for the area's box only (MP.compose's clip): another area is composed again.
     const scale = w / box.w > 1.1 ? 2 : 1, ck = key + '@' + scale + '@' + [area.x, area.y, area.w, area.h].join(',');
     const draw = () => {
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       MP.paint(cv.getContext('2d'), areaComp, box, w, h);
     };
-    if (areaCompKey === ck) { draw(); return; }
-    sheet(scale, () => {
+    // The same area with another room mapped (a save that came in): the one before stays until the sheet is read.
+    if (areaCompKey === ck || areaCompOf === of) draw();
+    if (areaCompKey === ck) return;
+    sheet(scale, (img) => {
       if (!cv.isConnected) return;
-      areaComp = MP.compose(view, sheets[scale].img, scale, faintOf(), makeCanvas, area);
-      areaCompKey = ck;
+      areaComp = MP.compose(view, img, scale, faintOf(), memoryCanvas, area);
+      areaCompKey = ck; areaCompOf = of;
       draw();
     });
   }
@@ -1492,7 +1524,7 @@
   const left = (m) => m && !m.got && !m.lost && !m.hidden;
   App.mapLayerKeys = (layers) => all().list.filter((m) => layers.includes(m.layer) && left(m)).map((m) => m.key);
   App.groupPin = (id, keys, name, cls = '') => {
-    const by = new Map(all().list.map((m) => [m.key, m]));
+    const by = byKey();
     const ok = [...new Set(keys)].filter((k) => left(by.get(k)));
     if (!ok.length) return '';
     groupFocus.set(id, { keys: ok, name });
@@ -1506,7 +1538,7 @@
     let keys = f.keys;
     const from = R.sceneIn(own);
     if (from) {
-      const w = R.walk(from, own.lit), by = new Map(all().list.map((m) => [m.key, m]));
+      const w = R.walk(from, own.lit), by = byKey();
       const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(from, m.scene, own.lit, w) : null; };
       keys = keys.map((k, n) => ({ k, n, d: d(k) })).sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.n - b.n).map((e) => e.k);
     }
@@ -2573,7 +2605,7 @@
       const id = m.name + '|' + m.layer + '|' + area;
       if (seen.has(id)) continue;
       seen.add(id);
-      out.push({ name: m.name, sub: LAYER.get(m.layer).name() + (area ? ' · ' + area : ''), key: m.key });
+      out.push({ name: m.name, sub: LAYER.get(m.under || m.layer).name() + (area ? ' · ' + area : ''), key: m.key });
     }
     return out;
   }
@@ -2703,6 +2735,6 @@
     el.style.setProperty('--py', p.y + 'px');
     placeMark(el, at.k, at.ox, at.oy);
   }
-  App.mapApi = { LAYER, LAYERS, OWN_ONLY, layersOn, pointOf, toMap, nodes, focusOn, needsOf, pick: pick1, picked: () => picked, list: () => all().list, placed: () => placed,
+  App.mapApi = { LAYER, LAYERS, OWN_ONLY, layersOn, pointOf, toMap, nodes, focusOn, needsOf, pick: pick1, picked: () => picked, list: () => all().list, byKey, placed: () => placed,
     view: () => vb, dirty: () => { cache = null; }, moveMark };
 })();

@@ -4,7 +4,7 @@
    the site read: what gameOf() makes of the slot, in as few bytes as a single code holds.
      · Every list of things the site knows by its own data goes as one bit per thing, in the order
        of that data: the pieces, wishes, ways and tasks (js/collectibles.js, js/spots.js), the
-       checks (js/requires.js), the reelbugs (js/reelbugs.js), the rooms visited and mapped
+       checks (js/requires.js), the reelbugs and the waters' one-offs (js/reelbugs.js), the rooms visited and mapped
        (js/map.js), the Tools, Crests, skills, wishes taken and done, bosses, gauntlets, lit
        stations, openings and maps. What a
        list has that the data doesn't goes by its name in the rest, but for the rooms visited and
@@ -68,7 +68,7 @@
       quests: { u: quests }, taken: { u: quests }, bosses: { u: bosses }, coming: { u: bosses }, gauntlets: { u: ids(GA.GAUNTLETS) },
       lit: { u: F.LIGHTS }, opens: { u: Object.keys(SP.OPENS || {}) }, maps: { u: F.MAP_AREAS },
       visited: { u: rooms, rooms: lower }, mapped: { u: rooms, rooms: lower }, steelSpots: { u: rooms },
-      reelGiven: { u: ids(RB.BUGS) }, reelNet: { u: ids(RB.BUGS) },
+      reelGiven: { u: ids(RB.BUGS) }, reelNet: { u: ids(RB.BUGS) }, reelOnce: { u: RB.ONCE.map((o) => o[0]) },
       journal: { kills: Object.keys(CO.JOURNAL) }, peopleHere: { here: F.HERE_KEYS },
       peopleVars: { dict: PE.VARS }, mapVars: { dict: MAP.VARS }, purse: { dict: CO.PURSE.map((p) => p[0]) }, items: { dict: F.HELD },
       posting: { dict: F.POSTING }, sentinel: { dict: F.SENTINEL },

@@ -2159,8 +2159,8 @@ tools/pages-reelbugs.js), linked from this one.
 **The fishing** (12 December 2026, feat/fishing; 1.1.33339; the options and Albert's picks in
 design/03-redesign.md, step 6e). The sixty reelbugs (`Collectable Item Reelbug` assets), what each water
 holds with its weights, and where each water is, from the game's files: `tools/extract-reelbugs.py` →
-`kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 161 waters in
-149 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
+`kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 153 waters in
+140 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
 `reelNet`), and they travel in the phone hand-off.
 - **The odds** are of a bite, each weight over its group's with the lure the species takes. The Lava Lure
   is for the eight that live only in lava, the Lifeblood Lure for five; the other 47 take the Linecaster's own.
@@ -2172,11 +2172,42 @@ holds with its weights, and where each water is, from the game's files: `tools/e
   `drawn`), drops those less than half as wide as the widest, and takes the one nearest the room's middle.
   One mark per room and group, its widest pool.
 - **By hand**, in gen-reelbugs.js, each with its reason, and one that stops being needed stops the run:
-  `AS` (a room the Map draws under another's name: Clover_01b, Under_13), `OPEN` (Bay_Cave_10's
-  stretch), `AT` (three rooms the Map draws nothing of, at the one point the game puts them;
-  and the Craw Lake's second room, at the first's door), `DRY` (eight waters no cast reaches: lava under the floor, a flood that
-  hasn't come, past the room's end, a shaft climbed once) and `OFF` (Bay_Open_Sea, Bay_Raft,
-  Bay_Treasure_Island: on no map; no species depends on them).
+  `AS` (a room the Map draws under another's name: Under_13), `TOP` (the Abyss's exit, drawn apart in the Deep
+  Docks), `OPEN` (Bay_Cave_10's stretch and the gauntlet's shaft), `AT` (two rooms the Map draws nothing of, at the
+  one point the game puts them; the Craw Lake's second room and the lava gauntlet's, at their doors), `WAITS` (what a
+  water waits for, as the card's Needs say it), `DRY` (eight rooms' waters no cast reaches: under the floor, past the
+  room's end, the climb out of the Abyss) and `OFF` (Bay_Open_Sea, Bay_Raft, Bay_Treasure_Island: on no map; no
+  species depends on them).
+- **Every source, swept again** (13 December 2026, fix/abyss-exit-lava: a player fished where the site had nothing, by
+  the Abyss's exit). 420 in 181 scenes, none made by a prefab or a script, and the lure takes no other class. Two kinds of
+  mistake were in it, each fixed by its rule:
+  - *Lava that rises and stays* (the extractor's `RISEN`, its height read from the FSM's End Y). The climb out of the
+    Abyss ends with it by the exit, under the church in the Deep Docks: Act 3, after Return to Pharloom (Gem
+    Chuttle and Lavaslig 29%, Chuttle 14%). The Far Fields' lava gauntlet leaves it at its entrance (seven
+    species at 11%). `completedAbyssAscent` is that wish done, and `completedLavaChallenge` that gauntlet, in all 93 saves.
+  - *A memory keeps nothing caught*: the reelbug's FSM asks `GameManager.CanPickupsExist` and fades into silk (the wiki
+    says it too), and the memory closes for good with its boss. Lost Verdania's ten rooms were on the Map: they're out, and
+    Greenleaf bites only in the Memorium.
+  - What's left out, and why. In the extractor, 159: 121 lava falls, 19 in the memory, 11 that reject the lure (the
+    Dauntilus's, Hatchery Rock's storm), 4 of the Abyss's void, 2 hazard currents, 2 by hand (`OFF`: a cutscene's sea,
+    a second box of the gauntlet's lava). In the generator, 108 of 261: 68 in a room that already has the same, 24 `DRY`, 13
+    with no reelbug in what bites (two of those rooms are in ONCE), 3 on no map. That leaves 153.
+
+**What else bites** (13 December 2026, feat/fishing-catches; 1.1.33339; the options in design/03-redesign.md,
+step 6g; asked for on Reddit). From the game's code (`ReelbugSource`, `SurfaceWaterRegion`, `LavaBox`) and scenes:
+- **Eleven waters give a thing once** (`caughtReelbugPersistent`, `js/reelbugs.js` ONCE): rolled before the
+  rest at every bite, `Random.Range(1, 100)` against its chance, so its share never grows. The other things
+  (`GROUPS` loot) weigh in the water's draw like a species, and grow as the species do when they don't come.
+- **How the save keeps it**: a `persistentBools` row, `{ SceneName, ID }` of the water's object ("Surface Water
+  Region", "Lava Box"…, the last field of each ONCE row), not semi-persistent. It's set true when the
+  thing is drawn, before the strike: one lost reads as one caught, and the Lifeblood Lure, which draws
+  until one of its own comes, spends it. Hence «has bitten» on the site, never «caught».
+- **Read from the code, not seen**: none of the author's 95 saves (6 of them of 1.1.33339) has a row of any
+  of the eleven, true or false; the rooms weren't visited since the patch. The mechanism is the one of every other
+  room's bool, which those saves do show. No row, or false, is «hasn't bitten yet».
+- `js/savefile.js` `reelOnce` (the rooms), in the phone hand-off as bits, so in its fingerprint. A slot kept before reads
+  it from its kept save at the next start, in silence. Free mode has no hand marks for fishing: a guide.
+- Two of the waters (Hang_01, Under_07b) hold no species, so they're on the Map only for this.
 
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
 is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
@@ -2909,3 +2940,81 @@ shows two games mixed. A save that comes in while the page is hidden keeps its n
 page shows again (the latest save's, as `App.gainedLine` reads it then). Checked over file:// in
 headless Chrome at 1440 and 390 with a stand-in handle and Restore_Points1's 45% → 55% → 59%;
 not yet with the game running and Steam Cloud on.
+
+**The load and the change of tab** (13 December 2026, Albert: «tarda mucho en cargar y/o cambiar de
+tab a veces»). Measured with `tools/perf.js` (`npm run perf`, new): headless Chrome on the GPU, a local
+HTTP/2 server that gzips and caches as GitHub Pages does, as a desktop (10 Mbps) and as a phone (390
+px, the CPU four times slower, a slow 4G), cold, stale (past the ten minutes of `max-age`) and warm,
+in Free mode, with a 106% save and with that save and three more profiles. «Sometimes» was how many
+profiles you have. The causes, the heaviest first:
+
+1. **The other profiles, read again at every question.** Each `App.game()`, `App.gameMeta()` and
+   `activeSlot()` parsed the whole of `pharloom.saves` (every other profile's game, half a megabyte)
+   and made the game anew, and the Journal asks two or three times an entry, some 500 a render: of the
+   2.3 s a phone took to open it with four profiles, 2 were `js/saves.js read`. A save coming in live
+   froze the page as long again (a second on a desktop with the Journal open, half with the Map). Now
+   `read` parses the text only when it changes, and all that a render draws shares one reading of the
+   game (`App.oneReading`, `js/app-saves.js`), which no painter may change.
+2. **The map's sheets, decoded in the page's thread.** Drawn first from an `<img>`, the fine one (4096 ×
+   3162, Your game's backdrop) stopped everything for 240 ms just after the screen showed, 950 on the
+   phone, at every load with a save; the coarse one 70 and 250 as the Map first opened. `img.decode()`
+   and `createImageBitmap(img)` still decode it there; a bitmap made from the file's bytes doesn't
+   (`js/app-map.js sheet`), with the same pixels. Over file://, where `fetch` is refused, it stays as
+   it was. And the backdrop is composed on a canvas in memory: on the graphics card, the whole sheet
+   went up to it first for a few rooms.
+3. **The Map's marks, made and searched over and over.** Progress built a map of the 2,800 marks by key
+   for every row and group, and `App.mapHas` walked the list: now one, kept with the list
+   (`App.mapApi.byKey`). The list itself, half of the first visit to the Map, Progress, the Journal or
+   the Inventory, is made when the page is at rest after loading (`js/app-boot.js`).
+4. **Each screen styled and laid out twice.** `--title-half`, set on the screen, is passed down to
+   every node in it; now it's on the frame's line, the one that reads it.
+5. **Combat's scripts**, 35 KB gzipped and 25 ms of the phone's time in every load, for a screen that's
+   hidden: out of the page until it comes back (`js/app.js OFF`, `test/boot.test.js`).
+
+From the click to the next frame, in ms (the median, and the worst):
+
+| Opening | Free mode, phone, first | One save, phone, first | Four profiles, desktop, first | and again | Four profiles, phone, first | and again |
+|---|---|---|---|---|---|---|
+| Map | 578 (604) → 391 (415) | 382 (413) → 158 (159) | 622 (624) → 70 (71) | 64 (69) → 43 (47) | 2,286 (2,309) → 152 (174) | 139 (144) → 80 (99) |
+| Progress | 446 (473) → 159 (185) | 381 (416) → 109 (111) | 645 (646) → 45 (46) | 103 (107) → 24 (28) | 2,438 (2,470) → 114 (115) | 315 (318) → 64 (74) |
+| Journal | 297 (328) → 246 (256) | 589 (747) → 84 (91) | 1,085 (1,112) → 34 (35) | 578 (598) → 24 (26) | 4,339 (4,497) → 83 (89) | 2,194 (2,212) → 63 (72) |
+| Reelbugs | 334 (387) → 155 (164) | 532 (554) → 142 (166) | 716 (724) → 58 (60) | 176 (188) → 38 (41) | 2,752 (2,850) → 144 (164) | 622 (634) → 96 (106) |
+| Inventory | 438 (505) → 234 (247) | 498 (506) → 207 (208) | 676 (684) → 85 (92) | 114 (115) → 47 (50) | 2,538 (2,544) → 217 (218) | 365 (398) → 123 (148) |
+| Crest | 176 (188) → 155 (165) | 164 (176) → 118 (140) | 70 (72) → 45 (52) | 42 (46) → 27 (30) | 176 (186) → 143 (150) | 105 (111) → 68 (78) |
+
+Of the 360 changes measured on each side (the desktop in Free mode and with one save too), 107 took
+more than 200 ms before and 14 now, 57 more than half a second and none now. The load, with one save:
+
+| | Screen shown | Longest with nothing answering | At rest |
+|---|---|---|---|
+| Desktop, warm | 172 (174) → 150 (163) | 243 (247) → under 50 (55) | 419 → 148 at most |
+| Desktop, cold | 931 (941) → 906 (962) | 266 (266) → 57 (98) | 4,117 → 1,276 |
+| Phone, warm | 726 (731) → 632 (642) | 942 (996) → 200 (203) | 1,671 → 960 |
+| Phone, stale | 1,822 (1,862) → 1,718 (1,792) | 966 (973) → 147 (165) | 3,560 → 2,816 |
+| Phone, cold | 8,097 (8,221) → 7,263 (7,291) | 969 (997) → 200 (235) | 29,799 → 10,203 |
+
+In Free mode the load changes little (phone cold 7,958 → 7,255, warm 571 → 511), and the marks made at
+rest are a block of some 150 ms on the phone after it. The layout shift isn't touched: 0.129 or 0.018
+on a cold desktop, as the first paint comes before the screen or with it (15 times of 20 now, 10
+before), 0.196 on the phone.
+
+Checked: the page's HTML the same after each of 543 steps (every button of every screen, the search,
+the language, back and forward, the links) in Free mode and three saves against `dev`'s, with the
+shared game frozen, so that a painter changing it would throw; 168 screenshots of every tab, over http
+and file://, the same but for one level in 255 in the backdrop (composed in memory, it rounds the faint
+layer its own way) and what `dev` differs from itself from one run to the next (a mark's picture on
+the Map); `check-pack`, 93 of 93.
+
+Seen and not touched: «Songclave» on the whole Map at 1440, hidden for being over a neighbour's name when the
+Map opens by its tab, shows in most loads of the Map's own address: the names are measured again on
+`document.fonts.ready` (js/app-map.js), which can resolve before their typeface has begun to load.
+
+Weighed and left: keeping each screen drawn until its data changes (what's left of a change is mostly
+the layout of what shows, which showing it again does anyway); `content-visibility`, as no one list is
+what costs; and drawing Your game before the other screens' scripts come: on the live site they're
+among the last of the files to arrive, so it's about 1.1 s of 8 on a slow 4G and 0.2 on a common one,
+but only with no save, as a save's Your game needs the Map's and Progress's code. Still slow: the first
+visit ever on a slow 4G, nearly all of it the scripts' 720 KB; a visit past the ten minutes of GitHub
+Pages' `max-age`, which asks for the 80 files again (1.7 s against 0.6 on that 4G); the Map in Free mode
+on a phone, its 2,800 marks («The Map with every mark shown», step B); and the 3.4 MB of the fine
+sheet for Your game's backdrop alone, now behind everything else.

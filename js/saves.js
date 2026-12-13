@@ -38,15 +38,26 @@
     return out;
   }
 
-  // What's saved, valid: the active slot between 0 (free mode) and 4, and no copy of the active one.
+  /* What's saved, valid: the active slot between 0 (free mode) and 4, and no copy of the active one.
+     The text carries every other profile whole (half a megabyte with four games at 100%) and the
+     screens ask which slot is active hundreds of times a render, so it's parsed again only when it
+     changes (13-Dec-2026: with four profiles, the Journal took 2.3 s to open on a phone's CPU, 2 of
+     them here). Each caller gets its own copy, to change as it likes. */
+  let last = { text: null, active: FREE, slots: {} };
   function read(store) {
-    let raw = null;
-    try { raw = JSON.parse(get(store, SAVES_KEY) || 'null'); } catch (e) { raw = null; }
-    const active = raw && ALL_IDS.includes(raw.active) ? raw.active : FREE;
+    const text = get(store, SAVES_KEY);
+    if (text !== last.text) {
+      let raw = null;
+      try { raw = JSON.parse(text || 'null'); } catch (e) { raw = null; }
+      const active = raw && ALL_IDS.includes(raw.active) ? raw.active : FREE;
+      const slots = {};
+      const from = raw && raw.slots && typeof raw.slots === 'object' ? raw.slots : {};
+      for (const n of ALL_IDS) if (n !== active && from[n]) slots[n] = cleanSnap(from[n]);
+      last = { text, active, slots };
+    }
     const slots = {};
-    const from = raw && raw.slots && typeof raw.slots === 'object' ? raw.slots : {};
-    for (const n of ALL_IDS) if (n !== active && from[n]) slots[n] = cleanSnap(from[n]);
-    return { active, slots };
+    for (const n of Object.keys(last.slots)) slots[n] = { ...last.slots[n] };
+    return { active: last.active, slots };
   }
   const write = (store, saves) => put(store, SAVES_KEY,
     saves.active === FREE && !Object.keys(saves.slots).length ? null : JSON.stringify(saves));

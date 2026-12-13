@@ -397,9 +397,24 @@ Journal. In Free mode, the sixty as a guide.
 Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
 area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
 and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
-named, with the way to the Boatbug, who takes you. Two more waters aren't listed because you can't
-go back to them and the game gives them no name: the open sea where she sends you to catch Flinn
-(Flinnlin too) and the island of the expansion's end (Red Grendis); every species bites somewhere on the Map.
+named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
+sends you to catch Flinn (the game lets you use no Tool there) and the last shore of Hatchery Rock, at the
+expansion's end, which bites (Red Grendis) but has no way back once you leave. Nor are Lost Verdania's: what's
+caught in a memory fades into silk. Every species bites somewhere on the Map.
+
+Two lavas are only there once something is done, and their card's Needs say it: the one by the Abyss's exit, in
+the Deep Docks, after Return to Pharloom (Act 3), and the one the Far Fields' rising lava leaves at that
+gauntlet's entrance. Until then they're no species' best water.
+
+A switch over the list turns it to **Other catches** («Otras capturas»): the six things that bite besides
+the sixty and are worth a cast, each with its picture, what it gives when used, and a row per place with
+its share of the bites and a round pin to the Map. Two glyphs tell the rows apart. A diamond bites **only once**:
+eleven waters hold one string, bundle or core each (the Pristine Core in the Underworks' lava at 10%, a Heavy Rosary
+Necklace in the Choral Chambers at 20%, a Rosary Necklace there at 35%…), and if it gets away, or bites the
+Lifeblood Lure, it's gone. A loop bites again and again, with the rest of what the water holds. Single rosaries
+and junk aren't listed. With a save, a one-off that **has bitten** is ticked, dimmed and without its share, and the
+switch counts them (`3/11`). The game writes it down as it bites, not as it's landed, so the site can't say
+whether you caught it, and doesn't. In Free mode it's all there as a guide, as the species.
 
 The share is the game's own odds for that water with the lure the species takes, by its files: the
 best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
@@ -968,7 +983,10 @@ map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: 
 water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, a
 **hook** marks every other water where something you lack bites: a tap says what, and how often. Its card says the share of the
 bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in, with its share under each. Scratch's card has what there is to give him and the count, which opens the list,
+water it lives in, with its share under each. With the same switch, the eleven things a water gives **only once**: the thing's
+picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's
+with «Show Completed», ticked and dimmed). Its card says that it bites only once, what it needs and what else bites there;
+and any water's card lists the strings and bundles among its bites. The switch's count is the sixty's alone. Scratch's card has what there is to give him and the count, which opens the list,
 and each of his rewards how far it is. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
 marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
 the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at

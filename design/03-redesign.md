@@ -59,6 +59,7 @@ the work up reads it first, then the step it's on.
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
+| 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3040,6 +3041,22 @@ Built: `js/app-reelbugs.js` reelMarks (layers `reelspot`, under the `reelbug` sw
 stays; `NEAR`). A hook stands where nothing you lack has its mark, so a water whose best you've caught still
 shows. And the best is now always the likeliest: `watersOf` used to put the species' own region first when it
 was nearly as likely, which named a water that wasn't the best for four (Mosspuggle, Pendralin, Floonid, Greenleaf).
+
+## Step 6g · What else bites
+
+13 December 2026. Asked on Reddit: the odds of the necklaces, the Pristine Core and the shards. Six things,
+eleven waters that give one only once and three areas where they bite again and again (design/00-study.md §9, What else bites).
+
+`134-fishing-catches-variants.html`: 1 · the Reelbugs screen, **A** a list of its own behind a switch, the six
+things big with a row per place, B six tiles over the species with a page each, C a tile per water at the
+list's end. 2 · the Map, **A** the one-offs a mark of their own with the Reelbugs switch, the thing with a small
+hook and its % under it, B the same mark among the Rosaries and the Shell Shards, C no mark, a lit hook and the
+thing on its card. 3 · the figure, **A** the % alone, as the species, B the % and how many bites it takes.
+Albert chose A in the three (B was the recommended one in 3).
+
+Built: `js/app-reelbugs.js` (`loot`, `THINGS`; reelMarks' layer `reelonce`, under the `reelbug` switch, and the
+things' waters in `reelwater`), `js/app-map.js` (a mark's `fished`: the hook in the giver's disc). The save says a
+one-off has bitten, never that it was caught (it doesn't know), so the row says «has bitten» where its share was.
 
 ## Step 1h · Sea of Sorrow being added
 

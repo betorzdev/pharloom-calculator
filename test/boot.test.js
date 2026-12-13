@@ -20,6 +20,15 @@ test('every script index.html loads is in the boot check, and nothing else', () 
   for (const f of listed) assert.ok(loaded.includes(f), `${f} in PARTS is loaded by index.html`);
 });
 
+/* The screens hidden for now (js/app.js OFF) keep their code here and out of the page: Combat's
+   scripts were 35 KB of every first visit for nobody (13-Dec-2026). Shown again, the page needs them. */
+test('a hidden screen\'s scripts are not loaded, and a shown one\'s are', () => {
+  const off = /const OFF = \[([^\]]*)\]/.exec(read('js/app.js'))[1].includes("'fight'");
+  for (const f of ['js/enemy-damage.js', 'js/phases.js', 'js/stagger.js', 'js/fight.js', 'js/app-fight.js']) {
+    assert.equal(loaded.includes(f), !off, `${f} ${off ? 'is loaded by index.html with Combat hidden' : 'is missing from index.html with Combat shown'}`);
+  }
+});
+
 test('each part is something its file defines', () => {
   for (const [file, p] of parts) {
     const last = p.split('.').pop();

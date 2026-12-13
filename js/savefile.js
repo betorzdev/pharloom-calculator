@@ -296,6 +296,9 @@
        reelGiven, reelNet the reelbugs (js/reelbugs.js ids) given to Saltservant Scratch (ReelbugsDeposited)
                           and those in the net, caught and not given (Collectables, Amount above 0);
                           reelRead true: the save has said (a slot kept before has none)
+       reelOnce           the rooms (js/reelbugs.js ONCE) whose water's one-off has bitten already, caught or
+                          lost: the game doesn't say which. Its source's bool is true from the moment it's
+                          drawn (the game's code; the author's saves have no row of one yet); no row, not yet
        purse              { item id: how many held } of js/collectibles.js's PURSE (the strings of
                           rosaries and the things that break into shell shards: Collectables Amount)
        silkeaters         the Silkeaters held (the "Silk Grub" in Collectables, Amount), up to
@@ -449,6 +452,7 @@
       // The Seafarer Crest evolved (Seafarer_v2): its own point of the game's % (CountGameCompletion)
       seafarerUp: pd.upgradedSeafarerCrest === true,
       ...reels(pd, items),
+      reelOnce: ONCE.filter(([scene, , , , , , , save]) => has(['bool', scene, save])).map(([scene]) => scene),
       purse: Object.fromEntries(CO.PURSE.map((p) => [p[0], Math.max(0, int((items.get(p[1]) || {}).Amount))])),
       silkeaters: Math.min(EATERS, Math.max(0, int((items.get('Silk Grub') || {}).Amount))),
       rosaries: Math.max(0, int(pd.geo)), shards: Math.max(0, int(pd.ShellShards)),
@@ -562,6 +566,7 @@
     };
   }
 
+  const ONCE = RB.ONCE || [];
   /* The reelbugs: the save lists one given by its name with IsDeposited, and one in the net as a
      Collectable; giving one takes it from the net, and one caught again goes back into it. */
   function reels(pd, items) {
@@ -686,7 +691,7 @@
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
     visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], comingRead: false,
     tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false,
-    reelGiven: [], reelNet: [], reelRead: false });
+    reelGiven: [], reelNet: [], reelOnce: [], reelRead: false });
   const parse = (v) => { try { const x = JSON.parse(v); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
   /* The last games read, by their keys' text: the screens ask for the game many times a render
      (Free mode's Progress, two hundred), and reading it each time took a good part of one
@@ -732,6 +737,7 @@
     out.gaveBack = out.gaveBack.filter((id) => CO.TOOLS[id]);
     out.reelGiven = RB.BUGS.map((b) => b.id).filter((id) => out.reelGiven.includes(id));
     out.reelNet = RB.BUGS.map((b) => b.id).filter((id) => out.reelNet.includes(id) && !out.reelGiven.includes(id));
+    out.reelOnce = ONCE.map(([scene]) => scene).filter((s) => out.reelOnce.includes(s));
     // The Second Sentinel's fields, each of its type; a slot kept before has none (read false).
     const sn = out.sentinel, whole = (v) => (Number.isInteger(v) ? Math.max(0, v) : 0);
     out.sentinel = sn.read === true ? { read: true, woke: sn.woke === true, met: whole(sn.met), ready: sn.ready === true, clave: whole(sn.clave), pieces: whole(sn.pieces) } : {};

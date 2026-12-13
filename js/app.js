@@ -42,8 +42,10 @@
      Progress, the Map, the Journal, the Reelbugs) and the tools (the Crest screen and Combat). And the save
      slots, which aren't in the bar: the header opens them.
      The screens in OFF are hidden for now: the site is about following your game, and Combat may
-     come back. Their script still loads, but out of VIEWS no tab, link, hash or saved preference
-     reaches them. tools/pages.js leaves their pages out the same way (its own OFF). */
+     come back. Out of VIEWS no tab, link, hash or saved preference reaches them, and index.html
+     doesn't load what only they use: Combat's are js/enemy-damage.js, phases.js, stagger.js, fight.js
+     and app-fight.js, which go back there and in js/app-boot.js's PARTS with it (test/boot.test.js).
+     tools/pages.js leaves their pages out the same way (its own OFF). */
   const OFF = ['fight'];
   const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'reelbugs', 'tools', 'fight', 'saves'].filter((v) => !OFF.includes(v));
   const TOOLS = ['tools', 'fight'].filter((v) => !OFF.includes(v));
@@ -422,11 +424,13 @@
   const PLAQUE = '<svg class="screen-plaque" viewBox="0 0 100 30" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="6,1 94,1 99.5,15 94,29 6,29 0.5,15" vector-effect="non-scaling-stroke"/><polygon class="is-inner" points="8,4 92,4 96.5,15 92,26 8,26 3.5,15" vector-effect="non-scaling-stroke"/></svg>';
   const screenHead = (title, after = '') => `<header class="screen-head">${PLAQUE}<h2 class="sec-title screen-title" tabindex="-1">${title}</h2></header>${after ? `<div class="screen-lead">${after}</div>` : ''}`;
   /* Where the frame's top line stops either side of the title: half the plaque's width, set on
-     the screen that shows (the others have no width while hidden). */
+     the screen that shows (the others have no width while hidden). On the line itself and not on
+     the screen: a custom property is passed down, so set there every node of the screen had its
+     style worked out a second time, and the whole of it was laid out twice (13-Dec-2026). */
   function sizeTitles() {
     for (const h of el.screens.querySelectorAll('.screen:not([hidden]) .screen-head')) {
-      const box = h.parentElement.closest('.saves-body, .screen');
-      if (box && h.offsetWidth) box.style.setProperty('--title-half', Math.ceil(h.offsetWidth / 2) + 'px');
+      const box = h.parentElement.closest('.saves-body, .screen'), half = h.offsetWidth;
+      if (box && half) for (const line of box.querySelectorAll('.frame-line')) line.style.setProperty('--title-half', Math.ceil(half / 2) + 'px');
     }
   }
   addEventListener('resize', sizeTitles);
@@ -493,7 +497,9 @@
     const at = /([\w.-]+\.js):(\d+)/.exec(String((e && e.stack) || ''));
     return { part, msg: String((e && e.message) || e).slice(0, 64), at: at ? at[1] + ':' + at[2] : '' };
   }
-  function render() {
+  // Everything a render draws reads the game once (js/app-saves.js oneReading).
+  function render() { if (App.oneReading) App.oneReading(renderAll); else renderAll(); }
+  function renderAll() {
     const focus = focusDescriptor();
     safely('masthead', renderMasthead);
     safely('about', renderAbout);

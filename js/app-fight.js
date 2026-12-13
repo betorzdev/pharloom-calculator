@@ -168,14 +168,7 @@
      several); its reward, the game's name for it, when it gives something the game names. */
   const G = SS.gauntlets.GAUNTLETS;
   const CO = SS.collectibles;
-  // Its place's name, or its area's; numbered when several share it (Craw Lake has two).
-  const baseName = (g) => (g.place ? pick(g.place) : g.area && CO.AREAS[g.area] ? pick(CO.AREAS[g.area]) : g.id);
-  const gauntletName = (g) => {
-    const same = G.filter((x) => baseName(x) === baseName(g));
-    return same.length > 1 ? `${baseName(g)} ${num(same.indexOf(g) + 1)}` : baseName(g);
-  };
-  // By id, for the screens before this one ("since the previous save" on Your game).
-  App.gauntletName = (id) => { const g = G.find((x) => x.id === id); return g ? gauntletName(g) : id; };
+  const gauntletName = (g) => App.gauntletName(g.id);   // js/app-progress.js
   const gHp = (g) => g.waves.reduce((a, w) => a + w.reduce((b, [id, n]) => b + ((FOE.get(id) || {}).hp || 0) * n, 0), 0);
 
   // In a save, the ones it has cleared (js/savefile.js reads each one's condition), ticked.

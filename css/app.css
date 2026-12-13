@@ -1878,7 +1878,7 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 .pg-place { display: grid; justify-items: end; gap: var(--sp-half); text-align: right; }
 .pg-where { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
 .pg-where span + span::before { content: '·'; margin-right: var(--sp-2); }
-:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where) .pg-onmap { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line-ctl); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where, .rb-loot) .pg-onmap { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line-ctl); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 :is(.pg-item, .pg-head) .pg-onmap.is-none { border: 0; cursor: default; }
 /* A shelf's, a loose piece's or an area's pin (design/106, 2 A and 3 A): the same round pin, smaller,
    at the end of its head's line (after its rule and count) or after the piece's count. */
@@ -1887,8 +1887,8 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 :is(.inv-pin, .hj-pin):is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
 .ct-h :is(.inv-pin, .hj-pin) { order: 4; margin-left: var(--sp-1); }
 .inv-mat-v { display: inline-flex; align-items: center; gap: var(--sp-2); }
-:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where) .pg-onmap .ic { width: 10px; }
-:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where) .pg-onmap:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
+:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where, .rb-loot) .pg-onmap .ic { width: 10px; }
+:is(.pg-item, .pg-head, .mp-near-list, .hm-row, .hj-sheet, .rb-where, .rb-loot) .pg-onmap:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
 .pg > .pg-buy { text-align: center; }
 .pg-item.is-got .pg-name { color: var(--ink-2); }
 .pg-item.is-later { opacity: 0.55; }
@@ -3119,6 +3119,8 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
    its share under each. */
 .mp-mk.is-reelspot > .mp-sized > circle:first-of-type { stroke: var(--tab-reelbugs); }
 .mp-mk.is-reelspot .mp-plate { display: none; }
+.mp-mk.is-reelonce > circle:first-of-type:not(.mp-arrive) { stroke: var(--tab-reelbugs); }
+.mp-giver.is-hook circle { stroke: var(--tab-reelbugs); }
 .mp-view:not(.is-near) .is-reelspot { display: none; }
 .mp-mk.is-lit > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
 .mp-tag { font-family: var(--font-num); font-size: 0.5px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--ink-strong); stroke: var(--scene-bg); stroke-width: 0.16px; paint-order: stroke; pointer-events: none; }
@@ -3348,6 +3350,48 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-c .is-had :is(.rb-c-n, b) { color: var(--muted); }
 .rb-c .is-had button > img:first-child { opacity: var(--mp-had-dim); }
 .rb-ab-n { color: var(--ink-strong); }
+.rb-c-once { font-size: var(--fs-2xs); color: var(--muted); }
+.rb-c .is-had .rb-c-t { margin-left: auto; }
+/* What else bites (step 6g, 1 A): the switch at the tools' left, the two glyphs and the lure said once,
+   and the six things, their picture big, what each gives, and a row per place with its share and pin. */
+.rb-side { margin-right: auto; }
+.rb-side button i { margin-left: var(--sp-1); font-family: var(--font-num); font-style: normal; font-weight: 600; font-size: var(--fs-2xs); color: var(--muted); }
+.rb-g { flex: none; width: 14px; height: 14px; color: var(--accent); }
+.rb-g.is-had { color: var(--good); }
+.rb-loot-key { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--sp-1) var(--sp-6); margin: var(--sp-3) 0 var(--sp-6); font-size: var(--fs-sm); color: var(--ink-2); }
+.rb-loot-key > span { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.rb-loot-lure { flex: none; width: 24px; height: 24px; object-fit: contain; }
+.rb-things { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); margin: 0 0 var(--sp-6); padding: 0; list-style: none; }
+.rb-thing { display: grid; justify-items: center; align-content: start; min-width: 0; }
+.rb-thing:focus { outline: none; }
+.rb-thing:focus-visible { outline: 1px solid var(--accent); outline-offset: var(--sp-2); }
+.rb-thing-art { display: grid; place-items: center; width: 100%; height: 178px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
+.rb-thing-art img { width: 156px; height: 156px; object-fit: contain; }
+.rb-thing.is-had .rb-thing-art img { opacity: var(--mp-had-dim); }
+.rb-thing h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: 1.2; text-align: center; color: var(--ink-strong); }
+.rb-thing-n { display: inline-flex; align-items: center; gap: var(--sp-1); margin: var(--sp-half) 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
+.rb-thing-n img { width: 18px; height: 18px; object-fit: contain; }
+.rb-thing-n b { font-family: var(--font-num); font-weight: 600; color: var(--ink-2); }
+.rb-loot { width: 100%; margin: 0; padding: 0; list-style: none; }
+.rb-loot li { display: flex; align-items: center; gap: var(--sp-2); min-height: 38px; border-top: 1px solid var(--line-row); font-size: var(--fs-sm); color: var(--ink); }
+.rb-loot li.is-had { color: var(--muted); }
+.rb-loot-at { display: flex; align-items: center; gap: var(--sp-1); flex: 1; min-width: 0; line-height: 1.2; }
+.rb-loot b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-strong); }
+.rb-loot-had { font-size: var(--fs-xs); white-space: nowrap; }
+.rb-loot .pg-onmap { position: relative; }
+@media (hover: none) { .rb-loot .pg-onmap::after { content: ''; position: absolute; inset: calc(var(--sp-1) * -1); } }
+@media (max-width: 1099px) { .rb-things { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .rb-side { flex: 1 0 100%; justify-content: center; margin-right: 0; }
+  .rb-loot-key { flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+  .rb-things { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+  .rb-thing { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
+  .rb-thing-art { grid-row: 1 / span 2; width: 112px; height: 108px; }
+  .rb-thing-art img { width: 108px; height: 108px; }
+  .rb-thing h3 { align-self: end; text-align: left; font-size: var(--fs-md); }
+  .rb-thing-n { align-self: start; }
+  .rb-loot { grid-column: 1 / -1; }
+}
 /* Reeler's Rite's count on Progress, with what it gives. */
 .pg-meter-n:has(.pg-meter-gift) { display: inline-flex; align-items: center; white-space: nowrap; }
 .pg-meter-gift { width: 22px; height: 22px; margin-left: var(--sp-1); object-fit: contain; }
