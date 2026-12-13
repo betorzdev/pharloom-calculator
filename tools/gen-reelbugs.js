@@ -37,7 +37,7 @@ const PLACE = {
   Shellwood: 'SHELLWOOD_MAIN', Weave: 'WEAVER_SHRINE', Citadel: 'CITY_OF_SONG', Understore: 'UNDERSTORE', Slab: 'THE_SLAB', Peak: 'PEAK',
   'Sinners Road': 'DUSTPENS', Swamp: 'SHADOW_MAIN', Aqueduct: 'AQUEDUCT', 'White Lake': 'AQUEDUCT', Verdania: 'GROVE_SUPER+GROVE_MAIN+GROVE_SUB',
 };
-/* The Map's areas each place takes in (js/collectibles.js AREAS): of two waters nearly as likely, a
+/* The Map's areas each place takes in (js/collectibles.js AREAS): of two waters as likely, a
    species' best is the one in its own place (watersOf, below). Undersea is the sea all round the
    islands, no area of its own. */
 const AREAS = { UNDERSEA: [], MOSSCAVE_MAIN: ['MOSSCAVE', 'MOSSTOWN'], PATH_OF_BONE: ['BONEFOREST'], SHELLWOOD_MAIN: ['SHELLWOOD'], WEAVER_SHRINE: ['WEAVE_PRIME'],
@@ -222,9 +222,8 @@ const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].include
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
      watersOf(id, { lava, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
                         group, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
-                        while there's water to be had; then, among those at least three quarters as
-                        likely as the likeliest, its own place's; then the likeliest, the fewest rooms
-                        away (away(scene), with a save), and the widest`, 'reelbugs', [
+                        while there's water to be had; then the likeliest, its own place's, the fewest
+                        rooms away (away(scene), with a save), and the widest`, 'reelbugs', [
     ['BUGS', bugs], ['PLACES', places], ['HINTS', hints], ['GROUPS', groups], ['WATERS', waters], ['OFF', away], ['GIFTS', gifts()]]);
   addCode();
   const rooms = new Set(waters.map((w) => R.roomOf(w[0]).scene));
@@ -262,8 +261,7 @@ function addCode() {
     const home = PLACES[BY_ID.get(id).place].areas;
     const xs = WATERS.map(([scene, x, y, kind, group, w], i) => ({ i, scene, x, y, kind, group, w, chance: chance(id, group), area: SS.rooms.areaOf(scene) })).filter((w) => w.chance > 0);
     const dry = !lava && xs.some((w) => w.kind === 'water'), ok = (w) => !dry || w.kind === 'water';
-    const top = Math.max(...xs.filter(ok).map((w) => w.chance));
-    const rank = new Map(xs.map((w) => [w, [ok(w) ? 0 : 1, w.chance >= top * 0.75 ? 0 : 1, home.includes(w.area) ? 0 : 1, -Math.round(w.chance * 100), away(w.scene) ?? Infinity, -w.w]]));
+    const rank = new Map(xs.map((w) => [w, [ok(w) ? 0 : 1, -Math.round(w.chance * 100), home.includes(w.area) ? 0 : 1, away(w.scene) ?? Infinity, -w.w]]));
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 `;

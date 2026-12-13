@@ -3113,8 +3113,17 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
    pointed at or chosen. js/app-map.js writes this transform whole on each mark (placeMark), so
    that a zoom restyles each mark once; this rule only places them until it has. */
 .mp-mk { transform: translate(var(--px), var(--py)) scale(var(--k, 1)) translate(var(--ox, 0px), var(--oy, 0px)); cursor: pointer; }
-.mp-mk > circle:first-of-type { fill: var(--scene-bg); stroke: var(--line-ctl); stroke-width: 0.06; }
-.mp-mk:is(:hover, :focus-visible, .is-sel) > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
+:is(.mp-mk, .mp-sized) > circle:first-of-type:not(.mp-arrive) { fill: var(--scene-bg); stroke: var(--line-ctl); stroke-width: 0.06; }
+/* The reelbugs' waters (js/app-reelbugs.js reelMarks): a hook in the tab's blue where no species has
+   its mark, only from a little closer (js/app-map.js NEAR); a species' likeliest waters lit, and
+   its share under each. */
+.mp-mk.is-reelspot > .mp-sized > circle:first-of-type { stroke: var(--tab-reelbugs); }
+.mp-mk.is-reelspot .mp-plate { display: none; }
+.mp-view:not(.is-near) .is-reelspot { display: none; }
+.mp-mk.is-lit > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
+.mp-tag { font-family: var(--font-num); font-size: 0.5px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--ink-strong); stroke: var(--scene-bg); stroke-width: 0.16px; paint-order: stroke; pointer-events: none; }
+.mp-tag.is-hid { visibility: hidden; }
+.mp-mk:is(:hover, :focus-visible, .is-sel) > circle:first-of-type:not(.mp-arrive), .mp-mk:is(:hover, :focus-visible, .is-sel) > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
 .mp-mk:focus { outline: none; }
 .mp-mk.is-off { opacity: 0.4; }
 /* What's had, with "Show Completed" (design/77, 3 A): dimmed, a tick in --good on its upper right;
@@ -3257,6 +3266,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-name { font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
 .rb-tile.is-given .rb-name { color: var(--muted); }
 .rb-where { display: grid; justify-items: center; align-content: start; gap: var(--sp-half); font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
+.rb-key { margin: 0 0 var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); text-align: center; }
 .rb-at { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .rb-at b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
 .rb-tile.is-net .rb-where, .rb-tile.is-net .rb-at b { color: var(--ink-strong); }
