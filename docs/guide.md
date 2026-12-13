@@ -13,7 +13,7 @@ and the arrows walk it. **Share** copies the site's address, nothing more: no sc
 language. The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
 Progress, Reelbugs, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
-Reelbugs the species Scratch has (`63%`, `120/258`, `12/60`); in Free mode the bar only has the
+Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode the bar only has the
 names. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
 Journal: while you're in either of a pair, a second row under the bar switches between the two. The
 Journal's tab carries no count there, as it stands for both.
@@ -383,15 +383,19 @@ Sea of Sorrow's fishing: the sixty reelbugs («Bichos capturables»), each where
 top, how many Saltservant Scratch has as a ring (and, dimmer, with the ones in your net), and his
 rewards on a thread at their counts: the Memory Locket that ends Reeler's Rite (12), the Lava Lure
 (22), the Bedchamber Key (36) and the Reeler's Memento (60), the next one lit with how many are
-left. Each is a way to it on the Map. With something in the net, a button says how many there are
-to give and leads to Scratch. None of it counts for the 107%, and Progress doesn't say it does.
+left. Each is a way to it on the Map. What's **in your net**, caught and not given yet, goes on along
+the thread in dashes as far as giving it would take you, with the net and how many over them (a way to
+Scratch); a reward it would reach has its diamond half lit and says «Your net gets it». None of it counts for the 107%, and Progress doesn't say it does.
 
-Under it the species **by region**, in the game's order, each region with its count and a round pin
+Those in the net are out of what's missing, in a box of their own over it, **In your net**, with one
+button that takes you to Scratch; under «Everything» each is in its region, dimmed, with the net on its corner.
+
+Under it the species **by region**, in the game's order, each region with how many you've caught (as the tab and
+the Map count them; the ring alone counts what's given) and a round pin
 that takes every one you still lack to the Map (one species alone has its own pin under it). A species
 is its picture, its name, the area of its best water, of how many («best of 10 waters»), its share of the
 bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
-waters**, the share under each: the likeliest bigger and lit, the rest the smaller the less it bites there; the small lure by the picture says it needs the Lava Lure or the Lifeblood Lure.
-One in the net says «Take it to Scratch», with the pin to him; one given has a tick. Beside the
+waters**, the share under each: the likeliest bigger and lit, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
 Journal. In Free mode, the sixty as a guide.
 
@@ -407,7 +411,7 @@ Two lavas are only there once something is done, and their card's Needs say it: 
 the Deep Docks, after Return to Pharloom (Act 3), and the one the Far Fields' rising lava leaves at that
 gauntlet's entrance. Until then they're no species' best water.
 
-A switch over the list turns it to **Other catches** («Otras capturas»): the six things that bite besides
+A switch over the list turns it to **Fished items** («Objetos pescados»): the six things that bite besides
 the sixty and are worth a cast, each with its picture, what it gives when used, and a row per place with
 its share of the bites and a round pin to the Map. Two glyphs tell the rows apart. A diamond bites **only once**:
 eleven waters hold one string, bundle or core each (the Pristine Core in the Underworks' lava at 10%, a Heavy Rosary
@@ -990,13 +994,14 @@ own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal 
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
 map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
-water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, a
-**hook** marks every other water where something you lack bites: a tap says what, and how often. Its card says the share of the
+water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, every
+other water where something you lack bites has its mark too: the one you lack that bites most there, with how many
+more you lack on its corner («+2»), and the best waters go bigger, with a lit ring. Its card says the share of the
 bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in, with its share under each. With the same switch, the eleven things a water gives **only once**: the thing's
+water it lives in, with its share under each. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
 picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's
 with «Show Completed», ticked and dimmed). Its card says that it bites only once, what it needs and what else bites there;
-and any water's card lists the strings and bundles among its bites. The switch's count is the sixty's alone. Scratch's card has what there is to give him and the count, which opens the list,
+and any water's card lists the strings and bundles among its bites. Scratch's card has what there is to give him and the count, which opens the list,
 and each of his rewards how far it is. The Saltpillo, the Linecaster, the Deep Pearl and the Seafarer Crest are
 marked where the game has them, and so are the Bay's three Relics, three keys, two lures, Pearl Cluster and
 the Reeler's Memento, each with what it needs and read from the save; the Crest's evolution is at
