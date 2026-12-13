@@ -1476,9 +1476,11 @@
       /* The enemy gauntlets, in the wiki's order (by area), named as Combat names them; in the strip
          each its champion, as the Map draws it (js/app-map.js champion: its last wave's enemy). */
       const champion = (x) => { const w = x.waves[x.waves.length - 1]; return w && w[0] ? `assets/icons/journal/${w[0][0]}.webp` : null; };
-      const list = SS.gauntlets.GAUNTLETS.map((x) => ({ name: App.gauntletName(x.id), got: !!g && g.gauntlets.includes(x.id), act: 0, area: x.area, face: champion(x) }));
+      // One the game has taken away isn't missing any more (App.gauntletGone, as on the Map).
+      const there = SS.gauntlets.GAUNTLETS.filter((x) => !(own && App.gauntletGone(x, own)));
+      const list = there.map((x) => ({ name: App.gauntletName(x.id), got: !!g && g.gauntlets.includes(x.id), act: 0, area: x.area, face: champion(x) }));
       return group('gauntlets', t('ftModeGauntlets'), list, g, list.filter((x) => x.got).length, list.length,
-        { keys: SS.gauntlets.GAUNTLETS.filter((x) => !(g && g.gauntlets.includes(x.id))).map((x) => 'gaunt:' + x.id) });
+        { keys: there.filter((x) => !(g && g.gauntlets.includes(x.id))).map((x) => 'gaunt:' + x.id) });
     })();
     // How to show the lists goes just over them.
     const controls = g ? `<div class="pg-controls">${seg}</div>` : '';

@@ -13,7 +13,9 @@ const path = require('path');
    13-Dec-2026 and checked against 96 saves (none has one of NEVER true), by "Scene|ID":
      NEVER      what nothing in the game gives: out of the Map
      OPENED_BY  a thing another saved one takes away without setting its bool: it's done with it
-     NORMAL     what can be reached before Act 3 only, though it stays in its scene after */
+     NORMAL     what can be reached before Act 3 only, though it stays in its scene after
+     REMOVED_BY the playerData bool that switches it off by a TestGameObjectActivator, where that means done
+     STOLEN     the same, where it means gone: what it was is taken by someone (more.lost, tools/gen-spots.js) */
 const NEVER = {
   'Shellwood_11|Shell Shard Fossil Tiny Bumpy': 'in a shaft with no way in, 24 units of rock from any open ground',
   'Shellwood_11|Shell Shard Fossil Tiny Bumpy (1)': 'in the same shaft',
@@ -58,6 +60,14 @@ const OPENED_BY = {
   'Slab_22|Remasker New': ['Collapser Small (2)'],
   'Under_27|Remasker New Sharp Ultra': ['Fall_platform_barrel'],
 };
+// Slab_03's rubbish, the corner it hid uncovered with it («Cage Rubbish_Before» off).
+const REMOVED_BY = { 'Slab_03|Secret Mask New': ['slab_03_rubbishCleared'], 'Slab_03|One Way Wall (1)': ['slab_03_rubbishCleared'] };
+/* The High Halls' bank once its vault has been opened and the game saved far from it: «Thieves Not
+   Here» goes whole, what was left in it with it (wiki High Halls: "All remaining Rosaries there,
+   including the Pale Rosary Necklace, disappear"). */
+const STOLEN = { flag: 'rosaryThievesInBank', scene: 'Hang_06_bank', ids: ['Chest', 'Chest (1)', 'Chest (2)', 'rosary_string_small', 'rosary_string_medium',
+  'rosary_string_large_mixed Variant', 'rosary_string_large_full Variant', 'rosary_string_small_half', 'rosary_string_small_half (1)', 'Collectable Item Pickup',
+  'Geo Small Persistent', 'Geo Small Persistent (6)', 'Geo Small Persistent (7)'] };
 const NORMAL = ['Tube_Hub|Breakable Wall_Silhouette', 'Tube_Hub|Remasker New Sharp Ultra (1)'];   // the hub's collapse shuts the way to it
 
 const GAME = path.join(__dirname, '..', 'kb', 'data', 'game');
@@ -83,10 +93,11 @@ function load(who, given = null) {
     for (const k of Object.keys(NEVER)) put(k, { never: true });
     for (const [k, by] of Object.entries(OPENED_BY)) put(k, { openedBy: by });
     for (const k of NORMAL) put(k, { world: 'normal' });
+    for (const [k, by] of Object.entries(REMOVED_BY)) put(k, { removedBy: by });
   }
   return gating;
 }
 
-module.exports = { load, NEVER, OPENED_BY, NORMAL };
+module.exports = { load, NEVER, OPENED_BY, NORMAL, REMOVED_BY, STOLEN };
 
 if (require.main === module) load('npm run data');

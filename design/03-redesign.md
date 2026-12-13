@@ -63,6 +63,7 @@ the work up reads it first, then the step it's on.
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
 | 6i | A wish in progress on the Map: what it asks for and a hunt's best rooms, on by themselves; each wish its own pin on the giver's card | **Built** (13 Dec) | `136-hunt-marks-variants.html` (deleted once built) |
 | 6j | The fishing made clearer: what's caught and not given, the marks of a water, the things that aren't reelbugs, the lure | **Built** (13 Dec; Albert chose 1A, 3B, 5A; then 1A, 2A, 3A, 4A) | `137-fishing-clarity-variants.html`, `137b` (drawn, not kept) |
+| 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3086,6 +3087,27 @@ between), **A** in dashes after what's given, B in words, C the ring's dim arc a
 Built: `js/app-reelbugs.js` (`netBox`, `hero`'s `--s`, reelMarks), `js/app-map.js` (layer `reelonce` with a switch
 among the Items, a mark's `more`), `--lure-*` in the tokens, the lures and the net from the game
 (`tools/extract-map-icons.py`). This replaces 133b's hooks and the one switch of step 6g, 2 A.
+
+## Step 6k · What the game opened another way, or took for good
+
+13 December 2026. A player with 101% reported, over several messages, marks that stayed missing. Each was read
+in the game's scenes and code, the rule behind it swept over all 661 scenes, and checked over 94 saves:
+
+- **A wish opens a way and the save never says so** (gating.json `wish`): an FSM that asks whether a wish
+  is taken and opens its object each time the room loads. Shellwood's twig walls (Save Courier Short), Song_27's
+  lever (Save City Merchant), Greymoor_07's (Save Courier Tall), Bone_East_16's wall (Beastfly Hunt). The
+  wish taken now says it's open (`['accepted', quest]`, true once it's done too). 43 of the saves lacked Song_27's.
+- **A memory closes with its boss** (gating.json `memories`, js/spots.js `MEMORIES`): what wasn't had inside is
+  gone, not missing. The Journal isn't touched: in every save past a memory's boss its entries are complete.
+- **Hunter's March's fifth gauntlet** only comes if the Mottled Skarr dies once the room's first is won and with no
+  Curveclaw or Curvesickle (`GameManager.TimePasses`); otherwise never (js/gauntlets.js `lost`), in 55 of the saves.
+  Off Progress' count as well, as the other arena of the Slab's pair, which it still asked for.
+- **The High Halls' bank**: its Snitchfly takes what's left (`rosaryThievesInBank`). **Slab_03's corner**: uncovered
+  with its rubbish (`slab_03_rubbishCleared`).
+- **Two pieces of the Map for places no game gets to** (tools/extract-map.py `NOWHERE`): Bellhart's shut attic and
+  Cog_11_Destroyed, faint for good. Not drawn any more.
+
+Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right.
 
 ## Step 1h · Sea of Sorrow being added
 

@@ -187,7 +187,11 @@
    ]
   },
   "Bay_Fort_07|Breakable Wall": {
-   "never": true
+   "never": true,
+   "wish": [
+    "Bay Final Treasure Final",
+    "accepted"
+   ]
   },
   "Bay_Fort_08|Battle Scene": {
    "removedBy": [
@@ -388,6 +392,10 @@
    "world": "normal"
   },
   "Bone_10|Collectable Item Pickup Locket": {
+   "wish": [
+    "Rock Rollers",
+    "completed"
+   ],
    "world": "act3"
   },
   "Bone_10|Fixer Sitting Bone_10": {
@@ -588,11 +596,33 @@
   "Bone_East_14|thread_memory vassal": {
    "never": true
   },
+  "Bone_East_16|Breakable Wall": {
+   "wish": [
+    "Beastfly Hunt",
+    "accepted"
+   ]
+  },
+  "Bone_East_17b|Breakable Wall": {
+   "wish": [
+    "Beastfly Hunt",
+    "accepted"
+   ]
+  },
   "Bone_East_17|Black_Thread_Core": {
    "world": "act3"
   },
   "Bone_East_18b|Collectable Item Pickup": {
-   "inside": "ant_item_string"
+   "inside": "ant_item_string",
+   "wish": [
+    "Ant Trapper",
+    "completed"
+   ]
+  },
+  "Bone_East_18b|ant_item_string": {
+   "wish": [
+    "Ant Trapper",
+    "completed"
+   ]
   },
   "Bone_East_18c|Remasker New Sharp": {
    "outside": true
@@ -1093,6 +1123,12 @@
   "Greymoor_07|Garmond Aid NPC": {
    "world": "normal"
   },
+  "Greymoor_07|greymoor_lever_simple": {
+   "wish": [
+    "Save Courier Tall",
+    "accepted"
+   ]
+  },
   "Greymoor_08|Mapper StandGuard NPC": {
    "world": "act3"
   },
@@ -1543,11 +1579,19 @@
   "Shellwood_04b|Shellwood Twig Wall (1)": {
    "flags": [
     "shellwoodBellshrineTwigWall"
+   ],
+   "wish": [
+    "Save Courier Short",
+    "accepted"
    ]
   },
   "Shellwood_08c|Shellwood Twig Wall": {
    "flags": [
     "shellwoodBellshrineTwigWall"
+   ],
+   "wish": [
+    "Save Courier Short",
+    "accepted"
    ]
   },
   "Shellwood_10|Silkfly Ambient": {
@@ -1705,6 +1749,12 @@
   "Song_05|Black_Thread_Core_Citadel": {
    "world": "act3"
   },
+  "Song_05|Breakable Window": {
+   "wish": [
+    "Save City Merchant",
+    "accepted"
+   ]
+  },
   "Song_05|Remasker New": {
    "unsaved": true
   },
@@ -1779,6 +1829,10 @@
   "Song_27|Song_lever_side": {
    "flags": [
     "song_27_opened"
+   ],
+   "wish": [
+    "Save City Merchant",
+    "accepted"
    ]
   },
   "Song_Enclave_Tube|One Way Wall": {
@@ -2036,6 +2090,30 @@
    "inside": "Breakable Wall"
   }
  },
+ "memories": [
+  "clover_01b",
+  "clover_02c",
+  "clover_03",
+  "clover_04b",
+  "clover_05c",
+  "clover_06",
+  "clover_10",
+  "clover_10_web",
+  "clover_11",
+  "clover_16",
+  "clover_18",
+  "clover_19",
+  "clover_21",
+  "memory_ant_queen",
+  "memory_coral_tower",
+  "memory_first_sinner",
+  "memory_needolin",
+  "memory_red",
+  "memory_silk_heart_bellbeast",
+  "memory_silk_heart_lacetower",
+  "memory_silk_heart_wardboss",
+  "shellwood_11b_memory"
+ ],
  "patch": "1.1.33339",
  "people": {
   "ant_04_mid": {

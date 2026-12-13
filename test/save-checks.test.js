@@ -209,8 +209,8 @@ test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes 
   assert.ok(broken.extras.includes(two) && !broken.lostExtras.includes(two), 'broken first: had');
   assert.deepEqual(F.gameOf(F.toSnapshot({ ...base, visitedShellwood: true })).lostExtras, away.lostExtras, 'the slot keeps it');
   assert.ok(!F.game({ ...base }).lostExtras.includes(two), 'still there');
-  // Only Grindle's and the Dauntilus: another that goes with someone needs its own words on the card.
-  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE']);
+  // Only Grindle's, the Dauntilus and the bank's Snitchfly: another that goes with someone needs its own words on the card.
+  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE', 'ROSARY_THIEF']);
   // A slot kept while they were locks still has them.
   const old = 'lock ' + JSON.stringify(['bool', 'Bone_12', 'jail_door (1)']);
   assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(one));
@@ -341,4 +341,59 @@ test('what lies behind two interiors is at the door the Map draws: the Crawbell,
   const door = require('../tools/map-point.js')(require('../kb/data/game/pickups.json').sizes);
   assert.deepEqual(SP.XY['extra:' + bell], door.doorAt('Room_CrowCourt'));
   assert.deepEqual(SP.XY['boss:crawfather'], SP.XY['extra:' + bell]);
+});
+
+/* What a player's save showed on 13-Dec-2026 (design/03-redesign.md, step 6k): marks that asked for
+   something the game had opened another way, or had taken away for good. */
+const taken = (...qs) => ({ QuestCompletionData: { savedData: qs.map((Name) => ({ Name, Data: { IsAccepted: true, IsCompleted: false } })) } });
+
+test('6k: a way a wish opens is open once that wish is taken, though the save never says so', () => {
+  for (const [kind, scene, id, quest] of [['wall', 'Shellwood_04b', 'Shellwood Twig Wall (1)', 'Save Courier Short'], ['wall', 'Shellwood_08c', 'Shellwood Twig Wall', 'Save Courier Short'],
+    ['lever', 'Greymoor_07', 'greymoor_lever_simple', 'Save Courier Tall'], ['lever', 'Song_27', 'song_27_opened', 'Save City Merchant'],
+    ['wall', 'Bone_East_16', 'Breakable Wall', 'Beastfly Hunt']]) {
+    const i = extraOf(kind, scene, id);
+    assert.ok(i >= 0 && !done({}, null, i), `${scene} ${id}: shut before`);
+    assert.ok(done(taken(quest), null, i), `${scene} ${id}: open with ${quest}`);
+    assert.ok(F.gameOf(F.toSnapshot({ ...base, ...taken(quest) })).extras.includes(i), `${scene} ${id}: the slot keeps it`);
+    // A slot kept under any check it had before still has it.
+    const c = SP.EXTRAS[i][2];
+    for (const old of [SP.EXTRAS[i][5].was, c.length > 3 ? c.slice(0, -1) : c[1]]) {
+      assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [kind + ' ' + JSON.stringify(old)] }) }).extras.includes(i), `${scene} ${id}: ${JSON.stringify(old)}`);
+    }
+  }
+});
+
+test('6k: Slab_03\'s corner is uncovered once its rubbish is cleared', () => {
+  const i = extraOf('masked', 'Slab_03', 'Secret Mask New');
+  const rest = bools(['Slab_03', 'Remasker New'], ['Slab_03', 'Remasker New Sharp Ultra']);
+  assert.ok(!done({}, rest, i) && done({ slab_03_rubbishCleared: true }, rest, i));
+});
+
+test('6k: what\'s left in the High Halls\' bank goes once its Snitchfly comes', () => {
+  const i = extraOf('rosary-cache', 'Hang_06_bank', 'Chest');
+  const robbed = { ...base, rosaryThievesInBank: true };
+  assert.ok(F.game(robbed).lostExtras.includes(i) && !F.game(base).lostExtras.includes(i));
+  assert.ok(F.gameOf(F.toSnapshot(robbed)).lostExtras.includes(i), 'the slot keeps it');
+  const had = F.game(robbed, bools(['Hang_06_bank', 'Chest']));
+  assert.ok(had.extras.includes(i) && !had.lostExtras.includes(i), 'had first: had');
+});
+
+test('6k: Hunter\'s March\'s fifth gauntlet is lost once the game can\'t put it there', () => {
+  const id = 'hunters-march-5';
+  const lost = (pd) => F.game({ ...base, ...pd }).lostGauntlets.includes(id);
+  const tool = (Name) => ({ Tools: { savedData: [{ Name, Data: { IsUnlocked: true } }] } });
+  assert.ok(!lost({}), 'it may still come');
+  for (const n of ['Curve Claws', 'Curve Claws Upgraded']) assert.ok(lost(tool(n)), n + ' had first');
+  assert.ok(lost({ antMerchantKilled: true }), 'he died without it');
+  assert.ok(!lost({ antMerchantKilled: true, ant21_ExtraBattleAdded: true }), 'it\'s there, to be fought');
+  assert.ok(!lost({ ...tool('Curve Claws'), ant21_ExtraBattleAdded: true }), 'there, whatever Tool is had after');
+  const pd = { ...base, antMerchantKilled: true };
+  assert.deepEqual(F.gameOf(F.toSnapshot(pd)).lostGauntlets, [id], 'the slot keeps it');
+});
+
+test('6k: each memory with something marked inside closes with the boss fought in it', () => {
+  assert.equal(SP.MEMORIES.clover_16, 'clover-dancers');
+  assert.ok(!SP.MEMORIES.clover_01, 'the Green Prince\'s room isn\'t in it');
+  for (const s of G.memories.filter((m) => SP.EXTRAS.some((x) => x[3].toLowerCase() === m))) assert.ok(SP.MEMORIES[s], s);
+  for (const b of new Set(Object.values(SP.MEMORIES))) assert.equal(SP.MEMORIES[SP.BOSSES.find((x) => x[0] === b)[1].toLowerCase()], b);
 });
