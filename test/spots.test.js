@@ -697,6 +697,8 @@ test('the hunt wishes whose thing only enemies give: their Journal rooms on the 
   assert.equal(new Set(SP.HUNTS['Pilgrim Rags'][1].map(([k]) => k)).size, 12);
   assert.equal(new Set(SP.HUNTS['Pilgrim Rags'][1].map(([, s]) => s)).size, 30);
   assert.deepEqual([...new Set(SP.HUNTS['Brolly Get'][1].map(([, s]) => s))].sort(), ['Bone_East_14', 'Bone_East_14b']);
+  // The picture of its marks while the wish is in progress (js/app-map.js inProgress), from the game.
+  for (const q of Object.keys(SP.HUNTS)) assert.ok(require('fs').existsSync(require('path').join(__dirname, '../assets/map/icons/hunts', q.toLowerCase().replace(/ /g, '-') + '.webp')), q);
   // How many Hornet has: the thing held (the quest's CompletedCount is the same in every open hunt
   // of the author's 88 saves), kept through a slot.
   const base = { silk: 0, silkMax: 9, maxHealth: 5,
