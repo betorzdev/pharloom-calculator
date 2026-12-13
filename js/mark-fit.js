@@ -559,6 +559,7 @@
     "assets/map/icons/mandrake_icon0000.webp": [104, 128, 52.0, 63.5, 125, 66.0],
     "assets/map/icons/materium.webp": [118, 120, 59.0, 60.0, 120, 66.9],
     "assets/map/icons/mossberry_stew.webp": [115, 120, 57.5, 59.5, 117, 63.7],
+    "assets/map/icons/plasmium-gland.webp": [90, 109, 45.0, 54.5, 109, 61.7],
     "assets/map/icons/qi_courier.webp": [124, 118, 61.5, 59.0, 123, 63.7],
     "assets/map/icons/qi_herald.webp": [126, 111, 63.0, 55.5, 124, 64.0],
     "assets/map/icons/qi_steelservant.webp": [120, 128, 60.0, 64.0, 126, 62.6],

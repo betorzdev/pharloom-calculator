@@ -515,8 +515,7 @@ their card says so. The Muckmaggots, the Sandcarver and the Void Tendrils can't 
 
 **Enemy gauntlets**: the other half of the screen, the game's 56 arenas of waves, each named by
 its place or its area, with its reward (the game's name for it, when it gives something the game
-names; when the wiki says none but the arena drops a pickup once won, that one: the Whispering
-Vaults' second, the Acolytes', drops a Heavy Rosary Necklace). For each wave, its enemies with their health, your slash's damage against each and how
+names; when the wiki says none but the arena drops a pickup once won, that one). For each wave, its enemies with their health, your slash's damage against each and how
 many kill it; for the whole arena, its health and the quickest way through, silk and loads
 carried from wave to wave (an estimate: each enemy's damage at your Needle's level). In a save,
 a tick on each one you've cleared and how many of the 56; a gauntlet cleared also shows in
@@ -589,8 +588,10 @@ dimmed with a green tick on its corner, whole again under the pointer or once pi
 saying how it was had; the search finds it too. In Free mode it brings back what you've marked.
 What the game has taken away from your game goes with it, dimmed the same with a grey cross where
 the tick goes, its card saying «No longer there» and why: what the game swaps out when Act 3
-begins (rosary strings, shard caches, walls and doors of a room's «before» state) in an Act 3
-game that didn't get it, the other arena of the Slab's pair once you've fought one, and Grindle's
+begins (rosary strings, shard caches, walls and doors of a room's «before» state, Bone Bottom's
+Wishwall, Crull and Benjin and Mooshka's first camp with their wishes, the bosses whose fight was
+only in that world) in an Act 3 game that didn't get it, Garmond & Zaza's duel once they settle in
+Songclave (the game also moves them there when Act 3 begins), the other arena of the Slab's pair once you've fought one, and Grindle's
 cell door in the Marrow once he's left it by himself (Shellwood or Far Fields reached, or Widow
 beaten, before it was broken). What only
 one mode has (a silkeater outside Steel Soul, a wall only in it) isn't on the other mode's map.
@@ -693,8 +694,7 @@ leaves those off.
   **Loose rosaries**; inside the Shell Shards: the **Shard Bundle**, the bundles lying in a room
   (with the Great Shards and Pristine Cores), and the **Shell Shard caches**. What lies in a
   room goes by its own pickup
-  (one an arena drops once won says which: the Whispering Vaults' Heavy Rosary Necklace, the
-  Cogwork Core's Pristine Core), and the ones given: the Fixer's Hornet Statuette in Bone Bottom and the Sprintmaster's two race
+  (one an arena drops once won says which: the Cogwork Core's Pristine Core), and the ones given: the Fixer's Hornet Statuette in Bone Bottom and the Sprintmaster's two race
   prizes (a Rosary Necklace and a Beast Shard). The caches leave out the four ant strings and the
   Deep Docks chest that only hold an item (that item has its own mark), and count Sea of Sorrow's
   (the barnacles, pearl clams, nest piles, fossils, barrels and chests that pay) and the four little
@@ -867,7 +867,8 @@ while the wish is on, as the game shows him one at a time; the rescues and
   and the **Hidden corners** (what
   covers part of a room until you walk in, one mark per room, its card saying how many are in it, gone once all of it is uncovered: a
   cover inside a breakable wall counts once the wall is broken, one the game takes away once it's
-  gone, and one only the other mode has isn't asked for), so many
+  gone, and one only the other mode has isn't asked for, nor one shut in the rock or that the save
+  never keeps), so many
   that they're drawn one by one only close up; from afar, one mark per room and kind, with how
   many in its corner (the caches and loose rosaries too, in Items). Marks that would cover each
   other step a little apart, more the closer you zoom.

@@ -447,7 +447,7 @@
   const goneAct3 = (own) => (own && own.act === 3 ? { act3: true } : null);
   // Why it went with someone (js/spots.js EXTRAS more.person; tools/gen-spots.js PEOPLE_GONE): its words.
   const LOST_WITH = { GRINDLE: () => t('mapLostCell', { npc: pick(HW.NPCS.grindle), a: pick(CO.AREAS.SHELLWOOD), b: pick(CO.AREAS.WILDS),
-    boss: pick(FOE.get('widow').name) }) };
+    boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }) };
   // What picks among the places one thing may be in (js/spots.js TASKS alt.by) → its card's words, [shut, open].
   const ALT_BY = { shortcut: ['mapAltShortcutShut', 'mapAltShortcutOpen'] };
   // A thing's ways (js/how.js HOW), by its mark's key ('piece:<i>', 'tools:<id>'…).
@@ -645,7 +645,7 @@
          coming). A slot kept before says nothing yet: shown. */
       if (more && more.coming && own && own.comingRead && !own.coming.includes(foe) && !g.bosses.includes(foe) && !goneAct3(own)) continue;
       withAlso(add, { key: 'boss:' + foe, layer: 'boss', scene, act, got: !!g && g.bosses.includes(foe), name: f ? pick(f.name) : foe, foe: of, entry: e && e.id, gauntlets: fightsOf.get(foe),
-        lost: more && more.gone === 'act3' ? goneAct3(own) : null, note: more && more.coming && !own ? t('mapBossBack', { area: areaName(R.areaOf(scene)) }) : undefined,
+        lost: !more || more.gone !== 'act3' ? null : more.person ? ((goneAct3(own) || (own && own.lostBosses.includes(foe))) ? { person: more.person } : null) : goneAct3(own), note: more && more.coming && !own ? t('mapBossBack', { area: areaName(R.areaOf(scene)) }) : undefined,
         draw: (s, ti, k, c) => badge('boss', portrait(e && e.id) || GLYPH.boss, s, ti, k, c) }, own);
     }
     for (const [field, scene, own] of SP.BELLS) {
@@ -680,8 +680,11 @@
       }
     }
     // A Wishwall's or a giver's Act: its first wish's (Mister Mushroom's, in an Act 2 room, offers only in Act 3).
-    const firstAct = (quests) => Math.min(...quests.map((q) => CO.WISHES[wishOf(q)][1] || 1));
-    for (const [k, b] of boards) add({ key: 'board:' + k, layer: 'wishwall', scene: b.scene, act: firstAct(b.quests), quests: b.quests, got: !!g && b.quests.every((q) => wishDone(g, q)),
+    // With a save, its first wish's still open (Zylotol's second, Act 3's, once his first is done).
+    const firstAct = (quests) => { const open = g ? quests.filter((q) => !wishDone(g, q)) : []; return Math.min(...(open.length ? open : quests).map((q) => CO.WISHES[wishOf(q)][1] || 1)); };
+    // Who offers a wish only before Act 3 (js/spots.js WISH_GONE: Crull and Benjin, Bone Bottom's Wishwall): gone once it begins.
+    const wishGone = (key) => ((SP.WISH_GONE || []).includes(key) ? goneAct3(own) : null);
+    for (const [k, b] of boards) add({ key: 'board:' + k, layer: 'wishwall', scene: b.scene, act: firstAct(b.quests), quests: b.quests, got: !!g && b.quests.every((q) => wishDone(g, q)), lost: wishGone('board:' + k),
       name: t('mapLayer_wishwall1'), draw: (s, ti, kk, c) => badge('wishwall', img(ICON('hornet_inv_pane_icons_0002_wish')), s, ti, kk, c) });
     /* The wishes and the main objectives (js/spots.js TASKS): what a wish asks for, where a wish is
        done, the main objectives' pins. A Steel Soul wish only in Steel Soul, and of the Steel
@@ -734,7 +737,7 @@
       const [, who, mark] = SP.GIVER[b.gid] || [];
       const theirs = mark && out.find((x) => x.key === mark);
       if (theirs) { theirs.quests = (theirs.quests || []).concat(b.quests); continue; }
-      add({ key: 'giver:' + k, layer: 'giver', scene: b.scene, act: firstAct(b.quests), quests: b.quests, got: !!g && b.quests.every((q) => wishDone(g, q)),
+      add({ key: 'giver:' + k, layer: 'giver', scene: b.scene, act: firstAct(b.quests), quests: b.quests, got: !!g && b.quests.every((q) => wishDone(g, q)), lost: wishGone('giver:' + k),
         name: who ? pick(who) : t('mapLayer_giver1'), sub: who ? t('mapLayer_giver1') : '', draw: (s, ti, kk, c) => badge('giver', img(ICON('quest_icon_large__0008_gather')), s, ti, kk, c) });
     }
     /* Everyone else (js/people.js), each at their own point in the room: in a save, only where it

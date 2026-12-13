@@ -12,7 +12,9 @@
        (js/rooms.js roomOf: the scene named without its last part, or ENTRANCE), placed as any point
        of that room (doorAt). Its own coordinates aren't its door room's, so everything inside it
        goes to that one point (Yarnaby's house, Belltown_Room_doctor, is filed by ENTRANCE under
-       Wisp_03, its only door). With no such door, none: the Map puts it at that room's point.
+       Wisp_03, its only door). An interior entered through another (the Craw Lake's second room,
+       Room_CrowCourt_02, through Room_CrowCourt) is at that one's door, however many lie between
+       (13-Dec-2026). With no such door, none: the Map puts it at that room's point.
      · A point well outside its room's box is something parked off the scene: none. One just
        outside (a foot under the scene's floor, a walker leaving by the edge) is brought in to it.
    toRoom places a point in its own room only (no door): the benches against the map's pins and
@@ -59,8 +61,15 @@ module.exports = (sizes, patch) => {
     if (!interior(scene)) return null;
     const room = R.roomOf(scene);
     if (!room) return null;
-    const door = (E.doors[hostOf(scene)] || []).find(([s]) => ROOM_OF.get(s) && (R.roomOf(s) || {}).scene === room.scene);
-    return door ? toRoom(door[0], door[2], door[3]) : null;
+    // Room by room outwards, the nearest first: through the interiors filed under the same room alone.
+    const seen = new Set([hostOf(scene)]);
+    for (const at of seen) {
+      const ways = (E.doors[at] || []).filter(([s]) => (R.roomOf(s) || {}).scene === room.scene);
+      const door = ways.find(([s]) => ROOM_OF.get(s));
+      if (door) return toRoom(door[0], door[2], door[3]);
+      for (const [s] of ways) if (interior(s)) seen.add(hostOf(s));
+    }
+    return null;
   }
   const toMap = (scene, x, y) => (interior(scene) ? doorAt(scene) : toRoom(scene, x, y));
   let rooms = null;

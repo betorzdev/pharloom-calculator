@@ -113,10 +113,10 @@ const TOP = { Abyss_09: 'Abyss_09_top' };
    whose floor (explode_wall) its first blow breaks for good. */
 const OPEN = { Bay_Cave_10: [[17, 48]], Bone_East_LavaChallenge: [[13, 17]] };
 /* AT: a room the Map draws nothing of, where the game itself puts every point of it at one
-   (GameMap.GetMapPosition; its room's point); the Craw Lake's second room, entered from its
-   first: that one's own door, in Greymoor_15b, as the Crawbell's mark; and the Far Fields' gauntlet over
-   rising lava, its own door in Bone_East_14b. */
-const AT = { Bone_East_LavaChallenge: 'Bone_East_LavaChallenge', Peak_06: 'room', Sprintmaster_Cave: 'room', Room_CrowCourt_02: 'Room_CrowCourt' };
+   (GameMap.GetMapPosition; its room's point); and the two at a door (map-point.js doorAt): the Far
+   Fields' gauntlet over rising lava, in Bone_East_14b, and the Craw Lake's second room, behind its
+   first, in Greymoor_15b, as the Crawbell's mark. */
+const AT = { Bone_East_LavaChallenge: 'Bone_East_LavaChallenge', Peak_06: 'room', Sprintmaster_Cave: 'room', Room_CrowCourt_02: 'Room_CrowCourt_02' };
 /* WAITS: what the game asks before a water is there (kb/data/game/reelbugs.json when), as the site says it: a wish
    or a gauntlet of the Map's, and the first Act it can be. The lava the climb out of the Abyss leaves by its exit
    (nothing opens the church's floor from above before it), and the one the gauntlet leaves at its entrance. */
