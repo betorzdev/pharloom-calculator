@@ -2159,8 +2159,8 @@ tools/pages-reelbugs.js), linked from this one.
 **The fishing** (12 December 2026, feat/fishing; 1.1.33339; the options and Albert's picks in
 design/03-redesign.md, step 6e). The sixty reelbugs (`Collectable Item Reelbug` assets), what each water
 holds with its weights, and where each water is, from the game's files: `tools/extract-reelbugs.py` →
-`kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 161 waters in
-149 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
+`kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 153 waters in
+140 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
 `reelNet`), and they travel in the phone hand-off.
 - **The odds** are of a bite, each weight over its group's with the lure the species takes. The Lava Lure
   is for the eight that live only in lava, the Lifeblood Lure for five; the other 47 take the Linecaster's own.
@@ -2172,11 +2172,26 @@ holds with its weights, and where each water is, from the game's files: `tools/e
   `drawn`), drops those less than half as wide as the widest, and takes the one nearest the room's middle.
   One mark per room and group, its widest pool.
 - **By hand**, in gen-reelbugs.js, each with its reason, and one that stops being needed stops the run:
-  `AS` (a room the Map draws under another's name: Clover_01b, Under_13), `OPEN` (Bay_Cave_10's
-  stretch), `AT` (three rooms the Map draws nothing of, at the one point the game puts them;
-  and the Craw Lake's second room, at the first's door), `DRY` (eight waters no cast reaches: lava under the floor, a flood that
-  hasn't come, past the room's end, a shaft climbed once) and `OFF` (Bay_Open_Sea, Bay_Raft,
-  Bay_Treasure_Island: on no map; no species depends on them).
+  `AS` (a room the Map draws under another's name: Under_13), `TOP` (the Abyss's exit, drawn apart in the Deep
+  Docks), `OPEN` (Bay_Cave_10's stretch and the gauntlet's shaft), `AT` (two rooms the Map draws nothing of, at the
+  one point the game puts them; the Craw Lake's second room and the lava gauntlet's, at their doors), `WAITS` (what a
+  water waits for, as the card's Needs say it), `DRY` (eight rooms' waters no cast reaches: under the floor, past the
+  room's end, the climb out of the Abyss) and `OFF` (Bay_Open_Sea, Bay_Raft, Bay_Treasure_Island: on no map; no
+  species depends on them).
+- **Every source, swept again** (13 December 2026, fix/abyss-exit-lava: a player fished where the site had nothing, by
+  the Abyss's exit). 420 in 181 scenes, none made by a prefab or a script, and the lure takes no other class. Two kinds of
+  mistake were in it, each fixed by its rule:
+  - *Lava that rises and stays* (the extractor's `RISEN`, its height read from the FSM's End Y). The climb out of the
+    Abyss ends with it by the exit, under the church in the Deep Docks: Act 3, after Return to Pharloom (Gem
+    Chuttle and Lavaslig 29%, Chuttle 14%). The Far Fields' lava gauntlet leaves it at its entrance (seven
+    species at 11%). `completedAbyssAscent` is that wish done, and `completedLavaChallenge` that gauntlet, in all 93 saves.
+  - *A memory keeps nothing caught*: the reelbug's FSM asks `GameManager.CanPickupsExist` and fades into silk (the wiki
+    says it too), and the memory closes for good with its boss. Lost Verdania's ten rooms were on the Map: they're out, and
+    Greenleaf bites only in the Memorium.
+  - What's left out, and why. In the extractor, 159: 121 lava falls, 19 in the memory, 11 that reject the lure (the
+    Dauntilus's, Hatchery Rock's storm), 4 of the Abyss's void, 2 hazard currents, 2 by hand (`OFF`: a cutscene's sea,
+    a second box of the gauntlet's lava). In the generator, 108 of 261: 68 in a room that already has the same, 24 `DRY`, 13
+    with no reelbug in what bites (two of those rooms are in ONCE), 3 on no map. That leaves 153.
 
 **What else bites** (13 December 2026, feat/fishing-catches; 1.1.33339; the options in design/03-redesign.md,
 step 6g; asked for on Reddit). From the game's code (`ReelbugSource`, `SurfaceWaterRegion`, `LavaBox`) and scenes:

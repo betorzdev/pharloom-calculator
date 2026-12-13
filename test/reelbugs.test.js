@@ -45,8 +45,8 @@ test('every reelbug has a room on the Map, its best water first, and no room hol
     if (near.length) assert.ok(home.includes(xs[0].area), b.id);
   }
   // Equally likely, the fewest rooms away (js/app-reelbugs.js gives it the bench's).
-  const two = B.watersOf('cloverleaf'), far = two.filter((w) => w.area === two[0].area && w.chance === two[0].chance).pop();
-  assert.equal(B.watersOf('cloverleaf', { away: (s) => (s === far.scene ? 0 : 9) })[0].scene, far.scene);
+  const two = B.watersOf('dragonfly'), far = two.filter((w) => w.area === two[0].area && w.chance === two[0].chance).pop();
+  assert.equal(B.watersOf('dragonfly', { away: (s) => (s === far.scene ? 0 : 9) })[0].scene, far.scene);
   const keys = B.WATERS.map((w) => [R.roomOf(w[0]).scene, w[3], w[4]].join('|'));
   assert.equal(new Set(keys).size, keys.length);
 });
@@ -55,15 +55,15 @@ test('each water is where the game has it: on its surface, in the open, not at t
   const { sizes, patch } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/pickups.json'), 'utf8'));
   const { waters } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
   const P = require('../tools/map-point.js')(sizes, patch);
-  // By hand (tools/gen-reelbugs.js AT, AS): at their room's point or door, or drawn under another name.
-  const AT = ['Clover_10', 'Peak_06', 'Sprintmaster_Cave', 'Room_CrowCourt_02'], AS = { Clover_01b: 'Clover_01', Under_13: 'Under_13_bot' };
+  // By hand (tools/gen-reelbugs.js AT, AS, TOP): at their room's point or door, or drawn under another name.
+  const AT = ['Bone_East_LavaChallenge', 'Peak_06', 'Sprintmaster_Cave', 'Room_CrowCourt_02'], AS = { Under_13: 'Under_13_bot', Abyss_09_top: 'Abyss_09_top' };
   let middle = 0;
   for (const [scene, x, y, kind, group] of B.WATERS) {
     const what = `${scene} ${kind} ${group}`;
     if (AT.includes(scene)) continue;
     const size = sizes[P.hostOf(scene)], box = AS[scene] || P.hostOf(scene), r = P.ROOM_OF.get(box.toLowerCase());
     // Within a source of its kind, cut to its scene: its width, and its height to what the Map draws a little off.
-    const on = waters[scene].some((w) => {
+    const on = waters[scene === 'Abyss_09_top' ? 'Abyss_09' : scene].some((w) => {
       if ((w.kind === 'lava') !== (kind === 'lava')) return false;
       const a = R.mapPoint(box, Math.max(0, w.x - w.w / 2), w.y, size[0], size[1]), b = R.mapPoint(box, Math.min(size[0], w.x + w.w / 2), w.y, size[0], size[1]);
       return x >= a.x - 3 && x <= b.x + 3 && Math.abs(y - a.y) <= 12.5;
@@ -88,8 +88,37 @@ test('the odds of a cast: a share of all that bites, the junk too; with the Life
   near(B.chance('blue-jelly', 'bay-kelp-west'), 1 / 1.5);
   near(B.chance('seahorse', 'bay-kelp-west'), 1 / 3.6);
   assert.equal(B.chance('spindle', 'lava'), 0);
-  // A water with no group of its own has its map zone's: Lost Verdania's lakes.
-  assert.ok(B.watersOf('cloverleaf').some((w) => w.scene === 'Clover_01b'));
+  // A water with no group of its own has its map zone's: Verdania's pool, the only one left (tools/extract-reelbugs.py).
+  const { waters } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
+  assert.deepEqual(Object.entries(waters).flatMap(([s, ws]) => ws.filter((w) => w.zone != null).map((w) => [s, w.group, w.zone])), [['Clover_01', 'Verdania', 21]]);
+});
+
+test("the lava that rises and stays: by the Abyss's exit and at the gauntlet's entrance, once each is done", () => {
+  const { waters } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
+  // At its script's End Y, not where the file has it (339); the climb's own lavas (up to 905) are no place to fish.
+  const [exit, ...more] = waters.Abyss_09.filter((w) => w.when);
+  assert.deepEqual([more.length, exit.when, exit.group], [0, [['completedAbyssAscent', true]], 'Lava Dock Low']);
+  assert.ok(Math.abs(exit.y - 972.6) < 0.2 && exit.open.some(([a, b]) => b - a > 4 && a > 20 && b < 35), JSON.stringify(exit));
+  assert.deepEqual(B.WATERS.filter((w) => w[0].startsWith('Abyss_09')).map((w) => [w[0], w[3], w[4], w[6]]), [['Abyss_09_top', 'lava', 'lava-dock-low', { act: 3, wish: 'Black Thread Pt3 Escape' }]]);
+  assert.deepEqual(['rock-glow', 'tar-slug', 'rock'].map((id) => Math.round(B.chance(id, 'lava-dock-low') * 100)), [29, 29, 14]);
+  assert.equal(R.areaOf('Abyss_09_top'), 'DOCKS');
+  assert.deepEqual(B.WATERS.filter((w) => w[0] === 'Bone_East_LavaChallenge').map((w) => [w[3], w[4], w[6]]), [['lava', 'lava', { act: 2, gaunt: 'far-fields-1' }]]);
+  // What each waits for is one the site follows with a save, and until then it's nobody's best water.
+  const waits = B.WATERS.filter((w) => w[6]);
+  assert.equal(waits.length, 2);
+  const i = CO.WISHES.findIndex((w) => JSON.stringify(w[2]) === '["quest","Black Thread Pt3 Escape"]'), G = require('../js/gauntlets.js').GAUNTLETS;
+  assert.ok(i >= 0 && G.some((g) => g.id === 'far-fields-1' && g.scene === 'Bone_East_LavaChallenge'));
+  for (const b of B.BUGS) assert.ok(!B.watersOf(b.id)[0].waits, b.id);
+  const near = (s) => (s === 'Abyss_09_top' ? 0 : 9);
+  assert.equal(B.watersOf('rock-glow', { away: near }).findIndex((w) => w.scene === 'Abyss_09_top'), B.watersOf('rock-glow').length - 2);
+  assert.equal(B.watersOf('rock-glow', { away: near, open: (x) => !!x.wish })[0].scene, 'Abyss_09_top');
+});
+
+test("a memory's waters are out: what's caught there fades (GameManager.CanPickupsExist)", () => {
+  const { waters } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
+  assert.deepEqual(Object.keys(waters).filter((s) => /^(Clover|Memory)_/i.test(s)), ['Clover_01'], 'Verdania itself is no memory, and its pool is under the floor');
+  assert.ok(!B.WATERS.some((w) => /^Clover_/.test(w[0])));
+  assert.deepEqual(B.watersOf('cloverleaf').map((w) => w.scene), ['Arborium_09']);
 });
 
 test('a save: what Scratch has been given, what is in the net, and a slot kept before', () => {

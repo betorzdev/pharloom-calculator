@@ -397,9 +397,14 @@ Journal. In Free mode, the sixty as a guide.
 Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
 area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
 and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
-named, with the way to the Boatbug, who takes you. Two more waters aren't listed because you can't
-go back to them and the game gives them no name: the open sea where she sends you to catch Flinn
-(Flinnlin too) and the island of the expansion's end (Red Grendis); every species bites somewhere on the Map.
+named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
+sends you to catch Flinn (the game lets you use no Tool there) and the last shore of Hatchery Rock, at the
+expansion's end, which bites (Red Grendis) but has no way back once you leave. Nor are Lost Verdania's: what's
+caught in a memory fades into silk. Every species bites somewhere on the Map.
+
+Two lavas are only there once something is done, and their card's Needs say it: the one by the Abyss's exit, in
+the Deep Docks, after Return to Pharloom (Act 3), and the one the Far Fields' rising lava leaves at that
+gauntlet's entrance. Until then they're no species' best water.
 
 A switch over the list turns it to **Other catches** («Otras capturas»): the six things that bite besides
 the sixty and are worth a cast, each with its picture, what it gives when used, and a row per place with

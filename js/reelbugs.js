@@ -6,9 +6,10 @@
               ('lifeblood': it bites the Lifeblood Lure alone), hard (1 easy, 2, 3: the time to
               strike and the pulls it takes), likes?, dislikes? (Tools: sooner or later to bite) }
      PLACES   the places' names, and the areas of the Map in each; HINTS the hints' texts
-     WATERS   [scene, x, y, kind, group, w]: x, y in the map's pixels, on its surface, in the open
+     WATERS   [scene, x, y, kind, group, w, waits?]: x, y in the map's pixels, on its surface, in the open
               (the generator's waterAt), kind 'water' or 'lava' (the Lava Lure's), w how wide that
-              stretch of it is, in the scene's units. Only the rooms of the Map
+              stretch of it is, in the scene's units; waits, what comes first: { act (the first it can
+              be in), wish (its quest) or gaunt (a js/gauntlets.js id) }. Only the rooms of the Map
      OFF      waters on no room of the Map, but a place to go: { name, group }
      GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries, loot?: { a CATCHES id:
               its weight, in rest too } }
@@ -21,9 +22,10 @@
      chance(id, group)  how likely a species, or a thing of CATCHES, is on a first cast, with the lure it
                         asks for (0 to 1); what a water gives once has its own chance, in ONCE
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
-     watersOf(id, { lava, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
-                        group, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
-                        while there's water to be had; then the likeliest, its own place's, the fewest
+     watersOf(id, { lava, open, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
+                        group, waits, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
+                        while there's water to be had, and one that waits for something (open(waits): the
+                        game has it) goes after the rest; then the likeliest, its own place's, the fewest
                         rooms away (away(scene), with a save), and the widest */
 (() => {
   'use strict';
@@ -1159,7 +1161,6 @@
     ['Bay_Cave_03', 2735.1, 1841.3, 'water', 'bay-kelp-west', 43],
     ['Bay_05', 2504.4, 588.6, 'water', 'white-lake-descent', 42],
     ['Bay_Cave_06', 2858.2, 1841.4, 'water', 'bay-kelp-west', 42],
-    ['Clover_18', 2580.2, 1129.8, 'water', 'verdania', 41],
     ['Shadow_15', 1929.9, 690.5, 'water', 'swamp-bilewater-high', 41],
     ['Hang_13', 1235.3, 407.1, 'water', 'citadel-towers-high', 40],
     ['Bay_Island_Test', 3101.3, 1232.4, 'water', 'bay-reef-right', 38],
@@ -1185,7 +1186,6 @@
     ['Shadow_20', 1781.8, 861, 'water', 'swamp-bilewater-low', 28],
     ['Shadow_27', 2093.4, 724.2, 'water', 'swamp-bilewater-pens-outer', 28],
     ['Weave_03', 525.6, 1598, 'water', 'moss-weave-low', 28],
-    ['Clover_16', 2243.9, 1104.5, 'water', 'verdania', 27],
     ['Dust_04', 1824.1, 1050.1, 'water', 'swamp-sinners-mid', 27],
     ['Hang_02', 1115.6, 468.2, 'water', 'citadel-towers-low', 27],
     ['Shellwood_13', 1049.3, 1128, 'water', 'shellwood-high', 27],
@@ -1208,11 +1208,9 @@
     ['Bone_East_14b', 2283.3, 1543.4, 'lava', 'lava-fields-right', 20],
     ['Shadow_11', 2035.3, 811.6, 'water', 'swamp-bilewater-pens-outer', 20],
     ['Aqueduct_04', 1895.9, 582.8, 'water', 'swamp-aqueduct-low', 19],
-    ['Clover_21', 2179.9, 1126.5, 'water', 'verdania', 19],
     ['Dock_12', 1600.2, 1646.5, 'lava', 'lava-dock-low', 19],
     ['Greymoor_21', 1730.7, 1189, 'water', 'greymoor-low', 19],
     ['Shadow_19', 2296.1, 676.6, 'water', 'swamp-bilewater-high', 19],
-    ['Clover_01b', 2215.1, 1171.3, 'water', 'verdania', 18],
     ['Greymoor_08', 1386.5, 1243, 'water', 'greymoor-low', 18],
     ['Hang_03', 1180.3, 477.7, 'water', 'citadel-towers-low', 18],
     ['Room_Forge', 1512.4, 1536.9, 'lava', 'lava-dock-mid', 18],
@@ -1228,9 +1226,6 @@
     ['Shadow_08', 2247, 727, 'water', 'swamp-bilewater-pens-outer', 16],
     ['Shadow_21', 2051.7, 875.4, 'water', 'swamp-bilewater-low', 16],
     ['Bay_Island_Test', 2685, 1231.4, 'water', 'bay-reef-left', 15],
-    ['Clover_02c', 2420.4, 1140.2, 'water', 'verdania', 15],
-    ['Clover_04b', 2392.4, 1093.6, 'water', 'verdania', 15],
-    ['Clover_10', 2383.1, 1050.3, 'water', 'verdania', 15],
     ['Slab_07', 733.2, 730.3, 'water', 'slab', 15],
     ['Under_13', 1359, 950.3, 'lava', 'lava-cauldron', 15],
     ['Weave_07', 726, 1586.9, 'water', 'moss-weave-low', 15],
@@ -1261,15 +1256,12 @@
     ['Dust_Barb', 1875.8, 1117.7, 'water', 'swamp-sinners-low', 8],
     ['Hang_09', 1246.1, 433.7, 'water', 'citadel-towers-high', 8],
     ['Under_19b', 1462.3, 934.3, 'lava', 'lava-cauldron', 8],
-    ['Clover_03', 2456.2, 1137.9, 'water', 'verdania', 7],
-    ['Clover_06', 2261.5, 1038.3, 'water', 'verdania', 7],
     ['Dock_02b', 1659.3, 1590.7, 'lava', 'lava-dock-mid', 7],
     ['Dock_15', 1448.8, 1643.5, 'lava', 'lava-dock-low', 7],
     ['Shadow_28', 2119.3, 936.5, 'water', 'swamp-bilewater-low', 7],
     ['Bone_East_01', 1408.8, 1488.8, 'lava', 'lava-dock-high', 6],
     ['Bone_East_02b', 1769.1, 1488.8, 'lava', 'lava-fields-left', 6],
     ['Bone_East_14', 2082.7, 1543.6, 'lava', 'lava-fields-right', 6],
-    ['Clover_19', 2324.4, 1053.9, 'water', 'verdania', 6],
     ['Dock_02', 1578.5, 1590, 'lava', 'lava-dock-mid', 6],
     ['Dock_03c', 1767.5, 1590, 'lava', 'lava-dock-mid', 6],
     ['Dock_04', 1398.1, 1610.2, 'lava', 'lava-dock-mid', 6],
@@ -1284,6 +1276,24 @@
     ['Shadow_04', 1825.5, 932.5, 'water', 'swamp-bilewater-low', 4],
     ['Arborium_09', 1455.7, 459.6, 'water', 'memorium-verdania', 3],
     ['Room_CrowCourt_02', 2090.1, 1180, 'water', 'greymoor-craw-room', 11],
+    [
+      'Abyss_09_top',
+      1359.7,
+      1648.1,
+      'lava',
+      'lava-dock-low',
+      6,
+      { act: 3, wish: 'Black Thread Pt3 Escape' },
+    ],
+    [
+      'Bone_East_LavaChallenge',
+      2208.8,
+      1528.2,
+      'lava',
+      'lava',
+      4,
+      { act: 2, gaunt: 'far-fields-1' },
+    ],
   ];
 
   const CATCHES = [
@@ -1450,11 +1460,11 @@
     return own / sum;
   }
   const lureOf = (id) => (BY_ID.get(id).lure ? 'lifeblood' : WATERS.every((w) => w[3] === 'lava' || !chance(id, w[4])) ? 'lava' : 'base');
-  function watersOf(id, { lava = false, away = () => 0 } = {}) {
+  function watersOf(id, { lava = false, open = () => false, away = () => 0 } = {}) {
     const home = PLACES[BY_ID.get(id).place].areas;
-    const xs = WATERS.map(([scene, x, y, kind, group, w], i) => ({ i, scene, x, y, kind, group, w, chance: chance(id, group), area: SS.rooms.areaOf(scene) })).filter((w) => w.chance > 0);
+    const xs = WATERS.map(([scene, x, y, kind, group, w, waits], i) => ({ i, scene, x, y, kind, group, w, waits, chance: chance(id, group), area: SS.rooms.areaOf(scene) })).filter((w) => w.chance > 0);
     const dry = !lava && xs.some((w) => w.kind === 'water'), ok = (w) => !dry || w.kind === 'water';
-    const rank = new Map(xs.map((w) => [w, [ok(w) ? 0 : 1, -Math.round(w.chance * 100), home.includes(w.area) ? 0 : 1, away(w.scene) ?? Infinity, -w.w]]));
+    const rank = new Map(xs.map((w) => [w, [ok(w) ? 0 : 1, !w.waits || open(w.waits) ? 0 : 1, -Math.round(w.chance * 100), home.includes(w.area) ? 0 : 1, away(w.scene) ?? Infinity, -w.w]]));
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 
