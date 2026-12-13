@@ -74,7 +74,8 @@ figure on 92 real saves.
 The **264 entries** (Sea of Sorrow's 28 among them) by area or in the Journal's order, each in a ring that fills with its kills,
 and the ones missing closest to your bench. The count works as Nuu's: 258 for the Hunter's
 Memento (259 in Steel Soul; 230 and 231 for a save from before 1.1).
-Beside it, **Reelbugs**: Sea of Sorrow's sixty, each at the water where it bites best.
+Beside it, **Reelbugs**: Sea of Sorrow's sixty, each at the water where it bites best,
+and what else bites: necklaces, shards and the Pristine Core, with their odds.
 
 </td>
 <td valign="top">

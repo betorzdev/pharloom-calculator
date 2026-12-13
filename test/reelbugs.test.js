@@ -1,5 +1,5 @@
 /* test/reelbugs.test.js: Sea of Sorrow's fishing: js/reelbugs.js (generated), its odds, and what a
-   save says of each reelbug (js/savefile.js reelGiven, reelNet). */
+   save says of each reelbug and of what a water gives once (js/savefile.js reelGiven, reelNet, reelOnce). */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -12,6 +12,7 @@ const R = require('../js/rooms.js');
 const B = require('../js/reelbugs.js');
 const F = require('../js/savefile.js');
 const CO = require('../js/collectibles.js');
+const S = require('../js/saves.js');
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);
 
 test('the sixty reelbugs: names, place, hint, lure and picture', () => {
@@ -103,6 +104,54 @@ test('a save: what Scratch has been given, what is in the net, and a slot kept b
   assert.deepEqual(of(F.gameOf({ 'pharloom.progress': '{}' })), { reelGiven: [], reelNet: [], reelRead: false });
   assert.deepEqual(of(F.gameOf({ 'pharloom.progress': '{"reelGiven":["flit","nope"],"reelNet":["flit",7,"worm"],"reelRead":true}' })), { reelGiven: ['flit'], reelNet: ['worm'], reelRead: true });
   assert.deepEqual(of(F.game({ playTime: 1 })), { reelGiven: [], reelNet: [], reelRead: true });
+});
+
+test('what else bites: six things with their name and picture, and the eleven a water gives once', () => {
+  assert.deepEqual(B.CATCHES.map((c) => [c.id, c.gives, c.n]), [['heavy-rosary-necklace', 'rosaries', 220], ['rosary-necklace', 'rosaries', 120], ['frayed-rosary-string', 'rosaries', 30],
+    ['pristine-core', 'shards', 220], ['beast-shard', 'shards', 140], ['shard-bundle', 'shards', 80]]);
+  for (const c of B.CATCHES) {
+    assert.ok(c.name.es && c.name.en && c.name.key, c.id);
+    assert.ok(fs.existsSync(path.join(ROOT, 'assets/icons/items', c.id + '.webp')), c.id);
+    assert.ok(!B.BY_ID.has(c.id), 'a thing and a species share no id: their marks go by it');
+    assert.ok(B.ONCE.some((o) => o[5] === c.id) || B.WATERS.some((w) => B.chance(c.id, w[4])), c.id);
+  }
+  assert.deepEqual(B.ONCE.map((o) => [o[0], o[5], o[6]]).sort(), [['Bone_East_14b', 'beast-shard', 20], ['Bonegrave', 'frayed-rosary-string', 20], ['Greymoor_15', 'frayed-rosary-string', 10],
+    ['Greymoor_16', 'shard-bundle', 15], ['Hang_01', 'heavy-rosary-necklace', 20], ['Hang_09', 'shard-bundle', 25], ['Room_Forge', 'beast-shard', 10], ['Shadow_22', 'shard-bundle', 10],
+    ['Shadow_27', 'frayed-rosary-string', 15], ['Under_07b', 'rosary-necklace', 35], ['Under_18', 'pristine-core', 10]]);
+  // One a room: the save's list and the Map's marks go by the room.
+  assert.equal(new Set(B.ONCE.map((o) => o[0])).size, B.ONCE.length);
+  // Each on its own source, and where the Map draws its room.
+  const { sizes, patch } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/pickups.json'), 'utf8'));
+  const { waters } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
+  const P = require('../tools/map-point.js')(sizes, patch);
+  for (const [scene, x, y, kind, , , , save] of B.ONCE) {
+    const w = waters[scene].find((z) => z.once && z.once[2] === save), host = P.hostOf(scene), size = sizes[host];
+    assert.equal(w.kind === 'lava', kind === 'lava', scene);
+    const to = (px) => R.mapPoint(host, px, w.y, size[0], size[1]), a = to(Math.min(...w.open.map((o) => o[0]))), b = to(Math.max(...w.open.map((o) => o[1])));
+    assert.ok(x >= a.x - 3 && x <= b.x + 3 && Math.abs(y - a.y) <= 12.5, `${scene}: ${x},${y} is off its water`);
+    assert.ok(P.drawn(scene, x, y), `${scene}: the Map draws rock at ${x},${y}`);
+  }
+  near(B.chance('shard-bundle', 'lava-dock-mid'), B.GROUPS['lava-dock-mid'].loot['shard-bundle'] / (B.GROUPS['lava-dock-mid'].rest + Object.values(B.GROUPS['lava-dock-mid'].bugs).reduce((n, w) => n + w, 0)));
+});
+
+test("a save: a water's one-off has bitten only with its own row true, and an older slot reads it from its kept save", () => {
+  const pd = { playTime: 1, version: '1.1.33339' }, row = (SceneName, ID, Value) => ({ SceneName, ID, Value });
+  const sd = { persistentBools: { serializedList: [row('Hang_01', 'Surface Water Region', true), row('Under_18', 'Lava Box', false), row('Shadow_27', 'Surface Water Region', true), row('Room_Forge', 'Lava Box', true)] } };
+  const want = ['Hang_01', 'Room_Forge'], sorted = (g) => [...g.reelOnce].sort();
+  assert.deepEqual(sorted(F.game(pd, sd)), want, 'false, no row and the other water of the room: not yet');
+  const snap = F.toSnapshot(pd, sd, 5);
+  assert.deepEqual(sorted(F.gameOf(snap)), want);
+  assert.deepEqual(F.game(pd).reelOnce, []);
+  assert.deepEqual(F.gameOf({ 'pharloom.progress': '{"reelOnce":["Hang_01","Tut_01",3]}' }).reelOnce, ['Hang_01']);
+  // Kept before the site read them: not yet, until its save is read again at the next start (js/app-saves.js refreshSlots).
+  const { reelOnce, ...old } = JSON.parse(snap['pharloom.progress']), m = new Map();
+  const store = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+  S.importTo(store, 1, { ...snap, 'pharloom.progress': JSON.stringify(old) });
+  S.select(store, 1);
+  assert.deepEqual(F.gameOf(S.snapshot(store)).reelOnce, []);
+  assert.equal(S.refresh(store, 1, snap), true);
+  assert.deepEqual(sorted(F.gameOf(S.snapshot(store))), want);
+  assert.equal(S.snapshot(store)['pharloom.prev'] ?? null, null, 'nothing is "since last time"');
 });
 
 test("Scratch's rewards, by how many species he has", () => {

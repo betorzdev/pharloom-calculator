@@ -1398,6 +1398,50 @@
    "Junk Swamp 2": 0.2
   }
  },
+ "things": {
+  "Beast Shard": {
+   "name": "INV_NAME_GREAT_SHARD",
+   "gives": [
+    "shards",
+    140
+   ]
+  },
+  "Pristine Core": {
+   "name": "INV_NAME_PRISTINE_CORE",
+   "gives": [
+    "shards",
+    220
+   ]
+  },
+  "Rosary String Frayed": {
+   "name": "INV_NAME_COIN_SET_F",
+   "gives": [
+    "rosaries",
+    30
+   ]
+  },
+  "Rosary String Large": {
+   "name": "INV_NAME_COIN_SET_M2",
+   "gives": [
+    "rosaries",
+    220
+   ]
+  },
+  "Rosary String Medium": {
+   "name": "INV_NAME_COIN_SET_M",
+   "gives": [
+    "rosaries",
+    120
+   ]
+  },
+  "Shard Pouch": {
+   "name": "INV_NAME_SHARD_POUCH",
+   "gives": [
+    "shards",
+    80
+   ]
+  }
+ },
  "waters": {
   "Abyss_03": [
    {
@@ -2377,7 +2421,8 @@
     "group": "Lava Fields Right",
     "once": [
      "Beast Shard",
-     20.0
+     20.0,
+     "Lava Box (1)"
     ]
    }
   ],
@@ -2391,7 +2436,8 @@
     "group": "Bonegrave",
     "once": [
      "Rosary String Frayed",
-     20.0
+     20.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -2915,7 +2961,8 @@
     "group": "Greymoor Craw",
     "once": [
      "Rosary String Frayed",
-     10.0
+     10.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -2939,7 +2986,8 @@
     "group": "Greymoor Low",
     "once": [
      "Shard Pouch",
-     15.0
+     15.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -2981,7 +3029,8 @@
     "group": "Citadel Junk Only",
     "once": [
      "Rosary String Large",
-     20.0
+     20.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -3031,7 +3080,8 @@
     "group": "Citadel Towers High",
     "once": [
      "Shard Pouch",
-     25.0
+     25.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -3177,7 +3227,8 @@
     "group": "Lava Dock Mid",
     "once": [
      "Beast Shard",
-     10.0
+     10.0,
+     "Lava Box"
     ]
    }
   ],
@@ -3579,7 +3630,8 @@
     "group": "Swamp Bilewater High",
     "once": [
      "Shard Pouch",
-     10.0
+     10.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -3619,7 +3671,8 @@
     "group": "Swamp Bilewater Pens Outer",
     "once": [
      "Rosary String Frayed",
-     15.0
+     15.0,
+     "Surface Water Region (2)"
     ]
    },
    {
@@ -3909,7 +3962,8 @@
     "group": "Citadel Fountain",
     "once": [
      "Rosary String Medium",
-     35.0
+     35.0,
+     "Surface Water Region"
     ]
    }
   ],
@@ -3933,7 +3987,8 @@
     "group": "Lava Cauldron Core",
     "once": [
      "Pristine Core",
-     10.0
+     10.0,
+     "Lava Box"
     ]
    }
   ],

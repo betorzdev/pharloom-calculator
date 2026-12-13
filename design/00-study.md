@@ -2178,6 +2178,22 @@ holds with its weights, and where each water is, from the game's files: `tools/e
   hasn't come, past the room's end, a shaft climbed once) and `OFF` (Bay_Open_Sea, Bay_Raft,
   Bay_Treasure_Island: on no map; no species depends on them).
 
+**What else bites** (13 December 2026, feat/fishing-catches; 1.1.33339; the options in design/03-redesign.md,
+step 6g; asked for on Reddit). From the game's code (`ReelbugSource`, `SurfaceWaterRegion`, `LavaBox`) and scenes:
+- **Eleven waters give a thing once** (`caughtReelbugPersistent`, `js/reelbugs.js` ONCE): rolled before the
+  rest at every bite, `Random.Range(1, 100)` against its chance, so its share never grows. The other things
+  (`GROUPS` loot) weigh in the water's draw like a species, and grow as the species do when they don't come.
+- **How the save keeps it**: a `persistentBools` row, `{ SceneName, ID }` of the water's object ("Surface Water
+  Region", "Lava Box"…, the last field of each ONCE row), not semi-persistent. It's set true when the
+  thing is drawn, before the strike: one lost reads as one caught, and the Lifeblood Lure, which draws
+  until one of its own comes, spends it. Hence «has bitten» on the site, never «caught».
+- **Read from the code, not seen**: none of the author's 95 saves (6 of them of 1.1.33339) has a row of any
+  of the eleven, true or false; the rooms weren't visited since the patch. The mechanism is the one of every other
+  room's bool, which those saves do show. No row, or false, is «hasn't bitten yet».
+- `js/savefile.js` `reelOnce` (the rooms), in the phone hand-off as bits, so in its fingerprint. A slot kept before reads
+  it from its kept save at the next start, in silence. Free mode has no hand marks for fishing: a guide.
+- Two of the waters (Hang_01, Under_07b) hold no species, so they're on the Map only for this.
+
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each
 is had, read in the scenes' FSMs (the wiki was still {{WIP}}); all the Bay's Act, 2, none waits for
 Act 3:
