@@ -2940,3 +2940,81 @@ shows two games mixed. A save that comes in while the page is hidden keeps its n
 page shows again (the latest save's, as `App.gainedLine` reads it then). Checked over file:// in
 headless Chrome at 1440 and 390 with a stand-in handle and Restore_Points1's 45% → 55% → 59%;
 not yet with the game running and Steam Cloud on.
+
+**The load and the change of tab** (13 December 2026, Albert: «tarda mucho en cargar y/o cambiar de
+tab a veces»). Measured with `tools/perf.js` (`npm run perf`, new): headless Chrome on the GPU, a local
+HTTP/2 server that gzips and caches as GitHub Pages does, as a desktop (10 Mbps) and as a phone (390
+px, the CPU four times slower, a slow 4G), cold, stale (past the ten minutes of `max-age`) and warm,
+in Free mode, with a 106% save and with that save and three more profiles. «Sometimes» was how many
+profiles you have. The causes, the heaviest first:
+
+1. **The other profiles, read again at every question.** Each `App.game()`, `App.gameMeta()` and
+   `activeSlot()` parsed the whole of `pharloom.saves` (every other profile's game, half a megabyte)
+   and made the game anew, and the Journal asks two or three times an entry, some 500 a render: of the
+   2.3 s a phone took to open it with four profiles, 2 were `js/saves.js read`. A save coming in live
+   froze the page as long again (a second on a desktop with the Journal open, half with the Map). Now
+   `read` parses the text only when it changes, and all that a render draws shares one reading of the
+   game (`App.oneReading`, `js/app-saves.js`), which no painter may change.
+2. **The map's sheets, decoded in the page's thread.** Drawn first from an `<img>`, the fine one (4096 ×
+   3162, Your game's backdrop) stopped everything for 240 ms just after the screen showed, 950 on the
+   phone, at every load with a save; the coarse one 70 and 250 as the Map first opened. `img.decode()`
+   and `createImageBitmap(img)` still decode it there; a bitmap made from the file's bytes doesn't
+   (`js/app-map.js sheet`), with the same pixels. Over file://, where `fetch` is refused, it stays as
+   it was. And the backdrop is composed on a canvas in memory: on the graphics card, the whole sheet
+   went up to it first for a few rooms.
+3. **The Map's marks, made and searched over and over.** Progress built a map of the 2,800 marks by key
+   for every row and group, and `App.mapHas` walked the list: now one, kept with the list
+   (`App.mapApi.byKey`). The list itself, half of the first visit to the Map, Progress, the Journal or
+   the Inventory, is made when the page is at rest after loading (`js/app-boot.js`).
+4. **Each screen styled and laid out twice.** `--title-half`, set on the screen, is passed down to
+   every node in it; now it's on the frame's line, the one that reads it.
+5. **Combat's scripts**, 35 KB gzipped and 25 ms of the phone's time in every load, for a screen that's
+   hidden: out of the page until it comes back (`js/app.js OFF`, `test/boot.test.js`).
+
+From the click to the next frame, in ms (the median, and the worst):
+
+| Opening | Free mode, phone, first | One save, phone, first | Four profiles, desktop, first | and again | Four profiles, phone, first | and again |
+|---|---|---|---|---|---|---|
+| Map | 578 (604) → 391 (415) | 382 (413) → 158 (159) | 622 (624) → 70 (71) | 64 (69) → 43 (47) | 2,286 (2,309) → 152 (174) | 139 (144) → 80 (99) |
+| Progress | 446 (473) → 159 (185) | 381 (416) → 109 (111) | 645 (646) → 45 (46) | 103 (107) → 24 (28) | 2,438 (2,470) → 114 (115) | 315 (318) → 64 (74) |
+| Journal | 297 (328) → 246 (256) | 589 (747) → 84 (91) | 1,085 (1,112) → 34 (35) | 578 (598) → 24 (26) | 4,339 (4,497) → 83 (89) | 2,194 (2,212) → 63 (72) |
+| Reelbugs | 334 (387) → 155 (164) | 532 (554) → 142 (166) | 716 (724) → 58 (60) | 176 (188) → 38 (41) | 2,752 (2,850) → 144 (164) | 622 (634) → 96 (106) |
+| Inventory | 438 (505) → 234 (247) | 498 (506) → 207 (208) | 676 (684) → 85 (92) | 114 (115) → 47 (50) | 2,538 (2,544) → 217 (218) | 365 (398) → 123 (148) |
+| Crest | 176 (188) → 155 (165) | 164 (176) → 118 (140) | 70 (72) → 45 (52) | 42 (46) → 27 (30) | 176 (186) → 143 (150) | 105 (111) → 68 (78) |
+
+Of the 360 changes measured on each side (the desktop in Free mode and with one save too), 107 took
+more than 200 ms before and 14 now, 57 more than half a second and none now. The load, with one save:
+
+| | Screen shown | Longest with nothing answering | At rest |
+|---|---|---|---|
+| Desktop, warm | 172 (174) → 150 (163) | 243 (247) → under 50 (55) | 419 → 148 at most |
+| Desktop, cold | 931 (941) → 906 (962) | 266 (266) → 57 (98) | 4,117 → 1,276 |
+| Phone, warm | 726 (731) → 632 (642) | 942 (996) → 200 (203) | 1,671 → 960 |
+| Phone, stale | 1,822 (1,862) → 1,718 (1,792) | 966 (973) → 147 (165) | 3,560 → 2,816 |
+| Phone, cold | 8,097 (8,221) → 7,263 (7,291) | 969 (997) → 200 (235) | 29,799 → 10,203 |
+
+In Free mode the load changes little (phone cold 7,958 → 7,255, warm 571 → 511), and the marks made at
+rest are a block of some 150 ms on the phone after it. The layout shift isn't touched: 0.129 or 0.018
+on a cold desktop, as the first paint comes before the screen or with it (15 times of 20 now, 10
+before), 0.196 on the phone.
+
+Checked: the page's HTML the same after each of 543 steps (every button of every screen, the search,
+the language, back and forward, the links) in Free mode and three saves against `dev`'s, with the
+shared game frozen, so that a painter changing it would throw; 168 screenshots of every tab, over http
+and file://, the same but for one level in 255 in the backdrop (composed in memory, it rounds the faint
+layer its own way) and what `dev` differs from itself from one run to the next (a mark's picture on
+the Map); `check-pack`, 93 of 93.
+
+Seen and not touched: «Songclave» on the whole Map at 1440, hidden for being over a neighbour's name when the
+Map opens by its tab, shows in most loads of the Map's own address: the names are measured again on
+`document.fonts.ready` (js/app-map.js), which can resolve before their typeface has begun to load.
+
+Weighed and left: keeping each screen drawn until its data changes (what's left of a change is mostly
+the layout of what shows, which showing it again does anyway); `content-visibility`, as no one list is
+what costs; and drawing Your game before the other screens' scripts come: on the live site they're
+among the last of the files to arrive, so it's about 1.1 s of 8 on a slow 4G and 0.2 on a common one,
+but only with no save, as a save's Your game needs the Map's and Progress's code. Still slow: the first
+visit ever on a slow 4G, nearly all of it the scripts' 720 KB; a visit past the ten minutes of GitHub
+Pages' `max-age`, which asks for the 80 files again (1.7 s against 0.6 on that 4G); the Map in Free mode
+on a phone, its 2,800 marks («The Map with every mark shown», step B); and the 3.4 MB of the fine
+sheet for Your game's backdrop alone, now behind everything else.

@@ -681,8 +681,16 @@
   const activeSlot = () => (store ? S.read(store).active : S.FREE);
   // The slot the site shows (js/saves.js FREE in Free mode): the Map keeps its Act filter's pick per slot.
   App.slotNow = activeSlot;
-  App.game = () => (store && activeSlot() ? F.gameOf(S.snapshot(store)) : null);
-  App.gameMeta = () => (store && activeSlot() ? F.metaOf(S.snapshot(store)) : null);
+  /* One reading for everything a render draws (App.oneReading, js/app.js render): its painters ask for
+     the game, its profile and Free mode's marks over and over (the Journal, two or three times an
+     entry), and each answer was a copy of the whole game made anew, 0.5 ms on a phone's CPU. Nothing
+     changes a game in the middle of a render, so they share one, to read and not to change; out of a
+     render each call reads it again, its own copy. */
+  let reading = null;
+  App.oneReading = (fn) => { const outer = reading; reading = {}; try { return fn(); } finally { reading = outer; } };
+  const read = (what, how) => { if (!reading) return how(); if (!(what in reading)) reading[what] = how(); return reading[what]; };
+  App.game = () => read('game', () => (store && activeSlot() ? F.gameOf(S.snapshot(store)) : null));
+  App.gameMeta = () => read('meta', () => (store && activeSlot() ? F.metaOf(S.snapshot(store)) : null));
   /* Free mode's own marks (design/03-redesign.md, step 4): your game, marked by hand, in the same
      keys a save uses (slot 0's, so they stay with Free mode): pharloom.owned for the Tools, Crests,
      Silk Skills and abilities, pharloom.progress for the ladders (the Needle, the Kit, the Pouch,
@@ -699,11 +707,11 @@
     if (!store || memFree !== undefined) return memFree || null;
     try { return store.getItem('pharloom.owned') != null ? S.snapshot(store) : null; } catch (e) { return null; }
   };
-  App.freeGame = () => {
+  App.freeGame = () => read('free', () => {
     if (activeSlot() !== S.FREE) return null;
     const snap = freeSnap();
     return snap ? F.gameOf(snap) : { ...F.gameOf({}), ...NEW_GAME };
-  };
+  });
   App.newGame = () => ({ ...F.gameOf({}), ...NEW_GAME });
   App.setFreeGame = (g) => {
     if (activeSlot() !== S.FREE) return;

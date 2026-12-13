@@ -26,6 +26,15 @@
     'crafting-kit': () => pick(item('crafting-kit').name), flea: () => t('kind_flea'), 'silk-heart': () => t('kind_silkHeart'),
   };
   const areaName = (a) => (a && CO.AREAS[a] ? pick(CO.AREAS[a]) : '');
+  /* An enemy gauntlet by its id (js/gauntlets.js), for every screen: its place's name, or its area's;
+     numbered when several share it (Craw Lake has two). */
+  const gauntletBase = (g) => (g.place ? pick(g.place) : areaName(g.area) || g.id);
+  App.gauntletName = (id) => {
+    const G = SS.gauntlets.GAUNTLETS, g = G.find((x) => x.id === id);
+    if (!g) return id;
+    const name = gauntletBase(g), same = G.filter((x) => gauntletBase(x) === name);
+    return same.length > 1 ? `${name} ${num(same.indexOf(g) + 1)}` : name;
+  };
   const R = SS.rooms;
   /* How far a missing piece is from your bench, in rooms (js/rooms.js: the game's doors and the
      stations you've opened), for the pieces the save keeps in a room; set per render. */
@@ -436,7 +445,7 @@
     const m = App.gameMeta();
     const mode = !g || !App.game() ? null : m && m.steel ? 'steel' : 'classic';
     const pin = taskPin(g), taken = new Set(g ? g.taken || [] : []), own = App.game();
-    const onMap = new Map((App.mapApi ? App.mapApi.list() : []).map((m) => [m.key, m]));
+    const onMap = onMapNow();
     const all = CO.WISHES.map((w, i) => ({ w, i })).filter(({ w }) => !mode || !w[5] || w[5] === mode).map(({ w, i }) => {
       const main = w[0] === 'main-objectives', q = wishQuest(w) || TASK_QUEST[w[2][1]], e = (q && QU.CHAIN[q]) || {};
       const got = !!g && g.wishes.includes(i);
@@ -538,7 +547,7 @@
     return i >= 0 ? [['task:' + i]] : [];
   }
   function taskPin(g) {
-    const marks = new Map((App.mapApi ? App.mapApi.list() : []).map((m) => [m.key, m]));
+    const marks = onMapNow();
     const own = App.game(), done = new Set(own ? own.quests : []), taken = new Set((own && own.taken) || []);
     const rooms = (k) => (marks.get(k).scene ? away(marks.get(k).scene) : null);
     return (w, i) => {
@@ -850,7 +859,7 @@
     'Obtain Lightning Shield': (g, p) => p.gamorga,
   };
   // The Map's marks now, by key, for the steps' ways (wishNext keeps those there and not had).
-  const onMapNow = () => new Map((App.mapApi ? App.mapApi.list() : []).map((m) => [m.key, m]));
+  const onMapNow = () => { const a = App.mapApi; return !a ? new Map() : a.byKey ? a.byKey() : new Map(a.list().map((m) => [m.key, m])); };
   // A step's marks as a focus of their own, nearest first (pgFocus): a wish's row's, on Tasks or the road.
   function stepFocusOf(i, s, k, onMap = onMapNow()) {
     const id = 'step:' + i + ':' + k;
@@ -875,7 +884,7 @@
     const next = steps.findIndex((x) => !x.done);
     return { steps, next: next < 0 ? steps.length - 1 : next };
   }
-  App.wishNext = (q, g) => wishNext(q, g, g, new Map((App.mapApi ? App.mapApi.list() : []).map((m) => [m.key, m])));
+  App.wishNext = (q, g) => wishNext(q, g, g, onMapNow());
   // A wish's quest (js/collectibles.js WISHES check): its own, or the first of several.
   const wishQuest = (w) => (w[2][0] === 'quest' ? w[2][1] : w[2][0] === 'any' ? (w[2].slice(1).find((c) => c[0] === 'quest') || [])[1] : null);
   // The three melodies the Cradle's way asks for (the pieces of kind 'melody').

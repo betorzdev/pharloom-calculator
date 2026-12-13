@@ -304,6 +304,7 @@
     if (!e.target.matches || !e.target.matches('[data-act="rbQuery"]')) return;
     query = e.target.value;
     const s = document.querySelector('.rb-shelf');
-    if (s) s.innerHTML = shelf(read(App.game()));
+    const paint = () => { s.innerHTML = shelf(read(App.game())); };
+    if (s) { if (App.oneReading) App.oneReading(paint); else paint(); }   // each reelbug asks for the game: read once
   });
 })();
