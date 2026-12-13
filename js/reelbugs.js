@@ -10,9 +10,16 @@
               (the generator's waterAt), kind 'water' or 'lava' (the Lava Lure's), w how wide that
               stretch of it is, in the scene's units. Only the rooms of the Map
      OFF      waters on no room of the Map, but a place to go: { name, group }
-     GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries }
+     GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries, loot?: { a CATCHES id:
+              its weight, in rest too } }
+     CATCHES  what isn't a reelbug and is kept: { id (its picture, assets/icons/items), name, gives
+              ('rosaries' or 'shards'), n (how many, used) }
+     ONCE     what a water gives once: [scene, x, y, kind, group, what (a CATCHES id), its chance in 100 of
+              each bite, rolled before the rest, the save's ID of it (sceneData.persistentBools, with the
+              scene: true once it has bitten, caught or lost)]
      GIFTS    Saltservant Scratch's rewards: how many species delivered give each
-     chance(id, group)  how likely one is on a first cast, with the lure it asks for (0 to 1)
+     chance(id, group)  how likely a species, or a thing of CATCHES, is on a first cast, with the lure it
+                        asks for (0 to 1); what a water gives once has its own chance, in ONCE
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
      watersOf(id, { lava, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
                         group, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
@@ -1036,9 +1043,13 @@
     'bay-town': { bugs: { 'sea-slug': 1, 'prawn-baby': 1, 'sea-crab': 0.5 }, rest: 0.6 },
     'bay-treasure-island': { bugs: { 'blue-prawn': 0.5, 'red-crab': 0.5, flit: 0.1 }, rest: 0.6 },
     'bay-twins': { bugs: { 'sea-slug': 0.8, 'prawn-baby': 0.8, spindle: 1 }, rest: 1 },
-    bonegrave: { bugs: { 'bone-worm-tiny': 0.3, moss: 0.5, dragonfly: 1 }, rest: 2.1 },
-    'citadel-towers-high': { bugs: { 'gold-spindle': 1, angel: 0.8 }, rest: 1.5 },
-    'citadel-towers-low': { bugs: { 'gold-spindle': 1, angel: 0.3 }, rest: 2.2 },
+    bonegrave: {
+      bugs: { 'bone-worm-tiny': 0.3, moss: 0.5, dragonfly: 1 },
+      rest: 2.1,
+      loot: { 'frayed-rosary-string': 0.1 },
+    },
+    'citadel-towers-high': { bugs: { 'gold-spindle': 1, angel: 0.8 }, rest: 1.5, loot: { 'rosary-necklace': 0.1 } },
+    'citadel-towers-low': { bugs: { 'gold-spindle': 1, angel: 0.3 }, rest: 2.2, loot: { 'frayed-rosary-string': 0.1 } },
     'greymoor-craw': { bugs: { redleaf: 0.5, greyrag: 0.5, chunky: 1 }, rest: 0.4 },
     'greymoor-craw-room': { bugs: { greyrag: 0.5, chunky: 1 }, rest: 0.9 },
     'greymoor-high': { bugs: { redleaf: 1, scuttler: 0.3, greyrag: 1 }, rest: 1.2 },
@@ -1058,9 +1069,17 @@
     },
     'lava-cauldron': { bugs: { shardswimmer: 0.5, 'cauldron-bug': 0.5 }, rest: 2.8 },
     'lava-cauldron-core': { bugs: { shardswimmer: 1, 'cauldron-bug': 1 }, rest: 1.4 },
-    'lava-dock-high': { bugs: { 'tar-slug': 0.8, 'bone-basic': 0.3, 'bone-worm': 0.3, rock: 0.5 }, rest: 2.1 },
+    'lava-dock-high': {
+      bugs: { 'tar-slug': 0.8, 'bone-basic': 0.3, 'bone-worm': 0.3, rock: 0.5 },
+      rest: 2.1,
+      loot: { 'shard-bundle': 0.1 },
+    },
     'lava-dock-low': { bugs: { 'tar-slug': 1, rock: 0.5, 'rock-glow': 1 }, rest: 1 },
-    'lava-dock-mid': { bugs: { 'tar-slug': 1, rock: 0.8, 'rock-glow': 0.5 }, rest: 1.5 },
+    'lava-dock-mid': {
+      bugs: { 'tar-slug': 1, rock: 0.8, 'rock-glow': 0.5 },
+      rest: 1.5,
+      loot: { 'shard-bundle': 0.5 },
+    },
     'lava-fields-left': { bugs: { 'bone-worm-tiny': 0.4, 'bone-urchin': 0.5, 'tar-slug': 0.2, rock: 0.5 }, rest: 2 },
     'lava-fields-right': { bugs: { 'bone-urchin': 1, rock: 0.2, shardswimmer: 1 }, rest: 2 },
     'lava-fields-mid': { bugs: { 'bone-urchin': 1, rock: 0.2, shardswimmer: 1 }, rest: 2 },
@@ -1267,6 +1286,144 @@
     ['Room_CrowCourt_02', 2090.1, 1180, 'water', 'greymoor-craw-room', 11],
   ];
 
+  const CATCHES = [
+    {
+      id: 'heavy-rosary-necklace',
+      name: { es: 'Collar de rosarios pesado', en: 'Heavy Rosary Necklace', key: 'INV_NAME_COIN_SET_M2' },
+      gives: 'rosaries',
+      n: 220,
+    },
+    {
+      id: 'rosary-necklace',
+      name: { es: 'Collar de rosarios', en: 'Rosary Necklace', key: 'INV_NAME_COIN_SET_M' },
+      gives: 'rosaries',
+      n: 120,
+    },
+    {
+      id: 'frayed-rosary-string',
+      name: {
+        es: 'Ristra de rosarios desgastada',
+        en: 'Frayed Rosary String',
+        key: 'INV_NAME_COIN_SET_F',
+      },
+      gives: 'rosaries',
+      n: 30,
+    },
+    {
+      id: 'pristine-core',
+      name: { es: 'Núcleo prístino', en: 'Pristine Core', key: 'INV_NAME_PRISTINE_CORE' },
+      gives: 'shards',
+      n: 220,
+    },
+    {
+      id: 'beast-shard',
+      name: { es: 'Fragmento de bestia', en: 'Beast Shard', key: 'INV_NAME_GREAT_SHARD' },
+      gives: 'shards',
+      n: 140,
+    },
+    {
+      id: 'shard-bundle',
+      name: { es: 'Manojo de fragmentos', en: 'Shard Bundle', key: 'INV_NAME_SHARD_POUCH' },
+      gives: 'shards',
+      n: 80,
+    },
+  ];
+
+  const ONCE = [
+    [
+      'Bone_East_14b',
+      2283.3,
+      1543.4,
+      'lava',
+      'lava-fields-right',
+      'beast-shard',
+      20,
+      'Lava Box (1)',
+    ],
+    [
+      'Bonegrave',
+      400.1,
+      1484.1,
+      'water',
+      'bonegrave',
+      'frayed-rosary-string',
+      20,
+      'Surface Water Region',
+    ],
+    [
+      'Greymoor_15',
+      1995.1,
+      1185.7,
+      'water',
+      'greymoor-craw',
+      'frayed-rosary-string',
+      10,
+      'Surface Water Region',
+    ],
+    [
+      'Greymoor_16',
+      1446.7,
+      1253.6,
+      'water',
+      'greymoor-low',
+      'shard-bundle',
+      15,
+      'Surface Water Region',
+    ],
+    [
+      'Hang_01',
+      1071.2,
+      545.9,
+      'water',
+      'citadel-junk-only',
+      'heavy-rosary-necklace',
+      20,
+      'Surface Water Region',
+    ],
+    [
+      'Hang_09',
+      1239.1,
+      445.3,
+      'water',
+      'citadel-towers-high',
+      'shard-bundle',
+      25,
+      'Surface Water Region',
+    ],
+    ['Room_Forge', 1512.4, 1536.9, 'lava', 'lava-dock-mid', 'beast-shard', 10, 'Lava Box'],
+    [
+      'Shadow_22',
+      1857.5,
+      807.5,
+      'water',
+      'swamp-bilewater-high',
+      'shard-bundle',
+      10,
+      'Surface Water Region',
+    ],
+    [
+      'Shadow_27',
+      2165.2,
+      724.2,
+      'water',
+      'swamp-bilewater-pens-outer',
+      'frayed-rosary-string',
+      15,
+      'Surface Water Region (2)',
+    ],
+    [
+      'Under_07b',
+      1122,
+      795.8,
+      'water',
+      'citadel-fountain',
+      'rosary-necklace',
+      35,
+      'Surface Water Region',
+    ],
+    ['Under_18', 1429.9, 911.7, 'lava', 'lava-cauldron-core', 'pristine-core', 10, 'Lava Box'],
+  ];
+
   const OFF = [
     {
       name: { es: 'Balsa de faenantes', en: 'Reelers\' Raft', key: 'BAY_LOCATION_RAFT' },
@@ -1285,9 +1442,9 @@
   /* With the plain lure (or the lava one) everything but the Lifeblood ones weighs; with the
      Lifeblood Lure, those alone (the game draws again until one comes). */
   function chance(id, group) {
-    const g = GROUPS[group], own = g && g.bugs[id];
+    const g = GROUPS[group], own = g && (g.bugs[id] || (g.loot || {})[id]);
     if (!own) return 0;
-    const blue = !!BY_ID.get(id).lure;
+    const blue = !!(BY_ID.get(id) || {}).lure;
     let sum = blue ? 0 : g.rest;
     for (const [b, w] of Object.entries(g.bugs)) if (!!BY_ID.get(b).lure === blue) sum += w;
     return own / sum;
@@ -1301,6 +1458,6 @@
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 
-  SS.reelbugs = { BUGS, PLACES, HINTS, GROUPS, WATERS, OFF, GIFTS, BY_ID, chance, lureOf, watersOf };
+  SS.reelbugs = { BUGS, PLACES, HINTS, GROUPS, WATERS, CATCHES, ONCE, OFF, GIFTS, BY_ID, chance, lureOf, watersOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.reelbugs;
 })();

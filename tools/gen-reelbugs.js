@@ -4,7 +4,8 @@
    kb/data/game/reelbugs.json (tools/extract-reelbugs.py, whose header says how the game catches), the
    dump's names, and where a point of a scene is on the Map (tools/map-point.js, the one rule; its
    scenes' sizes from kb/data/game/pickups.json, what the Map draws from map-drawn.json).
-   A water with no reelbug in what bites (only junk, rosaries) is left out. The waters of one room
+   A water with no reelbug in what bites (only junk, rosaries) is left out, but for the one thing it
+   may give once (ONCE, below): that one has a place whatever else bites. The waters of one room
    that hold the same are one, where the Map draws most of it. Each is on its own surface, in the
    open (waterAt); one that can't be stops the run, unless it's named by hand with its reason (AS,
    OPEN, AT, DRY). A species that no room of the Map holds stops the run, and so does a ReelbugRegion that
@@ -141,13 +142,28 @@ const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].include
   const id = new Map(RB.species.map((s) => [s.asset, slug(s.asset)]));
   if (new Set(id.values()).size !== RB.species.length) fail('two species with one id');
 
+  const thing = new Map(Object.entries(RB.things).map(([k, x]) => [k, say(x.name).en.toLowerCase().replace(/[^a-z0-9]+/g, '-')]));
+
   // The groups: what each species weighs, and the rest (junk, rosaries) together.
   const groups = {};
   for (const [g, what] of Object.entries(RB.groups)) {
     const bugs = {};
     let rest = 0;
     for (const [k, w] of Object.entries(what)) { if (id.has(k)) { if (w > 0) bugs[id.get(k)] = w; } else rest += w; }
-    if (Object.keys(bugs).length) groups[slug(g)] = { bugs, rest: Math.round(rest * 100) / 100 };
+    const loot = Object.fromEntries(Object.entries(what).filter(([k]) => RB.things[k]).map(([k, w]) => [thing.get(k), w]));
+    if (Object.keys(bugs).length) groups[slug(g)] = { bugs, rest: Math.round(rest * 100) / 100, ...(Object.keys(loot).length && { loot }) };
+    else if (Object.keys(loot).length) fail(`${g} gives ${Object.keys(loot).join()} and no reelbug: its waters aren't in WATERS`);
+  }
+  // What isn't a reelbug and is kept as an item, the dearest first of each currency; and the waters that give one once.
+  const catches = Object.entries(RB.things).map(([k, x]) => ({ id: thing.get(k), name: say(x.name), gives: x.gives[0], n: x.gives[1] }))
+    .sort((a, b) => (a.gives < b.gives ? -1 : a.gives > b.gives ? 1 : b.n - a.n));
+  const once = [];
+  for (const [scene, list] of Object.entries(RB.waters)) for (const w of list) {
+    if (!w.once) continue;
+    const [what, c, object] = w.once, at = waterAt(scene, w);
+    if (!at.p) fail(`${scene}: ${what}, had once, has no place on the Map: ${at.why}`);
+    if (w.act || w.when) fail(`${scene}: ${what}, had once, waits for something: say it before placing it`);
+    once.push([scene, Math.round(at.p[0] * 10) / 10, Math.round(at.p[1] * 10) / 10, w.kind, slug(w.group), thing.get(what), c, object]);
   }
 
   const waters = [], off = [], away = [], lost = [], used = new Set(), count = new Map();
@@ -216,15 +232,22 @@ const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].include
               (the generator's waterAt), kind 'water' or 'lava' (the Lava Lure's), w how wide that
               stretch of it is, in the scene's units. Only the rooms of the Map
      OFF      waters on no room of the Map, but a place to go: { name, group }
-     GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries }
+     GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries, loot?: { a CATCHES id:
+              its weight, in rest too } }
+     CATCHES  what isn't a reelbug and is kept: { id (its picture, assets/icons/items), name, gives
+              ('rosaries' or 'shards'), n (how many, used) }
+     ONCE     what a water gives once: [scene, x, y, kind, group, what (a CATCHES id), its chance in 100 of
+              each bite, rolled before the rest, the save's ID of it (sceneData.persistentBools, with the
+              scene: true once it has bitten, caught or lost)]
      GIFTS    Saltservant Scratch's rewards: how many species delivered give each
-     chance(id, group)  how likely one is on a first cast, with the lure it asks for (0 to 1)
+     chance(id, group)  how likely a species, or a thing of CATCHES, is on a first cast, with the lure it
+                        asks for (0 to 1); what a water gives once has its own chance, in ONCE
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
      watersOf(id, { lava, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
                         group, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
                         while there's water to be had; then the likeliest, its own place's, the fewest
                         rooms away (away(scene), with a save), and the widest`, 'reelbugs', [
-    ['BUGS', bugs], ['PLACES', places], ['HINTS', hints], ['GROUPS', groups], ['WATERS', waters], ['OFF', away], ['GIFTS', gifts()]]);
+    ['BUGS', bugs], ['PLACES', places], ['HINTS', hints], ['GROUPS', groups], ['WATERS', waters], ['CATCHES', catches], ['ONCE', once], ['OFF', away], ['GIFTS', gifts()]]);
   addCode();
   const rooms = new Set(waters.map((w) => R.roomOf(w[0]).scene));
   console.log(`js/reelbugs.js: ${bugs.length} reelbugs, ${waters.length} waters in ${rooms.size} rooms, ${Math.round(size / 1024)} KB; off the map: ${[...new Set(off)].join(', ')}`);
@@ -249,9 +272,9 @@ function addCode() {
   /* With the plain lure (or the lava one) everything but the Lifeblood ones weighs; with the
      Lifeblood Lure, those alone (the game draws again until one comes). */
   function chance(id, group) {
-    const g = GROUPS[group], own = g && g.bugs[id];
+    const g = GROUPS[group], own = g && (g.bugs[id] || (g.loot || {})[id]);
     if (!own) return 0;
-    const blue = !!BY_ID.get(id).lure;
+    const blue = !!(BY_ID.get(id) || {}).lure;
     let sum = blue ? 0 : g.rest;
     for (const [b, w] of Object.entries(g.bugs)) if (!!BY_ID.get(b).lure === blue) sum += w;
     return own / sum;

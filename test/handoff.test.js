@@ -17,6 +17,7 @@ const SP = require('../js/spots.js');
 const RQ = require('../js/requires.js');
 const MAP = require('../js/map.js');
 const QU = require('../js/quests.js');
+const RB = require('../js/reelbugs.js');
 
 const ID = [0xde, 0xad, 0xbe, 0xef, 2];
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
@@ -38,6 +39,7 @@ function fixture() {
     visited: [...every(rooms, 4), 'Abandoned_town', 'Memory_Red'].sort(), mapped: every(rooms, 8), mappedRead: true,
     maps: F.MAP_AREAS.slice(0, 5), lit: F.LIGHTS.slice(0, 3), peopleHere: Object.fromEntries(F.HERE_KEYS.slice(0, 6).map((k, i) => [k, i % 2 === 0])),
     purse: { 'beast-shard': 2 }, mapVars: { CurrentCrestID: 'Reaper' },
+    reelGiven: every(RB.BUGS.map((b) => b.id), 3), reelOnce: every(RB.ONCE.map((o) => o[0]), 2), reelRead: true,
   };
   const m = { version: '1.0.30000', time: 4321.5, completion: 37, rosaries: 1234, shards: 56, steel: true, dead: false, saved: 1764500000000 };
   return F.snapOf(g, m);

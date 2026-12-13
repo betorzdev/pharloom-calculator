@@ -14,8 +14,14 @@ How the Linecaster catches, read in Assembly-CSharp's IL and the lure's own FSM 
   · What bites is one of the source's reelbugGroup, and **a source with no group of its own has its
     map zone's** (ReelbugSource.GetReelbug → Reelbugs.GetGroupForMapZone(GameMap.GetCurrentMapZone),
     the global settings' mapZoneDefaultGroups by the zone's number; a scene the map doesn't have is
-    zone 0). reelbugGroupPersistent is a single thing more, had once (a string of rosaries, a Pristine Core):
-    each cast gives it with its chance in 100 until it's caught, and the save keeps that.
+    zone 0). reelbugGroupPersistent is a single thing more, had once (a string of rosaries, a Pristine Core).
+    It's rolled first: while it hasn't come, Random.Range(1, 100) (1 to 99) no greater than its chance gives
+    it, and only if not does the group draw. With its water's share s of a bite, anything else there has
+    (1 - chance) of s until then. It doesn't grow (next line), so a chance c takes 1/c bites on average.
+  · **It comes once, caught or not**: GetReelbug marks it the moment it draws it, and the lure draws on
+    landing, before anything nibbles (the FSM's Get Reelbug Reference), and again after each missed strike
+    (Nibble Fail). Reeled in too soon, missed or dropped back in the water, it's gone. With the Lifeblood
+    Lure too: Locket Retry throws away what doesn't ask for that lure and draws again every half second.
   · ReelbugGroup.GetReelbug draws one by weight: a species' Probability over the sum of its group's,
     junk and rosaries included; nothing in the group asks for an Act, a state of the world or what's
     already caught. After each draw what didn't come weighs 1.25 times more and what came goes back
@@ -31,7 +37,11 @@ How the Linecaster catches, read in Assembly-CSharp's IL and the lure's own FSM 
   · A water holds so many (its Corpse Splash FSM's Value, the sea aside): fewer left is a longer
     wait, none is no bite, and it's as it was on coming back to the room.
 What the save keeps: PlayerData.ReelbugsDeposited (what Saltservant Scratch has been given) and the
-collectables held.
+collectables held; and of a water's single thing, caughtReelbugPersistent by the PersistentBoolItem on
+the same object (ReelbugSource.Awake), with no ID, no SceneName and IsSemiPersistent off in all eleven:
+sceneData.persistentBools { SceneName: the scene, ID: the object's name, Value: it has come }, written
+(false too) on leaving the room since 1.1. Read in the code and the scenes on 13-Dec-2026; none of
+Albert's 95 saves has been back to one of the eleven rooms since the patch, so no row was seen yet.
 
 Out:
   species  in the game's order (the global settings' masterList, as the collection shows them): its asset (the save's name), name
@@ -41,7 +51,9 @@ Out:
   groups   ReelbugGroup → { what: Probability } (a species by its asset, anything else by its Reelbug's name)
   waters   scene (its own name) → each source a lure can be used in: kind (water, lava, source), x, y (the middle of its
            surface), w (how wide), open (the stretches [x from, x to] of that surface, inside the scene, in the
-           open: what "open" below says), group, zone (its group is its map zone's, by that number), once ([group, chance]), act (1: only before Act 3; 3: only in it), when (what else switches it)
+           open: what "open" below says), group, zone (its group is its map zone's, by that number), once ([what, chance in 100, the object's name: its ID in the save]), act (1: only before Act 3; 3: only in it), when (what else switches it)
+  things   what isn't a reelbug and is kept as an item (strings of rosaries, shards): its Reelbug's name →
+           its name's key, and what it gives when used: [rosaries or shards, how many]
   patch    the game's version """
 import json, os, pickle, re, struct, sys, warnings
 from importlib import util
@@ -57,9 +69,10 @@ OUT = os.path.join(ROOT, 'kb', 'data', 'game', 'reelbugs.json')
 ART = os.path.join(ROOT, 'assets', 'icons', 'reelbugs')
 SOURCES = {'SurfaceWaterRegion': 'water', 'LavaBox': 'lava', 'ReelbugSource': 'source'}
 STEP, HEAD = 0.5, 3   # a surface is looked at every STEP units; open: at least HEAD units free over it
-VERSION = 2           # of what --cache keeps
+VERSION = 3           # of what --cache keeps
 SWITCH = {'TestGameObjectActivator', 'DeactivateIfPlayerdataTrue', 'DeactivateIfPlayerdataFalse'}
 WORLD = 'blackThreadWorld'
+USES = {1: 'rosaries', 2: 'shards'}   # CollectableItem.UseTypes, the two currencies
 ABYSS = 37   # MapZone.ABYSS, where water takes the lure (the header)
 ASSETS = {'reelbugs.bundle', 'reelbugreferences.bundle', 'reelbuggroups.bundle', 'reelbugregions.bundle', 'globalsettings_assets_all.bundle',
           'dataassetsmasterlists_assets_all.bundle', 'collectableitems.bundle', 'toolitems.bundle', 'inventory_patch.spriteatlas.bundle'}
@@ -141,7 +154,7 @@ def scene(path):
     """One scene's sources (the header's waters), raw: whether a lure can be used there is main's."""
     warnings.filterwarnings('ignore')
     env = UnityPy.load(path)
-    found, switches = [], []
+    found, switches, bools = [], [], []
     for o in env.objects:
         if o.type.name == 'MonoBehaviour':
             c = script(o)
@@ -149,6 +162,8 @@ def scene(path):
                 found.append((c, o))
             elif c in SWITCH:
                 switches.append((c, o))
+            elif c == 'PersistentBoolItem':
+                bools.append(o)
     name = os.path.basename(path)[:-len('.bundle')]
     if not found:
         return name, []
@@ -173,6 +188,10 @@ def scene(path):
         else:
             gid = (d.get('objectToDeactivate') or {}).get('m_PathID') or d['m_GameObject']['m_PathID']
             sw[gid].append([False, [[[d.get('boolName'), c.endswith('True')]]], False])
+    saved = {}   # gid → its PersistentBoolItem's ID, SceneName and IsSemiPersistent
+    for o in bools:
+        d = o.read_typetree()
+        saved[d['m_GameObject']['m_PathID']] = [d['itemData'][k] for k in ('ID', 'SceneName', 'IsSemiPersistent')]
     out = []
     for c, o in found:
         d = o.read_typetree()
@@ -192,7 +211,7 @@ def scene(path):
         a, b = max(0.5, min(x0, x1)), min(size[0] - 0.5, max(x0, x1)) if size else 0
         y = (y0 + y1) / 2
         out.append({'open': open_runs(edges, a, b, y) if b > a and 0 <= y <= size[1] else [], 'kind': SOURCES[c], 'on': bool(d.get('m_Enabled', 1)), 'x': round((x0 + x1) / 2, 1), 'y': round((y0 + y1) / 2, 1), 'w': round(abs(x1 - x0), 1),
-                    'group': far(o, d['reelbugGroup']), 'once': [far(o, d['reelbugGroupPersistent']), d['reelbugGroupPersistentChance']],
+                    'group': far(o, d['reelbugGroup']), 'once': [far(o, d['reelbugGroupPersistent']), d['reelbugGroupPersistentChance']], 'saved': saved.get(gid),
                     'dead': [k for k in ('rejectReelbugLure', 'angled', 'isFlowHazard', 'isLavaFall') if d.get(k)], 'chain': chain})
     return name, out
 
@@ -296,6 +315,15 @@ def main(game, cache):
         for x in t['reelbugGroup']:
             b = far(o, x['Reelbug'])
             g[bug[b] or name(b)] = round(x['Probability'], 3)
+    things = {}
+    for k, t, o in of('Reelbug'):
+        item = far(o, t['collectibleItem'])
+        if item in asset and asset[item][0] == 'CollectableItemBasic':
+            it = asset[item][1]
+            uses = [[USES[u['UseType']], u['Amount']] for u in it['useResponses'] if u['UseType'] in USES]
+            if len(uses) != 1:
+                fail(f"{t['m_Name']}: {len(uses)} uses")
+            things[t['m_Name']] = {'name': it['displayName']['Key'], 'gives': uses[0]}
     regions = {t['m_Name']: t['hintDescription']['Key'] for k, t, o in of('ReelbugRegion')}
     zones = [name(far(so, p)) for p in st['mapZoneDefaultGroups']]
 
@@ -337,7 +365,9 @@ def main(game, cache):
             if not w['group']:
                 e['zone'] = zone
             if w['once'][0]:
-                e['once'] = [*groups[name(w['once'][0])], w['once'][1]]
+                if w['saved'] != ['', '', 0]:
+                    fail(f"{s}: {obj}'s single thing isn't saved as the header says: {w['saved']}")
+                e['once'] = [*groups[name(w['once'][0])], w['once'][1], obj]
             if act:
                 e['act'] = act
             if when:
@@ -352,8 +382,10 @@ def main(game, cache):
         img = img.crop(img.getbbox())   # what it draws
         img.save(os.path.join(ART, slug(n) + '.webp'), 'WEBP', lossless=True, method=6)
     used = {w['group'] for ws in waters.values() for w in ws}
+    fished = {x for g in used for x in groups[g]} | {w['once'][0] for ws in waters.values() for w in ws if 'once' in w}
     data = {'patch': patch, 'species': species, 'regions': dict(sorted(regions.items())),
-            'groups': {g: groups[g] for g in sorted(used)}, 'waters': waters}
+            'groups': {g: groups[g] for g in sorted(used)},
+            'things': {n: t for n, t in sorted(things.items()) if n in fished}, 'waters': waters}
     text = json.dumps(data, ensure_ascii=False, indent=1)
     text = re.sub(r'\[[\s\d.,-]+\]', lambda m: re.sub(r'\s+', ' ', m[0]).replace('[ ', '[').replace(' ]', ']'), text)   # a stretch on one line
     with open(OUT, 'w') as fh:
