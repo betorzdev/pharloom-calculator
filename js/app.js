@@ -47,7 +47,7 @@
      and app-fight.js, which go back there and in js/app-boot.js's PARTS with it (test/boot.test.js).
      tools/pages.js leaves their pages out the same way (its own OFF). */
   const OFF = ['fight'];
-  const VIEWS = ['home', 'game', 'progress', 'map', 'journal', 'reelbugs', 'tools', 'fight', 'saves'].filter((v) => !OFF.includes(v));
+  const VIEWS = ['home', 'game', 'progress', 'map', 'reelbugs', 'journal', 'tools', 'fight', 'saves'].filter((v) => !OFF.includes(v));
   const TOOLS = ['tools', 'fight'].filter((v) => !OFF.includes(v));
   // Which phase of the plan (design/00-study.md §9) brings each screen, while it isn't built.
   const PHASE = { home: 2, game: 2, progress: 2, map: 6, journal: 4, reelbugs: 8, tools: 3, fight: 5, saves: 2 };
@@ -350,11 +350,12 @@
       </details>`;
   }
 
-  /* The screen bar: Your game, the Inventory, Progress, the Map, the Journal, the Reelbugs and the Crest
+  /* The screen bar: Your game, the Map, Progress, the Reelbugs, the Journal, the Inventory and the Crest
      screen, in a row (with Combat hidden, see OFF, the tools are one and no longer a group of
      their own). On a phone they don't fit, so the Inventory folds under Your game, as the
      sibling's do, and the Reelbugs under the Journal: while you're in either of a pair a second row
-     switches between its two (#nav-sub-game, #nav-sub-hj).
+     switches between its two (#nav-sub-game, #nav-sub-hj), and the Journal's tab, two things in one,
+     carries no count there.
      With Combat back, the tools fold into one tab, Build (#nav-tools, #nav-sub), the same way. With a save,
      Progress carries your completion, the Journal the entries Nuu counts and the Reelbugs those given
      to Scratch. It lives in

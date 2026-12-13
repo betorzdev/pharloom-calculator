@@ -60,6 +60,7 @@ the work up reads it first, then the step it's on.
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
+| 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
