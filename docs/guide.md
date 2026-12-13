@@ -11,11 +11,12 @@ language and **Share**, and on the right the profile you're in (Hornet at a benc
 its code on a phone) open a list of the site's languages, each in its own name; Esc closes it
 and the arrows walk it. **Share** copies the site's address, nothing more: no screen, build or
 language. The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
-Progress, Journal, Reelbugs, Inventory and Crest.
+Progress, Reelbugs, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
 Reelbugs the species Scratch has (`63%`, `120/258`, `12/60`); in Free mode the bar only has the
 names. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
-Journal: while you're in either of a pair, a second row under the bar switches between the two.
+Journal: while you're in either of a pair, a second row under the bar switches between the two. The
+Journal's tab carries no count there, as it stands for both.
 
 **Combat is hidden for now**: the site is about following your game, and it may come back. Its
 tab, its pages (the damage calculator and the bosses') and the Map's «Fight it in Combat» are

@@ -694,6 +694,8 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   /* Seven tabs don't fit: the tools fold into one, Build, the Inventory under Your game and the Reelbugs under the Journal;
      while you're in either pair a second row switches between its two. */
   .nav-tool, .nav-sep, .nav-inv, .nav-rb { display: none; }
+  /* The Journal's tab stands for two things here, so it carries neither's count. */
+  #nav-hj .nav-num { display: none; }
   .nav-tools { display: inline-flex; }
   .nav-tabs { flex-wrap: nowrap; justify-content: space-between; }
   .nav-tabs > .nav-tab.is-parent { color: var(--ink-strong); box-shadow: inset 0 -2px 0 var(--accent); }
