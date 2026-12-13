@@ -7618,7 +7618,7 @@
       'Bay_Mansion_Interior',
       { es: 'Señuelo de lava', en: 'Lava Lure', key: 'INV_NAME_LAVA_LURE' },
       {
-        icon: 'i_catchers_net_lure_duo',
+        icon: 't_cast_reel_lure_lava',
         how: {
           kind: 'reelbugs',
           who: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
@@ -7632,7 +7632,7 @@
       ['flag', 'HasLocketLure'],
       'Bay_Mansion_Interior_top',
       { es: 'Señuelo de saviavida', en: 'Lifeblood Lure', key: 'INV_NAME_LOCKET_LURE' },
-      { icon: 'i_catchers_net_lure_trio' },
+      { icon: 't_cast_reel_lure_locket' },
     ],
     [
       'memento',

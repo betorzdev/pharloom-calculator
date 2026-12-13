@@ -173,8 +173,9 @@
     L('wall', () => t('mapExtra_wall'), null),   // the glyph
     L('bead', () => t('mapExtra_beads'), 'assets/icons/extras/rosary-bead.webp'),
     L('masked', () => t('mapExtra_hidden'), null),   // the glyph
-    // Sea of Sorrow's fishing, each species at its best water (js/app-reelbugs.js reelMarks).
+    // Sea of Sorrow's fishing, each species at its best water, and what isn't a species, once each (js/app-reelbugs.js reelMarks).
     L('reelbug', () => t('navReelbugs'), 'assets/icons/tools/linecaster.webp'),
+    L('reelonce', () => t('rbOther'), 'assets/icons/items/pristine-core.webp'),
     L('cocoon', () => t('mapLayer_cocoon'), PIN('shade_pin')),
     L('journal', () => t('mapLayer_journal'), ICON('hornet_inv_pane_icons_0003_journal')),
     // The wishes and the main objectives (js/spots.js TASKS): a wish's emblem, a thing it asks for,
@@ -206,7 +207,7 @@
     ['upgrades', ['mask-shard', 'spool-fragment', 'silk-heart', 'needle', 'tool-pouch', 'crafting-kit', 'abilities']],
     ['crest', ['tools', 'crests', 'eva', 'skills']],   // PANE_TOOLS
     ['extras', ['memory-locket', 'flea', 'old-heart', 'melody', 'everbloom', 'relics', 'memento', 'bellhome', 'reelbug']],
-    ['items', ['craftmetal', 'pale-oil', 'mossberry', 'silkeater', 'map', 'keyitem', 'coin', 'shard']],
+    ['items', ['craftmetal', 'pale-oil', 'mossberry', 'silkeater', 'map', 'keyitem', 'coin', 'shard', 'reelonce']],
     ['places', ['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'cocoon']],
     ['passage', ['lever', 'gate', 'lock', 'key', 'shortcut', 'silkwall', 'lift']],   // design/03-redesign.md, step 6, Passages
     ['fights', ['gauntlet', 'boss', 'void-mass', 'journal']],
@@ -324,7 +325,7 @@
     map: svg('<path d="M2 3.5l3.3-1 3.4 1.5 3.3-1v8l-3.3 1-3.4-1.5-3.3 1z"/><path d="M5.3 2.5v8M8.7 4v8"/>'),
     spawn: svg('<path d="M7 2l1.5 3.2 3.5.4-2.6 2.4.7 3.5L7 9.8 3.9 11.5l.7-3.5L2 5.6l3.5-.4z"/>'),
     // A padlock (a locked door: the Slab's key is the Key of Indolent's); a lift's cage on its cable; a room's hidden corner, dashed.
-    // A fish hook: a water of the reelbugs'.
+    // A fish hook: on what a water of the reelbugs' gives once.
     hook: svg('<circle cx="9.2" cy="2.2" r="1.3"/><path d="M9.2 3.6V9.2A3.1 3.1 0 0 1 3 9.2V6.6L5 8.6"/>'),
     lock: svg('<path d="M3.5 6.5h7v6h-7zM5 6.5V4.5a2 2 0 0 1 4 0v2M7 8.8v1.6"/>'),
     lift: svg('<path d="M7 1.5v3M3.5 4.5h7v8h-7zM7 7v3.5M5.5 8.5L7 7l1.5 1.5"/>'),
@@ -860,7 +861,7 @@
       }
     }
     // The reelbugs; the other waters they bite in, close up; and each one's own waters, which show only in a focus.
-    if (App.reelMarks) App.reelMarks(add, own, dot, () => badge('reelspot', GLYPH.hook));
+    if (App.reelMarks) App.reelMarks(add, own, dot);
     return inProgress(fixed(out), g, own);
   }
   /* The wishes taken and still short (design/03-redesign.md, step 6i): what each asks for leaves the
@@ -1096,7 +1097,7 @@
   /* `m.size`: a mark drawn bigger or smaller than the rest, `m.tag` a figure under it, `m.lit` its rim lit
      (a reelbug's waters, js/app-reelbugs.js). */
   const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
-        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? FOES_DISC(m.n) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
+        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? COUNT_DISC(num(m.n)) : m.more && !cls.includes(' is-had') ? COUNT_DISC('+' + num(m.more)) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
   // One shape in the mark's units, centred; the card's seal draws the same (design/120, 1 A).
   const TICK_SHAPE = '<circle r="0.22"/><path d="M-0.11 0 L-0.03 0.08 L0.12 -0.09"/>';
@@ -1106,8 +1107,8 @@
   const GIVER_DISC = `<g class="mp-giver" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><image href="${HERALD}" x="0.2" y="0.2" width="0.32" height="0.32"/></g>`;
   // What a water gives once (js/app-reelbugs.js): the same disc, the hook inside.
   const HOOK_DISC = `<g class="mp-giver is-hook" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><svg class="mp-glyph" x="0.23" y="0.23" width="0.26" height="0.26" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${GLYPH.hook.replace(/<\/?svg[^>]*>/g, '')}</svg></g>`;
-  // How many enemies a hunt's room has (step 6i): a cluster's count, where the tick goes (it's never had).
-  const FOES_DISC = (n) => `<g class="mp-count" aria-hidden="true"><circle cx="0.36" cy="-0.36" r="0.22"/><text x="0.36" y="-0.35">${num(n)}</text></g>`;
+  // How many enemies a hunt's room has (step 6i), how many more reelbugs you lack in a water (6j): a cluster's count, where the tick goes (neither is had).
+  const COUNT_DISC = (n) => `<g class="mp-count" aria-hidden="true"><circle cx="0.36" cy="-0.36" r="0.22"/><text x="0.36" y="-0.35">${n}</text></g>`;
   // What the game took away (design/86, 1 A): the tick's disc in --muted, a cross where the tick goes.
   const LOST_CROSS = '<g class="mp-cross" aria-hidden="true"><circle cx="0.36" cy="-0.36" r="0.22"/><path d="M0.29 -0.43 L0.43 -0.29 M0.43 -0.43 L0.29 -0.29"/></g>';
   const markTitle = (m) => [m.name, m.sub, m.act ? t('saveAct', { n: m.act }) : ''].filter(Boolean).join(' · ');
@@ -1735,7 +1736,7 @@
     if (!Number.isFinite(x) || fit.w >= M.W || (x >= fit.x + edge && x <= fit.x + fit.w - edge)) return { ...fit };
     return { ...fit, x: Math.min(M.W - fit.w, Math.max(0, x - fit.w / 2)) };
   }
-  const NEAR = 1.8;   // how close the waters with no reelbug's mark show: over a hundred, from afar they'd cover the map
+  const NEAR = 1.8;   // how close the waters that are no reelbug's best show: over a hundred, from afar they'd cover the map
   function applyView() {
     const { v, m } = nodes();
     if (!v || !m) return;

@@ -1,10 +1,11 @@
 /* js/app-reelbugs.js: the Reelbugs screen, Sea of Sorrow's fishing (design/03-redesign.md,
    step 6e, all the recommended ones): the sixty by region with the water each bites
-   best in, what Scratch gives for them on a thread, and a page per species; on the other side of its
+   best in, what's in the net in a box on top (step 6j), what Scratch gives for them on a thread, and a page per species; on the other side of its
    switch, what else bites (step 6g): the strings and bundles, where and how often, those a water gives once
    with the save's word of each; and what the Map draws of it all (reelMarks, reelCard, called by
-   js/app-map.js): each species at its best water, what a water gives once at that water, a hook at
-   every other, and one species' waters with its share in each (step 6f).
+   js/app-map.js): each species at its best water, at every other the one you lack that bites most
+   there (step 6j), what a water gives once at that water with a switch of its own, and one species'
+   waters with its share in each (step 6f).
    The data and the odds are js/reelbugs.js; what Scratch has, what's in the net and which one-offs have
    bitten, the save's (js/savefile.js reelGiven, reelNet, reelOnce). In Free mode, the whole of it as a guide. */
 (() => {
@@ -23,10 +24,11 @@
   const extraOf = (check) => SP.EXTRAS.findIndex((x) => same(x[2], check));
   const lureOf = (check, src) => { const i = extraOf(check); return { i, art: src, mark: 'extra:' + i, name: () => pick(SP.EXTRAS[i][4]) }; };
   const LURES = {
-    lava: lureOf(['flag', 'hasLavaLure'], 'assets/map/icons/i_catchers_net_lure_duo.webp'),
-    lifeblood: lureOf(['flag', 'HasLocketLure'], 'assets/map/icons/i_catchers_net_lure_trio.webp') };
+    lava: lureOf(['flag', 'hasLavaLure'], 'assets/map/icons/t_cast_reel_lure_lava.webp'),
+    lifeblood: lureOf(['flag', 'HasLocketLure'], 'assets/map/icons/t_cast_reel_lure_locket.webp') };
   const SCRATCH = { mark: 'person:scratch', art: 'assets/map/people/bay-mansion-attendant.webp',
     name: () => pick(SP.EXTRAS[LURES.lava.i][5].how.who) };
+  const NET = 'assets/map/icons/i_catchers_net_single.webp';
   const GIFT_ART = { hasLavaLure: LURES.lava.art, BayMansionAttendantGaveKey: 'assets/icons/items/bedchamber-key.webp', 'Reelbug Memento': 'assets/icons/extras/reelers-memento.webp' };
   const GIFTS = RB.GIFTS.map((x) => {
     if (x.quest) return { n: x.n, art: 'assets/icons/items/memory-locket.webp', mark: 'piece:' + CO.PIECES.findIndex((p) => same(p[2], ['quest', x.quest])),
@@ -72,15 +74,20 @@
   const lureImg = (k, cls) => (LURES[k] ? `<img class="${cls}" src="${LURES[k].art}" alt="${esc(LURES[k].name())}" title="${esc(LURES[k].name())}">` : '');
   // Likelier somewhere the Map has no room of (Reelers' Raft).
   const offMap = (id) => RB.OFF.map((o) => ({ name: pick(o.name), p: RB.chance(id, o.group) })).filter((o) => o.p > watersOf(id)[0].chance);
-  /* A species: its picture (its page), its name, and where it bites most, of how many waters, with a
-     way to them on the Map; one in the net, the way to Scratch; one given, its tick. */
+  // To Scratch with what's in the net.
+  const takeTo = (n) => `${t(n > 1 ? 'rbTakeThem' : 'rbTakeTo')} ${SCRATCH.name()}`;
+  /* What's in the net, caught and not given: out of what's missing, in a box over it, with one way to Scratch. */
+  const netBox = (g) => `<section class="rb-net"><img class="rb-net-art" src="${NET}" alt=""><h3>${esc(t('rbNet'))} <b>${num(g.reelNet.length)}</b></h3><ul>${g.reelNet.map((id) =>
+    `<li><button type="button" data-act="rbPick" data-value="${id}"><img src="${art(id)}" alt=""><span${NT}>${esc(pick(RB.BY_ID.get(id).name))}</span></button></li>`).join('')}</ul>
+    <button type="button" class="btn rb-net-go" data-act="mapShow" data-value="${SCRATCH.mark}" title="${esc(t('mapOnMap'))}"><img src="${SCRATCH.art}" alt=""><span>${esc(takeTo(g.reelNet.length))}</span>${App.pin}</button></section>`;
+  /* A species: its picture (its page) with the lure it needs, its name, and where it bites most, of how
+     many waters, with a way to them on the Map; one in the net, dimmed with the net; one given, its tick. */
   function tile(b, g) {
-    const xs = watersOf(b.id), w = xs[0], name = pick(b.name), st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
-    const where = st === 'given' ? '' : st === 'net'
-      ? `<span>${esc(t('rbTakeTo'))}</span><span class="rb-at"><b${NT}>${esc(SCRATCH.name())}</b>${pinBtn('mapShow', SCRATCH.mark, t('rbTakeTo') + ' ' + SCRATCH.name())}</span>`
+    const xs = watersOf(b.id), w = xs[0], name = pick(b.name), k = RB.lureOf(b.id), st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
+    const where = st === 'given' ? '' : st === 'net' ? `<span>${esc(t('rbNet'))}</span>`
       : `<span${NT}>${esc(areaName(w.area))}</span>${xs.length > 1 && !offMap(b.id).length ? `<span>${esc(t('rbBestOf', { n: num(xs.length) }))}</span>` : ''}<span class="rb-at"><b>${pct(w.chance)}</b>${pinBtn('rbMap', b.id, t('mapOnMap') + ': ' + name)}</span>`;
     return `<li class="rb-tile is-${st}"><button type="button" class="rb-pic" data-act="rbPick" data-value="${b.id}" aria-label="${esc(name)}">
-        <img src="${art(b.id)}" alt="" loading="lazy">${lureImg(RB.lureOf(b.id), 'rb-lure')}${st === 'given' ? `<span class="rb-tick">${App.tick}</span>` : ''}</button>
+        <img src="${art(b.id)}" alt="" loading="lazy">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}${st === 'given' ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>
       <span class="rb-name"${NT}>${esc(name)}</span><span class="rb-where">${where}</span></li>`;
   }
   /* By region, in the game's order, each as wide as what it holds. The search, in both languages and
@@ -90,17 +97,18 @@
   function shelf(g) {
     const q = fold(query.trim()), missing = !!g && !prefs.rbAll && !q;
     const hay = (b) => fold([b.name.es, b.name.en, pick(RB.PLACES[b.place]), ...watersOf(b.id).slice(0, 4).map((w) => areaName(w.area))].join(' '));
-    const keep = (b) => (!missing || !given(b.id, g)) && (!q || hay(b).includes(q));
+    const keep = (b) => (!missing || !had(b.id, g)) && (!q || hay(b).includes(q));
     const by = new Map();
     for (const b of RB.BUGS) by.set(b.place, [...(by.get(b.place) || []), b]);
     const html = [...by].map(([k, xs]) => {
       const ys = xs.filter(keep), name = pick(RB.PLACES[k]), left = xs.filter((b) => !had(b.id, g));
       if (!ys.length) return '';
-      // Counted as the ring counts, given to Scratch; its pin, to those still to catch. One left has its own pin right under: no other for the region.
+      // Counted as the Map and the bar count, caught; its pin, to those still to catch. One left has its own pin right under: no other for the region.
       const pin = left.length > 1 && App.groupPin ? App.groupPin('rb:' + k, left.map((b) => 'reelbug:' + b.id), name, 'hj-pin') : '';
       return `<section class="hj-area-group rb-region${ys.length === 1 ? ' is-one' : ''}" style="--n:${ys.length}"><h3 class="ct-h"><span${NT}>${esc(name)}</span>${xs.length > 1
-        ? `<span class="hj-area-n">${g ? num(xs.filter((b) => given(b.id, g)).length) + '/' : ''}${num(xs.length)}</span>` : ''}${pin}</h3><ul class="rb-grid">${ys.map((b) => tile(b, g)).join('')}</ul></section>`;
+        ? `<span class="hj-area-n">${g ? num(xs.length - left.length) + '/' : ''}${num(xs.length)}</span>` : ''}${pin}</h3><ul class="rb-grid">${ys.map((b) => tile(b, g)).join('')}</ul></section>`;
     }).join('');
+    if (missing && g.reelNet.length) return netBox(g) + html;
     return html || (q ? `<p class="pg-note">${esc(t('rbNone'))}</p>` : `<p class="pg-done">${App.tick}${esc(t('pgDone'))}</p>`);
   }
 
@@ -123,20 +131,24 @@
       <ul class="rb-things">${THINGS.map(one).join('')}</ul>`;
   }
 
-  /* On top: how many Scratch has of the sixty (and, dimmer, with the net's), what there is to give
-     him, and his rewards on a thread at their counts, the next one lit; each a way to it on the Map. */
+  /* On top: how many Scratch has of the sixty (and, dimmer, with the net's), and his rewards on a thread
+     at their counts, the next one lit, each a way to it on the Map. What's in the net goes on along the
+     thread in dashes, as far as giving it would take you (--s), the net over them a way to Scratch; a
+     reward it would reach has its diamond half lit and says so. */
   function hero(g) {
     const n = g ? g.reelGiven.length : 0, inNet = g ? g.reelNet.length : 0, next = g && GIFTS.find((x) => n < x.n);
     const ring = g ? `<div class="hj-memento" role="img" style="--d:${(n / ALL).toFixed(3)};--s:${((n + inNet) / ALL).toFixed(3)}" aria-label="${esc(`${t('rbGiven')}: ${num(n)}/${num(ALL)}`)}">
         <div><b>${num(n)}</b><i class="u">/${num(ALL)}</i><span>${esc(t('rbGiven'))}</span></div></div>` : '';
     const gifts = GIFTS.map((x, i) => {
-      const from = i ? GIFTS[i - 1].n : 0, f = g ? Math.min(1, Math.max(0, (n - from) / (x.n - from))) : 0;
-      return `<li class="rb-gift${g && n >= x.n ? ' is-got' : ''}${x === next ? ' is-next' : ''}" style="--f:${f.toFixed(3)}"><button type="button" data-act="mapShow" data-value="${x.mark}" title="${esc(t('mapOnMap'))}">
-        <span class="rb-gift-art"><img src="${x.art}" alt=""></span><i class="rb-gift-dia" aria-hidden="true"></i><span class="rb-gift-n">${num(x.n)}</span><b${NT}>${esc(x.name())}</b>${x === next
-        ? `<span class="rb-gift-left">${esc(t(x.n - n === 1 ? 'rbLeft1' : 'rbLeft', { n: num(x.n - n) }))}</span>` : ''}</button></li>`;
+      const from = i ? GIFTS[i - 1].n : 0, to = (m) => (g ? Math.min(1, Math.max(0, (m - from) / (x.n - from))) : 0), f = to(n), s = to(n + inNet);
+      const ends = inNet && n + inNet > from && n + inNet <= x.n, ready = inNet && n < x.n && n + inNet >= x.n, say = takeTo(inNet);
+      // Over the middle of its dashes (css keeps it clear of the pictures on either side).
+      const net = ends ? `<button type="button" class="rb-road-net" style="--at:${((f + s) / 2).toFixed(3)}" data-act="mapShow" data-value="${SCRATCH.mark}" aria-label="${esc(`${t('rbNet')}: ${num(inNet)}. ${say}`)}" title="${esc(say)}"><img src="${NET}" alt=""><b>+${num(inNet)}</b></button>` : '';
+      return `<li class="rb-gift${g && n >= x.n ? ' is-got' : ''}${x === next ? ' is-next' : ''}${ready ? ' is-ready' : ''}" style="--f:${f.toFixed(3)};--s:${s.toFixed(3)}"><button type="button" class="rb-gift-b" data-act="mapShow" data-value="${x.mark}" title="${esc(t('mapOnMap'))}">
+        <span class="rb-gift-art"><img src="${x.art}" alt=""></span><i class="rb-gift-dia" aria-hidden="true"></i><span class="rb-gift-n">${num(x.n)}</span><b${NT}>${esc(x.name())}</b>${ready ? `<span class="rb-gift-left">${esc(t('rbNetGets'))}</span>` : x === next
+        ? `<span class="rb-gift-left">${esc(t(x.n - n === 1 ? 'rbLeft1' : 'rbLeft', { n: num(x.n - n) }))}</span>` : ''}</button>${net}</li>`;
     }).join('');
-    const give = inNet ? `<button type="button" class="rb-give" data-act="mapShow" data-value="${SCRATCH.mark}" title="${esc(t('mapOnMap'))}"><span class="rb-give-pics">${g.reelNet.slice(0, 5).map((id) => `<img src="${art(id)}" alt="">`).join('')}</span><span>${esc(t('rbToGive', { n: num(inNet) }))}</span>${App.pin}</button>` : '';
-    return `<div class="hj-hero rb-hero">${ring}<section class="rb-road"><h3 class="ct-h"><span>${esc(t('rbRewards', { npc: SCRATCH.name() }))}</span>${give}</h3><ol class="rb-gifts">${gifts}</ol></section></div>`;
+    return `<div class="hj-hero rb-hero">${ring}<section class="rb-road"><h3 class="ct-h"><span>${esc(t('rbRewards', { npc: SCRATCH.name() }))}</span></h3><ol class="rb-gifts">${gifts}</ol></section></div>`;
   }
 
   /* A species' page: what it waits for (its lure, Scratch), the areas it bites best in, each with a
@@ -168,8 +180,8 @@
     // Drawn while another screen shows, the modal would lock that one: leaving closes it for good.
     if (prefs.view !== 'reelbugs') sheetOf = null;
     const other = !!prefs.rbOther, of = (n, all) => (g ? num(n) + '/' : '') + num(all);
-    // The two lists: the species, given to Scratch; what else bites, the one-offs that have bitten.
-    const side = `<div class="seg rb-side" role="group" aria-label="${esc(t('rbSides'))}">${[['', 'navReelbugs', of(g ? g.reelGiven.length : 0, ALL)], ['1', 'rbOther', of(ONCE.filter((o) => bitten(o, g)).length, ONCE.length)]]
+    // The two lists: the species, caught; what else bites, the one-offs that have bitten.
+    const side = `<div class="seg rb-side" role="group" aria-label="${esc(t('rbSides'))}">${[['', 'navReelbugs', of(g ? g.reelGiven.length + g.reelNet.length : 0, ALL)], ['1', 'rbOther', of(ONCE.filter((o) => bitten(o, g)).length, ONCE.length)]]
       .map(([v, k, n]) => `<button type="button" data-act="rbSide" data-value="${v}" aria-pressed="${other === !!v}"><span>${esc(t(k))} <i>${n}</i></span></button>`).join('')}</div>`;
     const seg = g ? `<div class="hj-pair"><span class="lbl" id="rb-show-l">${esc(t('pgShow'))}</span><div class="seg sm" role="group" aria-labelledby="rb-show-l">${[['', !prefs.rbAll, 'pgMissing'], ['1', !!prefs.rbAll, 'pgAll']]
       .map(([v, on, k]) => `<button type="button" data-act="rbShow" data-value="${v}" aria-pressed="${on}">${esc(t(k))}</button>`).join('')}</div></div>` : '';
@@ -197,16 +209,17 @@
   }
 
   /* ── The Map ── */
-  /* Each species at its best water (js/app-map.js dot), and what a water gives once at that water, a hook
-     on its disc and its share under it ('reelonce', step 6g, 2 A), ticked once it has bitten. A hook (`hook`) at every other water, where
-     something you lack bites, with the layer and only close up ('reelspot'). And, only in a focus
+  /* Each species at its best water (js/app-map.js dot), bigger and lit from close up, and at every other
+     the one you lack that bites most there, with how many more you lack on its corner, with the layer and
+     only close up ('reelspot', step 6j). What a water gives once at that water, a hook on its disc and its
+     share under it, ticked once it has bitten: a layer of its own ('reelonce'). And, only in a focus
      ('reelwater'), a species' own waters with its share under each: the likeliest bigger and lit,
      the rest the smaller the less it bites; the first last, drawn over the others. */
-  App.reelMarks = (add, own, dot, hook) => {
+  App.reelMarks = (add, own, dot) => {
     const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: w.waits ? w.waits.act : 2 }), taken = new Set();
     for (const b of RB.BUGS) {
       const xs = watersOf(b.id), top = xs[0].chance, got = had(b.id, own), one = { name: pick(b.name), bug: b.id, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) };
-      add({ key: 'reelbug:' + b.id, layer: 'reelbug', ...at(xs[0]), ...one, got, water: xs[0] });
+      add({ key: 'reelbug:' + b.id, layer: 'reelbug', ...at(xs[0]), ...one, got, water: xs[0], ...(got ? {} : { lit: true, size: 1.15 }) });
       if (!got) taken.add(xs[0].i);
       for (const w of [...xs].reverse()) {
         const k = w.chance / top, lit = k > 0.995;
@@ -216,17 +229,17 @@
     for (const c of THINGS) {
       const one = { name: pick(c.name), thing: c.id, draw: (s, ti, k, cl) => dot('reelonce', c.art, s, ti, k, cl) };
       for (const o of c.once) {
-        const got = bitten(o, own), i = RB.WATERS.findIndex((w) => w[0] === o.scene && w[1] === o.x && w[2] === o.y);
-        add({ key: o.key, layer: 'reelonce', under: 'reelbug', ...at(o), ...one, got, once: o, water: o, fished: true, tag: got ? '' : pct(o.chance) });
-        if (!got && i >= 0) taken.add(i);   // its card says what else bites there, so no hook under it
+        const got = bitten(o, own);
+        add({ key: o.key, layer: 'reelonce', ...at(o), ...one, got, once: o, water: o, fished: true, tag: got ? '' : pct(o.chance) });
       }
       for (const w of c.again.flat()) add({ key: waterKey(c.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, size: 1.1, tag: pct(w.chance) });
     }
     RB.WATERS.forEach(([scene, x, y, kind, group, , waits], i) => {
       const ids = Object.keys(RB.GROUPS[group].bugs);
       if (taken.has(i) || !ids.length) return;
-      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: ids.every((id) => had(id, own)), size: 0.86, name: t(kind === 'lava' ? 'rbLava' : 'rbWater'),
-        sub: ids.map((id) => pick(RB.BY_ID.get(id).name)).join(', '), water: { i, scene, x, y, kind, group, waits }, draw: hook });
+      const left = ids.filter((id) => !had(id, own)), [b, ...more] = (left.length ? left : ids).map((id) => ({ id, p: RB.chance(id, group) })).sort((a, b) => b.p - a.p);
+      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: !left.length, size: 0.95, name: pick(RB.BY_ID.get(b.id).name), bug: b.id,
+        sub: more.map((x) => pick(RB.BY_ID.get(x.id).name)).join(', '), more: left.length ? more.length : 0, water: { i, scene, x, y, kind, group, waits, chance: b.p }, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) });
     });
   };
   // What a species' water waits for: the Linecaster, the lure it bites, and what comes before that water is there (Needs chips).
@@ -253,7 +266,6 @@
     const others = Object.keys(grp.bugs).filter((id) => id !== m.bug).map((id) => ({ id, p: RB.chance(id, w.group) }))
       .sort((a, b) => had(a.id, own) - had(b.id, own) || b.p - a.p);
     card.tags = [];
-    // A hook's: the water, and all that bites in it.
     card.subs = m.bug ? [t('rbBites', { pct: pct(w.chance) }), ...(all > 1 && mine[0].i === w.i && !offMap(m.bug).length ? [t('rbItsBest')] : [])] : [];
     if (m.thing && !m.once) card.subs = [t('rbBites', { pct: pct(w.chance) })];
     if (m.once) {
@@ -268,7 +280,7 @@
     const rows = [...(here ? [thing(here.thing, here.chance, here)] : []), ...others.map(row),
       ...Object.keys(grp.loot || {}).filter((id) => m.once || id !== m.thing).map((id) => thing(id, RB.chance(id, w.group)))];
     const more = all > 1 ? `<button type="button" class="mp-ab" data-act="rbMap" data-value="${m.bug}" aria-label="${esc(t('rbAllWaters', { n: num(all) }))}" title="${esc(t('rbAllWaters', { n: num(all) }))}">${App.pin}<span aria-hidden="true">${esc(t('rbWaters', { n: num(all) }))}</span></button>` : '';
-    card.steps = (rows.length || more ? `<p class="rb-c-l"><span class="lbl">${rows.length ? esc(t(m.bug || m.thing ? 'rbAlso' : 'rbHere')) : ''}</span>${more}</p>` : '') + (rows.length ? `<ul class="rb-c">${rows.join('')}</ul>` : '');
+    card.steps = (rows.length || more ? `<p class="rb-c-l"><span class="lbl">${rows.length ? esc(t('rbAlso')) : ''}</span>${more}</p>` : '') + (rows.length ? `<ul class="rb-c">${rows.join('')}</ul>` : '');
   };
   // A reward of Scratch's (mark key): how many of how many he has, and the list. '' for any other mark.
   App.reelPrize = (key, own) => { const x = GIFTS.find((g) => g.mark === key); return x ? listBtn(read(own), x.n) : ''; };

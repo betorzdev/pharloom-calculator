@@ -1149,8 +1149,8 @@ const SEA_EXTRAS = [
   ['key', 'Bay Island Lab Key', 'Bay_Island_Lab', 'INV_NAME_BAY_LAB_KEY', null, { icon: 'bay_lab_key' }],
   ['key', 'Fort Cell Key', 'Bay_Island_Test', 'INV_NAME_FORT_CELL_KEY', ['flag', 'collectedFortCellKey'], { icon: 'i_fort_cell_key' }],
   ['key', 'Mansion Bedroom Key', 'Bay_Mansion_Interior', 'INV_NAME_MANSION_BEDROOM_KEY', ['flag', 'BayMansionAttendantGaveKey'], { icon: 'bay_mansion_key' }],
-  ['keyitem', null, 'Bay_Mansion_Interior', 'INV_NAME_LAVA_LURE', ['flag', 'hasLavaLure'], { icon: 'i_catchers_net_lure_duo' }],
-  ['keyitem', null, 'Bay_Mansion_Interior_top', 'INV_NAME_LOCKET_LURE', ['flag', 'HasLocketLure'], { icon: 'i_catchers_net_lure_trio' }, [410.44, 84.73]],
+  ['keyitem', null, 'Bay_Mansion_Interior', 'INV_NAME_LAVA_LURE', ['flag', 'hasLavaLure'], { icon: 't_cast_reel_lure_lava' }],
+  ['keyitem', null, 'Bay_Mansion_Interior_top', 'INV_NAME_LOCKET_LURE', ['flag', 'HasLocketLure'], { icon: 't_cast_reel_lure_locket' }, [410.44, 84.73]],
   ['memento', 'Reelbug Memento', 'Bay_Mansion_Interior', 'INV_NAME_MEMENTO_REELBUG'],
   ['rosaries', 'Rosary_Set_Huge_Pearl', 'Bay_Cave_05', 'INV_NAME_COIN_SET_PEARL', null, { item: 'pearl-cluster' }],
 ];

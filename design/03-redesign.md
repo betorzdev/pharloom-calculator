@@ -62,6 +62,7 @@ the work up reads it first, then the step it's on.
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
 | 6i | A wish in progress on the Map: what it asks for and a hunt's best rooms, on by themselves; each wish its own pin on the giver's card | **Built** (13 Dec) | `136-hunt-marks-variants.html` (deleted once built) |
+| 6j | The fishing made clearer: what's caught and not given, the marks of a water, the things that aren't reelbugs, the lure | **Built** (13 Dec; Albert chose 1A, 3B, 5A; then 1A, 2A, 3A, 4A) | `137-fishing-clarity-variants.html`, `137b` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3061,6 +3062,30 @@ Albert chose A in the three (B was the recommended one in 3).
 Built: `js/app-reelbugs.js` (`loot`, `THINGS`; reelMarks' layer `reelonce`, under the `reelbug` switch, and the
 things' waters in `reelwater`), `js/app-map.js` (a mark's `fished`: the hook in the giver's disc). The save says a
 one-off has bitten, never that it was caught (it doesn't know), so the row says «has bitten» where its share was.
+
+## Step 6j · The fishing made clearer
+
+13 December 2026. Albert's review of the fishing: a reelbug caught and not given still showed as missing, with
+«Take it to Scratch»; on the Map some waters had a hook, some a reelbug and some a necklace, and nothing
+said why; turning the Reelbugs on brought things that aren't reelbugs; and the lure a species needs was
+the inventory's picture of the net with the lures piled on it, the same dark heap for both at 30 px.
+
+`137-fishing-clarity-variants.html` (the real site with Albert's save and four in the net): 1 · caught, not
+given, **A** a box over what's missing, in the game's net, with one way to Scratch, B a filter of its own,
+C in its region, dimmed. 3 · what isn't a reelbug on the Map, A a switch beside Reelbugs, **B** a switch among
+the Items, C no marks. 4 · reelbug or hook, A as it was with a key on the Map, B every water a hook with how many
+you lack, C no hooks: none, «a key for one thing doesn't convince me, and it isn't understood at first sight».
+5 · the lure, **A** the lure alone in a ring of its colour, B with its name under the species, C with a light of its colour.
+
+`137b`: 1 · what marks a water, **A** always a reelbug, the one you lack that bites most there and «+2», B the same
+with its %, C each at its best water and a tap lights the rest. 2 · the switch's name, the game having none,
+**A** «Fished items», B «With the Linecaster», C «Fishing loot». 3 · the count on the tab and the
+regions, **A** what's caught, as the Map counts, B what's given. 4 · the net on Scratch's thread (asked by Albert in
+between), **A** in dashes after what's given, B in words, C the ring's dim arc alone.
+
+Built: `js/app-reelbugs.js` (`netBox`, `hero`'s `--s`, reelMarks), `js/app-map.js` (layer `reelonce` with a switch
+among the Items, a mark's `more`), `--lure-*` in the tokens, the lures and the net from the game
+(`tools/extract-map-icons.py`). This replaces 133b's hooks and the one switch of step 6g, 2 A.
 
 ## Step 1h · Sea of Sorrow being added
 
