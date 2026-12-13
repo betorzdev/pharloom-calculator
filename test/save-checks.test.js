@@ -184,6 +184,19 @@ test('the Acolytes\' arena drops nothing: its Heavy Rosary Necklace is never lai
   for (const x of SP.EXTRAS) if (x[5] && x[5].fight) assert.ok((GA.GAUNTLETS.find((g) => g.id === x[5].fight) || {}).reward, x[5].fight);
 });
 
+test('what wasn\'t had aboard the Dauntilus is gone once her stop is; the flight\'s own covers aren\'t asked for', () => {
+  const way = extraOf('shortcut', 'Bay_Ship_02', 'One Way Wall (1)');
+  assert.ok(way >= 0);
+  assert.ok(SP.EXTRAS.filter((x) => /^bay_ship_\d/i.test(x[3])).every((x) => x[5].person === 'DAUNTILUS'));
+  assert.ok(!F.game({ ...base }).lostExtras.includes(way), 'she can still be boarded');
+  assert.ok(F.game({ ...base, upgradedSeafarerCrest: true }).lostExtras.includes(way), 'gone with her');
+  const had = F.game({ ...base, upgradedSeafarerCrest: true }, bools(['Bay_Ship_02', 'One Way Wall (1)']));
+  assert.ok(had.extras.includes(way) && !had.lostExtras.includes(way), 'had first: had');
+  const covers = JSON.stringify(SP.EXTRAS.filter((x) => x[0] === 'masked' && /^Bay_Ship_0[12]$/.test(x[3])).map((x) => x[2]));
+  assert.ok(covers.length > 2 && !covers.includes('Remasker New Sharp Ultra (3)') && !covers.includes('Remasker New Sharp Ultra (1)'));
+  assert.ok(!SP.EXTRAS.some((x) => x[0] === 'masked' && (x[3] === 'Belltown_06' || x[3] === 'Clover_10_web')), 'shut in the rock');
+});
+
 test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes with him', () => {
   const one = extraOf('wall', 'Bone_12', 'jail_door (1)'), two = extraOf('wall', 'Bone_12', 'jail_door (2)');
   assert.ok(one >= 0 && two >= 0 && !SP.EXTRAS.some((x) => x[0] === 'lock' && x[3] === 'Bone_12'), 'breakable walls, not locks');
@@ -196,8 +209,8 @@ test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes 
   assert.ok(broken.extras.includes(two) && !broken.lostExtras.includes(two), 'broken first: had');
   assert.deepEqual(F.gameOf(F.toSnapshot({ ...base, visitedShellwood: true })).lostExtras, away.lostExtras, 'the slot keeps it');
   assert.ok(!F.game({ ...base }).lostExtras.includes(two), 'still there');
-  // Only Grindle's: another way that goes with someone needs its own words on the card.
-  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))], ['GRINDLE']);
+  // Only Grindle's and the Dauntilus: another that goes with someone needs its own words on the card.
+  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE']);
   // A slot kept while they were locks still has them.
   const old = 'lock ' + JSON.stringify(['bool', 'Bone_12', 'jail_door (1)']);
   assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(one));

@@ -2571,6 +2571,18 @@ const STEPS = [], GOAL_ACT = {};
   }
 }
 
+/* What stays aboard the Dauntilus: she's boarded once, from Hatchery Rock, a stop the Seaswimmer loses
+   with upgradedSeafarerCrest (design/00-study.md), so what wasn't had by then is gone with her. */
+{
+  const aboard = EXTRAS.filter((x) => /^bay_ship_\d/i.test(x[3]));
+  if (!aboard.length) fail('nothing aboard the Dauntilus: its rooms have another name');
+  for (const x of aboard) {
+    if (x[5] && (x[5].lost || x[5].gone)) fail(`${x[0]} ${x[3]} goes before the Dauntilus does: which says it?`);
+    while (x.length < 5) x.push(null);
+    x[5] = { ...(x[5] || {}), lost: ['flag', 'upgradedSeafarerCrest'], person: 'DAUNTILUS' };
+  }
+}
+
 /* ── How an extra is had, on its card (21-Oct-2026, Albert's D16) ──
    An extra a vendor sells (js/shop.js SHOP, by the thing it gives or its name: Jubilana's Choral
    Commandment, Grindle's Psalm Cylinder, Frey's furnishings): more { shop, price, after (the wishes
@@ -2750,7 +2762,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as

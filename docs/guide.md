@@ -591,7 +591,8 @@ the tick goes, its card saying «No longer there» and why: what the game swaps 
 begins (rosary strings, shard caches, walls and doors of a room's «before» state, Bone Bottom's
 Wishwall, Crull and Benjin and Mooshka's first camp with their wishes, the bosses whose fight was
 only in that world) in an Act 3 game that didn't get it, Garmond & Zaza's duel once they settle in
-Songclave (the game also moves them there when Act 3 begins), the other arena of the Slab's pair once you've fought one, and Grindle's
+Songclave (the game also moves them there when Act 3 begins), what was left aboard the Dauntilus once
+Hornet has escaped her, the other arena of the Slab's pair once you've fought one, and Grindle's
 cell door in the Marrow once he's left it by himself (Shellwood or Far Fields reached, or Widow
 beaten, before it was broken). What only
 one mode has (a silkeater outside Steel Soul, a wall only in it) isn't on the other mode's map.

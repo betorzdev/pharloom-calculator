@@ -567,6 +567,7 @@
     mapLostCell:    { es: 'La celda de {npc} se va cuando llegas a {a} o {b}, o vences a {boss}: él sale por su cuenta.', en: '{npc}\'s cell goes once you reach {a} or {b}, or beat {boss}: he gets out on his own.' },
     // Garmond and Zaza's duel over the Whispering Vaults (js/spots.js BOSSES more.lost): {a} ENCLAVE.
     mapLostGarmond: { es: 'Solo se baten contigo antes de instalarse en el {a}.', en: 'They only duel you before they settle in {a}.' },
+    mapLostShip:    { es: 'No se puede volver al barco una vez que escapas de él.', en: 'There\'s no going back to the ship once you\'ve escaped it.' },
 
     /* Combat: your build against one enemy (js/app-fight.js) */
     ftToWin:        { es: 'tajos para ganar', en: 'slashes to win' },
