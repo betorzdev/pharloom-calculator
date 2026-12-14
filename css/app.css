@@ -822,7 +822,7 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 .save-link-t { font-family: var(--font-num); overflow-wrap: anywhere; }
 .save-link b { font-family: var(--font-body); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; font-size: var(--fs-2xs); color: var(--ink-strong); }
 .save-link.is-live b { color: var(--good); }
-.save-link.is-paused b, .save-link.is-lost b { color: var(--cond); }
+.save-link:is(.is-paused, .is-blocked, .is-lost) b { color: var(--cond); }
 .save-link .text-btn { font-size: var(--fs-xs); }
 .save-ask { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); }
 .save-ask-q { padding-inline: var(--sp-4); font-size: var(--fs-sm); color: var(--ink-strong); }
@@ -1126,7 +1126,7 @@ kbd {
 .mh-live { display: inline-flex; align-items: center; gap: var(--sp-2); font-family: var(--font-body); font-weight: 600; font-size: var(--fs-2xs); letter-spacing: var(--track-label); color: var(--ink-2); }
 .mh-live-dot { width: var(--sp-2); height: var(--sp-2); transform: rotate(45deg); border: 1px solid currentColor; }
 .mh-save.is-live .mh-live-dot { background: var(--ink-strong); border-color: var(--ink-strong); box-shadow: 0 0 8px color-mix(in oklab, var(--ink-strong) 55%, transparent); }
-.mh-save.is-paused .mh-live, .mh-save.is-lost .mh-live { color: var(--cond); }
+.mh-save:is(.is-paused, .is-blocked, .is-lost) .mh-live { color: var(--cond); }
 @media (prefers-reduced-motion: no-preference) {
   .mh-save.is-live .mh-live-dot { animation: live-breathe 2.4s var(--ease-fade) infinite alternate; }
 }
@@ -1241,7 +1241,7 @@ kbd {
     display: inline-flex; align-items: center; gap: var(--sp-1);
     font-family: var(--font-body); font-size: var(--fs-2xs); letter-spacing: 0; text-transform: none; line-height: 1.2;
   }
-  .mh-save:is(.is-live, .is-paused, .is-lost) .mh-save-short::before {
+  .mh-save:is(.is-live, .is-paused, .is-blocked, .is-lost) .mh-save-short::before {
     content: ''; flex: none; width: var(--diamond); height: var(--diamond); transform: rotate(45deg); border: 1px solid var(--cond);
   }
   .mh-save.is-live .mh-save-short::before { border-color: var(--ink-strong); background: var(--ink-strong); box-shadow: 0 0 8px color-mix(in oklab, var(--ink-strong) 55%, transparent); }
