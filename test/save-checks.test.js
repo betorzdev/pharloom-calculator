@@ -397,6 +397,18 @@ test('6k: what the Far Fields\' gauntlet leaves under its lava is gone once it\'
   assert.ok(!SP.EXTRAS.some((x) => x[3] === 'Abyss_09' && x[5] && x[5].lost));
 });
 
+test('6k: what was left in the rooms Act 3 swaps for their ruins is gone with them', () => {
+  const gone = (scene, kind, id) => (SP.EXTRAS[extraOf(kind, scene, id)][5] || {}).gone;
+  assert.equal(SP.EXTRAS.filter((x) => /^(cradle_0\db?|song_tower_01|cog_09)$/i.test(x[3] || '')).every((x) => x[5].gone === 'act3'), true);
+  assert.equal(gone('Cradle_03', 'shard-cache', 'Shell Shard Fossil Mid Variant'), 'act3');
+  assert.equal(gone('Cradle_03', 'masked', 'Remasker New Sharp Ultra'), 'act3');
+  assert.equal(gone('Tube_Hub', 'gate', 'cradle_pipe_trapdoor'), 'act3');
+  // Still open in Act 3: the Ventrica's hub and Cog_10, the ruins themselves.
+  assert.ok(!(SP.EXTRAS[extraOf('silkeater', 'Tube_Hub', 'Silk Grub Large Cocoon')][5] || {}).gone);
+  assert.ok(!(SP.EXTRAS.find((x) => x[3] === 'Cog_10')[5] || {}).gone);
+  assert.ok(!(SP.EXTRAS.find((x) => x[3] === 'Cradle_03_Destroyed')[5] || {}).gone);
+});
+
 test('6k: Hunter\'s March\'s fifth gauntlet is lost once the game can\'t put it there', () => {
   const id = 'hunters-march-5';
   const lost = (pd) => F.game({ ...base, ...pd }).lostGauntlets.includes(id);
