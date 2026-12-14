@@ -58,6 +58,7 @@ the work up reads it first, then the step it's on.
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
+| 1j | The repo's links: in the header, the footer's last row, the star and where to report a bug | **Built** (14 Dec; Albert chose 1A, 2A, 3A, 4A) | `140-github-link-variants.html` (drawn, not kept) |
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
@@ -3183,6 +3184,22 @@ room over the tabs so the header keeps its height), both `data-act="sea"` (`js/a
 opened on the Bay and its islands, as the expansion's own page does, which is also the address they
 carry. `--sea` only for what names the expansion. `tools/extract-sea-art.py`, a step of `npm run
 refresh`.
+
+## Step 1j · The repo's links
+
+14 December 2026. The repo had 3 stars and nobody reached it: in two weeks of some 3,100 visitors,
+GitHub counted 2 coming from the site, whose only link was a 16 px mark with no text in the footer.
+The similar trackers that have them (83 and 62) came out with the game and say «GitHub» on their
+front page. The footer alone wouldn't do: its Ko-fi link has had none of the 164 donation clicks.
+`140-github-link-variants.html`, over the real Your game: 1 · the header on a wide screen, **A** the
+mark and «GitHub» after Share, B the mark alone, C nothing; 2 · the footer's link, **A** «Code on
+GitHub» in one last row with Privacy and the legal notice, B in the author's sentence, C as it was;
+3 · asking for a star, **A** beside Ko-fi, B a line of its own, C not asked; 4 · reporting a bug,
+**A** by mail or on GitHub, B by mail only. Albert's choice: A in the four.
+
+Built: `.mh-git` and `.colophon-row` (`css/app.css`), `REPO` and `renderColophon` (`js/app.js`). The
+header's shows from 1200 px, not from the 1100 where the donation link leaves: at 1100 it pushed the
+Spanish title 18 px off the middle. The event `github` says which link is clicked.
 
 ## Step 6h · Marks nobody can finish
 

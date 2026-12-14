@@ -6,7 +6,7 @@
 
 The header has the title under a filigree crown (it leads back to Your game), and under it «With Sea
 of Sorrow», which opens the Map on the Bay and its islands (in a new tab, the expansion's page), on the left the
-language and **Share**, and on the right the profile you're in (Hornet at a bench; «Select Profile» in Free mode): it opens
+language, **Share** and, from 1200 px, the repo on **GitHub**, and on the right the profile you're in (Hornet at a bench; «Select Profile» in Free mode): it opens
 **Profiles**. The language is a dropdown, as the sibling's: the one chosen and a chevron (its name,
 its code on a phone) open a list of the site's languages, each in its own name; Esc closes it
 and the arrows walk it. **Share** copies the site's address, nothing more: no screen, build or
@@ -1488,13 +1488,16 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
   block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`). Never Ko-fi's widget:
   it loads third-party scripts, and the privacy notice says there are none
   (design/03-redesign.md, step 1d).
+- **The repo**: plain links to GitHub (`REPO` in `js/app.js`): the header's, from 1200 px (narrower,
+  the Spanish title would leave the middle), and the footer's three: reporting a bug, a star beside
+  Ko-fi, and "Code on GitHub" in its last row, with Privacy and the legal notice (step 1j).
 
 The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()` in `js/app.js`;
 `404.html` loads it too, to see which broken addresses people land on), Albert's own, on a
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the

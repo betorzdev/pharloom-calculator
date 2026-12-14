@@ -1112,9 +1112,13 @@
                       en: 'Unofficial, free fan project, not affiliated with {tc}. Hollow Knight: Silksong and its artwork are © Team Cherry.' },
     footData:       { es: 'Datos de {wiki}, bajo {lic}; textos del juego, de su traducción oficial.',
                       en: 'Data from {wiki}, under {lic}; game texts from its official translation.' },
-    footMade:       { es: 'Hecho por Albert. ¿Un número mal, una traducción rara o un fallo? Escribe a {mail}.',
-                      en: 'Made by Albert. A wrong number, an odd translation or a bug? Write to {mail}.' },
-    footSupport:    { es: '¿Te es útil? Dona en {kofi} para mantener la web al día.', en: 'Is it useful to you? Donate on {kofi} to keep the site up to date.' },
+    footMade:       { es: 'Hecho por Albert. ¿Un número mal, una traducción rara o un fallo? Escribe a {mail} o {issue}.',
+                      en: 'Made by Albert. A wrong number, an odd translation or a bug? Write to {mail} or {issue}.' },
+    footIssue:      { es: 'avisa en GitHub', en: 'report it on GitHub' },
+    footSupport:    { es: '¿Te es útil? Dona en {kofi} para mantener la web al día, o déjale una {star}.',
+                      en: 'Is it useful to you? Donate on {kofi} to keep the site up to date, or leave it a {star}.' },
+    footStar:       { es: 'estrella en GitHub', en: 'star on GitHub' },
+    footCode:       { es: 'Código en GitHub', en: 'Code on GitHub' },
     // The privacy notice under it, folded (docs/guide.md, "Privacy"). No game source: written for context.
     footPrivacy:    { es: 'Privacidad', en: 'Privacy' },
     // The legal notice, folded beside it (LSSI art. 10; docs/guide.md, "Privacy"): who runs the site, now that it takes donations.

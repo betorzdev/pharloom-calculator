@@ -4,17 +4,20 @@
 
 # Pharloom Calculator
 
-**Your real Hollow Knight: Silksong game, followed live, and every Tool's and Crest's effect on
-Hornet. In English and Spanish.**
+**What your Hollow Knight: Silksong save is missing for 100%, on the game's own map.
+With Sea of Sorrow, up to 107%. In English and Spanish.**
 
-Import your save and the site shows it as the game does: the 100% item by item, the game's own
-map with what you're missing, the Hunter's Journal and the road to the next Act. Keep playing, and
-every time you sit on a bench it catches up and tells you what you got. Then try builds on the
-game's own Crest screen: a Crest, its Tools, the Needle's level.
+Import your save and the site shows it as the game does: the 100% item by item, the map with what
+you're missing, the Hunter's Journal, the sixty reelbugs and the road to the next Act. Keep
+playing, and every time you sit on a bench it catches up and tells you what you got. Free, no
+account, no ads: your save never leaves your browser.
 
-[**Open the calculator**](https://pharloomcalculator.com/)
+[**Open the site**](https://pharloomcalculator.com/)
+&nbsp;·&nbsp; [The map](https://pharloomcalculator.com/map/)
 &nbsp;·&nbsp; [Full guide](docs/guide.md)
-&nbsp;·&nbsp; [Report a wrong number](https://github.com/betorzdev/pharloom-calculator/issues)
+&nbsp;·&nbsp; [Report a bug or a wrong number](https://github.com/betorzdev/pharloom-calculator/issues)
+
+If it helped you finish the game, **a star helps other players find it**.
 
 <br>
 
@@ -55,7 +58,7 @@ switch its layers, and see what the game itself wouldn't draw yet.
 **Where you are**: the three Acts as the game titles them, the steps to open the next one, and
 the **100% exactly as the game counts it**, part by part, with what you can already get, and the
 game's **Tasks** (its wishes and main objectives) in a tab of their own. Equal to the game's own
-figure on 92 real saves.
+figure on 93 real saves.
 
 </td>
 </tr>
