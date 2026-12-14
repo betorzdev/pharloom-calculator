@@ -129,13 +129,33 @@ test('no permission pauses at once and stopping stops reading', async (t) => {
   assert.equal(src.reads, reads);
 });
 
+test('a file the browser refuses with the permission granted is blocked, with no going back and forth', async (t) => {
+  const src = fakeSource(), read = src.read;
+  src.read = async () => { src.reads++; return { state: 'blocked' }; };
+  const { w, states, data, clock } = await start(t, src);
+  assert.deepEqual(states, ['live', 'blocked']);
+  const reads = src.reads;
+  await clock(30000);
+  assert.equal(src.reads, reads);          // not read every 2 s
+  for (let i = 0; i < 3; i++) { fire('window', 'focus'); await flush(); await flush(); }
+  assert.equal(src.reads, reads + 3);      // looked at on coming back, and nothing is said again
+  assert.deepEqual(states, ['live', 'blocked']);
+  src.read = read; src.save();
+  fire('window', 'focus'); await flush(); await flush();
+  assert.equal(w.state, 'live');
+  assert.deepEqual(data, [2]);
+});
+
 test('fileSource: a missing file is lost, no permission paused, anything else tried again', async () => {
-  const handle = (getFile) => ({ name: 'user1.dat', getFile, queryPermission: async () => 'granted' });
+  const handle = (getFile, perm = 'prompt') => ({ name: 'user1.dat', getFile, queryPermission: async () => perm });
   const err = (name) => async () => { const e = new Error(name); e.name = name; throw e; };
   const parse = (bytes) => ({ n: bytes.length });
   assert.deepEqual(await L.fileSource(handle(err('NotFoundError')), parse).read(null), { state: 'lost' });
   assert.deepEqual(await L.fileSource(handle(err('NotAllowedError')), parse).read(null), { state: 'paused' });
   assert.deepEqual(await L.fileSource(handle(err('NotReadableError')), parse).read(null), { state: 'live' });
+  // Refused with the permission granted (Chrome 159, a file in ~/Library): asking again wouldn't help.
+  assert.deepEqual(await L.fileSource(handle(err('SecurityError'), 'granted'), parse).read(null), { state: 'blocked' });
+  assert.deepEqual(await L.fileSource(handle(err('NotAllowedError'), 'granted'), parse).read(null), { state: 'blocked' });
   const file = { lastModified: 5, size: 3, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
   const src = L.fileSource(handle(async () => file), parse);
   assert.deepEqual(await src.read(null), { state: 'live', stamp: { lastModified: 5, size: 3 }, data: { n: 3 } });
