@@ -3295,6 +3295,59 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 /* The round pin, with a finger's room around it where there's no mouse. */
 .rb-at .pg-onmap { position: relative; }
 @media (hover: none) { .rb-at .pg-onmap::after { content: ''; position: absolute; inset: calc(var(--sp-2) * -1); } }
+/* Scratch's board: four to a row at any width, as there, each in the ring its empty place has (--hue,
+   js/reelbugs.js HUES), dimmed once you have it. The picture beside its words; on a narrow screen, the
+   picture and its name, the rest on its page. */
+.rb-board { list-style: none; margin: var(--sp-3) 0 0; padding: 0; }
+.rb-row { display: grid; grid-template-columns: var(--sp-6) minmax(0, 1fr); align-items: center; column-gap: var(--sp-2); border-bottom: 1px solid var(--line-row); }
+.rb-row > ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
+.rb-row-n { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); font-weight: 600; text-align: right; color: var(--muted); }
+.rb-tile.is-slot { grid-row: auto; grid-template: auto auto / 78px minmax(0, 1fr); align-content: center; justify-items: start; column-gap: var(--sp-2); padding: var(--sp-2) 0; text-align: left; }
+.rb-tile.is-slot[inert] { opacity: .12; }
+.is-slot .rb-pic { grid-row: 1 / span 2; height: 78px; background: none; }
+.is-slot .rb-pic::before { content: ''; position: absolute; left: 50%; top: 50%; height: 100%; aspect-ratio: 1; box-sizing: border-box; border: 2.5px solid var(--hue); border-radius: 50%; translate: -50% -50%; opacity: .85; }
+.is-slot:is(.is-given, .is-net) .rb-pic::before { opacity: .28; }
+.is-slot .rb-pic > img:first-child { position: relative; max-width: 76%; height: 74%; }
+.is-slot .rb-where { justify-items: start; }
+.is-slot .rb-name { font-size: var(--fs-xs); }
+.is-slot:has(.rb-where:empty) .rb-name { grid-row: 1 / span 2; align-self: center; }
+.is-slot .rb-lure { width: 34px; height: 34px; }
+.is-slot .rb-lure img { width: 24px; height: 24px; }
+.is-slot :is(.rb-tick, .rb-netted) { left: 0; top: 0; }
+@media (max-width: 999px) {
+  .rb-row { grid-template-columns: 14px minmax(0, 1fr); align-items: start; column-gap: var(--sp-1); border: 0; }
+  .rb-row > ul { column-gap: var(--sp-1); }
+  .rb-row-n { padding-top: var(--sp-2); font-size: var(--fs-2xs); }
+  .rb-tile.is-slot { grid-template: auto auto / minmax(0, 1fr); justify-items: center; align-content: start; padding: 0 0 var(--sp-3); text-align: center; }
+  .is-slot .rb-pic { grid-row: auto; height: 72px; }
+  .is-slot .rb-where { display: none; }
+  .is-slot:has(.rb-where:empty) .rb-name { grid-row: auto; }
+  .is-slot .rb-name { align-self: start; font-family: var(--font-body); font-size: var(--fs-2xs); line-height: 1.15; }   /* the longest word whole in a quarter of 390 */
+  .is-slot .rb-lure { width: 26px; height: 26px; }
+  .is-slot .rb-lure img { width: 18px; height: 18px; }
+  .is-slot :is(.rb-netted, .rb-tick) { width: 22px; height: 22px; }
+  .is-slot .rb-netted img { width: 16px; height: 16px; }
+}
+/* His board as the game shows it, beside the list where both fit, in view all the way down. */
+.rb-his { display: none; }
+@media (min-width: 1200px) {
+  .rb-two:has(.rb-his) { display: grid; grid-template-columns: 172px minmax(0, 1fr); align-items: start; column-gap: var(--sp-6); margin-top: var(--sp-4); }
+  .rb-his { position: sticky; top: calc(var(--sticky-h) + var(--sp-3)); display: block; padding: var(--sp-2) var(--sp-2) var(--sp-3); border: 1px solid var(--line-panel); background: var(--scene-bg); }
+  .rb-his b { display: block; margin-bottom: var(--sp-2); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-sm); text-align: center; color: var(--ink-strong); }
+  .rb-his ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+  /* The fifteen rows whole on a low screen too. */
+  .rb-his button { display: grid; grid-template: 100% / 100%; place-items: center; width: 100%; height: clamp(28px, (100vh - 150px) / 15, 38px); padding: 0; border: 0; background: none; cursor: pointer; }
+  .rb-his button:hover { background: var(--picked); }
+  .rb-his img { width: 34px; height: 90%; object-fit: contain; }
+  .rb-his i { width: 16px; height: 16px; box-sizing: border-box; border: 3.5px solid var(--hue); border-radius: 50%; }
+  .rb-his + .rb-board { margin: 0; }
+  .rb-his + .rb-board .rb-row { grid-template-columns: var(--sp-4) minmax(0, 1fr); }
+  /* The list alone has room for more. */
+  .rb-board:first-child .rb-row > ul { column-gap: var(--sp-4); }
+  .rb-board:first-child .is-slot { grid-template-columns: 92px minmax(0, 1fr); column-gap: var(--sp-3); }
+  .rb-board:first-child .rb-pic { height: 92px; }
+  .rb-board:first-child .rb-name { font-size: var(--fs-sm); }
+}
 /* A region with one left has no pin of its own: its head as tall as the others'. */
 .rb-region .ct-h { min-height: var(--sp-6); }
 @media (min-width: 600px) {

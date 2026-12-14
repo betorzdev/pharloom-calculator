@@ -32,6 +32,16 @@ test('the sixty reelbugs: names, place, hint, lure and picture', () => {
     ['bone-basic', 'bone-worm', 'rock', 'rock-glow', 'tar-slug', 'bone-urchin', 'cauldron-bug', 'shardswimmer'], 'only in lava');
 });
 
+test("Scratch's board: the game's order, four to a row, each ring in its region's colour", () => {
+  const { species, regions } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
+  assert.deepEqual(B.BUGS.map((b) => b.save), species.map((s) => s.asset));
+  for (const [i, b] of B.BUGS.entries()) assert.equal(B.HUES[b.hint], regions[species[i].region].hue, b.id);
+  for (const c of Object.values(B.HUES)) assert.match(c, /^#[0-9a-f]{6}$/);
+  // The third row's last, the first of the Plasmified; and the sixtieth.
+  assert.deepEqual([B.BUGS[11].id, B.BUGS[59].id], ['blue-prawn', 'cloverleaf']);
+  assert.match(fs.readFileSync(path.join(ROOT, 'js/app-reelbugs.js'), 'utf8'), /ROW = 4;/);
+});
+
 test('every reelbug has a room on the Map, its best water first, and no room holds the same water twice', () => {
   for (const b of B.BUGS) {
     const xs = B.watersOf(b.id), top = Math.max(...xs.filter((w) => w.kind === xs[0].kind).map((w) => w.chance));

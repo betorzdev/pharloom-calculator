@@ -403,6 +403,14 @@ waters**, the share under each: the likeliest with a light rim, the rest the sma
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
 Journal. In Free mode, the sixty as a guide.
 
+**Order** lays them **by region** (at first) or as **Scratch's board**: the sixty in the game's own order, four to
+a row and fifteen rows, numbered, each in the ring its empty place has there, in its region's colour. A gap seen in
+the game is the species in the same place here, with a save or without. None is left out, so none moves: one you
+have is dimmed where it is (there's no Show, nor the box of the net), and the search dims what it doesn't find. On a
+narrow screen, the picture and the name, the rest on its page. With a save that has given twelve or more (before
+that the game shows no gaps) and from 1200 px, his board as the game shows it stays beside the list: what he has and
+the empty rings, each a way to the page of the one that goes there.
+
 Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
 area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
 and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
