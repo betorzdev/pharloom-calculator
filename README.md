@@ -161,6 +161,7 @@ npm run refresh                # all the data again after a game patch, in order
 npm run collectibles           # the completionist's dictionary, pinned (the save's fields)
 npm run art                    # the game's sprites from the wiki; npm run icons, its icons
 npm run pages                  # one page per search, in each language, sitemap.xml, robots.txt and CNAME
+npm run site-card              # the picture a link to the site shows in a chat (needs Pillow and Chrome)
 npm run site-icons             # the site's icons and favicon.ico, Hornet's head (needs Pillow)
 npm run palette                # measures the game's colours on the wiki's sprites (needs Pillow)
 npm run mark-fit               # measures each Map mark picture so all draw at one visible size
