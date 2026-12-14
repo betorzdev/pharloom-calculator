@@ -46,6 +46,16 @@ What it writes (read on 16-Oct-2026, patch 1.0.30000, against the 77 files of th
                      only, Dust_11's wall in the Steel Soul one only)
             demo     only in the demo (under a DeactivateIfPlayerdataFalse IsDemoMode, or the
                      scenes' "Demo States/Demo")
+            wish     [quest, test]: the wish that takes it away or opens it without its bool being
+                     set (read on 13-Dec-2026). A TestGameObjectActivator testing that quest alone
+                     switches it (or one above it) off once the test holds: Song_27's lever gives way
+                     to one already pulled, in the same spot, once Save City Merchant is taken;
+                     Bone_East_16's and Bone_East_17b's walls go with Beastfly Hunt. Or its own FSM
+                     does nothing but ask for the quest and open it («Break for Courier» on
+                     Shellwood's twig walls, «Open For Courier Quest» on Greymoor_07's lever): the
+                     twig walls are open every time the room loads and never say so. CheckQuestState's
+                     Tracked event is sent while the wish is taken and once it's done
+                     (GetAcceptedQuests has both), so it's 'accepted'
             never    switched off in the scene file (it or one above it) with nothing in the scene
                      that switches it on: no component points at that object and no FSM names it,
                      or only things never switched on themselves (Clover_04b's gates, worked by a
@@ -79,6 +89,8 @@ What it writes (read on 16-Oct-2026, patch 1.0.30000, against the 77 files of th
           'act3' }, when every one of that title in the scene is in that world. Crull and Benjin's
           shack has them in its «Normal World» alone: in Act 3 only their bodies. A Wishwall
           (QuestBoardInteractable) goes by QUEST_BOARD: Bone Bottom's is gone in Act 3
+  memories  the scenes that are a memory (GameManager.IsMemoryScene: a CustomSceneManager of zone
+          CLOVER or MEMORY that doesn't force the contrary), in lower case (read on 13-Dec-2026)
   patch   the game's version the scan read, as tools/extract-pickups.py writes it: npm run data stops
           if the two differ (tools/gating.js), so a patch re-extracts both
 Scene names are the scene's own, as the save writes them (aa/catalog.bin), as extract-pickups.py. """
@@ -93,6 +105,7 @@ OUT = os.path.join(HERE, '..', 'kb', 'data', 'game', 'gating.json')
 SAVED = {'PersistentBoolItem', 'PersistentIntItem'}
 FLAG_FIELDS = {('Lever', 'playerDataBool'), ('Lever_tk2d', 'setPlayerDataBool'), ('PersistentPressurePlate', 'playerDataBool')}
 WORLD, MODE, DEMO = 'blackThreadWorld', 'permadeathMode', 'IsDemoMode'
+MEMORY = {21, 33}   # MapZone.CLOVER and MEMORY, as tools/extract-reelbugs.py reads them
 BOARD = 'QUEST_BOARD'   # a Wishwall, among a scene's people
 GATES = {'Gate', 'TempGate', 'Trapdoor', 'TrapBridgeExtend'}
 NEAR_DOOR = 3.0   # how far from its door a wish's wall stands (2.4 at Hang_08, 2.5 at Bonegrave)
@@ -123,6 +136,27 @@ def set_bools(d):
             if got.get('boolName') and got.get('value'):
                 out.append(got['boolName'])
     return out
+
+
+def asks_only(d):
+    """The quest an FSM opens its own object for, when that's all it does: its one CheckQuestState's
+    Quest (a PPtr) when only its Tracked event is sent, and every other action only waits a frame
+    or tells the object it's open. None for any other FSM."""
+    quests = []
+    for st in (d.get('fsm') or {}).get('states') or []:
+        ad = st.get('actionData') or {}
+        for a in ad.get('actionNames') or []:
+            a = a.split('.')[-1]
+            if a == 'CheckQuestState':
+                if [bool(x) for x in (ad.get('stringParams') or [])] != [False, True, False]:
+                    return None
+                quests += [x['value'] for x in ad.get('fsmObjectParams') or [] if not x.get('useVariable')]
+            elif a == 'SendEventByName':
+                if 'ACTIVATED' not in [x.get('value') for x in ad.get('fsmStringParams') or []]:
+                    return None
+            elif a not in ('NextFrameEvent', 'SendMessage'):
+                return None
+    return quests[0] if len(quests) == 1 else None
 
 
 def fail(msg):
@@ -180,7 +214,7 @@ def scan(game, only=None):
                     pass
     sdir = os.path.join(aa, 'scenes_scenes_scenes')
     names = sorted(f[:-7] for f in os.listdir(sdir) if f.endswith('.bundle') and f != 'menu_title.bundle' and (not only or f[:-7] in only))
-    items, receptacles, doors, people = {}, [], {}, {}
+    items, receptacles, doors, people, memories = {}, [], {}, {}, []
     for n, scene in enumerate(names):
         if n % 50 == 0:
             print(f'{n}/{len(names)} {scene}', file=sys.stderr, flush=True)
@@ -204,6 +238,17 @@ def scan(game, only=None):
             if o.type.name == 'MonoBehaviour' and len(raw) >= 28:
                 cls = CLS.get(struct.unpack_from('<q', raw, 20)[0])
             comps.setdefault(gid, []).append((cls or o.type.name, o))
+        for cs in comps.values():
+            for c, o in cs:
+                if c == 'CustomSceneManager':
+                    sm = o.read_typetree()
+                    if sm['mapZone'] in MEMORY and not sm['forceNotMemory']:
+                        memories.append(scene)
+
+        def quest_of(o, r):
+            cab = o.assets_file.name if r.get('m_FileID') == 0 else o.assets_file.externals[r['m_FileID'] - 1].path.split('/')[-1]
+            return QUESTS.get((cab, r.get('m_PathID'))) or fail(f'{scene}: a quest test points outside the quest bundles ({cab})')
+        wishes = {}   # gid → [quest, test]: what a wish alone switches off (the header's wish)
         # The doors a wish's test shuts (the header's doors), before the scenes with nothing saved go.
         walls = [o for cs in comps.values() for c, o in cs if c == 'TestGameObjectActivator']
         if walls:
@@ -223,13 +268,16 @@ def scan(game, only=None):
                 except Exception:
                     continue
                 qt, wall = d.get('questTests') or [], pptr(d.get('deactivateGameObject'))
+                asked = [(bool(qt[0].get(want)), name) for check, want, name in QUEST_TEST if qt[0].get(check)] if len(qt) == 1 and not tests_of(d) else []
+                if len(asked) == 1:
+                    away = pptr(d.get('deactivateGameObject' if asked[0][0] else 'activateGameObject'))
+                    if away in gos:
+                        wishes[away] = [quest_of(o, qt[0].get('Quest') or {}), asked[0][1]]
                 # A wall that saves its own state is one Hornet can open herself (Bone_East_16's
                 # breakable wall, Hang_07's shortcut): not shut, a way the Map marks already.
                 if len(qt) != 1 or tests_of(d) or wall not in gos or any(c in SAVED for c, _ in comps.get(wall, [])):
                     continue
-                r = qt[0].get('Quest') or {}
-                cab = o.assets_file.name if r.get('m_FileID') == 0 else o.assets_file.externals[r['m_FileID'] - 1].path.split('/')[-1]
-                quest = QUESTS.get((cab, r.get('m_PathID'))) or fail(f'{scene}: a quest test points outside the quest bundles ({cab})')
+                quest = quest_of(o, qt[0].get('Quest') or {})
                 test = next((name for check, want, name in QUEST_TEST if qt[0].get(check) and qt[0].get(want)), None)
                 at = world(wall)
                 for door, p in exits:
@@ -376,6 +424,9 @@ def scan(game, only=None):
                     if gid not in sid:
                         continue
                     d = read(o)
+                    ask = asks_only(d)
+                    if ask:
+                        rec[gid]['wish'] = [quest_of(o, ask), 'accepted']
                     v = (d.get('fsm') or {}).get('variables') or {}
                     if any(c2 in GATES for c2, _ in comps.get(gid, [])):
                         rec[gid].setdefault('flags', []).extend(f for f in set_bools(d) if f not in rec[gid].get('flags', []))
@@ -460,6 +511,8 @@ def scan(game, only=None):
         for gid, r in rec.items():
             ch = chain(gid)
             for g in ch:
+                if g in wishes:
+                    r['wish'] = wishes[g]
                 for f, sp in side.get(g, []):
                     if f == WORLD:
                         r['world'] = 'act3' if sp else 'normal'
@@ -502,13 +555,13 @@ def scan(game, only=None):
             gone = sorted(set.intersection(*[set(r.get('removedBy', [])) for r in rs]))
             if gone:
                 m['removedBy'] = gone
-            for k in ('partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside'):
+            for k in ('partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside', 'wish'):
                 vals = [r.get(k) for r in rs]
                 if vals[0] is not None and all(v == vals[0] for v in vals):
                     m[k] = vals[0]
             if m:
                 items[key] = m
-    return items, receptacles, doors, people
+    return items, receptacles, doors, people, sorted(set(memories))
 
 
 def game_patch(game):
@@ -526,25 +579,30 @@ def game_patch(game):
 
 def main(game, only=None, cache=None):
     got = pickle.load(open(cache, 'rb')) if cache and os.path.exists(cache) and not only else None
-    items, receptacles, doors, people = got or scan(game, only)
+    items, receptacles, doors, people, memories = got or scan(game, only)
     if cache and not got and not only:
-        pickle.dump((items, receptacles, doors, people), open(cache, 'wb'))
+        pickle.dump((items, receptacles, doors, people, memories), open(cache, 'wb'))
     if only:   # a look at some scenes, nothing written
-        print(json.dumps({'items': items, 'receptacles': receptacles, 'doors': doors, 'people': people}, indent=1))
+        print(json.dumps({'items': items, 'receptacles': receptacles, 'doors': doors, 'people': people, 'memories': memories}, indent=1))
         return
-    kinds = {k: sum(1 for r in items.values() if k in r) for k in ('flags', 'removedBy', 'partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside')}
+    kinds = {k: sum(1 for r in items.values() if k in r) for k in ('flags', 'removedBy', 'partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside', 'wish')}
     if kinds['flags'] < 25 or kinds['world'] < 100 or kinds['partner'] < 4 or len(receptacles) < 8:
         fail(f'too few of something ({kinds}, {len(receptacles)} receptacles): the components need reading again')
     if doors.get('hang_08|right1') != ['Song Knight', 'accepted']:
         fail('Hang_08\'s Song_Knight_Wall no longer reads as Final Audience\'s at its door: the doors need reading again')
     if (people.get('dust_shack') or {}).get('DUST_TRADERS_1') != 'normal':
         fail('Dust_Shack no longer has Crull and Benjin in its «Normal World» alone: the people need reading again')
+    for key, quest in (('Song_27|Song_lever_side', 'Save City Merchant'), ('Shellwood_04b|Shellwood Twig Wall (1)', 'Save Courier Short')):
+        if (items.get(key) or {}).get('wish') != [quest, 'accepted']:
+            fail(f'{key} no longer goes with {quest}: the wishes that open a way need reading again')
+    if 'clover_16' not in memories or 'clover_01' in memories:
+        fail('Lost Verdania no longer reads as a memory (Clover_16), or Verdania does (Clover_01): the memories need reading again')
     out = {'items': dict(sorted(items.items())), 'receptacles': sorted(receptacles, key=lambda r: [str(x) for x in r]),
-           'doors': dict(sorted(doors.items())), 'people': dict(sorted(people.items())), 'patch': game_patch(game)}
+           'doors': dict(sorted(doors.items())), 'people': dict(sorted(people.items())), 'memories': memories, 'patch': game_patch(game)}
     with open(OUT, 'w') as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write('\n')
-    print(f"{len(items)} items ({', '.join(f'{v} {k}' for k, v in kinds.items())}), {len(receptacles)} receptacles, {len(doors)} doors a wish shuts → {os.path.relpath(OUT)} ({os.path.getsize(OUT) // 1024} KB)")
+    print(f"{len(items)} items ({', '.join(f'{v} {k}' for k, v in kinds.items())}), {len(receptacles)} receptacles, {len(doors)} doors a wish shuts, {len(memories)} memories → {os.path.relpath(OUT)} ({os.path.getsize(OUT) // 1024} KB)")
 
 
 if __name__ == '__main__':

@@ -568,6 +568,12 @@
     mapLostCell:    { es: 'La celda de {npc} se va cuando llegas a {a} o {b}, o vences a {boss}: él sale por su cuenta.', en: '{npc}\'s cell goes once you reach {a} or {b}, or beat {boss}: he gets out on his own.' },
     // Garmond and Zaza's duel over the Whispering Vaults (js/spots.js BOSSES more.lost): {a} ENCLAVE.
     mapLostGarmond: { es: 'Solo se baten contigo antes de instalarse en el {a}.', en: 'They only duel you before they settle in {a}.' },
+    // The High Halls' bank once its vault is opened and left (js/spots.js EXTRAS): {foe} NAME_ROSARY_THIEF.
+    mapLostBank:    { es: 'Un {foe} se lleva lo que dejas en el banco tras abrirlo.', en: 'A {foe} takes what you leave in the bank once you\'ve opened it.' },
+    // Hunter's March's fifth gauntlet (js/gauntlets.js lost): {npc} ANT_MERCHANT_*, {tool} the Curveclaw.
+    mapLostSkarr:   { es: 'Solo aparece si el {npc} muere cuando ya has superado el primer desafío de la sala y aún no tienes {tool}.', en: 'It only appears if the {npc} dies once you\'ve cleared the room\'s first gauntlet and while you don\'t have the {tool}.' },
+    // What was left in a memory (js/spots.js MEMORIES): {boss} its boss.
+    mapLostMemory:  { es: 'Ese recuerdo se cierra para siempre cuando cae su jefe: {boss}.', en: 'That memory closes for good once its boss falls: {boss}.' },
     mapLostShip:    { es: 'No se puede volver al barco una vez que escapas de él.', en: 'There\'s no going back to the ship once you\'ve escaped it.' },
 
     /* Combat: your build against one enemy (js/app-fight.js) */
@@ -776,6 +782,8 @@
     rbNet:          { es: 'En la red', en: 'In your net' },
     rbToGive:       { es: '{n} por entregar', en: '{n} to give' },
     rbTakeTo:       { es: 'Llévaselo a', en: 'Take it to' },
+    rbTakeThem:     { es: 'Llévaselos a', en: 'Take them to' },
+    rbNetGets:      { es: 'Con tu red, es tuyo', en: 'Your net gets it' },
     rbRewards:      { es: 'Recompensas de {npc}', en: '{npc}\'s rewards' },
     rbLeft:         { es: 'Faltan {n}', en: '{n} to go' },
     rbLeft1:        { es: 'Falta {n}', en: '{n} to go' },
@@ -790,11 +798,8 @@
     rbBestOf:       { es: 'la mejor de {n} aguas', en: 'best of {n} waters' },
     rbKey:          { es: 'El % es cuántas veces pica él, en su mejor agua.', en: 'The % is how often it\'s the one that bites, in its best water.' },
     rbAlso:         { es: 'Aquí también', en: 'Also here' },
-    rbHere:         { es: 'Aquí pican', en: 'Bite here' },
-    rbWater:        { es: 'Agua', en: 'Water' },
-    rbLava:         { es: 'Lava', en: 'Lava' },
     // What else bites: once in a water, or again and again. The game says "catch", «captura» (QUEST_TYPE_CATCH_TITLE, MANSION_ATTENDANT_REPEAT).
-    rbOther:        { es: 'Otras capturas', en: 'Other catches' },
+    rbOther:        { es: 'Objetos pescados', en: 'Fished items' },
     rbSides:        { es: 'Qué pica', en: 'What bites' },
     rbOnceKey:      { es: 'Pica una sola vez: si se escapa, no vuelve', en: 'Bites only once: if it gets away, it\'s gone' },
     rbBlueKey:      { es: 'Con el {lure} se pierde', en: 'The {lure} loses it' },

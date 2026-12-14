@@ -12,7 +12,9 @@
      act       the first Act it can be fought in
      expansion Sea of Sorrow's, from the game's scenes (tools/gen-gauntlets.js SEA), not the wiki
      gone      when it can't be fought any more: { gauntlet: the other of its pair, once that one's
-               done } or 'act3' (the game swaps its arena out when Act 3 begins); none: always there */
+               done } or 'act3' (the game swaps its arena out when Act 3 begins); none: always there
+     lost      the check that the game will never put it there any more, and person, who it went with
+               (js/app-map.js LOST_WITH: Hunter's March's fifth, by how the Mottled Skarr dies) */
 (() => {
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
@@ -371,6 +373,17 @@
       done: ['bool', 'Ant_21', 'Battle Scene Extra'],
       scene: 'Ant_21',
       act: 2,
+      person: 'MOTTLED_SKARR',
+      lost: [
+        'all',
+        ['not', ['flag', 'ant21_ExtraBattleAdded']],
+        [
+          'any',
+          ['flag', 'antMerchantKilled'],
+          ['tool', 'Curve Claws'],
+          ['tool', 'Curve Claws Upgraded'],
+        ],
+      ],
     },
     {
       id: 'hunters-march-6',

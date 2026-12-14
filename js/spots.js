@@ -46,7 +46,7 @@
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door; the Dauntilus and what's aboard), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as
@@ -96,6 +96,7 @@
               wakes Hornet when a save names that marker (respawnScene, respawnMarkerName: a bench's
               RestBench, a room's Death Respawn Marker), her feet on the ground under it (a bench's
               own foot, the terrain under a marker), in the image's pixels; js/rooms.js restPoint
+     MEMORIES a memory's scene (lower case) → the boss whose fall closes it for good
      GIVER    scene a wish is offered in (js/quests.js FROM) → [the person who stands for it there
               (their key in people.json), their name (the game's), the key of the mark that is them
               in that room already, or null], or null, nobody: the Map names the mark by them or
@@ -1326,9 +1327,30 @@
     ['rosary-cache', 0, ['bool', 'Bone_19', 'Bone Chest'], 'Bone_19', undefined],
     ['rosary-cache', 0, ['bool', 'Bone_East_17', 'Ant Chest'], 'Bone_East_17', undefined],
     ['rosary-cache', 0, ['bool', 'Dust_05', 'Pilgrim Chest'], 'Dust_05', undefined],
-    ['rosary-cache', 0, ['bool', 'Hang_06_bank', 'Chest'], 'Hang_06_bank', undefined],
-    ['rosary-cache', 0, ['bool', 'Hang_06_bank', 'Chest (1)'], 'Hang_06_bank', undefined],
-    ['rosary-cache', 0, ['bool', 'Hang_06_bank', 'Chest (2)'], 'Hang_06_bank', undefined],
+    [
+      'rosary-cache',
+      0,
+      ['bool', 'Hang_06_bank', 'Chest'],
+      'Hang_06_bank',
+      undefined,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
+    ],
+    [
+      'rosary-cache',
+      0,
+      ['bool', 'Hang_06_bank', 'Chest (1)'],
+      'Hang_06_bank',
+      undefined,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
+    ],
+    [
+      'rosary-cache',
+      0,
+      ['bool', 'Hang_06_bank', 'Chest (2)'],
+      'Hang_06_bank',
+      undefined,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
+    ],
     ['rosary-cache', 0, ['bool', 'Hang_08', 'Chest'], 'Hang_08', undefined],
     ['rosary-cache', 0, ['bool', 'Bonegrave', 'Rosary Pilgrim'], 'Bonegrave', undefined],
     ['rosary-cache', 0, ['bool', 'Shellgrave', 'Rosary Pilgrim'], 'Shellgrave', undefined],
@@ -2170,7 +2192,7 @@
       ],
       'Hang_06_bank',
       undefined,
-      { gone: 'act3' },
+      { gone: 'act3', lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
     ],
     [
       'rosary-cache',
@@ -2182,6 +2204,7 @@
       ],
       'Hang_06_bank',
       undefined,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
     ],
     [
       'rosary-cache',
@@ -2193,7 +2216,7 @@
       ],
       'Hang_06_bank',
       undefined,
-      { gone: 'act3' },
+      { gone: 'act3', lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
     ],
     [
       'rosary-cache',
@@ -2205,6 +2228,7 @@
       ],
       'Hang_06_bank',
       undefined,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
     ],
     [
       'rosary-cache',
@@ -2216,7 +2240,7 @@
       ],
       'Hang_06_bank',
       undefined,
-      { gone: 'act3' },
+      { gone: 'act3', lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
     ],
     [
       'rosary-cache',
@@ -2228,7 +2252,7 @@
       ],
       'Hang_06_bank',
       undefined,
-      { gone: 'act3' },
+      { gone: 'act3', lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
     ],
     [
       'rosary-cache',
@@ -3683,7 +3707,12 @@
     [
       'wall',
       0,
-      ['any', ['bool', 'Bone_East_16', 'Breakable Wall'], ['flag', 'antMerchantShortcut']],
+      [
+        'any',
+        ['bool', 'Bone_East_16', 'Breakable Wall'],
+        ['flag', 'antMerchantShortcut'],
+        ['accepted', 'Beastfly Hunt'],
+      ],
       'Bone_East_16',
       undefined,
       { was: ['bool', 'Bone_East_16', 'Breakable Wall'] },
@@ -3922,6 +3951,7 @@
         'any',
         ['bool', 'Shellwood_04b', 'Shellwood Twig Wall (1)'],
         ['flag', 'shellwoodBellshrineTwigWall'],
+        ['accepted', 'Save Courier Short'],
       ],
       'Shellwood_04b',
       undefined,
@@ -3934,6 +3964,7 @@
         'any',
         ['bool', 'Shellwood_08c', 'Shellwood Twig Wall'],
         ['flag', 'shellwoodBellshrineTwigWall'],
+        ['accepted', 'Save Courier Short'],
       ],
       'Shellwood_08c',
       undefined,
@@ -3973,7 +4004,14 @@
     ['wall', 0, ['bool', 'Shellwood_25', 'Shellwood Twig Wall (1)'], 'Shellwood_25', undefined],
     ['wall', 0, ['bool', 'Shellwood_25', 'Shellwood Twig Wall (4)'], 'Shellwood_25', undefined],
     ['wall', 0, ['bool', 'Shellwood_26', 'Shellwood Twig Wall (2)'], 'Shellwood_26', undefined],
-    ['wall', 0, ['bool', 'Slab_03', 'One Way Wall (1)'], 'Slab_03', undefined],
+    [
+      'wall',
+      0,
+      ['any', ['bool', 'Slab_03', 'One Way Wall (1)'], ['flag', 'slab_03_rubbishCleared']],
+      'Slab_03',
+      undefined,
+      { was: ['bool', 'Slab_03', 'One Way Wall (1)'] },
+    ],
     ['wall', 0, ['bool', 'Slab_03', 'One Way Wall'], 'Slab_03', undefined],
     ['wall', 0, ['bool', 'Slab_03', 'Coral Crust Wall Tall (2)'], 'Slab_03', undefined],
     ['wall', 0, ['bool', 'Slab_07', 'Coral Crust Wall Mid (6)'], 'Slab_07', undefined],
@@ -4170,7 +4208,14 @@
     ['lever', 0, ['bool', 'Greymoor_02', 'Greymoor Stand Lever - Bridge'], 'Greymoor_02'],
     ['lever', 0, ['bool', 'Greymoor_02', 'Greymoor Stand Lever - Crane'], 'Greymoor_02'],
     ['lever', 0, ['bool', 'Greymoor_06', 'belltown_lever_drop_plat'], 'Greymoor_06'],
-    ['lever', 0, ['bool', 'Greymoor_07', 'greymoor_lever_simple'], 'Greymoor_07'],
+    [
+      'lever',
+      0,
+      ['any', ['bool', 'Greymoor_07', 'greymoor_lever_simple'], ['accepted', 'Save Courier Tall']],
+      'Greymoor_07',
+      null,
+      { was: ['bool', 'Greymoor_07', 'greymoor_lever_simple'] },
+    ],
     ['lever', 0, ['bool', 'Greymoor_15', 'greymoor_lever_simple'], 'Greymoor_15'],
     ['lever', 0, ['bool', 'Greymoor_15b', 'Greymoor Stand Lever'], 'Greymoor_15b'],
     ['lever', 0, ['bool', 'Greymoor_15b', 'Greymoor Stand Lever (1)'], 'Greymoor_15b'],
@@ -5374,12 +5419,23 @@
       ['bool', 'Hang_06_bank', 'Collectable Item Pickup'],
       'Hang_06_bank',
       { es: 'Collar de rosarios pálido', en: 'Pale Rosary Necklace', key: 'INV_NAME_COIN_SET_L' },
-      { item: 'pale-rosary-necklace' },
+      {
+        item: 'pale-rosary-necklace',
+        lost: ['flag', 'rosaryThievesInBank'],
+        person: 'ROSARY_THIEF',
+      },
     ],
     ['lever', null, ['flag', 'openedCitadelSpaRight'], 'song_10'],
     ['lever', null, ['flag', 'mosstown01_shortcut'], 'mosstown_01'],
     ['lever', null, ['flag', 'rhinoChurchUnlocked'], 'bone_east_10_church'],
-    ['lever', null, ['flag', 'song_27_opened'], 'song_27'],
+    [
+      'lever',
+      null,
+      ['any', ['flag', 'song_27_opened'], ['accepted', 'Save City Merchant']],
+      'song_27',
+      null,
+      { was: ['flag', 'song_27_opened'] },
+    ],
     ['lever', null, ['flag', 'UnlockedBaySubmersible'], 'bay_island_basement_03'],
     ['lock', null, ['flag', 'BoatbugReturned'], 'bay_fort_11', null, { lockKey: 'Fort Cell Key' }],
     ['gate', null, ['flag', 'openedTallGeyser'], 'bone_east_07'],
@@ -5594,15 +5650,36 @@
     ['bead', null, ['bool', 'Greymoor_16', 'Geo Small Persistent (4)'], 'Greymoor_16'],
     ['bead', null, ['bool', 'Greymoor_16', 'Geo Small Persistent (5)'], 'Greymoor_16'],
     ['bead', null, ['bool', 'Greymoor_16', 'Geo Small Persistent (6)'], 'Greymoor_16'],
-    ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent'], 'Hang_06_bank'],
+    [
+      'bead',
+      null,
+      ['bool', 'Hang_06_bank', 'Geo Small Persistent'],
+      'Hang_06_bank',
+      null,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
+    ],
     ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (1)'], 'Hang_06_bank'],
     ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (10)'], 'Hang_06_bank'],
     ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (11)'], 'Hang_06_bank'],
     ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (3)'], 'Hang_06_bank'],
     ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (4)'], 'Hang_06_bank'],
     ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (5)'], 'Hang_06_bank'],
-    ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (6)'], 'Hang_06_bank'],
-    ['bead', null, ['bool', 'Hang_06_bank', 'Geo Small Persistent (7)'], 'Hang_06_bank'],
+    [
+      'bead',
+      null,
+      ['bool', 'Hang_06_bank', 'Geo Small Persistent (6)'],
+      'Hang_06_bank',
+      null,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
+    ],
+    [
+      'bead',
+      null,
+      ['bool', 'Hang_06_bank', 'Geo Small Persistent (7)'],
+      'Hang_06_bank',
+      null,
+      { lost: ['flag', 'rosaryThievesInBank'], person: 'ROSARY_THIEF' },
+    ],
     ['bead', null, ['bool', 'Mosstown_01', 'Geo Small Persistent'], 'Mosstown_01'],
     ['bead', null, ['bool', 'Mosstown_01', 'Geo Small Persistent (1)'], 'Mosstown_01'],
     ['bead', null, ['bool', 'Mosstown_01', 'Geo Small Persistent (2)'], 'Mosstown_01'],
@@ -6068,7 +6145,7 @@
       null,
       [
         'all',
-        ['bool', 'Bone_01', 'Remasker New'],
+        ['any', ['bool', 'Bone_01', 'Remasker New'], ['bool', 'Bone_01', 'Battle Scene']],
         ['any', ['bool', 'Bone_01', 'Secret Mask'], ['flag', 'greatBoneGateOpened']],
       ],
       'Bone_01',
@@ -6910,7 +6987,12 @@
           ['bool', 'Slab_03', 'Remasker New Sharp Ultra'],
           ['bool', 'Slab_03', 'One Way Wall'],
         ],
-        ['any', ['bool', 'Slab_03', 'Secret Mask New'], ['bool', 'Slab_03', 'One Way Wall (1)']],
+        [
+          'any',
+          ['bool', 'Slab_03', 'Secret Mask New'],
+          ['bool', 'Slab_03', 'One Way Wall (1)'],
+          ['flag', 'slab_03_rubbishCleared'],
+        ],
       ],
       'Slab_03',
       null,
@@ -7618,7 +7700,7 @@
       'Bay_Mansion_Interior',
       { es: 'Señuelo de lava', en: 'Lava Lure', key: 'INV_NAME_LAVA_LURE' },
       {
-        icon: 'i_catchers_net_lure_duo',
+        icon: 't_cast_reel_lure_lava',
         how: {
           kind: 'reelbugs',
           who: { es: 'Scratch', en: 'Scratch', key: 'BAY_MANSION_ATTENDANT_MAIN' },
@@ -7632,7 +7714,7 @@
       ['flag', 'HasLocketLure'],
       'Bay_Mansion_Interior_top',
       { es: 'Señuelo de saviavida', en: 'Lifeblood Lure', key: 'INV_NAME_LOCKET_LURE' },
-      { icon: 'i_catchers_net_lure_trio' },
+      { icon: 't_cast_reel_lure_locket' },
     ],
     [
       'memento',
@@ -12853,6 +12935,25 @@
 
   const WISH_GONE = ['giver:dust_shack', 'giver:bone_10', 'board:bonetown'];
 
+  const MEMORIES = {
+    clover_01b: 'clover-dancers',
+    clover_02c: 'clover-dancers',
+    clover_03: 'clover-dancers',
+    clover_04b: 'clover-dancers',
+    clover_05c: 'clover-dancers',
+    clover_06: 'clover-dancers',
+    clover_10: 'clover-dancers',
+    clover_10_web: 'clover-dancers',
+    clover_11: 'clover-dancers',
+    clover_16: 'clover-dancers',
+    clover_18: 'clover-dancers',
+    clover_19: 'clover-dancers',
+    clover_21: 'clover-dancers',
+    memory_ant_queen: 'skarrsinger-karmelita',
+    memory_coral_tower: 'crust-king-khann',
+    shellwood_11b_memory: 'nyleth',
+  };
+
   const JOURNAL = {
     NAME_MOSSBONE_CRAWLER: { Tut_03: [[''], 0] },
     NAME_MOSSBONE_MOTHER: { Tut_02: [0, 1], Tut_03: [[''], 0] },
@@ -13680,6 +13781,6 @@
     WISP: 2,
   };
 
-  SS.spots = { AT, ALSO, PLACES, VARIANTS, LEFT, EXTRAS, BOSSES, VENDORS, PEOPLE, BELLS, KEYS, MAPS, SEA, TASKS, HUNTS, ASKS, XY, SEATS, GIVER, QUEST_GIVER, WISH_GONE, JOURNAL, JOURNAL_ACT3, OPENS, STEPS, GOAL_ACT, ROOM_ACT, AREA_ACT };
+  SS.spots = { AT, ALSO, PLACES, VARIANTS, LEFT, EXTRAS, BOSSES, VENDORS, PEOPLE, BELLS, KEYS, MAPS, SEA, TASKS, HUNTS, ASKS, XY, SEATS, GIVER, QUEST_GIVER, WISH_GONE, MEMORIES, JOURNAL, JOURNAL_ACT3, OPENS, STEPS, GOAL_ACT, ROOM_ACT, AREA_ACT };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.spots;
 })();

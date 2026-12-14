@@ -389,7 +389,7 @@
     const pg = el.nav.querySelector('#nav-pg .nav-num'), hj = el.nav.querySelector('#nav-hj .nav-num'), rb = el.nav.querySelector('#nav-rb .nav-num');
     if (pg) pg.textContent = g ? App.NF[0].format(Math.floor(SS.completion.count(g).total)) + pctSpace() : '';
     if (hj) hj.textContent = g && m ? SS.completion.bookDone(g.journal, m) + '/' + SS.completion.bookNeed(m) : '';
-    if (rb) rb.textContent = g && g.reelRead ? g.reelGiven.length + '/' + SS.reelbugs.BUGS.length : '';
+    if (rb) rb.textContent = g && g.reelRead ? g.reelGiven.length + g.reelNet.length + '/' + SS.reelbugs.BUGS.length : '';
   }
 
   /* ── Ornaments ───────────────────────────────────────────────────────── */

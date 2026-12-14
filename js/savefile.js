@@ -549,6 +549,8 @@
       comingRead: true,
       // A boss the game has taken away, not beaten (BOSSES' more.lost: Garmond's duel, once he rests in Songclave).
       lostBosses: SP.BOSSES.filter((b) => b[4] && b[4].lost && !has(b[2]) && has(b[4].lost)).map((b) => b[0]),
+      // A gauntlet the game will never put there any more (js/gauntlets.js lost: Hunter's March's fifth), not cleared.
+      lostGauntlets: GA.GAUNTLETS.filter((x) => x.lost && !has(x.done) && has(x.lost)).map((x) => x.id),
       tasks: SP.TASKS.map((x, i) => (has(x[2]) ? i : -1)).filter((i) => i >= 0),
       // Of the places one thing may be in (TASKS' alt: a Flintbeetle's two, the Bellbeast's stations
       // while its wish is on, FastTravelNPCLocation), those it isn't in this game.
@@ -655,7 +657,12 @@
      save checks) has it under its old check: what was had then is had now, as the new check holds
      whenever the old one did. Read silently; the slot's kept save, when there is one, reads it all
      again at the next start (js/app-saves.js refreshSlots). */
+  /* Its checks in between too: what says it's had is added at the end of an 'any' (tools/gen-spots.js,
+     the save checks), so each shorter one was a check once; a room's masks, one mask's at a time. */
+  const earlier = (c) => (c[0] === 'any' ? c.slice(2, -1).map((_, n) => c.slice(0, n + 3))
+    : c[0] === 'all' ? c.flatMap((l, n) => (Array.isArray(l) && l[0] === 'any' ? [c.map((x, m) => (m !== n ? x : l.length > 3 ? l.slice(0, -1) : l[1]))] : [])) : []);
   SP.EXTRAS.forEach((x, i) => {
+    if (x[5] && x[5].was) for (const c of earlier(x[2])) { const k = x[0] + ' ' + JSON.stringify(c); if (!EXTRA_AT.has(k)) EXTRA_AT.set(k, [i]); }
     if (!x[5] || (!x[5].was && !x[5].wasKind)) return;
     // Its kind before too (more.wasKind: Slab_16's jail gate and Bone_12's cell doors were locks).
     const k = (x[5].wasKind || x[0]) + ' ' + JSON.stringify(x[5].was || x[2]);
@@ -691,7 +698,7 @@
     needle: 0, kit: 0, pouch: 0, everbloom: false, seafarerUp: false, purse: {}, silkeaters: 0, rosaries: 0, shards: 0, farsight: false, hasJournal: false, items: {}, pieces: [], wishes: [], gauntlets: [], lit: [], act: 1, mapFlags: [], mapRead: false, mapVars: {}, bench: '', rested: true, marker: '', moored: 0, area: '', build: {},
     quests: [], taken: [], carried: {}, bellshrines: [], bells: [], lastJudge: false, phantom: false, caravan: 0, caravanFlags: [], caravanRead: false, doubleJump: false, laceTower: false,
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
-    visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], lostBosses: [], comingRead: false,
+    visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], lostBosses: [], comingRead: false, lostGauntlets: [],
     tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false,
     reelGiven: [], reelNet: [], reelOnce: [], reelRead: false });
   const parse = (v) => { try { const x = JSON.parse(v); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
@@ -760,6 +767,7 @@
     out.lostBosses = out.lostBosses.filter((id) => !out.bosses.includes(id) && SP.BOSSES.some((b) => b[0] === id && b[4] && b[4].lost));
     // The gauntlets go by their ids, the wiki's subpages: one the list no longer has is dropped.
     out.gauntlets = out.gauntlets.filter((id) => GA.GAUNTLETS.some((x) => x.id === id));
+    out.lostGauntlets = out.lostGauntlets.filter((id) => !out.gauntlets.includes(id) && GA.GAUNTLETS.some((x) => x.id === id && x.lost));
     /* A slot kept before the save checks (design/03-redesign.md, step 6) has no word of the flags and
        bools some marks now also go by, but the slot itself says some of them: the bool or flag of a
        mark or boss had by that alone, the wishes complete, the Journal's kills. Each way, gauntlet,

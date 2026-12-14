@@ -3122,15 +3122,13 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
    that a zoom restyles each mark once; this rule only places them until it has. */
 .mp-mk { transform: translate(var(--px), var(--py)) scale(var(--k, 1)) translate(var(--ox, 0px), var(--oy, 0px)); cursor: pointer; }
 :is(.mp-mk, .mp-sized) > circle:first-of-type:not(.mp-arrive) { fill: var(--scene-bg); stroke: var(--line-ctl); stroke-width: 0.06; }
-/* The reelbugs' waters (js/app-reelbugs.js reelMarks): a hook in the tab's blue where no species has
-   its mark, only from a little closer (js/app-map.js NEAR); a species' likeliest waters lit, and
-   its share under each. */
-.mp-mk.is-reelspot > .mp-sized > circle:first-of-type { stroke: var(--tab-reelbugs); }
-.mp-mk.is-reelspot .mp-plate { display: none; }
-.mp-mk.is-reelonce > circle:first-of-type:not(.mp-arrive) { stroke: var(--tab-reelbugs); }
+/* The reelbugs' waters (js/app-reelbugs.js reelMarks): those that are no species' best only from a
+   little closer (js/app-map.js NEAR), and the best with a light rim then, as thin as the rest, to
+   tell them apart; on one species' own, the likeliest, and its share under each. */
+.mp-mk:is(.is-reelspot, .is-reelonce) > circle:first-of-type:not(.mp-arrive) { stroke: var(--tab-reelbugs); }
 .mp-giver.is-hook circle { stroke: var(--tab-reelbugs); }
 .mp-view:not(.is-near) .is-reelspot { display: none; }
-.mp-mk.is-lit > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
+:is(.mp-view.is-near .is-reelbug, .is-reelwater).is-lit > circle:first-of-type:not(.mp-arrive) { stroke: var(--accent); }
 .mp-tag { font-family: var(--font-num); font-size: 0.5px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--ink-strong); stroke: var(--scene-bg); stroke-width: 0.16px; paint-order: stroke; pointer-events: none; }
 .mp-tag.is-hid { visibility: hidden; }
 .mp-mk:is(:hover, :focus-visible, .is-sel) > circle:first-of-type:not(.mp-arrive), .mp-mk:is(:hover, :focus-visible, .is-sel) > .mp-sized > circle:first-of-type { stroke: var(--accent); stroke-width: 0.1; }
@@ -3270,18 +3268,22 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-pic:focus { outline: none; }
 .rb-pic:focus-visible { outline: 1px solid var(--accent); }
 @media (hover: hover) { .rb-pic:hover > img:first-child { transform: scale(1.07); } }
-.rb-tile.is-given .rb-pic > img:first-child { opacity: var(--mp-had-dim); }
-.rb-lure { position: absolute; right: 8%; bottom: 0; width: 30px; height: 30px; object-fit: contain; }
+.rb-tile:is(.is-given, .is-net) .rb-pic > img:first-child { opacity: var(--mp-had-dim); }
+/* The lure it bites, the game's own, in a ring of its colour; one in the net, the net where the tick goes. */
+.rb-lure { --rb-lure: var(--lure-lava); position: absolute; right: 2%; bottom: calc(var(--sp-half) * -1); display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid var(--rb-lure); border-radius: 50%; background: var(--scene-bg); }
+.rb-lure.is-lifeblood { --rb-lure: var(--lure-lifeblood); }
+.rb-lure img { width: 30px; height: 30px; object-fit: contain; }
+.rb-netted { position: absolute; left: 8%; top: 0; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--accent-line); border-radius: 50%; background: var(--scene-bg); }
+.rb-netted img { width: 26px; height: 26px; object-fit: contain; }
+:is(.rb-netted, .rb-road-net) img { filter: brightness(1.5); }   /* the dark wicker, at this size */
 .rb-tick { position: absolute; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); border: 1px solid var(--good); border-radius: 50%; background: var(--scene-bg); color: var(--good); }
 /* At the foot of its row: with a name of two lines beside it, a short one stays by its area. */
 .rb-name { align-self: end; font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
-.rb-tile.is-given .rb-name { color: var(--muted); }
+.rb-tile:is(.is-given, .is-net) .rb-name { color: var(--muted); }
 .rb-where { display: grid; justify-items: center; align-content: start; gap: var(--sp-half); font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
 .rb-key { margin: 0 0 var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); text-align: center; }
 .rb-at { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .rb-at b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
-.rb-tile.is-net .rb-where, .rb-tile.is-net .rb-at b { color: var(--ink-strong); }
-.rb-tile.is-net .rb-at b { font-family: inherit; font-weight: 400; }
 /* The round pin, with a finger's room around it where there's no mouse. */
 .rb-at .pg-onmap { position: relative; }
 @media (hover: none) { .rb-at .pg-onmap::after { content: ''; position: absolute; inset: calc(var(--sp-2) * -1); } }
@@ -3301,22 +3303,31 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 }
 @media (min-width: 900px) { .rb-shelf { --cap: 5; } }
 @media (min-width: 1200px) { .rb-shelf { --cap: 7; } }
+/* What's in the net, over what's missing: one box, one way to Scratch. */
+.rb-net { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-1) var(--sp-6); margin-bottom: var(--sp-4); padding: var(--sp-3) var(--sp-6); border: 1px solid var(--accent-line); background: var(--picked); }
+.rb-net-art { grid-row: 1 / span 2; width: 84px; height: 84px; object-fit: contain; }
+.rb-net h3 { align-self: end; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); color: var(--ink-strong); }
+.rb-net h3 b { margin-left: var(--sp-1); font-family: var(--font-num); font-weight: 600; }
+.rb-net ul { align-self: start; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.rb-net li button { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-sm); text-align: left; color: var(--ink); cursor: pointer; }
+.rb-net li button:is(:hover, :focus-visible) { color: var(--accent); }
+.rb-net li img { width: 40px; height: 40px; object-fit: contain; }
+.rb-net-go { grid-area: 1 / 3 / span 2; display: inline-flex; align-items: center; gap: var(--sp-2); }
+.rb-net-go img { width: 34px; height: 34px; object-fit: contain; }
+.rb-net-go .ic { width: 10px; }
 /* On top: the count and Scratch's rewards on one thread, each at its count. */
 .hj-hero.rb-hero { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; }
 .hj-hero.rb-hero:not(:has(.hj-memento)) { grid-template-columns: minmax(0, 1fr); }
 .rb-road { min-width: 0; }
 .rb-road .ct-h { margin-top: 0; }
-.rb-give { order: 4; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--accent-line); background: var(--picked); font: inherit; font-family: var(--font-body); font-size: var(--fs-xs); letter-spacing: 0; text-transform: none; color: var(--ink-strong); cursor: pointer; }
-.rb-give:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent); outline: none; }
-.rb-give .ic { width: 9px; height: 12px; }
-.rb-give-pics { display: inline-flex; }
-.rb-give-pics img { width: 26px; height: 26px; object-fit: contain; }
-.rb-give-pics img + img { margin-left: calc(var(--sp-2) * -1); }
 .rb-gifts { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rb-gift { position: relative; }
-.rb-gift::before { content: ''; position: absolute; top: 79px; left: -50%; width: 100%; height: 1px; background: linear-gradient(90deg, var(--accent) calc(var(--f) * 100%), var(--line-ctl) 0); }
+/* The thread up to its reward: what's given solid (--f), what the net would add in dashes (--s). */
+.rb-gift::before { content: ''; position: absolute; top: 78px; left: -50%; width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--accent) calc(var(--f) * 100%), transparent 0), linear-gradient(90deg, transparent calc(var(--s) * 100%), var(--line-ctl) 0) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--accent-line) 0 5px, transparent 5px 9px) 0 0 / calc(var(--s) * 100%) 100% no-repeat; }
 .rb-gift:first-child::before { left: 0; width: 50%; }
-.rb-gift button { position: relative; display: grid; justify-items: center; gap: var(--sp-half); width: 100%; padding: 0 var(--sp-1); border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.rb-gift-b { position: relative; z-index: 1; display: grid; justify-items: center; gap: var(--sp-half); width: 100%; padding: 0 var(--sp-1); border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
 .rb-gift-art { display: grid; place-items: center; height: 68px; }
 .rb-gift-art img { max-width: 64px; height: 60px; object-fit: contain; }
 .rb-gift-dia { width: 11px; height: 11px; margin: 3px 0 var(--sp-1); border: 1px solid var(--line-ctl); background: var(--scene-bg); transform: rotate(45deg); }
@@ -3325,9 +3336,18 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-gift.is-got .rb-gift-art img { opacity: var(--mp-had-dim); }
 .rb-gift-n { font-family: var(--font-num); font-weight: 600; font-size: var(--fs-lg); line-height: 1.1; color: var(--ink-2); }
 .rb-gift.is-next .rb-gift-n, .rb-gift.is-next b { color: var(--ink-strong); }
-.rb-gift b { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-sm); line-height: 1.2; }
+.rb-gift-b b { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-sm); line-height: 1.2; }
 .rb-gift-left { font-size: var(--fs-xs); color: var(--ink-2); }
-.rb-gift button:is(:hover, :focus-visible) { outline: none; color: var(--accent); }
+.rb-gift.is-ready .rb-gift-dia { border-color: var(--accent); background: linear-gradient(135deg, var(--accent) 50%, var(--scene-bg) 0); }
+.rb-gift.is-ready :is(.rb-gift-n, .rb-gift-left, b) { color: var(--ink-strong); }
+/* The net over its dashes, how many under them: the way to Scratch. */
+.rb-road-net { --clear: 50px; position: absolute; left: clamp(-50% + var(--clear), (var(--at) - 0.5) * 100%, 50% - var(--clear)); top: 44px; z-index: 1; display: grid; justify-items: center; align-content: space-between; width: 34px; height: 54px; margin-left: -17px; padding: 0; border: 0; background: none; font: inherit; font-family: var(--font-num); font-size: var(--fs-sm); line-height: 1; color: var(--ink-strong); cursor: pointer; }
+.rb-gift:first-child .rb-road-net { left: clamp(17px, var(--at) * 50%, 50% - var(--clear)); }
+.rb-road-net img { width: 30px; height: 30px; object-fit: contain; }
+.rb-road-net b { font-weight: 600; }
+.rb-road-net:is(:hover, :focus-visible) { color: var(--accent); outline: none; }
+.rb-road-net:focus-visible { outline: 1px solid var(--accent); }
+.rb-gift-b:is(:hover, :focus-visible) { outline: none; color: var(--accent); }
 /* A species' page. */
 .rb-st { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-1) var(--sp-2); margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
 .rb-st.is-got { color: var(--good); }
@@ -3418,8 +3438,20 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .rb-pic > img:first-child { height: 84px; }
   .rb-name { font-size: var(--fs-xs); margin-inline: calc(var(--sp-1) * -1); overflow-wrap: anywhere; } /* «Marrowmunda», the longest word, whole at 390 */
   .rb-where { font-size: var(--fs-2xs); }
-  .rb-gift b { font-size: var(--fs-2xs); letter-spacing: 0; }
+  .rb-gift-b b { font-size: var(--fs-2xs); letter-spacing: 0; }
   .rb-gift-left { font-size: var(--fs-2xs); }
+  .rb-lure { width: 34px; height: 34px; }
+  .rb-lure img { width: 24px; height: 24px; }
+  .rb-netted { width: 32px; height: 32px; }
+  .rb-netted img { width: 22px; height: 22px; }
+  .rb-net { grid-template-columns: 52px minmax(0, 1fr); gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); }
+  .rb-net-art { grid-row: 1; width: 52px; height: 52px; }
+  .rb-net h3 { align-self: center; }
+  .rb-net ul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--sp-2); }
+  .rb-net li button { font-size: var(--fs-xs); }
+  .rb-net-go { grid-area: auto / 1 / auto / -1; justify-content: center; padding-inline: var(--sp-4); letter-spacing: 0; white-space: nowrap; }
+  .rb-road-net { --clear: 26px; top: 50px; width: 28px; height: 46px; margin-left: -14px; font-size: var(--fs-xs); }
+  .rb-road-net img { width: 20px; height: 20px; }
   .rb-sheet .hj-art { min-height: 160px; }
   .rb-sheet .hj-art img { max-height: 170px; }
 }

@@ -62,6 +62,9 @@ the work up reads it first, then the step it's on.
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
 | 6i | A wish in progress on the Map: what it asks for and a hunt's best rooms, on by themselves; each wish its own pin on the giver's card | **Built** (13 Dec) | `136-hunt-marks-variants.html` (deleted once built) |
+| 6j | The fishing made clearer: what's caught and not given, the marks of a water, the things that aren't reelbugs, the lure | **Built** (13 Dec; Albert chose 1A, 3B, 5A; then 1A, 2A, 3A, 4A) | `137-fishing-clarity-variants.html`, `137b` (drawn, not kept) |
+| 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
+| 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3061,6 +3064,66 @@ Albert chose A in the three (B was the recommended one in 3).
 Built: `js/app-reelbugs.js` (`loot`, `THINGS`; reelMarks' layer `reelonce`, under the `reelbug` switch, and the
 things' waters in `reelwater`), `js/app-map.js` (a mark's `fished`: the hook in the giver's disc). The save says a
 one-off has bitten, never that it was caught (it doesn't know), so the row says «has bitten» where its share was.
+
+## Step 6j · The fishing made clearer
+
+13 December 2026. Albert's review of the fishing: a reelbug caught and not given still showed as missing, with
+«Take it to Scratch»; on the Map some waters had a hook, some a reelbug and some a necklace, and nothing
+said why; turning the Reelbugs on brought things that aren't reelbugs; and the lure a species needs was
+the inventory's picture of the net with the lures piled on it, the same dark heap for both at 30 px.
+
+`137-fishing-clarity-variants.html` (the real site with Albert's save and four in the net): 1 · caught, not
+given, **A** a box over what's missing, in the game's net, with one way to Scratch, B a filter of its own,
+C in its region, dimmed. 3 · what isn't a reelbug on the Map, A a switch beside Reelbugs, **B** a switch among
+the Items, C no marks. 4 · reelbug or hook, A as it was with a key on the Map, B every water a hook with how many
+you lack, C no hooks: none, «a key for one thing doesn't convince me, and it isn't understood at first sight».
+5 · the lure, **A** the lure alone in a ring of its colour, B with its name under the species, C with a light of its colour.
+
+`137b`: 1 · what marks a water, **A** always a reelbug, the one you lack that bites most there and «+2», B the same
+with its %, C each at its best water and a tap lights the rest. 2 · the switch's name, the game having none,
+**A** «Fished items», B «With the Linecaster», C «Fishing loot». 3 · the count on the tab and the
+regions, **A** what's caught, as the Map counts, B what's given. 4 · the net on Scratch's thread (asked by Albert in
+between), **A** in dashes after what's given, B in words, C the ring's dim arc alone.
+
+Built: `js/app-reelbugs.js` (`netBox`, `hero`'s `--s`, reelMarks), `js/app-map.js` (layer `reelonce` with a switch
+among the Items, a mark's `more`), `--lure-*` in the tokens, the lures and the net from the game
+(`tools/extract-map-icons.py`). This replaces 133b's hooks and the one switch of step 6g, 2 A.
+
+## Step 6k · What the game opened another way, or took for good
+
+13 December 2026. A player with 101% reported, over several messages, marks that stayed missing. Each was read
+in the game's scenes and code, the rule behind it swept over all 661 scenes, and checked over 94 saves:
+
+- **A wish opens a way and the save never says so** (gating.json `wish`): an FSM that asks whether a wish
+  is taken and opens its object each time the room loads. Shellwood's twig walls (Save Courier Short), Song_27's
+  lever (Save City Merchant), Greymoor_07's (Save Courier Tall), Bone_East_16's wall (Beastfly Hunt). The
+  wish taken now says it's open (`['accepted', quest]`, true once it's done too). 43 of the saves lacked Song_27's.
+- **A memory closes with its boss** (gating.json `memories`, js/spots.js `MEMORIES`): what wasn't had inside is
+  gone, not missing. The Journal isn't touched: in every save past a memory's boss its entries are complete.
+- **Hunter's March's fifth gauntlet** only comes if the Mottled Skarr dies once the room's first is won and with no
+  Curveclaw or Curvesickle (`GameManager.TimePasses`); otherwise never (js/gauntlets.js `lost`), in 55 of the saves.
+  Off Progress' count as well, as the other arena of the Slab's pair, which it still asked for.
+- **The High Halls' bank**: its Snitchfly takes what's left (`rosaryThievesInBank`). **Slab_03's corner**: uncovered
+  with its rubbish (`slab_03_rubbishCleared`). **Bone_01's corners**: one is in the floor that drops as its fight is won, and
+  the next visit saves it as covered again; the fight won says it now (72 of the saves). The only mark any save had and lost later.
+- **Two pieces of the Map for places no game gets to** (tools/extract-map.py `NOWHERE`): Bellhart's shut attic and
+  Cog_11_Destroyed, faint for good. Not drawn any more.
+
+Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right.
+
+## Step 6l · The best water's mark
+
+13 December 2026. Albert: «some have circles, why? The white ones make the drawings look huge». Close up, a
+species' best water was 1.15 of a mark with a rim of 0.1 in white, the other waters 0.95 with 0.06 in the tab's
+colour; on one species' own waters the best went up to 1.4.
+
+`139-best-water-variants.html` (the real site, his save): 1 · close up, **A** every water the size of any mark
+and its rim as thin, the best's light, B the best no different, C the best as in A and the others at 0.8.
+2 · one species, **A** the best the size of any mark with a thin light rim, the rest 0.6 to 0.9 by how much it
+bites, B all the same size, the % says it. Albert chose A in both.
+
+Built: `js/app-reelbugs.js` reelMarks (no `size` but for a species' lesser waters), `css/app.css` `.is-lit`. This
+replaces the sizes of steps 6f and 6j.
 
 ## Step 1h · Sea of Sorrow being added
 

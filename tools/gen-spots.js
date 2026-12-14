@@ -1149,8 +1149,8 @@ const SEA_EXTRAS = [
   ['key', 'Bay Island Lab Key', 'Bay_Island_Lab', 'INV_NAME_BAY_LAB_KEY', null, { icon: 'bay_lab_key' }],
   ['key', 'Fort Cell Key', 'Bay_Island_Test', 'INV_NAME_FORT_CELL_KEY', ['flag', 'collectedFortCellKey'], { icon: 'i_fort_cell_key' }],
   ['key', 'Mansion Bedroom Key', 'Bay_Mansion_Interior', 'INV_NAME_MANSION_BEDROOM_KEY', ['flag', 'BayMansionAttendantGaveKey'], { icon: 'bay_mansion_key' }],
-  ['keyitem', null, 'Bay_Mansion_Interior', 'INV_NAME_LAVA_LURE', ['flag', 'hasLavaLure'], { icon: 'i_catchers_net_lure_duo' }],
-  ['keyitem', null, 'Bay_Mansion_Interior_top', 'INV_NAME_LOCKET_LURE', ['flag', 'HasLocketLure'], { icon: 'i_catchers_net_lure_trio' }, [410.44, 84.73]],
+  ['keyitem', null, 'Bay_Mansion_Interior', 'INV_NAME_LAVA_LURE', ['flag', 'hasLavaLure'], { icon: 't_cast_reel_lure_lava' }],
+  ['keyitem', null, 'Bay_Mansion_Interior_top', 'INV_NAME_LOCKET_LURE', ['flag', 'HasLocketLure'], { icon: 't_cast_reel_lure_locket' }, [410.44, 84.73]],
   ['memento', 'Reelbug Memento', 'Bay_Mansion_Interior', 'INV_NAME_MEMENTO_REELBUG'],
   ['rosaries', 'Rosary_Set_Huge_Pearl', 'Bay_Cave_05', 'INV_NAME_COIN_SET_PEARL', null, { item: 'pearl-cluster' }],
 ];
@@ -1234,7 +1234,8 @@ for (const x of EXTRAS) {
           away (Mosshome's silk vines go with defeatedBellBeast, so a game cuts one, the other or
           neither, and both are open after the beast), and the playerData flags its scripts set
           (pickups.json pd: the Docks' back entrance seen from three rooms, the ant merchant's and
-          the Shellwood Bellshrine's walls, two each where a game breaks one). A door a key opens
+          the Shellwood Bellshrine's walls, two each where a game breaks one), and the wish that
+          opens it or takes it away (wish: Song_27's lever, Bone_East_16's wall). A door a key opens
           isn't opened by a flag that only takes it away (Bone_12's second cell door goes with
           IsPinGallerySetup: left for a later look).
      3 A  a thing the game swaps out when Act 3 begins (every bool of its check under the room's
@@ -1258,6 +1259,16 @@ for (const x of EXTRAS) {
      state for good, no gate at all, the way open (design/03-redesign.md, step 6, the leftovers, 1 A). */
   const OPEN_WITH = { 'slab_16|jail gate door - persistent': [['accepted', 'Broodmother Hunt']] };
   for (const cs of Object.values(OPEN_WITH)) for (const c of cs) if (c[0] === 'accepted' && !Q.CHAIN[c[1]]) fail(`OPEN_WITH: no wish ${c[1]} in js/quests.js`);
+  /* A wish that opens a way, or takes it away, without its bool (gating.json wish: Shellwood's twig
+     walls, open every time the room loads once Save Courier Short is taken and never saved so). */
+  const wishOpens = (g) => {
+    if (!g.wish) return [];
+    const [quest, test] = g.wish;
+    if (!Q.CHAIN[quest]) fail(`a way goes with ${quest}, no wish in js/quests.js`);
+    return [test === 'accepted' ? ['accepted', quest] : test === 'completed' ? ['quest', quest] : fail(`a way goes with ${quest} ${test}: no check says so`)];
+  };
+  // The ways kept by a playerData flag alone (PD_WAYS): each by its object too, for the wish.
+  const WAY_OF = new Map(Object.entries(PD_WAYS).map(([field, [, scene, obj]]) => [field, [scene, obj]]));
   /* Who a way's removedBy takes with it (gating.json withPerson): then it's gone, not opened, and
      its card says why (js/app-map.js, by the person). Bone_12's second cell door goes with Grindle's
      cell, Grindle getting out by himself (design/03-redesign.md, step 6, the leftovers, 3 A). */
@@ -1274,7 +1285,7 @@ for (const x of EXTRAS) {
         for (const f of [...(g.flags || []), ...away, ...(PD_OF.get((s + '|' + id).toLowerCase()) || [])]) more.push(['flag', f]);
         if (g.partner) more.push(['bool', s, g.partner]);
         for (const o of g.openedBy || []) more.push(['bool', s, o]);
-        more.push(...(OPEN_WITH[(s + '|' + id).toLowerCase()] || []));
+        more.push(...(OPEN_WITH[(s + '|' + id).toLowerCase()] || []), ...wishOpens(g));
         if (g.withPerson && (g.removedBy || []).length && x[0] !== 'lock') {
           if (!PEOPLE_GONE.has(g.withPerson)) fail(`${s} ${id} goes with ${g.withPerson}: its card needs words (js/app-map.js, PEOPLE_GONE)`);
           takenBy = { lost: g.removedBy.length > 1 ? ['any', ...g.removedBy.map((f) => ['flag', f])] : ['flag', g.removedBy[0]], person: g.withPerson };
@@ -1287,6 +1298,16 @@ for (const x of EXTRAS) {
         x[2] = ['any', ...(x[2][0] === 'any' ? x[2].slice(1) : [x[2]]), ...add];
         while (x.length < 5) x.push(null);
         x[5] = { ...(x[5] || {}), was };
+        opened++;
+      }
+    }
+    const byFlag = WAY_KINDS.has(x[0]) && x[2][0] === 'flag' && WAY_OF.get(x[2][1]);
+    if (byFlag) {
+      const add = wishOpens(gateOf(...byFlag));
+      if (add.length) {
+        while (x.length < 5) x.push(null);
+        x[5] = { ...(x[5] || {}), was: x[2] };
+        x[2] = ['any', x[2], ...add];
         opened++;
       }
     }
@@ -2583,6 +2604,34 @@ const STEPS = [], GOAL_ACT = {};
   }
 }
 
+/* What was left in the High Halls' bank when its thieves came (tools/gating.js STOLEN). */
+{
+  const { flag, scene, ids } = require('./gating.js').STOLEN;
+  for (const id of ids) {
+    const of = EXTRAS.filter((x) => savedOf(x[2]).some((c) => c[1] === scene && c[2] === id));
+    if (of.length !== 1) fail(`${scene} ${id}: ${of.length} marks, the bank's thieves take one`);
+    while (of[0].length < 5) of[0].push(null);
+    of[0][5] = { ...(of[0][5] || {}), lost: ['flag', flag], person: 'ROSARY_THIEF' };
+  }
+}
+
+/* The memories (gating.json memories: GameManager.IsMemoryScene) with something marked in them, and
+   the boss whose fall closes each for good: what takes Hornet in is switched off with it (the
+   thread_memory of Clover_01, Ant_Queen, Shellwood_11b and Coral_Tower_01, by their defeated flags;
+   read on 13-Dec-2026). What wasn't had inside can't be any more (js/app-map.js, m.lost.memory). */
+const MEMORIES = {};
+{
+  const CLOSED_BY = [[/^clover_/, 'clover-dancers'], [/^memory_coral_tower$/, 'crust-king-khann'], [/^memory_ant_queen$/, 'skarrsinger-karmelita'], [/^shellwood_11b_memory$/, 'nyleth']];
+  // Those the story passes through once, with nothing of the Map's inside.
+  const PASSED = /^memory_(first_sinner|needolin|red|silk_heart_\w+)$/;
+  for (const scene of require('./gating.js').load('gen-spots').memories || fail('gating.json has no memories: run tools/extract-gating.py again')) {
+    const by = CLOSED_BY.find(([re]) => re.test(scene));
+    if (by) MEMORIES[scene] = by[1];
+    else if (!PASSED.test(scene) || EXTRAS.some((x) => x[3].toLowerCase() === scene)) fail(`${scene} is a memory: which boss closes it? (MEMORIES)`);
+  }
+  for (const foe of Object.values(MEMORIES)) if (!BOSSES.some((b) => b[0] === foe && MEMORIES[b[1].toLowerCase()] === foe)) fail(`MEMORIES: ${foe} isn't fought in the memory it closes`);
+}
+
 /* ── How an extra is had, on its card (21-Oct-2026, Albert's D16) ──
    An extra a vendor sells (js/shop.js SHOP, by the thing it gives or its name: Jubilana's Choral
    Commandment, Grindle's Psalm Cylinder, Frey's furnishings): more { shop, price, after (the wishes
@@ -2762,7 +2811,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door; the Dauntilus and what's aboard), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as
@@ -2812,6 +2861,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               wakes Hornet when a save names that marker (respawnScene, respawnMarkerName: a bench's
               RestBench, a room's Death Respawn Marker), her feet on the ground under it (a bench's
               own foot, the terrain under a marker), in the image's pixels; js/rooms.js restPoint
+     MEMORIES a memory's scene (lower case) → the boss whose fall closes it for good
      GIVER    scene a wish is offered in (js/quests.js FROM) → [the person who stands for it there
               (their key in people.json), their name (the game's), the key of the mark that is them
               in that room already, or null], or null, nobody: the Map names the mark by them or
@@ -2835,7 +2885,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
      AREA_ACT an area → 2 or 3 when every room of it the doors know is: a scene they don't know
               takes it`,
 'spots', [['AT', AT], ['ALSO', ALSO], ['PLACES', PLACES], ['VARIANTS', VARIANTS], ['LEFT', LEFT], ['EXTRAS', EXTRAS], ['BOSSES', BOSSES], ['VENDORS', VENDORS], ['PEOPLE', PEOPLE], ['BELLS', BELLS], ['KEYS', KEYS], ['MAPS', MAPS], ['SEA', SEA], ['TASKS', TASKS], ['HUNTS', HUNTS], ['ASKS', ASKS], ['XY', XY], ['SEATS', SEATS], ['GIVER', GIVERS], ['QUEST_GIVER', QUEST_GIVER], ['WISH_GONE', WISH_GONE],
-  ['JOURNAL', JOURNAL], ['JOURNAL_ACT3', JOURNAL_ACT3], ['OPENS', OPENS], ['STEPS', STEPS], ['GOAL_ACT', GOAL_ACT], ['ROOM_ACT', ROOM_ACT], ['AREA_ACT', AREA_ACT]]);
+  ['MEMORIES', MEMORIES], ['JOURNAL', JOURNAL], ['JOURNAL_ACT3', JOURNAL_ACT3], ['OPENS', OPENS], ['STEPS', STEPS], ['GOAL_ACT', GOAL_ACT], ['ROOM_ACT', ROOM_ACT], ['AREA_ACT', AREA_ACT]]);
 const kinds = {};
 for (const x of EXTRAS) kinds[x[0]] = (kinds[x[0]] || 0) + 1;
 console.log(`js/spots.js  ${placed.length} things of the 100% placed, ${EXTRAS.length} extras (${Object.entries(kinds).map(([k, n]) => n + ' ' + k).join(', ')}), `

@@ -492,6 +492,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 
 
+# Pieces for a place no game gets to, so no save ever maps them (none of the author's 94 does, read on
+# 13-Dec-2026, half of them past Act 3), and the Map drew them faint for good, as if they were left to find:
+NOWHERE = {
+    'Belltown_06_fisher',   # Belltown_06's attic, shut on all sides but its door, to Belltown_Room_Fisher, a scene the game doesn't have
+    'Cog_11_Destroyed',     # past Hang_08's «right2», a door switched off to a scene the game doesn't have
+}
+
+
 def main(game):
     aa = os.path.join(game, 'Hollow Knight Silksong_Data', 'StreamingAssets', 'aa', 'StandaloneLinux64')
     atl = os.path.join(aa, 'atlases_assets_assets', 'sprites', '_atlases')
@@ -802,6 +810,9 @@ def main(game):
     # nearest over them (Song_09b over Song_09b_top, its broken top edge showing); a tie keeps the
     # bundle's order.
     cells = [[lk['x'], lk['y'], lk['w'], lk['h'], lk['sx'], lk['sy']] for lk in looks]
+    lost = NOWHERE - {p['scene'] for p in pieces}
+    if lost:
+        sys.exit(f"{', '.join(sorted(lost))}: no such map piece any more (NOWHERE needs reading again)")
     PIECES = []
     for p in sorted(pieces, key=lambda p: -p['z']):
         if not p.get('cells'):
@@ -820,8 +831,8 @@ def main(game):
             e['hide'] = p['hide']
         if p['off'] is not False:
             e['off'] = p['off']
-        if not p['renderer']:
-            e['dark'] = 1          # its renderer is off in the scene file: never drawn
+        if not p['renderer'] or p['scene'] in NOWHERE:
+            e['dark'] = 1          # its renderer is off in the scene file, or no game gets there: never drawn
         if not p['active']:
             e['asleep'] = 1        # switched off in the scene file: only SetMapped switches it on
         if p['parent']:
@@ -941,7 +952,7 @@ def main(game):
            "   scene, a its area, st its first state (0 Hidden, 1 Rough,\n"
            "   2 Full); w its whole drawing, a CELLS index per sprite (ws: the rules of all but the last)\n"
            "   and tint (wc), -1 for none; r its rough sketch; hide (hideCondition), off (switched off),\n"
-           "   dark (its renderer off), asleep (switched off until mapped), parent (mappedParent), ifAll\n"
+           "   dark (its renderer off, or a place no game gets to), asleep (switched off until mapped), parent (mappedParent), ifAll\n"
            "   (mappedIfAllMapped), act3 (only once the Cradle has fallen: left out with no save).\n"
            "   The rules: true, or ['flag', f], ['is', f, v], ['has', f, v], ['lt', f, v], ['gt', f, v],\n"
            "   'not', 'all', 'any', over VARS.\n"

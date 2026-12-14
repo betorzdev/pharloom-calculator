@@ -22,8 +22,9 @@ What each is (read on 11-Oct-2026, in atlases_assets_assets/sprites/_atlases/):
                                          the Materium, the Crawbell (inventory, inventory_furniture_items)
     Bay_Lab_Key, I_fort_cell_key, Bay_Mansion_Key
                                          Sea of Sorrow's three: the Researcher's, the Brig's, the Bedchamber's
-    I_catchers_net_lure_duo, _trio       the Linecaster's lures as the inventory shows them once Hornet has the
-                                         Lava Lure, and then the Lifeblood Lure (key items)
+    T_cast_reel_lure_lava, _locket       the Lava Lure and the Lifeblood Lure, each alone (the inventory shows
+                                         them piled on the net, two dark heaps that look the same small)
+    I_catchers_net_single                the Linecaster's net, for what's caught and not given yet
     Hornet_icon_0000_R_psalm_cylinder_white
                                          the Sacred Cylinder: its relic's own icon (collectableitems.bundle,
                                          «R Librarian Melody Cylinder» typeIcon; the Psalm Cylinders' is the dark one)
@@ -43,7 +44,7 @@ WANT = {
     'inventory': ['I_slab_key', 'Hornet_Inv_pane_icons_0002_wish', 'Hornet_Inv_pane_icons_0003_journal', 'Hornet_Inv_pane_icons_0001_crest', 'I_map',
                   'I_token_of_faith', 'I_slab_key_gold', 'I_slab_key_brass', 'I_key_whiteward', 'cog_heart_pieces', '_0000_T_web_shot_broken',
                   'dock_key', 'belltown_house_key', 'Hornet_icon_0000_R_psalm_cylinder_white'],
-    'inventory_patch': ['Bay_Lab_Key', 'I_fort_cell_key', 'Bay_Mansion_Key', 'I_catchers_net_lure_duo', 'I_catchers_net_lure_trio'],
+    'inventory_patch': ['Bay_Lab_Key', 'I_fort_cell_key', 'Bay_Mansion_Key', 'T_cast_reel_lure_lava', 'T_cast_reel_lure_locket', 'I_catchers_net_single'],
     'inventory_furniture_items': ['farsight', 'materium', 'crawbell'],
     'wish': ['quest_icon_large__0008_gather', 'quest_icon_large_0006_herald'],
     'core': ['_0005_core_lever_02', 'Silk_Grub_small_cocoon'],
