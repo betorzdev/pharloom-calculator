@@ -3448,6 +3448,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 /* What else bites (step 6g, 1 A): the switch at the tools' left, the two glyphs and the lure said once,
    and the six things, their picture big, what each gives, and a row per place with its share and pin. */
 .rb-side { margin-right: auto; }
+/* The search gives way, so the two lists, it, Show and Order fit in one line; where they don't, it fills the first. */
+@media (min-width: 1240px) { .rb .hj-find { flex-basis: 14rem; } }
+@media (min-width: 900px) and (max-width: 1239px) { .rb .hj-find { max-width: none; margin-right: 0; } }
 .rb-side button i { margin-left: var(--sp-1); font-family: var(--font-num); font-style: normal; font-weight: 600; font-size: var(--fs-2xs); color: var(--muted); }
 .rb-g { flex: none; width: 14px; height: 14px; color: var(--accent); }
 .rb-g.is-had { color: var(--good); }
