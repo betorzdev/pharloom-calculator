@@ -239,7 +239,7 @@
       if (taken.has(i) || !ids.length) return;
       const left = ids.filter((id) => !had(id, own)), [b, ...more] = (left.length ? left : ids).map((id) => ({ id, p: RB.chance(id, group) })).sort((a, b) => b.p - a.p);
       add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: !left.length, name: pick(RB.BY_ID.get(b.id).name), bug: b.id,
-        sub: more.map((x) => pick(RB.BY_ID.get(x.id).name)).join(', '), more: left.length ? more.length : 0, water: { i, scene, x, y, kind, group, waits, chance: b.p }, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) });
+        sub: more.map((x) => pick(RB.BY_ID.get(x.id).name)).join(', '), others: left.length ? more.length : 0, water: { i, scene, x, y, kind, group, waits, chance: b.p }, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) });
     });
   };
   // What a species' water waits for: the Linecaster, the lure it bites, and what comes before that water is there (Needs chips).
