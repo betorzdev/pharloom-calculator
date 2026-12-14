@@ -918,9 +918,10 @@ for (const [kind, item, text, icon] of KEY_ITEMS) {
               left out, LIFT_OUT)
      hidden   what hides part of a room until Hornet walks in (Remasker, and the Unmasker of the
               "Secret Mask" rooms), one mark per room, had once all of them are uncovered: a room
-              has from one to ten, so one each would bury the map. The inverse ones (they cover
-              again as she leaves), the glow rims and the sound regions aren't a hidden place, and
-              neither is a name two objects of the room share: the save keeps one bool for them,
+              has from one to ten, so one each would bury the map. The inverse ones (they darken the
+              rest of the room while she's inside a place: gating.json inverse, by the component, not
+              its name, since 14-Dec-2026), the glow rims and the sound regions aren't a hidden place,
+              and neither is a name two objects of the room share: the save keeps one bool for them,
               whichever wrote last (Aqueduct_04's two Remasker New Sharp Ultra: true, then false
               again, in the author's saves; 14-Oct-2026).
    Each [kind, null, ['bool', Scene, id] (hidden: all of the room's), scene]. */
@@ -957,23 +958,28 @@ const LIFT_OUT = new Set(['Organ_01 Hornet_cage_rect_lift_organ (1)']);
      switches on, the demo's, or one only one mode has (Coral_37's Steel Soul mask) isn't asked for:
      the room is uncovered once the rest are. Nor (13-Dec-2026) is one off its scene, or one whose
      cover never tells its bool (gating.json unsaved), unless something else the save keeps says it;
+     nor (14-Dec-2026) an inverse one, which hides nothing (Dock_02b's two kept its corner on the Map
+     for good once the great gate's lever took them away: a player's report);
      and one only there before Act 3 (world 'normal') is no longer asked for once it begins. */
   const ways = new Set([...EXTRAS.filter((x) => WAY_KINDS.has(x[0])).flatMap((x) => boolsOf(x[2])), ...P.doors.wall.map(([s, id]) => ['bool', s, id])]
     .map((c) => (c[1] + '|' + c[2]).toLowerCase()));
+  if (![...GATE.values()].some((g) => g.inverse)) fail('gating.json has no inverse masks: run tools/extract-gating.py again');
   for (const [scene, list] of rooms) {
-    const leaves = [];
-    for (const [id] of list) {
+    const leaves = [], asked = [];
+    for (const r of list) {
+      const id = r[0];
       const g = gateOf(scene, id);
       const also = [...(g.inside && ways.has((scene + '|' + g.inside).toLowerCase()) ? [['bool', scene, g.inside]] : []), ...(g.removedBy || []).map((f) => ['flag', f]),
         ...(g.openedBy || []).map((o) => ['bool', scene, o])];
-      if (goesNowhere(scene, id) || g.mode || (g.unsaved && !also.length)) { leftOut.push(`mask ${scene} ${id}`); continue; }
+      if (goesNowhere(scene, id) || g.mode || g.inverse || (g.unsaved && !also.length)) { leftOut.push(`mask ${scene} ${id}`); continue; }
       if (g.world === 'normal') also.push(['flag', 'blackThreadWorld']);
       leaves.push(also.length ? ['any', ['bool', scene, id], ...also] : ['bool', scene, id]);
+      asked.push(r);
     }
     if (!leaves.length) continue;
-    // Their middle: those on the map (tools/map-point.js). One well off its scene doesn't count: Under_23's
+    // The middle of those asked for, on the map (tools/map-point.js). One well off its scene doesn't count: Under_23's
     // second covers the rock above the room, 54 units off its side.
-    const placed = list.filter((r) => typeof r[1] === 'number'), seen = placed.filter((r) => toMap(scene, r[1], r[2]));
+    const placed = asked.filter((r) => typeof r[1] === 'number'), seen = placed.filter((r) => toMap(scene, r[1], r[2]));
     const pts = seen.length ? seen : placed;
     if (pts.length) SCENE_AT.set(EXTRAS.length, [pts.reduce((a, r) => a + r[1], 0) / pts.length, pts.reduce((a, r) => a + r[2], 0) / pts.length]);
     const check = leaves.length > 1 ? ['all', ...leaves] : leaves[0];
@@ -1950,7 +1956,11 @@ const WISH_GONE = [];
     WISH_GONE.push('giver:' + lower(scene));
   }
   for (const scene of new Set(Object.values(Q.FROM).map((f) => f.board).filter(Boolean))) if (world(scene, 'QUEST_BOARD') === 'normal') WISH_GONE.push('board:' + lower(scene));
-  for (const k of ['giver:dust_shack', 'board:bonetown']) if (!WISH_GONE.includes(k)) fail(`${k} stays in Act 3 now: the people of gating.json need reading again`);
+  /* And the wishes offered only before it (js/quests.js when: every group of its tests asks for
+     blackThreadWorld false), as 'wish:<quest>': Pilgrim's Rest Supplies, Mort gone, and Bone Bottom
+     Supplies, Flick moved to the Survivors' Camp (14-Dec-2026, a player's report). */
+  for (const [q, e] of Object.entries(Q.CHAIN)) if (e.when && e.when.every((all) => all.some((t) => t.field === 'blackThreadWorld' && t.op === '==' && t.value === false))) WISH_GONE.push('wish:' + q);
+  for (const k of ['giver:dust_shack', 'board:bonetown', 'wish:Courier Delivery Pilgrims Rest']) if (!WISH_GONE.includes(k)) fail(`${k} stays in Act 3 now: the people of gating.json (a wish: js/quests.js when) need reading again`);
 }
 for (const [scene, key] of Object.entries(GIVER)) {
   if (!key) { GIVERS[scene] = null; continue; }
@@ -2070,13 +2080,14 @@ const TASKS = [], HUNTS = {}, ASKS = {};
   // A wish's earlier stage that asks for a thing (Sea of Sorrow's Lodestone): the wish is its last stage.
   const isStage = (q) => { for (let n = q; n; n = Object.keys(Q.CHAIN).find((x) => Q.CHAIN[x].prev === n)) if (isWish(n)) return true; return false; };
   const art = (n) => { if (!fs.existsSync(path.join(__dirname, '..', 'assets', 'map', n + '.webp'))) fail(`assets/map/${n}.webp is missing`); return n; };
-  const steel = (q) => (WI.quests[q] || {}).type === 'Steel Sentinel' ? 'steel' : null;
+  // The mode a wish is only in: the Steel Sentinel's, and the wiki's (js/collectibles.js WISHES: Queen's Egg, 'classic', as Styx is dead in Steel Soul).
+  const modeOf = (q) => (WI.quests[q] || {}).type === 'Steel Sentinel' ? 'steel' : (CO.WISHES.find((w) => w[2][0] === 'quest' && w[2][1] === q) || [])[5] || null;
   const task = (kind, quest, check, scene, x, y, icon, name, pick, alt) => {
     if (!onMap(scene)) { unplaced.push(`${kind} ${quest} ${scene}`); return; }
     const i = TASKS.length;
-    // What the game swaps out when Act 3 begins (its pickup under the room's «Normal World»): 'act3'.
-    const bs = savedOf(check), gone = bs.length && bs.every(([, s, id]) => gateOf(s, id).world === 'normal') ? 'act3' : null;
-    TASKS.push([kind, quest, check, proper(scene) || scene, icon, name || null, steel(quest), pick || null, gone, ...(alt ? [alt] : [])]);
+    // What the game swaps out when Act 3 begins (its pickup under the room's «Normal World»), and a wish offered only before it (WISH_GONE): 'act3'.
+    const bs = savedOf(check), gone = bs.length && bs.every(([, s, id]) => gateOf(s, id).world === 'normal') || WISH_GONE.includes('wish:' + quest) ? 'act3' : null;
+    TASKS.push([kind, quest, check, proper(scene) || scene, icon, name || null, modeOf(quest), pick || null, gone, ...(alt ? [alt] : [])]);
     const p = x == null ? null : Array.isArray(x) ? x : toMap(scene, x, y);
     if (p) XY['task:' + i] = p;
   };
@@ -2902,7 +2913,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               main objective's pin), quest its save name (js/quests.js), check as EXTRAS' plus
               ['held', collectable] and ['steel', scene] (a Steel Sentinel spot seen), picture
               under assets/map/, name the thing's (a wish's and an objective's are the quest's),
-              mode 'steel' when only Steel Soul has it, steel the spot's scene when the save
+              mode 'steel' when only Steel Soul has it, 'classic' when it doesn't, steel the spot's scene when the save
               chooses it (SteelQuestSpots), gone 'act3' when the game takes it away as Act 3 begins,
               alt { at, by, open, foe, vanish } for one of the places one thing may be in (a Flintbeetle's
               two, the Bellbeast's twelve stations): at the check that it's this one in this game,
@@ -2935,7 +2946,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               lists the wishes on theirs; tools/gen-people.js doesn't draw them again. 'room:who'
               for a wish someone else offers in that room
      QUEST_GIVER  such a wish → its 'room:who'
-     WISH_GONE  the givers and Wishwalls ('giver:<scene>', 'board:<scene>') gone once Act 3 begins
+     WISH_GONE  the givers, Wishwalls and wishes ('giver:<scene>', 'board:<scene>', 'wish:<quest>') gone once Act 3 begins
      JOURNAL  a Journal entry's key → { room: [before Act 3, Act 3] }: 1 its enemies roam there, 0 none
               there then, or [gauntlet ids]: only in their waves ('' an arena that's none of the 49);
               only the rooms that aren't 1 in both (js/journal-rooms.js has them all)

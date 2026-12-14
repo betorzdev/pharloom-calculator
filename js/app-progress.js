@@ -446,7 +446,9 @@
     const mode = !g || !App.game() ? null : m && m.steel ? 'steel' : 'classic';
     const pin = taskPin(g), taken = new Set(g ? g.taken || [] : []), own = App.game();
     const onMap = onMapNow();
-    const all = CO.WISHES.map((w, i) => ({ w, i })).filter(({ w }) => !mode || !w[5] || w[5] === mode).map(({ w, i }) => {
+    // Nor one no longer offered in this game and not done (Pilgrim's Rest Supplies in Act 3).
+    const shut = ({ w, i }) => !!own && !g.wishes.includes(i) && App.wishShut(wishQuest(w), own);
+    const all = CO.WISHES.map((w, i) => ({ w, i })).filter((x) => (!mode || !x.w[5] || x.w[5] === mode) && !shut(x)).map(({ w, i }) => {
       const main = w[0] === 'main-objectives', q = wishQuest(w) || TASK_QUEST[w[2][1]], e = (q && QU.CHAIN[q]) || {};
       const got = !!g && g.wishes.includes(i);
       // An objective of several stages says the one it's on (Strength of the Sea's three).

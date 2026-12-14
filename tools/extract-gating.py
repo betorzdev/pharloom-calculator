@@ -64,6 +64,11 @@ What it writes (read on 16-Oct-2026, patch 1.0.30000, against the 77 files of th
             unsaved  a Remasker or an Unmasker (a hidden corner's cover) whose `persistent` is unset: it
                      never tells its saved bool it was uncovered, which stays false for good (read on
                      13-Dec-2026; true in none of the author's saves, rooms entered up to 92 times)
+            inverse  a Remasker whose `inverse` is set: clear while Hornet is outside it and opaque
+                     once she's in, so it darkens the rest of the room from inside a place and covers
+                     nothing hidden (its code, Remasker.OnEnable and FadeWatch, read on 14-Dec-2026).
+                     Most aren't named so: Dock_02b's two («docks_giant_gate/Maskers») go with the
+                     great gate once its lever is pulled, unset for good in the 39 saves that did
             outside  it lies wholly off its scene (its tk2dTileMap's width and height): its colliders
                      and its parts', or its place for one with none. Left over from the scene it was copied from, or
                      parked: Slab_03's third lock, Song_19_entrance's side lever, Under_20's cocoons
@@ -538,6 +543,8 @@ def scan(game, only=None):
             masks = [read(o) for c, o in comps.get(gid, []) if c in ('Remasker', 'Unmasker')]
             if masks and not any((d.get('persistent') or {}).get('m_PathID') for d in masks):
                 r['unsaved'] = True
+            if masks and all(d.get('inverse') for d in masks):
+                r['inverse'] = True
             if outside(gid):
                 r['outside'] = True
             if any(not gos[g].m_IsActive and g not in woken for g in ch):
@@ -555,7 +562,7 @@ def scan(game, only=None):
             gone = sorted(set.intersection(*[set(r.get('removedBy', [])) for r in rs]))
             if gone:
                 m['removedBy'] = gone
-            for k in ('partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside', 'wish'):
+            for k in ('partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'inverse', 'outside', 'wish'):
                 vals = [r.get(k) for r in rs]
                 if vals[0] is not None and all(v == vals[0] for v in vals):
                     m[k] = vals[0]
@@ -585,7 +592,7 @@ def main(game, only=None, cache=None):
     if only:   # a look at some scenes, nothing written
         print(json.dumps({'items': items, 'receptacles': receptacles, 'doors': doors, 'people': people, 'memories': memories}, indent=1))
         return
-    kinds = {k: sum(1 for r in items.values() if k in r) for k in ('flags', 'removedBy', 'partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'outside', 'wish')}
+    kinds = {k: sum(1 for r in items.values() if k in r) for k in ('flags', 'removedBy', 'partner', 'world', 'mode', 'demo', 'never', 'inside', 'battle', 'withPerson', 'breaks', 'unsaved', 'inverse', 'outside', 'wish')}
     if kinds['flags'] < 25 or kinds['world'] < 100 or kinds['partner'] < 4 or len(receptacles) < 8:
         fail(f'too few of something ({kinds}, {len(receptacles)} receptacles): the components need reading again')
     if doors.get('hang_08|right1') != ['Song Knight', 'accepted']:
@@ -595,6 +602,8 @@ def main(game, only=None, cache=None):
     for key, quest in (('Song_27|Song_lever_side', 'Save City Merchant'), ('Shellwood_04b|Shellwood Twig Wall (1)', 'Save Courier Short')):
         if (items.get(key) or {}).get('wish') != [quest, 'accepted']:
             fail(f'{key} no longer goes with {quest}: the wishes that open a way need reading again')
+    if not (items.get('Dock_02b|Remasker New Sharp Ultra') or {}).get('inverse'):
+        fail('Dock_02b\'s great gate no longer reads as an inverse mask: the hidden corners need reading again')
     if 'clover_16' not in memories or 'clover_01' in memories:
         fail('Lost Verdania no longer reads as a memory (Clover_16), or Verdania does (Clover_01): the memories need reading again')
     out = {'items': dict(sorted(items.items())), 'receptacles': sorted(receptacles, key=lambda r: [str(x) for x in r]),

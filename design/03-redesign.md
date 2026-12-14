@@ -3247,6 +3247,18 @@ with the four that only stand in the flight off the Dauntilus. What wasn't had a
 and no save that took it: Bone_East_08's, up the shaft at its right end (the Treasure Tracker points to
 it), and Hang_06_bank's, under the hatch in the corridor's floor (struck open from above).
 
+**A player's report** (14 December 2026, Steel Soul in Act 3): four marks that don't go away, three
+of them the site's fault.
+
+- **Inverse covers hide nothing** (`inverse` in gating.json): they darken the rest of the room while
+  Hornet is inside a place. They were left out by name, and 42, in 32 rooms, aren't named so: Dock_02b's
+  two go with the great gate once its lever is pulled, so its corner stayed for good in 39 of the 59
+  saves that entered it. Three rooms lose their mark (Bay_01, Bone_East_11, Shadow_19: nothing else
+  in them can be had), and a corner's mark is in the middle of the covers it asks for, no others.
+- **Deliveries a game can't have**: Pilgrim's Rest Supplies and Bone Bottom Supplies are offered only
+  before Act 3 (`WISH_GONE`, from js/quests.js `when`), and Queen's Egg never in Steel Soul, where
+  Styx is dead. Off the Map, the Couriers' card, Liquid Lacquer's needs and the Tasks tab.
+
 ## Step 6i · A wish in progress on the Map
 
 13 December 2026. From the plasmium wishes: the first one's buds were on a layer off at first, and

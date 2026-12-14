@@ -298,7 +298,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de campana de buceo', en: 'Diving Bell Key', key: 'INV_NAME_DOCK_KEY' },
-        to: 'extra:1431',
+        to: 'extra:1428',
         check: 13,
         alt: null,
       },
@@ -940,7 +940,7 @@
       {
         kind: 'item',
         name: { es: 'Señuelo de saviavida', en: 'Lifeblood Lure', key: 'INV_NAME_LOCKET_LURE' },
-        to: 'extra:1452',
+        to: 'extra:1449',
         check: 127,
         alt: null,
       },
@@ -2951,7 +2951,7 @@
       {
         kind: 'key',
         name: { es: 'Llave del calabozo', en: 'Brig Key', key: 'INV_NAME_FORT_CELL_KEY' },
-        to: 'extra:1449',
+        to: 'extra:1446',
         check: 205,
         alt: null,
       },
@@ -5507,7 +5507,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5530,7 +5530,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5546,7 +5546,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5562,7 +5562,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5578,7 +5578,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5619,7 +5619,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5635,14 +5635,14 @@
       {
         kind: 'item',
         name: { es: 'Nido campana', en: 'Crawbell', key: 'INV_NAME_CRAWBELL' },
-        to: 'extra:1433',
+        to: 'extra:1430',
         check: 262,
         alt: null,
       },
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5665,7 +5665,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -5747,7 +5747,7 @@
         alt: null,
       },
     ],
-    'extra:1432': [
+    'extra:1429': [
       {
         kind: 'wish',
         name: {
@@ -5760,7 +5760,7 @@
         alt: null,
       },
     ],
-    'extra:1433': [
+    'extra:1430': [
       {
         kind: 'boss',
         name: { es: 'Padre Cuervón', en: 'Crawfather', key: 'NAME_CRAWFATHER' },
@@ -5769,7 +5769,7 @@
         alt: null,
       },
     ],
-    'extra:1434': [
+    'extra:1431': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -6990,7 +6990,7 @@
       {
         kind: 'item',
         name: { es: 'Cilindro de salmo', en: 'Psalm Cylinder', key: 'INV_NAME_R_PSALM_CYL' },
-        to: 'extra:14,extra:15,extra:16,extra:17,extra:18,extra:1446',
+        to: 'extra:14,extra:15,extra:16,extra:17,extra:18,extra:1443',
         check: 296,
         alt: null,
       },
@@ -7235,34 +7235,34 @@
         alt: null,
       },
     ],
-    'extra:1428': [
+    'extra:1425': [
       {
         kind: 'event',
         name: { es: 'Eva', en: 'Eva', key: 'CREST_UPG_SHRINE_MAIN' },
-        to: 'extra:1427',
+        to: 'extra:1424',
         check: 299,
         alt: null,
       },
     ],
-    'extra:1429': [
+    'extra:1426': [
       {
         kind: 'event',
         name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
-        to: 'extra:1428',
+        to: 'extra:1425',
         check: 300,
         alt: null,
       },
     ],
-    'extra:1430': [
+    'extra:1427': [
       {
         kind: 'event',
         name: { es: 'Vestiblasón', en: 'Vesticrest', key: 'UI_MSG_TITLE_EXTRASLOT_NAME' },
-        to: 'extra:1429',
+        to: 'extra:1426',
         check: 301,
         alt: null,
       },
     ],
-    'extra:1446': [
+    'extra:1443': [
       {
         kind: 'item',
         name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
@@ -7271,7 +7271,7 @@
         alt: null,
       },
     ],
-    'extra:1449': [
+    'extra:1446': [
       {
         kind: 'wish',
         name: { es: 'Mar del Pesar', en: 'Sea of Sorrow', key: 'QUEST_BAY_FINAL_TREASURE' },
@@ -7291,6 +7291,24 @@
         alt: null,
       },
     ],
+    'extra:1447': [
+      {
+        kind: 'item',
+        name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
+        to: 'tools:linecaster',
+        check: 126,
+        alt: null,
+      },
+    ],
+    'extra:1448': [
+      {
+        kind: 'item',
+        name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
+        to: 'tools:linecaster',
+        check: 126,
+        alt: null,
+      },
+    ],
     'extra:1450': [
       {
         kind: 'item',
@@ -7300,29 +7318,11 @@
         alt: null,
       },
     ],
-    'extra:1451': [
-      {
-        kind: 'item',
-        name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
-        to: 'tools:linecaster',
-        check: 126,
-        alt: null,
-      },
-    ],
-    'extra:1453': [
-      {
-        kind: 'item',
-        name: { es: 'Lanzasedales', en: 'Linecaster', key: 'BAY_LINECASTER_NAME' },
-        to: 'tools:linecaster',
-        check: 126,
-        alt: null,
-      },
-    ],
-    'extra:1452': [
+    'extra:1449': [
       {
         kind: 'key',
         name: { es: 'Llave de alcoba', en: 'Bedchamber Key', key: 'INV_NAME_MANSION_BEDROOM_KEY' },
-        to: 'extra:1450',
+        to: 'extra:1447',
         check: 304,
         alt: null,
       },
@@ -8317,7 +8317,7 @@
         alt: null,
       },
     ],
-    'extra:1241': [
+    'extra:1240': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8326,7 +8326,7 @@
         alt: null,
       },
     ],
-    'extra:1282': [
+    'extra:1280': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8335,7 +8335,7 @@
         alt: null,
       },
     ],
-    'extra:1294': [
+    'extra:1292': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8344,7 +8344,7 @@
         alt: null,
       },
     ],
-    'extra:1295': [
+    'extra:1293': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8353,7 +8353,7 @@
         alt: null,
       },
     ],
-    'extra:1363': [
+    'extra:1360': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8362,7 +8362,7 @@
         alt: null,
       },
     ],
-    'extra:1392': [
+    'extra:1389': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8371,7 +8371,7 @@
         alt: null,
       },
     ],
-    'extra:1397': [
+    'extra:1394': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8380,7 +8380,7 @@
         alt: null,
       },
     ],
-    'extra:1413': [
+    'extra:1410': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
@@ -8389,7 +8389,7 @@
         alt: null,
       },
     ],
-    'extra:1431': [
+    'extra:1428': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -9413,7 +9413,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
@@ -9533,7 +9533,7 @@
       {
         kind: 'key',
         name: { es: 'Llave de hogar campana', en: 'Bellhome Key', key: 'INV_NAME_BELL_HOUSE_KEY' },
-        to: 'extra:1432',
+        to: 'extra:1429',
         check: 93,
         alt: null,
       },
