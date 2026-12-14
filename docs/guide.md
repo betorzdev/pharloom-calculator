@@ -83,7 +83,11 @@ site's last tab closed, so the link pauses and a notice above the screen says so
 again, and so does **Import** on that profile (refused, the import opens as usual). The notice tells
 the player to choose «Permitir en todas las visitas» ("Allow on every visit"), after which the browser
 stops asking; and when the permission is back without a click (chosen so before, or given in another
-tab), coming back to the tab resumes the link by itself. A file
+tab), coming back to the tab resumes the link by itself. Since Chrome 159 the browser also
+refuses, with the permission given, a file in a folder it keeps sites out of: `~/Library`, where the
+game saves on macOS. A file dragged in from there is followed while that page stays open; after a
+reload the header says «no access» and the notice asks to import it again, dragging it in (no
+Resume button: it could never work). A file
 missing for a moment (the game, or Steam Cloud, replacing it as it saves) changes nothing: only
 after about 10 s of misses in a row does the header say «file missing», with a notice to find it,
 and the site still looks for it every 12 s and on coming back to the tab, following it again (and
@@ -1492,7 +1496,7 @@ language, country and the site's events (`screen` with `view` and `lang`, `lang`
 `part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
-`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused` or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
+`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
 plain ones: `share`, `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own

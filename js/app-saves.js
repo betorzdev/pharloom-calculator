@@ -50,7 +50,7 @@
      and the file: 'idle', 'reading', 'ready' (read: { name, snap, meta, restore }) or 'error'. */
   const imp = { n: 0, os: 'win', state: 'idle', file: null, fresh: false, copied: 0, sync: true, chosen: false };
   /* The link with the game (js/live.js): the linked slots ({ n: file name }), and the active
-     slot's watcher and what it says: '' (not linked), 'live', 'paused' or 'lost'. */
+     slot's watcher and what it says: '' (not linked), 'live', 'paused', 'blocked' or 'lost'. */
   const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null };
   /* The game's file picker. Game Pass keeps a profile as a file with a long name and no extension
      (see SYSTEMS below), which a .dat/.json filter hides, so on that tab it takes any file. */
@@ -371,6 +371,7 @@
   function enterHere(rec) {
     imp.n = 0;
     stopLive();
+    App.build = '';   // Free mode's, never a save's: left in the URL, a reload takes it for a link and goes back to Free mode (App.adoptBuild)
     scrollTo(0, 0);
     App.go('home', true);
     liveStart(rec);
@@ -378,7 +379,9 @@
 
   /* Links a slot to the game's file: the handle is stored, and the read permission is asked on
      the stored copy, inside the click (the browser doesn't carry the picker's grant over to the
-     copy read back from IndexedDB). → the record for liveStart, or null. */
+     copy read back from IndexedDB). Where the browser won't read the stored copy even so (a file
+     dragged in from ~/Library: js/live.js), this page follows the handle it was given, which it
+     does read; a later visit can't. → the record for liveStart, or null. */
   async function link(n, handle, name, stamp, askNow) {
     const stored = { handle, name, stamp };
     if (!(await L.links.put(n, stored))) return null;
@@ -387,7 +390,7 @@
     const rec = await L.links.get(n);
     if (!rec || !rec.handle) return stored;
     if (askNow) try { await rec.handle.requestPermission({ mode: 'read' }); } catch (e) { /* the watcher says paused */ }
-    return rec;
+    return (await L.fileSource(rec.handle, parseSave).read(stamp)).state === 'blocked' ? { ...rec, handle } : rec;
   }
 
   /* Going into a game, seen: the slot's Needle catches the light and its masks glow; then the
@@ -893,8 +896,14 @@
       <button type="button" class="btn btn-primary" data-act="saveImport" data-value="${b.n}">${esc(t('saveImportShort'))}</button>
     </div>`;
   };
-  // The notice above the screen when the link needs you: paused (a click to go on) or the file gone.
+  /* The notice above the screen when the link needs you: paused (a click to go on), the file gone,
+     or one the browser won't let the site read by itself (only dragging it in again brings it). */
   App.liveBanner = () => {
+    if (live.state === 'blocked') return `<div class="banner is-hint" role="status">
+      <span class="banner-tag">${esc(t('liveTag'))}</span>
+      <span class="banner-text">${esc(t('liveBlocked', { file: live.name }))}</span>
+      <button type="button" class="btn btn-primary" data-act="liveRelink">${esc(t('saveImportShort'))}</button>
+    </div>`;
     if (live.state !== 'paused' && live.state !== 'lost') return staleBanner();
     const paused = live.state === 'paused';
     return `<div class="banner is-hint" role="status">

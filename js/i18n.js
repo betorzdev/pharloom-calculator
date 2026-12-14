@@ -162,11 +162,14 @@
     liveUnlink:     { es: 'Dejar de seguir', en: 'Stop following' },
     liveState_live: { es: 'en vivo', en: 'live' },
     liveState_paused: { es: 'en pausa', en: 'paused' },
+    liveState_blocked: { es: 'sin acceso', en: 'no access' },
     liveState_lost: { es: 'sin archivo', en: 'file missing' },
     /* The option quoted is the label of Chrome's own prompt (IDS_PERMISSION_ALLOW_EVERY_VISIT, its
        es translation; es-419 says «Permitir en cada visita»). */
     livePaused:     { es: 'Este perfil sigue a {file}, pero el navegador vuelve a pedir permiso para leerlo. Elige «Permitir en todas las visitas» y no lo pedirá más.',
                       en: 'This profile follows {file}, but the browser asks again for permission to read it. Choose "Allow on every visit" and it won\'t ask again.' },
+    liveBlocked:    { es: 'Este navegador no deja que una web lea {file} por su cuenta en la carpeta donde está. Vuelve a importarlo, arrastrándolo, para poner el perfil al día.',
+                      en: 'This browser doesn\'t let a site read {file} by itself in the folder it\'s in. Import it again, dragging it in, to bring the profile up to date.' },
     liveLost:       { es: 'No se encuentra {file}: el perfil conserva lo que tenía y vuelve a seguir al juego en cuanto el archivo aparezca.',
                       en: '{file} can\'t be found: the profile keeps what it had and follows the game again as soon as the file is back.' },
     liveResume:     { es: 'Seguir', en: 'Resume' },
