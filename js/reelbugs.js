@@ -5,7 +5,8 @@
               (a PLACES key), hint (a HINTS key, what the game says of where it is), lure?
               ('lifeblood': it bites the Lifeblood Lure alone), hard (1 easy, 2, 3: the time to
               strike and the pulls it takes), likes?, dislikes? (Tools: sooner or later to bite) }
-     PLACES   the places' names, and the areas of the Map in each; HINTS the hints' texts
+     PLACES   the places' names, and the areas of the Map in each; HINTS the hints' texts; HUES a hint's
+              colour, its empty ring's on Scratch's board, which has the sixty in BUGS' order, four to a row
      WATERS   [scene, x, y, kind, group, w, waits?]: x, y in the map's pixels, on its surface, in the open
               (the generator's waterAt), kind 'water' or 'lava' (the Lava Lure's), w how wide that
               stretch of it is, in the scene's units; waits, what comes first: { act (the first it can
@@ -996,6 +997,32 @@
     },
   };
 
+  const HUES = {
+    RB_HINT_AQUEDUCT: '#7eadc5',
+    RB_HINT_CITADEL: '#fbdf67',
+    RB_HINT_DEEPCAVE: '#46b7a9',
+    RB_HINT_DOCKS: '#d49149',
+    RB_HINT_FARFIELDS: '#9dab57',
+    RB_HINT_GAMORGA: '#4377cd',
+    RB_HINT_GREYMOOR: '#aeebe7',
+    RB_HINT_KELPCAVES: '#54c3b5',
+    RB_HINT_KELPCAVES_PLASMIUM: '#54c3b5',
+    RB_HINT_LAVA: '#b9b9b9',
+    RB_HINT_MOSS: '#cdfca5',
+    RB_HINT_PEAK: '#89b5fc',
+    RB_HINT_SHELLWOOD: '#d6e082',
+    RB_HINT_SINNERSROAD: '#e6ab90',
+    RB_HINT_SLAB: '#e1ebfc',
+    RB_HINT_SPRINTMASTER_CAVE: '#9dab57',
+    RB_HINT_SWAMP: '#dffc8a',
+    RB_HINT_UNDERSEA: '#56add6',
+    RB_HINT_UNDERSTORE: '#d4d4d4',
+    RB_HINT_VERDANIA: '#7fe69f',
+    RB_HINT_WEAVE: '#99a1d9',
+    RB_HINT_WHITELAKE: '#a5ddf8',
+    RB_HINT_WISP: '#68c07d',
+  };
+
   const GROUPS = {
     'bay-blue-island': { bugs: { 'blue-prawn': 0.5, 'blue-tock': 1, 'deep-jelly': 0.3 }, rest: 1 },
     'bay-blue-island-basement': { bugs: { 'blue-prawn': 0.5, 'blue-tock': 0.25, 'deep-jelly': 0.15 }, rest: 1 },
@@ -1468,6 +1495,6 @@
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 
-  SS.reelbugs = { BUGS, PLACES, HINTS, GROUPS, WATERS, CATCHES, ONCE, OFF, GIFTS, BY_ID, chance, lureOf, watersOf };
+  SS.reelbugs = { BUGS, PLACES, HINTS, HUES, GROUPS, WATERS, CATCHES, ONCE, OFF, GIFTS, BY_ID, chance, lureOf, watersOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.reelbugs;
 })();
