@@ -128,8 +128,9 @@
   /* ── The file as a source ─────────────────────────────────────────────
      read(since) → { state: 'live' } when nothing changed since that stamp; { state: 'live', stamp,
      data } when it did and parse() took it; { state: 'paused' } without permission; { state: 'blocked' }
-     when the browser refuses the file with the permission granted; { state: 'lost' } when it's gone. A file that can't be read or that parse() refuses (caught mid-write)
-     counts as unchanged: the next tick tries again. */
+     when the browser refuses the file with the permission granted; { state: 'lost' } when it's gone.
+     A file that can't be read or that parse() refuses (caught mid-write) counts as unchanged: the
+     next tick tries again. */
   function fileSource(handle, parse) {
     const permission = async () => { try { return await handle.queryPermission({ mode: 'read' }); } catch (e) { return 'denied'; } };
     return {
@@ -158,8 +159,9 @@
   /* ── The watcher ──────────────────────────────────────────────────────
      watch({ source, since, onData(data, stamp), onState(state) }) → { resume(), stop(), check() }.
      state: 'live' | 'paused' | 'blocked' | 'lost'; paused goes back to live by itself when the
-     permission comes back (wake); blocked is only read again on coming back to the tab. onData is awaited before the next check, and whatever it
-     does with the stamp is its business: the watcher only remembers it to compare. A miss (the
+     permission comes back (wake); blocked is only read again on coming back to the tab. onData is
+     awaited before the next check, and whatever it does with the stamp is its business: the watcher
+     only remembers it to compare. A miss (the
      file not there) turns 'lost' only once the misses in a row span lostAfter; while lost it
      checks every slow, and the file found again is 'live' and taken in. ms, slow, lostAfter and
      now are there for the tests. */
