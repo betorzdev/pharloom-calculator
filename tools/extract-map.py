@@ -146,6 +146,11 @@ SEA_MARGIN = 5          # world units east of the sea's drawings to the map's ed
 # travel map shows the stop (the Bay Sub Travel Map's BaySubTravelMapButton playerDataBool): the Bay,
 # the Twin Isles, Clambite Cove and the Salty Shell always, the rest once found. Hatchery Rock (Armada,
 # the Dauntilus's stop) has no room on the map, nor a pin.
+# The pin says which stops there are, not where the mark goes: one pin does for both boats, and the
+# Bay's is at the Boatbug's end of the dock, with the Seaswimmer moored at the other, under the
+# house (found on 14-Dec-2026: 89 px off; the islands' pins, 4 to 9). So each mark goes where the
+# Seaswimmer itself lies in the stop's scene (SUBMERSIBLE), placed as any point of a scene.
+SUBMERSIBLE = 'submersible_outer'
 BOAT_PIN = re.compile(r'^Boat Pin( \(\d+\))?$')
 STOP_LIT = {'Bay_Island_Test': 'DiscoveredLocation_Reef', 'Bay_Island_Pillars': 'DiscoveredLocation_Pillars',
             'Bay_Island': 'DiscoveredLocation_Blue', 'Bay_Fort': 'DiscoveredLocation_Fort',
@@ -498,6 +503,29 @@ NOWHERE = {
     'Belltown_06_fisher',   # Belltown_06's attic, shut on all sides but its door, to Belltown_Room_Fisher, a scene the game doesn't have
     'Cog_11_Destroyed',     # past Hang_08's «right2», a door switched off to a scene the game doesn't have
 }
+
+
+def submersible_at(aa, scene):
+    """Where the Seaswimmer lies in a scene, in the scene's units: the one SUBMERSIBLE of its bundle."""
+    env = UnityPy.load(os.path.join(aa, 'scenes_scenes_scenes', scene.lower() + '.bundle'))
+    found = []
+    for o in env.objects:
+        if o.type.name != 'GameObject':
+            continue
+        go = o.read()
+        if go.m_Name != SUBMERSIBLE:
+            continue
+        comps = [(getattr(c, 'component', c)).deref() for c in go.m_Components]
+        t = next(c.read() for c in comps if c.type.name == 'Transform')
+        x = y = 0.0
+        while t:
+            x = x * t.m_LocalScale.x + t.m_LocalPosition.x
+            y = y * t.m_LocalScale.y + t.m_LocalPosition.y
+            t = t.m_Father.read() if t.m_Father.m_PathID else None
+        found.append((x, y))
+    if len(found) != 1:
+        raise ValueError(f'{scene}: {len(found)} {SUBMERSIBLE}, not one: where its Seaswimmer stop goes needs reading again')
+    return found[0]
 
 
 def main(game):
@@ -917,7 +945,14 @@ def main(game):
     if sorted(q['area'] for q in stops) != sorted(order[:1] + [a for a in SEA_PLACE if a != 'Galleon']):
         raise ValueError(f'the Seaswimmer\'s stops are {sorted(q["area"] for q in stops)}: STOP_LIT needs reading again')
     for q in sorted(stops, key=lambda q: order.index(q['area'])):
-        PINS.append(['seaswimmer', round((q['x'] - minx) * PPU), round((maxy - q['y']) * PPU), q['scene']] + ([q['lit']] if q['lit'] else []))
+        scene = q['scene']   # the pin's piece, a part of its scene (Bay_01_Main → Bay_01)
+        while scene.lower() not in seen['sizes'] and '_' in scene:
+            scene = scene[:scene.rindex('_')]
+        r, size = boxes.get(scene), seen['sizes'].get(scene.lower())
+        if not (r and r[2] and size):
+            raise ValueError(f'{q["scene"]}: no room or size to place its Seaswimmer stop by')
+        x, y = map_point(r, size, *submersible_at(aa, scene))
+        PINS.append(['seaswimmer', round(x), round(y), q['scene']] + ([q['lit']] if q['lit'] else []))
 
     out = os.path.join(ROOT, 'assets', 'map')
     os.makedirs(out, exist_ok=True)
@@ -947,7 +982,8 @@ def main(game):
            "   the rest, then the Songclave's and the Bellhome's benches, which the game doesn't pin, then\n"
            "   the Flea Caravan's own pin at each of its four stops (kind: caravan; lit once seen). The open\n"
            "   sea's come last: its islands' benches, then the Seaswimmer's stops (kind: seaswimmer; lit as\n"
-           "   its travel map shows the stop, DiscoveredLocation_*).\n"
+           "   its travel map shows the stop, DiscoveredLocation_*), each where the Seaswimmer lies in its\n"
+           "   scene: the game's pin does for the Boatbug too, and the Bay's is on her end of the dock.\n"
            "   PIECES: each map piece, in the order the game draws them (the farthest first): s its\n"
            "   scene, a its area, st its first state (0 Hidden, 1 Rough,\n"
            "   2 Full); w its whole drawing, a CELLS index per sprite (ws: the rules of all but the last)\n"
