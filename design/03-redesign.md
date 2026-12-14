@@ -59,6 +59,7 @@ the work up reads it first, then the step it's on.
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
 | 1j | The repo's links: in the header, the footer's last row, the star and where to report a bug | **Built** (14 Dec; Albert chose 1A, 2A, 3A, 4A) | `140-github-link-variants.html` (drawn, not kept) |
+| 1k | Share: sending the site to someone, and the picture its link shows | **Built** (14 Dec; Albert chose 1A, 2A) | `141-share-variants.html` (drawn, not kept) |
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
@@ -3220,6 +3221,26 @@ GitHub» in one last row with Privacy and the legal notice, B in the author's se
 Built: `.mh-git` and `.colophon-row` (`css/app.css`), `REPO` and `renderColophon` (`js/app.js`). The
 header's shows from 1200 px, not from the 1100 where the donation link leaves: at 1100 it pushed the
 Spanish title 18 px off the middle. The event `github` says which link is clicked.
+
+## Step 1k · Share sends the site
+
+14 December 2026. Share copied the root's address and nothing else: 27 clicks from some 5,270
+visitors since October, half of them on a phone, where it didn't open the phone's own sheet. A card
+of your game to share was proposed and turned down: what it's for is sending the site to someone by
+WhatsApp, Discord and the like (Albert), not your game. So two things count: one tap to the app, and
+what the link looks like when it arrives, which was a shot from October («BETA», six tabs, no Sea of
+Sorrow).
+
+`141-share-variants.html`, over the real Your game, with the link as Discord and WhatsApp show it:
+1 · Share on a computer, **A** a short list as the language's, B a plate with the link's picture and
+the apps as icons, C only the copy, with the word saying so; 2 · the link's picture, **A** Hornet on
+her bench over the Map with the site's name, B Your game as it is today, C the Map in a browser's
+window. Albert's choice: A in both. Decided without a page: on a phone, the system's sheet; the link
+is the front page in the language you read the site in, so its picture comes in it too.
+
+Built: `headMenu` (`js/app.js`), the header's two lists, one open at a time (css `.mh-menu`);
+`tools/site-card.py` draws the picture, without the Map's area names, which half showed behind the
+marks. The event `share` says how it was sent (`via`).
 
 ## Step 6h · Marks nobody can finish
 

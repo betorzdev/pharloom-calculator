@@ -362,7 +362,7 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The language (the sibling's design/29-language-selector.html): what's chosen and a chevron (its
    name on a wide screen, its code on a phone) and, under it, a short list: each language by its
    own name, the chosen one in bone behind the diamond. */
-.langsel { position: relative; display: flex; align-items: center; }
+.langsel, .sharesel { position: relative; display: flex; align-items: center; }
 .mh-tools > .langsel:not(:last-child)::after {
   content: ''; position: absolute; top: 50%; right: calc(var(--tools-gap) / -2 - 0.5px);
   width: 1px; height: var(--sp-4); transform: translateY(-50%); background: var(--line-ctl);
@@ -407,23 +407,27 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 @keyframes ask-hop-again { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
 .lang-btn[aria-expanded="true"] { color: var(--ink-strong); text-decoration-color: var(--accent); }
 .lang-code { display: none; }
-.lang-menu {
+.mh-menu {
   position: absolute; z-index: 2; top: calc(100% + var(--sp-2)); left: calc(var(--sp-4) * -1); min-width: max-content;
   max-height: calc(100dvh - var(--sp-16) * 2); overflow-y: auto; margin: 0; padding: var(--sp-2) 0; list-style: none;
   background: var(--card); border: 1px solid var(--line-panel); box-shadow: var(--shadow-md);
 }
-.lang-menu a {
+.mh-menu :is(a, button) {
   display: flex; align-items: center; gap: var(--sp-3); min-height: var(--ctl-sm); padding: 0 var(--sp-8) 0 var(--sp-4);
   font-size: var(--fs-sm); color: var(--ink-2); text-decoration: none; white-space: nowrap;
   transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.lang-menu a::before { content: ''; flex: none; width: var(--diamond); height: var(--diamond); transform: rotate(45deg); }
-.lang-menu a[aria-current="true"] { color: var(--ink-strong); }
-.lang-menu a[aria-current="true"]::before { background: var(--accent); }
-.lang-menu a:is(:hover, :focus-visible) { color: var(--accent-ink); background: var(--accent-soft); }
-.lang-menu a:focus-visible { outline-offset: calc(var(--sp-half) * -1); }   /* inside the list, which clips */
+.mh-menu a::before { content: ''; flex: none; width: var(--diamond); height: var(--diamond); transform: rotate(45deg); }
+/* Share's list (design/03-redesign.md, step 1k): each thing by its mark, with no diamond. */
+.mh-menu.is-share a::before { content: none; }
+.mh-menu.is-share button { width: 100%; }
+.mh-menu svg { flex: none; width: var(--sp-4); height: var(--sp-4); }
+.mh-menu a[aria-current="true"] { color: var(--ink-strong); }
+.mh-menu a[aria-current="true"]::before { background: var(--accent); }
+.mh-menu :is(a, button):is(:hover, :focus-visible) { color: var(--accent-ink); background: var(--accent-soft); }
+.mh-menu :is(a, button):focus-visible { outline-offset: calc(var(--sp-half) * -1); }   /* inside the list, which clips */
 /* Open, the list falls over the screen bar, which is stuck above the header's own layer. */
-.masthead.is-lang-open { position: relative; z-index: 40; }
+.masthead.is-menu-open { position: relative; z-index: 40; }
 
 /* ── The screen bar ──────────────────────────────────────────────────────
    The pages of the game's pause menu: their names in the serif, in lowercase. Stuck at the top
@@ -730,7 +734,7 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   .lang-name { display: none; }
   .lang-code { display: inline; }
   /* At the right edge, the list opens leftwards. */
-  .lang-menu { left: auto; right: calc(var(--sp-4) * -1); }
+  .mh-menu { left: auto; right: calc(var(--sp-4) * -1); }
   .title { font-size: var(--fs-lg); text-align: left; letter-spacing: var(--track-title); }
   /* The bar, on a phone: the five tabs spread out in one row. */
   .nav-tabs { justify-content: space-between; gap: 0 var(--sp-3); }

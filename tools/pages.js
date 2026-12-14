@@ -138,7 +138,7 @@ ${more}
 }
 
 /* The preview card's image: the page's language's. */
-const ogImage = (lang) => SITE + 'assets/site/' + (lang === 'es' ? 'og-es.jpg' : 'og.jpg');
+const ogImage = (lang) => SITE + 'assets/site/' + (lang === 'es' ? 'card-es.jpg' : 'card.jpg');
 
 /* The page's own structured data: on a home, the site itself (what a result names it); its
    questions; and, below the home, where it sits. */
