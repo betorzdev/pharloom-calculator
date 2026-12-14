@@ -69,7 +69,9 @@ test('on the Map she is where the game wakes her, her feet on the ground under i
   const near = (a, b) => !!a && !!b && Math.abs(a.x - b.x) < 0.11 && Math.abs(a.y - b.y) < 0.11;
   // A scene's point on its own room's box, or on its host's for an additive scene (the Flea Caravan's).
   const hostOf = (s) => { let h = s; if (!P.sizes[s]) while (h.includes('_') && !P.sizes[h]) h = h.slice(0, h.lastIndexOf('_')); return h; };
-  const onMap = (s, x, y) => { const h = hostOf(s), z = P.sizes[h]; return z ? R.mapPoint(h, x, y, z[0], z[1]) : null; };
+  // The Abyss's shaft: its top end (from 967.5, the game's own trigger) is drawn apart, by its own box.
+  const boxOf = (h, y) => (h === 'abyss_09' && y > 967 ? 'Abyss_09_top' : h);
+  const onMap = (s, x, y) => { const h = hostOf(s), z = P.sizes[h]; return z ? R.mapPoint(boxOf(h, y), x, y, z[0], z[1]) : null; };
   // Every bench the card knows and every bench pin's room: sitting on her bench's own foot, just
   // under its RestBench (two units for a toll bench), inside her room's box; where the map draws no
   // room for it (an interior), on the game's own pin for it, or the point the game has for the room.

@@ -17,6 +17,9 @@
        (13-Dec-2026). With no such door, none: the Map puts it at that room's point.
      · A point well outside its room's box is something parked off the scene: none. One just
        outside (a foot under the scene's floor, a walker leaving by the edge) is brought in to it.
+     · A room whose map draws only its two ends (ENDS: the shaft out of the Abyss, 1023 high, whose
+       middle would fall over the Deep Docks): a point in either end goes as the game places it there,
+       and one between them in the gap, in order up it (14-Dec-2026, a player's report).
    toRoom places a point in its own room only (no door): the benches against the map's pins and
    where Hornet wakes, which are the game's own pins in an interior.
    drawn(scene, x, y) says whether the Map draws that point of it as the scene's own room, parts
@@ -35,6 +38,23 @@ const ROOM_OF = new Map(Object.entries(M.ROOMS).map(([k, r]) => [k.toLowerCase()
 const DRAWN = path.join(__dirname, '..', 'kb', 'data', 'game', 'map-drawn.json');
 const ENTRANCES = path.join(__dirname, '..', 'kb', 'data', 'game', 'entrances.json');
 
+/* scene: [the part drawn as its top end, by its own box; the part its bottom end reaches up to]. */
+const ENDS = { abyss_09: ['Abyss_09_top', 'Abyss_09_up_connection'] };
+const drawnBox = (s) => {
+  const e = M.PIECES.find((p) => p.s === s);
+  if (!e) throw new Error(`map-point: the map draws no ${s} (ENDS)`);
+  return M.CELLS[e.w[0][0]];
+};
+// own: the point by its room's box; f: how far down the scene it is, 0 to 1.
+function betweenEnds([top, bottom], own, f) {
+  const r = M.ROOMS[top], a = drawnBox(top), b = drawnBox(bottom), end = a[1] + a[3], start = b[1];
+  const high = r[1] + f * r[3];
+  if (own.y >= start) return own;
+  if (high <= end) return { x: own.x, y: high };
+  const from = (end - r[1]) / r[3], to = f + (start - own.y) / r[3];
+  return { x: Math.min(Math.max(own.x, b[0]), b[0] + b[2]), y: end + ((f - from) / (to - from)) * (start - end) };
+}
+
 module.exports = (sizes, patch) => {
   if (!fs.existsSync(ENTRANCES)) throw new Error('map-point: kb/data/game/entrances.json is missing: run tools/extract-entrances.py');
   const E = JSON.parse(fs.readFileSync(ENTRANCES, 'utf8'));
@@ -47,8 +67,9 @@ module.exports = (sizes, patch) => {
   function toRoom(scene, x, y) {
     const host = hostOf(scene);
     const r = ROOM_OF.get(host), size = sizes[host];
-    const p = r && size && x != null && y != null ? R.mapPoint(host, x, y, size[0], size[1]) : null;
+    let p = r && size && x != null && y != null ? R.mapPoint(host, x, y, size[0], size[1]) : null;
     if (!p) return null;
+    if (ENDS[host]) p = betweenEnds(ENDS[host], p, 1 - y / size[1]);
     const out = Math.max(r[0] - p.x, p.x - r[0] - r[2], 0) + Math.max(r[1] - p.y, p.y - r[1] - r[3], 0);
     if (out > 12) return null;
     const px = Math.min(Math.max(p.x, r[0]), r[0] + r[2]), py = Math.min(Math.max(p.y, r[1]), r[1] + r[3]);
