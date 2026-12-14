@@ -2615,6 +2615,34 @@ const STEPS = [], GOAL_ACT = {};
   }
 }
 
+/* What lava covers for good: the lava a gauntlet raises stays where it stops (reelbugs.json, a lava whose
+   `when` is one flag: tools/extract-reelbugs.py RISEN), so what lies under it and wasn't had by then is gone:
+   the Far Fields' gauntlet leaves it at 241.8 of Bone_East_LavaChallenge, over the hidden chamber at 190 (14-Dec-2026).
+   Not the climb out of the Abyss: its lava is only there coming in from the church above («Check Entry», top1),
+   and from below, by Abyss_13, the shaft is as it was. */
+{
+  const FROM_BELOW = new Set(['Abyss_09']);
+  const { waters } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kb', 'data', 'game', 'reelbugs.json'), 'utf8'));
+  const risen = Object.entries(waters).flatMap(([scene, ws]) => ws.filter((w) => w.kind === 'lava' && (w.when || []).length === 1 && w.when[0][1] === true).map((w) => [scene, w.y, w.when[0][0]]));
+  for (const scene of FROM_BELOW) if (!risen.some((r) => r[0] === scene)) fail(`${scene} has no risen lava any more (FROM_BELOW)`);
+  const hidden = new Map(P.kept.hidden.map(([s, id, , , y]) => [(s + '|' + id).toLowerCase(), y]));
+  for (const [scene, top, flag] of risen) {
+    if (FROM_BELOW.has(scene)) continue;
+    let under = 0;
+    for (const x of EXTRAS) {
+      if (x[3] !== scene) continue;
+      const ys = savedOf(x[2]).map(([, s, id]) => ((P.objects[s.toLowerCase()] || {})[id] || [])[1] ?? hidden.get((s + '|' + id).toLowerCase()));
+      if (!ys.length || ys.some((y) => typeof y !== 'number')) fail(`${scene} ${JSON.stringify(x[2])}: no height, so whether its lava covers it isn't known`);
+      if (ys.some((y) => y >= top)) continue;
+      if (x[5] && (x[5].lost || x[5].gone)) fail(`${x[0]} ${scene} goes before its lava rises: which says it?`);
+      while (x.length < 5) x.push(null);
+      x[5] = { ...(x[5] || {}), lost: ['flag', flag], person: 'RISEN_LAVA' };
+      under++;
+    }
+    if (!under) fail(`${scene}: nothing under its risen lava, where there was a chamber`);
+  }
+}
+
 /* The memories (gating.json memories: GameManager.IsMemoryScene) with something marked in them, and
    the boss whose fall closes each for good: what takes Hornet in is switched off with it (the
    thread_memory of Clover_01, Ant_Queen, Shellwood_11b and Coral_Tower_01, by their defeated flags;
@@ -2811,7 +2839,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries; what a gauntlet's lava covers), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as

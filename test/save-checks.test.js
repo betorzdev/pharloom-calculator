@@ -209,8 +209,8 @@ test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes 
   assert.ok(broken.extras.includes(two) && !broken.lostExtras.includes(two), 'broken first: had');
   assert.deepEqual(F.gameOf(F.toSnapshot({ ...base, visitedShellwood: true })).lostExtras, away.lostExtras, 'the slot keeps it');
   assert.ok(!F.game({ ...base }).lostExtras.includes(two), 'still there');
-  // Only Grindle's, the Dauntilus and the bank's Snitchfly: another that goes with someone needs its own words on the card.
-  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE', 'ROSARY_THIEF']);
+  // Only Grindle's, the Dauntilus, the bank's Snitchfly and a gauntlet's lava: another that goes with someone needs its own words on the card.
+  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE', 'RISEN_LAVA', 'ROSARY_THIEF']);
   // A slot kept while they were locks still has them.
   const old = 'lock ' + JSON.stringify(['bool', 'Bone_12', 'jail_door (1)']);
   assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(one));
@@ -383,6 +383,18 @@ test('6k: what\'s left in the High Halls\' bank goes once its Snitchfly comes', 
   assert.ok(F.gameOf(F.toSnapshot(robbed)).lostExtras.includes(i), 'the slot keeps it');
   const had = F.game(robbed, bools(['Hang_06_bank', 'Chest']));
   assert.ok(had.extras.includes(i) && !had.lostExtras.includes(i), 'had first: had');
+});
+
+test('6k: what the Far Fields\' gauntlet leaves under its lava is gone once it\'s won', () => {
+  const room = 'Bone_East_LavaChallenge', won = { ...base, completedLavaChallenge: true };
+  const wall = extraOf('wall', room, 'explode_wall (3)'), all = SP.EXTRAS.flatMap((x, i) => (x[3] === room ? [i] : []));
+  assert.equal(all.length, 5, 'three walls, the shards and the corner');
+  assert.ok(all.every((i) => F.game(won).lostExtras.includes(i) && !F.game(base).lostExtras.includes(i)));
+  assert.ok(F.gameOf(F.toSnapshot(won)).lostExtras.includes(wall), 'the slot keeps it');
+  const had = F.game(won, bools([room, 'explode_wall (3)']));
+  assert.ok(had.extras.includes(wall) && !had.lostExtras.includes(wall), 'broken first: had');
+  // The Abyss's climb is still open from below once its lava is up.
+  assert.ok(!SP.EXTRAS.some((x) => x[3] === 'Abyss_09' && x[5] && x[5].lost));
 });
 
 test('6k: Hunter\'s March\'s fifth gauntlet is lost once the game can\'t put it there', () => {

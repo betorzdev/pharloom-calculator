@@ -91,3 +91,9 @@ test('a wish in progress is on the Map by itself, and each wish has its own pin 
   assert.match(card, /wishRow\(x, m\.quests\)/);
   assert.ok(!card.includes('huntAbs'), 'no «Hunt» of the whole card');
 });
+
+test('only a water\'s mark carries «+n»: an extra\'s own `more` is an object, and drew «+NaN» on every one', () => {
+  const pin = MAP.slice(MAP.indexOf('const pinSvg'), MAP.indexOf('const TICK_SHAPE'));
+  assert.ok(pin.includes("num(m.others)") && !/\bm\.more\b/.test(pin));
+  assert.match(read('js/app-reelbugs.js'), /others: left\.length \? more\.length : 0/);
+});
