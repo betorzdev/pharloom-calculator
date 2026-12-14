@@ -104,3 +104,14 @@ test('a mask well off its scene doesn\'t pull its room\'s hidden corner (Under_2
   const i = SP.EXTRAS.findIndex((x) => x[0] === 'masked' && x[3] === 'Under_23');
   near(SP.XY['extra:' + i], [1190.4, 963.3], 1, 'the corner of Under_23');
 });
+
+test('the shaft out of the Abyss: its marks go between the two ends the map draws, in order up it', () => {
+  // 1023 high, the map draws its ends alone; by the room's box its walls fell over the Deep Docks.
+  const M = globalThis.SS.map, SP = globalThis.SS.spots;
+  const cell = (s) => M.CELLS[M.PIECES.find((p) => p.s === s).w[0][0]];
+  const top = cell('Abyss_09_top'), foot = cell('Abyss_09_up_connection');
+  const at = ['explode_wall (3)', 'explode_wall (4)', 'explode_wall 4', 'Abyss_Collapse_Wall']
+    .map((id) => SP.XY['extra:' + SP.EXTRAS.findIndex((x) => x[3] === 'Abyss_09' && x[2][2] === id)]);
+  for (const [x, y] of at) assert.ok(y >= top[1] + top[3] && y <= foot[1] && x >= foot[0] && x <= foot[0] + foot[2], `${x},${y}`);
+  at.slice(1).forEach((p, i) => assert.ok(p[1] < at[i][1], 'the higher in the shaft, the higher on the map'));
+});

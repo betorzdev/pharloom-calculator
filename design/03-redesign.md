@@ -3117,6 +3117,10 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
   Lace's tower or up the hub's shaft is gone once it begins (`gone: 'act3'`; `tools/gen-spots.js`, by the rooms the
   game's map drops and their _Destroyed scenes). No save of 54 in Act 3 had anything more there. The Ventrica's hub
   and Cog_10 stay open.
+- **The shaft out of the Abyss** (14 December, the same player): Abyss_09 is 1023 high and the map draws its two ends
+  alone, so what is in between (four walls, a Skullwing) fell over the Deep Docks. It goes in the gap between the
+  two ends now, in order up it, and the top end's points where the game has them (`tools/map-point.js` ENDS). Two of
+  the walls are floor rocks a player can leave unbroken: the escape goes past them (read in the scene).
 
 Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right (four hits). Read again
 on 14 December: no save of 96 has it broken and the nook behind it is empty, but nothing covers it or shuts the way.
