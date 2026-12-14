@@ -596,7 +596,8 @@ dimmed with a green tick on its corner, whole again under the pointer or once pi
 saying how it was had; the search finds it too. In Free mode it brings back what you've marked.
 What the game has taken away from your game goes with it, dimmed the same with a grey cross where
 the tick goes, its card saying «No longer there» and why: what the game swaps out when Act 3
-begins (rosary strings, shard caches, walls and doors of a room's «before» state, Bone Bottom's
+begins (rosary strings, shard caches, walls and doors of a room's «before» state, what was left in
+the Cradle before its fall, Bone Bottom's
 Wishwall, Crull and Benjin and Mooshka's first camp with their wishes, the bosses whose fight was
 only in that world) in an Act 3 game that didn't get it, Garmond & Zaza's duel once they settle in
 Songclave (the game also moves them there when Act 3 begins), what was left aboard the Dauntilus once

@@ -3113,6 +3113,11 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
   Bone_East_LavaChallenge, and the walls, the shards and the corner under it are gone once it's won
   (`person: 'RISEN_LAVA'`, from the lava's height in reelbugs.json). The Abyss's climb isn't: from below, the shaft is as it was.
 
+- **Act 3 swaps the Cradle for its ruins** (14 December, the same player): what wasn't had in Cradle_01 to 03, atop
+  Lace's tower or up the hub's shaft is gone once it begins (`gone: 'act3'`; `tools/gen-spots.js`, by the rooms the
+  game's map drops and their _Destroyed scenes). No save of 54 in Act 3 had anything more there. The Ventrica's hub
+  and Cog_10 stay open.
+
 Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right (four hits). Read again
 on 14 December: no save of 96 has it broken and the nook behind it is empty, but nothing covers it or shuts the way.
 
