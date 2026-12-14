@@ -397,6 +397,11 @@ test('6k: what the Far Fields\' gauntlet leaves under its lava is gone once it\'
   assert.ok(!SP.EXTRAS.some((x) => x[3] === 'Abyss_09' && x[5] && x[5].lost));
 });
 
+test('6k: the Sands of Karak\'s wall the game leaves switched off has no mark, its hidden corner does', () => {
+  assert.equal(extraOf('wall', 'Coral_23', 'Breakable Wall'), -1);
+  assert.ok(extraOf('masked', 'Coral_23', 'Remasker New') >= 0);
+});
+
 test('6k: Hunter\'s March\'s fifth gauntlet is lost once the game can\'t put it there', () => {
   const id = 'hunters-march-5';
   const lost = (pd) => F.game({ ...base, ...pd }).lostGauntlets.includes(id);

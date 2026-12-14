@@ -3113,8 +3113,10 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
   Bone_East_LavaChallenge, and the walls, the shards and the corner under it are gone once it's won
   (`person: 'RISEN_LAVA'`, from the lava's height in reelbugs.json). The Abyss's climb isn't: from below, the shaft is as it was.
 
-Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right (four hits). Read again
-on 14 December: no save of 96 has it broken and the nook behind it is empty, but nothing covers it or shuts the way.
+Out of the Map (14 December): the Sands of Karak's wall (Coral_23). It looks whole and solid, but its script is
+switched off in the scene (`breakable_wall_v2`, m_Enabled 0) and nothing switches it on: Albert struck it in the game
+and nothing happened, and no save of 96 has it broken (`tools/gating.js` NEVER). Every saved thing of every scene was
+swept for a switched-off script: no other wall with a mark stays shut by it.
 
 ## Step 6l · The best water's mark
 

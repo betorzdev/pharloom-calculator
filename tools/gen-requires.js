@@ -134,7 +134,7 @@ const EVENTS = {
   // The Green Prince's cell opened (js/spots.js EXTRAS lock of Dust_02, UnlockedDustCage; Green_Prince.wiki).
   'prince-freed': ['pe:green-prince', 'npc:green-prince:dust_02', ['flag', 'UnlockedDustCage']],
   // Eva's first gift: the Hunter Crest evolved (js/spots.js EXTRAS eva).
-  'hunter-v2': ['text:CREST_UPG_SHRINE_MAIN', 'extra:1428', ['crest', 'Hunter_v2']],
+  'hunter-v2': ['text:CREST_UPG_SHRINE_MAIN', 'extra:1427', ['crest', 'Hunter_v2']],
   // Vog met at her camp above the Putrified Ducts' Bellway, so she joins the caravan (MetTroupeHunterWild; Vog.wiki).
   'vog-met': ['pe:flea-tracker', 'npc:flea-tracker:bellway_aqueduct', ['flag', 'MetTroupeHunterWild']],
   'kratt-freed': ['pe:flea-lech', 'npc:flea-lech:greymoor_24', ['flag', 'CaravanLechReturnedToCaravan']],
@@ -163,7 +163,7 @@ const EVENTS = {
   'visited-shellwood': ['area:SHELLWOOD', null, ['flag', 'visitedShellwood']],
   'visited-greymoor': ['area:GREYMOOR', null, ['flag', 'visitedGreymoor']],
   'visited-enclave': ['area:ENCLAVE', 'bell:bellShrineEnclave', ['flag', 'visitedEnclave']],
-  'visited-ward': ['area:WARD', 'extra:1061', ['flag', 'visitedWard']],
+  'visited-ward': ['area:WARD', 'extra:1060', ['flag', 'visitedWard']],
   'chapel-maid-met': ['pe:churchkeeper', 'npc:churchkeeper:tut_03', ['flag', 'churchKeeperIntro']],
   // Ballow gone to the diving bell (The Dark Below) and to the sauna (js/people.js here; Ballow.wiki).
   'ballow-bell': ['pe:ballow', 'task:89', ['flag', 'BallowMovedToDivingBell']],
@@ -176,8 +176,8 @@ const EVENTS = {
   // The Vaultborn freed, so the Whispering Vaults' second gauntlet is on (js/spots.js OPENS freed).
   'vaultborn-freed': ['text:NAME_SCHOLAR', null, ['flag', 'scholarAcolytesReleased']],
   // Eva's Vesticrest and its second slot (js/spots.js EXTRAS eva).
-  'vest-yellow': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1429', ['flag', 'UnlockedExtraYellowSlot']],
-  'vest-blue': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1430', ['flag', 'UnlockedExtraBlueSlot']],
+  'vest-yellow': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1428', ['flag', 'UnlockedExtraYellowSlot']],
+  'vest-blue': ['text:UI_MSG_TITLE_EXTRASLOT_NAME', 'extra:1429', ['flag', 'UnlockedExtraBlueSlot']],
   // The Soul Snare built (soulSnareReady; Silk_and_Soul.wiki).
   'snare-ready': ['wish:Silk Defeat Snare', 'giver:song_enclave', ['flag', 'soulSnareReady']],
   'pavo-met': ['pe:bellhart-greeter', 'npc:bellhart-greeter:belltown', ['flag', 'BelltownGreeterMetTimePassed']],
@@ -267,8 +267,8 @@ const WHEN = {
   metAntQueenNPC: ['ev:karmelita-met'],
   slab_cloak_battle_completed: ['ev:slab-cloak'],
   // A shop's needs (js/how.js HOW): the Ruined Tool shown to the Forge Daughter or the Twelfth Architect (Silkshot.wiki).
-  ForgeDaughterMentionedWebShot: ['extra:1066'],
-  ArchitectMentionedWebShot: ['extra:1066'],
+  ForgeDaughterMentionedWebShot: ['extra:1065'],
+  ArchitectMentionedWebShot: ['extra:1065'],
   // The four Soul Snare tests (js/quests.js GROUPS): the Bellhome's key from Pavo.
   BelltownGreeterHouseFullDlg: ['key:bellhome'],
   // Sea of Sorrow's. Meego's note is posted once the attack's won and a rest away from the Bay (GameManager.TimePasses).
@@ -711,7 +711,7 @@ function areaReqs(area) {
     + `${Object.keys(WISHES).length} wishes (${n(WISHES)}), ${Object.keys(ASKS).length} asking things (${n(ASKS)}), ${CHECKS.length} checks; ${dropped} repeated or their area's, dropped; ${(size / 1024).toFixed(0)} KB`);
 })().catch((e) => fail(e.stack || e.message));
 
-/* Keys by index ('piece:7', 'extra:1066', 'pin:94', 'shop:jubilana:2'…, here and in EVENTS) are
+/* Keys by index ('piece:7', 'extra:1065', 'pin:94', 'shop:jubilana:2'…, here and in EVENTS) are
    kept in step by tools/follow-fixes.js: the generators that rewrite a list call it, and it rewrites
    those key literals (and `EXTRAS[N]` cites in comments) to where their marks are now, or stops,
    naming the key. Never rekey them by hand after a patch; this file is otherwise untouched.
@@ -895,9 +895,9 @@ const HAND = {
   // Silkshot (Forge Daughter): Enemy_Gauntlets_(Silksong)_Deep_Docks_1.wiki:13 (access to the Forge Daughter)
   'tools:silkshot': ['gaunt:deep-docks-1'],
   // Silkshot (Twelfth Architect): Silkshot.wiki:77,93; js/spots.js VARIANTS tools:silkshot; Underworks.wiki:45,106 (the Cauldron: from Whiteward or by the lift Trobbio's defeat opens); js/graph.js Under_17 doors (Ward_06, Library_11b); Underworks.wiki:45,106 (the Cauldron: from Whiteward or by the lift Trobbio's defeat opens); js/graph.js Under_17 doors (Ward_06, Library_11b); Whispering_Vaults.wiki:44
-  'tools:silkshot:architect': ['extra:1066', 'key:white|a', 'boss:trobbio|b'],
+  'tools:silkshot:architect': ['extra:1065', 'key:white|a', 'boss:trobbio|b'],
   // Silkshot (Original): Silkshot.wiki:77,87; js/spots.js VARIANTS tools:silkshot (Peak_12); Mount_Fay.wiki:31,59 (Clawline to enter; Clawline and Drifter's Cloak to traverse)
-  'tools:silkshot:original': ['extra:1066', 'art:clawline', 'art:drifters-cloak'],
+  'tools:silkshot:original': ['extra:1065', 'art:clawline', 'art:drifters-cloak'],
   // Cogwork Wheel: Underworks.wiki:45,106 (the Cauldron: from Whiteward or by the lift Trobbio's defeat opens); js/graph.js Under_17 doors (Ward_06, Library_11b); Underworks.wiki:45,106 (the Cauldron: from Whiteward or by the lift Trobbio's defeat opens); js/graph.js Under_17 doors (Ward_06, Library_11b); Whispering_Vaults.wiki:44
   'tools:cogwork-wheel': ['key:white|a', 'boss:trobbio|b'],
   // Cogfly: High_Halls.wiki:45 (Clawline required to access)
@@ -1013,7 +1013,7 @@ const HAND = {
   // Elegy of the Deep: Elegy_of_the_Deep.wiki:69; The_Abyss_(Silksong).wiki:42,90 (Silk Soar is needed to leave the Abyss); Elegy_of_the_Deep.wiki:69; js/quests.js CHAIN Black Thread Pt3 Escape
   'arts:elegy-of-the-deep': ['art:silk-soar', 'wish:Black Thread Pt2 Abyss'],
   // Ruined Tool: Ruined_Tool.wiki:49; Bilewater.wiki:159 (Weavenest Murglin); Ruined_Tool.wiki:49 (Bilewater by the breakable wall from Sinner's Road); Sinner's_Road.wiki:41 (Sinner's Road only with Cling Grip)
-  'extra:1066': ['art:needolin', 'art:cling-grip'],
+  'extra:1065': ['art:needolin', 'art:cling-grip'],
   // Cogwork Core 3: Enemy_Gauntlets_(Silksong)_Cogwork_Core_3.wiki (by using Silk Soar)
   'gaunt:cogwork-core-3': ['art:silk-soar'],
   // Deep Docks 2: Enemy_Gauntlets_(Silksong)_Deep_Docks_2.wiki (accessed from the Marrow using Cling Grip)
@@ -1157,41 +1157,41 @@ const HAND = {
   // Gramophone: js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS; js/spots.js EXTRAS[48] needs LibrarianCollectionComplete; js/spots.js EXTRAS[48] needs BelltownFurnishingDesk
   'extra:48': ['key:bellhome', 'ev:cardinius-done', 'extra:44'],
   // Materium: Materium.wiki (constructed in the Bellhome); js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS
-  'extra:49': ['extra:1068', 'key:bellhome'],
+  'extra:49': ['extra:1067', 'key:bellhome'],
   // Crawbell: Crawbell.wiki; completionist bellhome.ts; js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS
-  'extra:50': ['extra:1434', 'key:bellhome'],
+  'extra:50': ['extra:1433', 'key:bellhome'],
   // Farsight: Farsight.wiki (must be constructed in the Bellhome); js/spots.js EXTRAS needs BelltownHouseVisited; js/app-map.js NEED_WORDS
-  'extra:51': ['extra:1067', 'key:bellhome'],
+  'extra:51': ['extra:1066', 'key:bellhome'],
   // Abyss Map: The_Abyss_(Silksong).wiki:42 (via the diving bell, Diving Bell Key)
-  'extra:970': ['key:diving-bell'],
+  'extra:969': ['key:diving-bell'],
   // High Halls Map: High_Halls.wiki:45 (Clawline required to access)
-  'extra:971': ['art:clawline'],
+  'extra:970': ['art:clawline'],
   // Cradle Map: Lace.wiki:64 (Lace at the top of the Cradle lift); js/graph.js Song_Tower_01 to Tube_Hub to Cradle_01 to Cradle_02
-  'extra:978': ['boss:lace-the-cradle'],
+  'extra:977': ['boss:lace-the-cradle'],
   // Weavenest Atla Map: Weavenest_Atla.wiki:47 (Needolin door, every time)
-  'extra:982': ['art:needolin'],
+  'extra:981': ['art:needolin'],
   // Simple Key: Sands_of_Karak.wiki:36 (Clawline required to enter)
-  'extra:1055': ['art:clawline'],
+  'extra:1054': ['art:clawline'],
   // Simple Key: Simple_Key_(Silksong).wiki row 2 (dropped by a Roachkeeper); js/gauntlets.js sinners-road-1 reward Simple Key
-  'extra:1056': ['gaunt:sinners-road-1'],
+  'extra:1055': ['gaunt:sinners-road-1'],
   // Key of Indolent: The_Slab.wiki Through the Front Door (only the Key of Apostate opens the rest of the Slab)
-  'extra:1057': ['ev:wardenfly|a', 'key:apostate|b'],
+  'extra:1056': ['ev:wardenfly|a', 'key:apostate|b'],
   // Key of Heretic: Slab_Keys.wiki (dropped by the last enemy of the northwest gauntlet); js/gauntlets.js reward Key of Heretic; Slab_Keys.wiki
-  'extra:1058': ['gaunt:the-slab-2|a', 'gaunt:the-slab-3|b'],
+  'extra:1057': ['gaunt:the-slab-2|a', 'gaunt:the-slab-3|b'],
   // Surgeon's Key: Surgeon's_Key.wiki (Clawline used to open a shaft)
-  'extra:1062': ['art:clawline'],
+  'extra:1061': ['art:clawline'],
   // Farsight: The_Abyss_(Silksong).wiki:42 (via the diving bell, Diving Bell Key)
-  'extra:1067': ['key:diving-bell'],
+  'extra:1066': ['key:diving-bell'],
+  // Silk cocoon: Sinner's_Road.wiki:41 (Sinner's Road only after Cling Grip)
+  'extra:1184': ['art:cling-grip'],
   // Silk cocoon: Sinner's_Road.wiki:41 (Sinner's Road only after Cling Grip)
   'extra:1185': ['art:cling-grip'],
-  // Silk cocoon: Sinner's_Road.wiki:41 (Sinner's Road only after Cling Grip)
-  'extra:1186': ['art:cling-grip'],
   // Bellhome Key: js/quests.js GROUPS['Belltown House Key'] (with Bellhart's Glory); Bellhome_Key.wiki
-  'extra:1433': ['wish:Belltown House Mid'],
+  'extra:1432': ['wish:Belltown House Mid'],
   // Crawbell: Crawbell.wiki (after beating the Court of Craws)
-  'extra:1434': ['boss:crawfather'],
+  'extra:1433': ['boss:crawfather'],
   // Plasmium Gland: Plasmium_Gland.wiki (How to Acquire: Advanced Alchemy, Act 3); Wormways.wiki:48 (the Simple Key door cannot be bypassed)
-  'extra:1435': ['key:simple', 'wish:Extractor Blue Worms'],
+  'extra:1434': ['key:simple', 'wish:Extractor Blue Worms'],
   // Shakra: js/people.js HERE.shakra.belltown; Shakra.wiki In-game Events
   'shakra:2': ['boss:widow|a'],
   // Shakra: js/people.js HERE.shakra.bonetown; Shakra.wiki ("After the Bell Beast is defeated, she resides on a ledge on the eastern side of Bone Bottom")
@@ -1484,25 +1484,25 @@ const HAND = {
   // Second Sentinel: Second_Sentinel.wiki; js/people.js DORMANT (Cog Heart Pieces)
   'npc:song-knight:cog_10': ['ev:sentinel-woken'],
   // Hunter, evolution 2: Eva.wiki Location
-  'extra:1428': ['art:needolin'],
+  'extra:1427': ['art:needolin'],
   // Vesticrest: yellow slot: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
-  'extra:1429': ['art:needolin', 'ev:hunter-v2'],
+  'extra:1428': ['art:needolin', 'ev:hunter-v2'],
   // Vesticrest: blue slot: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
-  'extra:1430': ['art:needolin', 'ev:vest-yellow'],
+  'extra:1429': ['art:needolin', 'ev:vest-yellow'],
   // Hunter, evolution 3: Eva.wiki Location; Eva.wiki; js/spots.js EXTRAS (more.slots)
-  'extra:1431': ['art:needolin', 'ev:vest-blue'],
+  'extra:1430': ['art:needolin', 'ev:vest-blue'],
   /* Sea of Sorrow's, read in the game's scenes (1.1.33339, 12-Dec-2026: kb/README.md); getting to
      each island is its area's, not here. */
   // Deep Pearl: Bay_Cave_10 «Surface Water Region Control»: Plasmidia only rises to the Linecaster cast with the Lifeblood Lure (LinecasterToolState 2)
-  'tools:deep-pearl': ['tool:linecaster', 'extra:1453'],
+  'tools:deep-pearl': ['tool:linecaster', 'extra:1452'],
   // Psalm Cylinder of the Drowned Depths: Bay_Cave_07, a snag only the Linecaster pulls out («Collectable Item Pickup Snag»)
-  'extra:1447': ['tool:linecaster'],
+  'extra:1446': ['tool:linecaster'],
   // Brig Key: Bay_Island_Test «airship states»: there once upgradedSeafarerCrest, which Sea of Sorrow's end gives (and Abersham chased from the Salty Shell, bayHugeGullChasedFromTavern); Brig_Key.wiki
-  'extra:1450': ['wish:Bay Final Treasure Final', 'ev:abersham-tavern'],
+  'extra:1449': ['wish:Bay Final Treasure Final', 'ev:abersham-tavern'],
   // Bedchamber Key and Lava Lure: Scratch's, for 36 and 22 kinds of reelbug brought to him (Bay_Mansion_Interior «Give Key?»); Reeler's Memento for every one
+  'extra:1450': ['tool:linecaster'],
   'extra:1451': ['tool:linecaster'],
-  'extra:1452': ['tool:linecaster'],
-  'extra:1454': ['tool:linecaster'],
+  'extra:1453': ['tool:linecaster'],
   // Lifeblood Lure: Bay_Mansion_Interior_top, past the lock the Bedchamber Key opens (bay_mansion_key_gate)
-  'extra:1453': ['key:bedchamber'],
+  'extra:1452': ['key:bedchamber'],
 };
