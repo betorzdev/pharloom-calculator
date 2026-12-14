@@ -845,7 +845,7 @@ leaves those off.
   a wish, by name (with a save, only while one is still open there; who already has a mark
   there, a shop or who gives something of the 100%, has the wishes on that card instead, and who
   offers a wish in someone else's room has a mark of their own: Nuu in Creige's Halfway House); where a wish is granted (the
-  deliveries and the Steel Sentinel's spots where the game's own map pins them, of the Sentinel's
+  deliveries, two of them gone once Act 3 begins and Queen's Egg never in Steel Soul, and the Steel Sentinel's spots where the game's own map pins them, of the Sentinel's
   six only the three your game chose, and only in Steel Soul; the Herald's seven, only the next one
 while the wish is on, as the game shows him one at a time; the rescues and
   fights, in the room where the game ends the wish); what a wish asks for (the 42 things lying in a
@@ -899,7 +899,7 @@ while the wish is on, as the game shows him one at a time; the rescues and
   covers part of a room until you walk in, one mark per room, its card saying how many are in it, gone once all of it is uncovered: a
   cover inside a breakable wall counts once the wall is broken, one the game takes away once it's
   gone, and one only the other mode has isn't asked for, nor one shut in the rock or that the save
-  never keeps), so many
+  never keeps, nor what only darkens the rest of the room while you're inside a place), so many
   that they're drawn one by one only close up; from afar, one mark per room and kind, with how
   many in its corner (the caches and loose rosaries too, in Items). Marks that would cover each
   other step a little apart, more the closer you zoom.
@@ -1299,7 +1299,7 @@ title over its filigree, with how many are done.
   Bottom 8, Bellhart 16, the Songclave 10, the Bay 5; a wish a board sends you on to someone else counts as the
   board's, and the Lost Fleas are on Bone Bottom's though Mooshka offers them too).
 - **Who makes a wish**: the 23 wishes asked for in person, one row for each person who asks, in the
-  order you meet them (the Couriers' eight deliveries, the Alchemist's two, Mister Mushroom's at his
+  order you meet them (the Couriers' eight deliveries, less those your game can no longer have, the Alchemist's two, Mister Mushroom's at his
   tablet…): their figure (as the game draws them at rest) on a pool of their area's light, their
   name, their area and how many of theirs are done; then their wishes left, two side by side on a
   wide screen, and what comes later or is done as small pictures at the end of the row. A hairline
