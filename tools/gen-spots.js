@@ -1393,6 +1393,45 @@ const act3Only = (scene) => !!scene && (ACT3_ROOMS.has(String(scene).toLowerCase
   console.log(`Act 3 only: ${late} extras with no Act of their own now say Act 3 (${ACT3_ROOMS.size} rooms only Act 3 has, and ${Object.keys(ACT3_AREAS).join(', ')})`);
 }
 
+/* ── What Act 3 shuts: its Act 2 rooms, gone with what wasn't had in them (14-Dec-2026, a player's report) ──
+   A room the game's map leaves out in Act 3 (js/map.js PIECES hide act3MapUpdated) and that has a _Destroyed
+   scene in its place (Cradle_01, Cradle_03, Cog_09, Song_Tower_01), and what is only reached through them
+   (js/graph.js, from Tut_01 and Tube_Hub, where the Ventrica still stops: Cradle_02 and 02b). Cog_10 keeps both: the map still draws it, and three of the
+   author's games had its shards in Act 3. And what Act 3's rock cuts off in a room still open (ACT3_CUT). */
+const ACT3_CUT = {
+  'Tube_Hub|cradle_pipe_trapdoor': 'struck from inside the shaft up to the Cradle, at 96: Act 3\'s «Roof Collider_Basic (2)» shuts it at 63 to 71',
+};
+{
+  const low = (s) => String(s).toLowerCase();
+  const doors = new Map();
+  const link = (a, b) => { if (!doors.has(a)) doors.set(a, new Set()); doors.get(a).add(b); };
+  for (const [a, bs] of Object.entries(SS.graph)) for (const b of bs) { link(low(a), low(b)); link(low(b), low(a)); }
+  const reach = (shut) => {
+    const todo = ['tut_01', 'tube_hub'], seen = new Set(todo);
+    while (todo.length) for (const n of doors.get(todo.pop()) || []) if (!seen.has(n) && !shut.has(n)) { seen.add(n); todo.push(n); }
+    return seen;
+  };
+  const swapped = new Set(SS.map.PIECES.filter((e) => JSON.stringify(e.hide) === '["flag","act3MapUpdated"]').map((e) => low(e.s))
+    .filter((s) => doors.has(s + '_destroyed') || doors.has(s.replace(/_\d+$/, '') + '_destroyed')));
+  const before = reach(new Set()), after = reach(swapped), shut = new Set([...before].filter((s) => !after.has(s)));
+  for (const s of ['cradle_01', 'cradle_02', 'cradle_02b', 'cradle_03', 'song_tower_01']) if (!shut.has(s)) fail(`${s} isn't shut in Act 3 any more: the rule needs reading again`);
+  if (shut.size !== 6) fail(`Act 3 shuts ${[...shut].join(', ')}: another room than the ones read`);
+  const cut = new Set();
+  let n = 0;
+  for (const x of EXTRAS) {
+    const key = savedOf(x[2]).map(([, s, id]) => `${s}|${id}`).find((k) => ACT3_CUT[k]);
+    if (key) cut.add(key);
+    if (!key && !shut.has(low(x[3]))) continue;
+    if (x[5] && x[5].gone) continue;
+    if (x[5] && x[5].lost) fail(`${x[0]} ${x[3]} goes before Act 3 shuts its room: which says it?`);
+    while (x.length < 5) x.push(null);
+    x[5] = { ...(x[5] || {}), gone: 'act3' };
+    n++;
+  }
+  for (const k of Object.keys(ACT3_CUT)) if (!cut.has(k)) fail(`ACT3_CUT ${k} is no mark`);
+  console.log(`Act 3 shuts ${[...shut].join(', ')}: ${n} more extras gone with them`);
+}
+
 /* ── The Bellshrines and the keys ── */
 /* Each Bellshrine's room: the two whose flag a scene names (Far Fields' in Bellshrine_05, Bellhart's
    in Widow's arena, where its bell is rung), and the other three by their area (js/map.js). */
