@@ -167,6 +167,15 @@ const gatingOf = (c) => {
    game switches off is closed, not won). */
 const REMOVED = (c) => (c[0] === 'bool' && !/Battle Scene/.test(c[2]) && (gatingOf(c).removedBy || []).length
   ? ['any', c, ...gatingOf(c).removedBy.map((f) => ['flag', f])] : c);
+/* One that may never appear at all, and the check that it won't (read in the game's code on
+   13-Dec-2026, GameManager.TimePasses): Hunter's March's fifth. As the game kills the Mottled Skarr
+   it sets ant21_ExtraBattleAdded, and only then is «Battle Scene Extra» there (its
+   DeactivateIfPlayerdataFalse), if the room's first fight is won and neither the Curveclaw nor the
+   Curvesickle is held. So once he's dead without it, or the Tool is had first, never. */
+const LOST = {
+  'hunters-march-5': { person: 'MOTTLED_SKARR', lost: ['all', ['not', ['flag', 'ant21_ExtraBattleAdded']],
+    ['any', ['flag', 'antMerchantKilled'], ['tool', 'Curve Claws'], ['tool', 'Curve Claws Upgraded']]] },
+};
 const goneOf = (id, c) => (PAIRS[id] ? { gauntlet: PAIRS[id] } : gatingOf(c).world === 'normal' ? 'act3' : undefined);
 /* The first Act each can be fought in, read in its wiki subpage (11-Oct-2026): Act 3's own ("appears
    in Act 3", black-threaded, Silk Soar, Elegy of the Deep's Coral Tower and Karmelita, the
@@ -287,11 +296,11 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
       reward: reward || droppedBy(SCENE[id] || fail(`${sub}: no scene in SCENE`), DONE[id] || fail(`${sub}: no condition in DONE`), D) || undefined, waves, done: REMOVED(DONE[id] || fail(`${sub}: no condition in DONE`)),
       gone: goneOf(id, DONE[id]),
       scene: SCENE[id] || fail(`${sub}: no scene in SCENE`),
-      act: ACT[id] || fail(`${sub}: no Act in ACT`),
+      act: ACT[id] || fail(`${sub}: no Act in ACT`), ...(LOST[id] || {}),
     });
   }
   if (out.length !== 49) fail(`${out.length} gauntlets, the wiki says 49`);
-  for (const id of [...Object.keys(DONE), ...Object.keys(SCENE), ...Object.keys(ACT)]) if (!out.some((g) => g.id === id)) fail(`"${id}" isn't one of the wiki's`);
+  for (const id of [...Object.keys(DONE), ...Object.keys(SCENE), ...Object.keys(ACT), ...Object.keys(LOST)]) if (!out.some((g) => g.id === id)) fail(`"${id}" isn't one of the wiki's`);
   require('../js/rooms.js');
   for (const g of SEA) {
     if (out.some((x) => x.id === g.id)) fail(`the wiki lists ${g.id} now: SEA's goes`);
@@ -323,7 +332,9 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
      act       the first Act it can be fought in
      expansion Sea of Sorrow's, from the game's scenes (tools/gen-gauntlets.js SEA), not the wiki
      gone      when it can't be fought any more: { gauntlet: the other of its pair, once that one's
-               done } or 'act3' (the game swaps its arena out when Act 3 begins); none: always there`,
+               done } or 'act3' (the game swaps its arena out when Act 3 begins); none: always there
+     lost      the check that the game will never put it there any more, and person, who it went with
+               (js/app-map.js LOST_WITH: Hunter's March's fifth, by how the Mottled Skarr dies)`,
   'gauntlets', [['GAUNTLETS', out]]);
   const foes = out.reduce((a, g) => a + g.waves.reduce((b, w) => b + w.reduce((c, x) => c + x[1], 0), 0), 0);
   console.log(`js/gauntlets.js: ${out.length} gauntlets, ${out.reduce((a, g) => a + g.waves.length, 0)} waves, ${foes} enemies (${size} bytes)`);

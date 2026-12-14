@@ -598,7 +598,10 @@ only in that world) in an Act 3 game that didn't get it, Garmond & Zaza's duel o
 Songclave (the game also moves them there when Act 3 begins), what was left aboard the Dauntilus once
 Hornet has escaped her, the other arena of the Slab's pair once you've fought one, and Grindle's
 cell door in the Marrow once he's left it by himself (Shellwood or Far Fields reached, or Widow
-beaten, before it was broken). What only
+beaten, before it was broken), what was left in the High Halls' bank once its Snitchfly comes, what
+was left in a memory once its boss falls and it closes for good (Lost Verdania's corners), and Hunter's
+March's fifth gauntlet once the game can't put it there any more. Progress leaves the gauntlets gone
+out of its count too. What only
 one mode has (a silkeater outside Steel Soul, a wall only in it) isn't on the other mode's map.
 Then ten groups, each a row that folds (its caret; all open
 at first, only the first two on a phone, then as you left them) whose title is the switch for the
