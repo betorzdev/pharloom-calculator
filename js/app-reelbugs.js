@@ -209,21 +209,21 @@
   }
 
   /* ── The Map ── */
-  /* Each species at its best water (js/app-map.js dot), bigger and lit from close up, and at every other
+  /* Each species at its best water (js/app-map.js dot), its rim light from close up, and at every other
      the one you lack that bites most there, with how many more you lack on its corner, with the layer and
      only close up ('reelspot', step 6j). What a water gives once at that water, a hook on its disc and its
      share under it, ticked once it has bitten: a layer of its own ('reelonce'). And, only in a focus
-     ('reelwater'), a species' own waters with its share under each: the likeliest bigger and lit,
-     the rest the smaller the less it bites; the first last, drawn over the others. */
+     ('reelwater'), a species' own waters with its share under each: the likeliest the size of
+     any mark, its rim light, the rest the smaller the less it bites; the first last, drawn over the others. */
   App.reelMarks = (add, own, dot) => {
     const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: w.waits ? w.waits.act : 2 }), taken = new Set();
     for (const b of RB.BUGS) {
       const xs = watersOf(b.id), top = xs[0].chance, got = had(b.id, own), one = { name: pick(b.name), bug: b.id, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) };
-      add({ key: 'reelbug:' + b.id, layer: 'reelbug', ...at(xs[0]), ...one, got, water: xs[0], ...(got ? {} : { lit: true, size: 1.15 }) });
+      add({ key: 'reelbug:' + b.id, layer: 'reelbug', ...at(xs[0]), ...one, got, water: xs[0], ...(got ? {} : { lit: true }) });
       if (!got) taken.add(xs[0].i);
       for (const w of [...xs].reverse()) {
         const k = w.chance / top, lit = k > 0.995;
-        add({ key: waterKey(b.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, lit, size: w === xs[0] ? 1.4 : lit ? 1.1 : 0.5 + 0.4 * k, tag: pct(w.chance) });
+        add({ key: waterKey(b.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, ...(lit ? { lit } : { size: 0.6 + 0.3 * k }), tag: pct(w.chance) });
       }
     }
     for (const c of THINGS) {
@@ -232,13 +232,13 @@
         const got = bitten(o, own);
         add({ key: o.key, layer: 'reelonce', ...at(o), ...one, got, once: o, water: o, fished: true, tag: got ? '' : pct(o.chance) });
       }
-      for (const w of c.again.flat()) add({ key: waterKey(c.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, size: 1.1, tag: pct(w.chance) });
+      for (const w of c.again.flat()) add({ key: waterKey(c.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, tag: pct(w.chance) });
     }
     RB.WATERS.forEach(([scene, x, y, kind, group, , waits], i) => {
       const ids = Object.keys(RB.GROUPS[group].bugs);
       if (taken.has(i) || !ids.length) return;
       const left = ids.filter((id) => !had(id, own)), [b, ...more] = (left.length ? left : ids).map((id) => ({ id, p: RB.chance(id, group) })).sort((a, b) => b.p - a.p);
-      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: !left.length, size: 0.95, name: pick(RB.BY_ID.get(b.id).name), bug: b.id,
+      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: !left.length, name: pick(RB.BY_ID.get(b.id).name), bug: b.id,
         sub: more.map((x) => pick(RB.BY_ID.get(x.id).name)).join(', '), more: left.length ? more.length : 0, water: { i, scene, x, y, kind, group, waits, chance: b.p }, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) });
     });
   };

@@ -64,6 +64,7 @@ the work up reads it first, then the step it's on.
 | 6i | A wish in progress on the Map: what it asks for and a hunt's best rooms, on by themselves; each wish its own pin on the giver's card | **Built** (13 Dec) | `136-hunt-marks-variants.html` (deleted once built) |
 | 6j | The fishing made clearer: what's caught and not given, the marks of a water, the things that aren't reelbugs, the lure | **Built** (13 Dec; Albert chose 1A, 3B, 5A; then 1A, 2A, 3A, 4A) | `137-fishing-clarity-variants.html`, `137b` (drawn, not kept) |
 | 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
+| 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3109,6 +3110,20 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
   Cog_11_Destroyed, faint for good. Not drawn any more.
 
 Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right.
+
+## Step 6l · The best water's mark
+
+13 December 2026. Albert: «some have circles, why? The white ones make the drawings look huge». Close up, a
+species' best water was 1.15 of a mark with a rim of 0.1 in white, the other waters 0.95 with 0.06 in the tab's
+colour; on one species' own waters the best went up to 1.4.
+
+`139-best-water-variants.html` (the real site, his save): 1 · close up, **A** every water the size of any mark
+and its rim as thin, the best's light, B the best no different, C the best as in A and the others at 0.8.
+2 · one species, **A** the best the size of any mark with a thin light rim, the rest 0.6 to 0.9 by how much it
+bites, B all the same size, the % says it. Albert chose A in both.
+
+Built: `js/app-reelbugs.js` reelMarks (no `size` but for a species' lesser waters), `css/app.css` `.is-lit`. This
+replaces the sizes of steps 6f and 6j.
 
 ## Step 1h · Sea of Sorrow being added
 
