@@ -372,14 +372,18 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   font-size: var(--fs-sm); letter-spacing: var(--track-label); white-space: nowrap;
 }
 .lang-btn { gap: var(--sp-2); }
-/* The donation link after Share, set apart by the same thin rule as the language. */
-.mh-support { position: relative; }
-.mh-support::before {
+/* The donation link after Share, or the repo's on a wide screen, set apart by the same thin rule as
+   the language: one of the two, by the width. */
+.mh-support, .mh-git { position: relative; }
+.mh-git { gap: var(--sp-1); }
+.mh-support::before, .mh-git::before {
   content: ''; position: absolute; top: 50%; left: calc(var(--tools-gap) / -2 - 0.5px);
   width: 1px; height: var(--sp-4); transform: translateY(-50%); background: var(--line-ctl);
 }
 /* From 1100px the ask is the plaque in the bar (.nav-ask), and the header's link goes. */
 @media (min-width: 1100px) { .mh-support { display: none; } }
+/* The repo's needs a little more, so the Spanish title stays in the middle. */
+@media (max-width: 1199px) { .mh-git { display: none; } }
 /* The ask (js/app.js, askLink; design/03-redesign.md, step 1d, fourth round): the game's rosaries,
    the word and what for, in a small plaque. At the right of the tabs (.nav-ask) and under Your 100%
    (.hm-ask). */
@@ -442,7 +446,11 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   text-decoration-color: var(--accent-line); transition: color var(--dur) var(--ease);
 }
 .colophon a:hover { color: var(--accent-ink); }
-.colophon .gh { display: inline-flex; vertical-align: -3px; margin-left: var(--sp-1); text-decoration: none; }
+/* Its last row: the code, privacy and the legal notice; one opened takes the whole row, under them. */
+.colophon-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1) var(--sp-4); }
+.colophon-row details[open] { flex-basis: 100%; order: 1; }
+.colophon .gh { display: inline-flex; align-items: center; gap: var(--sp-1); text-decoration: none; }
+.colophon .gh span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 /* The privacy notice, folded: its summary responds to the finger, so it takes the links' accent; open,
    a short left-aligned list in the footer's muted ink, no wider than a comfortable line. */
 .colophon-privacy summary {
