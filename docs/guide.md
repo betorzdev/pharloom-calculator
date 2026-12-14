@@ -715,9 +715,9 @@ leaves those off.
   which its map doesn't pin; the Flea Caravan's two of its own, in Greymoor and the Blasted Steps,
   only while your caravan is there), Bellway and Ventrica stations (dimmed while
   your game hasn't opened them: a station not unlocked, a toll not paid), the **Seaswimmer**'s stops
-  (Sea of Sorrow: the game's own pin, in the Bay and in each island's mooring room, named by its
-  island; on at first, dimmed until the Seaswimmer's travel map shows the stop, as the game
-  reveals each one; the Twin Isles, Clambite Cove and the Salty Shell are there from the start, and
+  (Sea of Sorrow: the game's own pin, in the Bay and in each island's mooring room, where the
+  Seaswimmer itself lies and named by its island; on at first, dimmed until the Seaswimmer's travel
+  map shows the stop, as the game reveals each one; the Twin Isles, Clambite Cove and the Salty Shell are there from the start, and
   Hatchery Rock, the Dauntilus's stop, has no room on the map, so the Dauntilus's own card says
   it's reached by there), the **Flea Caravan**
   itself (the game's own pin for it, on at first): with a save, one mark at the stop your caravan
