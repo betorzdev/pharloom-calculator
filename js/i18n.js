@@ -568,6 +568,12 @@
     mapLostCell:    { es: 'La celda de {npc} se va cuando llegas a {a} o {b}, o vences a {boss}: él sale por su cuenta.', en: '{npc}\'s cell goes once you reach {a} or {b}, or beat {boss}: he gets out on his own.' },
     // Garmond and Zaza's duel over the Whispering Vaults (js/spots.js BOSSES more.lost): {a} ENCLAVE.
     mapLostGarmond: { es: 'Solo se baten contigo antes de instalarse en el {a}.', en: 'They only duel you before they settle in {a}.' },
+    // The High Halls' bank once its vault is opened and left (js/spots.js EXTRAS): {foe} NAME_ROSARY_THIEF.
+    mapLostBank:    { es: 'Un {foe} se lleva lo que dejas en el banco tras abrirlo.', en: 'A {foe} takes what you leave in the bank once you\'ve opened it.' },
+    // Hunter's March's fifth gauntlet (js/gauntlets.js lost): {npc} ANT_MERCHANT_*, {tool} the Curveclaw.
+    mapLostSkarr:   { es: 'Solo aparece si el {npc} muere cuando ya has superado el primer desafío de la sala y aún no tienes {tool}.', en: 'It only appears if the {npc} dies once you\'ve cleared the room\'s first gauntlet and while you don\'t have the {tool}.' },
+    // What was left in a memory (js/spots.js MEMORIES): {boss} its boss.
+    mapLostMemory:  { es: 'Ese recuerdo se cierra para siempre cuando cae su jefe: {boss}.', en: 'That memory closes for good once its boss falls: {boss}.' },
     mapLostShip:    { es: 'No se puede volver al barco una vez que escapas de él.', en: 'There\'s no going back to the ship once you\'ve escaped it.' },
 
     /* Combat: your build against one enemy (js/app-fight.js) */

@@ -452,12 +452,20 @@
   }
   /* What the game has taken away from this game (design/03-redesign.md, step 6, the save checks, 3 A):
      a thing it swaps out when Act 3 begins, in an Act 3 game ({ act3 }), or the other arena of a pair
-     once this game has fought that one ({ arena: its id }). Only with a save, and only while the thing
+     once this game has fought that one ({ arena: its id }), or what was left in a memory once its boss
+     falls and it closes for good (js/spots.js MEMORIES: { memory: the boss }). Only with a save, and only while the thing
      isn't had (m.lost): it's drawn with what's done, crossed, and its card says why. */
   const goneAct3 = (own) => (own && own.act === 3 ? { act3: true } : null);
+  // A gauntlet the game has taken away (js/gauntlets.js gone, lost), for Progress too.
+  const goneGauntlet = (x, own) => (!own ? null : own.lostGauntlets.includes(x.id) ? { person: x.person }
+    : x.gone === 'act3' ? goneAct3(own) : x.gone && own.gauntlets.includes(x.gone.gauntlet) ? { arena: x.gone.gauntlet }
+      : own.bosses.includes(SP.MEMORIES[lower(x.scene)]) ? { memory: SP.MEMORIES[lower(x.scene)] } : null);
+  App.gauntletGone = (x, own) => !!own && !own.gauntlets.includes(x.id) && !!goneGauntlet(x, own);
   // Why it went with someone (js/spots.js EXTRAS more.person; tools/gen-spots.js PEOPLE_GONE): its words.
   const LOST_WITH = { GRINDLE: () => t('mapLostCell', { npc: pick(HW.NPCS.grindle), a: pick(CO.AREAS.SHELLWOOD), b: pick(CO.AREAS.WILDS),
-    boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }), DAUNTILUS: () => t('mapLostShip') };
+    boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }), DAUNTILUS: () => t('mapLostShip'),
+    ROSARY_THIEF: () => t('mapLostBank', { foe: pick(FOE.get('snitchfly').name) }),
+    MOTTLED_SKARR: () => t('mapLostSkarr', { npc: pick(HW.NPCS['mottled-skarr']), tool: pick(D.TOOLS.find((x) => x.id === 'curveclaw').name) }) };
   // What picks among the places one thing may be in (js/spots.js TASKS alt.by) → its card's words, [shut, open].
   const ALT_BY = { shortcut: ['mapAltShortcutShut', 'mapAltShortcutOpen'] };
   // A thing's ways (js/how.js HOW), by its mark's key ('piece:<i>', 'tools:<id>'…).
@@ -562,6 +570,7 @@
        game in Act 3, with them, not where they stood before. */
     const add = (m) => {
       if (m.got || !own) m.lost = null;
+      else if (!m.lost && m.scene && m.layer !== 'npc') { const by = SP.MEMORIES[lower(m.scene)]; if (by && own.bosses.includes(by)) m.lost = { memory: by }; }
       const xy3 = own && own.act === 3 && !m.at && SP.XY[m.key + ':act3'];
       if (xy3) m.at = { x: xy3[0], y: xy3[1] };
       if (m.scene && R.roomOf(m.scene)) out.push(m);
@@ -639,8 +648,7 @@
     for (const x of SS.gauntlets.GAUNTLETS) {
       const foe = bossCheck.get(JSON.stringify(x.done));
       if (foe) { fightsOf.set(foe, (fightsOf.get(foe) || []).concat(x)); continue; }
-      const gone = !x.gone ? null : x.gone === 'act3' ? goneAct3(own) : own && own.gauntlets.includes(x.gone.gauntlet) ? { arena: x.gone.gauntlet } : null;
-      add({ key: 'gaunt:' + x.id, layer: 'gauntlet', scene: x.scene, act: x.act, got: !!g && g.gauntlets.includes(x.id), lost: gone, area: x.area, gauntlet: x,
+      add({ key: 'gaunt:' + x.id, layer: 'gauntlet', scene: x.scene, act: x.act, got: !!g && g.gauntlets.includes(x.id), lost: goneGauntlet(x, own), area: x.area, gauntlet: x,
         name: App.gauntletName(x.id), draw: (s, ti, k, c) => badge('gauntlet', portrait(champion(x)) || GLYPH.gauntlet, s, ti, k, c) });
     }
     // Steel Soul's own (the Summoned Saviour, its fight and its Journal entry) only in Steel Soul;
@@ -2476,7 +2484,8 @@
     /* Taken away (design/86, 2 A): «No longer there», and why, from the save: the Act, or the other
        arena of the pair, fought. A gauntlet keeps its way to Fight. */
     if (own && m.lost) {
-      const why = m.lost.person ? LOST_WITH[m.lost.person]() : m.lost.left ? t('mapShotLeft', { npc: pick(HW.NPCS[m.lost.left]) }) : m.lost.arena ? t('mapLostArena', { name: App.gauntletName(m.lost.arena) }) : t('mapLostAct3');
+      const why = m.lost.person ? LOST_WITH[m.lost.person]() : m.lost.left ? t('mapShotLeft', { npc: pick(HW.NPCS[m.lost.left]) }) : m.lost.arena ? t('mapLostArena', { name: App.gauntletName(m.lost.arena) })
+        : m.lost.memory ? t('mapLostMemory', { boss: pick(FOE.get(m.lost.memory).name) }) : t('mapLostAct3');
       card.note = card.note ? card.note + (/[.!?]$/.test(card.note) ? ' ' : '. ') + why : why;
       card.states = state(t('mapLost'));
       card.had = null;

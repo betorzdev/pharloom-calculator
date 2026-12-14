@@ -110,12 +110,14 @@ test('what opens a way comes after the completionist\'s extras, each a bool of i
   const ids = (c) => (c[0] === 'any' ? ids(c[1]) : c[1] + ' ' + c[2]);
   assert.deepEqual(SP.EXTRAS.slice(tail, end).map((x) => x[0] + ' ' + ids(x[2])),
     ['rosary-cache Dock_01 rosary_string_medium', 'rosary-cache Dock_01 rosary_string_small_half', 'silkeater Bay_Fort_04 Silk Grub Large Cocoon']);
+  // Its flag, or that flag and the wish that opens it (Song_27's lever: test/save-checks.test.js).
+  const flagOf = (x) => (x[2][0] === 'any' ? x[2][1] : x[2])[0] === 'flag' && (x[2][0] === 'any' ? x[2][1] : x[2])[1];
   const last = tail - SP.EXTRAS.slice(0, tail).reverse().findIndex((x) => !(x[0] === 'lock'));
-  assert.ok(SP.EXTRAS.slice(after, last).every((x) => LATER.has(x[0]) || (DOORS.has(x[0]) && x[2][0] === 'flag')), 'only the maps and what came after them');
+  assert.ok(SP.EXTRAS.slice(after, last).every((x) => LATER.has(x[0]) || (DOORS.has(x[0]) && flagOf(x))), 'only the maps and what came after them');
   // What opens a way that the save keeps in playerData: a flag each, once.
   const pd = SP.EXTRAS.slice(after, last).filter((x) => DOORS.has(x[0]));
   assert.ok(pd.length > 10, 'the playerData ways');
-  assert.equal(new Set(pd.map((x) => x[2][1])).size, pd.length);
+  assert.equal(new Set(pd.map(flagOf)).size, pd.length);
   const seen = new Set();
   for (const [kind, , check] of SP.EXTRAS.slice(first, after)) {
     // Its own bool, or that bool and what the save keeps instead (test/save-checks.test.js, 2 A).
