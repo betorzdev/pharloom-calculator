@@ -25,6 +25,7 @@ const NEVER = {
   'Mosstown_02|Bone Lever 2': 'switched off in its scene, with no gate of its own',
   'Coral_28|Coral_gate_large': 'nothing in the scene opens it: shut in the 39 saves that entered it',
   'Coral_28|Coral_gate_large (1)': 'nothing in the scene opens it',
+  'Coral_23|Breakable Wall': "its script (breakable_wall_v2) is switched off in the scene and nothing switches it on: four hits and nothing, tried in the game by Albert (14-Dec-2026); whole in the 69 saves that entered it. The only mark so, of every scene's",
   'Slab_03|door_slabCaged': 'the cage Hornet is shut in when a Wardenfly takes her, not a way: never again once she has the Faydown Cloak',
   'Library_02|Collectable Item Pickup': "the Acolytes' arena never lays it: its «Drop Reward - deprecated» waits for an event nobody sends, and the arena is off once won (no save that won it has the pickup)",
   // Hidden corners' covers (a flood fill of each room from its doors, with everything that breaks or opens, open).

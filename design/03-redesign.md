@@ -3113,8 +3113,19 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
   Bone_East_LavaChallenge, and the walls, the shards and the corner under it are gone once it's won
   (`person: 'RISEN_LAVA'`, from the lava's height in reelbugs.json). The Abyss's climb isn't: from below, the shaft is as it was.
 
-Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right (four hits). Read again
-on 14 December: no save of 96 has it broken and the nook behind it is empty, but nothing covers it or shuts the way.
+- **Act 3 swaps the Cradle for its ruins** (14 December, the same player): what wasn't had in Cradle_01 to 03, atop
+  Lace's tower or up the hub's shaft is gone once it begins (`gone: 'act3'`; `tools/gen-spots.js`, by the rooms the
+  game's map drops and their _Destroyed scenes). No save of 54 in Act 3 had anything more there. The Ventrica's hub
+  and Cog_10 stay open.
+- **The shaft out of the Abyss** (14 December, the same player): Abyss_09 is 1023 high and the map draws its two ends
+  alone, so what is in between (four walls, a Skullwing) fell over the Deep Docks. It goes in the gap between the
+  two ends now, in order up it, and the top end's points where the game has them (`tools/map-point.js` ENDS). Two of
+  the walls are floor rocks a player can leave unbroken: the escape goes past them (read in the scene).
+
+Out of the Map (14 December): the Sands of Karak's wall (Coral_23). It looks whole and solid, but its script is
+switched off in the scene (`breakable_wall_v2`, m_Enabled 0) and nothing switches it on: Albert struck it in the game
+and nothing happened, and no save of 96 has it broken (`tools/gating.js` NEVER). Every saved thing of every scene was
+swept for a switched-off script: no other wall with a mark stays shut by it.
 
 ## Step 6l · The best water's mark
 
