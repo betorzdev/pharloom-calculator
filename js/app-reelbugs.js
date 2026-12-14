@@ -1,6 +1,6 @@
 /* js/app-reelbugs.js: the Reelbugs screen, Sea of Sorrow's fishing (design/03-redesign.md,
    step 6e, all the recommended ones): the sixty by region with the water each bites
-   best in, what's in the net in a box on top (step 6j), what Scratch gives for them on a thread, and a page per species; on the other side of its
+   best in, or laid out as Scratch's board (step 6m), what's in the net in a box on top (step 6j), what Scratch gives for them on a thread, and a page per species; on the other side of its
    switch, what else bites (step 6g): the strings and bundles, where and how often, those a water gives once
    with the save's word of each; and what the Map draws of it all (reelMarks, reelCard, called by
    js/app-map.js): each species at its best water, at every other the one you lack that bites most
@@ -81,12 +81,13 @@
     `<li><button type="button" data-act="rbPick" data-value="${id}"><img src="${art(id)}" alt=""><span${NT}>${esc(pick(RB.BY_ID.get(id).name))}</span></button></li>`).join('')}</ul>
     <button type="button" class="btn rb-net-go" data-act="mapShow" data-value="${SCRATCH.mark}" title="${esc(t('mapOnMap'))}"><img src="${SCRATCH.art}" alt=""><span>${esc(takeTo(g.reelNet.length))}</span>${App.pin}</button></section>`;
   /* A species: its picture (its page) with the lure it needs, its name, and where it bites most, of how
-     many waters, with a way to them on the Map; one in the net, dimmed with the net; one given, its tick. */
-  function tile(b, g) {
+     many waters, with a way to them on the Map; one in the net, dimmed with the net; one given, its tick.
+     `slot`: on Scratch's board, in the ring of its empty place there, and out of reach if the search leaves it out. */
+  function tile(b, g, slot) {
     const xs = watersOf(b.id), w = xs[0], name = pick(b.name), k = RB.lureOf(b.id), st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
     const where = st === 'given' ? '' : st === 'net' ? `<span>${esc(t('rbNet'))}</span>`
-      : `<span${NT}>${esc(areaName(w.area))}</span>${xs.length > 1 && !offMap(b.id).length ? `<span>${esc(t('rbBestOf', { n: num(xs.length) }))}</span>` : ''}<span class="rb-at"><b>${pct(w.chance)}</b>${pinBtn('rbMap', b.id, t('mapOnMap') + ': ' + name)}</span>`;
-    return `<li class="rb-tile is-${st}"><button type="button" class="rb-pic" data-act="rbPick" data-value="${b.id}" aria-label="${esc(name)}">
+      : `<span${NT}>${esc(areaName(w.area))}</span>${!slot && xs.length > 1 && !offMap(b.id).length ? `<span>${esc(t('rbBestOf', { n: num(xs.length) }))}</span>` : ''}<span class="rb-at"><b${slot ? ` title="${esc(t('rbBites', { pct: pct(w.chance) }))}"` : ''}>${pct(w.chance)}</b>${pinBtn('rbMap', b.id, t('mapOnMap') + ': ' + name)}</span>`;
+    return `<li class="rb-tile is-${st}${slot ? ' is-slot' : ''}"${slot ? ` style="--hue:${RB.HUES[b.hint]}"${slot.out ? ' inert' : ''}` : ''}><button type="button" class="rb-pic" data-act="rbPick" data-value="${b.id}" aria-label="${esc(name)}">
         <img src="${art(b.id)}" alt="" loading="lazy">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}${st === 'given' ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>
       <span class="rb-name"${NT}>${esc(name)}</span><span class="rb-where">${where}</span></li>`;
   }
@@ -94,10 +95,27 @@
      without accents, by species or by an area one bites in; with text it looks through the sixty. */
   let query = '';
   const fold = (x) => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const found = (q) => (b) => !q || fold([b.name.es, b.name.en, pick(RB.PLACES[b.place]), ...watersOf(b.id).slice(0, 4).map((w) => areaName(w.area))].join(' ')).includes(q);
+  /* Or as Scratch's board has them (design/03-redesign.md, step 6m): the sixty in their order, four to a
+     row, none left out, so what's a gap there is found by its place here; its rows numbered. The
+     search dims the rest without moving any. */
+  const onBoard = () => prefs.rbBy === 'board', ROW = 4;
+  function board(g) {
+    const is = found(fold(query.trim()));
+    if (!RB.BUGS.some(is)) return `<p class="pg-note">${esc(t('rbNone'))}</p>`;
+    const rows = [];
+    for (let i = 0; i < ALL; i += ROW) rows.push(`<li class="rb-row"><span class="rb-row-n" aria-hidden="true">${num(i / ROW + 1)}</span><ul>${RB.BUGS.slice(i, i + ROW).map((b) => tile(b, g, { out: !is(b) })).join('')}</ul></li>`);
+    return `<div class="rb-two">${asHis(g)}<ol class="rb-board">${rows.join('')}</ol></div>`;
+  }
+  /* And his board itself beside it, as the game shows it: what he has and the rings still empty, which it
+     only leaves once Reeler's Rite is done (CollectableItemReelbugList). A ring opens the page of the one that
+     goes there: for the mouse alone, the list has the same buttons. */
+  const asHis = (g) => (!g || g.reelGiven.length < GIFTS[0].n ? '' : `<div class="rb-his" aria-hidden="true"><b${NT}>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}</b><ul>${RB.BUGS.map((b) =>
+    `<li><button type="button" tabindex="-1" data-act="rbPick" data-value="${b.id}" title="${esc(pick(b.name))}">${given(b.id, g) ? `<img src="${art(b.id)}" alt="">` : `<i style="--hue:${RB.HUES[b.hint]}"></i>`}</button></li>`).join('')}</ul></div>`);
   function shelf(g) {
-    const q = fold(query.trim()), missing = !!g && !prefs.rbAll && !q;
-    const hay = (b) => fold([b.name.es, b.name.en, pick(RB.PLACES[b.place]), ...watersOf(b.id).slice(0, 4).map((w) => areaName(w.area))].join(' '));
-    const keep = (b) => (!missing || !had(b.id, g)) && (!q || hay(b).includes(q));
+    if (onBoard()) return board(g);
+    const q = fold(query.trim()), missing = !!g && !prefs.rbAll && !q, is = found(q);
+    const keep = (b) => (!missing || !had(b.id, g)) && is(b);
     const by = new Map();
     for (const b of RB.BUGS) by.set(b.place, [...(by.get(b.place) || []), b]);
     const html = [...by].map(([k, xs]) => {
@@ -183,11 +201,14 @@
     // The two lists: the species, caught; what else bites, the one-offs that have bitten.
     const side = `<div class="seg rb-side" role="group" aria-label="${esc(t('rbSides'))}">${[['', 'navReelbugs', of(g ? g.reelGiven.length + g.reelNet.length : 0, ALL)], ['1', 'rbOther', of(ONCE.filter((o) => bitten(o, g)).length, ONCE.length)]]
       .map(([v, k, n]) => `<button type="button" data-act="rbSide" data-value="${v}" aria-pressed="${other === !!v}"><span>${esc(t(k))} <i>${n}</i></span></button>`).join('')}</div>`;
-    const seg = g ? `<div class="hj-pair"><span class="lbl" id="rb-show-l">${esc(t('pgShow'))}</span><div class="seg sm" role="group" aria-labelledby="rb-show-l">${[['', !prefs.rbAll, 'pgMissing'], ['1', !!prefs.rbAll, 'pgAll']]
-      .map(([v, on, k]) => `<button type="button" data-act="rbShow" data-value="${v}" aria-pressed="${on}">${esc(t(k))}</button>`).join('')}</div></div>` : '';
+    const pair = (id, act, label, opts) => `<div class="hj-pair"><span class="lbl" id="rb-${id}-l">${esc(t(label))}</span><div class="seg sm" role="group" aria-labelledby="rb-${id}-l">${opts
+      .map(([v, on, text]) => `<button type="button" data-act="${act}" data-value="${v}" aria-pressed="${on}">${esc(text)}</button>`).join('')}</div></div>`;
+    // On the board none is left out: nothing to choose to show.
+    const seg = (g && !onBoard() ? pair('show', 'rbShow', 'pgShow', [['', !prefs.rbAll, t('pgMissing')], ['1', !!prefs.rbAll, t('pgAll')]]) : '')
+      + pair('order', 'rbBy', 'hjOrder', [['', !onBoard(), t('rbByRegion')], ['board', onBoard(), t('rbByBoard', { npc: SCRATCH.name() })]]);
     sec.innerHTML = `<div class="hj rb">${brackets}${screenHead(esc(t('navReelbugs')))}${hero(g)}
       ${other ? `<div class="hj-tools">${side}</div>${loot(g)}` : `<div class="hj-tools">${side}<label class="search hj-find"><span class="sr-only">${esc(t('rbFind'))}</span>${App.lens}<input type="search" data-act="rbQuery" value="${esc(query)}" placeholder="${esc(t('rbFind'))}" autocomplete="off"></label><div class="hj-ctl">${seg}</div></div>
-      <p class="rb-key">${esc(t('rbKey'))}</p><div class="hj-shelf rb-shelf">${shelf(g)}</div>${sheet(g)}`}</div>`;
+      ${onBoard() ? '' : `<p class="rb-key">${esc(t('rbKey'))}</p>`}<div class="hj-shelf ${onBoard() ? 'rb-slots' : 'rb-shelf'}">${shelf(g)}</div>${sheet(g)}`}</div>`;
     const d = sec.querySelector('dialog.rb-sheet');
     if (!d) return;
     d.showModal();
@@ -310,12 +331,13 @@
       App.mapFocus(ws.map((w) => waterKey(id, w)), pick(c.name), true);
     },
     rbSide(node) { prefs.rbOther = !!node.dataset.value; savePrefs(); render(); },
+    rbBy(node) { prefs.rbBy = node.dataset.value; savePrefs(); render(); },
     rbShow(node) { prefs.rbAll = !!node.dataset.value; savePrefs(); render(); },
   });
   document.addEventListener('input', (e) => {
     if (!e.target.matches || !e.target.matches('[data-act="rbQuery"]')) return;
     query = e.target.value;
-    const s = document.querySelector('.rb-shelf');
+    const s = document.querySelector('.rb .hj-shelf');
     const paint = () => { s.innerHTML = shelf(read(App.game())); };
     if (s) { if (App.oneReading) App.oneReading(paint); else paint(); }   // each reelbug asks for the game: read once
   });

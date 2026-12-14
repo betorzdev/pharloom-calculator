@@ -53,7 +53,10 @@ Out:
   species  in the game's order (the global settings' masterList, as the collection shows them): its asset (the save's name), name
            and description keys, region (ReelbugRegion), tier (rewardTier), its Reelbug's lure,
            difficulty, size and the Tools it likes or not
-  regions  ReelbugRegion → its hint's key
+  regions  ReelbugRegion → its hint's key and its colour (hintColor). Scratch's board (CollectionViewBoard, in
+           Bay_Mansion_Interior; read on 14-Dec-2026) lays the sixty in the species' order, four to a row (its
+           InventoryItemGrid's RowSplit), those given with their picture; once Reeler's Rite is done
+           (CollectableItemReelbugList.ShowEmptyCollectionSlots), each still to give is an empty ring tinted so
   groups   ReelbugGroup → { what: Probability } (a species by its asset, anything else by its Reelbug's name)
   waters   scene (its own name) → each source a lure can be used in: kind (water, lava, source), x, y (the middle of its
            surface), w (how wide), open (the stretches [x from, x to] of that surface, inside the scene, in the
@@ -366,7 +369,8 @@ def main(game, cache):
             if len(uses) != 1:
                 fail(f"{t['m_Name']}: {len(uses)} uses")
             things[t['m_Name']] = {'name': it['displayName']['Key'], 'gives': uses[0]}
-    regions = {t['m_Name']: t['hintDescription']['Key'] for k, t, o in of('ReelbugRegion')}
+    hue = lambda c: '#' + ''.join(f'{round(c[x] * 255):02x}' for x in 'rgb')
+    regions = {t['m_Name']: {'hint': t['hintDescription']['Key'], 'hue': hue(t['hintColor'])} for k, t, o in of('ReelbugRegion')}
     zones = [name(far(so, p)) for p in st['mapZoneDefaultGroups']]
 
     # Each scene's map zone (GameMap.GetMapZoneForSceneCondition): the number of the first of mapZoneInfo
