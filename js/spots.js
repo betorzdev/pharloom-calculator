@@ -46,7 +46,7 @@
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries; what a gauntlet's lava covers), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as
@@ -3150,6 +3150,7 @@
       ['int', 'Bone_East_LavaChallenge', 'Shell Shard Fossil Mid', 0],
       'Bone_East_LavaChallenge',
       undefined,
+      { lost: ['flag', 'completedLavaChallenge'], person: 'RISEN_LAVA' },
     ],
     [
       'shard-cache',
@@ -3749,6 +3750,7 @@
       ['bool', 'Bone_East_LavaChallenge', 'explode_wall (2)'],
       'Bone_East_LavaChallenge',
       undefined,
+      { lost: ['flag', 'completedLavaChallenge'], person: 'RISEN_LAVA' },
     ],
     [
       'wall',
@@ -3756,6 +3758,7 @@
       ['bool', 'Bone_East_LavaChallenge', 'explode_wall (3)'],
       'Bone_East_LavaChallenge',
       undefined,
+      { lost: ['flag', 'completedLavaChallenge'], person: 'RISEN_LAVA' },
     ],
     [
       'wall',
@@ -3763,6 +3766,7 @@
       ['bool', 'Bone_East_LavaChallenge', 'explode_wall (1)'],
       'Bone_East_LavaChallenge',
       undefined,
+      { lost: ['flag', 'completedLavaChallenge'], person: 'RISEN_LAVA' },
     ],
     ['wall', 0, ['bool', 'Chapel_Wanderer', 'One Way Wall'], 'Chapel_Wanderer', undefined],
     ['wall', 3, ['bool', 'Clover_01', 'Breakable Wall_Silhouette'], 'Clover_01', undefined],
@@ -6241,6 +6245,8 @@
       null,
       ['bool', 'Bone_East_LavaChallenge', 'Remasker New Sharp'],
       'Bone_East_LavaChallenge',
+      null,
+      { lost: ['flag', 'completedLavaChallenge'], person: 'RISEN_LAVA' },
     ],
     [
       'masked',

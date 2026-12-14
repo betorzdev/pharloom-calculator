@@ -3086,7 +3086,7 @@ regions, **A** what's caught, as the Map counts, B what's given. 4 · the net on
 between), **A** in dashes after what's given, B in words, C the ring's dim arc alone.
 
 Built: `js/app-reelbugs.js` (`netBox`, `hero`'s `--s`, reelMarks), `js/app-map.js` (layer `reelonce` with a switch
-among the Items, a mark's `more`), `--lure-*` in the tokens, the lures and the net from the game
+among the Items, a mark's `more`, `others` since it drew «+NaN» on every extra), `--lure-*` in the tokens, the lures and the net from the game
 (`tools/extract-map-icons.py`). This replaces 133b's hooks and the one switch of step 6g, 2 A.
 
 ## Step 6k · What the game opened another way, or took for good
@@ -3109,7 +3109,12 @@ in the game's scenes and code, the rule behind it swept over all 661 scenes, and
 - **Two pieces of the Map for places no game gets to** (tools/extract-map.py `NOWHERE`): Bellhart's shut attic and
   Cog_11_Destroyed, faint for good. Not drawn any more.
 
-Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right.
+- **A gauntlet's lava stays up** (14 December, the same player): the Far Fields' leaves it at 241.8 of
+  Bone_East_LavaChallenge, and the walls, the shards and the corner under it are gone once it's won
+  (`person: 'RISEN_LAVA'`, from the lava's height in reelbugs.json). The Abyss's climb isn't: from below, the shaft is as it was.
+
+Right as it was: the Sands of Karak's wall (Coral_23), whole in that save, struck from its right (four hits). Read again
+on 14 December: no save of 96 has it broken and the nook behind it is empty, but nothing covers it or shuts the way.
 
 ## Step 6l · The best water's mark
 
