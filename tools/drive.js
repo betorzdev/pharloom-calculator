@@ -22,6 +22,7 @@
      --port <n>      Chrome's private debug port (default 9446; 9333 is refused, it's Albert's)
      --wait <ms>     how long a screen settles before it's shot (default 1500; the Map 3500)
      --eval <js>     an expression run in the page before the shot (a click, say); its value is printed
+     --scale <n>     device pixels per CSS pixel (default 1), for a sharper shot
      --verbose       also print each console error
    The save is seeded through the site's own code, never a copy of its storage format:
    js/savefile.js reads the file and writes the snapshot (toSnapshot), js/saves.js puts it in slot 1
@@ -45,17 +46,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function usage(msg) {
   if (msg) console.error(msg);
-  console.error('usage: npm run drive -- [--save <.dat>] [--prev <.dat>] [--view home,map] [--width 1440,390] [--lang en,es] [--out <dir>] [--port 9446] [--wait ms] [--eval <js>] [--verbose]');
+  console.error('usage: npm run drive -- [--save <.dat>] [--prev <.dat>] [--view home,map] [--width 1440,390] [--lang en,es] [--out <dir>] [--port 9446] [--wait ms] [--scale 1] [--eval <js>] [--verbose]');
   process.exit(2);
 }
 
-const opt = { view: 'home', width: '1440,390', lang: 'en,es', port: '9446', wait: '' };
+const opt = { view: 'home', width: '1440,390', lang: 'en,es', port: '9446', wait: '', scale: '1' };
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i++) {
   const m = /^--([a-z]+)$/.exec(args[i]);
   if (!m) usage('unknown argument: ' + args[i]);
   if (m[1] === 'verbose') { opt.verbose = true; continue; }
-  if (!['save', 'prev', 'slot', 'view', 'width', 'lang', 'out', 'port', 'wait', 'eval'].includes(m[1])) usage('unknown option: ' + args[i]);
+  if (!['save', 'prev', 'slot', 'view', 'width', 'lang', 'out', 'port', 'wait', 'scale', 'eval'].includes(m[1])) usage('unknown option: ' + args[i]);
   if (i + 1 >= args.length) usage('missing value for ' + args[i]);
   opt[m[1]] = args[++i];
 }
@@ -69,6 +70,7 @@ if (!widths.length || widths.some((w) => !(w >= 200 && w <= 4000))) usage('--wid
 if (!langs.length || langs.some((l) => !['en', 'es'].includes(l))) usage('--lang takes: en, es');
 if (!Number.isInteger(port) || port < 1024 || port > 65535) usage('--port takes a port from 1024 to 65535');
 if (port === 9333) usage('port 9333 is Albert\'s other sessions: pick another one');
+if (!(Number(opt.scale) >= 1 && Number(opt.scale) <= 4)) usage('--scale takes 1 to 4');
 if (opt.wait && !(Number(opt.wait) >= 0)) usage('--wait takes milliseconds');
 
 // The seed: the keys the site's own import leaves in localStorage.
@@ -199,7 +201,7 @@ async function main() {
         });
         try {
           for (const dom of ['Runtime', 'Log', 'Page']) await c.send(dom + '.enable', {}, sessionId);
-          await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 700 }, sessionId);
+          await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: Number(opt.scale), mobile: w < 700 }, sessionId);
           await c.send('Page.addScriptToEvaluateOnNewDocument', { source: seedJs }, sessionId);
           const nav = await c.send('Page.navigate', { url: `file://${ROOT}/index.html#lang=${lang}&view=${view}` }, sessionId);
           if (nav.errorText) throw new Error('navigation failed: ' + nav.errorText);
@@ -216,7 +218,7 @@ async function main() {
             await sleep(600);
           }
           const h = Math.min(8000, Math.max(900, Math.ceil((await q('document.documentElement.scrollHeight')).value || 900)));
-          await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 700 }, sessionId);
+          await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: Number(opt.scale), mobile: w < 700 }, sessionId);
           await sleep(300);
           const png = await c.send('Page.captureScreenshot', { format: 'png' }, sessionId);
           shot = path.join(out, `${tag}-${view}-${w}-${lang}.png`);

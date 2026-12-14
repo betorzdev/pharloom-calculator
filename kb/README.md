@@ -83,7 +83,7 @@ fix in `js/map-fixes.js` or a row in `tools/gen-requires.js` whose mark can't fo
 keeps the slow scans of that patch (under `<dir>/<patch>/`) so the rerun is quick. When it ends,
 read the diff, run `npm test` and `npm run text -- --audit`, and `npm run check-pack` on new saves.
 Left out on purpose: `extract-battles.py` (prints, writes nothing), `extract-knight.py` (Hollow
-Knight's), `site-icons.py` and `measure-palette.py` (the site's own look, not the game's data).
+Knight's), `site-icons.py`, `site-card.py` and `measure-palette.py` (the site's own look, not the game's data).
 
 **The text dump's plan B.** The dump is pinned to the translator's commit for 1.0.30000
 (`tools/game-text.js` `DUMP` and `PATCH`), and the run stops when the game is another patch. If
