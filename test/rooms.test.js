@@ -276,7 +276,9 @@ test('inside the Seaswimmer, Hornet is where it\'s moored: the game\'s thirteen 
     assert.strictEqual(r[4], R.roomOf(p[0]).area, at);
     const stop = M.PINS.find((q) => q[0] === 'seaswimmer' && R.areaOf(q[3]) === R.areaOf(at));
     assert.ok(stop, `${at}: no stop in its area`);
-    if (i !== 8) assert.ok(Math.hypot(stop[1] - point.x, stop[2] - point.y) < (i === 1 ? 90 : 12), `${at}: far from its stop`);   // the Bay's stop is set by hand, east of the mooring
+    // Each stop is where the Seaswimmer lies in its scene (tools/extract-map.py SUBMERSIBLE), not at the
+    // game's pin, which at the Bay is at the Boatbug's end of the dock, 89 px east.
+    if (i !== 8) assert.ok(Math.hypot(stop[1] - point.x, stop[2] - point.y) < 18, `${at}: far from its stop`);
     assert.strictEqual(CO.AREAS[R.areaOf(at)].es, p[1], at);
     assert.strictEqual(R.placeOf(at), null);
     assert.strictEqual(R.steps(at, p[0], []), 0, `${at}: not walked from its scene`);

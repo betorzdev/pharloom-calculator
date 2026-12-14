@@ -2111,6 +2111,9 @@ Armada, Hatchery Rock, the Dauntilus's stop, gone with `upgradedSeafarerCrest`).
 Each island also has the game's own Seaswimmer pin: a "Boat Pin" in its mooring room (and the
 Bay's in Bay_01), drawn once Hornet has travelled by Boatbug or Seaswimmer, its sprite `pin_boat`
 (the Boatbug) until `BaySubmersibleDidFirstTravel` and `pin_sub` after; the Dauntilus has none.
+One pin for both boats, so the Bay's is at the Boatbug's end of the dock, 89 px east of the Seaswimmer,
+moored under the house: the site's stops go where `submersible_outer` lies in each scene
+(`tools/extract-map.py` SUBMERSIBLE, 14 December 2026; the islands' pins were 4 to 9 px off).
 
 **The open sea on the Map** (12 December 2026, design/03-redesign.md step 6d, Albert's 1A 2A 3A):
 built. `tools/extract-map.py` reads each island as an area of its own (root / island / piece, its
