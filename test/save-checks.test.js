@@ -397,6 +397,11 @@ test('6k: what the Far Fields\' gauntlet leaves under its lava is gone once it\'
   assert.ok(!SP.EXTRAS.some((x) => x[3] === 'Abyss_09' && x[5] && x[5].lost));
 });
 
+test('6k: the Sands of Karak\'s wall the game leaves switched off has no mark, its hidden corner does', () => {
+  assert.equal(extraOf('wall', 'Coral_23', 'Breakable Wall'), -1);
+  assert.ok(extraOf('masked', 'Coral_23', 'Remasker New') >= 0);
+});
+
 test('6k: what was left in the rooms Act 3 swaps for their ruins is gone with them', () => {
   const gone = (scene, kind, id) => (SP.EXTRAS[extraOf(kind, scene, id)][5] || {}).gone;
   assert.equal(SP.EXTRAS.filter((x) => /^(cradle_0\db?|song_tower_01|cog_09)$/i.test(x[3] || '')).every((x) => x[5].gone === 'act3'), true);
