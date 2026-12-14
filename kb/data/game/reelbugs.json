@@ -748,30 +748,102 @@
   }
  ],
  "regions": {
-  "Aqueduct": "RB_HINT_AQUEDUCT",
-  "Citadel": "RB_HINT_CITADEL",
-  "Deep Cave": "RB_HINT_DEEPCAVE",
-  "Deep Cave Plasmified": "RB_HINT_DEEPCAVE_PLASMIUM",
-  "Docks": "RB_HINT_DOCKS",
-  "Far Fields": "RB_HINT_FARFIELDS",
-  "Gamorga": "RB_HINT_GAMORGA",
-  "Greymoor": "RB_HINT_GREYMOOR",
-  "Kelp Caves": "RB_HINT_KELPCAVES",
-  "Kelp Caves Plasmified": "RB_HINT_KELPCAVES_PLASMIUM",
-  "Marrow": "RB_HINT_LAVA",
-  "Moss": "RB_HINT_MOSS",
-  "Peak": "RB_HINT_PEAK",
-  "Shellwood": "RB_HINT_SHELLWOOD",
-  "Sinners Road": "RB_HINT_SINNERSROAD",
-  "Slab": "RB_HINT_SLAB",
-  "Sprintmaster Cave": "RB_HINT_SPRINTMASTER_CAVE",
-  "Swamp": "RB_HINT_SWAMP",
-  "Undersea": "RB_HINT_UNDERSEA",
-  "Understore": "RB_HINT_UNDERSTORE",
-  "Verdania": "RB_HINT_VERDANIA",
-  "Weave": "RB_HINT_WEAVE",
-  "White Lake": "RB_HINT_WHITELAKE",
-  "Wisp": "RB_HINT_WISP"
+  "Aqueduct": {
+   "hint": "RB_HINT_AQUEDUCT",
+   "hue": "#7eadc5"
+  },
+  "Citadel": {
+   "hint": "RB_HINT_CITADEL",
+   "hue": "#fbdf67"
+  },
+  "Deep Cave": {
+   "hint": "RB_HINT_DEEPCAVE",
+   "hue": "#46b7a9"
+  },
+  "Deep Cave Plasmified": {
+   "hint": "RB_HINT_DEEPCAVE_PLASMIUM",
+   "hue": "#46b7a9"
+  },
+  "Docks": {
+   "hint": "RB_HINT_DOCKS",
+   "hue": "#d49149"
+  },
+  "Far Fields": {
+   "hint": "RB_HINT_FARFIELDS",
+   "hue": "#9dab57"
+  },
+  "Gamorga": {
+   "hint": "RB_HINT_GAMORGA",
+   "hue": "#4377cd"
+  },
+  "Greymoor": {
+   "hint": "RB_HINT_GREYMOOR",
+   "hue": "#aeebe7"
+  },
+  "Kelp Caves": {
+   "hint": "RB_HINT_KELPCAVES",
+   "hue": "#54c3b5"
+  },
+  "Kelp Caves Plasmified": {
+   "hint": "RB_HINT_KELPCAVES_PLASMIUM",
+   "hue": "#54c3b5"
+  },
+  "Marrow": {
+   "hint": "RB_HINT_LAVA",
+   "hue": "#b9b9b9"
+  },
+  "Moss": {
+   "hint": "RB_HINT_MOSS",
+   "hue": "#cdfca5"
+  },
+  "Peak": {
+   "hint": "RB_HINT_PEAK",
+   "hue": "#89b5fc"
+  },
+  "Shellwood": {
+   "hint": "RB_HINT_SHELLWOOD",
+   "hue": "#d6e082"
+  },
+  "Sinners Road": {
+   "hint": "RB_HINT_SINNERSROAD",
+   "hue": "#e6ab90"
+  },
+  "Slab": {
+   "hint": "RB_HINT_SLAB",
+   "hue": "#e1ebfc"
+  },
+  "Sprintmaster Cave": {
+   "hint": "RB_HINT_SPRINTMASTER_CAVE",
+   "hue": "#9dab57"
+  },
+  "Swamp": {
+   "hint": "RB_HINT_SWAMP",
+   "hue": "#dffc8a"
+  },
+  "Undersea": {
+   "hint": "RB_HINT_UNDERSEA",
+   "hue": "#56add6"
+  },
+  "Understore": {
+   "hint": "RB_HINT_UNDERSTORE",
+   "hue": "#d4d4d4"
+  },
+  "Verdania": {
+   "hint": "RB_HINT_VERDANIA",
+   "hue": "#7fe69f"
+  },
+  "Weave": {
+   "hint": "RB_HINT_WEAVE",
+   "hue": "#99a1d9"
+  },
+  "White Lake": {
+   "hint": "RB_HINT_WHITELAKE",
+   "hue": "#a5ddf8"
+  },
+  "Wisp": {
+   "hint": "RB_HINT_WISP",
+   "hue": "#68c07d"
+  }
  },
  "groups": {
   "Bay Blue Island": {

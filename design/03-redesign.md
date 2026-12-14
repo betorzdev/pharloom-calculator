@@ -67,6 +67,7 @@ the work up reads it first, then the step it's on.
 | 6j | The fishing made clearer: what's caught and not given, the marks of a water, the things that aren't reelbugs, the lure | **Built** (13 Dec; Albert chose 1A, 3B, 5A; then 1A, 2A, 3A, 4A) | `137-fishing-clarity-variants.html`, `137b` (drawn, not kept) |
 | 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
 | 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
+| 6m | The reelbugs in the game's own order, to find which one is missing | **Built** (14 Dec; Albert chose 1A, 2A, 3A; then 4A) | `141-reelbug-board-variants` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3142,6 +3143,25 @@ bites, B all the same size, the % says it. Albert chose A in both.
 
 Built: `js/app-reelbugs.js` reelMarks (no `size` but for a species' lesser waters), `css/app.css` `.is-lit`. This
 replaces the sizes of steps 6f and 6j.
+
+## Step 6m · Scratch's board
+
+14 December 2026. Albert: the list by region is useful, but the game shows the sixty in an order of its own, and
+finding there which one is missing was tedious. Read in the game (`CollectionViewBoard`, in Bay_Mansion_Interior):
+Scratch's board lays them in the master list's order, which js/reelbugs.js BUGS already had, four to a row
+(`RowSplit`); what's given with its picture and, once Reeler's Rite is done, each still to give as an empty ring in
+its region's colour (`ReelbugRegion.hintColor`). The site's regions run in that same order; its headings and its seven
+columns were what broke the match.
+
+`141-reelbug-board-variants` (the real screen, his save with 15 given and five in the net): 1 · how to compare,
+**A** an Order switch as the Journal's, B the place written under each name. 2 · the board, **A** long rows, four to a
+row, the picture beside its words, B two halves side by side, C the same with pictures and names alone. 3 · the
+region's colour, **A** the game's ring, B none. Then, asked by Albert, the board as the game shows it: 4 · **A** beside
+the list and in view as it scrolls, B in the page's margin, C behind a button, D without it. The line over the
+list («Each in its place on Scratch's board…») went out: he didn't want it.
+
+Built: `js/app-reelbugs.js` (`board`, `asHis`, `tile`'s slot), `css/app.css` `.rb-board` and `.rb-his`, `HUES` in
+js/reelbugs.js (data of the game's, so it isn't in the tokens). His board shows from twelve given, as the game's gaps.
 
 ## Step 1h · Sea of Sorrow being added
 

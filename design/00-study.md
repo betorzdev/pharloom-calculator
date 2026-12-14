@@ -2179,7 +2179,7 @@ holds with its weights, and where each water is, from the game's files: `tools/e
   Docks), `OPEN` (Bay_Cave_10's stretch and the gauntlet's shaft), `AT` (two rooms the Map draws nothing of, at the
   one point the game puts them; the Craw Lake's second room and the lava gauntlet's, at their doors), `WAITS` (what a
   water waits for, as the card's Needs say it), `DRY` (eight rooms' waters no cast reaches: under the floor, past the
-  room's end, the climb out of the Abyss) and `OFF` (Bay_Open_Sea, Bay_Raft, Bay_Treasure_Island: on no map; no
+  room's end, the climb out of the Abyss, which `SUNK` keeps dry though the Map draws it since #286) and `OFF` (Bay_Open_Sea, Bay_Raft, Bay_Treasure_Island: on no map; no
   species depends on them).
 - **Every source, swept again** (13 December 2026, fix/abyss-exit-lava: a player fished where the site had nothing, by
   the Abyss's exit). 420 in 181 scenes, none made by a prefab or a script, and the lure takes no other class. Two kinds of
