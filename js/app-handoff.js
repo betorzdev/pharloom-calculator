@@ -80,7 +80,7 @@
       <p class="ho-h">${esc(t('handoff'))}</p>
       <span class="ho-qr">${code}</span>
       <p class="ho-cap">${CAMERA}${esc(t('handoffScan'))}</p>
-      <p class="ho-foot"><button type="button" class="text-btn" data-act="handoffCopy">${esc(t('handoffCopy'))}</button>
+      <p class="ho-foot"><button type="button" class="text-btn" data-act="handoffCopy">${esc(t('copyLink'))}</button>
         <span class="ho-when">${esc(t('saveSlot', { n }))}${m.saved ? ' · ' + esc(t('handoffSaved', { when: whenOf(m.saved) })) : ''}</span></p>
     </div>`;
   }
