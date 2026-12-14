@@ -94,6 +94,15 @@
     return { quest: q, scene, board: !!f.board, handoff, mark: scene ? (f.board ? 'board:' + lower(scene) : App.giverMark(q, scene)) : null };
   };
 
+  /* A wish this game can't have: only the other mode has it (js/collectibles.js WISHES: Queen's
+     Egg, never in Steel Soul), or it's offered only before Act 3 (js/spots.js WISH_GONE:
+     Pilgrim's Rest Supplies). Free mode has them all. */
+  App.wishShut = (quest, own) => {
+    if (!own) return false;
+    const mode = (CO.WISHES[wishOf(quest)] || [])[5];
+    return (!!mode && (mode === 'steel') !== !!(App.gameMeta() || {}).steel) || (own.act === 3 && (SP.WISH_GONE || []).includes('wish:' + quest));
+  };
+
   /* ── The layers ──
      Each: its group, its name, and its mark in the legend. The pieces' kinds keep their colour
      token on the map (css, .mp-dot.is-<layer>). */
@@ -689,7 +698,7 @@
     const boards = new Map(), givers = new Map();
     for (const [quest, f] of Object.entries(QU.FROM)) {
       const wi = wishOf(quest);
-      if (wi < 0 || (CO.WISHES[wi][5] === 'steel' && !steelGame)) continue;   // a Steel Soul wish is only asked in Steel Soul
+      if (wi < 0 || App.wishShut(quest, own)) continue;
       if (f.board) { const k = lower(f.board); if (!boards.has(k)) boards.set(k, { scene: f.board, quests: [] }); boards.get(k).quests.push(quest); }
       for (const n of f.npc || []) {
         const gid = giverOf(quest, n), k = lower(gid);
@@ -705,7 +714,7 @@
     for (const [k, b] of boards) add({ key: 'board:' + k, layer: 'wishwall', scene: b.scene, act: firstAct(b.quests), quests: b.quests, got: !!g && b.quests.every((q) => wishDone(g, q)), lost: wishGone('board:' + k),
       name: t('mapLayer_wishwall1'), draw: (s, ti, kk, c) => badge('wishwall', img(ICON('hornet_inv_pane_icons_0002_wish')), s, ti, kk, c) });
     /* The wishes and the main objectives (js/spots.js TASKS): what a wish asks for, where a wish is
-       done, the main objectives' pins. A Steel Soul wish only in Steel Soul, and of the Steel
+       done, the main objectives' pins. A wish only one mode has, only in that mode, and of the Steel
        Sentinel's six spots the three this game chose. A wish's and an objective's name is its quest's. */
     /* Where a wish is done that is a boss's own fight (Fatal Resolve, the Pinstress on Mount Fay; A
        Vassal Lost's end, the Summoned Saviour; Pain, Anguish and Misery, Final Audience and Hero's
@@ -717,7 +726,7 @@
     const stepsOf = new Map((SP.STEPS || []).flatMap((st) => st.map((j) => [j, st])));
     SP.TASKS.forEach((x, i) => {
       const [kind, quest, check, scene, art, name, mode, spot, gone, alt] = x;
-      if (own && ((mode === 'steel' && !steelGame) || (spot && !own.steelSpots.includes(spot)))) return;
+      if (own && ((mode && (mode === 'steel') !== steelGame) || (spot && !own.steelSpots.includes(spot)))) return;
       /* Of the places one thing may be in (alt: a Flintbeetle's two, by the shortcut; the Bellbeast's
          twelve stations while its wish is on), only the one this game has it in; all in Free mode
          or when the slot can't say (kept before it). A wish done (alt.vanish: the Bellbeast's) has
@@ -2124,6 +2133,8 @@
         if (!name) return;
         const tos = String(r.to || '').split(',').filter(has);
         if (r.tpl && tos.includes(key)) return;
+        // Nor a wish this game can't have: Liquid Lacquer waits for Queen's Egg, but not in Steel Soul (Liquid_Lacquer_(Wish).wiki).
+        if (r.kind === 'wish' && CO.WISHES.some((w, i) => w[4].en === r.name.en && App.wishShut(questOf(i), own))) return;
         add({ kind: r.kind || 'other', name, icon: reqIcon(r, tos[0] && list.find((x) => x.key === tos[0])), to: tos.length ? tos.join(',') : null, n: r.n, tpl: r.tpl,
           alt: r.alt || null, grp: r.alt ? 'rq' + li : null, met: !!own && !!own.needsRead && r.check != null && (own.needs || []).includes(r.check) });
       }));

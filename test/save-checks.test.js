@@ -332,8 +332,27 @@ test('Garmond\'s duel goes once he rests in Songclave, and the bosses Act 3 take
   assert.ok(F.game(won).bosses.includes('garmond-and-zaza') && !F.game(won).lostBosses.length, 'beaten: had');
 });
 
-test('who offers wishes before Act 3 only: Crull and Benjin, Mooshka\'s first camp, Bone Bottom\'s Wishwall', () => {
-  assert.deepEqual([...SP.WISH_GONE].sort(), ['board:bonetown', 'giver:bone_10', 'giver:dust_shack']);
+test('who offers wishes before Act 3 only: Crull and Benjin, Mooshka\'s first camp, Bone Bottom\'s Wishwall; and two deliveries', () => {
+  assert.deepEqual([...SP.WISH_GONE].sort(), ['board:bonetown', 'giver:bone_10', 'giver:dust_shack',
+    'wish:Courier Delivery Bonebottom', 'wish:Courier Delivery Pilgrims Rest']);
+});
+
+test('a delivery only one mode or the Acts before the third have says so (a player\'s report)', () => {
+  const at = Object.fromEntries(SP.TASKS.filter((x) => x[0] === 'wspot' && /^Courier Delivery/.test(x[1])).map((x) => [x[1].slice(17), [x[6], x[8]]]));
+  assert.deepEqual(at, { Bonebottom: [null, 'act3'], 'Pilgrims Rest': [null, 'act3'], 'Dustpens Slave': ['classic', null],
+    Fixer: [null, null], Fleatopia: [null, null], 'Mask Maker': [null, null], Songclave: [null, null], Bay: [null, null] });
+});
+
+test('no hidden corner asks for an inverse mask: it hides nothing (Dock_02b\'s great gate)', () => {
+  const at = new Map(Object.entries(require('../tools/gating.js').load('test').items).map(([k, v]) => [k.toLowerCase(), v]));
+  const leaves = (c) => (c[0] === 'bool' ? [c] : ['any', 'all'].includes(c[0]) ? c.slice(1).flatMap(leaves) : []);
+  for (const x of SP.EXTRAS) if (x[0] === 'masked') for (const c of leaves(x[2])) assert.ok(!(at.get((c[1] + '|' + c[2]).toLowerCase()) || {}).inverse, JSON.stringify(c));
+  const dock = SP.EXTRAS.findIndex((x) => x[0] === 'masked' && x[3] === 'Dock_02b');
+  // As every save has it once the gate's lever is pulled: its two masks never uncovered.
+  const bools = ['Remasker New', 'Remasker New (1)', 'Remasker New (2)'].map((ID) => ({ SceneName: 'Dock_02b', ID, Value: true }))
+    .concat(['Remasker New Sharp Ultra', 'Remasker New Sharp Ultra (1)'].map((ID) => ({ SceneName: 'Dock_02b', ID, Value: false })));
+  const g = F.game({ silk: 0, silkMax: 9 }, { persistentBools: { serializedList: bools } });
+  assert.ok(g.extras.includes(dock));
 });
 
 test('what lies behind two interiors is at the door the Map draws: the Crawbell, in the Craw Lake', () => {
