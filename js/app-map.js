@@ -2334,6 +2334,20 @@
       hadIs();
       // Outside the 100% (an upgrade, a lent or given-up Tool, the abilities it doesn't list): a state (design/118, 5 A).
       if (m.out) card.states += state(t('mapToolsOut'));
+      /* In Free mode it's marked here too, the Inventory's own marks (App.freeMark): a variant's or
+         another room's mark is the one thing (chk). A Tool sharing its slot with its upgrade
+         (js/collectibles.js COUNTED) is that slot, none, had, upgraded, and the card says which.
+         The Hunter Crest is always had. */
+      const [, id] = (m.chk || m.key).split(':');
+      if (!own && g && !(kind === 'crests' && id === 'hunter')) {
+        const twin = kind === 'tools' ? CO.COUNTED.find((ids) => ids.length > 1 && ids.includes(id)) : null;
+        const on = twin ? twin.some((x) => g.tools.includes(x)) : !!m.got;
+        if (twin && !D.TOOLS.find((x) => x.id === twin[1]).replaces && on) {
+          const up = g.tools.includes(twin[1]), x = D.TOOLS.find((y) => y.id === twin[up ? 1 : 0]);
+          card.states += state(t(up ? 'mapTwinUp' : 'mapTwinHad', { tool: pick(x.name) }));
+        }
+        card.acts = ab('<span class="mp-ab-box" aria-hidden="true"></span>', t('pgGot'), t('mapMark'), 'mapMark', kind === 'everbloom' ? kind : kind + ':' + id, ` aria-pressed="${on}"`);
+      }
     } else if (kind === 'pin') {
       if (m.off) card.states = state(m.shut);
       card.tags = [];
@@ -2766,10 +2780,22 @@
     },
     mapFull() { setFull(!full); },
     mapPick() { pick1(''); },
-    // Free mode: a piece marked had or not from its card (the Inventory's marks, a New Game until you mark).
+    /* Free mode: a piece ('<i>'), a Tool, Crest, Silk Skill or ability ('tools:<id>'…) or the
+       Everbloom marked had or not from its card (the Inventory's marks, a New Game until you mark).
+       A Tool and its upgrade on one slot go none, had, upgraded, as the Inventory's invTwin; the
+       Steel Soul twin on and off. */
     mapMark(node) {
-      const i = Number(node.dataset.value);
-      App.freeMark((m) => { m.pieces = m.pieces.includes(i) ? m.pieces.filter((j) => j !== i) : [...m.pieces, i]; });
+      const v = node.dataset.value, [kind, id] = v.split(':');
+      const flip = (arr, x) => (arr.includes(x) ? arr.filter((y) => y !== x) : [...arr, x]);
+      App.freeMark((m) => {
+        if (!id && kind !== 'everbloom') { m.pieces = flip(m.pieces, Number(v)); return; }
+        if (kind === 'everbloom') { m.everbloom = !m.everbloom; return; }
+        const grp = kind === 'tools' ? CO.COUNTED.find((ids) => ids.length > 1 && ids.includes(id)) : null;
+        if (!grp) { m[kind] = flip(m[kind], id); return; }
+        const [a, z] = grp, steel = !!D.TOOLS.find((x) => x.id === z).replaces;
+        const now = m.tools.includes(z) ? 2 : m.tools.includes(a) ? 1 : 0, next = steel ? (now ? 0 : 1) : (now + 1) % 3;
+        m.tools = [...m.tools.filter((x) => !grp.includes(x)), ...(next === 1 ? [a] : next === 2 ? [z] : [])];
+      });
     },
     // A gauntlet's card: to Combat, that gauntlet chosen; a boss's: that boss.
     mapFight(node) { prefs.ftMode = 'gauntlets'; prefs.gauntlet = node.dataset.value; savePrefs(); App.go('fight'); },

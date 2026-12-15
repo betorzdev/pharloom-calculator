@@ -297,6 +297,9 @@
     mapFindNone:    { es: 'Nada con ese nombre en el mapa.', en: 'Nothing by that name on the map.' },
     mapMark:        { es: 'Marcar como conseguido', en: 'Mark as had' },
     mapUnmark:      { es: 'Desmarcar', en: 'Unmark' },
+    // Free mode, a Tool's card whose slot it shares with its upgrade: which of the two is marked.
+    mapTwinHad:     { es: 'Conseguido: {tool}, aún sin su mejora', en: 'Got: {tool}, not its upgrade yet' },
+    mapTwinUp:      { es: 'Conseguido con su mejora: {tool}', en: 'Got with its upgrade: {tool}' },
     mapFight:       { es: 'Luchar en Combate', en: 'Fight it in Combat' },
     mapCardClose:   { es: 'Cerrar', en: 'Close' },
     /* The Map's admin mode (js/app-map-admin.js, #…&admin=1): for the maintainer, not a visitor's screen. */

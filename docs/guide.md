@@ -952,7 +952,10 @@ a wish gives, that wish, a way to where it's taken, and the one to do before it 
 (a way to its Wishwall or to who asks for it) and whether it's done, a boss's whether it's beaten, with Fight and
 Journal (and its gauntlet's waves and reward, if its fight is one); a gauntlet's its waves and reward; a Journal entry's its kills; a
 map the Citadel's machines sell, «Map machine: 70 rosaries». In Free mode
-a piece's card marks it had; a Mask Shard, Spool Fragment, Silk Heart or upgrade of the Needle, Kit
+a piece's, Tool's, Crest's, Silk Skill's, ability's or the Everbloom's card marks it had («Got»), the
+Inventory's own marks (the Hunter Crest is always had; a variant's places are the one Tool); a Tool
+sharing its slot with its upgrade (Curveclaw and the Curvesickle) goes none, had, upgraded, as in
+the Inventory, and its card says which. A Mask Shard, Spool Fragment, Silk Heart or upgrade of the Needle, Kit
 or Pouch follows the Inventory's levels instead, as on Progress, and its card leads there. Tap an area's name for its card: the rooms of it you've visited,
 and what's left there of the 100%, the Journal and the gauntlets (a count of zero left out). The map names the areas of
 more than three rooms, and a smaller one that holds something of the 100% (the Songclave), so the
