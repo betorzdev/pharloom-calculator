@@ -2462,7 +2462,7 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
    under it, two small toggles and the grid full width, by area under the Crest screen's heads
    (.ct-h) or in the Journal's own order. Each portrait sits in a ring that fills with its kills
    (design/15-journal-variants.html, A), lit bone once complete; one not seen is in shadow in a
-   dashed ring. A tap opens the entry as the game's page (.hj-sheet, below), with the Hunter's note in the hand the site keeps
+   dashed ring. A tap opens the entry's card (.hj-sheet, below), with the Hunter's note in the hand the site keeps
    for it (--font-hand). An optional entry carries a hollow diamond. */
 .hj-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-8); align-items: center; margin-top: var(--sp-4); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
 .hj-memento { position: relative; display: grid; place-items: center; width: 150px; aspect-ratio: 1; border-radius: 50%; }
@@ -2527,42 +2527,73 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
   position: absolute; top: var(--sp-1); right: var(--sp-1); width: var(--diamond); height: var(--diamond);
   border: 1px solid var(--ink-2); transform: rotate(45deg);
 }
-.hj-entry { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; }
-.hj-area { margin: 0; font-size: var(--fs-xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
-.hj-kills { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
-.hj-kills b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-lg); color: var(--ink-strong); }
-.hj-kills .u { font-family: var(--font-num); font-style: normal; color: var(--muted); }
 .hj-note {
   margin: var(--sp-2) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--line);
   font-family: var(--font-hand); font-size: var(--fs-md); line-height: 1.45; color: var(--ink); text-wrap: pretty;
 }
 .hj-by { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
-/* The entry, on a tap, as the game's page (design/17-journal-entry-variants.html, A): a modal
-   <dialog> (in the top layer, over the header), wide and centred, the whole drawing on the pane's
-   light at the size the game draws it (its pixels as they are, only capped by the box), beside it
-   the name under a filigree rule, the kills, the description and the notes under the Hunter's
-   symbol. On a phone, from the foot, the drawing above the text. */
+/* A detail card: a reelbug's or a Journal entry's (design/03-redesign.md, step 6n; Albert chose 1A,
+   2A, 3A, 4A, 5A on 15-Dec-2026). A modal <dialog> (in the top layer, over the header) as a small
+   screen of its own: the screens' frame, corners and a light from the top in its tab's colour (the
+   dialog is inside its screen, so --tab is the tab's), its name on the same plaque. A picture is never
+   drawn larger than its own pixels, only smaller (a reelbug's is 95 to 150 px: twice that blurred):
+   beside it, where it stands; under them, the guide, read from the left. On a phone, from the foot. */
 .hj-sheet {
+  --frame-inset: var(--sp-6);
   position: fixed; inset: 0; margin: auto; max-width: none; max-height: calc(100vh - var(--sp-8));
-  width: min(900px, calc(100vw - var(--sp-8))); height: fit-content; overflow: hidden auto; scrollbar-width: thin;
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: center;
-  padding: var(--sp-12) var(--sp-8); color: var(--ink); background: var(--scene-floor); border: 1px solid var(--line-ctl); box-shadow: var(--shadow-md);
+  width: min(620px, calc(100vw - var(--sp-8))); height: fit-content; overflow: visible; isolation: isolate;
+  padding: calc(var(--sp-12) + var(--sp-4)) calc(var(--sp-8) + var(--sp-6)) calc(var(--sp-8) + var(--sp-6));
+  color: var(--ink); background: none; border: 0; text-align: left;
   animation: hj-sheet-in var(--dur) var(--ease) both;
 }
 .hj-sheet:not([open]) { display: none; }
 .hj-sheet::backdrop { background: color-mix(in oklab, var(--scene-floor) 60%, transparent); }
 .hj-sheet:focus { outline: none; }
-.hj-sheet-x { position: absolute; top: var(--sp-2); right: var(--sp-2); }
-.hj-art { position: relative; display: grid; place-items: center; min-height: 380px; }
-.hj-art::before { content: ''; position: absolute; inset: -6%; background: var(--journal-light); pointer-events: none; }
-.hj-art img { position: relative; max-width: 100%; max-height: 440px; }
-.hj-art.is-unseen img { filter: var(--unseen-art); }
-.hj-name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-xl); letter-spacing: var(--track-title); color: var(--ink-strong); text-wrap: balance; }
-.hj-name::after { content: ''; display: block; width: 60%; height: 1px; margin: var(--sp-3) auto 0; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--filigree) 60%, transparent), transparent); }
-.hj-sym { display: block; width: 150px; margin: var(--sp-2) auto 0; opacity: 0.8; }
+.hj-sheet .frame-line { border-top-color: transparent; box-shadow: 0 0 60px -10px color-mix(in oklab, var(--tab) 50%, transparent), var(--shadow-md); }
+.hj-sheet .frame-line::before, .hj-sheet .frame-line::after { content: ''; position: absolute; top: -1px; width: calc(50% - var(--title-half, 8rem) + 1px); height: 1px; background: color-mix(in oklab, var(--tab) var(--tab-frame), transparent); }
+.hj-sheet .frame-line::before { left: -1px; }
+.hj-sheet .frame-line::after { right: -1px; }
+.hj-sheet .bk.tl, .hj-sheet .bk.tr { top: calc(var(--frame-inset) - var(--sp-1)); }
+.hj-sheet .bk.bl, .hj-sheet .bk.br { bottom: calc(var(--frame-inset) - var(--sp-1)); }
+.hj-sheet .bk.tl, .hj-sheet .bk.bl { left: calc(var(--frame-inset) - var(--sp-1)); }
+.hj-sheet .bk.tr, .hj-sheet .bk.br { right: calc(var(--frame-inset) - var(--sp-1)); }
+/* The name on the plaque wraps rather than being cut (up to 31 letters: «Lugoli, chef caída en desgracia»). */
+.sheet-head { top: var(--frame-inset); white-space: normal; }
+.sheet-head .screen-plaque { color: var(--tab); }
+.sheet-head .sec-title { position: relative; margin: 0; font-size: var(--fs-xl); text-align: center; text-wrap: balance; }
+.hj-sheet-x { position: absolute; top: calc(var(--frame-inset) + var(--sp-3)); right: calc(var(--frame-inset) + var(--sp-3)); }
+.sh-top { display: flex; align-items: center; gap: var(--sp-6); }
+.sh-id { display: grid; align-content: center; justify-items: start; gap: var(--sp-2); min-width: 0; }
+.sh-body { display: grid; align-content: start; gap: var(--sp-3); min-width: 0; margin-top: var(--sp-6); }
+.sh-sub { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin: 0; font-family: var(--font-num); font-size: var(--fs-2xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
+.sh-sub span + span::before { content: '·'; margin-right: var(--sp-3); }
+.sh-art { --sh: 200px; position: relative; flex: none; display: grid; place-items: center; width: var(--sh); height: var(--sh); }
+.sh-art::before { content: ''; position: absolute; inset: -20%; background: var(--journal-light); pointer-events: none; }
+.sh-art img { position: relative; max-width: var(--sh); max-height: var(--sh); object-fit: contain; }
+.sh-art.is-unseen img { filter: var(--unseen-art); }
+/* Where it stands, first, in one line with its sign: a hollow diamond for what's still to do. */
+.sh-state { display: inline-flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-md); color: var(--ink); }
+.sh-state .ic { width: 16px; }
+.sh-state.is-got { color: var(--good); }
+.sh-state > img { width: 26px; height: 26px; object-fit: contain; }
+.sh-dot { flex: none; width: 10px; height: 10px; rotate: 45deg; border: 1.5px solid var(--ink-2); }
+/* A Journal entry's kills, in the list's ring (.hj-ring), with what's left beside them. */
+.hj-sheet .sh-id:has(.sh-kills) { grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--sp-4); }
+.sh-kills { position: relative; display: grid; place-content: center; width: 64px; aspect-ratio: 1; margin: 0; border-radius: 50%; text-align: center; }
+.sh-kills::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--silk) calc(var(--f) * 360deg), var(--ring-track) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--ring)), var(--ring-mask) calc(100% - var(--ring) + 1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--ring)), var(--ring-mask) calc(100% - var(--ring) + 1px));
+}
+.sh-kills.is-done::before { background: var(--accent); }
+.sh-kills.is-unseen::before { background: none; border: 1px dashed var(--line-ctl); -webkit-mask: none; mask: none; }
+.sh-kills b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-lg); line-height: 1; color: var(--ink-strong); }
+.sh-kills .u { font-family: var(--font-num); font-style: normal; font-size: var(--fs-2xs); color: var(--muted); }
+.hj-sheet .sh-id:has(.sh-kills) .sh-state { font-size: var(--fs-sm); }
+.hj-sym { display: block; width: 110px; margin: var(--sp-2) 0 0; opacity: 0.8; }
 .hj-sym.is-locked { opacity: 0.25; }
 .hj-sheet .hj-note { margin: 0; padding: 0; border: 0; }
-.hj-later { margin: 0; font-size: var(--fs-xs); font-style: italic; color: var(--muted); }
 @keyframes hj-sheet-in { from { opacity: 0; transform: translateY(var(--sp-4)); } }
 @media (max-width: 899px) {
   .hj-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); }
@@ -2576,9 +2607,25 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
   .hj-tools { justify-content: center; gap: var(--sp-3) var(--sp-6); }
   .hj-find { flex-basis: 100%; max-width: none; margin-right: 0; }
   .hj-ctl { justify-content: center; gap: var(--sp-2) var(--sp-6); }
-  .hj-sheet { inset: auto 0 0 0; margin: 0; width: auto; max-height: 90vh; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-8) var(--sp-4) var(--sp-6); border-width: 1px 0 0; animation-name: hj-sheet-up; }
-  .hj-art { min-height: 200px; }
-  .hj-art img { max-height: 260px; }
+  /* From the foot, scrolling inside; its frame open at the bottom. */
+  /* The frame's top line low enough for a name on two lines to fit above it, the sheet scrolling inside. */
+  .hj-sheet { --frame-inset: var(--sp-8); inset: auto 0 0 0; margin: 0; width: auto; max-height: 92vh; overflow: hidden auto; scrollbar-width: thin;
+    padding: calc(var(--sp-16) + var(--sp-4)) var(--sp-6) var(--sp-8); animation-name: hj-sheet-up;
+    background: linear-gradient(transparent var(--frame-inset), var(--inv-bg) 0) local; }   /* the black goes on under what scrolls */
+  .hj-sheet .bk.bl, .hj-sheet .bk.br { display: none; }
+  .hj-sheet .frame-line { border-bottom: 0; }
+  .hj-sheet .bk.tl, .hj-sheet .bk.tr { top: calc(var(--frame-inset) - var(--sp-1)); }
+  .hj-sheet .bk.tl { left: calc(var(--sp-2) - var(--sp-1)); }
+  .hj-sheet .bk.tr { right: calc(var(--sp-2) - var(--sp-1)); }
+  .hj-sheet .frame-line { inset: var(--frame-inset) var(--sp-2) 0; }
+  .sheet-head { padding-inline: var(--sp-6); }
+  .sheet-head .sec-title { font-size: var(--fs-lg); }
+  .hj-sheet-x { top: calc(var(--frame-inset) + var(--sp-8)); }
+  .sh-top { gap: var(--sp-4); }
+  .sh-body { margin-top: var(--sp-4); }
+  .sh-art { --sh: 120px; }
+  .sh-sub { flex-direction: column; gap: 0; }
+  .sh-sub span + span::before { content: none; }
   @keyframes hj-sheet-up { from { opacity: 0; transform: translateY(var(--sp-8)); } }
 }
 @media (max-width: 480px) {
@@ -3242,11 +3289,13 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 .mp-near-list .mp-dot, .mp-near-list .mp-pin { position: static; margin: 0; --mp-s: 20px; }
 .mp-near-list li > img { width: 18px; height: 20px; object-fit: contain; }
 .mp-near-list .text-btn { justify-self: start; text-align: left; font-size: var(--fs-sm); }
-.hj-where { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
-/* The entry's way onto the Map (design/69): the lists' round pin at the end of the line that says
-   where it is, both centred; alone in that place when the entry has no area. */
-.hj-entry .has-pin { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-1) var(--sp-3); }
-.hj-entry > .pg-onmap { justify-self: center; }
+/* Where an entry is (design/69): its areas as tags, the nearest from your bench lit, and the lists'
+   round pin at the end of the «Nearest» line, or of the tags with no bench. */
+.hj-areas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.hj-areas li { padding: var(--sp-half) var(--sp-2); border: 1px solid var(--line-ctl); font-size: var(--fs-xs); color: var(--ink-2); }
+.hj-areas li.is-near { border-color: var(--ink-2); color: var(--ink-strong); }
+.hj-where { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: 0; font-size: var(--fs-sm); color: var(--ink); }
+.hj-where .lbl { margin: 0; }
 .mp-near-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mp-near-area { font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
 /* A place: the game's own map pin; a gauntlet, the badge with its needles crossed, in the slots'
@@ -3416,20 +3465,33 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-road-net:is(:hover, :focus-visible) { color: var(--accent); outline: none; }
 .rb-road-net:focus-visible { outline: 1px solid var(--accent); }
 .rb-gift-b:is(:hover, :focus-visible) { outline: none; color: var(--accent); }
-/* A species' page. */
-.rb-st { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-1) var(--sp-2); margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
-.rb-st.is-got { color: var(--good); }
+/* A species' page (the card's frame is .hj-sheet's): its picture at its own size in the ring of its
+   place on Scratch's board, in that ring's hue, with its lure; its waters, each with a bar at its
+   share of the best one's; how hard it is to reel in (three diamonds) and the Tool it likes. */
+.rb-st { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
 .rb-st .pg-step-ic { width: 28px; height: 28px; object-fit: contain; }
-.rb-sheet .hj-art { min-height: 300px; }
-.rb-sheet .hj-art img { width: min(70%, 260px); height: auto; max-height: 300px; object-fit: contain; }
-.rb-waters { display: grid; gap: var(--sp-2); justify-self: stretch; }
+.rb-art { --sh: 172px; }
+.rb-art::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid color-mix(in oklab, var(--hue) 70%, transparent);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hue) 16%, transparent), transparent); }
+.rb-art img { z-index: 1; max-width: 140px; max-height: 140px; }
+.rb-art.is-missing img { filter: grayscale(0.35); }
+.rb-art .rb-lure { z-index: 1; right: -2%; bottom: 2%; width: 44px; height: 44px; }
+.rb-art .rb-lure img { width: 30px; height: 30px; }
+.rb-waters { display: grid; gap: var(--sp-2); }
 .rb-waters .lbl { margin: 0; }
-.rb-waters ul { list-style: none; margin: 0; padding: 0; }
-.rb-waters li { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0; border-bottom: 1px solid var(--line-row); text-align: left; font-size: var(--fs-sm); }
+.rb-waters ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
+.rb-waters li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-sm); }
+.rb-waters li::before, .rb-waters li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(100% - 28px - var(--sp-3)); background: var(--line-row); }
+.rb-waters li::after { width: calc((100% - 28px - var(--sp-3)) * var(--p)); background: color-mix(in oklab, var(--tab) 80%, var(--silk)); }
 .rb-waters li b { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink-strong); }
-.rb-all { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.rb-all { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
 .rb-all .ic { width: 10px; }
-.rb-facts { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.rb-facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line-row); font-size: var(--fs-xs); color: var(--ink-2); }
+.rb-facts li { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.rb-facts img { width: 26px; height: 26px; object-fit: contain; }
+.sh-pips { display: inline-flex; gap: var(--sp-1); }
+.sh-pips i { width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--ink-2); }
+.sh-pips i.on { background: var(--ink-2); }
 /* Its card on the Map: what else bites in that water, a row each, its way to its page. */
 .rb-c-l { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; }
 .rb-c-l .mp-ab { min-height: var(--sp-6); }
@@ -3523,6 +3585,8 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .rb-net-go { grid-area: auto / 1 / auto / -1; justify-content: center; padding-inline: var(--sp-4); letter-spacing: 0; white-space: nowrap; }
   .rb-road-net { --clear: 26px; top: 50px; width: 28px; height: 46px; margin-left: -14px; font-size: var(--fs-xs); }
   .rb-road-net img { width: 20px; height: 20px; }
-  .rb-sheet .hj-art { min-height: 160px; }
-  .rb-sheet .hj-art img { max-height: 170px; }
+  .rb-art { --sh: 124px; }
+  .rb-art img { max-width: 100px; max-height: 100px; }
+  .rb-art .rb-lure { width: 34px; height: 34px; }
+  .rb-art .rb-lure img { width: 22px; height: 22px; }
 }

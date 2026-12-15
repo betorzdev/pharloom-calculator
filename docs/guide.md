@@ -356,16 +356,17 @@ order". The search finds entries by name (in either language) or by area (in the
 it has text it looks through the whole Journal, what's complete included. Each portrait
 sits in a ring that fills with its kills and lights up once complete; one not seen yet is in
 shadow in a dashed ring («???»), and the six optional ones carry a small diamond. Tapping one
-opens its page as the game's Journal shows it (from the foot on a phone; Esc or a tap outside
-closes it): the whole drawing, from the game's files, on a soft light and at the size the game
-draws it (a Mossgrub small, the Bell Beast filling it), so you know the bug when you meet it; one
-not seen yet is in shadow. Beside it the name, the kills, its areas and the nearest from your
-bench (with the pin the lists carry, which opens the Map on every room its enemies are in, how
+opens its page, a small screen of its own with the Journal's frame and its name on the plaque
+(from the foot on a phone; Esc or a tap outside closes it): the drawing, from the game's files, on a
+soft light, beside its kills in the same ring the list has and what's left («Defeat 1 more to
+complete the hunter's notes.», «Completed», or «Not encountered yet»); one not seen yet is in
+shadow. Under them its areas as tags, the nearest from your bench lit and named (with the pin the
+lists carry, which opens the Map on every room its enemies are in, how
 many in each, with ‹ › to go through them, with a save or without, complete or not; a room
 your game's Act doesn't have them in, or where only a gauntlet's waves brought them and it's won,
 is dimmed, and each room's card says when it has them: Act 3 only, gone when Act 3 begins, or
-only in a gauntlet's waves), the description, and under the Hunter's symbol the Hunter's note once complete, or the
-game's «Defeat 11 more to complete the hunter's notes.» (the Void Tendrils has no kills: it says «Completed by inspecting its rune-scroll.» instead). An entry is complete when the save lists it
+only in a gauntlet's waves), the description, and under the Hunter's symbol the Hunter's note once
+complete (the Void Tendrils has no kills: it says «Completed by inspecting its rune-scroll.» instead). An entry is complete when the save lists it
 with its kills done: the game writes them even for the entries it completes another way, and on
 the saves where Nuu has given the Memento the site counts all 230 of the base game's. In Free mode, the whole
 Journal.
@@ -414,9 +415,12 @@ narrow screen, the picture and the name, the rest on its page. With a save that 
 that the game shows no gaps) and from 1200 px, his board as the game shows it stays beside the list: what he has and
 the empty rings, each a way to the page of the one that goes there.
 
-Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
-area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
-and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
+Tapping a species opens its page, a small screen with the Reelbugs' frame and its name on the plaque:
+its picture at its own size (never blown up), in the ring of its place on Scratch's board, and beside it
+its region, that row of the board and where it stands (you don't have it yet, in your net with the way to
+Scratch, or given). Under them the lure it needs and where that is, its **best waters** one per area (four
+at most), each with a bar at its share and its pin, all its waters on the Map at once, how hard it is to
+reel in (one to three diamonds) and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
 named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
 sends you to catch Flinn (the game lets you use no Tool there) and the last shore of Hatchery Rock, at the
 expansion's end, which bites (Red Grendis) but has no way back once you leave. Nor are Lost Verdania's: what's
@@ -1483,7 +1487,9 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 
 - `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences).
 - `sessionStorage`: `pharloom.cleared` and `pharloom.entered`, for the screen transitions, and
-  `pharloom.handoff`, where a handed game went, through the reload.
+  `pharloom.handoff`, where a handed game went, through the reload; `pharloom.reloaded` and
+  `pharloom.mended`, so the page reloads itself only once when a script didn't load or a screen
+  fails (an old file next to a new one after a deploy: `mend()` in `js/app.js`).
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
 - Save files are read in the browser; nothing is uploaded. The game handed to a phone travels in
