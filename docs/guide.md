@@ -1487,7 +1487,9 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 
 - `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences).
 - `sessionStorage`: `pharloom.cleared` and `pharloom.entered`, for the screen transitions, and
-  `pharloom.handoff`, where a handed game went, through the reload.
+  `pharloom.handoff`, where a handed game went, through the reload; `pharloom.reloaded` and
+  `pharloom.mended`, so the page reloads itself only once when a script didn't load or a screen
+  fails (an old file next to a new one after a deploy: `mend()` in `js/app.js`).
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
 - Save files are read in the browser; nothing is uploaded. The game handed to a phone travels in

@@ -535,7 +535,32 @@
     try { fn(); } catch (e) {
       console.error(e);
       track('error', errorProps(name, e));
+      mend();
     }
+  }
+  /* The cure for that mix: a painter that throws has every script and style of the page downloaded
+     again past the cache (cache: 'reload' leaves the new ones in it) and the page reloaded, once a
+     session (a sessionStorage flag, as js/app-boot.js's), so an error of our own never loops. With no
+     storage, or over file://, where nothing is cached that way, it does nothing. If a download fails
+     the page stays as it is: the rest of it works, and a reload offline would lose that too.
+     (14-Dec-2026: a spots.js of the day before under that day's app-map.js, and no Map.) */
+  const MENDED = 'pharloom.mended';
+  async function mend() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      if (sessionStorage.getItem(MENDED)) return;
+      sessionStorage.setItem(MENDED, '1');
+    } catch (e) { return; }
+    const files = [...document.querySelectorAll('script[src], link[rel="stylesheet"]')].map((n) => n.src || n.href)
+      .filter((u) => u.startsWith(location.origin + '/'));
+    try {
+      await Promise.all(files.map(async (u) => {
+        const r = await fetch(u, { cache: 'reload' });
+        if (!r.ok) throw new Error(u);
+        await r.blob();   // read whole, or it isn't kept
+      }));
+    } catch (e) { return; }
+    location.reload();
   }
   /* What the counter gets of it, enough to find it: the part, the message's first 64 characters
      (all Footworn keeps of a value) and the script and line it was thrown from. */
