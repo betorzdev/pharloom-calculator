@@ -24,7 +24,9 @@
    fingerprint of every list above (both ends must have the same data to agree on what a bit is:
    a page opened before the site changed can't be read by today's, and the phone says so), and the
    game's id (four bytes of the computer's own, kept in its storage, and the slot's number: the
-   same game handed again goes back to the profile it went to the first time).
+   same game handed again goes back to the profile it went to the first time). Slot 0 is Free
+   mode's marks (freeKeys: its keys as gameOf reads them), packed the same way, which go to the
+   phone's Free mode (toFree).
    Measured on the author's 94 saves (30-Nov-2026): 238 to 1,302 bytes, against 2 to 24 KB for the
    slot's keys deflated. In the QR code the bytes go as decimal digits (QR numeric mode: 7 bytes →
    17 digits, as dense as binary), a code of version 10 to 26 at the lowest correction; in a link,
@@ -282,13 +284,15 @@
      again there as the live link reads a new save (S.sync: what changed shows as "since last
      time"); else into the first empty profile; else nowhere yet: all four hold other games, and
      the page asks which one it replaces (pick). It's always the profile you're in afterwards.
-     → { result, via, n?, snap? }: result 'ok' (into an empty profile), 'same' (its own again),
-     'ask' (snap waits for pick), or decode()'s why: 'stale', 'bad', 'old'. */
-  async function arrive(found, { store, S, now = Date.now() }) {
+     → { result, via, n?, snap?, from? }: result 'ok' (into an empty profile), 'same' (its own again),
+     'ask' (snap waits for pick), or decode()'s why: 'stale', 'bad', 'old'. Free mode's marks
+     (from: 'free') go to Free mode instead (toFree, below). */
+  async function arrive(found, { store, S, now = Date.now(), blank = null }) {
     const via = found.via;
     if (!found.bytes) return { result: 'bad', via };
     const d = await decode(found.bytes);
     if (!d.ok) return { result: d.why, via };
+    if (d.id.endsWith('00')) return toFree(freeKeys(d.snap), via, { store, S, blank });
     const snap = withId(d.snap, d.id, now);
     const slots = S.list(store).filter((x) => x.n !== S.FREE);
     const own = slots.find((x) => x.snap && handoffOf(x.snap).id === d.id);
@@ -297,15 +301,46 @@
     if (empty) { S.importTo(store, empty.n, snap); S.select(store, empty.n); return { result: 'ok', via, n: empty.n }; }
     return { result: 'ask', via, snap };
   }
-  // All four held other games: the one picked takes it.
+  /* Free mode's marks (the game's id ends in slot 0, S.FREE): they go to the phone's Free mode,
+     replacing its marks, and the phone is left in Free mode. Its marks are what gameOf reads of
+     its keys (MARKS), so whatever Free mode keeps there in a save's shape travels with no more
+     code: the bits for every list the data has, the rest as JSON. A phone whose Free mode holds
+     more than a New Game (blank: js/app-saves.js App.newGame) is asked first ('ask'), unless it
+     holds the same marks already ('same'). Its profiles are never touched, nor the Crest
+     screen's build to try (pharloom.build), nobody's game. */
+  const MARKS = ['pharloom.owned', 'pharloom.progress', 'pharloom.journal'];
+  const freeKeys = (snap) => Object.fromEntries(MARKS.filter((k) => typeof (snap || {})[k] === 'string').map((k) => [k, snap[k]]));
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  // Whether a Free mode's keys hold more than a New Game: with no pharloom.owned they're the New Game itself.
+  function marked(snap, blank) {
+    const keys = freeKeys(snap);
+    if (!keys['pharloom.owned']) return false;
+    return !blank || !same(body(keys), body(freeKeys(F.snapOf(blank, {}))));
+  }
+  function putFree(keys, { store, S }) {
+    S.select(store, S.FREE);
+    for (const k of MARKS) try { if (k in keys) store.setItem(k, keys[k]); else store.removeItem(k); } catch (e) { /* no storage */ }
+  }
+  function toFree(keys, via, { store, S, blank }) {
+    const free = S.list(store).find((x) => x.n === S.FREE);
+    const here = freeKeys(free && free.snap);
+    if (marked(here, blank) && !same(body(here), body(keys))) return { result: 'ask', via, from: 'free', snap: keys };
+    const result = marked(here, blank) ? 'same' : 'ok';
+    putFree(keys, { store, S });
+    return { result, via, from: 'free', n: S.FREE };
+  }
+  // All four held other games: the one picked takes it. Or Free mode held marks: n is S.FREE, and they're replaced.
   function pick(asked, n, { store, S }) {
+    if (asked && asked.from === 'free') { if (n !== S.FREE || !asked.snap) return null; putFree(asked.snap, { store, S }); return { result: 'pick', via: asked.via, from: 'free', n }; }
     if (!S.SLOT_IDS.includes(n) || !asked || !asked.snap) return null;
     S.importTo(store, n, asked.snap);
     S.select(store, n);
     return { result: 'pick', via: asked.via, n };
   }
   // The Footworn event an outcome is told as: what happened and how it came, never the game.
-  const eventOf = (o) => (o.result === 'pick' ? ['phone-pick', { via: o.via }] : ['phone-arrive', { result: o.result, via: o.via }]);
+  // Free mode's marks add from: 'free' (the hand-off is this site's own: no sibling to keep in step).
+  const eventOf = (o) => { const from = o.from === 'free' ? { from: 'free' } : {};
+    return o.result === 'pick' ? ['phone-pick', { via: o.via, ...from }] : ['phone-arrive', { result: o.result, via: o.via, ...from }]; };
   // A slot handed over keeps where it came from: { id, at } (the game's id, when it arrived).
   const parse = (v) => { try { const x = JSON.parse(v || 'null'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } };
   function withId(snap, id, at) {
@@ -319,7 +354,7 @@
   // The rooms of a visited or mapped list that travel (the rest stay behind, as above).
   const kept = (list) => { const c = schema().codecs.visited; return list.filter((x) => c.at.has(x) || c.rooms.has(String(x).toLowerCase())); };
 
-  SS.handoff = { FORMAT, SITE, kept, arrive, pick, eventOf, handoffOf, fingerprint: () => schema().print, body, unbody, encode, decode, canDeflate, canInflate,
+  SS.handoff = { FORMAT, SITE, MARKS, kept, freeKeys, marked, arrive, pick, eventOf, handoffOf, fingerprint: () => schema().print, body, unbody, encode, decode, canDeflate, canInflate,
     toDigits, fromDigits, toB64, fromB64, fromHash, siteFor, linkFor, codeFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.handoff;
 })();

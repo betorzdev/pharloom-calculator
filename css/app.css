@@ -954,6 +954,7 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   max-width: var(--measure); margin: var(--sp-6) auto 0; padding: var(--sp-3) var(--sp-4);
   border-left: 2px solid var(--bracket); background: var(--card); font-size: var(--fs-sm); color: var(--ink-2);
 }
+.imp-console { max-width: none; margin: var(--sp-3) auto 0; font-size: var(--fs-sm); color: var(--ink-2); text-align: center; text-wrap: balance; }
 .imp-grid {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-8);
   align-items: stretch; margin-top: var(--sp-8);
@@ -1189,6 +1190,8 @@ kbd {
 .ho-pick span { font-size: var(--fs-sm); }
 .ho-pick:is(:hover, :focus-visible) { border-color: var(--accent-line); background: var(--picked); color: var(--ink-strong); }
 .ho-ask-acts { display: flex; justify-content: center; margin: 0; }
+/* Free mode's question: no list above, its two answers side by side. */
+.ho-ask-acts.is-two { flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-4); }
 @media (max-width: 699px) {
   .ho-btn, .save-act.is-phone { display: none; }
   /* The header's profile is the figure and a short word there: the phone sits by Hornet, taking no width. */
@@ -1293,6 +1296,10 @@ kbd {
 /* The bench and Hornet one silhouette. */
 .is-ghost .hm-rest { filter: brightness(0) drop-shadow(0 0 1px color-mix(in oklab, var(--ink) 45%, transparent)); opacity: 0.85; }
 .is-ghost .hm-fig b { color: var(--line-ctl); }
+/* Free mode with something marked (design/03-redesign.md, step 3, Free mode's marks): Hornet lit on
+   her bench and what was marked in white; the place, which no save told, stays faint. */
+.hm-card.is-ghost.is-marked .hm-rest { filter: none; opacity: 1; }
+.is-ghost .hm-fig.is-on b { color: var(--ink-strong); }
 /* Under it, without a save, the doors to the other screens (js/app-home.js, doors): the game's art
    large, in the light of each one's tab. The pictures' places are percents of the door's art. */
 /* Over them, Sea of Sorrow's band (step 1i): the game's poster and what of it the site has. */
@@ -1516,6 +1523,7 @@ kbd {
 .pg-acts .pg-journey-steps em { justify-self: center; padding: 0 var(--sp-2); border: 1px solid var(--accent-line); font-style: normal; font-family: var(--font-num); font-size: var(--fs-2xs); letter-spacing: 0; text-transform: none; color: var(--ink-strong); }
 .pg-here { margin: 0 auto; text-align: center; font-size: var(--fs-md); color: var(--ink-2); text-wrap: balance; }
 .pg-here strong { font-weight: 600; color: var(--ink-strong); }
+.pg-here-import { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 .pg-seg { justify-content: center; }
 /* The tabs (design/27b-progress-variants.html, 1 D; the third, Tasks, design/75, 3 A): cards, each
    with its own picture of how far you are. The game selects with value, not hue: the open one white
@@ -1836,6 +1844,28 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 }
 /* Free mode: a missing row's box marks it had (the Inventory's marks). */
 .pg-mark.is-own { min-height: 0; }
+/* Free mode's road and Tasks (design/144, all A): the road's diamond is the step's box, a step not
+   marked ringed in the accent's line; What's next's number is its row's; a task's box sits in the
+   row's left slot (a promised wish's), and a picture of the Later, Completed or the objectives'
+   track marks too. The roads walked fold above yours, one line each. */
+button.pg-rt-dia.is-box { padding: 0; cursor: pointer; }
+.pg-rt-st:not(.is-done, .is-cur, .is-skipped, .is-alt) > .pg-rt-dia.is-box::before { border-color: var(--accent-line); }
+.pg-rt-dia.is-box:is(:hover, :focus-visible)::before { border-color: var(--accent); background: var(--accent-soft); }
+.pg-rt-st.is-done .pg-rt-dia.is-box:is(:hover, :focus-visible)::before { background: var(--silk); }
+.pg-rt-dia.is-box:focus-visible { outline: 0; }
+.pg-rt-dia.is-box:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pg-num.is-box { padding: 0; cursor: pointer; transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.pg-num.is-box:is(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent-soft); }
+.pg-tasks .pg-item:has(> .pg-mark.check) { grid-template-columns: var(--sp-4) 44px minmax(0, 1fr) 28px; }
+.pg-now.is-own { grid-template-columns: var(--sp-4) var(--sp-12) minmax(0, 1fr) 28px; }
+.pg-pic { display: block; padding: 0; }
+.pg-pic:is(:hover, :focus-visible) img { opacity: 0.9; }
+.pg-walked { max-width: calc(var(--column) + var(--sp-16)); margin: var(--sp-6) auto 0; }
+.pg-walked-h { margin: 0; font-size: var(--fs-md); font-weight: 400; }
+.pg-walked .disc-btn { padding: var(--sp-2) 0; }
+.pg-walked .disc-btn .pg-mark { color: var(--good); }
+.pg-walked-t { flex: 1; font-family: var(--font-display); color: var(--ink-2); }
+.pg-walked .pg-rt { margin-top: var(--sp-2); }
 @media (max-width: 599px) {
   .pg-open { grid-template-columns: minmax(0, 1fr) auto auto; }
   .pg-strip { display: none; }
@@ -2477,6 +2507,12 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
 .hj-memento .u { font-style: normal; font-size: var(--fs-sm); color: var(--muted); }
 .hj-memento span { margin-top: var(--sp-1); font-size: var(--fs-2xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--label); }
 .hj-hero:not(:has(.hj-hunts)) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+/* Free mode beside the ring: one line and «Start from», as the Inventory's (design/145, 3 A). */
+.hj-hero:has(.hj-free) { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; }
+.hj-free { display: grid; justify-items: start; gap: var(--sp-2); }
+.hj-free .inv-lead { text-align: left; }
+.hj-free .inv-presets { justify-content: flex-start; }
+.hj-all { margin-left: 0; }
 .hj-hunts .ct-h { margin-top: 0; }
 .hj-hunt-row { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
 .hj-hunt {
@@ -2591,12 +2627,24 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
 .sh-kills b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-lg); line-height: 1; color: var(--ink-strong); }
 .sh-kills .u { font-family: var(--font-num); font-style: normal; font-size: var(--fs-2xs); color: var(--muted); }
 .hj-sheet .sh-id:has(.sh-kills) .sh-state { font-size: var(--fs-sm); }
+/* Free mode's mark on the card (design/03-redesign.md, step 7, Free mode's marks, 1 A): the
+   choose-one under the kills and what's left (on a phone, under the drawing too). Drawn again after
+   a mark, the card stays put. */
+.sh-top.has-mark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); align-items: center; }
+.sh-top.has-mark .sh-art { grid-row: 1 / span 2; }
+.sh-top.has-mark .sh-id { align-self: end; }
+.sh-top.has-mark .hj-mark { align-self: start; justify-self: start; }
+.hj-sheet.is-again { animation: none; }
 .hj-sym { display: block; width: 110px; margin: var(--sp-2) 0 0; opacity: 0.8; }
 .hj-sym.is-locked { opacity: 0.25; }
 .hj-sheet .hj-note { margin: 0; padding: 0; border: 0; }
 @keyframes hj-sheet-in { from { opacity: 0; transform: translateY(var(--sp-4)); } }
 @media (max-width: 899px) {
   .hj-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); }
+  .hj-hero:has(.hj-free) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .hj-free { justify-items: center; }
+  .hj-free .inv-lead { text-align: center; }
+  .hj-free .inv-presets { justify-content: center; }
   .hj-memento { width: 120px; }
   .hj-hunts { width: 100%; }
   .hj-hunt-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-1); }
@@ -2624,6 +2672,10 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
   .sh-top { gap: var(--sp-4); }
   .sh-body { margin-top: var(--sp-4); }
   .sh-art { --sh: 120px; }
+  .sh-top.has-mark { column-gap: var(--sp-4); }
+  .sh-top.has-mark .sh-art { grid-row: auto; }
+  .sh-top.has-mark .sh-id { align-self: center; }
+  .sh-top.has-mark .hj-mark { grid-column: 1 / -1; justify-self: center; }
   .sh-sub { flex-direction: column; gap: 0; }
   .sh-sub span + span::before { content: none; }
   @keyframes hj-sheet-up { from { opacity: 0; transform: translateY(var(--sp-8)); } }
@@ -3341,6 +3393,15 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-netted img { width: 26px; height: 26px; object-fit: contain; }
 :is(.rb-netted, .rb-road-net) img { filter: brightness(1.5); }   /* the dark wicker, at this size */
 .rb-tick { position: absolute; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); border: 1px solid var(--good); border-radius: 50%; background: var(--scene-bg); color: var(--good); }
+/* Free mode (design/146, 1 A): the tick's place is a box of its own over the picture, an empty ring until marked. */
+.rb-tile:has(.rb-box) { position: relative; }
+.rb-box { position: absolute; z-index: 1; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); padding: 0;
+  border: 1px solid var(--accent-line); border-radius: 50%; background: var(--scene-bg); color: var(--line-ctl); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.rb-box:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--muted); outline: none; }
+.rb-box[aria-pressed="true"] { border-color: var(--good); color: var(--good); }
+@media (hover: none) { .rb-box::after { content: ''; position: absolute; inset: calc(var(--sp-2) * -1); } }
+.rb-st .rb-mark { min-height: var(--ctl-sm); }
 /* At the foot of its row: with a name of two lines beside it, a short one stays by its area. */
 .rb-name { align-self: end; font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
 .rb-tile:is(.is-given, .is-net) .rb-name { color: var(--muted); }
@@ -3370,6 +3431,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .is-slot .rb-lure { width: 34px; height: 34px; }
 .is-slot .rb-lure img { width: 24px; height: 24px; }
 .is-slot :is(.rb-tick, .rb-netted) { left: 0; top: 0; }
+.is-slot .rb-box { left: 0; top: var(--sp-2); }
 @media (max-width: 999px) {
   .rb-row { grid-template-columns: 14px minmax(0, 1fr); align-items: start; column-gap: var(--sp-1); border: 0; }
   .rb-row > ul { column-gap: var(--sp-1); }
@@ -3381,7 +3443,8 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .is-slot .rb-name { align-self: start; font-family: var(--font-body); font-size: var(--fs-2xs); line-height: 1.15; }   /* the longest word whole in a quarter of 390 */
   .is-slot .rb-lure { width: 26px; height: 26px; }
   .is-slot .rb-lure img { width: 18px; height: 18px; }
-  .is-slot :is(.rb-netted, .rb-tick) { width: 22px; height: 22px; }
+  .is-slot :is(.rb-netted, .rb-tick, .rb-box) { width: 22px; height: 22px; }
+  .is-slot .rb-box { top: 0; }
   .is-slot .rb-netted img { width: 16px; height: 16px; }
 }
 /* His board as the game shows it, beside the list where both fit, in view all the way down. */

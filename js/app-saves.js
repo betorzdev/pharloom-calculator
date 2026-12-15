@@ -89,11 +89,19 @@
     }
     const here_ = slot.active ? `<span class="save-tag">${esc(t('saveCurrent'))}</span>` : '';
     if (free) {
+      /* Once something is marked, its masks, completion and Needle as a save's row shows them
+         (design/03-redesign.md, step 3, Free mode's marks, 4 A); a New Game, only its name. */
+      const g = slot.active ? App.freeGame() : slot.snap['pharloom.owned'] != null ? F.gameOf(slot.snap) : App.newGame();
+      const marked = App.freeMarked(g), view = marked && App.freeView ? App.freeView(g) : null;
+      const sum = !view ? '' : `<span class="save-hud"><span class="save-masks">${masksHtml(5 + g.masks)}</span></span>
+          <span class="save-nail"><img src="${ART.needle(g.needle)}" alt="" width="80" height="600"><span${NT}>${esc(needleName(g.needle))}</span></span>
+          <span class="save-facts">${fact(t('completion'), Math.floor(CP.count(view).total), null, true)}</span>`;
       return `<li class="save is-free${slot.active ? ' is-active' : ''}" data-slot="0">
         <button type="button" class="save-main" data-act="savePick" data-value="0"${slot.active ? ' aria-current="true"' : ''}
           aria-label="${esc(label + (slot.active ? ', ' + t('saveCurrent') : ''))}" title="${esc(slot.active ? t('saveContinue') : t('saveLoad'))}">
           <span class="save-n"><img src="${ART.idle}" alt=""></span>
           <span class="save-name"><b>${esc(label)}</b>${here_}</span>
+          ${sum}
         </button>
         <span class="save-foot save-note">${esc(t('freeModeNote'))}</span>
       </li>`;
@@ -314,6 +322,7 @@
       <div class="imp-bar"><button type="button" class="text-btn imp-back" data-act="importClose">${BACK}${esc(t('savesTitle'))}</button></div>
       ${screenHead(esc(t('impTitle', { n: imp.n })))}
       ${isMobile() ? `<p class="imp-mobile">${esc(t('impMobile'))}</p>` : ''}
+      <p class="imp-console">${esc(t('impConsole')).replace('{inv}', `<a class="text-btn" href="${App.here(App.hashFor('game'))}" data-act="view" data-value="game">${esc(t('navGame'))}</a>`)}</p>
       <div class="imp-grid">${steps()}${drop()}</div>
     </div>`;
   }
@@ -699,7 +708,8 @@
      Silk Skills and abilities, pharloom.progress for the ladders (the Needle, the Kit, the Pouch,
      masks, silk, Silk Hearts), the Hunter's evolution (build.hunterStage), the Everbloom, the
      pieces, the purse (the held counts and the two currencies), the Farsight, the Journal and the
-     Relics and Mementos. With nothing marked it's a New Game (design/42, 1 A): Hornet as the game
+     Relics and Mementos; pharloom.journal for the Hunter's Journal, its kills by entry as a save
+     keeps them (js/app-journal.js marks them). With nothing marked it's a New Game (design/42, 1 A): Hornet as the game
      starts her, the Hunter Crest and nothing else. App.game() stays null, so the screens that
      read only a save are Free mode's; the Inventory, Progress, the Map and the Crest screen's
      «What I have» read this. The Crest screen's own build (pharloom.build) is apart: to try. */
@@ -716,6 +726,22 @@
     return snap ? F.gameOf(snap) : { ...F.gameOf({}), ...NEW_GAME };
   });
   App.newGame = () => ({ ...F.gameOf({}), ...NEW_GAME });
+  /* Whether Free mode has anything marked beyond a New Game (design/03-redesign.md, step 3, Free
+     mode's marks): then Your game, the screen bar and Profiles show it as they show a save. Every
+     field of the game against a New Game's, an empty value (0, false, [], {}) the same as none, so
+     unmarking everything is a New Game again, and a field the game gains later counts by itself. */
+  const blank = (v) => v == null || v === false || v === 0 || v === '' || (typeof v === 'object' && Object.values(v).every(blank));
+  App.freeMarked = (g = App.freeGame()) => {
+    if (!g) return false;
+    const b = App.newGame();
+    return [...new Set([...Object.keys(g), ...Object.keys(b)])].some((k) => JSON.stringify(g[k]) !== JSON.stringify(b[k]) && !(blank(g[k]) && blank(b[k])));
+  };
+  const JOURNAL_IDS = new Set(SS.journal.BOOK.map((e) => e.id));
+  /* Free mode's road and Tasks (design/144): the fields of a save that js/acts.js freeMark sets,
+     the wishes by their keys as a save keeps them. A New Game's are Act 1 with nothing marked. */
+  const freeRoad = (g) => ({ act: Math.max(1, Math.min(3, g.act | 0 || 1)), quests: g.quests || [], wishes: (g.wishes || []).map((i) => F.pieceKey(SS.collectibles.WISHES[i])),
+    bellshrines: g.bellshrines || [], lastJudge: !!g.lastJudge, phantom: !!g.phantom, snareOffered: !!g.snareOffered, snarePieces: g.snarePieces || [],
+    snareReady: !!g.snareReady, endings: g.endings || [], caravan: g.caravan | 0, laceTower: !!g.laceTower, bellhomeKey: !!g.bellhomeKey });
   App.setFreeGame = (g) => {
     if (activeSlot() !== S.FREE) return;
     const int = (v, max) => Math.max(0, Math.min(max, Number.isInteger(v) ? v : 0));
@@ -727,11 +753,15 @@
         masks: int(g.masks, top.masks), spools: int(g.spools, top.spools), hearts: int(g.hearts, top.hearts), build: { hunterStage: stage },
         everbloom: !!g.everbloom, pieces: g.pieces.map((i) => F.pieceKey(SS.collectibles.PIECES[i])),
         purse: g.purse || {}, silkeaters: g.silkeaters || 0, rosaries: g.rosaries || 0, shards: g.shards || 0, farsight: !!g.farsight, hasJournal: !!g.hasJournal, items: g.items || {},
-        extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])) }),
+        extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])), reelGiven: g.reelGiven || [],
+        // The road and the Tasks marked by hand (js/acts.js freeMark), as a save keeps them.
+        ...freeRoad(g) }),
+      'pharloom.journal': JSON.stringify(Object.fromEntries(Object.entries(g.journal || {})
+        .filter(([id, k]) => JOURNAL_IDS.has(id) && Number.isInteger(k) && k >= 0))),
     };
     if (!store || memFree !== undefined) { memFree = snap; return; }
     try {
-      for (const k of ['pharloom.owned', 'pharloom.progress']) if (snap) store.setItem(k, snap[k]); else store.removeItem(k);
+      for (const k of ['pharloom.owned', 'pharloom.progress', 'pharloom.journal']) if (snap) store.setItem(k, snap[k]); else store.removeItem(k);
     } catch (e) { memFree = snap; }
   };
   /* Free mode's marks from an older visit, when the ladders were the build's (js/saves.js

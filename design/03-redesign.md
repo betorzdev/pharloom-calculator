@@ -39,13 +39,13 @@ the work up reads it first, then the step it's on.
 |---|---|---|---|
 | 1 | **The shell**: header, screen bar (desktop and phone), the screen's frame and title, footer and About, the atmosphere | **Built** (28 Sep) | [`04-shell-variants.html`](04-shell-variants.html) |
 | 2 | **The components**: the four buttons, choose-one, on/off, search, lists and rows, tags, notices, empty states, the toast | **Built** (28 Sep) | [`05-components-variants.html`](05-components-variants.html) |
-| 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct; the doors without a save, 12 Dec) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html`, `132-home-free-variants.html` (kept out of the repo) |
+| 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct; the doors without a save, 12 Dec; Free mode's marks, 15 Dec) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html`, `132-home-free-variants.html` (kept out of the repo), `143-free-marks-variants.html` (drawn, not kept) |
 | 3b | Game Pass in Saves' import view: a fourth system tab, the picker without its filter there, the error's hint | **Built** (30 Nov; Albert chose 1A, 2C, 3C) | `125-gamepass-import-variants.html` (kept out of the repo) |
 | 3c | Saves' import view in few words, and following the game told by what it gives: the steps as keys in a row (no lead, no folder paragraph), under «Choose file» Hornet resting at her bench → the profile with one line («updates itself every time you rest at a bench»), greyed where the browser can't follow the file with where it can as tags (Chrome, Edge, Opera on Windows, macOS; «Not on Linux»); the preview's on/off one line | **Built** (1 Dec; first round, 120, none; second round Albert chose 1A, 2A, 3A, 4A) | `120-live-unsupported-variants.html`, `121-live-unsupported-variants.html` (kept out of the repo) |
 | 4 | Inventory (`game`) | **Built** (28 Sep; purse, masks and silk 11 Oct; Free mode's start 13 Oct; third round 13 Oct; the materials and the lent Tools 14 Oct; the review's round 14 Oct; the Silkeater 18 Oct) | [`07-inventory-variants.html`](07-inventory-variants.html), `29-inventory-variants.html`, `42-free-mode-start-variants.html`, `43-inventory-round3-variants.html`, `49-inventory-materials-variants.html`, `51-lent-tools-variants.html`, `62-inventory-variants.html`, `91-silkeater-variants.html` |
 | 5 | Progress (`progress`) | **Built** (28 Sep; two tabs 11 Oct; at first sight, the leftovers and the steps in the game's words 13 Oct; the 100%'s look and a Tasks tab 14 Oct; the task's picture on the road, Tasks' pins to the Map and the main objectives' head 15 Oct; each wish's state from the save 15 Oct; the road's one list 15 Oct; the road to Act 2 as the whole route 16 Oct; Act 3's too 16 Oct; the guide's too 16 Oct; the road to Act 2 fixed, with the Phantom's way beside it, 16 Oct; the Silk and Soul step lighter, 21 Oct; Tasks as the three Wishwalls 21 Oct; every closed row's pictures 22 Oct; a pin per group, here and on the Inventory and the Journal, 22 Oct; the wishes for points open in place, 24 Oct; Tasks' people as rows, 24 Oct; Act 3's road to the end, 25 Oct; why a wish isn't posted yet, 31 Oct; a guide, not lore, 31 Oct; the bar's second round open) | [`10-progress-variants.html`](10-progress-variants.html), `75-progress-100-variants.html`, `78-task-pins-variants.html`, `79-road-task-variants.html`, `80-main-objectives-emblem-variants.html`, `81-task-states-variants.html`, `82-road-list-variants.html`, `83-road-route-variants.html`, `84-road-route-act3-variants.html`, `90c-act2-road-variants.html`, `103-silk-soul-step-variants.html`, `104-tasks-variants.html`, `104b-tasks-look-variants.html`, `105-progress-strip-variants.html`, `106-group-pins-variants.html`, `97-road-points-links-variants.html`, `110-tasks-givers-variants.html`, `111-act3-road-variants.html`, `117-tasks-why-variants.html`, `118-guide-not-lore-variants.html` |
 | 6 | Map (`map`) | **Built** (28 Sep; the selector 11 Oct; Passages, the wishes and objectives 11 Oct; the groups 12 Oct; its ground 14 Oct; counts, names and the card 14 Oct; the marks' size 14 Oct; a room's parts not mapped 14 Oct; what you already have 15 Oct; the Journal's enemies, every room 16 Oct; the switches' contents 16 Oct; the save checks 16 Oct; their leftovers 16 Oct; the way out of a pin's focus 24 Oct; the Act filter 24 Oct; the focus's long name 24 Oct; the switches off 24 Oct; the givers' figures 25 Oct; the Act filter's «All» 25 Oct; the legend's groups 30 Oct; a guide, not lore, 31 Oct; the card, 31 Oct; the done tick, 31 Oct) | [`12-map-variants.html`](12-map-variants.html), `50-map-ground-variants.html`, `64-map-variants.html`, `70-mark-size-variants.html`, `74-map-parts-variants.html`, `77-map-had-variants.html`, `87-map-contents-variants.html`, `86-map-save-checks-variants.html`, `89-map-leftovers-variants.html`, `96-map-pin-exit-variants.html`, `98-map-act-filter-variants.html`, `107-focus-name-variants.html`, `109-legend-contrast-variants.html`, `108-giver-figures-variants.html`, `112-act-filter-variants.html`, `113-map-legend-groups-variants.html`, `118-guide-not-lore-variants.html`, `119-map-card-variants.html`, `120-map-tick-variants.html` |
-| 7 | Journal (`journal`) | **Built** (28 Sep, three rounds; the controls 13 Oct; the pin to the Map 14 Oct; every room of an entry 16 Oct) | [`15-journal-variants.html`](15-journal-variants.html), `48-journal-controls-variants.html`, `69-map-button-variants.html` |
+| 7 | Journal (`journal`) | **Built** (28 Sep, three rounds; the controls 13 Oct; the pin to the Map 14 Oct; every room of an entry 16 Oct; Free mode's marks 15 Dec) | [`15-journal-variants.html`](15-journal-variants.html), `48-journal-controls-variants.html`, `69-map-button-variants.html`, `145-journal-marks-variants.html` (drawn, not kept) |
 | 8 | Crest (`tools`) | **Built** (28 Sep; the slots as the game draws them, 13 Oct; middle widths 14 Oct) | [`18-crest-variants.html`](18-crest-variants.html), `43-crest-review-variants.html`, `52-crest-hud-variants.html` (kept out of the repo) |
 | 9 | Combat (`fight`) | **Built** (28 Sep) | [`21-combat-variants.html`](21-combat-variants.html) |
 | 10 | **Built** (28 Sep) · The static pages (`tools/pages*.js`: `bosses/`, `es/jefes/`, the landing folders): they inherit steps 1 and 2; only what's theirs | To do | |
@@ -68,8 +68,10 @@ the work up reads it first, then the step it's on.
 | 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
 | 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
 | 6m | The reelbugs in the game's own order, to find which one is missing | **Built** (14 Dec; Albert chose 1A, 2A, 3A; then 4A) | `141-reelbug-board-variants` (drawn, not kept) |
+| 6n | The reelbugs marked by hand in Free mode: how a box and the species' page share a tap, Scratch's board, the Map card | **Built** (15 Dec; Albert chose 1A, 2B, 3A, 4A, 5A) | `146-free-reelbugs-variants.html` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
+| 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -454,6 +456,28 @@ folded in one line**, as it was with a save, chosen; B gone, C only the question
 it: no heading over the doors, no Needle in Progress's. Built: `doors()` in `js/app-home.js`
 (`.hm-doors`), `tools/door-map.py` (a step of `npm run refresh`), the block on Your game's two pages
 with only its words (`tools/pages.js`, `.about.is-plain`), folded from the first paint.
+
+### Free mode's marks (15 December 2026)
+
+Albert: Free mode's marks showed only in Progress. With 25 things marked Progress said 24%, but
+Your game's card still had «?» everywhere and «Your game goes here», the screen bar carried no
+figure, and Profiles' Free mode row no summary. Decided before drawing: once anything beyond a New
+Game is marked, the card fills Completion, Masks and Rosaries from the marks (the Journal stays
+«?» until it can be marked by hand), Progress on the bar carries the % as with a save, and the
+Free mode row shows its masks and %; a New Game keeps today's look. Drawn in
+`143-free-marks-variants.html` (the site's own Free mode with those 25 marks), four rows: 1, how
+lit (**A · Hornet lit on her bench, the place still faint**, chosen; B still a ghost, only the
+figures; C lit whole, as a save's); 2, Import (A a quiet text link; **B · the button as before**,
+chosen; C gone; «Your game goes here» goes in all three); 3, the title (A «Resting at» over
+«Pharloom»; **B · «Free mode» over «Pharloom»**, chosen; C «Pharloom» alone); 4, the Profiles row
+(**A · a save's row: the masks as the HUD draws them, Completion and the Needle**, chosen, the
+note kept; B masks and Completion; C two figures, no pictures).
+
+Built: `App.freeMarked` (`js/app-saves.js`: every field of the game against a New Game's, empty
+values alike, so unmarking all is a New Game again); `invite()` in `js/app-home.js` (`.is-marked`,
+the figures `.is-on`, the Journal's behind `freeBook`); `paintNavNums` in `js/app.js`;
+`card(free)` in `js/app-saves.js`; `App.freeView` takes a game (`js/app-progress.js`), so the
+card, the bar and the row count as Progress does.
 
 ## Step 4 · Inventory
 
@@ -2924,6 +2948,16 @@ scan again. Footworn hears `phone-open`, `phone-copy`, `phone-arrive` (`result`,
 it's ever ported). `js/handoff.js`, `js/app-handoff.js`, `js/vendor/qrcodegen.js`; docs/guide.md,
 Profiles. To try by hand: the iOS and Android cameras reading the code off a monitor.
 
+### Free mode too (15 December 2026)
+
+From the Free mode study (Footworn, 15 Nov to 15 Dec: Free mode is about 40% of screens, mostly the
+Map, many of them console players marking by hand), Albert reopened row «Free mode»: the header's
+button also shows in Free mode once more than a New Game is marked, and its code sends Free mode's
+marks to the phone's Free mode, replacing them; a phone whose Free mode has marks of its own is
+asked first, in the plate the profile question uses. Computer to phone only. Packed as a game is
+(the id's slot byte 0 says it's Free mode), against the same fingerprint: 190 to 250 bytes, a code
+of version 10 or 11 with everything marked. Footworn's events carry `from: 'free'`.
+
 ## Step 1g · Sea of Sorrow's completion past 100%
 
 ### What there was (12 December 2026)
@@ -3164,6 +3198,32 @@ list («Each in its place on Scratch's board…») went out: he didn't want it.
 Built: `js/app-reelbugs.js` (`board`, `asHis`, `tile`'s slot), `css/app.css` `.rb-board` and `.rb-his`, `HUES` in
 js/reelbugs.js (data of the game's, so it isn't in the tokens). His board shows from twelve given, as the game's gaps.
 
+## Step 6n · The reelbugs marked by hand in Free mode
+
+15 December 2026. Free mode is some 40% of the site's views, many of them console players marking their game by
+hand, and its Reelbugs were a guide only: no tick, the regions' counts totals, Scratch's rewards still. Albert
+chose what to build: a tap marks a species given (its tick, as a save's), and the counts, the rewards, «What's
+missing · Everything» and the Map follow. The question was how marking and opening a species share a tap.
+
+`146-free-reelbugs-variants.html` (the real screen in Free mode, a prototype of the marks working, both orders, the
+species' page and its Map card, at 1440 and 390): 1 · mark or open, **A** a box of its own where a given one's tick
+goes, the picture still opening the page (which has the box too), B the picture marks and the name opens, C only from
+the page. 2 · Scratch's board beside the list, A as with a save (from twelve given, a ring opens the page), **B** in
+Free mode there from the first, a ring marking its species, to copy his board from the game. 3 · the Map card, **A**
+one box in the foot, as a piece's, B also one on each row of «Also bites here». 4 · the box's word, **A** «Given»
+(«Entregado»), what a save's tick and Scratch's count say, B «Got». 5 · one marked under «What's missing», **A** stays
+in place, ticked, until you leave the screen or change the view (the grid doesn't move under the finger, a wrong tap
+is undone there), B leaves at once.
+
+### Decision (15 December 2026)
+
+Albert chose **1A, 2B, 3A, 4A and 5A**.
+
+Built: `js/app-reelbugs.js` (`freeGame`, read as a save's with no net and no one-off said to have bitten; `tile`'s
+`.rb-box`, `asHis`, the page's `.rb-mark`, the card's box, `rbMark`, `justMarked`), `css/app.css` `.rb-box`, and
+`reelGiven` written in `pharloom.progress` by `App.setFreeGame` (`js/app-saves.js`), the key a save keeps them in, so
+the Map and the phone hand-off read it as they read a save's. The fished items stay a guide.
+
 ## Step 1h · Sea of Sorrow being added
 
 12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)
@@ -3317,3 +3377,64 @@ lit), `App.sheetHead` in `js/app.js` (and `sizeTitles`, which now sizes a card's
 `.hj-sheet`, `.sh-*`, `.rb-art`, `.rb-waters`, `.rb-facts`, `.hj-areas` in `css/app.css`. The name wraps on the plaque
 («Lugoli, chef caída en desgracia», 31 letters); on a phone the frame's top line sits lower to leave it room.
 Three strings: `hjDone` (the game's COMPLETED), `hjUnseen` and `rbRow`, written for context.
+
+## Step 7b · The Journal marked by hand in Free mode
+
+15 December 2026. From the study of Free mode (about 40% of the screens viewed, many of them console
+players marking by hand): its Journal showed every entry complete («5/5», «11/11» per area) while Free
+mode starts as a New Game, Your game said «?/258», and nothing could be marked. Decided before the page:
+Free mode's Journal starts empty, in shadow as a New Game's, the areas and Nuu's ring count the marks, and
+they're kept as a save keeps the Journal so every screen reads them.
+
+`145-journal-marks-variants.html` (the real site in Free mode, with Save 2's Journal as marks): 1 · the
+mark on an entry's card, **A** «Not encountered · Encountered · Completed» as a choose-one (the game's
+ENCOUNTERED and COMPLETED), B the kills, − N +, C one box, Completed; 2 · from the grid, **A** not at all
+(a tap opens the card), B a «Mark» switch that makes a tap step it, C holding a portrait, D a box under
+each; 3 · in bulk, **A** «All · None» per area and «Start from: New Game · All completed» by the ring, B
+per area only, C «Start from» only, D none; 4 · Steel Soul's entry, **A** shown and marked, outside the
+258, B marking it makes the ring ask 259; 5 · the card of one not encountered, **A** as a save's (shadow,
+no description, the note locked), B everything, as a guide. Albert's choice: A in all five.
+
+Built: `js/app-journal.js` (`marker`, `freeSide`, `areaAll`, the `hjMark`, `hjArea` and `hjStart`
+actions, and `App.journalNow` / `App.journalCount`, the one reading of the Journal shown, a save's or
+Free mode's, for every screen); `js/app-saves.js` `setFreeGame` writes `pharloom.journal`, kills by
+entry; the Map's Journal layer is there in Free mode from the marks (`saveOnly` in `js/app-map.js`) and
+its cards say each entry's kills; the Inventory's «Start from» leaves the Journal's marks alone
+(`js/app-tools.js`). On the card the choose-one sits under the kills, and on a phone under the drawing
+too. Strings: `hjMarkSeen` (the game's ENCOUNTERED), `hjMarkUnseen`, `hjMarkAs`, `hjAllDone` and
+`hjFreeLead`, written for context.
+
+## Step 5a · Free mode gets an Act
+
+15 December 2026, from the Free mode study (Footworn, 15 Nov to 15 Dec: Free mode is about 40% of the
+screens, many of them console players marking by hand). Free mode had no Act: the Map opened on Act 3,
+Progress's road was the guide with no step yours, and Tasks couldn't be marked (0/84 for good, the main
+objective always «The Great Citadel», the wishes «Posted later · Why»). Decided before drawing: every
+road step, main objective and wish carries a box, as the 100% rows already did in Free mode; the Act
+comes from what's marked (walking into the Citadel is Act 2, Grand Mother Silk snared Act 3), the Map
+opens on it, the road shows the step you're on, Tasks counts the marks and its main objective is the
+first not marked. The marks go in Free mode's slot as a save keeps them (`pharloom.progress`: act,
+quests, wishes, bellshrines, lastJudge, phantom, snareOffered, snarePieces, snareReady, endings,
+caravan, laceTower, bellhomeKey), so the QR hand-off and `migrateFree` carry them untouched.
+
+`144-free-act-variants.html` (the real site's markup in Free mode, the boxes working): 1 · the box on a
+road step, **A** the thread's own diamond, B before the step's picture, C at the row's right end;
+2 · a later step marked, **A** marks the earlier ones (unmarking clears the later ones; the Phantom's
+way stands for steps 1 and 2), B only itself; 3 · the road tab, **A** only your road, the roads walked
+folded above it to one line each, B the three roads always; 4 · the box on Tasks, **A** the row's left
+slot (a promised wish's), B the picture is the box, C before the pin; 5 · a wish marked, **A** to the
+«Completed» pictures (a tap unmarks), B stays, dimmed; 6 · a later Act's wish, **A** a faded «Later»
+picture (a tap marks), B stays a line. Albert's choice: A in all six.
+
+Built: `freeMark`, `freeHas`, `freeRoads` and `FREE_ORDER` in `js/acts.js` (pure, tested in
+`test/acts.test.js`): what each box sets in a save's fields, the steps that are main objectives the same
+mark as their wish, the cascade and the Phantom's way. Progress (`js/app-progress.js`): the road's
+diamond a button (`pgFree`), What's next's number its row's box, `freeRoadHtml` (the walked roads,
+`.pg-walked`), the head's line as a save's with Free mode's under it, Tasks' boxes and pictures
+(`wishBox`). `App.setFreeGame` writes the fields (`js/app-saves.js`). The Map (`js/app-map.js
+actShown`) opens on Free mode's Act, ringed; while nothing is marked on its road or Tasks it keeps
+everything, as before (a New Game is Act 1, but most of Free mode's Map visits are guide readers, so
+the Map doesn't shrink for them until they mark). The 100% tab still reads Free mode as Act 3, so no
+row reads as later. The Inventory's «Start from» (`ctPreset`, `js/app-tools.js`) keeps these
+fields as they are (Albert, the same day: it sets only what the Inventory shows). One string reworded: `pgHereFree` («the road is the guide» no longer held).
+

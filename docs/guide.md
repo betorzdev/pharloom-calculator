@@ -16,8 +16,8 @@ WhatsApp, Telegram, Reddit and X, each opened with the link in it (Discord takes
 is for it). The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
 Progress, Reelbugs, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
-Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode the bar only has the
-names. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
+Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode only Progress
+carries a figure, the completion of your marks, once something is marked. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
 Journal: while you're in either of a pair, a second row under the bar switches between the two. The
 Journal's tab carries no count there, as it stands for both.
 
@@ -55,7 +55,8 @@ leaves him blank while it comes). With reduced motion he only stands. He's decor
 ### Profiles
 
 Four profiles, as the game's profile screen («Select Profile»), and **Free mode** (nobody's game: where the site
-starts, a New Game you mark by hand, and builds to try). The site speaks the game's words here: a slot is a profile, a playthrough a game, the file a
+starts, a New Game you mark by hand, and builds to try). Once something is marked, Free mode's row shows its masks, its
+completion and its Needle as a profile's row does, its note beside them. The site speaks the game's words here: a slot is a profile, a playthrough a game, the file a
 save file. A profile only comes from the game's save file: **Import Save Data** opens a view that
 says, in few words, where each system keeps its save files: three steps, the folder to copy (with its
 Copy), the keys that paste it into the file picker in a row («Choose file» › Ctrl+V › Enter; on
@@ -72,6 +73,8 @@ learns after the import (a new kind of mark on the Map, say) shows as the game h
 need to import the file again. Only a profile imported before that copy existed (October 2026) has to
 be imported once more. A slot that keeps no copy still has its bought maps' marks: they come from
 the `Has<Area>Map` flags it always kept.
+
+Under the title, one line for console players (no save file they can reach): mark your game by hand in the Inventory and on the Map, in Free mode (the Inventory is a link).
 
 Where the browser can (Chrome, Edge and Opera on Windows or macOS: File System Access), an imported profile can **follow the
 game**: the site keeps a link to the file and catches up each time the game writes it. Under «Choose
@@ -113,13 +116,25 @@ asks the game's own question («Clear Profile?») and only clears the site's cop
 **Your game on your phone.** A phone has no save file (it's on the computer, or a console), so the
 computer hands it the game the site read, in one QR code (`js/handoff.js`, `js/app-handoff.js`;
 design/03-redesign.md, the phone hand-off). On a computer, with a profile imported from a save (not
-Free mode, not a copy handed over), a square button with a QR code's drawing sits left of the
+a copy handed over), a square button with a QR code's drawing sits left of the
 header's profile on every screen, and the profile's row on Profiles has **On your phone** too. Either
 opens a pause-menu plate: the code on a bone plate, **Copy link** (the same game as a link, to send
 yourself by mail or chat) and when the game saved; Esc, the cross or a tap outside closes it. The
 code is drawn when the plate opens (Project Nayuki's QR Code generator, MIT, vendored in
 `js/vendor/qrcodegen.js` and loaded only then), and drawn again when the profile changes while it's
 open (the live link read a new save).
+
+In **Free mode** the same button hands over Free mode's marks, once there's more than a New Game
+marked (unmark everything and it goes): the plate names Free mode instead of a profile. On the
+phone they go to its Free mode, replacing its marks, and the phone is left in Free mode; its
+profiles and the Crest screen's build to try are never touched. If the phone's Free mode already
+has marks of its own (other than the ones the code brings), a plate like the profile question
+asks first («Free mode on this phone already has things marked. Replace them with your PC's?»,
+**Replace** or **Cancel**). Computer to phone only. What travels is what `gameOf` reads of Free
+mode's keys (`pharloom.owned`, `pharloom.progress`, `pharloom.journal`; `js/handoff.js` `MARKS`),
+packed as a game is (below): 190 to 250 bytes, a code of version 10 or 11, even with every Tool,
+piece, wish, task, reelbug and Journal entry marked. A field Free mode keeps in a save's shape
+(one `F.EMPTY` has, written by `App.setFreeGame`) travels with no more code.
 
 A profile imported from a 1.1 save before the site read Sea of Sorrow (before 12 December 2026) has
 none of its Tools or its Crest, and the site doesn't keep the file to read them again: while the
@@ -148,12 +163,15 @@ there, it asks which one it replaces. The page then opens Your game and the toas
 profile's row says it's a copy («From your PC» and when the game saved, and to scan the code again
 to bring it up to date) and the header's profile has a small phone. A code made by a page of another
 version of the site (its data's fingerprint differs) asks to reload the site on the computer and scan
-again; a broken one, to scan again; a browser without `DecompressionStream`, to update.
+again (Free mode's marks too); a broken one, to scan again; a browser without `DecompressionStream`, to update.
 
 ### Your game
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
-Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
+Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Once
+something is marked (anything beyond a New Game), it says «Free mode» over «Pharloom», Hornet is lit
+on her bench and the figures are your marks': Completion as Progress counts it, Masks and Rosaries
+(the Journal stays «?»); Import Save Data stays. Drag your save file onto it and it goes into the first
 empty profile. Under it, **Sea of Sorrow's band**: the expansion's own poster and icon from the game's
 menu (`tools/extract-sea-art.py`), its name in its own blue and what of it the site has (its islands, its Journal entries and reelbugs
 counted from the data, the road to 107%); it opens the
@@ -258,7 +276,8 @@ left unfilled. The Rosaries and Shell Shards are typed: Enter or leaving the fie
 takes the figure, and the shards stop at what your Pouch holds. With the keyboard, the focus stays
 where it was through each mark. «Start from»: «New Game» (the
 game's own words) takes it all back to the start; «Everything maxed» marks everything, every level
-at the top (a game at 100%). Progress counts what you mark, the Map leaves out what you have (unless «Show Completed» is on), and
+at the top (a game at 100%). Neither touches the Journal's marks, which have their own «Start from», nor the reelbugs
+marked given. Progress counts what you mark, the Map leaves out what you have (unless «Show Completed» is on), and
 the Crest screen tries it on «What I have». A visit from before this (when the levels belonged to
 the Crest screen's build and started at the top) keeps the levels you moved and puts the ones still
 at the top back to a New Game's, without a notice.
@@ -351,7 +370,7 @@ save, or one whose version isn't known, the Journal is today's. Under it, the 26
 first and each with its count (6/20) and a small round pin, which opens the Map on the rooms of
 that area where its entries not yet complete are met, or **in the Journal's order**; entries with no
 place go last, under "Elsewhere". Beside the search, two choices in words under their labels: **Show** "What's
-missing / Everything" (with a save; Free mode shows everything) and **Order** "By area / Journal
+missing / Everything" and **Order** "By area / Journal
 order". The search finds entries by name (in either language) or by area (in the page's), with or without accents; while
 it has text it looks through the whole Journal, what's complete included. Each portrait
 sits in a ring that fills with its kills and lights up once complete; one not seen yet is in
@@ -368,8 +387,17 @@ is dimmed, and each room's card says when it has them: Act 3 only, gone when Act
 only in a gauntlet's waves), the description, and under the Hunter's symbol the Hunter's note once
 complete (the Void Tendrils has no kills: it says «Completed by inspecting its rune-scroll.» instead). An entry is complete when the save lists it
 with its kills done: the game writes them even for the entries it completes another way, and on
-the saves where Nuu has given the Memento the site counts all 230 of the base game's. In Free mode, the whole
-Journal.
+the saves where Nuu has given the Memento the site counts all 230 of the base game's.
+
+In **Free mode** it's your Journal, marked by hand, and it starts as a New Game's: every entry in
+shadow, the ring at 0/258. Beside the ring, a line says so, and «Start from»: «New Game» clears every
+mark, «All completed» completes every entry. An entry's card has, under its kills, «Not encountered ·
+Encountered · Completed» (the last two the game's words): Encountered lights it with no kills,
+Completed fills its kills to what it asks (the Void Tendrils is only not encountered or completed).
+Each area's head has «All · None», as the Inventory's shelves. Free mode has no mode, so the Summoned
+Saviour, Steel Soul's entry, shows and can be marked (its card says Steel Soul), but the ring asks 258,
+as in Classic. The marks are kept as a save keeps the Journal (kills by entry, `pharloom.journal`), so
+the Map's Journal layer, Progress, Your game and the hand-off to a phone read them as a save's.
 
 **Where**: each entry says the places it's found, the most first, from the game's own files: for
 232 of the 265, the areas its enemies are placed in; for the other 33, which the game makes as you
@@ -405,7 +433,13 @@ is its picture, its name, the area of its best water, of how many («best of 10 
 bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
 waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
-Journal. In Free mode, the sixty as a guide.
+Journal.
+
+In **Free mode** you mark them by hand: where a given one's tick goes, each species has an empty ring, a box of
+its own («Given», «Entregado»); the picture still opens its page, which has the same box. What you mark counts
+as given everywhere: the ring, Scratch's rewards, the switch's figure, each region's count and the Map. Free mode
+has no net. One marked under «What's missing» stays in its place, ticked, until you leave the screen or change
+the view, so the grid doesn't move under your finger and a wrong tap is undone where it is.
 
 **Order** lays them **by region** (at first) or as **Scratch's board**: the sixty in the game's own order, four to
 a row and fifteen rows, numbered, each in the ring its empty place has there, in its region's colour. A gap seen in
@@ -413,7 +447,8 @@ the game is the species in the same place here, with a save or without. None is 
 have is dimmed where it is (there's no Show, nor the box of the net), and the search dims what it doesn't find. On a
 narrow screen, the picture and the name, the rest on its page. With a save that has given twelve or more (before
 that the game shows no gaps) and from 1200 px, his board as the game shows it stays beside the list: what he has and
-the empty rings, each a way to the page of the one that goes there.
+the empty rings, each a way to the page of the one that goes there. In Free mode it's there from the first, and a
+tap on a ring marks that species given, to copy his board from the game.
 
 Tapping a species opens its page, a small screen with the Reelbugs' frame and its name on the plaque:
 its picture at its own size (never blown up), in the ring of its place on Scratch's board, and beside it
@@ -438,7 +473,7 @@ Necklace in the Choral Chambers at 20%, a Rosary Necklace there at 35%…), and 
 Lifeblood Lure, it's gone. A loop bites again and again, with the rest of what the water holds. Single rosaries
 and junk aren't listed. With a save, a one-off that **has bitten** is ticked, dimmed and without its share, and the
 switch counts them (`3/11`). The game writes it down as it bites, not as it's landed, so the site can't say
-whether you caught it, and doesn't. In Free mode it's all there as a guide, as the species.
+whether you caught it, and doesn't. In Free mode it's all there as a guide, with nothing to mark.
 
 The share is the game's own odds for that water with the lure the species takes, by its files: the
 best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
@@ -602,7 +637,9 @@ and Cogwork Core Act 3's), so a bench or a cache with no Act of its own goes by 
 objective's pins take its Act in «Tareas» (Beast in the Bells, at any Bellway station: Act 3), a
 Wishwall or someone who offers wishes their first wish's, and someone in a room only Act 3 has them
 in, Act 3 (Gilly's Act 3 rooms, Ballow at the Diving Bell). With a save
-the Map opens on its Act; Free mode on Act 3. What you pick is kept for that profile while its game
+the Map opens on its Act; Free mode on the Act its marks are in (Progress's road: Act 2 once you mark
+walking into the Citadel, Act 3 once you mark Grand Mother Silk), ringed as a save's, and on Act 3
+while nothing is marked on its road or Tasks yet. What you pick is kept for that profile while its game
 stays in that Act, and once the save reaches the next Act the Map follows it there. A layer with
 nothing up to the Act picked is greyed, its count 0. Then «Whole map» with a save, on at first (see
 below), the area names on or off, and «Show Completed» (the game's own words for the switch on its
@@ -628,11 +665,15 @@ at first, only the first two on a phone, then as you left them) whose title is t
 whole group, in ink when all of it is on, dimmer when part, dimmest when none. Inside, each layer's
 switch is the game's own picture of it, grey and faded when off, its name dimmed too. Beside each, how many: in a save, had of
 the total (a layer complete in green); for places and people, which aren't had, how many there
-are; in Free mode, the total. They count things, not marks: the marks that share one save check
+are; in Free mode the same had of total for what your marks can say (the Inventory's levels and
+counts, the Tools, Crests, Silk Skills, abilities, the Everbloom, Memory Lockets, Lost Fleas, Old
+Hearts, Melodies, Craftmetal, Pale Oil, Mementos), as Progress counts them, and the total for the rest (bosses,
+gauntlets, the Relics, whose marks can't say which one you have). A group's title has had of total only when every
+layer in it does. They count things, not marks: the marks that share one save check
 (the two places one map or key may be found in, a Flintbeetle's two, the Silver Bells of one wish, the Bell Beast's
 spots) are one. A group's title counts its layers the same way, all but your cocoon, with the
-Journal's switch counted as the Journal counts. Your cocoon and the Journal show only with a save:
-in Free mode their switches aren't there.
+Journal's switch counted as the Journal counts. Your cocoon shows only with a save: in Free mode its
+switch isn't there; the Journal's is, from the entries you've marked on the Journal.
 
 What counts for the 100% is in the first two groups and the Everbloom, each thing in the room where
 it's had: lying there, at the shop that sells it, with whoever hands over a wish's reward (Shakra
@@ -956,7 +997,10 @@ a wish gives, that wish, a way to where it's taken, and the one to do before it 
 (a way to its Wishwall or to who asks for it) and whether it's done, a boss's whether it's beaten, with Fight and
 Journal (and its gauntlet's waves and reward, if its fight is one); a gauntlet's its waves and reward; a Journal entry's its kills; a
 map the Citadel's machines sell, «Map machine: 70 rosaries». In Free mode
-a piece's card marks it had; a Mask Shard, Spool Fragment, Silk Heart or upgrade of the Needle, Kit
+a piece's, Tool's, Crest's, Silk Skill's, ability's or the Everbloom's card marks it had («Got»), the
+Inventory's own marks (the Hunter Crest is always had; a variant's places are the one Tool); a Tool
+sharing its slot with its upgrade (Curveclaw and the Curvesickle) goes none, had, upgraded, as in
+the Inventory, and its card says which. A Mask Shard, Spool Fragment, Silk Heart or upgrade of the Needle, Kit
 or Pouch follows the Inventory's levels instead, as on Progress, and its card leads there. Tap an area's name for its card: the rooms of it you've visited,
 and what's left there of the 100%, the Journal and the gauntlets (a count of zero left out). The map names the areas of
 more than three rooms, and a smaller one that holds something of the 100% (the Songclave), so the
@@ -1021,7 +1065,7 @@ water on the waves, ticked once you've caught it; search finds them with the lay
 other water where something you lack bites has its mark too: the one you lack that bites most there, with how many
 more you lack on its corner («+2»), and the best waters get a light rim. Its card says the share of the
 bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in, with its share under each. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
+water it lives in, with its share under each; in Free mode, its «Given» box too. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
 picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's
 with «Show Completed», ticked and dimmed). Its card says that it bites only once, what it needs and what else bites there;
 and any water's card lists the strings and bundles among its bites. Scratch's card has what there is to give him and the count, which opens the list,
@@ -1148,7 +1192,7 @@ the Old Hearts lists the four hearts (any three, each with its pin) and then the
 Dive, the Everbloom and Lost Lace. The route ends at «The ending · Sister of the Void», lit once your
 save has seen it; its card then says so.
 
-**Without a save**, a notice over every tab invites you to import yours (what it would show, and
+**Without a save or Free mode** (no browser storage), a notice over every tab invites you to import yours (what it would show, and
 the button), the completion card says «107% in 10 categories», and the road tab is the three roads as a guide (to Act 2, to Act 3 and to the end),
 each under its title and what it is, as the route with no step yours: each station says how much it
 asks («5», «31») and opens, shut at first, on what the game says of it, its parts and the whole of
@@ -1179,8 +1223,32 @@ In **Free mode** Progress counts what you mark, from a New Game (0% until you ma
 and each missing row has a box to mark it here too (on a Tool marked with its upgrade,
 such as the Curvesickle, the box unmarks both); masks, silk, the Silk Hearts, the Needle, the
 Kit and the Pouch follow what the Inventory sets, and their groups say so, with the way there. The
-line on top says it's Free mode, counting your marks from a New Game, and that the road is the
-guide; the road tab is «The roads to Acts 2 and 3, and to the end».
+line on top says where your marks put you, as with a save («You're in Act 2. Step 1 of 5 to Act 3:
+30 things left.»), and under it that it's Free mode and that the 100%, the road and Tasks count what
+you mark, ending with an «Import Save Data» link (Free mode's only invitation there: no second
+block under the tabs).
+
+**Free mode has an Act**, from what you mark on the road (a New Game is in Act 1). Every step of the
+road has a box, and so has every main objective and wish on Tasks; they're kept in Free mode as a
+save keeps them, so the road, Tasks and the Map read them as they read a save:
+- The road's own diamond on the thread is the step's box: marked, it lights as a step done in a save,
+  and the next step becomes «You are here» and opens. In What's next, a row's numbered diamond is its
+  box (a wish, a Bellshrine, a piece of the snare, a condition; the Faydown Cloak, an Old Heart and the
+  Everbloom are the Inventory's own marks, the same box).
+- Marking a step marks every step before it, on its road and the roads before (one tap on walking
+  into the Citadel is Act 2); unmarking one unmarks every step after it. The Phantom's way, marked,
+  stands for the Bellshrines and the Gate, which are crossed out as in a save; walking into the
+  Citadel marked with neither way marked marks the Bellshrines and the Gate. A step that is a main
+  objective (the Grand Gate, The Great Citadel, Silk and Soul accepted, the Soul Snare, Pale Monarch,
+  Act 3's) is the same mark as its box on Tasks.
+- The road tab is only the road you're on, as with a save; the roads walked fold above it, one line
+  each («The road to Act 2 · 3/3»), and open to unmark a step.
+- On Tasks the box sits in the row's left slot, where a save draws a promised wish's diamond. A wish
+  marked goes to the «Completed» pictures under its wall or person, and one of a later Act than yours
+  is a faded picture under «Later»; a tap on any of those pictures, or on one of the 22 on the main
+  objectives' line, marks or unmarks it. The main objective shown is the first not marked.
+- The Inventory's «Start from» (a New Game, everything maxed) sets only what the Inventory shows: the
+  road's steps, the main objectives and the wishes marked stay as they are.
 
 The whole road, as the game's own rules have it (read from its files, not from a guide), step by
 step, each with what the game says of it and its way onto the Map, as above:
@@ -1520,7 +1588,10 @@ language, country and the site's events (`screen` with `view` and `lang`, `lang`
 `part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
-`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
+`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or
+Free mode's marks let replace the phone's); `phone-arrive`, `phone-pick`, `phone-open` and
+`phone-copy` also carry `from: 'free'` when it's Free mode's marks (since 15 December 2026; the
+hand-off is this site's own, so no sibling to keep in step), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
 plain ones: `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own

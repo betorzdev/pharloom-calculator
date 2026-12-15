@@ -38,8 +38,9 @@
                     Shell Shards (bundles lying or given, the caches)
      Secrets        breakable walls and each room's hidden corners (off at first; from afar, a count
                     per room), and the small silk cocoons
-   Your cocoon and the Journal show only with a save (OWN_ONLY): in Free mode their switches aren't
-   there (design/03-redesign.md, step 6, the legend's groups).
+   Your cocoon and the wishes in progress show only with a save (OWN_ONLY, saveOnly): in Free mode
+   their switches aren't there (design/03-redesign.md, step 6, the legend's groups). The Journal's is
+   there too, from its marks (App.journalNow; step 7, Free mode's marks).
    Each layer's switch is the game's own picture, with had of total (in Free mode, the total),
    counted by thing: marks that share one save check count once; "Only the 100%" turns on just
    the layers that count (design/03-redesign.md, step 6, the switches' contents).
@@ -226,7 +227,7 @@
     ['secrets', ['wall', 'masked', 'silk-cocoon']],
   ];
   // A group's switches as the legend shows them: without a save, none of the layers only a save has.
-  const shownIds = (ids, own) => (own ? ids : ids.filter((k) => !OWN_ONLY.has(k)));
+  const shownIds = (ids, own) => (own ? ids : ids.filter((k) => !saveOnly(k)));
   const layersOf = (ids) => ids.flatMap((k) => (SETS[k] ? SETS[k].layers : [k]));
   const GROUP_OF = new Map(GROUPS.flatMap(([g, ids]) => layersOf(ids).map((k) => [k, g])));
   const groupName = (g) => t('mapGroup_' + g);
@@ -241,6 +242,8 @@
   const FINE = new Set(['rosary-cache', 'shard-cache', 'wall', 'bead', 'masked']);
   // The layers that only a save can say anything about.
   const OWN_ONLY = new Set(['cocoon', 'journal', 'doing']);
+  // Of those, the ones Free mode hasn't: its Journal is its marks (js/app-journal.js App.journalNow).
+  const saveOnly = (k) => OWN_ONLY.has(k) && k !== 'journal';
   /* Passages: the extras that open a way (js/spots.js EXTRAS, from the game's scenes), each drawn
      as its layer's: the mark's name, and the game's art where it reads at a mark's size, else the
      glyph (design/03-redesign.md, step 6). A pressure plate goes among the levers; a one-way wall the completionist
@@ -853,15 +856,16 @@
        whose cores have a switch of their own (the Void Mass). The layer still counts the whole
        Journal (journalTally). */
     const bossEntries = new Set(SP.BOSSES.map(([foe]) => (bookOfFoe(foe) || {}).id).filter(Boolean));
-    if (own) for (const e of J.BOOK) {
+    const jg = own || (App.freeGame ? App.freeGame() : null);   // in Free mode, its Journal's marks
+    if (jg) for (const e of J.BOOK) {
       if (!SS.completion.inBook(e, App.gameMeta()) || bossEntries.has(e.id) || OWN_SWITCH.has(e.key)) continue;
       const rooms = (SS.journalRooms[e.key] || []).map(([sc]) => sc).filter((sc) => R.roomOf(sc));
-      const side = (sc) => inAct(e.key, sc, own.act >= 3);
+      const side = (sc) => inAct(e.key, sc, (jg.act || 1) >= 3);
       const scene = rooms.find((sc) => side(sc) === 1) || rooms.find((sc) => Array.isArray(side(sc)) && !wavesWon(side(sc)))
         || rooms.find((sc) => side(sc)) || rooms[0];
       const xy = scene && scene !== rooms[0] ? SP.XY['journal:' + e.id + ':' + lower(scene)] : null;
       add({ key: 'journal:' + e.id, layer: 'journal', scene, at: xy ? { x: xy[0], y: xy[1] } : undefined, act: J3.has(e.key) ? 3 : undefined,
-        got: complete(own, e), name: pick(e.name), entry: e.id, waves: Array.isArray(side(scene)) ? side(scene) : null,
+        got: complete(jg, e), name: pick(e.name), entry: e.id, waves: Array.isArray(side(scene)) ? side(scene) : null,
         draw: (s, ti, k, c) => badge('journal', portrait(e.id), s, ti, k, c) });
     }
     /* Every room each Journal entry's enemies are in (js/journal-rooms.js) and how many: shown only
@@ -977,14 +981,20 @@
   const markAct = (m) => Math.max(m.act || 0, m.scene ? roomAct(m.scene) : 1);
   /* The Act shown: a pick, kept per slot (prefs.mapActPick, slot → { n, at }), while its game stays in
      the Act it was picked in (at); else the game's own Act, so a save that reaches the next Act shows
-     it; Free mode, Act 3 (everything) unless picked. A pick of 0 is the «All» there was, Act 3. */
+     it; Free mode, the Act its marks are in (design/144: the road's change of Act marked), as a save's,
+     once anything is marked on its road or Tasks (until then everything, as the guide it was). A pick
+     of 0 is the «All» there was, Act 3. */
+  const actOf = (own) => { const g = own || (App.freeGame ? App.freeGame() : null); return g ? g.act || 1 : 0; };
+  const roadMarked = (g) => !!g && (g.act > 1 || g.phantom || g.lastJudge || g.bellshrines.length > 0 || g.quests.length > 0 || g.wishes.length > 0);
   function actShown(own) {
-    const at = own ? own.act || 1 : 0;
+    const at = actOf(own);
     const p = (prefs.mapActPick || {})[App.slotNow ? App.slotNow() : 0];
-    return (p && p.at === at && p.n >= 0 && p.n <= 3 ? p.n : at) || 3;
+    // (A pick Free mode kept before it had an Act was at 0: a New Game's, Act 1, now.)
+    if (p && (p.at === at || (!own && p.at === 0 && at === 1)) && p.n >= 0 && p.n <= 3) return p.n || 3;
+    return own || roadMarked(App.freeGame ? App.freeGame() : null) ? at || 3 : 3;
   }
   function passes(m, g, own, act = actShown(own)) {
-    if (OWN_ONLY.has(m.layer) && !own) return false;
+    if (saveOnly(m.layer) && !own) return false;
     return m.layer === 'cocoon' || markAct(m) <= act;
   }
 
@@ -1332,6 +1342,11 @@
   App.mapAreaPaint = () => requestAnimationFrame(areaPaint);
   window.addEventListener('resize', () => { if (document.querySelector('.hmB-canvas')) areaPaint(); });
 
+  /* The layers Free mode's marks can say are had (js/app-progress.js freeView: the Inventory's levels and
+     counts, the Tools, Crests, Silk Skills and abilities, the Everbloom, the Mementos): in Free mode their
+     count is had of total, as with a save. Bosses, gauntlets, the relics (the Inventory only counts them: no
+     mark of its own says which) and the rest keep their total. */
+  const FREE_HAD = new Set([...HUNDRED, 'tools-other', 'arts-other', 'memory-locket', 'craftmetal', 'pale-oil', 'flea', 'old-heart', 'melody', 'memento']);
   /* The layers whose things aren't had (a bench, a shop, a person): a count, not had of total. */
   const PLAIN = new Set(['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'shakra', 'person', 'npc', 'cocoon', 'doing']);
   const CARET = '<svg class="mp-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1 L8 5 L3 9 Z" fill="currentColor"/></svg>';
@@ -1370,7 +1385,8 @@
     placed = lay.placed;
     const { count, items, fine } = lay;
     // The Journal switch counts as the Journal does, whatever of it the layer draws (design/64, 1 A).
-    if (own) count.journal = journalTally(own);
+    const jg = own || (App.freeGame ? App.freeGame() : null);
+    if (jg) count.journal = journalTally(jg);
     const marks = items.map(({ m, p, had, lost }) => pinSvg(m, p, markTitle(m), (FINE.has(m.layer) ? ' is-fine' : '') + (had ? ' is-had' : lost ? ' is-lost' : ''))).join('');
     // From afar, the caches and walls of a room one mark per layer: its picture, how many in a corner.
     const clusters = [...fine.values()].map((f) => `<g class="mp-mk mp-cluster is-${f.m.layer}" style="--px:${n2(f.x)}px;--py:${n2(f.y)}px" aria-hidden="true"><circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(f.m)}`
@@ -1396,15 +1412,16 @@
        groups, each folding (prefs.mapOpen), its title its switch, with its count; each layer's
        picture its switch, in grey when off, with its count; a set's caret opens its layers. */
     const open = openGroups();
-    // How many: of a layer whose things are had, had of total in a save (all of them in Free
-    // mode); of the rest (places, people), how many show. A layer complete in --good.
+    // How many: of a layer whose things are had, had of total in a save (in Free mode, those its
+    // marks can say: FREE_HAD, else all of them); of the rest (places, people), how many show. A layer complete in --good.
     const tally = (ids) => {
       // A group counts its layers but the cocoon and the wishes in progress, which aren't had; the Journal's switch
       // counts as the Journal does, had of total (design/64, 1 A).
       if (ids.length > 1) ids = ids.filter((k) => k !== 'cocoon' && k !== 'doing');
       const cs = ids.map((k) => count[k] || { all: 0, had: 0, shown: 0 });
       const sum = (f) => cs.reduce((a, c) => a + c[f], 0);
-      if (!own) return [null, sum('all')];
+      // Free mode: had of total where its marks can say, else the total; a group only when every layer in it can.
+      if (!own) return ids.every((k) => FREE_HAD.has(k)) ? [sum('had'), sum('all')] : [null, sum('all')];
       return ids.some((k) => PLAIN.has(k)) ? [null, sum('shown')] : [sum('had'), sum('all')];
     };
     const nOf = ([had, all]) => (had == null ? (all ? `<span class="mp-n"><b>${num(all)}</b></span>` : '')
@@ -1445,7 +1462,7 @@
           <span class="mp-all"><button type="button" class="text-btn" data-act="mapAll" data-value="1">${esc(t('mapShowAll'))}</button><button type="button" class="text-btn" data-act="mapAll" data-value="0">${esc(t('mapHideAll'))}</button><button type="button" class="text-btn" data-act="mapHundred">${esc(t('mapOnlyHundred'))}</button></span>
           <div class="mp-opts">
             <div class="mp-acts"><span class="mp-acts-t" id="mp-acts-t">${esc(t('mapActUpTo'))}</span><div class="mp-thread" role="group" aria-labelledby="mp-acts-t">${[1, 2, 3].map((n) =>
-              `${n > 1 ? `<i class="mp-thread-line${n <= actNow ? ' is-in' : ''}" aria-hidden="true"></i>` : ''}<button type="button" class="${[n <= actNow ? 'is-in' : '', own && own.act === n ? 'is-own' : ''].join(' ').trim()}" data-act="mapAct" data-value="${n}" aria-pressed="${actNow === n}"${own && own.act === n ? ` title="${esc(t('pgHere'))}"` : ''}><i aria-hidden="true"></i>${esc(t('saveAct', { n: num(n) }))}</button>`).join('')}</div></div>
+              `${n > 1 ? `<i class="mp-thread-line${n <= actNow ? ' is-in' : ''}" aria-hidden="true"></i>` : ''}<button type="button" class="${[n <= actNow ? 'is-in' : '', actOf(own) === n ? 'is-own' : ''].join(' ').trim()}" data-act="mapAct" data-value="${n}" aria-pressed="${actNow === n}"${actOf(own) === n ? ` title="${esc(t('pgHere'))}"` : ''}><i aria-hidden="true"></i>${esc(t('saveAct', { n: num(n) }))}</button>`).join('')}</div></div>
             <div class="mp-checks">${own ? check('mapGame', !exact, t('mapWhole'), t('mapWholeTip')) : ''}${check('mapNames', names, t('mapNames'))}${g ? check('mapHad', !!prefs.mapHad, t('mapHad')) : ''}</div>
           </div>
         </div>
@@ -2226,8 +2243,9 @@
       .map((q) => ab(abImg('assets/icons/wishes/hunt.webp'), t('mapHuntShort'), t('mapHuntGo', { wish: pick(QU.CHAIN[q].name) }), 'mapHunt', q)).join('');
     // A count in the state row, as the Progress meters and the Cogheart Pieces read it: «Ragpelt 3/25» (design/118, 3 A).
     const count = (what, n, of) => `${what} ${num(Math.min(n, of))}/${num(of)}`;
-    // An entry's state with a save: not encountered, its kills of those the Journal asks, or encountered.
-    const killsState = (e, k) => (!own ? '' : state(k === undefined ? t('hjState_unseen') : e.kills != null ? count(t('mapDefeated'), k, e.kills) : t('hjState_seen')));
+    // An entry's state with a save or Free mode's marks: not encountered, its kills of those the Journal asks, or encountered.
+    const jn = App.journalNow ? App.journalNow() : null;
+    const killsState = (e, k) => (!jn ? '' : state(k === undefined ? t('hjState_unseen') : e.kills != null ? count(t('mapDefeated'), k, e.kills) : t('hjState_seen')));
     // Two sentences of a card's note, one after the other.
     const then = (a, b) => (a && b ? a + (/[.!?)]$/.test(a) ? ' ' : '. ') + b : a || b);
     // Only in a gauntlet's waves (js/spots.js JOURNAL): which ones, and whether this game has won them all.
@@ -2334,6 +2352,20 @@
       hadIs();
       // Outside the 100% (an upgrade, a lent or given-up Tool, the abilities it doesn't list): a state (design/118, 5 A).
       if (m.out) card.states += state(t('mapToolsOut'));
+      /* In Free mode it's marked here too, the Inventory's own marks (App.freeMark): a variant's or
+         another room's mark is the one thing (chk). A Tool sharing its slot with its upgrade
+         (js/collectibles.js COUNTED) is that slot, none, had, upgraded, and the card says which.
+         The Hunter Crest is always had. */
+      const [, id] = (m.chk || m.key).split(':');
+      if (!own && g && !(kind === 'crests' && id === 'hunter')) {
+        const twin = kind === 'tools' ? CO.COUNTED.find((ids) => ids.length > 1 && ids.includes(id)) : null;
+        const on = twin ? twin.some((x) => g.tools.includes(x)) : !!m.got;
+        if (twin && !D.TOOLS.find((x) => x.id === twin[1]).replaces && on) {
+          const up = g.tools.includes(twin[1]), x = D.TOOLS.find((y) => y.id === twin[up ? 1 : 0]);
+          card.states += state(t(up ? 'mapTwinUp' : 'mapTwinHad', { tool: pick(x.name) }));
+        }
+        card.acts = ab('<span class="mp-ab-box" aria-hidden="true"></span>', t('pgGot'), t('mapMark'), 'mapMark', kind === 'everbloom' ? kind : kind + ':' + id, ` aria-pressed="${on}"`);
+      }
     } else if (kind === 'pin') {
       if (m.off) card.states = state(m.shut);
       card.tags = [];
@@ -2469,7 +2501,7 @@
           return hi(w.kind === 'shop' ? { ...whoItem(w.vendor), to: x.key } : { icon: markSrc(x), name: variantPlace(tid, i, x.scene), to: x.key, nt: false }); }).join('');
       }
     } else if (kind === 'beast') {
-      const e = BOOK.get(m.entry), k = own && own.journal[e.id];
+      const e = BOOK.get(m.entry), k = jn ? jn.journal[e.id] : undefined;
       card.note = [t('mapBeastHere', { n: num(m.n) }), m.before3 ? t('mapLostAct3') : '', wavesNote(m.waves)].filter(Boolean).join(' · ');
       /* What it gives here for a hunt still open (js/spots.js HUNTS), and with the wish taken how
          many Hornet has of how many (js/savefile.js carried: the quest's count, the thing held). */
@@ -2484,7 +2516,7 @@
       card.states = killsState(e, k) + counts;
       card.acts = journalAb(e.id);
     } else if (kind === 'journal') {
-      const e = BOOK.get(m.entry), k = own && own.journal[e.id];
+      const e = BOOK.get(m.entry), k = jn ? jn.journal[e.id] : undefined;
       card.note = wavesNote(m.waves);
       card.states = killsState(e, k);
       card.acts = journalAb(e.id);
@@ -2699,7 +2731,7 @@
     const seen = new Set();
     for (const m of list) {
       // What the map can show: in a save, only what's missing (whatever its layer or the filters), and what's had with "Show Completed".
-      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || m.layer === 'reelspot' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
+      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || m.layer === 'reelspot' || (saveOnly(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
       // One result per name, layer and area (Shakra's many spots in one area are one).
       const area = areaName(R.areaOf(m.scene) || m.area);
       const id = m.name + '|' + m.layer + '|' + area;
@@ -2766,10 +2798,22 @@
     },
     mapFull() { setFull(!full); },
     mapPick() { pick1(''); },
-    // Free mode: a piece marked had or not from its card (the Inventory's marks, a New Game until you mark).
+    /* Free mode: a piece ('<i>'), a Tool, Crest, Silk Skill or ability ('tools:<id>'…) or the
+       Everbloom marked had or not from its card (the Inventory's marks, a New Game until you mark).
+       A Tool and its upgrade on one slot go none, had, upgraded, as the Inventory's invTwin; the
+       Steel Soul twin on and off. */
     mapMark(node) {
-      const i = Number(node.dataset.value);
-      App.freeMark((m) => { m.pieces = m.pieces.includes(i) ? m.pieces.filter((j) => j !== i) : [...m.pieces, i]; });
+      const v = node.dataset.value, [kind, id] = v.split(':');
+      const flip = (arr, x) => (arr.includes(x) ? arr.filter((y) => y !== x) : [...arr, x]);
+      App.freeMark((m) => {
+        if (!id && kind !== 'everbloom') { m.pieces = flip(m.pieces, Number(v)); return; }
+        if (kind === 'everbloom') { m.everbloom = !m.everbloom; return; }
+        const grp = kind === 'tools' ? CO.COUNTED.find((ids) => ids.length > 1 && ids.includes(id)) : null;
+        if (!grp) { m[kind] = flip(m[kind], id); return; }
+        const [a, z] = grp, steel = !!D.TOOLS.find((x) => x.id === z).replaces;
+        const now = m.tools.includes(z) ? 2 : m.tools.includes(a) ? 1 : 0, next = steel ? (now ? 0 : 1) : (now + 1) % 3;
+        m.tools = [...m.tools.filter((x) => !grp.includes(x)), ...(next === 1 ? [a] : next === 2 ? [z] : [])];
+      });
     },
     // A gauntlet's card: to Combat, that gauntlet chosen; a boss's: that boss.
     mapFight(node) { prefs.ftMode = 'gauntlets'; prefs.gauntlet = node.dataset.value; savePrefs(); App.go('fight'); },
@@ -2782,7 +2826,7 @@
     // The Act filter: the pick kept for this slot while its game is in the Act it was picked in (actShown).
     mapAct(node) {
       const own = App.game(), slot = App.slotNow ? App.slotNow() : 0;
-      prefs.mapActPick = { ...(prefs.mapActPick || {}), [slot]: { n: Number(node.dataset.value) || 3, at: own ? own.act || 1 : 0 } };
+      prefs.mapActPick = { ...(prefs.mapActPick || {}), [slot]: { n: Number(node.dataset.value) || 3, at: actOf(own) } };
       savePrefs();
       redraw();
     },

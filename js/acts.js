@@ -295,6 +295,113 @@
     return { act: 3, end: 'sister-of-the-void', done: steps.filter((s) => s.ok).length, total: steps.length, steps, alt: [] };
   }
 
-  SS.acts = { offered, FIELDS, LEGS, group, missing, next, end };
+  /* ── Free mode's road, marked by hand (design/03-redesign.md, Free mode gets an Act; design/144,
+     all A) ──
+     Each step has a box, and so has every wish and main objective. What a box marks is kept in the
+     fields a save has (the ones next() and end() read), so the roads, the Tasks and the Map read
+     Free mode's marks as they read a save:
+       bellshrines  the five rung (bellshrines)      grand-gate  Grand Gate Bellshrines, the Last Judge
+       phantom      phantom                          citadel     act 2
+       unlock       snareOffered                     offer       Soul Snare Pre (the wish Silk and Soul)
+       pieces       the four snarePieces             ready       snareReady, Soul Snare
+       silk         act 3, Silk Defeat Snare (Pale Monarch)
+       Act 3's      their stages' quests; hearts, Black Thread Pt5 Heart; last-dive, the Everbloom and
+                    Sister of the Void (endings), its quest Black Thread Pt6 Flower
+     A step that is a main objective is the same mark as its wish on Tasks (wishes). Marking a step
+     marks every step before it, on its road and the roads before; unmarking one unmarks every step
+     after it. The Phantom's way: marked, it stands for the Bellshrines and the Gate (they're
+     bypassed, as in a save, and a later step marked doesn't mark them); unmarked, the steps after it
+     go too unless the Bellshrines and the Gate are marked. The Act is the change of Act's step:
+     Act 2 once the Citadel is marked, Act 3 once Grand Mother Silk is. */
+  const FREE_ROAD = [['2', ['bellshrines', 'grand-gate', 'citadel']], ['3', ['unlock', 'offer', 'pieces', 'ready', 'silk']],
+    ['end', [...END_STEPS.map(([id]) => id), 'hearts', 'last-dive']]];
+  const FREE_ORDER = FREE_ROAD.flatMap(([r, ids]) => ids.map((id) => r + ':' + id));
+  const SKIPPED = ['2:bellshrines', '2:grand-gate'];
+  const LAST_DIVE = CO.WISHES.findIndex((w) => w[2][0] === 'journal' && w[2][1] === 'Lost Lace');
+  // The quests a step's box marks (its objective's among them), and the wish of «Tareas» it is.
+  const STEP_QUESTS = { 'grand-gate': ['Grand Gate Bellshrines'], citadel: ['Citadel Seeker'], offer: ['Soul Snare Pre'], ready: ['Soul Snare'],
+    silk: ['Silk Defeat Snare'], ...Object.fromEntries(END_STEPS), hearts: ['Black Thread Pt5 Heart'], 'last-dive': ['Black Thread Pt6 Flower'] };
+  // (The Dark Below's is its third stage, Diving Bell Pt3 Descend: the last stage, the Abyss reached, has no wish.)
+  const stepWish = (id) => (id === 'last-dive' ? LAST_DIVE : [...(STEP_QUESTS[id] || [])].reverse().map((q) => WISH.get(q)).find((i) => i !== undefined) ?? -1);
+  const WISH_STEP = new Map(FREE_ORDER.map((k) => [stepWish(k.split(':')[1]), k]).filter(([i]) => i >= 0));
+  // The fields Free mode's road and Tasks keep (the Inventory's «Start from» leaves them as they are).
+  const FREE_FIELDS = ['act', 'quests', 'wishes', 'bellshrines', 'lastJudge', 'phantom', 'snareOffered', 'snarePieces', 'snareReady', 'endings', 'caravan', 'laceTower', 'bellhomeKey'];
+  // The road's fields of a game, copied, to change.
+  const roadOf = (g) => ({ act: g.act || 1, quests: [...(g.quests || [])], wishes: [...(g.wishes || [])], bellshrines: [...(g.bellshrines || [])],
+    lastJudge: !!g.lastJudge, phantom: !!g.phantom, snareOffered: !!g.snareOffered, snarePieces: [...(g.snarePieces || [])], snareReady: !!g.snareReady,
+    endings: [...(g.endings || [])], everbloom: !!g.everbloom, caravan: g.caravan | 0, laceTower: !!g.laceTower, bellhomeKey: !!g.bellhomeKey });
+  const put = (arr, x, on) => { const i = arr.indexOf(x); if (on && i < 0) arr.push(x); if (!on && i >= 0) arr.splice(i, 1); };
+  // Whether a step is marked: as the roads read it, the change of Act by the Act.
+  function freeHas(g, key) {
+    const [r, id] = key.split(':');
+    if (id === 'citadel') return g.act >= 2;
+    if (id === 'silk') return g.act >= 3;
+    if (id === 'phantom') return !!g.phantom;
+    const x = { ...EMPTY, ...g };
+    const steps = r === '2' ? toAct2(x) : r === '3' ? toAct3(x) : toEnd(x);
+    return !!steps.find((s) => s.id === id).ok;
+  }
+  // One step's box, alone.
+  function freeSet(g, key, on) {
+    const id = key.split(':')[1];
+    for (const q of STEP_QUESTS[id] || []) put(g.quests, q, on);
+    const w = stepWish(id);
+    if (w >= 0) put(g.wishes, w, on);
+    if (id === 'bellshrines') g.bellshrines = on ? QU.BELLSHRINES.map((b) => b.field) : [];
+    else if (id === 'grand-gate') g.lastJudge = on;
+    else if (id === 'phantom') g.phantom = on;
+    else if (id === 'citadel') g.act = on ? Math.max(2, g.act) : 1;
+    else if (id === 'unlock') g.snareOffered = on;
+    else if (id === 'pieces') g.snarePieces = on ? QU.SNARE.map((x) => x.save) : [];
+    else if (id === 'ready') g.snareReady = on;
+    else if (id === 'silk') g.act = on ? 3 : Math.min(g.act, 2);
+    else if (id === 'last-dive') { put(g.endings, 'sister-of-the-void', on); if (on) g.everbloom = true; }
+  }
+  function freeStep(g, key, on) {
+    if (key === '2:phantom') {
+      freeSet(g, key, on);
+      if (!on && !SKIPPED.every((k) => freeHas(g, k))) for (const k of FREE_ORDER.slice(FREE_ORDER.indexOf('2:citadel'))) freeSet(g, k, false);
+      return;
+    }
+    const at = FREE_ORDER.indexOf(key);
+    if (at < 0) return;
+    if (on) { for (const k of FREE_ORDER.slice(0, at + 1)) if ((k === key || !(g.phantom && SKIPPED.includes(k))) && !freeHas(g, k)) freeSet(g, k, true); }
+    else for (const k of FREE_ORDER.slice(at)) freeSet(g, k, false);
+  }
+  /* A box of Free mode's road or Tasks, toggled: the game's road fields after it. what:
+       step:<road>:<id>  a step (2, 3 or end; its id as next() and end() name it)
+       wish:<i>          a wish or main objective (js/collectibles.js WISHES); one that is a step, as the step
+       bell:<field>      one Bellshrine     snare:<save>  one piece of the snare
+       test:<id>         one of the four conditions Silk and Soul asks: caravan (at Fleatopia),
+                         laceTower, bellhomeKey (the Faydown Cloak is the Inventory's mark) */
+  function freeMark(game, what) {
+    const g = roadOf(game || {});
+    const [kind, ...rest] = String(what).split(':');
+    const v = rest.join(':');
+    if (kind === 'step') freeStep(g, v, !freeHas(g, v));
+    else if (kind === 'wish') {
+      const i = Number(v), w = CO.WISHES[i];
+      if (!w) return g;
+      if (WISH_STEP.has(i)) { const k = WISH_STEP.get(i); freeStep(g, k, !freeHas(g, k)); return g; }
+      const on = !g.wishes.includes(i);
+      put(g.wishes, i, on);
+      for (const q of names(w[2])) put(g.quests, q, on);
+    } else if (kind === 'bell') put(g.bellshrines, v, !g.bellshrines.includes(v));
+    else if (kind === 'snare') put(g.snarePieces, v, !g.snarePieces.includes(v));
+    else if (kind === 'test' && v === 'caravan') g.caravan = g.caravan >= FLEATOPIA ? 0 : FLEATOPIA;
+    else if (kind === 'test' && (v === 'laceTower' || v === 'bellhomeKey')) g[v] = !g[v];
+    return g;
+  }
+  /* Free mode's roads (design/144, 3 A): the one its marks are on, and before it those walked, each
+     whole (its change of Act done). */
+  function freeRoads(game) {
+    const g = { ...EMPTY, ...(game || {}) };
+    const act = Math.max(1, Math.min(3, g.act | 0));
+    const whole = (r) => ({ ...r, done: r.total, steps: r.steps.map((s, i) => (i === r.steps.length - 1 ? { ...s, ok: true, done: s.total } : s)) });
+    const walked = [next({ ...g, act: 1 }), next({ ...g, act: 2 })].slice(0, act - 1).map(whole);
+    return { walked, road: act >= 3 ? end(g) : next(g) };
+  }
+
+  SS.acts = { offered, FIELDS, LEGS, group, missing, next, end, FREE_ORDER, FREE_FIELDS, freeHas, freeMark, freeRoads };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.acts;
 })();
