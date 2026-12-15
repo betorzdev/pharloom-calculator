@@ -2,11 +2,10 @@
    B, next hunts): on top, Nuu's Memento as a ring beside the four entries missing closest to your
    bench; under it the portraits by area, the areas with the most missing first, or in the
    Journal's own order, each in a ring that fills with its kills and lights up once complete. A
-   tap opens the entry as the game's page (design/17-journal-entry-variants.html, A; a modal
-   <dialog>): the whole drawing (assets/journal/art/, tools/extract-journal-art.py) on the pane's
-   light at the size the game draws it, and beside it the name, kills, places, description, and
-   the Hunter's note under the Hunter's symbol, which the game shows only once the entry is complete
-   (until then, its «Defeat {0} more…»). In a save, what's complete is the entries with
+   tap opens the entry (a modal <dialog>, design/03-redesign.md step 6n): a small screen framed as
+   its tab, its name on the plaque, the drawing (assets/journal/art/, tools/extract-journal-art.py)
+   smaller beside its kills and what's left, then its places, the description, and the Hunter's note
+   under the Hunter's symbol, which the game shows only once the entry is complete. In a save, what's complete is the entries with
    their kills done: the game writes the kills even for the entries it completes another way (a
    boss's minions, the Void Tendrils' tablet), as the author's full Journal shows, and npm run
    check-pack checks it against Nuu's Memento (258 required since 1.1, 259 in Steel Soul; 230 and 231
@@ -82,24 +81,28 @@
   const ring = (x, cls = '') => `<span class="hj-ring is-${x.state}${cls}" style="--f:${x.state === 'done' ? 1 : Math.min(1, x.kills / (x.e.kills || 1)).toFixed(3)}">
       <img src="${portrait(x.e.id)}" alt="" loading="lazy"></span>`;
 
-  // The entry, on a tap, as the game's page (design/17-journal-entry-variants.html, A): the whole
-  // drawing on its light at the game's size, and beside it the name, kills, description and notes.
+  /* The entry, on a tap (design/03-redesign.md, step 6n, after design/17-journal-entry-variants.html):
+     a small screen of its own, framed and lit as its tab, its name on the plaque. Its drawing smaller,
+     beside its kills in the list's ring and what's left; under them its areas as tags (the nearest
+     lit) and the way to it, and the game's page: the description and the Hunter's note under his
+     symbol, which the game shows only once the entry is complete. */
   const art = (e) => `assets/journal/art/${e.key.toLowerCase()}.webp`;
   function sheet(x) {
     if (!x) return '';
     const { e, kills, state } = x;
     const by = (e.by || []).map((id) => (NAME.get(id) ? pick(NAME.get(id).name) : null)).filter(Boolean);
     const name = pick(e.name);
-    const notes = !e.note ? ''
-      : state === 'done' ? `<img class="hj-sym" src="assets/journal/hunter-symbol.webp" alt=""><p class="hj-note">${esc(pick(e.note))}</p>`
-      : `<img class="hj-sym is-locked" src="assets/journal/hunter-symbol.webp" alt=""><p class="hj-later">${esc(e.inspect ? t('hjInspect') : t('hjNotesDefeat', { 0: num(Math.max(0, e.kills - kills)) }))}</p>`;
-    return `<dialog class="hj-sheet" tabindex="-1" aria-label="${esc(name)}"${NT}>
+    const f = state === 'done' ? 1 : Math.min(1, kills / (e.kills || 1));
+    const count = e.inspect ? '' : `<p class="sh-kills is-${state}" style="--f:${f.toFixed(3)}"><b>${num(Math.min(kills, 9999))}</b><i class="u">/${num(e.kills)}</i></p>`;
+    const left = state === 'done' ? `<p class="sh-state is-got">${App.tick}<span>${esc(t('hjDone'))}</span></p>`
+      : `<p class="sh-state"><i class="sh-dot" aria-hidden="true"></i><span>${esc(e.inspect ? t('hjInspect') : state === 'unseen' ? t('hjUnseen') : t('hjNotesDefeat', { 0: num(Math.max(0, e.kills - kills)) }))}</span></p>`;
+    const notes = !e.note ? '' : state === 'done' ? `<img class="hj-sym" src="assets/journal/hunter-symbol.webp" alt=""><p class="hj-note">${esc(pick(e.note))}</p>`
+      : '<img class="hj-sym is-locked" src="assets/journal/hunter-symbol.webp" alt="">';
+    return `<dialog class="hj-sheet" tabindex="-1" aria-label="${esc(name)}"${NT}>${App.sheetHead(esc(name))}
       <button type="button" class="icon-btn hj-sheet-x" data-act="hjPick" data-key="" aria-label="${esc(t('mapCardClose'))}" title="${esc(t('mapCardClose'))}">${App.cross}</button>
-      <div class="hj-art is-${state}"><img src="${art(e)}" alt="" decoding="async"></div>
-      <div class="hj-entry">
-      <h3 class="hj-name">${esc(name)}</h3>
-      ${e.inspect ? '' : `<p class="hj-kills"><b>${num(Math.min(kills, 9999))}</b><i class="u">/${num(e.kills)}</i></p>`}
-      ${whereHtml(e, state, name)}
+      <div class="sh-top"><div class="sh-art is-${state}"><img src="${art(e)}" alt="" decoding="async"></div>
+      <div class="sh-id">${count}${left}</div></div>
+      <div class="sh-body">${whereHtml(e, state, name)}
       ${e.optional ? `<p class="inv-not">${esc(t('hjOptional'))}</p>` : ''}
       ${e.steel ? `<p class="inv-not">${esc(t('steelSoul'))}</p>` : ''}
       ${state !== 'unseen' && e.desc ? `<p class="inv-desc">${esc(pick(e.desc))}</p>` : ''}
@@ -108,18 +111,19 @@
       </div></dialog>`;
   }
 
-  /* Where it is, and the way onto the Map: the round pin the lists carry (design/69, 1 A and 2 A),
-     at the end of the «Nearest» line; on the areas' line with no bench, alone with neither. */
+  /* Where it is, and the way onto the Map: its areas as tags, the nearest from your bench lit, and the
+     round pin the lists carry (design/69, 1 A and 2 A) at the end of the «Nearest» line, or of the
+     areas with no bench. */
   function whereHtml(e, state, name) {
     const where = whereOf(e);
     const near = state !== 'done' ? nearest(e, App.game()) : null;
     const pin = App.mapBeastKeys && App.mapBeastKeys(e.id).length
       ? `<button type="button" class="pg-onmap" data-act="mapBeast" data-value="${e.id}" aria-label="${esc(t('mapOnMap') + ': ' + name)}" title="${esc(t('mapOnMap'))}">${App.pin}</button>` : '';
-    const line = (cls, text, last) => `<p class="${cls}${last && pin ? ' has-pin' : ''}"><span>${text}</span>${last ? pin : ''}</p>`;
-    return (where.length ? line('hj-area', esc(where.slice(0, 4).join(' · ')), !near) : '')
-      + (near ? line('hj-where', `${esc(t('hjNearest'))}: ${esc(near.place)}`, true) : '')
-      + (!where.length && !near ? pin : '');
+    const tags = where.length ? `<ul class="hj-areas">${where.slice(0, 4).map((a) => `<li${near && near.place === a ? ' class="is-near"' : ''}>${esc(a)}</li>`).join('')}</ul>` : '';
+    return (near ? tags + `<p class="hj-where"><span class="lbl">${esc(t('hjNearest'))}</span><span>${esc(near.place)}</span>${pin}</p>`
+      : tags || pin ? `<div class="hj-where">${tags}${pin}</div>` : '');
   }
+
   // The hunts: what's missing closest to your bench, by rooms, as cards.
   function hunts(list, g) {
     if (!g || !g.bench) return '';

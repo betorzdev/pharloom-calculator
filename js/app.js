@@ -465,14 +465,18 @@
      pointed ends, stretched to the title; the frame's top line stops at its points (sizeTitles). */
   const PLAQUE = '<svg class="screen-plaque" viewBox="0 0 100 30" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="6,1 94,1 99.5,15 94,29 6,29 0.5,15" vector-effect="non-scaling-stroke"/><polygon class="is-inner" points="8,4 92,4 96.5,15 92,26 8,26 3.5,15" vector-effect="non-scaling-stroke"/></svg>';
   const screenHead = (title, after = '') => `<header class="screen-head">${PLAQUE}<h2 class="sec-title screen-title" tabindex="-1">${title}</h2></header>${after ? `<div class="screen-lead">${after}</div>` : ''}`;
+  /* A detail card's (a reelbug's, a Journal entry's: design/03-redesign.md, step 6n): a small screen
+     of its own, its name on the same plaque, its frame lit in its tab's colour. */
+  const sheetHead = (title, attrs = '') => `${brackets}<header class="screen-head sheet-head">${PLAQUE}<h3 class="sec-title"${attrs}>${title}</h3></header>`;
   /* Where the frame's top line stops either side of the title: half the plaque's width, set on
      the screen that shows (the others have no width while hidden). On the line itself and not on
      the screen: a custom property is passed down, so set there every node of the screen had its
      style worked out a second time, and the whole of it was laid out twice (13-Dec-2026). */
+  const FRAMED = '.hj-sheet, .saves-body, .screen';   // a detail card's frame is its own, inside its screen's
   function sizeTitles() {
     for (const h of el.screens.querySelectorAll('.screen:not([hidden]) .screen-head')) {
-      const box = h.parentElement.closest('.saves-body, .screen'), half = h.offsetWidth;
-      if (box && half) for (const line of box.querySelectorAll('.frame-line')) line.style.setProperty('--title-half', Math.ceil(half / 2) + 'px');
+      const box = h.parentElement.closest(FRAMED), half = h.offsetWidth;
+      if (box && half) for (const line of box.querySelectorAll('.frame-line')) if (line.parentElement.closest(FRAMED) === box) line.style.setProperty('--title-half', Math.ceil(half / 2) + 'px');
     }
   }
   addEventListener('resize', sizeTitles);
@@ -706,5 +710,5 @@
 
   Object.assign(App, { t, pick, KEY, PAGE_LANG, PAGE_VIEW, $, el, hoverable, VIEWS, TOOLS, NT, esc, load, save, rebuildNF, pctSpace,
     prefs, loadPrefs, savePrefs, splitHash, hashFor, here, seaPage, persist, navNow, applyNav, writeUrl, navTo, track,
-    brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
+    brackets, chevron, lens, tick, cross, pin, rule, FLEURS, ART, emptyHtml, screenHead, sheetHead, screenOf, VIEW_KEY, render, go, toast, actions, restoreFocus, focusDescriptor });
 })();
