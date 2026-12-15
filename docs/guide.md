@@ -258,7 +258,8 @@ left unfilled. The Rosaries and Shell Shards are typed: Enter or leaving the fie
 takes the figure, and the shards stop at what your Pouch holds. With the keyboard, the focus stays
 where it was through each mark. «Start from»: «New Game» (the
 game's own words) takes it all back to the start; «Everything maxed» marks everything, every level
-at the top (a game at 100%). Progress counts what you mark, the Map leaves out what you have (unless «Show Completed» is on), and
+at the top (a game at 100%). Neither touches the Journal's marks, which have their own «Start from», nor the reelbugs
+marked given. Progress counts what you mark, the Map leaves out what you have (unless «Show Completed» is on), and
 the Crest screen tries it on «What I have». A visit from before this (when the levels belonged to
 the Crest screen's build and started at the top) keeps the levels you moved and puts the ones still
 at the top back to a New Game's, without a notice.
