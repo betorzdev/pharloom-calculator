@@ -113,13 +113,25 @@ asks the game's own question («Clear Profile?») and only clears the site's cop
 **Your game on your phone.** A phone has no save file (it's on the computer, or a console), so the
 computer hands it the game the site read, in one QR code (`js/handoff.js`, `js/app-handoff.js`;
 design/03-redesign.md, the phone hand-off). On a computer, with a profile imported from a save (not
-Free mode, not a copy handed over), a square button with a QR code's drawing sits left of the
+a copy handed over), a square button with a QR code's drawing sits left of the
 header's profile on every screen, and the profile's row on Profiles has **On your phone** too. Either
 opens a pause-menu plate: the code on a bone plate, **Copy link** (the same game as a link, to send
 yourself by mail or chat) and when the game saved; Esc, the cross or a tap outside closes it. The
 code is drawn when the plate opens (Project Nayuki's QR Code generator, MIT, vendored in
 `js/vendor/qrcodegen.js` and loaded only then), and drawn again when the profile changes while it's
 open (the live link read a new save).
+
+In **Free mode** the same button hands over Free mode's marks, once there's more than a New Game
+marked (unmark everything and it goes): the plate names Free mode instead of a profile. On the
+phone they go to its Free mode, replacing its marks, and the phone is left in Free mode; its
+profiles and the Crest screen's build to try are never touched. If the phone's Free mode already
+has marks of its own (other than the ones the code brings), a plate like the profile question
+asks first («Free mode on this phone already has things marked. Replace them with your PC's?»,
+**Replace** or **Cancel**). Computer to phone only. What travels is what `gameOf` reads of Free
+mode's keys (`pharloom.owned`, `pharloom.progress`, `pharloom.journal`; `js/handoff.js` `MARKS`),
+packed as a game is (below): 190 to 250 bytes, a code of version 10 or 11, even with every Tool,
+piece, wish, task, reelbug and Journal entry marked. A field Free mode keeps in a save's shape
+(one `F.EMPTY` has, written by `App.setFreeGame`) travels with no more code.
 
 A profile imported from a 1.1 save before the site read Sea of Sorrow (before 12 December 2026) has
 none of its Tools or its Crest, and the site doesn't keep the file to read them again: while the
@@ -148,7 +160,7 @@ there, it asks which one it replaces. The page then opens Your game and the toas
 profile's row says it's a copy («From your PC» and when the game saved, and to scan the code again
 to bring it up to date) and the header's profile has a small phone. A code made by a page of another
 version of the site (its data's fingerprint differs) asks to reload the site on the computer and scan
-again; a broken one, to scan again; a browser without `DecompressionStream`, to update.
+again (Free mode's marks too); a broken one, to scan again; a browser without `DecompressionStream`, to update.
 
 ### Your game
 
@@ -1514,7 +1526,10 @@ language, country and the site's events (`screen` with `view` and `lang`, `lang`
 `part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
-`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
+`link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or
+Free mode's marks let replace the phone's); `phone-arrive`, `phone-pick`, `phone-open` and
+`phone-copy` also carry `from: 'free'` when it's Free mode's marks (since 15 December 2026; the
+hand-off is this site's own, so no sibling to keep in step), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
 plain ones: `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own

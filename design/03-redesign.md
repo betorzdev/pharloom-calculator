@@ -2923,6 +2923,16 @@ scan again. Footworn hears `phone-open`, `phone-copy`, `phone-arrive` (`result`,
 it's ever ported). `js/handoff.js`, `js/app-handoff.js`, `js/vendor/qrcodegen.js`; docs/guide.md,
 Profiles. To try by hand: the iOS and Android cameras reading the code off a monitor.
 
+### Free mode too (15 December 2026)
+
+From the Free mode study (Footworn, 15 Nov to 15 Dec: Free mode is about 40% of screens, mostly the
+Map, many of them console players marking by hand), Albert reopened row «Free mode»: the header's
+button also shows in Free mode once more than a New Game is marked, and its code sends Free mode's
+marks to the phone's Free mode, replacing them; a phone whose Free mode has marks of its own is
+asked first, in the plate the profile question uses. Computer to phone only. Packed as a game is
+(the id's slot byte 0 says it's Free mode), against the same fingerprint: 190 to 250 bytes, a code
+of version 10 or 11 with everything marked. Footworn's events carry `from: 'free'`.
+
 ## Step 1g · Sea of Sorrow's completion past 100%
 
 ### What there was (12 December 2026)

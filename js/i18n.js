@@ -119,6 +119,10 @@
     handoffBad:     { es: 'No se puede leer este código: escanéalo otra vez', en: 'This code can\'t be read: scan it again' },
     handoffOld:     { es: 'Este navegador no puede leer el código: actualízalo o prueba con otro', en: 'This browser can\'t read the code: update it or try another one' },
     handoffAsk:     { es: 'Los cuatro perfiles tienen otras partidas. ¿Cuál sustituye?', en: 'All four profiles hold other games. Which one does it replace?' },
+    // Free mode's marks handed over (js/app-handoff.js): they replace the phone's Free mode's.
+    handoffFreeAsk: { es: 'El Modo libre de este móvil ya tiene cosas marcadas. ¿Las sustituyes por las de tu PC?', en: 'Free mode on this phone already has things marked. Replace them with your PC\'s?' },
+    handoffFreeReplace: { es: 'Sustituir', en: 'Replace' },
+    handoffFreeArrived: { es: 'Modo libre, al día desde tu PC', en: 'Free mode, up to date from your PC' },
     cancel:         { es: 'Cancelar', en: 'Cancel' },   // CTRL_CANCEL
     /* The steps say it in few words (design/121): the keys go in a row, not in a sentence. */
     impStep1:       { es: 'Copia la carpeta', en: 'Copy the folder' },

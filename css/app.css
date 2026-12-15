@@ -1189,6 +1189,8 @@ kbd {
 .ho-pick span { font-size: var(--fs-sm); }
 .ho-pick:is(:hover, :focus-visible) { border-color: var(--accent-line); background: var(--picked); color: var(--ink-strong); }
 .ho-ask-acts { display: flex; justify-content: center; margin: 0; }
+/* Free mode's question: no list above, its two answers side by side. */
+.ho-ask-acts.is-two { flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-4); }
 @media (max-width: 699px) {
   .ho-btn, .save-act.is-phone { display: none; }
   /* The header's profile is the figure and a short word there: the phone sits by Hornet, taking no width. */
