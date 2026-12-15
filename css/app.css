@@ -954,6 +954,7 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   max-width: var(--measure); margin: var(--sp-6) auto 0; padding: var(--sp-3) var(--sp-4);
   border-left: 2px solid var(--bracket); background: var(--card); font-size: var(--fs-sm); color: var(--ink-2);
 }
+.imp-console { max-width: none; margin: var(--sp-3) auto 0; font-size: var(--fs-sm); color: var(--ink-2); text-align: center; text-wrap: balance; }
 .imp-grid {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-8);
   align-items: stretch; margin-top: var(--sp-8);

@@ -99,6 +99,10 @@
     impTitle:       { es: 'Importar al Perfil {n}', en: 'Import into Profile {n}' },
     impMobile:      { es: 'Tus archivos guardados están en el ordenador donde juegas: abre esta web allí, importa tu partida y escanea su código con el móvil, o pásate el archivo a este dispositivo.',
                       en: 'Your save files are on the computer you play on: open this site there, import your game and scan its code with your phone, or move the file to this device.' },
+    /* For console players (no save file they can reach): Free mode is how they follow their game.
+       «Inventario» / «Inventory» is PANE_INVENTORY; the link carries it. */
+    impConsole:     { es: '¿Juegas en consola? Marca tu partida a mano en el {inv} y el Mapa, en el Modo libre.',
+                      en: 'Playing on a console? Mark your game by hand in the {inv} and on the Map, in Free mode.' },
     impOs:          { es: 'Tu sistema', en: 'Your system' },
     /* Your game on your phone (js/app-handoff.js): the computer shows a QR code, the phone keeps the
        game. No game text for any of it (the game knows no phones): written for context, a profile

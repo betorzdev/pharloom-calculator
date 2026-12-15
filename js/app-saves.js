@@ -314,6 +314,7 @@
       <div class="imp-bar"><button type="button" class="text-btn imp-back" data-act="importClose">${BACK}${esc(t('savesTitle'))}</button></div>
       ${screenHead(esc(t('impTitle', { n: imp.n })))}
       ${isMobile() ? `<p class="imp-mobile">${esc(t('impMobile'))}</p>` : ''}
+      <p class="imp-console">${esc(t('impConsole')).replace('{inv}', `<a class="text-btn" href="${App.here(App.hashFor('game'))}" data-act="view" data-value="game">${esc(t('navGame'))}</a>`)}</p>
       <div class="imp-grid">${steps()}${drop()}</div>
     </div>`;
   }

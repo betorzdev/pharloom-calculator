@@ -73,6 +73,8 @@ need to import the file again. Only a profile imported before that copy existed 
 be imported once more. A slot that keeps no copy still has its bought maps' marks: they come from
 the `Has<Area>Map` flags it always kept.
 
+Under the title, one line for console players (no save file they can reach): mark your game by hand in the Inventory and on the Map, in Free mode (the Inventory is a link).
+
 Where the browser can (Chrome, Edge and Opera on Windows or macOS: File System Access), an imported profile can **follow the
 game**: the site keeps a link to the file and catches up each time the game writes it. Under «Choose
 file», before a file is picked, a small picture says what that gives: Hornet resting at her bench, the
