@@ -195,7 +195,8 @@
        where the language changes in place, to where you are). */
     const now = I.LANGS.find((l) => l.id === prefs.lang) || I.LANGS[0];
     const langItem = (l) => `<li><a href="${esc(langPage(l.id) || here(hashFor()))}" lang="${l.tag}" hreflang="${l.tag}"${NT} data-act="lang" data-value="${l.id}"${l === now ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`;
-    el.masthead.classList.toggle('is-lang-open', langOpen);
+    el.masthead.classList.toggle('is-menu-open', !!menuOpen);
+    const langOpen = menuOpen === 'lang';
     // In the page's order the sister's link, the language and Share, the title and the save: the
     // keyboard walks the header left to right, and a phone's second row in its own order (css).
     el.masthead.innerHTML = `
@@ -203,9 +204,15 @@
       <div class="mh-tools">
         <div class="langsel">
           <button type="button" class="text-btn lang-btn" data-act="langMenu" aria-haspopup="true" aria-expanded="${langOpen}" aria-controls="lang-menu" aria-label="${esc(t('langGroup') + ': ' + now.name)}" title="${esc(t('langGroup'))}"><span class="lang-name" lang="${now.tag}"${NT}>${esc(now.name)}</span><span class="lang-code" aria-hidden="true">${now.code}</span>${chevron(langOpen)}</button>
-          <ul class="lang-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.map(langItem).join('')}</ul>
+          <ul class="mh-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.map(langItem).join('')}</ul>
         </div>
-        <button type="button" class="text-btn mh-link" data-act="share" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
+        <div class="sharesel">
+          <button type="button" class="text-btn mh-link share-btn" data-act="share" aria-haspopup="${!shareSheet()}" aria-expanded="${menuOpen === 'share'}" aria-controls="share-menu" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
+          <ul class="mh-menu is-share" id="share-menu"${menuOpen === 'share' ? '' : ' hidden'}>
+            <li><button type="button" data-act="shareCopy">${SHARE_ICON.copy}${esc(t('copyLink'))}</button></li>
+            ${shareApps().map((a) => `<li><a href="${esc(a.href)}" target="_blank" rel="noopener" data-share="${a.id}"${NT}>${SHARE_ICON[a.id]}${a.name}</a></li>`).join('')}
+          </ul>
+        </div>
         <a class="text-btn mh-link mh-git" href="${REPO}" target="_blank" rel="noopener" title="${esc(t('footCode'))}"${NT}>${GITHUB}GitHub</a>
         <a class="text-btn mh-link mh-support" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">${esc(t('support'))}</a>
       </div>
@@ -219,25 +226,54 @@
       ${App.handoffWrap ? App.handoffWrap(App.saveLink ? App.saveLink() : '') : App.saveLink ? App.saveLink() : ''}`;
   }
 
-  /* The language's list, open or closed without repainting the header (the focus would be lost).
-     Open, the header rises over the screen bar (css: .is-lang-open) and the focus goes to the
-     chosen language; closed from the keyboard, back to its button. */
-  let langOpen = false;
-  function langMenu(on, byKey) {
-    langOpen = on;
-    const btn = el.masthead.querySelector('.lang-btn'), menu = el.masthead.querySelector('.lang-menu');
-    if (!btn || !menu) return;
-    el.masthead.classList.toggle('is-lang-open', on);
-    btn.setAttribute('aria-expanded', String(on));
-    btn.querySelector('.chev').classList.toggle('up', on);
-    menu.hidden = !on;
-    if (on) (menu.querySelector('[aria-current]') || menu.querySelector('a')).focus();
-    else if (byKey) btn.focus();
+  /* The header's two lists, the language's and Share's: one open at a time, opened and closed without
+     repainting the header (the focus would be lost). Open, the header rises over the screen bar
+     (css: .is-menu-open) and the focus goes to the chosen language, or to Share's first; closed from
+     the keyboard, back to its button. */
+  const MENUS = { lang: '.langsel', share: '.sharesel' };
+  let menuOpen = '';
+  function headMenu(name, byKey) {
+    const was = menuOpen;
+    menuOpen = name;
+    el.masthead.classList.toggle('is-menu-open', !!name);
+    for (const m of Object.keys(MENUS)) {
+      const box = el.masthead.querySelector(MENUS[m]);
+      if (!box) continue;
+      const btn = box.querySelector('button'), menu = box.querySelector('.mh-menu'), on = m === name;
+      btn.setAttribute('aria-expanded', String(on));
+      const chev = btn.querySelector('.chev');
+      if (chev) chev.classList.toggle('up', on);
+      menu.hidden = !on;
+      if (on) (menu.querySelector('[aria-current]') || menu.querySelector('a, button')).focus();
+      else if (byKey && m === was) btn.focus();
+    }
   }
 
-  /* Share copies the site's address and nothing else: no screen, no build, no language
-     (tools/pages.js's SITE), as the sibling's. */
+  /* Share sends the site to someone (design/03-redesign.md, step 1k): its front page in the language
+     you read it in (tools/pages.js's SITE), so that the link's picture and title come in it too; no
+     screen, no build. On a phone or a tablet, the device's own sheet, with the apps it has; on a
+     computer, or where the browser has no sheet, a short list: copy the link, and the apps that take
+     one in an address (Discord doesn't: the copy is for it). */
   const SITE = 'https://pharloomcalculator.com/';
+  const shareLink = () => SITE + (prefs.lang === 'es' ? 'es/' : '');
+  const shareSheet = () => !!navigator.share && !!App.isDesktop && !App.isDesktop();
+  const shareApps = () => {
+    const url = encodeURIComponent(shareLink()), title = encodeURIComponent(t('docTitle'));
+    return [
+      { id: 'whatsapp', name: 'WhatsApp', href: 'https://wa.me/?text=' + url },
+      { id: 'telegram', name: 'Telegram', href: 'https://t.me/share/url?url=' + url },
+      { id: 'reddit', name: 'Reddit', href: `https://www.reddit.com/submit?url=${url}&title=${title}` },
+      { id: 'x', name: 'X', href: `https://x.com/intent/post?url=${url}&text=${title}` },
+    ];
+  };
+  // The apps' marks (Simple Icons, CC0), in currentColor.
+  const SHARE_ICON = {
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
+    reddit: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+  };
 
   /* The About block: the page's text for search engines. It's in the page's language and about
      its own screen, so it only shows there. */
@@ -603,10 +639,10 @@
   /* What each data-act does. Here, the header's and the bar's; each screen's script adds its
      own with Object.assign(actions, …). */
   const actions = {
-    langMenu() { langMenu(!langOpen); },
+    langMenu() { headMenu(menuOpen === 'lang' ? '' : 'lang'); },
     lang(node) {
       const next = node.dataset.value;
-      langMenu(false);
+      headMenu('');
       if (next === prefs.lang) return;
       const page = langPage(next);
       prefs.lang = I.setLang(next);
@@ -618,22 +654,33 @@
       persist();
       render();
     },
-    // The site's bare address: the address bar carries the build.
+    /* Footworn's `share` says how it was sent (`via`: sheet, copy or the app), once it was: opening
+       the list, or closing the phone's sheet, isn't one. */
     share() {
-      persist();
-      track('share');
+      if (menuOpen === 'share') { headMenu(''); return; }
+      if (!shareSheet()) { headMenu('share'); return; }
+      headMenu('');
+      navigator.share({ title: t('docTitle'), url: shareLink() }).then(() => track('share', { via: 'sheet' }),
+        (e) => { if (!e || e.name !== 'AbortError') headMenu('share'); });
+    },
+    shareCopy() {
+      const link = shareLink();
+      headMenu('', true);
+      track('share', { via: 'copy' });
       const done = () => toast(t('linkCopied'));
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SITE).then(done, () => prompt(t('copyThis'), SITE));
-      else prompt(t('copyThis'), SITE);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, () => prompt(t('copyThis'), link));
+      else prompt(t('copyThis'), link);
     },
     view(node) { go(node.dataset.value, !node.closest('#nav, .masthead')); },
     // The About block's button (tools/pages.js): up to the screen it's about.
     aboutUp() { const m = document.querySelector('.screens'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     aboutFold() { aboutOpen = true; renderAbout(); const h = el.about.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } },
   };
-  // The language's list is a dropdown: a tap anywhere else closes it (and still does what it was for).
+  // The header's lists are dropdowns: a tap anywhere else closes them (and still does what it was for).
   document.addEventListener('click', (ev) => {
-    if (langOpen && !ev.target.closest('.langsel')) langMenu(false);
+    if (menuOpen && !ev.target.closest(MENUS[menuOpen])) headMenu('');
+    const app = ev.target.closest('[data-share]');
+    if (app) { track('share', { via: app.dataset.share }); headMenu(''); }
     /* The donation link, wherever it is: `at` says which (header, bar: the plaque at the right of the
        tabs, ask: the one under Your 100%, footer, about: the About block's answer), and `other` one
        placed nowhere of those. */
@@ -650,12 +697,12 @@
     const act = node.dataset.act;
     if (actions[act]) { ev.preventDefault(); actions[act](node); }
   });
-  // The language's list: Esc closes it and up and down walk it, as a menu.
+  // The header's lists: Esc closes the open one and up and down walk it, as a menu.
   document.addEventListener('keydown', (ev) => {
-    if (!langOpen) return;
-    if (ev.key === 'Escape') { langMenu(false, true); ev.preventDefault(); return; }
+    if (!menuOpen) return;
+    if (ev.key === 'Escape') { headMenu('', true); ev.preventDefault(); return; }
     if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
-    const items = [...el.masthead.querySelectorAll('.lang-menu a')];
+    const items = [...el.masthead.querySelectorAll('.mh-menu:not([hidden]) :is(a, button)')];
     const at = items.indexOf(document.activeElement), step = ev.key === 'ArrowDown' ? 1 : -1;
     items[(at + step + items.length) % items.length].focus();
     ev.preventDefault();

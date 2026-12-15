@@ -29,6 +29,7 @@
    "never": true
   },
   "Abyss_Cocoon|glow_rim_Remasker": {
+   "inverse": true,
    "never": true
   },
   "Ant_02|Bone Hunter Throw": {
@@ -115,6 +116,9 @@
   "Ant_21|Collectable Item Pickup": {
    "inside": "ant_item_string"
   },
+  "Aqueduct_04|Remasker New Sharp (1)": {
+   "inverse": true
+  },
   "Aqueduct_05_caravan|Caravan Troup Member Tall - Act 2": {
    "world": "normal"
   },
@@ -139,6 +143,9 @@
   "Arborium_07|Collectable Item Pickup Battle": {
    "inside": "Battle Scene"
   },
+  "Arborium_08|Remasker New Inverse": {
+   "inverse": true
+  },
   "Arborium_09|Breakable Window": {
    "outside": true
   },
@@ -153,6 +160,9 @@
   "Aspid_01|thread_memory vassal": {
    "never": true
   },
+  "Bay_01|Remasker New": {
+   "inverse": true
+  },
   "Bay_01|breakable boat 5": {
    "removedBy": [
     "defeatedBayTownAssault"
@@ -163,6 +173,9 @@
    "removedBy": [
     "defeatedBayTownAssault"
    ]
+  },
+  "Bay_Cave_05|Inverse Remasker": {
+   "inverse": true
   },
   "Bay_Cave_07|Collectable Item Pickup Snag": {
    "outside": true,
@@ -198,6 +211,9 @@
     "bayFort08_battleCompleted"
    ]
   },
+  "Bay_Island_Basement_03|Remasker New (1)": {
+   "inverse": true
+  },
   "Bay_Island_Basement_boss|Collapser Init": {
    "removedBy": [
     "blueWhale_encountered"
@@ -225,6 +241,9 @@
   "Bay_Island_Clam|Crust Wall Clam Tall (1)": {
    "breaks": "Crust Wall Clam Tall"
   },
+  "Bay_Island_Clam|Inverse Remasker": {
+   "inverse": true
+  },
   "Bay_Island_Clam|Remasker New (1)": {
    "inside": "Crust Wall Clam Mid"
   },
@@ -238,7 +257,14 @@
    "inside": "Breakable Wall"
   },
   "Bay_Island_Twins|Remasker New Sharp (1)": {
-   "inside": "Breakable Wall"
+   "inside": "Breakable Wall",
+   "inverse": true
+  },
+  "Bay_Island|Inverse Remasker": {
+   "inverse": true
+  },
+  "Bay_Island|Inverse Remasker (1)": {
+   "inverse": true
   },
   "Bay_Island|bay_island_lock_machine (1)": {
    "never": true
@@ -261,6 +287,12 @@
   "Bay_Island|door_machine_3": {
    "inside": "door_control"
   },
+  "Bay_Mansion_Interior|Remasker New (1)": {
+   "inverse": true
+  },
+  "Bay_Mansion|Remasker New (1)": {
+   "inverse": true
+  },
   "Bay_Raft|Inspect Region": {
    "inside": "Battle Scene"
   },
@@ -270,11 +302,31 @@
   "Bay_Ship_01|Remasker New Sharp Ultra": {
    "inside": "One Way Wall (3)"
   },
+  "Bay_Ship_02|Remasker New Sharp (1)": {
+   "inverse": true
+  },
   "Bay_Ship_05|Remasker New Sharp (2)": {
+   "inverse": true,
    "never": true
   },
+  "Bay_Ship_07|Inverse Remasker": {
+   "inverse": true
+  },
+  "Bay_Ship_07|Inverse Remasker (1)": {
+   "inverse": true
+  },
+  "Bay_Ship_08|Remasker New (1)": {
+   "inverse": true
+  },
+  "Bay_Ship_08|Remasker New Sharp": {
+   "inverse": true
+  },
+  "Bay_Ship_08|Remasker New Sharp (2)": {
+   "inverse": true
+  },
   "Bay_Ship_08|Remasker New Sharp Ultra (1)": {
-   "inside": "One Way Wall (4)"
+   "inside": "One Way Wall (4)",
+   "inverse": true
   },
   "Bellshrine_02|Bellshrine Sequence": {
    "world": "normal"
@@ -316,6 +368,12 @@
     "visitedCitadel"
    ]
   },
+  "Bone_01c|Inverse Remasker": {
+   "inverse": true
+  },
+  "Bone_01c|Inverse Remasker (1)": {
+   "inverse": true
+  },
   "Bone_01|Bone Lever": {
    "flags": [
     "greatBoneGateOpened"
@@ -323,6 +381,12 @@
   },
   "Bone_01|Collapser Small (1)": {
    "inside": "Battle Scene"
+  },
+  "Bone_01|Inverse Remasker": {
+   "inverse": true
+  },
+  "Bone_01|Inverse Remasker (1)": {
+   "inverse": true
   },
   "Bone_01|Remasker New": {
    "inside": "Battle Scene"
@@ -348,6 +412,9 @@
   "Bone_04|Fall_platform_barrels": {
    "never": true
   },
+  "Bone_04|Inverse Remasker": {
+   "inverse": true
+  },
   "Bone_04|Rock Roller": {
    "removedBy": [
     "bone03_openedTrapdoorForRockRoller"
@@ -363,6 +430,12 @@
   },
   "Bone_07|Collectable Item Pickup - Tool Metal": {
    "inside": "tool_metal_deposit"
+  },
+  "Bone_07|Remasker New": {
+   "inverse": true
+  },
+  "Bone_07|Remasker New (3)": {
+   "inverse": true
   },
   "Bone_08|Generic Pilgrim (Post-Ant-Kill)": {
    "never": true,
@@ -514,6 +587,9 @@
    ],
    "world": "normal"
   },
+  "Bone_East_04|Inverse Remasker": {
+   "inverse": true
+  },
   "Bone_East_04|explode_wall": {
    "removedBy": [
     "Bone_East_04b_ExplodeWall"
@@ -532,6 +608,9 @@
   },
   "Bone_East_07|Secret Mask New (2)": {
    "inside": "explode_wall (7) - boneEast07_openedMidRoof"
+  },
+  "Bone_East_10_Church|Inverse Remasker": {
+   "inverse": true
   },
   "Bone_East_10_Room|Geo Small Persistent": {
    "world": "act3"
@@ -561,7 +640,8 @@
    "world": "normal"
   },
   "Bone_East_11|Remasker New Sharp": {
-   "inside": "Bone East 11 Cross Over Group"
+   "inside": "Bone East 11 Cross Over Group",
+   "inverse": true
   },
   "Bone_East_11|Song_lever_side": {
    "flags": [
@@ -591,7 +671,8 @@
    "world": "act3"
   },
   "Bone_East_14|Inverse Remasker": {
-   "inside": "explode_wall"
+   "inside": "explode_wall",
+   "inverse": true
   },
   "Bone_East_14|thread_memory vassal": {
    "never": true
@@ -641,6 +722,9 @@
   },
   "Bone_East_26|Black_Thread_Core_Citadel": {
    "world": "act3"
+  },
+  "Bone_East_LavaChallenge|Inverse Remasker": {
+   "inverse": true
   },
   "Bonegrave|Moss Vine Cluster": {
    "flags": [
@@ -743,6 +827,12 @@
   "Clover_10_web|Grasshopper Child": {
    "never": true
   },
+  "Clover_10|Remasker New (1)": {
+   "inverse": true
+  },
+  "Clover_10|Remasker New Sharp (1)": {
+   "inverse": true
+  },
   "Clover_16|Breakable Wall (1)": {
    "never": true
   },
@@ -806,6 +896,9 @@
   "Coral_02|Garmond Fighter": {
    "never": true,
    "world": "act3"
+  },
+  "Coral_02|Remasker New (1)": {
+   "inverse": true
   },
   "Coral_03|song_bridge_pole_large (1)": {
    "world": "normal"
@@ -907,6 +1000,7 @@
    "breaks": "Secret Mask New Sharp Ultra"
   },
   "Cradle_01|Inverse Remasker": {
+   "inverse": true,
    "outside": true
   },
   "Cradle_03|Abyss_Collapse_Wall": {
@@ -917,6 +1011,12 @@
   },
   "Cradle_03|cradle_spike_plat (2)": {
    "never": true
+  },
+  "Cradle_03|glow_rim_Remasker": {
+   "inverse": true
+  },
+  "Cradle_Destroyed_Challenge_01|Inverse Remasker": {
+   "inverse": true
   },
   "Crawl_01|Collectable Item Pickup - Purse": {
    "mode": "normal"
@@ -969,6 +1069,12 @@
   "Crawl_10|thread_memory": {
    "world": "normal"
   },
+  "Dock_02b|Remasker New Sharp Ultra": {
+   "inverse": true
+  },
+  "Dock_02b|Remasker New Sharp Ultra (1)": {
+   "inverse": true
+  },
   "Dock_02b|Song_lever_side": {
    "flags": [
     "docks_02_shortcut_right"
@@ -976,6 +1082,9 @@
   },
   "Dock_03c|Breakable Wall_Silhouette": {
    "outside": true
+  },
+  "Dock_03c|Remasker New Sharp (2)": {
+   "inverse": true
   },
   "Dock_03d|Breakable Wall_Silhouette": {
    "outside": true
@@ -1000,6 +1109,9 @@
   },
   "Dock_11|Needolin Memory": {
    "inside": "Memory Orb Challenge"
+  },
+  "Dock_11|Remasker New Sharp": {
+   "inverse": true
   },
   "Dust_01|Remasker New Sharp Ultra": {
    "outside": true
@@ -1026,6 +1138,9 @@
   },
   "Dust_05|Garmond Fighter": {
    "world": "act3"
+  },
+  "Dust_05|Remasker New (2)": {
+   "inverse": true
   },
   "Dust_05|greymoor_lever_simple": {
    "flags": [
@@ -1056,6 +1171,9 @@
   },
   "Dust_11|Breakable Wall": {
    "mode": "steel"
+  },
+  "Dust_11|Remasker New (1)": {
+   "inverse": true
   },
   "Dust_11|Remasker New Sharp Ultra": {
    "mode": "steel"
@@ -1153,8 +1271,23 @@
   "Greymoor_16|Black_Thread_Core": {
    "world": "act3"
   },
+  "Greymoor_16|Inverse Remasker": {
+   "inverse": true
+  },
+  "Greymoor_16|Inverse Remasker (1)": {
+   "inverse": true
+  },
   "Greymoor_16|Remasker New Sharp (1)": {
    "inside": "greystore_floor_shortcut (1)"
+  },
+  "Greymoor_20c|Inverse Remasker": {
+   "inverse": true
+  },
+  "Greymoor_20c|Inverse Remasker (5)": {
+   "inverse": true
+  },
+  "Greymoor_20c|Inverse Remasker (6)": {
+   "inverse": true
   },
   "Greymoor_22|Remasker New Sharp": {
    "inside": "One Way Wall (2)"
@@ -1216,6 +1349,9 @@
   },
   "Hang_06_bank|Collectable Item Pickup": {
    "inside": "Chest"
+  },
+  "Hang_06_bank|Inverse Remasker": {
+   "inverse": true
   },
   "Hang_06_bank|Song_lever_side": {
    "flags": [
@@ -1300,11 +1436,26 @@
   "Library_04|Library Sliding Plat (1)": {
    "world": "normal"
   },
+  "Library_04|Remasker New": {
+   "inverse": true
+  },
   "Library_05|Heart Piece": {
    "inside": "library_glass_heart_piece"
   },
+  "Library_05|Remasker New Sharp Ultra": {
+   "inverse": true
+  },
   "Library_06|Black_Thread_Core_Citadel": {
    "world": "act3"
+  },
+  "Library_07|Remasker New (1)": {
+   "inverse": true
+  },
+  "Library_08|Remasker New Inverted": {
+   "inverse": true
+  },
+  "Library_09|Remasker New Sharp (3)": {
+   "inverse": true
   },
   "Library_09|Song_lever_side": {
    "flags": [
@@ -1329,6 +1480,9 @@
   "Library_13b|Collectable Item Pickup - Quill Red": {
    "world": "normal"
   },
+  "Library_13|Inverse Remasker": {
+   "inverse": true
+  },
   "Library_15|Song_lever_side": {
    "flags": [
     "scholarAcolytesReleased"
@@ -1345,6 +1499,15 @@
   },
   "Memory_Coral_Tower|Coral Warrior (1)": {
    "never": true
+  },
+  "Memory_Silk_Heart_BellBeast|glow_rim_Remasker": {
+   "inverse": true
+  },
+  "Memory_Silk_Heart_LaceTower|glow_rim_Remasker": {
+   "inverse": true
+  },
+  "Memory_Silk_Heart_WardBoss|glow_rim_Remasker": {
+   "inverse": true
   },
   "Mosstown_01|Trapdoor Lever": {
    "flags": [
@@ -1385,7 +1548,8 @@
    "world": "normal"
   },
   "Peak_01|Remasker New": {
-   "inside": "One Way Wall Crystal"
+   "inside": "One Way Wall Crystal",
+   "inverse": true
   },
   "Peak_01|Remasker New (1)": {
    "inside": "One Way Wall Crystal"
@@ -1462,6 +1626,9 @@
   "Room_Forge|Collectable Item Pickup (1)": {
    "demo": true
   },
+  "Room_Forge|Inverse Remasker": {
+   "inverse": true
+  },
   "Room_Forge|dock_sealed_gate": {
    "flags": [
     "openedSongGateDocks"
@@ -1480,7 +1647,8 @@
    "inside": "head"
   },
   "Shadow_01|Inverse Remasker": {
-   "inside": "Breakable Wall"
+   "inside": "Breakable Wall",
+   "inverse": true
   },
   "Shadow_01|Remasker New": {
    "inside": "Breakable Wall"
@@ -1524,6 +1692,9 @@
   "Shadow_18|Remasker": {
    "unsaved": true
   },
+  "Shadow_19|Remasker New": {
+   "inverse": true
+  },
   "Shadow_20|Remasker New (3)": {
    "outside": true
   },
@@ -1544,6 +1715,9 @@
   },
   "Shadow_27|Sack Corpse Pickup": {
    "inside": "Breakable Hang Sack Memory Locket"
+  },
+  "Shadow_Weavehome|Remasker New Inverted": {
+   "inverse": true
   },
   "Shellgrave|Geo Small Persistent": {
    "world": "normal"
@@ -1670,6 +1844,9 @@
   "Slab_06|Collectable Item Pickup": {
    "never": true
   },
+  "Slab_06|Remasker New Sharp (1)": {
+   "inverse": true
+  },
   "Slab_10b|Tension Tone Single": {
    "never": true
   },
@@ -1733,6 +1910,9 @@
   "Song_01|rosary_string_small (1)": {
    "world": "normal"
   },
+  "Song_02|Remasker New Sharp (2)": {
+   "inverse": true
+  },
   "Song_04|Battle Scene": {
    "world": "normal"
   },
@@ -1758,8 +1938,35 @@
   "Song_05|Remasker New": {
    "unsaved": true
   },
+  "Song_07|Remasker New (1)": {
+   "inverse": true
+  },
   "Song_07|thread_memory": {
    "world": "normal"
+  },
+  "Song_09b|Inverse Remasker": {
+   "inverse": true
+  },
+  "Song_09b|Inverse Remasker (1)": {
+   "inverse": true
+  },
+  "Song_09|Remasker New (3)": {
+   "inverse": true
+  },
+  "Song_09|Remasker New (4)": {
+   "inverse": true
+  },
+  "Song_10|Inverse Remasker": {
+   "inverse": true
+  },
+  "Song_10|Remasker New (4)": {
+   "inverse": true
+  },
+  "Song_10|Remasker New (5)": {
+   "inverse": true
+  },
+  "Song_10|Remasker New Sharp (1)": {
+   "inverse": true
   },
   "Song_10|Sherma Citadel Spa NPC": {
    "removedBy": [
@@ -1771,10 +1978,16 @@
     "openedCitadelSpaLeft"
    ]
   },
+  "Song_11|Inverse Remasker": {
+   "inverse": true
+  },
   "Song_11|Plug_Gate": {
    "flags": [
     "song_11_oneway"
    ]
+  },
+  "Song_11|Remasker New Inverse": {
+   "inverse": true
   },
   "Song_15|Black_Thread_Core_Citadel": {
    "world": "act3"
@@ -1812,6 +2025,7 @@
    "world": "act3"
   },
   "Song_25|Remasker New": {
+   "inverse": true,
    "world": "normal"
   },
   "Song_25|Weakness Scene Act3 Final": {
@@ -1897,6 +2111,9 @@
   "Tube_Hub|Remasker (1)": {
    "unsaved": true
   },
+  "Tube_Hub|Remasker New Sharp (2)": {
+   "inverse": true
+  },
   "Tube_Hub|Remasker Pre Hub Left": {
    "world": "normal"
   },
@@ -1919,6 +2136,15 @@
   },
   "Tut_01|Moss Vine Cluster (2)": {
    "never": true
+  },
+  "Tut_01|Remasker": {
+   "inverse": true
+  },
+  "Tut_01|Remasker New (2)": {
+   "inverse": true
+  },
+  "Tut_01|Remasker New (3)": {
+   "inverse": true
   },
   "Tut_01|Reminder Look Down": {
    "removedBy": [
@@ -1962,6 +2188,9 @@
   "Under_01|Remasker": {
    "unsaved": true
   },
+  "Under_01|Remasker New Top_glower": {
+   "inverse": true
+  },
   "Under_02|Barrel Plat Lift DROPPER": {
    "removedBy": [
     "droppedFloorBreakerPlat"
@@ -2002,6 +2231,12 @@
   "Under_05|Understore Thrower (1)": {
    "never": true
   },
+  "Under_07c|Inverse Remasker": {
+   "inverse": true
+  },
+  "Under_07c|Inverse Remasker (1)": {
+   "inverse": true
+  },
   "Under_07c|breakable blocker struts": {
    "never": true
   },
@@ -2010,6 +2245,9 @@
   },
   "Under_18|Black_Thread_Core": {
    "world": "act3"
+  },
+  "Under_18|Inverse Remasker": {
+   "inverse": true
   },
   "Under_19b|Collectable Item Pickup - Tool Metal": {
    "inside": "tool_metal_deposit"
@@ -2066,6 +2304,9 @@
   },
   "Ward_07|GG_Breakable_Junk_Pile_red": {
    "never": true
+  },
+  "Weave_02|Inverse Remasker": {
+   "inverse": true
   },
   "Weave_02|Weaver Sign": {
    "never": true

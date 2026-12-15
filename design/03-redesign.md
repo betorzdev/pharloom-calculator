@@ -59,6 +59,7 @@ the work up reads it first, then the step it's on.
 | 6d | Sea of Sorrow's open sea on the Map: where the ten islands go, «Whole map» off over them, the Seaswimmer's stops | **Built** (12 Dec; Albert chose 1A, 2A, 3A) | `127-open-sea-map-variants.html` (kept out of the repo) |
 | 1h | Sea of Sorrow being added: a notice on the screens that still lack it | **Built** (12 Dec; Albert chose 1A, 2A, text A) | `129-sos-in-progress-variants.html` (kept out of the repo). Gone the same day, with phase 2 in |
 | 1j | The repo's links: in the header, the footer's last row, the star and where to report a bug | **Built** (14 Dec; Albert chose 1A, 2A, 3A, 4A) | `140-github-link-variants.html` (drawn, not kept) |
+| 1k | Share: sending the site to someone, and the picture its link shows | **Built** (14 Dec; Albert chose 1A, 2A) | `141-share-variants.html` (drawn, not kept) |
 | 6f | A reelbug's waters: the best or all of them, and what the % is | **Built** (13 Dec; Albert chose 1A, 2A, 3A, 4A; then 1A, 2B) | `133-reelbug-waters-variants.html`, `133b` (drawn, not kept) |
 | 6g | What else bites: the strings, bundles and the core, where they're listed, how the Map shows the ones had once | **Built** (13 Dec; Albert chose 1A, 2A, 3A) | `134-fishing-catches-variants.html` (drawn, not kept) |
 | 6h | Reelbugs before the Journal on the screen bar (it matters more, Albert); on a phone the Journal's tab still holds both, Reelbugs first in its second row, with no count as it stands for two things | **Built** (13 Dec; his own answer, over A, B and C) | `135-phone-tabs-variants.html` (drawn, not kept) |
@@ -66,6 +67,7 @@ the work up reads it first, then the step it's on.
 | 6j | The fishing made clearer: what's caught and not given, the marks of a water, the things that aren't reelbugs, the lure | **Built** (13 Dec; Albert chose 1A, 3B, 5A; then 1A, 2A, 3A, 4A) | `137-fishing-clarity-variants.html`, `137b` (drawn, not kept) |
 | 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
 | 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
+| 6m | The reelbugs in the game's own order, to find which one is missing | **Built** (14 Dec; Albert chose 1A, 2A, 3A; then 4A) | `141-reelbug-board-variants` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3142,6 +3144,25 @@ bites, B all the same size, the % says it. Albert chose A in both.
 Built: `js/app-reelbugs.js` reelMarks (no `size` but for a species' lesser waters), `css/app.css` `.is-lit`. This
 replaces the sizes of steps 6f and 6j.
 
+## Step 6m · Scratch's board
+
+14 December 2026. Albert: the list by region is useful, but the game shows the sixty in an order of its own, and
+finding there which one is missing was tedious. Read in the game (`CollectionViewBoard`, in Bay_Mansion_Interior):
+Scratch's board lays them in the master list's order, which js/reelbugs.js BUGS already had, four to a row
+(`RowSplit`); what's given with its picture and, once Reeler's Rite is done, each still to give as an empty ring in
+its region's colour (`ReelbugRegion.hintColor`). The site's regions run in that same order; its headings and its seven
+columns were what broke the match.
+
+`141-reelbug-board-variants` (the real screen, his save with 15 given and five in the net): 1 · how to compare,
+**A** an Order switch as the Journal's, B the place written under each name. 2 · the board, **A** long rows, four to a
+row, the picture beside its words, B two halves side by side, C the same with pictures and names alone. 3 · the
+region's colour, **A** the game's ring, B none. Then, asked by Albert, the board as the game shows it: 4 · **A** beside
+the list and in view as it scrolls, B in the page's margin, C behind a button, D without it. The line over the
+list («Each in its place on Scratch's board…») went out: he didn't want it.
+
+Built: `js/app-reelbugs.js` (`board`, `asHis`, `tile`'s slot), `css/app.css` `.rb-board` and `.rb-his`, `HUES` in
+js/reelbugs.js (data of the game's, so it isn't in the tokens). His board shows from twelve given, as the game's gaps.
+
 ## Step 1h · Sea of Sorrow being added
 
 12 December 2026. Phase 1 of Sea of Sorrow went to the site (the completion to 107%, the 1.1 data)
@@ -3201,6 +3222,26 @@ Built: `.mh-git` and `.colophon-row` (`css/app.css`), `REPO` and `renderColophon
 header's shows from 1200 px, not from the 1100 where the donation link leaves: at 1100 it pushed the
 Spanish title 18 px off the middle. The event `github` says which link is clicked.
 
+## Step 1k · Share sends the site
+
+14 December 2026. Share copied the root's address and nothing else: 27 clicks from some 5,270
+visitors since October, half of them on a phone, where it didn't open the phone's own sheet. A card
+of your game to share was proposed and turned down: what it's for is sending the site to someone by
+WhatsApp, Discord and the like (Albert), not your game. So two things count: one tap to the app, and
+what the link looks like when it arrives, which was a shot from October («BETA», six tabs, no Sea of
+Sorrow).
+
+`141-share-variants.html`, over the real Your game, with the link as Discord and WhatsApp show it:
+1 · Share on a computer, **A** a short list as the language's, B a plate with the link's picture and
+the apps as icons, C only the copy, with the word saying so; 2 · the link's picture, **A** Hornet on
+her bench over the Map with the site's name, B Your game as it is today, C the Map in a browser's
+window. Albert's choice: A in both. Decided without a page: on a phone, the system's sheet; the link
+is the front page in the language you read the site in, so its picture comes in it too.
+
+Built: `headMenu` (`js/app.js`), the header's two lists, one open at a time (css `.mh-menu`);
+`tools/site-card.py` draws the picture, without the Map's area names, which half showed behind the
+marks. The event `share` says how it was sent (`via`).
+
 ## Step 6h · Marks nobody can finish
 
 13 December 2026. A reader sent a save with everything done and a dozen marks still on the Map, and
@@ -3225,6 +3266,18 @@ with the four that only stand in the flight off the Dauntilus. What wasn't had a
 (`person: 'DAUNTILUS'`) once `upgradedSeafarerCrest` takes her stop away. Two are real, with a way in
 and no save that took it: Bone_East_08's, up the shaft at its right end (the Treasure Tracker points to
 it), and Hang_06_bank's, under the hatch in the corridor's floor (struck open from above).
+
+**A player's report** (14 December 2026, Steel Soul in Act 3): four marks that don't go away, three
+of them the site's fault.
+
+- **Inverse covers hide nothing** (`inverse` in gating.json): they darken the rest of the room while
+  Hornet is inside a place. They were left out by name, and 42, in 32 rooms, aren't named so: Dock_02b's
+  two go with the great gate once its lever is pulled, so its corner stayed for good in 39 of the 59
+  saves that entered it. Three rooms lose their mark (Bay_01, Bone_East_11, Shadow_19: nothing else
+  in them can be had), and a corner's mark is in the middle of the covers it asks for, no others.
+- **Deliveries a game can't have**: Pilgrim's Rest Supplies and Bone Bottom Supplies are offered only
+  before Act 3 (`WISH_GONE`, from js/quests.js `when`), and Queen's Egg never in Steel Soul, where
+  Styx is dead. Off the Map, the Couriers' card, Liquid Lacquer's needs and the Tasks tab.
 
 ## Step 6i · A wish in progress on the Map
 

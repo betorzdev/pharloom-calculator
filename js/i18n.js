@@ -17,7 +17,8 @@
     goHome:         { es: 'Ir a Tu partida, la pantalla de inicio', en: 'Go to Your game, the home screen' },
     langGroup:      { es: 'Idioma', en: 'Language' },   // GAME_LANGUAGE
     share:          { es: 'Compartir', en: 'Share' },
-    shareHint:      { es: 'Copia el enlace a la web', en: 'Copy the link to the site' },
+    shareHint:      { es: 'Envía la web a alguien', en: 'Send the site to someone' },
+    copyLink:       { es: 'Copiar enlace', en: 'Copy link' },
     // The donation link (js/app.js, KOFI): short, the game's own word; what the money is for goes in its
     // hint, and on the plaques (askLink) under it (design/03-redesign.md, step 1d).
     support:        { es: 'Donar', en: 'Donate' },   // DONATE
@@ -105,7 +106,6 @@
     handoff:        { es: 'Tu partida en el móvil', en: 'Your game on your phone' },
     handoffShort:   { es: 'En el móvil', en: 'On your phone' },
     handoffScan:    { es: 'Apunta la cámara del móvil al código', en: 'Point your phone\'s camera at it' },
-    handoffCopy:    { es: 'Copiar enlace', en: 'Copy link' },
     handoffSaved:   { es: 'guardado el {when}', en: 'saved {when}' },
     handoffMaking:  { es: 'Preparando el código…', en: 'Making the code…' },
     handoffNoCode:  { es: 'No se ha podido preparar el código', en: 'The code couldn\'t be made' },
@@ -793,6 +793,8 @@
     rbLeft:         { es: 'Faltan {n}', en: '{n} to go' },
     rbLeft1:        { es: 'Falta {n}', en: '{n} to go' },
     rbFind:         { es: 'Buscar: un bicho, una zona', en: 'Search: a reelbug, an area' },
+    rbByRegion:     { es: 'Por regiones', en: 'By region' },
+    rbByBoard:      { es: 'Tablero de {npc}', en: '{npc}\'s board' },   // what hangs in his room: «marcos», "boards" (MANSION_ATTENDANT_COMPLETE)
     rbNone:         { es: 'Ninguno con ese nombre.', en: 'None by that name.' },
     rbAsks:         { es: 'Pica con', en: 'Bites the' },
     rbWhere:        { es: 'Dónde pica más', en: 'Best waters' },

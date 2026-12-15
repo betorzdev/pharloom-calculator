@@ -9,8 +9,11 @@ of Sorrow», which opens the Map on the Bay and its islands (in a new tab, the e
 language, **Share** and, from 1200 px, the repo on **GitHub**, and on the right the profile you're in (Hornet at a bench; «Select Profile» in Free mode): it opens
 **Profiles**. The language is a dropdown, as the sibling's: the one chosen and a chevron (its name,
 its code on a phone) open a list of the site's languages, each in its own name; Esc closes it
-and the arrows walk it. **Share** copies the site's address, nothing more: no screen, build or
-language. The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
+and the arrows walk it. **Share** sends the site to someone: its front page in your language, with
+no screen or build. On a phone or a tablet it opens the device's own sheet, with the apps it has;
+on a computer (or where the browser has no sheet) a short list like the language's: **Copy link**,
+WhatsApp, Telegram, Reddit and X, each opened with the link in it (Discord takes none, so the copy
+is for it). The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
 Progress, Reelbugs, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
 Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode the bar only has the
@@ -402,6 +405,14 @@ bites there (a line over the list says what the % is), and a round pin that take
 waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
 Journal. In Free mode, the sixty as a guide.
+
+**Order** lays them **by region** (at first) or as **Scratch's board**: the sixty in the game's own order, four to
+a row and fifteen rows, numbered, each in the ring its empty place has there, in its region's colour. A gap seen in
+the game is the species in the same place here, with a save or without. None is left out, so none moves: one you
+have is dimmed where it is (there's no Show, nor the box of the net), and the search dims what it doesn't find. On a
+narrow screen, the picture and the name, the rest on its page. With a save that has given twelve or more (before
+that the game shows no gaps) and from 1200 px, his board as the game shows it stays beside the list: what he has and
+the empty rings, each a way to the page of the one that goes there.
 
 Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
 area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
@@ -834,7 +845,7 @@ leaves those off.
   a wish, by name (with a save, only while one is still open there; who already has a mark
   there, a shop or who gives something of the 100%, has the wishes on that card instead, and who
   offers a wish in someone else's room has a mark of their own: Nuu in Creige's Halfway House); where a wish is granted (the
-  deliveries and the Steel Sentinel's spots where the game's own map pins them, of the Sentinel's
+  deliveries, two of them gone once Act 3 begins and Queen's Egg never in Steel Soul, and the Steel Sentinel's spots where the game's own map pins them, of the Sentinel's
   six only the three your game chose, and only in Steel Soul; the Herald's seven, only the next one
 while the wish is on, as the game shows him one at a time; the rescues and
   fights, in the room where the game ends the wish); what a wish asks for (the 42 things lying in a
@@ -888,7 +899,7 @@ while the wish is on, as the game shows him one at a time; the rescues and
   covers part of a room until you walk in, one mark per room, its card saying how many are in it, gone once all of it is uncovered: a
   cover inside a breakable wall counts once the wall is broken, one the game takes away once it's
   gone, and one only the other mode has isn't asked for, nor one shut in the rock or that the save
-  never keeps), so many
+  never keeps, nor what only darkens the rest of the room while you're inside a place), so many
   that they're drawn one by one only close up; from afar, one mark per room and kind, with how
   many in its corner (the caches and loose rosaries too, in Items). Marks that would cover each
   other step a little apart, more the closer you zoom.
@@ -1288,7 +1299,7 @@ title over its filigree, with how many are done.
   Bottom 8, Bellhart 16, the Songclave 10, the Bay 5; a wish a board sends you on to someone else counts as the
   board's, and the Lost Fleas are on Bone Bottom's though Mooshka offers them too).
 - **Who makes a wish**: the 23 wishes asked for in person, one row for each person who asks, in the
-  order you meet them (the Couriers' eight deliveries, the Alchemist's two, Mister Mushroom's at his
+  order you meet them (the Couriers' eight deliveries, less those your game can no longer have, the Alchemist's two, Mister Mushroom's at his
   tablet…): their figure (as the game draws them at rest) on a pool of their area's light, their
   name, their area and how many of theirs are done; then their wishes left, two side by side on a
   wide screen, and what comes later or is done as small pictures at the end of the row. A hairline
@@ -1374,7 +1385,9 @@ questions, and `sitemap.xml` lists them. `npm run pages` writes them from `index
 `tools/pages-text.js`, with `robots.txt` and `CNAME` (the site lives at `pharloomcalculator.com`:
 `SITE` there); `npm test` fails if one falls behind. The homes also carry the site's
 `WebSite` and `WebApplication` data (the name a search result gives it), and each language its
-own preview card (`assets/site/og.jpg`, `og-es.jpg`). The icons and `favicon.ico` are Hornet's head
+own preview card, what a chat shows under the link: Hornet on her bench over the Map full of marks,
+and the site's name (`assets/site/card.jpg`, `card-es.jpg`, drawn with `npm run site-card`,
+`tools/site-card.py`; run it again when the Map changes). The icons and `favicon.ico` are Hornet's head
 on the main menu's red light, drawn with `npm run site-icons` (`tools/site-icons.py`).
 
 With Combat on, also the damage calculator and one page per boss, 51 in each language
@@ -1456,6 +1469,7 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   [SIL Open Font License 1.1](../assets/fonts/OFL.txt).
 - **The QR code**: [Project Nayuki's QR Code generator](https://www.nayuki.io/page/qr-code-generator-library)
   (MIT), vendored in `js/vendor/qrcodegen.js` with its licence at the top.
+- **The apps' marks in Share**: [Simple Icons](https://simpleicons.org/) (CC0); each is its owner's trademark.
 - **Code**: MIT ([`LICENSE`](../LICENSE)). It covers only the code, not any of the above.
 
 If you hold rights over something here and want it removed, open an issue or write to
@@ -1499,11 +1513,11 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
-plain ones: `share`, `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
+plain ones: `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own
 record of what it stores is at footworn.betorzdev.workers.dev/privacy. That fits the AEPD's exemption for audience measurement ("Guía uso de

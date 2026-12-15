@@ -34,12 +34,11 @@ const LABELS = {
   bossCta: { es: 'Pruébalo con tu build', en: 'Try it with your build' },
 };
 
-/* The preview card's image, one per language (assets/site/og.jpg, og-es.jpg: the Your game
-   screen with a 69% save, at 1200x630), the same on every page of it; its description. */
+/* The preview card's image, one per language (assets/site/card.jpg, card-es.jpg, drawn by
+   tools/site-card.py), the same on every page of it; its description. */
 const OG_ALT = {
-  // HIGH_HALLS
-  es: 'La pantalla Tu partida: descansando en Cámaras Corales, con el 100 %, el Diario, las máscaras y los rosarios junto al mapa',
-  en: 'The Your game screen: resting at Choral Chambers, with the 100%, the Journal, masks and rosaries beside the map',
+  es: 'Hornet descansando en un banco sobre el mapa de Telalejana, lleno de marcas, y el nombre de la web: Calculadora de Telalejana',
+  en: 'Hornet resting on a bench over the map of Pharloom, full of marks, and the site\'s name: Pharloom Calculator',
 };
 
 /* The site as an application, for search engines (WebSite and WebApplication on the homes):
