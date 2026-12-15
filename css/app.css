@@ -1243,8 +1243,11 @@ kbd {
   .save-masks img { height: var(--sp-4); }
   .save-nail img { height: var(--sp-12); }
   .save-nail span { display: none; }
-  /* On a phone Hornet alone didn't say "your saves": larger, with a short word under her
-     (Saves, or Save 1 after the state's diamond when it follows the game), in a 44 px target. */
+}
+@media (max-width: 779px) {
+  /* On a phone Hornet alone didn't say "your saves": larger, with a short word under her (Saves,
+     or Save 1 after the state's diamond when it follows the game), in a 44 px target. Up to 779px
+     too: the header has two rows there, but her whole label (Select profile in Spanish) would run into the title. */
   .mh-save-lbl, .mh-save-lbl:has(.mh-live) { display: none; }
   .mh-save { flex-direction: column; justify-content: center; gap: var(--sp-half); min-width: var(--ctl); min-height: var(--ctl); }
   .mh-save-fig { width: var(--sp-8); height: var(--sp-8); }
