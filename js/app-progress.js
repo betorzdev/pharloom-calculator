@@ -1122,7 +1122,7 @@
     const act = own ? own.act : 0;
     const full = !!(own && c && c.total >= c.max);
     let line;
-    if (!own) line = marking ? `<strong>${esc(t('pgHereFreeK'))}</strong> ${esc(t('pgHereFree'))}` : esc(t('pgHereNone'));
+    if (!own) line = marking ? `<strong>${esc(t('pgHereFreeK'))}</strong> ${esc(t('pgHereFree'))} <button type="button" class="pg-here-import" data-act="homeImport">${esc(t('homeInviteBtn'))}</button>` : esc(t('pgHereNone'));
     else if (next && stepAt(next) >= 0) {
       const at = stepAt(next);
       // What's left of the step, as its rings count it (a point short is one); a step of one thing, just its number.
@@ -1516,7 +1516,7 @@
     // How the % splits: one line of the game's whole, in its categories (splitBar).
     const cats = CP.CATEGORIES.map((k, i) => ({ name: t('cat_' + k.id), max: k.max, got: c ? Math.min(k.max, c.categories[i].got) : 0 }));
     // Without a save (design/40, 5 A): what importing one shows, on every tab.
-    const invite = own ? '' : `<div class="banner is-hint pg-invite"><span class="banner-tag lbl">${esc(t('pgInviteTag'))}</span><span class="banner-text">${esc(t('pgInvite'))}</span>
+    const invite = own || marking ? '' : `<div class="banner is-hint pg-invite"><span class="banner-tag lbl">${esc(t('pgInviteTag'))}</span><span class="banner-text">${esc(t('pgInvite'))}</span>
         <button type="button" class="btn btn-primary" data-act="homeImport">${esc(t('homeInviteBtn'))}</button></div>`;
     /* The 100% and Tasks open straight on their rows, with no line over them (design/75, Albert);
        their rows take the whole width (2 B), and the part's title carries the masthead's filigree

@@ -1513,6 +1513,7 @@ kbd {
 .pg-acts .pg-journey-steps em { justify-self: center; padding: 0 var(--sp-2); border: 1px solid var(--accent-line); font-style: normal; font-family: var(--font-num); font-size: var(--fs-2xs); letter-spacing: 0; text-transform: none; color: var(--ink-strong); }
 .pg-here { margin: 0 auto; text-align: center; font-size: var(--fs-md); color: var(--ink-2); text-wrap: balance; }
 .pg-here strong { font-weight: 600; color: var(--ink-strong); }
+.pg-here-import { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 .pg-seg { justify-content: center; }
 /* The tabs (design/27b-progress-variants.html, 1 D; the third, Tasks, design/75, 3 A): cards, each
    with its own picture of how far you are. The game selects with value, not hue: the open one white

@@ -1144,7 +1144,7 @@ the Old Hearts lists the four hearts (any three, each with its pin) and then the
 Dive, the Everbloom and Lost Lace. The route ends at «The ending · Sister of the Void», lit once your
 save has seen it; its card then says so.
 
-**Without a save**, a notice over every tab invites you to import yours (what it would show, and
+**Without a save or Free mode** (no browser storage), a notice over every tab invites you to import yours (what it would show, and
 the button), the completion card says «107% in 10 categories», and the road tab is the three roads as a guide (to Act 2, to Act 3 and to the end),
 each under its title and what it is, as the route with no step yours: each station says how much it
 asks («5», «31») and opens, shut at first, on what the game says of it, its parts and the whole of
@@ -1176,7 +1176,7 @@ and each missing row has a box to mark it here too (on a Tool marked with its up
 such as the Curvesickle, the box unmarks both); masks, silk, the Silk Hearts, the Needle, the
 Kit and the Pouch follow what the Inventory sets, and their groups say so, with the way there. The
 line on top says it's Free mode, counting your marks from a New Game, and that the road is the
-guide; the road tab is «The roads to Acts 2 and 3, and to the end».
+guide, and ends with an «Import Save Data» link (the notice above is Free mode's only one, so it shows no second invitation); the road tab is «The roads to Acts 2 and 3, and to the end».
 
 The whole road, as the game's own rules have it (read from its files, not from a guide), step by
 step, each with what the game says of it and its way onto the Map, as above:
