@@ -169,8 +169,12 @@
     return `<div class="hj-hero rb-hero">${ring}<section class="rb-road"><h3 class="ct-h"><span>${esc(t('rbRewards', { npc: SCRATCH.name() }))}</span></h3><ol class="rb-gifts">${gifts}</ol></section></div>`;
   }
 
-  /* A species' page: what it waits for (its lure, Scratch), the areas it bites best in, each with a
-     way to its water, all its waters at once, and how hard it is to reel in. */
+  /* A species' page (design/03-redesign.md, step 6n): a small screen of its own, framed and lit as
+     its tab, its name on the plaque. Its picture at its own size, never larger (the game's are 95
+     to 150 px), in the ring of its place on Scratch's board; beside it its region, that row of the
+     board and where it stands (to catch, in the net with the way to Scratch, given). Under them what
+     it waits for (its lure), the areas it bites best in, each with its share as a bar and a way to
+     its water, all its waters at once, and how hard it is to reel in, with the Tool it likes. */
   let sheetOf = null;
   function sheet(g) {
     const b = RB.BY_ID.get(sheetOf);
@@ -178,19 +182,27 @@
     const name = pick(b.name), k = RB.lureOf(b.id), xs = watersOf(b.id), areas = new Map();
     for (const w of xs) if (!areas.has(w.area)) areas.set(w.area, w);
     const step = (mark, src, text, nt = '') => `<button type="button" class="pg-step" data-act="mapShow" data-value="${mark}" title="${esc(t('mapOnMap'))}"><img class="pg-step-ic" src="${src}" alt=""><span${nt}>${esc(text)}</span></button>`;
-    const row = (place, p, btn) => `<li><span${NT}>${esc(place)}</span><b>${pct(p)}</b>${btn}</li>`;
-    // Likelier off the Map: first, with the way to who takes you there.
-    const away = offMap(b.id);
+    // Likelier off the Map: first, with the way to who takes you there. Each bar at its share of the best one's.
+    const away = offMap(b.id), best = [...areas.values()].slice(0, 4 - away.length);
+    const top = Math.max(...away.map((o) => o.p), ...best.map((w) => w.chance));
+    const row = (place, p, btn) => `<li style="--p:${(p / top).toFixed(3)}"><span${NT}>${esc(place)}</span><b>${pct(p)}</b>${btn}</li>`;
     const rows = away.map((o) => row(o.name, o.p, pinBtn('mapShow', 'shop:boatbug:0', t('mapOnMap') + ': ' + o.name)))
-      .concat([...areas.values()].slice(0, 4 - away.length).map((w) => row(areaName(w.area), w.chance, pinBtn('mapShow', waterKey(b.id, w), t('mapOnMap') + ': ' + areaName(w.area)))));
-    const likes = (b.likes || []).map((id) => pick(D.TOOLS.find((x) => x.id === id).name));
-    return `<dialog class="hj-sheet rb-sheet" tabindex="-1" aria-label="${esc(name)}"><button type="button" class="icon-btn hj-sheet-x" data-act="rbPick" data-value="" aria-label="${esc(t('mapCardClose'))}" title="${esc(t('mapCardClose'))}">${App.cross}</button>
-      <div class="hj-art"><img src="${art(b.id)}" alt=""></div><div class="hj-entry"><h3 class="hj-name"${NT}>${esc(name)}</h3>
-      ${given(b.id, g) ? `<p class="rb-st is-got">${App.tick}${esc(t('rbGivenOne'))}</p>` : net(b.id, g) ? `<p class="rb-st">${step(SCRATCH.mark, SCRATCH.art, t('rbTakeTo') + ' ' + SCRATCH.name())}</p>` : ''}
-      ${LURES[k] ? `<p class="rb-st"><span>${esc(t('rbAsks'))}</span>${step(LURES[k].mark, LURES[k].art, LURES[k].name(), NT)}</p>` : ''}
-      <div class="rb-waters"><p class="lbl">${esc(t('rbWhere'))}</p><ul>${rows.join('')}</ul>
-      ${xs.length > 1 ? `<button type="button" class="btn rb-all" data-act="rbMap" data-value="${b.id}">${App.pin}${esc(t('rbAllWaters', { n: num(xs.length) }))}</button>` : ''}</div>
-      <p class="rb-facts">${esc(t('rbHard' + b.hard))}${likes.length ? ` · ${esc(t('rbLikes', { tool: likes[0] }))}` : ''}</p></div></dialog>`;
+      .concat(best.map((w) => row(areaName(w.area), w.chance, pinBtn('mapShow', waterKey(b.id, w), t('mapOnMap') + ': ' + areaName(w.area)))));
+    const likes = (b.likes || []).map((id) => D.TOOLS.find((x) => x.id === id)).filter(Boolean);
+    const st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
+    const state = !g ? '' : st === 'given' ? `<p class="sh-state is-got">${App.tick}<span>${esc(t('rbGivenOne'))}</span></p>`
+      : st === 'net' ? `<p class="sh-state"><img src="${NET}" alt=""><span>${esc(t('rbNet'))}</span></p>`
+      : `<p class="sh-state"><i class="sh-dot" aria-hidden="true"></i><span>${esc(t('invMissing'))}</span></p>`;
+    const row4 = Math.floor(RB.BUGS.indexOf(b) / ROW) + 1;
+    const pips = `<span class="sh-pips" aria-hidden="true">${[1, 2, 3].map((n) => `<i${n <= b.hard ? ' class="on"' : ''}></i>`).join('')}</span>`;
+    return `<dialog class="hj-sheet rb-sheet" tabindex="-1" aria-label="${esc(name)}">${App.sheetHead(esc(name), NT)}<button type="button" class="icon-btn hj-sheet-x" data-act="rbPick" data-value="" aria-label="${esc(t('mapCardClose'))}" title="${esc(t('mapCardClose'))}">${App.cross}</button>
+      <div class="sh-top"><div class="sh-art rb-art is-${st}" style="--hue:${RB.HUES[b.hint]}"><img src="${art(b.id)}" alt="">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}</div>
+      <div class="sh-id"><p class="sh-sub"><span${NT}>${esc(pick(RB.PLACES[b.place]))}</span><span>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}, ${esc(t('rbRow', { n: num(row4) }))}</span></p>${state}
+      ${st === 'net' ? `<p class="rb-st">${step(SCRATCH.mark, SCRATCH.art, t('rbTakeTo') + ' ' + SCRATCH.name())}</p>` : ''}</div></div>
+      <div class="sh-body">${LURES[k] ? `<p class="rb-st"><span>${esc(t('rbAsks'))}</span>${step(LURES[k].mark, LURES[k].art, LURES[k].name(), NT)}</p>` : ''}
+      ${st === 'given' ? '' : `<div class="rb-waters"><p class="lbl">${esc(t('rbWhere'))}</p><ul>${rows.join('')}</ul>
+      ${xs.length > 1 ? `<button type="button" class="btn rb-all" data-act="rbMap" data-value="${b.id}">${App.pin}${esc(t('rbAllWaters', { n: num(xs.length) }))}</button>` : ''}</div>`}
+      <ul class="rb-facts"><li>${pips}<span>${esc(t('rbHard' + b.hard))}</span></li>${likes.length ? `<li><img src="assets/icons/tools/${likes[0].id}.webp" alt=""><span>${esc(t('rbLikes', { tool: pick(likes[0].name) }))}</span></li>` : ''}</ul></div></dialog>`;
   }
 
   App.screens.reelbugs = (sec) => {

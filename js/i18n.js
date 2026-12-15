@@ -778,6 +778,8 @@
     hjOrder:        { es: 'Orden', en: 'Order' },
     hjByArea:       { es: 'Por zonas', en: 'By area' },
     hjByBook:       { es: 'Como el Diario', en: 'Journal order' },
+    hjDone:         { es: 'Completado', en: 'Completed' },   // COMPLETED
+    hjUnseen:       { es: 'Aún sin encontrar', en: 'Not encountered yet' },   // after ENCOUNTERED, as hjState_unseen
     hjNotesDefeat:  { es: 'Derrota {0} más para completar las notas de caza.', en: 'Defeat {0} more to complete the hunter\'s notes.' },   // NOTES_DEFEAT
     hjFind:         { es: 'Buscar en el Diario: un bicho, una zona', en: 'Search the Journal: a bug, an area' },
     hjNone:         { es: 'Nada con ese nombre en el Diario.', en: 'Nothing by that name in the Journal.' },
@@ -795,6 +797,7 @@
     rbFind:         { es: 'Buscar: un bicho, una zona', en: 'Search: a reelbug, an area' },
     rbByRegion:     { es: 'Por regiones', en: 'By region' },
     rbByBoard:      { es: 'Tablero de {npc}', en: '{npc}\'s board' },   // what hangs in his room: «marcos», "boards" (MANSION_ATTENDANT_COMPLETE)
+    rbRow:          { es: 'fila {n}', en: 'row {n}' },   // a row of his board, as the board view numbers them
     rbNone:         { es: 'Ninguno con ese nombre.', en: 'None by that name.' },
     rbAsks:         { es: 'Pica con', en: 'Bites the' },
     rbWhere:        { es: 'Dónde pica más', en: 'Best waters' },
