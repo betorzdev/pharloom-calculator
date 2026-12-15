@@ -69,6 +69,7 @@ the work up reads it first, then the step it's on.
 | 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
 | 6m | The reelbugs in the game's own order, to find which one is missing | **Built** (14 Dec; Albert chose 1A, 2A, 3A; then 4A) | `141-reelbug-board-variants` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
+| 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -3293,3 +3294,26 @@ it can be taken, B a labelled button, C as it was. Albert's choice: A in the thr
 Built: `inProgress()` (`js/app-map.js`), the layer `doing` («Wishes in progress»), on once in a stored
 list of layers; `wishRow()` for the card, which reads what offers a wish from `js/requires.js` WISHES;
 the hunts' pictures from the game (`tools/extract-item-icons.py`, `assets/map/icons/hunts/`).
+
+## Step 6n · The detail cards
+
+15 December 2026. Albert didn't quite like the card a reelbug opens, nor a Journal entry's. Looked at: both were a
+plain box with a grey line, wide (900 px), with much black round the picture and the text centred in a narrow
+column; the reelbug's said nothing of where it stood (to catch, in the net, given) and its picture, 95 to 150 px in
+the game, was drawn at 240 to 260, twice its pixels. The sibling's Journal shows the entry beside its list, as the game does.
+
+`142-detail-cards-variants.html` (the real site with his save): 1 · the form, **A** a framed page (the screens' frame,
+corners and light in the tab's colour, the name on the plaque), B a side panel the whole height, C a compact card as
+the Map's; 2 · a reelbug's card, **A** the guide alone, B with the game's description; 3 · an entry's, **A** the guide
+and the game's page, B the guide alone. Albert, on it: the picture so big wasn't a good idea, and it blurred.
+
+`142b`: no picture larger than its own pixels. 1 · **A** framed page, B side panel (C went: the picture beside the
+name is that card); 2 · a reelbug's picture, **A** at its size beside the name, B at its size on top; 3 · an entry's
+drawing, **A** smaller beside the name, B at the game's size beside it all (as it was); 4 and 5 as 2 and 3 before.
+Albert's choice: 1A, 2A, 3A, 4A, 5A.
+
+Built: `sheet()` in `js/app-reelbugs.js` and `js/app-journal.js` (its `whereHtml`: the areas as tags, the nearest
+lit), `App.sheetHead` in `js/app.js` (and `sizeTitles`, which now sizes a card's frame by its own plaque),
+`.hj-sheet`, `.sh-*`, `.rb-art`, `.rb-waters`, `.rb-facts`, `.hj-areas` in `css/app.css`. The name wraps on the plaque
+(«Lugoli, chef caída en desgracia», 31 letters); on a phone the frame's top line sits lower to leave it room.
+Three strings: `hjDone` (the game's COMPLETED), `hjUnseen` and `rbRow`, written for context.
