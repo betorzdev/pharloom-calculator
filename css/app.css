@@ -1290,6 +1290,10 @@ kbd {
 /* The bench and Hornet one silhouette. */
 .is-ghost .hm-rest { filter: brightness(0) drop-shadow(0 0 1px color-mix(in oklab, var(--ink) 45%, transparent)); opacity: 0.85; }
 .is-ghost .hm-fig b { color: var(--line-ctl); }
+/* Free mode with something marked (design/03-redesign.md, step 3, Free mode's marks): Hornet lit on
+   her bench and what was marked in white; the place, which no save told, stays faint. */
+.hm-card.is-ghost.is-marked .hm-rest { filter: none; opacity: 1; }
+.is-ghost .hm-fig.is-on b { color: var(--ink-strong); }
 /* Under it, without a save, the doors to the other screens (js/app-home.js, doors): the game's art
    large, in the light of each one's tab. The pictures' places are percents of the door's art. */
 /* Over them, Sea of Sorrow's band (step 1i): the game's poster and what of it the site has. */

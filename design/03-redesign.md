@@ -39,7 +39,7 @@ the work up reads it first, then the step it's on.
 |---|---|---|---|
 | 1 | **The shell**: header, screen bar (desktop and phone), the screen's frame and title, footer and About, the atmosphere | **Built** (28 Sep) | [`04-shell-variants.html`](04-shell-variants.html) |
 | 2 | **The components**: the four buttons, choose-one, on/off, search, lists and rows, tags, notices, empty states, the toast | **Built** (28 Sep) | [`05-components-variants.html`](05-components-variants.html) |
-| 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct; the doors without a save, 12 Dec) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html`, `132-home-free-variants.html` (kept out of the repo) |
+| 3 | Your game (`home`) and Saves (`saves`) | **Built** (28 Sep; the lists, 11 Oct; the calm round, its light and its map, 14 Oct; the summary, 16 Oct; the doors without a save, 12 Dec; Free mode's marks, 15 Dec) | [`06-home-variants.html`](06-home-variants.html), `26-game-lists-variants.html`, `71-your-game-variants.html`, `73-your-game-light-variants.html`, `76-your-game-map-variants.html`, `89-your-game-summary-variants.html`, `132-home-free-variants.html` (kept out of the repo), `143-free-marks-variants.html` (drawn, not kept) |
 | 3b | Game Pass in Saves' import view: a fourth system tab, the picker without its filter there, the error's hint | **Built** (30 Nov; Albert chose 1A, 2C, 3C) | `125-gamepass-import-variants.html` (kept out of the repo) |
 | 3c | Saves' import view in few words, and following the game told by what it gives: the steps as keys in a row (no lead, no folder paragraph), under «Choose file» Hornet resting at her bench → the profile with one line («updates itself every time you rest at a bench»), greyed where the browser can't follow the file with where it can as tags (Chrome, Edge, Opera on Windows, macOS; «Not on Linux»); the preview's on/off one line | **Built** (1 Dec; first round, 120, none; second round Albert chose 1A, 2A, 3A, 4A) | `120-live-unsupported-variants.html`, `121-live-unsupported-variants.html` (kept out of the repo) |
 | 4 | Inventory (`game`) | **Built** (28 Sep; purse, masks and silk 11 Oct; Free mode's start 13 Oct; third round 13 Oct; the materials and the lent Tools 14 Oct; the review's round 14 Oct; the Silkeater 18 Oct) | [`07-inventory-variants.html`](07-inventory-variants.html), `29-inventory-variants.html`, `42-free-mode-start-variants.html`, `43-inventory-round3-variants.html`, `49-inventory-materials-variants.html`, `51-lent-tools-variants.html`, `62-inventory-variants.html`, `91-silkeater-variants.html` |
@@ -453,6 +453,28 @@ folded in one line**, as it was with a save, chosen; B gone, C only the question
 it: no heading over the doors, no Needle in Progress's. Built: `doors()` in `js/app-home.js`
 (`.hm-doors`), `tools/door-map.py` (a step of `npm run refresh`), the block on Your game's two pages
 with only its words (`tools/pages.js`, `.about.is-plain`), folded from the first paint.
+
+### Free mode's marks (15 December 2026)
+
+Albert: Free mode's marks showed only in Progress. With 25 things marked Progress said 24%, but
+Your game's card still had «?» everywhere and «Your game goes here», the screen bar carried no
+figure, and Profiles' Free mode row no summary. Decided before drawing: once anything beyond a New
+Game is marked, the card fills Completion, Masks and Rosaries from the marks (the Journal stays
+«?» until it can be marked by hand), Progress on the bar carries the % as with a save, and the
+Free mode row shows its masks and %; a New Game keeps today's look. Drawn in
+`143-free-marks-variants.html` (the site's own Free mode with those 25 marks), four rows: 1, how
+lit (**A · Hornet lit on her bench, the place still faint**, chosen; B still a ghost, only the
+figures; C lit whole, as a save's); 2, Import (A a quiet text link; **B · the button as before**,
+chosen; C gone; «Your game goes here» goes in all three); 3, the title (A «Resting at» over
+«Pharloom»; **B · «Free mode» over «Pharloom»**, chosen; C «Pharloom» alone); 4, the Profiles row
+(**A · a save's row: the masks as the HUD draws them, Completion and the Needle**, chosen, the
+note kept; B masks and Completion; C two figures, no pictures).
+
+Built: `App.freeMarked` (`js/app-saves.js`: every field of the game against a New Game's, empty
+values alike, so unmarking all is a New Game again); `invite()` in `js/app-home.js` (`.is-marked`,
+the figures `.is-on`, the Journal's behind `freeBook`); `paintNavNums` in `js/app.js`;
+`card(free)` in `js/app-saves.js`; `App.freeView` takes a game (`js/app-progress.js`), so the
+card, the bar and the row count as Progress does.
 
 ## Step 4 · Inventory
 

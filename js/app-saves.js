@@ -89,11 +89,19 @@
     }
     const here_ = slot.active ? `<span class="save-tag">${esc(t('saveCurrent'))}</span>` : '';
     if (free) {
+      /* Once something is marked, its masks, completion and Needle as a save's row shows them
+         (design/03-redesign.md, step 3, Free mode's marks, 4 A); a New Game, only its name. */
+      const g = slot.active ? App.freeGame() : slot.snap['pharloom.owned'] != null ? F.gameOf(slot.snap) : App.newGame();
+      const marked = App.freeMarked(g), view = marked && App.freeView ? App.freeView(g) : null;
+      const sum = !view ? '' : `<span class="save-hud"><span class="save-masks">${masksHtml(5 + g.masks)}</span></span>
+          <span class="save-nail"><img src="${ART.needle(g.needle)}" alt="" width="80" height="600"><span${NT}>${esc(needleName(g.needle))}</span></span>
+          <span class="save-facts">${fact(t('completion'), Math.floor(CP.count(view).total), null, true)}</span>`;
       return `<li class="save is-free${slot.active ? ' is-active' : ''}" data-slot="0">
         <button type="button" class="save-main" data-act="savePick" data-value="0"${slot.active ? ' aria-current="true"' : ''}
           aria-label="${esc(label + (slot.active ? ', ' + t('saveCurrent') : ''))}" title="${esc(slot.active ? t('saveContinue') : t('saveLoad'))}">
           <span class="save-n"><img src="${ART.idle}" alt=""></span>
           <span class="save-name"><b>${esc(label)}</b>${here_}</span>
+          ${sum}
         </button>
         <span class="save-foot save-note">${esc(t('freeModeNote'))}</span>
       </li>`;
@@ -716,6 +724,16 @@
     return snap ? F.gameOf(snap) : { ...F.gameOf({}), ...NEW_GAME };
   });
   App.newGame = () => ({ ...F.gameOf({}), ...NEW_GAME });
+  /* Whether Free mode has anything marked beyond a New Game (design/03-redesign.md, step 3, Free
+     mode's marks): then Your game, the screen bar and Profiles show it as they show a save. Every
+     field of the game against a New Game's, an empty value (0, false, [], {}) the same as none, so
+     unmarking everything is a New Game again, and a field the game gains later counts by itself. */
+  const blank = (v) => v == null || v === false || v === 0 || v === '' || (typeof v === 'object' && Object.values(v).every(blank));
+  App.freeMarked = (g = App.freeGame()) => {
+    if (!g) return false;
+    const b = App.newGame();
+    return [...new Set([...Object.keys(g), ...Object.keys(b)])].some((k) => JSON.stringify(g[k]) !== JSON.stringify(b[k]) && !(blank(g[k]) && blank(b[k])));
+  };
   App.setFreeGame = (g) => {
     if (activeSlot() !== S.FREE) return;
     const int = (v, max) => Math.max(0, Math.min(max, Number.isInteger(v) ? v : 0));

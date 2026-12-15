@@ -16,8 +16,8 @@ WhatsApp, Telegram, Reddit and X, each opened with the link in it (Discord takes
 is for it). The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
 Progress, Reelbugs, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
-Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode the bar only has the
-names. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
+Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode only Progress
+carries a figure, the completion of your marks, once something is marked. On a phone the seven don't fit, so Inventory folds under Your game and Reelbugs under
 Journal: while you're in either of a pair, a second row under the bar switches between the two. The
 Journal's tab carries no count there, as it stands for both.
 
@@ -55,7 +55,8 @@ leaves him blank while it comes). With reduced motion he only stands. He's decor
 ### Profiles
 
 Four profiles, as the game's profile screen («Select Profile»), and **Free mode** (nobody's game: where the site
-starts, a New Game you mark by hand, and builds to try). The site speaks the game's words here: a slot is a profile, a playthrough a game, the file a
+starts, a New Game you mark by hand, and builds to try). Once something is marked, Free mode's row shows its masks, its
+completion and its Needle as a profile's row does, its note beside them. The site speaks the game's words here: a slot is a profile, a playthrough a game, the file a
 save file. A profile only comes from the game's save file: **Import Save Data** opens a view that
 says, in few words, where each system keeps its save files: three steps, the folder to copy (with its
 Copy), the keys that paste it into the file picker in a row («Choose file» › Ctrl+V › Enter; on
@@ -153,7 +154,10 @@ again; a broken one, to scan again; a browser without `DecompressionStream`, to 
 ### Your game
 
 In Free mode, the card a profile shows, unlit: «Resting at Pharloom», Hornet in silhouette on
-Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Drag your save file onto it and it goes into the first
+Bone Bottom's bench (the first one) and the four figures waiting, with Import Save Data. Once
+something is marked (anything beyond a New Game), it says «Free mode» over «Pharloom», Hornet is lit
+on her bench and the figures are your marks': Completion as Progress counts it, Masks and Rosaries
+(the Journal stays «?»); Import Save Data stays. Drag your save file onto it and it goes into the first
 empty profile. Under it, **Sea of Sorrow's band**: the expansion's own poster and icon from the game's
 menu (`tools/extract-sea-art.py`), its name in its own blue and what of it the site has (its islands, its Journal entries and reelbugs
 counted from the data, the road to 107%); it opens the

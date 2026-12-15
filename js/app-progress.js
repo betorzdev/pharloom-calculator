@@ -1427,7 +1427,7 @@
     const [cat, id] = key.split(':');
     return HW.HOW[cat] && HW.HOW[cat][id] ? howText(ways || HW.HOW[cat][id], (HW.NEEDS[cat] || {})[id], cat + ':' + id) : '';
   };
-  App.freeView = () => { const f = App.freeGame(); return f ? freeView(f) : null; };   // the Map's too
+  App.freeView = (f = App.freeGame()) => (f ? freeView(f) : null);   // the Map's too, and Your game's, the bar's and Profiles' (a game passed)
 
   App.screens.progress = (sec) => {
     howN = 0;
