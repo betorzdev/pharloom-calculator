@@ -624,7 +624,11 @@ at first, only the first two on a phone, then as you left them) whose title is t
 whole group, in ink when all of it is on, dimmer when part, dimmest when none. Inside, each layer's
 switch is the game's own picture of it, grey and faded when off, its name dimmed too. Beside each, how many: in a save, had of
 the total (a layer complete in green); for places and people, which aren't had, how many there
-are; in Free mode, the total. They count things, not marks: the marks that share one save check
+are; in Free mode the same had of total for what your marks can say (the Inventory's levels and
+counts, the Tools, Crests, Silk Skills, abilities, the Everbloom, Memory Lockets, Lost Fleas, Old
+Hearts, Melodies, Craftmetal, Pale Oil, Mementos), as Progress counts them, and the total for the rest (bosses,
+gauntlets, the Relics, whose marks can't say which one you have). A group's title has had of total only when every
+layer in it does. They count things, not marks: the marks that share one save check
 (the two places one map or key may be found in, a Flintbeetle's two, the Silver Bells of one wish, the Bell Beast's
 spots) are one. A group's title counts its layers the same way, all but your cocoon, with the
 Journal's switch counted as the Journal counts. Your cocoon and the Journal show only with a save:

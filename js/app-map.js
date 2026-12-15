@@ -1332,6 +1332,11 @@
   App.mapAreaPaint = () => requestAnimationFrame(areaPaint);
   window.addEventListener('resize', () => { if (document.querySelector('.hmB-canvas')) areaPaint(); });
 
+  /* The layers Free mode's marks can say are had (js/app-progress.js freeView: the Inventory's levels and
+     counts, the Tools, Crests, Silk Skills and abilities, the Everbloom, the Mementos): in Free mode their
+     count is had of total, as with a save. Bosses, gauntlets, the relics (the Inventory only counts them: no
+     mark of its own says which) and the rest keep their total. */
+  const FREE_HAD = new Set([...HUNDRED, 'tools-other', 'arts-other', 'memory-locket', 'craftmetal', 'pale-oil', 'flea', 'old-heart', 'melody', 'memento']);
   /* The layers whose things aren't had (a bench, a shop, a person): a count, not had of total. */
   const PLAIN = new Set(['bench', 'bellway', 'ventrica', 'seaswimmer', 'caravan', 'shop', 'shakra', 'person', 'npc', 'cocoon', 'doing']);
   const CARET = '<svg class="mp-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1 L8 5 L3 9 Z" fill="currentColor"/></svg>';
@@ -1396,15 +1401,16 @@
        groups, each folding (prefs.mapOpen), its title its switch, with its count; each layer's
        picture its switch, in grey when off, with its count; a set's caret opens its layers. */
     const open = openGroups();
-    // How many: of a layer whose things are had, had of total in a save (all of them in Free
-    // mode); of the rest (places, people), how many show. A layer complete in --good.
+    // How many: of a layer whose things are had, had of total in a save (in Free mode, those its
+    // marks can say: FREE_HAD, else all of them); of the rest (places, people), how many show. A layer complete in --good.
     const tally = (ids) => {
       // A group counts its layers but the cocoon and the wishes in progress, which aren't had; the Journal's switch
       // counts as the Journal does, had of total (design/64, 1 A).
       if (ids.length > 1) ids = ids.filter((k) => k !== 'cocoon' && k !== 'doing');
       const cs = ids.map((k) => count[k] || { all: 0, had: 0, shown: 0 });
       const sum = (f) => cs.reduce((a, c) => a + c[f], 0);
-      if (!own) return [null, sum('all')];
+      // Free mode: had of total where its marks can say, else the total; a group only when every layer in it can.
+      if (!own) return ids.every((k) => FREE_HAD.has(k)) ? [sum('had'), sum('all')] : [null, sum('all')];
       return ids.some((k) => PLAIN.has(k)) ? [null, sum('shown')] : [sum('had'), sum('all')];
     };
     const nOf = ([had, all]) => (had == null ? (all ? `<span class="mp-n"><b>${num(all)}</b></span>` : '')
