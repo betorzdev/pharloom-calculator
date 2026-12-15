@@ -943,7 +943,7 @@
     pgFoundNoPin:   { es: 'Se encuentra en la zona', en: 'Found in the area' },
     /* Free mode with the Inventory's marks (design/41, 6 A). */
     pgHereFreeK:    { es: 'Modo libre.', en: 'Free mode.' },
-    pgHereFree:     { es: 'El 100 % cuenta lo que marcas aquí o en el Inventario; el camino es la guía.', en: 'The 100% counts what you mark here or in the Inventory; the road is the guide.' },
+    pgHereFree:     { es: 'El 100 %, el camino y las Tareas cuentan lo que marcas aquí o en el Inventario.', en: 'The 100%, the road and Tasks count what you mark here or in the Inventory.' },
     pgLadderNote:   { es: 'Esto se fija en el Inventario:', en: 'This is set in the Inventory:' },
     /* The 100% tab (4 A), and the guide without a save (5 A) */
     pgInCats:       { es: 'en {n} categorías', en: 'in {n} categories' },

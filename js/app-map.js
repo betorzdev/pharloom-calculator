@@ -977,11 +977,17 @@
   const markAct = (m) => Math.max(m.act || 0, m.scene ? roomAct(m.scene) : 1);
   /* The Act shown: a pick, kept per slot (prefs.mapActPick, slot → { n, at }), while its game stays in
      the Act it was picked in (at); else the game's own Act, so a save that reaches the next Act shows
-     it; Free mode, Act 3 (everything) unless picked. A pick of 0 is the «All» there was, Act 3. */
+     it; Free mode, the Act its marks are in (design/144: the road's change of Act marked), as a save's,
+     once anything is marked on its road or Tasks (until then everything, as the guide it was). A pick
+     of 0 is the «All» there was, Act 3. */
+  const actOf = (own) => { const g = own || (App.freeGame ? App.freeGame() : null); return g ? g.act || 1 : 0; };
+  const roadMarked = (g) => !!g && (g.act > 1 || g.phantom || g.lastJudge || g.bellshrines.length > 0 || g.quests.length > 0 || g.wishes.length > 0);
   function actShown(own) {
-    const at = own ? own.act || 1 : 0;
+    const at = actOf(own);
     const p = (prefs.mapActPick || {})[App.slotNow ? App.slotNow() : 0];
-    return (p && p.at === at && p.n >= 0 && p.n <= 3 ? p.n : at) || 3;
+    // (A pick Free mode kept before it had an Act was at 0: a New Game's, Act 1, now.)
+    if (p && (p.at === at || (!own && p.at === 0 && at === 1)) && p.n >= 0 && p.n <= 3) return p.n || 3;
+    return own || roadMarked(App.freeGame ? App.freeGame() : null) ? at || 3 : 3;
   }
   function passes(m, g, own, act = actShown(own)) {
     if (OWN_ONLY.has(m.layer) && !own) return false;
@@ -1445,7 +1451,7 @@
           <span class="mp-all"><button type="button" class="text-btn" data-act="mapAll" data-value="1">${esc(t('mapShowAll'))}</button><button type="button" class="text-btn" data-act="mapAll" data-value="0">${esc(t('mapHideAll'))}</button><button type="button" class="text-btn" data-act="mapHundred">${esc(t('mapOnlyHundred'))}</button></span>
           <div class="mp-opts">
             <div class="mp-acts"><span class="mp-acts-t" id="mp-acts-t">${esc(t('mapActUpTo'))}</span><div class="mp-thread" role="group" aria-labelledby="mp-acts-t">${[1, 2, 3].map((n) =>
-              `${n > 1 ? `<i class="mp-thread-line${n <= actNow ? ' is-in' : ''}" aria-hidden="true"></i>` : ''}<button type="button" class="${[n <= actNow ? 'is-in' : '', own && own.act === n ? 'is-own' : ''].join(' ').trim()}" data-act="mapAct" data-value="${n}" aria-pressed="${actNow === n}"${own && own.act === n ? ` title="${esc(t('pgHere'))}"` : ''}><i aria-hidden="true"></i>${esc(t('saveAct', { n: num(n) }))}</button>`).join('')}</div></div>
+              `${n > 1 ? `<i class="mp-thread-line${n <= actNow ? ' is-in' : ''}" aria-hidden="true"></i>` : ''}<button type="button" class="${[n <= actNow ? 'is-in' : '', actOf(own) === n ? 'is-own' : ''].join(' ').trim()}" data-act="mapAct" data-value="${n}" aria-pressed="${actNow === n}"${actOf(own) === n ? ` title="${esc(t('pgHere'))}"` : ''}><i aria-hidden="true"></i>${esc(t('saveAct', { n: num(n) }))}</button>`).join('')}</div></div>
             <div class="mp-checks">${own ? check('mapGame', !exact, t('mapWhole'), t('mapWholeTip')) : ''}${check('mapNames', names, t('mapNames'))}${g ? check('mapHad', !!prefs.mapHad, t('mapHad')) : ''}</div>
           </div>
         </div>
@@ -2782,7 +2788,7 @@
     // The Act filter: the pick kept for this slot while its game is in the Act it was picked in (actShown).
     mapAct(node) {
       const own = App.game(), slot = App.slotNow ? App.slotNow() : 0;
-      prefs.mapActPick = { ...(prefs.mapActPick || {}), [slot]: { n: Number(node.dataset.value) || 3, at: own ? own.act || 1 : 0 } };
+      prefs.mapActPick = { ...(prefs.mapActPick || {}), [slot]: { n: Number(node.dataset.value) || 3, at: actOf(own) } };
       savePrefs();
       redraw();
     },

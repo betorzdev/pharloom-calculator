@@ -1836,6 +1836,28 @@ button.pg-step:is(:hover, :focus-visible) > span { text-decoration-color: curren
 }
 /* Free mode: a missing row's box marks it had (the Inventory's marks). */
 .pg-mark.is-own { min-height: 0; }
+/* Free mode's road and Tasks (design/144, all A): the road's diamond is the step's box, a step not
+   marked ringed in the accent's line; What's next's number is its row's; a task's box sits in the
+   row's left slot (a promised wish's), and a picture of the Later, Completed or the objectives'
+   track marks too. The roads walked fold above yours, one line each. */
+button.pg-rt-dia.is-box { padding: 0; cursor: pointer; }
+.pg-rt-st:not(.is-done, .is-cur, .is-skipped, .is-alt) > .pg-rt-dia.is-box::before { border-color: var(--accent-line); }
+.pg-rt-dia.is-box:is(:hover, :focus-visible)::before { border-color: var(--accent); background: var(--accent-soft); }
+.pg-rt-st.is-done .pg-rt-dia.is-box:is(:hover, :focus-visible)::before { background: var(--silk); }
+.pg-rt-dia.is-box:focus-visible { outline: 0; }
+.pg-rt-dia.is-box:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pg-num.is-box { padding: 0; cursor: pointer; transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.pg-num.is-box:is(:hover, :focus-visible) { border-color: var(--accent); background: var(--accent-soft); }
+.pg-tasks .pg-item:has(> .pg-mark.check) { grid-template-columns: var(--sp-4) 44px minmax(0, 1fr) 28px; }
+.pg-now.is-own { grid-template-columns: var(--sp-4) var(--sp-12) minmax(0, 1fr) 28px; }
+.pg-pic { display: block; padding: 0; }
+.pg-pic:is(:hover, :focus-visible) img { opacity: 0.9; }
+.pg-walked { max-width: calc(var(--column) + var(--sp-16)); margin: var(--sp-6) auto 0; }
+.pg-walked-h { margin: 0; font-size: var(--fs-md); font-weight: 400; }
+.pg-walked .disc-btn { padding: var(--sp-2) 0; }
+.pg-walked .disc-btn .pg-mark { color: var(--good); }
+.pg-walked-t { flex: 1; font-family: var(--font-display); color: var(--ink-2); }
+.pg-walked .pg-rt { margin-top: var(--sp-2); }
 @media (max-width: 599px) {
   .pg-open { grid-template-columns: minmax(0, 1fr) auto auto; }
   .pg-strip { display: none; }

@@ -70,6 +70,7 @@ the work up reads it first, then the step it's on.
 | 6m | The reelbugs in the game's own order, to find which one is missing | **Built** (14 Dec; Albert chose 1A, 2A, 3A; then 4A) | `141-reelbug-board-variants` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
+| 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -3317,3 +3318,38 @@ lit), `App.sheetHead` in `js/app.js` (and `sizeTitles`, which now sizes a card's
 `.hj-sheet`, `.sh-*`, `.rb-art`, `.rb-waters`, `.rb-facts`, `.hj-areas` in `css/app.css`. The name wraps on the plaque
 («Lugoli, chef caída en desgracia», 31 letters); on a phone the frame's top line sits lower to leave it room.
 Three strings: `hjDone` (the game's COMPLETED), `hjUnseen` and `rbRow`, written for context.
+
+## Step 5a · Free mode gets an Act
+
+15 December 2026, from the Free mode study (Footworn, 15 Nov to 15 Dec: Free mode is about 40% of the
+screens, many of them console players marking by hand). Free mode had no Act: the Map opened on Act 3,
+Progress's road was the guide with no step yours, and Tasks couldn't be marked (0/84 for good, the main
+objective always «The Great Citadel», the wishes «Posted later · Why»). Decided before drawing: every
+road step, main objective and wish carries a box, as the 100% rows already did in Free mode; the Act
+comes from what's marked (walking into the Citadel is Act 2, Grand Mother Silk snared Act 3), the Map
+opens on it, the road shows the step you're on, Tasks counts the marks and its main objective is the
+first not marked. The marks go in Free mode's slot as a save keeps them (`pharloom.progress`: act,
+quests, wishes, bellshrines, lastJudge, phantom, snareOffered, snarePieces, snareReady, endings,
+caravan, laceTower, bellhomeKey), so the QR hand-off and `migrateFree` carry them untouched.
+
+`144-free-act-variants.html` (the real site's markup in Free mode, the boxes working): 1 · the box on a
+road step, **A** the thread's own diamond, B before the step's picture, C at the row's right end;
+2 · a later step marked, **A** marks the earlier ones (unmarking clears the later ones; the Phantom's
+way stands for steps 1 and 2), B only itself; 3 · the road tab, **A** only your road, the roads walked
+folded above it to one line each, B the three roads always; 4 · the box on Tasks, **A** the row's left
+slot (a promised wish's), B the picture is the box, C before the pin; 5 · a wish marked, **A** to the
+«Completed» pictures (a tap unmarks), B stays, dimmed; 6 · a later Act's wish, **A** a faded «Later»
+picture (a tap marks), B stays a line. Albert's choice: A in all six.
+
+Built: `freeMark`, `freeHas`, `freeRoads` and `FREE_ORDER` in `js/acts.js` (pure, tested in
+`test/acts.test.js`): what each box sets in a save's fields, the steps that are main objectives the same
+mark as their wish, the cascade and the Phantom's way. Progress (`js/app-progress.js`): the road's
+diamond a button (`pgFree`), What's next's number its row's box, `freeRoadHtml` (the walked roads,
+`.pg-walked`), the head's line as a save's with Free mode's under it, Tasks' boxes and pictures
+(`wishBox`). `App.setFreeGame` writes the fields (`js/app-saves.js`). The Map (`js/app-map.js
+actShown`) opens on Free mode's Act, ringed; while nothing is marked on its road or Tasks it keeps
+everything, as before (a New Game is Act 1, but most of Free mode's Map visits are guide readers, so
+the Map doesn't shrink for them until they mark). The 100% tab still reads Free mode as Act 3, so no
+row reads as later. The Inventory's «Start from» (`ctPreset`, `js/app-tools.js`) keeps these
+fields as they are (Albert, the same day: it sets only what the Inventory shows). One string reworded: `pgHereFree` («the road is the guide» no longer held).
+

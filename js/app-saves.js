@@ -716,6 +716,11 @@
     return snap ? F.gameOf(snap) : { ...F.gameOf({}), ...NEW_GAME };
   });
   App.newGame = () => ({ ...F.gameOf({}), ...NEW_GAME });
+  /* Free mode's road and Tasks (design/144): the fields of a save that js/acts.js freeMark sets,
+     the wishes by their keys as a save keeps them. A New Game's are Act 1 with nothing marked. */
+  const freeRoad = (g) => ({ act: Math.max(1, Math.min(3, g.act | 0 || 1)), quests: g.quests || [], wishes: (g.wishes || []).map((i) => F.pieceKey(SS.collectibles.WISHES[i])),
+    bellshrines: g.bellshrines || [], lastJudge: !!g.lastJudge, phantom: !!g.phantom, snareOffered: !!g.snareOffered, snarePieces: g.snarePieces || [],
+    snareReady: !!g.snareReady, endings: g.endings || [], caravan: g.caravan | 0, laceTower: !!g.laceTower, bellhomeKey: !!g.bellhomeKey });
   App.setFreeGame = (g) => {
     if (activeSlot() !== S.FREE) return;
     const int = (v, max) => Math.max(0, Math.min(max, Number.isInteger(v) ? v : 0));
@@ -727,7 +732,9 @@
         masks: int(g.masks, top.masks), spools: int(g.spools, top.spools), hearts: int(g.hearts, top.hearts), build: { hunterStage: stage },
         everbloom: !!g.everbloom, pieces: g.pieces.map((i) => F.pieceKey(SS.collectibles.PIECES[i])),
         purse: g.purse || {}, silkeaters: g.silkeaters || 0, rosaries: g.rosaries || 0, shards: g.shards || 0, farsight: !!g.farsight, hasJournal: !!g.hasJournal, items: g.items || {},
-        extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])) }),
+        extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])),
+        // The road and the Tasks marked by hand (js/acts.js freeMark), as a save keeps them.
+        ...freeRoad(g) }),
     };
     if (!store || memFree !== undefined) { memFree = snap; return; }
     try {

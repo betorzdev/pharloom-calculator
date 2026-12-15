@@ -602,7 +602,9 @@ and Cogwork Core Act 3's), so a bench or a cache with no Act of its own goes by 
 objective's pins take its Act in «Tareas» (Beast in the Bells, at any Bellway station: Act 3), a
 Wishwall or someone who offers wishes their first wish's, and someone in a room only Act 3 has them
 in, Act 3 (Gilly's Act 3 rooms, Ballow at the Diving Bell). With a save
-the Map opens on its Act; Free mode on Act 3. What you pick is kept for that profile while its game
+the Map opens on its Act; Free mode on the Act its marks are in (Progress's road: Act 2 once you mark
+walking into the Citadel, Act 3 once you mark Grand Mother Silk), ringed as a save's, and on Act 3
+while nothing is marked on its road or Tasks yet. What you pick is kept for that profile while its game
 stays in that Act, and once the save reaches the next Act the Map follows it there. A layer with
 nothing up to the Act picked is greyed, its count 0. Then «Whole map» with a save, on at first (see
 below), the area names on or off, and «Show Completed» (the game's own words for the switch on its
@@ -1179,8 +1181,31 @@ In **Free mode** Progress counts what you mark, from a New Game (0% until you ma
 and each missing row has a box to mark it here too (on a Tool marked with its upgrade,
 such as the Curvesickle, the box unmarks both); masks, silk, the Silk Hearts, the Needle, the
 Kit and the Pouch follow what the Inventory sets, and their groups say so, with the way there. The
-line on top says it's Free mode, counting your marks from a New Game, and that the road is the
-guide; the road tab is «The roads to Acts 2 and 3, and to the end».
+line on top says where your marks put you, as with a save («You're in Act 2. Step 1 of 5 to Act 3:
+30 things left.»), and under it that it's Free mode and that the 100%, the road and Tasks count what
+you mark.
+
+**Free mode has an Act**, from what you mark on the road (a New Game is in Act 1). Every step of the
+road has a box, and so has every main objective and wish on Tasks; they're kept in Free mode as a
+save keeps them, so the road, Tasks and the Map read them as they read a save:
+- The road's own diamond on the thread is the step's box: marked, it lights as a step done in a save,
+  and the next step becomes «You are here» and opens. In What's next, a row's numbered diamond is its
+  box (a wish, a Bellshrine, a piece of the snare, a condition; the Faydown Cloak, an Old Heart and the
+  Everbloom are the Inventory's own marks, the same box).
+- Marking a step marks every step before it, on its road and the roads before (one tap on walking
+  into the Citadel is Act 2); unmarking one unmarks every step after it. The Phantom's way, marked,
+  stands for the Bellshrines and the Gate, which are crossed out as in a save; walking into the
+  Citadel marked with neither way marked marks the Bellshrines and the Gate. A step that is a main
+  objective (the Grand Gate, The Great Citadel, Silk and Soul accepted, the Soul Snare, Pale Monarch,
+  Act 3's) is the same mark as its box on Tasks.
+- The road tab is only the road you're on, as with a save; the roads walked fold above it, one line
+  each («The road to Act 2 · 3/3»), and open to unmark a step.
+- On Tasks the box sits in the row's left slot, where a save draws a promised wish's diamond. A wish
+  marked goes to the «Completed» pictures under its wall or person, and one of a later Act than yours
+  is a faded picture under «Later»; a tap on any of those pictures, or on one of the 22 on the main
+  objectives' line, marks or unmarks it. The main objective shown is the first not marked.
+- The Inventory's «Start from» (a New Game, everything maxed) sets only what the Inventory shows: the
+  road's steps, the main objectives and the wishes marked stay as they are.
 
 The whole road, as the game's own rules have it (read from its files, not from a guide), step by
 step, each with what the game says of it and its way onto the Map, as above:
