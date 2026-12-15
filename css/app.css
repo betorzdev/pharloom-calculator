@@ -3289,6 +3289,15 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-netted img { width: 26px; height: 26px; object-fit: contain; }
 :is(.rb-netted, .rb-road-net) img { filter: brightness(1.5); }   /* the dark wicker, at this size */
 .rb-tick { position: absolute; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); border: 1px solid var(--good); border-radius: 50%; background: var(--scene-bg); color: var(--good); }
+/* Free mode (design/146, 1 A): the tick's place is a box of its own over the picture, an empty ring until marked. */
+.rb-tile:has(.rb-box) { position: relative; }
+.rb-box { position: absolute; z-index: 1; left: 10%; top: var(--sp-1); display: grid; place-items: center; width: var(--sp-6); height: var(--sp-6); padding: 0;
+  border: 1px solid var(--accent-line); border-radius: 50%; background: var(--scene-bg); color: var(--line-ctl); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.rb-box:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--muted); outline: none; }
+.rb-box[aria-pressed="true"] { border-color: var(--good); color: var(--good); }
+@media (hover: none) { .rb-box::after { content: ''; position: absolute; inset: calc(var(--sp-2) * -1); } }
+.rb-st .rb-mark { min-height: var(--ctl-sm); }
 /* At the foot of its row: with a name of two lines beside it, a short one stays by its area. */
 .rb-name { align-self: end; font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
 .rb-tile:is(.is-given, .is-net) .rb-name { color: var(--muted); }
@@ -3318,6 +3327,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .is-slot .rb-lure { width: 34px; height: 34px; }
 .is-slot .rb-lure img { width: 24px; height: 24px; }
 .is-slot :is(.rb-tick, .rb-netted) { left: 0; top: 0; }
+.is-slot .rb-box { left: 0; top: var(--sp-2); }
 @media (max-width: 999px) {
   .rb-row { grid-template-columns: 14px minmax(0, 1fr); align-items: start; column-gap: var(--sp-1); border: 0; }
   .rb-row > ul { column-gap: var(--sp-1); }
@@ -3329,7 +3339,8 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .is-slot .rb-name { align-self: start; font-family: var(--font-body); font-size: var(--fs-2xs); line-height: 1.15; }   /* the longest word whole in a quarter of 390 */
   .is-slot .rb-lure { width: 26px; height: 26px; }
   .is-slot .rb-lure img { width: 18px; height: 18px; }
-  .is-slot :is(.rb-netted, .rb-tick) { width: 22px; height: 22px; }
+  .is-slot :is(.rb-netted, .rb-tick, .rb-box) { width: 22px; height: 22px; }
+  .is-slot .rb-box { top: 0; }
   .is-slot .rb-netted img { width: 16px; height: 16px; }
 }
 /* His board as the game shows it, beside the list where both fit, in view all the way down. */

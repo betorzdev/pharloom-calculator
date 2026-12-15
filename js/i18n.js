@@ -784,6 +784,7 @@
     // The Reelbugs (js/app-reelbugs.js). Scratch takes them («entregar», "deliver": QUEST_ROD_DESC).
     rbGiven:        { es: 'Entregados', en: 'Given' },
     rbGivenOne:     { es: 'Entregado', en: 'Given' },
+    rbMark:         { es: 'Marcar como entregado', en: 'Mark as given' },
     rbNet:          { es: 'En la red', en: 'In your net' },
     rbToGive:       { es: '{n} por entregar', en: '{n} to give' },
     rbTakeTo:       { es: 'Llévaselo a', en: 'Take it to' },

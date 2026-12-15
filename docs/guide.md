@@ -404,7 +404,13 @@ is its picture, its name, the area of its best water, of how many («best of 10 
 bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
 waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
-Journal. In Free mode, the sixty as a guide.
+Journal.
+
+In **Free mode** you mark them by hand: where a given one's tick goes, each species has an empty ring, a box of
+its own («Given», «Entregado»); the picture still opens its page, which has the same box. What you mark counts
+as given everywhere: the ring, Scratch's rewards, the switch's figure, each region's count and the Map. Free mode
+has no net. One marked under «What's missing» stays in its place, ticked, until you leave the screen or change
+the view, so the grid doesn't move under your finger and a wrong tap is undone where it is.
 
 **Order** lays them **by region** (at first) or as **Scratch's board**: the sixty in the game's own order, four to
 a row and fifteen rows, numbered, each in the ring its empty place has there, in its region's colour. A gap seen in
@@ -412,7 +418,8 @@ the game is the species in the same place here, with a save or without. None is 
 have is dimmed where it is (there's no Show, nor the box of the net), and the search dims what it doesn't find. On a
 narrow screen, the picture and the name, the rest on its page. With a save that has given twelve or more (before
 that the game shows no gaps) and from 1200 px, his board as the game shows it stays beside the list: what he has and
-the empty rings, each a way to the page of the one that goes there.
+the empty rings, each a way to the page of the one that goes there. In Free mode it's there from the first, and a
+tap on a ring marks that species given, to copy his board from the game.
 
 Tapping a species opens its page: the lure it needs and where that is, its **best waters** one per
 area (four at most) each with its pin, all its waters on the Map at once, how hard it is to reel in
@@ -434,7 +441,7 @@ Necklace in the Choral Chambers at 20%, a Rosary Necklace there at 35%…), and 
 Lifeblood Lure, it's gone. A loop bites again and again, with the rest of what the water holds. Single rosaries
 and junk aren't listed. With a save, a one-off that **has bitten** is ticked, dimmed and without its share, and the
 switch counts them (`3/11`). The game writes it down as it bites, not as it's landed, so the site can't say
-whether you caught it, and doesn't. In Free mode it's all there as a guide, as the species.
+whether you caught it, and doesn't. In Free mode it's all there as a guide, with nothing to mark.
 
 The share is the game's own odds for that water with the lure the species takes, by its files: the
 best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
@@ -1017,7 +1024,7 @@ water on the waves, ticked once you've caught it; search finds them with the lay
 other water where something you lack bites has its mark too: the one you lack that bites most there, with how many
 more you lack on its corner («+2»), and the best waters get a light rim. Its card says the share of the
 bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in, with its share under each. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
+water it lives in, with its share under each; in Free mode, its «Given» box too. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
 picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's
 with «Show Completed», ticked and dimmed). Its card says that it bites only once, what it needs and what else bites there;
 and any water's card lists the strings and bundles among its bites. Scratch's card has what there is to give him and the count, which opens the list,

@@ -68,6 +68,7 @@ the work up reads it first, then the step it's on.
 | 6k | Marks a player's save showed wrong: ways a wish opens, a closed memory, a gauntlet that can't come, map pieces nobody reaches | **Built** (13 Dec; no options drawn, the game's rules) | |
 | 6l | The reelbugs' best waters on the Map: their marks no bigger than the rest | **Built** (13 Dec; Albert chose 1A, 2A) | `139-best-water-variants.html` (drawn, not kept) |
 | 6m | The reelbugs in the game's own order, to find which one is missing | **Built** (14 Dec; Albert chose 1A, 2A, 3A; then 4A) | `141-reelbug-board-variants` (drawn, not kept) |
+| 6n | The reelbugs marked by hand in Free mode: how a box and the species' page share a tap, Scratch's board, the Map card | **Built** (15 Dec; Albert chose 1A, 2B, 3A, 4A, 5A) | `146-free-reelbugs-variants.html` (drawn, not kept) |
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -3162,6 +3163,32 @@ list («Each in its place on Scratch's board…») went out: he didn't want it.
 
 Built: `js/app-reelbugs.js` (`board`, `asHis`, `tile`'s slot), `css/app.css` `.rb-board` and `.rb-his`, `HUES` in
 js/reelbugs.js (data of the game's, so it isn't in the tokens). His board shows from twelve given, as the game's gaps.
+
+## Step 6n · The reelbugs marked by hand in Free mode
+
+15 December 2026. Free mode is some 40% of the site's views, many of them console players marking their game by
+hand, and its Reelbugs were a guide only: no tick, the regions' counts totals, Scratch's rewards still. Albert
+chose what to build: a tap marks a species given (its tick, as a save's), and the counts, the rewards, «What's
+missing · Everything» and the Map follow. The question was how marking and opening a species share a tap.
+
+`146-free-reelbugs-variants.html` (the real screen in Free mode, a prototype of the marks working, both orders, the
+species' page and its Map card, at 1440 and 390): 1 · mark or open, **A** a box of its own where a given one's tick
+goes, the picture still opening the page (which has the box too), B the picture marks and the name opens, C only from
+the page. 2 · Scratch's board beside the list, A as with a save (from twelve given, a ring opens the page), **B** in
+Free mode there from the first, a ring marking its species, to copy his board from the game. 3 · the Map card, **A**
+one box in the foot, as a piece's, B also one on each row of «Also bites here». 4 · the box's word, **A** «Given»
+(«Entregado»), what a save's tick and Scratch's count say, B «Got». 5 · one marked under «What's missing», **A** stays
+in place, ticked, until you leave the screen or change the view (the grid doesn't move under the finger, a wrong tap
+is undone there), B leaves at once.
+
+### Decision (15 December 2026)
+
+Albert chose **1A, 2B, 3A, 4A and 5A**.
+
+Built: `js/app-reelbugs.js` (`freeGame`, read as a save's with no net and no one-off said to have bitten; `tile`'s
+`.rb-box`, `asHis`, the page's `.rb-mark`, the card's box, `rbMark`, `justMarked`), `css/app.css` `.rb-box`, and
+`reelGiven` written in `pharloom.progress` by `App.setFreeGame` (`js/app-saves.js`), the key a save keeps them in, so
+the Map and the phone hand-off read it as they read a save's. The fished items stay a guide.
 
 ## Step 1h · Sea of Sorrow being added
 

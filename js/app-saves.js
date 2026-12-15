@@ -727,7 +727,7 @@
         masks: int(g.masks, top.masks), spools: int(g.spools, top.spools), hearts: int(g.hearts, top.hearts), build: { hunterStage: stage },
         everbloom: !!g.everbloom, pieces: g.pieces.map((i) => F.pieceKey(SS.collectibles.PIECES[i])),
         purse: g.purse || {}, silkeaters: g.silkeaters || 0, rosaries: g.rosaries || 0, shards: g.shards || 0, farsight: !!g.farsight, hasJournal: !!g.hasJournal, items: g.items || {},
-        extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])) }),
+        extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])), reelGiven: g.reelGiven || [] }),
     };
     if (!store || memFree !== undefined) { memFree = snap; return; }
     try {
