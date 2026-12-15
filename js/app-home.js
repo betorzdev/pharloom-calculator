@@ -183,20 +183,27 @@
 
   /* Free mode: the bench card a save shows, unlit (design/03-redesign.md, step 3, "the ghost
      bench"): «Resting at» over the kingdom, Hornet in silhouette, the four figures waiting, and
-     the one thing to do. The card takes the file dropped on the screen (js/app-saves.js). */
+     the one thing to do. The card takes the file dropped on the screen (js/app-saves.js).
+     Once something is marked (App.freeMarked; step 3, Free mode's marks: 1 A, 2 B, 3 B), «Free
+     mode» over the kingdom, Hornet lit on her bench, the figures from the marks (Completion as
+     Progress counts it), and Import as it was; the place stays faint, as no save told it. */
+  const unknown = '?';   // what no save has told yet
+  // The Journal's figure in Free mode: the entries marked complete (js/app-journal.js App.journalCount).
+  const freeBook = () => { const c = App.journalCount && App.journalCount(); return c ? c.done : unknown; };
   function invite() {
-    const unknown = '?';   // what no save has told yet
-    const fig = (k, v, nt = false) => `<span class="hm-fig"><span class="hm-fig-k"${nt ? NT : ''}>${esc(k)}</span><b>${v}</b></span>`;
-    return `<div class="hm-card is-ghost hm-invite">
-        <p class="hm-sup">${esc(t('homeRest'))}</p><p class="hm-area"${NT}>${esc(t('homeKingdom'))}</p>
+    const f = App.freeGame(), marked = App.freeMarked(f);
+    const fig = (k, v, nt = false, on = false) => `<span class="hm-fig${on ? ' is-on' : ''}"><span class="hm-fig-k"${nt ? NT : ''}>${esc(k)}</span><b>${v}</b></span>`;
+    const book = marked ? freeBook(f) : unknown;
+    return `<div class="hm-card is-ghost hm-invite${marked ? ' is-marked' : ''}">
+        <p class="hm-sup">${esc(t(marked ? 'freeMode' : 'homeRest'))}</p><p class="hm-area"${NT}>${esc(t('homeKingdom'))}</p>
         ${rest('')}
         <div class="hm-figs">
-          ${fig(t('completion'), unknown)}
-          ${fig(t('homeJournal'), `${unknown}<span class="u">/${num(SS.completion.bookNeed(null))}</span>`, true)}
-          ${fig(t('cat_masks'), unknown)}
-          ${fig(t('rosaries'), unknown, true)}
+          ${marked ? fig(t('completion'), `${num(Math.floor(CP.count(App.freeView(f)).total))}<span class="u">${esc(pctSpace().trim() || '%')}</span>`, false, true) : fig(t('completion'), unknown)}
+          ${fig(t('homeJournal'), `${book === unknown ? unknown : num(book)}<span class="u">/${num(SS.completion.bookNeed(null))}</span>`, true, book !== unknown)}
+          ${fig(t('cat_masks'), marked ? num(5 + f.masks) : unknown, false, marked)}
+          ${fig(t('rosaries'), marked ? num(f.rosaries || 0) : unknown, true, marked)}
         </div>
-        <p class="hm-ghost">${esc(t('homeGhost'))}</p>
+        ${marked ? '' : `<p class="hm-ghost">${esc(t('homeGhost'))}</p>`}
         <div class="hm-invite-acts">
           <button type="button" class="btn btn-primary" data-act="homeImport">${esc(t('homeInviteBtn'))}</button>
         </div>

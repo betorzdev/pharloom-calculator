@@ -2164,7 +2164,8 @@ design/03-redesign.md, step 6e). The sixty reelbugs (`Collectable Item Reelbug` 
 holds with its weights, and where each water is, from the game's files: `tools/extract-reelbugs.py` →
 `kb/data/game/reelbugs.json` → `tools/gen-reelbugs.js` → `js/reelbugs.js` (60 species, 153 waters in
 140 rooms). `js/savefile.js` reads those given (`ReelbugsDeposited`) and in the net (`reelGiven`,
-`reelNet`), and they travel in the phone hand-off.
+`reelNet`), and they travel in the phone hand-off. In Free mode the species given are marked by hand into the
+same `reelGiven` (15 December 2026, design/03-redesign.md step 6n); the net and the one-offs stay a guide there.
 - **The odds** are of a bite, each weight over its group's with the lure the species takes. The Lava Lure
   is for the eight that live only in lava, the Lifeblood Lure for five; the other 47 take the Linecaster's own.
 - **Scratch's rewards**: 12 (Reeler's Rite, the third Memory Locket), 22 Lava Lure, 36 Bedchamber Key,
@@ -2209,7 +2210,7 @@ step 6g; asked for on Reddit). From the game's code (`ReelbugSource`, `SurfaceWa
   of the eleven, true or false; the rooms weren't visited since the patch. The mechanism is the one of every other
   room's bool, which those saves do show. No row, or false, is «hasn't bitten yet».
 - `js/savefile.js` `reelOnce` (the rooms), in the phone hand-off as bits, so in its fingerprint. A slot kept before reads
-  it from its kept save at the next start, in silence. Free mode has no hand marks for fishing: a guide.
+  it from its kept save at the next start, in silence. Free mode has no hand marks for the one-offs: a guide.
 - Two of the waters (Hang_01, Under_07b) hold no species, so they're on the Map only for this.
 
 **Sea of Sorrow's Tools and Crest** (12 December 2026, feat/bay-tools; 1.1.33339). Where and how each

@@ -158,6 +158,70 @@ test('the phone: an empty profile, the same game again, four full and the pick, 
   ]);
 });
 
+/* Free mode's marks (slot 0 in the id): to the phone's Free mode, replacing its marks, asked first
+   when it has its own. Its keys as js/app-saves.js setFreeGame writes them; NEW is its New Game. */
+const NEW = { ...F.gameOf({}), tools: [], crests: ['hunter'], skills: [], arts: [], needle: 0, kit: 0, pouch: 0, masks: 0, spools: 0, hearts: 0, build: { hunterStage: 1 } };
+const freeOf = (g) => ({
+  'pharloom.owned': JSON.stringify({ tools: g.tools, crests: g.crests, skills: g.skills, arts: g.arts }),
+  'pharloom.progress': JSON.stringify({ needle: g.needle, kit: g.kit, pouch: g.pouch, masks: g.masks, spools: g.spools, hearts: g.hearts, build: g.build,
+    everbloom: !!g.everbloom, pieces: g.pieces.map((i) => F.pieceKey(CO.PIECES[i])), purse: {}, items: {} }),
+});
+test("Free mode's marks: to the phone's Free mode, asked first when it has its own, told as from: 'free'", async () => {
+  const marks = freeOf({ ...NEW, tools: every(Object.keys(CO.TOOLS), 2), crests: ['hunter', 'reaper'], needle: 2, masks: 3, pieces: every(CO.PIECES.map((_, i) => i), 3) });
+  assert.strictEqual(H.marked({}, NEW), false, 'never marked');
+  assert.strictEqual(H.marked(freeOf(NEW), NEW), false, 'a New Game written');
+  assert.strictEqual(H.marked({ ...marks, 'pharloom.build': 'v=1' }, NEW), true);
+  assert.deepStrictEqual(Object.keys(H.freeKeys({ ...marks, 'pharloom.build': 'v=1', 'pharloom.run': '{}' })).sort(), ['pharloom.owned', 'pharloom.progress']);
+
+  const bytes = await H.encode(marks, [0xde, 0xad, 0xbe, 0xef, 0]);
+  assert.ok(bytes.length < 300, `a Free mode code stays small (${bytes.length} bytes)`);
+  const qr = H.fromHash('#n=' + H.toDigits(bytes));
+  const { track, sent } = trackOf();
+  const tell = (o) => { const [name, props] = H.eventOf(o); track(name, props); };
+
+  // A phone that never marked anything: straight in.
+  const store = memory();
+  const first = await H.arrive(qr, { store, S, blank: NEW });
+  assert.deepStrictEqual(first, { result: 'ok', via: 'qr', from: 'free', n: 0 });
+  tell(first);
+  assert.strictEqual(S.read(store).active, 0);
+  assert.deepStrictEqual(F.gameOf(S.snapshot(store)), F.gameOf(marks));
+  assert.strictEqual(store.getItem('pharloom.meta'), null, 'Free mode carries no profile');
+  const again = await H.arrive(qr, { store, S, blank: NEW });
+  assert.deepStrictEqual(again, { result: 'same', via: 'qr', from: 'free', n: 0 });
+  tell(again);
+
+  // A phone in profile 2, its Free mode with marks of its own (and a build to try): asked; the profiles untouched.
+  const phone = memory();
+  const own = F.snapOf(F.gameOf(fixture()), F.metaOf(fixture()));
+  S.importTo(phone, 2, own);
+  S.select(phone, 2);
+  S.select(phone, 0);
+  for (const [k, v] of Object.entries({ ...freeOf({ ...NEW, tools: ['straight-pin'] }), 'pharloom.build': 'v=1&crest=reaper' })) phone.setItem(k, v);
+  S.select(phone, 2);
+  const link = H.fromHash('#g=' + H.toB64(bytes));
+  const asked = await H.arrive(link, { store: phone, S, blank: NEW });
+  assert.strictEqual(asked.result, 'ask');
+  assert.strictEqual(asked.from, 'free');
+  tell(asked);
+  assert.strictEqual(S.read(phone).active, 2, 'nothing changed before the answer');
+  assert.strictEqual(H.pick(asked, 1, { store: phone, S }), null, 'Free mode\'s marks never go into a profile');
+  const picked = H.pick(asked, 0, { store: phone, S });
+  assert.deepStrictEqual(picked, { result: 'pick', via: 'link', from: 'free', n: 0 });
+  tell(picked);
+  assert.strictEqual(S.read(phone).active, 0);
+  assert.deepStrictEqual(F.gameOf(S.snapshot(phone)), F.gameOf(marks));
+  assert.strictEqual(phone.getItem('pharloom.build'), 'v=1&crest=reaper', 'the build to try stays');
+  assert.deepStrictEqual(F.gameOf(S.list(phone).find((x) => x.n === 2).snap), F.gameOf(own), 'profile 2 untouched');
+
+  assert.deepStrictEqual(sent, [
+    { name: 'phone-arrive', props: { result: 'ok', via: 'qr', from: 'free' } },
+    { name: 'phone-arrive', props: { result: 'same', via: 'qr', from: 'free' } },
+    { name: 'phone-arrive', props: { result: 'ask', via: 'link', from: 'free' } },
+    { name: 'phone-pick', props: { via: 'link', from: 'free' } },
+  ]);
+});
+
 test("a browser that can't inflate says so, and Footworn hears 'old'", async () => {
   const bytes = await H.encode(fixture(), ID);
   const keep = globalThis.DecompressionStream;

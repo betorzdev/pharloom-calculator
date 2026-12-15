@@ -99,6 +99,10 @@
     impTitle:       { es: 'Importar al Perfil {n}', en: 'Import into Profile {n}' },
     impMobile:      { es: 'Tus archivos guardados están en el ordenador donde juegas: abre esta web allí, importa tu partida y escanea su código con el móvil, o pásate el archivo a este dispositivo.',
                       en: 'Your save files are on the computer you play on: open this site there, import your game and scan its code with your phone, or move the file to this device.' },
+    /* For console players (no save file they can reach): Free mode is how they follow their game.
+       «Inventario» / «Inventory» is PANE_INVENTORY; the link carries it. */
+    impConsole:     { es: '¿Juegas en consola? Marca tu partida a mano en el {inv} y el Mapa, en el Modo libre.',
+                      en: 'Playing on a console? Mark your game by hand in the {inv} and on the Map, in Free mode.' },
     impOs:          { es: 'Tu sistema', en: 'Your system' },
     /* Your game on your phone (js/app-handoff.js): the computer shows a QR code, the phone keeps the
        game. No game text for any of it (the game knows no phones): written for context, a profile
@@ -119,6 +123,10 @@
     handoffBad:     { es: 'No se puede leer este código: escanéalo otra vez', en: 'This code can\'t be read: scan it again' },
     handoffOld:     { es: 'Este navegador no puede leer el código: actualízalo o prueba con otro', en: 'This browser can\'t read the code: update it or try another one' },
     handoffAsk:     { es: 'Los cuatro perfiles tienen otras partidas. ¿Cuál sustituye?', en: 'All four profiles hold other games. Which one does it replace?' },
+    // Free mode's marks handed over (js/app-handoff.js): they replace the phone's Free mode's.
+    handoffFreeAsk: { es: 'El Modo libre de este móvil ya tiene cosas marcadas. ¿Las sustituyes por las de tu PC?', en: 'Free mode on this phone already has things marked. Replace them with your PC\'s?' },
+    handoffFreeReplace: { es: 'Sustituir', en: 'Replace' },
+    handoffFreeArrived: { es: 'Modo libre, al día desde tu PC', en: 'Free mode, up to date from your PC' },
     cancel:         { es: 'Cancelar', en: 'Cancel' },   // CTRL_CANCEL
     /* The steps say it in few words (design/121): the keys go in a row, not in a sentence. */
     impStep1:       { es: 'Copia la carpeta', en: 'Copy the folder' },
@@ -297,6 +305,9 @@
     mapFindNone:    { es: 'Nada con ese nombre en el mapa.', en: 'Nothing by that name on the map.' },
     mapMark:        { es: 'Marcar como conseguido', en: 'Mark as had' },
     mapUnmark:      { es: 'Desmarcar', en: 'Unmark' },
+    // Free mode, a Tool's card whose slot it shares with its upgrade: which of the two is marked.
+    mapTwinHad:     { es: 'Conseguido: {tool}, aún sin su mejora', en: 'Got: {tool}, not its upgrade yet' },
+    mapTwinUp:      { es: 'Conseguido con su mejora: {tool}', en: 'Got with its upgrade: {tool}' },
     mapFight:       { es: 'Luchar en Combate', en: 'Fight it in Combat' },
     mapCardClose:   { es: 'Cerrar', en: 'Close' },
     /* The Map's admin mode (js/app-map-admin.js, #…&admin=1): for the maintainer, not a visitor's screen. */
@@ -780,12 +791,20 @@
     hjByBook:       { es: 'Como el Diario', en: 'Journal order' },
     hjDone:         { es: 'Completado', en: 'Completed' },   // COMPLETED
     hjUnseen:       { es: 'Aún sin encontrar', en: 'Not encountered yet' },   // after ENCOUNTERED, as hjState_unseen
+    // Free mode's marks on an entry's card: the game's ENCOUNTERED and COMPLETED (hjDone), and the one before them.
+    hjMarkUnseen:   { es: 'Sin encontrar', en: 'Not encountered' },   // after ENCOUNTERED, as hjUnseen
+    hjMarkSeen:     { es: 'Encontrado', en: 'Encountered' },   // ENCOUNTERED
+    hjMarkAs:       { es: 'Marcar en tu Diario', en: 'Mark in your Journal' },   // the Journal as the pane names it
+    hjAllDone:      { es: 'Todo completado', en: 'All completed' },   // after COMPLETED
+    hjFreeLead:     { es: 'Modo libre: tu Diario, marcado a mano desde una partida nueva. Abre una entrada para marcarla.',
+      en: 'Free mode: your Journal, marked by hand from a New Game. Open an entry to mark it.' },
     hjNotesDefeat:  { es: 'Derrota {0} más para completar las notas de caza.', en: 'Defeat {0} more to complete the hunter\'s notes.' },   // NOTES_DEFEAT
     hjFind:         { es: 'Buscar en el Diario: un bicho, una zona', en: 'Search the Journal: a bug, an area' },
     hjNone:         { es: 'Nada con ese nombre en el Diario.', en: 'Nothing by that name in the Journal.' },
     // The Reelbugs (js/app-reelbugs.js). Scratch takes them («entregar», "deliver": QUEST_ROD_DESC).
     rbGiven:        { es: 'Entregados', en: 'Given' },
     rbGivenOne:     { es: 'Entregado', en: 'Given' },
+    rbMark:         { es: 'Marcar como entregado', en: 'Mark as given' },
     rbNet:          { es: 'En la red', en: 'In your net' },
     rbToGive:       { es: '{n} por entregar', en: '{n} to give' },
     rbTakeTo:       { es: 'Llévaselo a', en: 'Take it to' },
@@ -943,7 +962,7 @@
     pgFoundNoPin:   { es: 'Se encuentra en la zona', en: 'Found in the area' },
     /* Free mode with the Inventory's marks (design/41, 6 A). */
     pgHereFreeK:    { es: 'Modo libre.', en: 'Free mode.' },
-    pgHereFree:     { es: 'El 100 % cuenta lo que marcas aquí o en el Inventario; el camino es la guía.', en: 'The 100% counts what you mark here or in the Inventory; the road is the guide.' },
+    pgHereFree:     { es: 'El 100 %, el camino y las Tareas cuentan lo que marcas aquí o en el Inventario.', en: 'The 100%, the road and Tasks count what you mark here or in the Inventory.' },
     pgLadderNote:   { es: 'Esto se fija en el Inventario:', en: 'This is set in the Inventory:' },
     /* The 100% tab (4 A), and the guide without a save (5 A) */
     pgInCats:       { es: 'en {n} categorías', en: 'in {n} categories' },

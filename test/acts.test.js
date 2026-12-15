@@ -320,3 +320,72 @@ test("Act 3's road to the end: the main objectives in the game's order, the Old 
   road = A.end({ act: 3, endings: ['sister-of-the-void'] });
   assert.deepEqual([road.done, road.total], [8, 8]);
 });
+
+/* Free mode's road marked by hand (design/144, all A): a step marks the ones before it, unmarking
+   clears the ones after, the Phantom's way stands for the Bellshrines and the Gate, and a step that
+   is a main objective is the same mark as its wish on Tasks. */
+const marked = (g) => A.FREE_ORDER.filter((k) => A.freeHas(g, k));
+const wishOf = (q) => CO.WISHES.findIndex((w) => w[2][0] === 'quest' && w[2][1] === q);
+
+test('Free mode: a step marked marks every step before it, and the Act is the change of Act marked', () => {
+  const g = A.freeMark({}, 'step:3:pieces');
+  assert.equal(g.act, 2);
+  assert.deepEqual(marked(g), ['2:bellshrines', '2:grand-gate', '2:citadel', '3:unlock', '3:offer', '3:pieces']);
+  assert.equal(g.bellshrines.length, 5);
+  assert.ok(g.lastJudge && g.snareOffered);
+  // Its road is the one to Act 3, on its fourth step; the road to Act 2 is walked, whole.
+  const { walked, road } = A.freeRoads(g);
+  assert.equal(road.act, 3);
+  assert.equal(road.steps.findIndex((s) => !s.ok), 3);
+  assert.equal(walked.length, 1);
+  assert.equal(walked[0].done, walked[0].total);
+  assert.equal(A.freeMark(g, 'step:3:silk').act, 3);
+});
+
+test('Free mode: unmarking a step clears the ones after it, across roads', () => {
+  const g = A.freeMark(A.freeMark({}, 'step:end:escape'), 'step:2:grand-gate');
+  assert.equal(g.act, 1);
+  assert.deepEqual(marked(g), ['2:bellshrines']);
+  assert.deepEqual(g.quests, []);
+});
+
+test("Free mode: the Phantom's way skips the Bellshrines and the Gate", () => {
+  let g = A.freeMark(A.freeMark({}, 'step:2:phantom'), 'step:2:citadel');
+  assert.equal(g.act, 2);
+  assert.deepEqual(g.bellshrines, []);
+  assert.equal(g.lastJudge, false);
+  const walked = A.freeRoads(g).walked[0];
+  assert.ok(step(walked, 'bellshrines').bypassed && step(walked, 'grand-gate').bypassed);
+  // Unmarked with neither step marked, the Citadel goes too.
+  g = A.freeMark(g, 'step:2:phantom');
+  assert.equal(g.act, 1);
+  // Marked with no way at all, the Citadel marks the Bellshrines and the Gate.
+  assert.deepEqual(marked(A.freeMark({}, 'step:2:citadel')), ['2:bellshrines', '2:grand-gate', '2:citadel']);
+});
+
+test('Free mode: a main objective is its step, and a wish its quest', () => {
+  const gate = wishOf('Grand Gate Bellshrines');
+  const g = A.freeMark({}, 'wish:' + gate);
+  assert.ok(g.wishes.includes(gate));
+  assert.deepEqual(marked(g), ['2:bellshrines', '2:grand-gate']);
+  assert.ok(A.freeMark({}, 'step:2:citadel').wishes.includes(wishOf('Citadel Seeker')));
+  // The Dark Below is its third stage's wish; the last step, the ending and the Everbloom.
+  const end = A.freeMark({}, 'step:end:last-dive');
+  assert.ok(end.wishes.includes(wishOf('Diving Bell Pt3 Descend')));
+  assert.ok(end.endings.includes('sister-of-the-void') && end.everbloom);
+  assert.equal(A.freeRoads(end).road.done, A.freeRoads(end).road.total);
+  // A wish that isn't a step: its own mark and its quest, and back.
+  const fleas = CO.WISHES.findIndex((w) => w[4].en === 'The Lost Fleas');
+  const w = A.freeMark({}, 'wish:' + fleas);
+  assert.deepEqual([w.wishes, w.act], [[fleas], 1]);
+  assert.ok(w.quests.length > 0);
+  assert.deepEqual(A.freeMark(w, 'wish:' + fleas).quests, []);
+});
+
+test("Free mode's marks keep a save's shape: gameOf reads them back", () => {
+  const g = A.freeMark({}, 'step:3:ready');
+  const snap = { 'pharloom.progress': JSON.stringify({ ...g, wishes: g.wishes.map((i) => F.pieceKey(CO.WISHES[i])) }) };
+  const back = F.gameOf(snap);
+  for (const k of ['act', 'quests', 'bellshrines', 'lastJudge', 'snareOffered', 'snarePieces', 'snareReady']) assert.deepEqual(back[k], g[k], k);
+  assert.deepEqual(back.wishes.sort((a, b) => a - b), [...g.wishes].sort((a, b) => a - b));
+});

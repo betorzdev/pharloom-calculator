@@ -7,7 +7,10 @@
    there (step 6j), what a water gives once at that water with a switch of its own, and one species'
    waters with its share in each (step 6f).
    The data and the odds are js/reelbugs.js; what Scratch has, what's in the net and which one-offs have
-   bitten, the save's (js/savefile.js reelGiven, reelNet, reelOnce). In Free mode, the whole of it as a guide. */
+   bitten, the save's (js/savefile.js reelGiven, reelNet, reelOnce). In Free mode, the species given are
+   marked by hand (step 6n, design/146: a box where a given one's tick goes, on its page, on Scratch's
+   board and on its card on the Map), kept as a save keeps them (reelGiven in pharloom.progress,
+   js/app-saves.js App.setFreeGame); the net and what a water gives once stay a guide. */
 (() => {
   'use strict';
   const SS = globalThis.SS, App = SS.app, RB = SS.reelbugs, R = SS.rooms, CO = SS.collectibles, D = SS.data, SP = SS.spots;
@@ -17,6 +20,11 @@
   const areaName = (a) => (a && CO.AREAS[a] ? pick(CO.AREAS[a]) : '');
   const art = (id) => `assets/icons/reelbugs/${id}.webp`;
   const ALL = RB.BUGS.length;
+  // Free mode's marks, read as a save's: what Scratch has, by hand; nothing in the net, no one-off said to have bitten.
+  const freeGame = () => { if (App.game() || !App.freeGame) return null; const f = App.freeGame(); return f ? { ...f, reelNet: [], reelOnce: [], reelRead: true, free: true } : null; };
+  const isFree = (g) => !!g && !!g.free;
+  // Marked under What's missing: kept in place, ticked, until the list is drawn anew (leaving, or another view; design/146, 5 A).
+  let justMarked = new Set();
 
   /* Scratch's rewards (js/reelbugs.js GIFTS), each by its check and so its mark on the Map, and the
      lures two of them lead to. */
@@ -39,8 +47,8 @@
 
   const given = (id, g) => !!g && g.reelGiven.includes(id), net = (id, g) => !!g && g.reelNet.includes(id);
   const had = (id, g) => given(id, g) || net(id, g);
-  // A slot kept before the site read them says nothing of them: a guide, as in Free mode (its notice asks for the save again).
-  const read = (g) => (g && g.reelRead ? g : null);
+  // A slot kept before the site read them says nothing of them: a guide (its notice asks for the save again). Free mode, its marks.
+  const read = (g) => (g && g.reelRead ? g : freeGame());
   const hasLure = (k, g) => !!g && g.extras.includes(LURES[k].i);
   // What a water waits for (js/reelbugs.js WATERS waits): the wish's place among js/collectibles.js WISHES, and whether a game has it.
   const wishAt = (x) => CO.WISHES.findIndex((w) => same(w[2], ['quest', x.wish]));
@@ -67,7 +75,7 @@
       .map(([scene, x, y, kind, group, , pc]) => ({ key: 'reelonce:' + scene, scene, x, y, kind, group, chance: pc / 100, area: R.areaOf(scene), thing: c.id })).sort((a, b) => b.chance - a.chance) };
   });
   const THING = new Map(THINGS.map((x) => [x.id, x])), ONCE = THINGS.flatMap((x) => x.once);
-  const bitten = (o, g) => !!g && g.reelOnce.includes(o.scene);
+  const bitten = (o, g) => !!g && !g.free && g.reelOnce.includes(o.scene);
 
   /* ── The list ── */
   const pinBtn = (act, value, label) => `<button type="button" class="pg-onmap" data-act="${act}" data-value="${esc(value)}" aria-label="${esc(label)}" title="${esc(t('mapOnMap'))}">${App.pin}</button>`;
@@ -82,13 +90,16 @@
     <button type="button" class="btn rb-net-go" data-act="mapShow" data-value="${SCRATCH.mark}" title="${esc(t('mapOnMap'))}"><img src="${SCRATCH.art}" alt=""><span>${esc(takeTo(g.reelNet.length))}</span>${App.pin}</button></section>`;
   /* A species: its picture (its page) with the lure it needs, its name, and where it bites most, of how
      many waters, with a way to them on the Map; one in the net, dimmed with the net; one given, its tick.
+     In Free mode the tick's place is a box of its own, empty until marked; the picture still opens the page.
      `slot`: on Scratch's board, in the ring of its empty place there, and out of reach if the search leaves it out. */
   function tile(b, g, slot) {
     const xs = watersOf(b.id), w = xs[0], name = pick(b.name), k = RB.lureOf(b.id), st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
     const where = st === 'given' ? '' : st === 'net' ? `<span>${esc(t('rbNet'))}</span>`
       : `<span${NT}>${esc(areaName(w.area))}</span>${!slot && xs.length > 1 && !offMap(b.id).length ? `<span>${esc(t('rbBestOf', { n: num(xs.length) }))}</span>` : ''}<span class="rb-at"><b${slot ? ` title="${esc(t('rbBites', { pct: pct(w.chance) }))}"` : ''}>${pct(w.chance)}</b>${pinBtn('rbMap', b.id, t('mapOnMap') + ': ' + name)}</span>`;
+    const free = isFree(g);
+    const box = free ? `<button type="button" class="rb-box" data-act="rbMark" data-value="${b.id}" aria-pressed="${st === 'given'}" aria-label="${esc(t('rbMark') + ': ' + name)}" title="${esc(t('rbMark'))}">${App.tick}</button>` : '';
     return `<li class="rb-tile is-${st}${slot ? ' is-slot' : ''}"${slot ? ` style="--hue:${RB.HUES[b.hint]}"${slot.out ? ' inert' : ''}` : ''}><button type="button" class="rb-pic" data-act="rbPick" data-value="${b.id}" aria-label="${esc(name)}">
-        <img src="${art(b.id)}" alt="" loading="lazy">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}${st === 'given' ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>
+        <img src="${art(b.id)}" alt="" loading="lazy">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}${st === 'given' && !free ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>${box}
       <span class="rb-name"${NT}>${esc(name)}</span><span class="rb-where">${where}</span></li>`;
   }
   /* By region, in the game's order, each as wide as what it holds. The search, in both languages and
@@ -109,13 +120,14 @@
   }
   /* And his board itself beside it, as the game shows it: what he has and the rings still empty, which it
      only leaves once Reeler's Rite is done (CollectableItemReelbugList). A ring opens the page of the one that
-     goes there: for the mouse alone, the list has the same buttons. */
-  const asHis = (g) => (!g || g.reelGiven.length < GIFTS[0].n ? '' : `<div class="rb-his" aria-hidden="true"><b${NT}>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}</b><ul>${RB.BUGS.map((b) =>
-    `<li><button type="button" tabindex="-1" data-act="rbPick" data-value="${b.id}" title="${esc(pick(b.name))}">${given(b.id, g) ? `<img src="${art(b.id)}" alt="">` : `<i style="--hue:${RB.HUES[b.hint]}"></i>`}</button></li>`).join('')}</ul></div>`);
+     goes there: for the mouse alone, the list has the same buttons. In Free mode it's there from the first and a
+     ring marks its species, to copy his board as the game shows it (design/146, 2 B). */
+  const asHis = (g) => (!g || (g.reelGiven.length < GIFTS[0].n && !isFree(g)) ? '' : `<div class="rb-his" aria-hidden="true"><b${NT}>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}</b><ul>${RB.BUGS.map((b) =>
+    `<li><button type="button" tabindex="-1" data-act="${isFree(g) ? 'rbMark' : 'rbPick'}" data-value="${b.id}" title="${esc(pick(b.name))}">${given(b.id, g) ? `<img src="${art(b.id)}" alt="">` : `<i style="--hue:${RB.HUES[b.hint]}"></i>`}</button></li>`).join('')}</ul></div>`);
   function shelf(g) {
     if (onBoard()) return board(g);
     const q = fold(query.trim()), missing = !!g && !prefs.rbAll && !q, is = found(q);
-    const keep = (b) => (!missing || !had(b.id, g)) && is(b);
+    const keep = (b) => (!missing || !had(b.id, g) || justMarked.has(b.id)) && is(b);
     const by = new Map();
     for (const b of RB.BUGS) by.set(b.place, [...(by.get(b.place) || []), b]);
     const html = [...by].map(([k, xs]) => {
@@ -190,7 +202,8 @@
       .concat(best.map((w) => row(areaName(w.area), w.chance, pinBtn('mapShow', waterKey(b.id, w), t('mapOnMap') + ': ' + areaName(w.area)))));
     const likes = (b.likes || []).map((id) => D.TOOLS.find((x) => x.id === id)).filter(Boolean);
     const st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
-    const state = !g ? '' : st === 'given' ? `<p class="sh-state is-got">${App.tick}<span>${esc(t('rbGivenOne'))}</span></p>`
+    const state = isFree(g) ? `<p class="sh-state"><button type="button" class="check rb-mark" data-act="rbMark" data-value="${b.id}" aria-pressed="${given(b.id, g)}"><span class="check-box" aria-hidden="true">${App.tick}</span><span>${esc(t('rbGivenOne'))}</span></button></p>`
+      : !g ? '' : st === 'given' ? `<p class="sh-state is-got">${App.tick}<span>${esc(t('rbGivenOne'))}</span></p>`
       : st === 'net' ? `<p class="sh-state"><img src="${NET}" alt=""><span>${esc(t('rbNet'))}</span></p>`
       : `<p class="sh-state"><i class="sh-dot" aria-hidden="true"></i><span>${esc(t('invMissing'))}</span></p>`;
     const row4 = Math.floor(RB.BUGS.indexOf(b) / ROW) + 1;
@@ -200,7 +213,7 @@
       <div class="sh-id"><p class="sh-sub"><span${NT}>${esc(pick(RB.PLACES[b.place]))}</span><span>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}, ${esc(t('rbRow', { n: num(row4) }))}</span></p>${state}
       ${st === 'net' ? `<p class="rb-st">${step(SCRATCH.mark, SCRATCH.art, t('rbTakeTo') + ' ' + SCRATCH.name())}</p>` : ''}</div></div>
       <div class="sh-body">${LURES[k] ? `<p class="rb-st"><span>${esc(t('rbAsks'))}</span>${step(LURES[k].mark, LURES[k].art, LURES[k].name(), NT)}</p>` : ''}
-      ${st === 'given' ? '' : `<div class="rb-waters"><p class="lbl">${esc(t('rbWhere'))}</p><ul>${rows.join('')}</ul>
+      ${st === 'given' && !isFree(g) ? '' : `<div class="rb-waters"><p class="lbl">${esc(t('rbWhere'))}</p><ul>${rows.join('')}</ul>
       ${xs.length > 1 ? `<button type="button" class="btn rb-all" data-act="rbMap" data-value="${b.id}">${App.pin}${esc(t('rbAllWaters', { n: num(xs.length) }))}</button>` : ''}</div>`}
       <ul class="rb-facts"><li>${pips}<span>${esc(t('rbHard' + b.hard))}</span></li>${likes.length ? `<li><img src="assets/icons/tools/${likes[0].id}.webp" alt=""><span>${esc(t('rbLikes', { tool: pick(likes[0].name) }))}</span></li>` : ''}</ul></div></dialog>`;
   }
@@ -208,10 +221,10 @@
   App.screens.reelbugs = (sec) => {
     const g = read(App.game());
     // Drawn while another screen shows, the modal would lock that one: leaving closes it for good.
-    if (prefs.view !== 'reelbugs') sheetOf = null;
+    if (prefs.view !== 'reelbugs') { sheetOf = null; justMarked = new Set(); }
     const other = !!prefs.rbOther, of = (n, all) => (g ? num(n) + '/' : '') + num(all);
-    // The two lists: the species, caught; what else bites, the one-offs that have bitten.
-    const side = `<div class="seg rb-side" role="group" aria-label="${esc(t('rbSides'))}">${[['', 'navReelbugs', of(g ? g.reelGiven.length + g.reelNet.length : 0, ALL)], ['1', 'rbOther', of(ONCE.filter((o) => bitten(o, g)).length, ONCE.length)]]
+    // The two lists: the species, caught; what else bites, the one-offs that have bitten (in Free mode, how many).
+    const side = `<div class="seg rb-side" role="group" aria-label="${esc(t('rbSides'))}">${[['', 'navReelbugs', of(g ? g.reelGiven.length + g.reelNet.length : 0, ALL)], ['1', 'rbOther', isFree(g) ? num(ONCE.length) : of(ONCE.filter((o) => bitten(o, g)).length, ONCE.length)]]
       .map(([v, k, n]) => `<button type="button" data-act="rbSide" data-value="${v}" aria-pressed="${other === !!v}"><span>${esc(t(k))} <i>${n}</i></span></button>`).join('')}</div>`;
     const pair = (id, act, label, opts) => `<div class="hj-pair"><span class="lbl" id="rb-${id}-l">${esc(t(label))}</span><div class="seg sm" role="group" aria-labelledby="rb-${id}-l">${opts
       .map(([v, on, text]) => `<button type="button" data-act="${act}" data-value="${v}" aria-pressed="${on}">${esc(text)}</button>`).join('')}</div></div>`;
@@ -248,7 +261,8 @@
      share under it, ticked once it has bitten: a layer of its own ('reelonce'). And, only in a focus
      ('reelwater'), a species' own waters with its share under each: the likeliest the size of
      any mark, its rim light, the rest the smaller the less it bites; the first last, drawn over the others. */
-  App.reelMarks = (add, own, dot) => {
+  App.reelMarks = (add, game, dot) => {
+    const own = game || freeGame();
     const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: w.waits ? w.waits.act : 2 }), taken = new Set();
     for (const b of RB.BUGS) {
       const xs = watersOf(b.id), top = xs[0].chance, got = had(b.id, own), one = { name: pick(b.name), bug: b.id, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) };
@@ -290,7 +304,8 @@
   const listBtn = (own, n) => `<button type="button" class="mp-ab" data-act="rbList" aria-label="${esc(t('navReelbugs'))}" title="${esc(t('navReelbugs'))}"><img src="assets/icons/tools/linecaster.webp" alt=""><span aria-hidden="true">${esc(t('navReelbugs'))} ${own ? `<b class="rb-ab-n">${num(Math.min(own.reelGiven.length, n))}</b>/` : ''}${num(n)}</span></button>`;
   /* A water's card: how likely this species is in it, what else bites there (what you lack first),
      each a way to its page, and all of this one's waters. What it gives once comes first among them, and
-     the strings and bundles last, a way to their list; a one-off's own, that it bites only once. */
+     the strings and bundles last, a way to their list; a one-off's own, that it bites only once. In Free
+     mode a species' card has its box in the foot, as a piece's (js/app-map.js mapMark). */
   App.reelCard = (m, card, game, state) => {
     const own = read(game);
     const w = m.water, mine = m.bug ? watersOf(m.bug) : [], all = mine.length;
@@ -313,6 +328,7 @@
     const rows = [...(here ? [thing(here.thing, here.chance, here)] : []), ...others.map(row),
       ...Object.keys(grp.loot || {}).filter((id) => m.once || id !== m.thing).map((id) => thing(id, RB.chance(id, w.group)))];
     const more = all > 1 ? `<button type="button" class="mp-ab" data-act="rbMap" data-value="${m.bug}" aria-label="${esc(t('rbAllWaters', { n: num(all) }))}" title="${esc(t('rbAllWaters', { n: num(all) }))}">${App.pin}<span aria-hidden="true">${esc(t('rbWaters', { n: num(all) }))}</span></button>` : '';
+    if (isFree(own) && m.bug) card.acts += `<button type="button" class="mp-ab" data-act="rbMark" data-value="${m.bug}" aria-label="${esc(t('rbMark'))}" title="${esc(t('rbMark'))}" aria-pressed="${given(m.bug, own)}"><span class="mp-ab-box" aria-hidden="true"></span><span aria-hidden="true">${esc(t('rbGivenOne'))}</span></button>`;
     card.steps = (rows.length || more ? `<p class="rb-c-l"><span class="lbl">${rows.length ? esc(t('rbAlso')) : ''}</span>${more}</p>` : '') + (rows.length ? `<ul class="rb-c">${rows.join('')}</ul>` : '');
   };
   // A reward of Scratch's (mark key): how many of how many he has, and the list. '' for any other mark.
@@ -342,9 +358,19 @@
       const [id, area] = node.dataset.value.split(':'), c = THING.get(id), ws = c.again.find((xs) => xs[0].area === area) || [];
       App.mapFocus(ws.map((w) => waterKey(id, w)), pick(c.name), true);
     },
-    rbSide(node) { prefs.rbOther = !!node.dataset.value; savePrefs(); render(); },
-    rbBy(node) { prefs.rbBy = node.dataset.value; savePrefs(); render(); },
-    rbShow(node) { prefs.rbAll = !!node.dataset.value; savePrefs(); render(); },
+    // Free mode: a species marked given or not, from its box, its page, Scratch's board or its card on the Map.
+    rbMark(node) {
+      const id = node.dataset.value;
+      if (!RB.BY_ID.has(id) || App.game() || !App.freeMark) return;
+      App.freeMark((m) => {
+        const on = m.reelGiven.includes(id);
+        m.reelGiven = on ? m.reelGiven.filter((x) => x !== id) : [...m.reelGiven, id];
+        if (!on) justMarked.add(id);
+      });
+    },
+    rbSide(node) { justMarked = new Set(); prefs.rbOther = !!node.dataset.value; savePrefs(); render(); },
+    rbBy(node) { justMarked = new Set(); prefs.rbBy = node.dataset.value; savePrefs(); render(); },
+    rbShow(node) { justMarked = new Set(); prefs.rbAll = !!node.dataset.value; savePrefs(); render(); },
   });
   document.addEventListener('input', (e) => {
     if (!e.target.matches || !e.target.matches('[data-act="rbQuery"]')) return;

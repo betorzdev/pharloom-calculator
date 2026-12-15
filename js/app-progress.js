@@ -401,13 +401,18 @@
     const posts = !x.promise && !x.next && x.posts && x.posts.lines.length ? x.posts : null;
     const locked = !!x.next && !x.next.posted;
     const how = locked ? nextHtml(x) : posts ? foldHtml(x.loc, posts.lines) : x.loc ? `<span class="pg-how">${esc(x.loc)}</span>` : '';
-    return `<li class="pg-item pg-task${x.promise ? ' is-promised' : ''}${locked ? ' is-locked' : ''}" data-wish="${x.i}"><span class="pg-mark" aria-hidden="true">${x.promise ? `<span class="pg-promise${x.promise.done ? ' is-ready' : ''}"></span>` : ''}</span>
+    return `<li class="pg-item pg-task${x.promise ? ' is-promised' : ''}${locked ? ' is-locked' : ''}" data-wish="${x.i}">${marking ? wishBox(x, 'pg-mark check is-own', '<span class="check-box" aria-hidden="true"></span>')
+      : `<span class="pg-mark" aria-hidden="true">${x.promise ? `<span class="pg-promise${x.promise.done ? ' is-ready' : ''}"></span>` : ''}</span>`}
         <span class="pg-art"${locked ? ` title="${esc(t('pgNotPosted'))}"` : ''}><img src="${x.icon}" alt="" loading="lazy"></span>
         <span class="pg-main"><span class="pg-name"${NT}>${esc(x.name)}</span>${locked ? `<span class="sr-only">${esc(t('pgNotPosted'))}</span>` : ''}${x.promise ? `<span class="sr-only">${esc(t('pgPromised'))}</span>${wishMeter(x.promise)}` : how}</span>
         ${x.focus ? `<button type="button" class="pg-onmap" data-act="pgFocus" data-value="${esc(x.focus)}" aria-label="${esc(t('mapOnMap') + ': ' + x.name)}" title="${esc(t('mapOnMap'))}">${App.pin}</button>` : '<span class="pg-onmap is-none" aria-hidden="true"></span>'}
       </li>`;
   }
-  const pic = (x) => `<li${x.got ? ' class="is-done"' : ''} title="${esc(x.name)}"><img src="${x.icon}" alt="${esc(x.name)}" loading="lazy"></li>`;
+  /* Free mode's box for a task (design/144, 4 A to 6 A): the row's left slot, where a save draws a
+     promised wish's diamond; a picture (Later, Completed, the objectives' track) is one too. */
+  const wishBox = (x, cls, inner) => `<button type="button" class="${cls}" data-act="pgFree" data-value="wish:${x.i}" aria-pressed="${!!x.got}" aria-label="${esc(x.name)}"${cls === 'pg-pic' ? ` title="${esc(x.name)}"` : ''}>${inner}</button>`;
+  const pic = (x) => (marking ? `<li${x.got ? ' class="is-done"' : ''}>${wishBox(x, 'pg-pic', `<img src="${x.icon}" alt="" loading="lazy">`)}</li>`
+    : `<li${x.got ? ' class="is-done"' : ''} title="${esc(x.name)}"><img src="${x.icon}" alt="${esc(x.name)}" loading="lazy"></li>`);
   const pictures = (list, label) => `<p class="pg-tasks-l">${esc(label)}</p><ul class="pg-pics">${list.map(pic).join('')}</ul>`;
   // What's left of a list now, promised first.
   const leftOf = (list) => list.filter((x) => !x.got && !x.later).sort((a, b) => !!b.promise - !!a.promise || a.act - b.act);
@@ -426,14 +431,16 @@
      the first not marked), large with the pane's words, and all of them on a line by Act, the done lit. */
   function mainHtml(list, g) {
     const open = list.filter((x) => !x.got);
-    const now = (g ? open.filter((x) => !x.later) : open).slice(0, 2);
+    // (Free mode: the first not marked, design/144.)
+    const now = (g && !marking ? open.filter((x) => !x.later) : open).slice(0, marking ? 1 : 2);
     // Sea of Sorrow's runs beside the story's: shown too once it's under way.
     for (const x of g ? open : []) if (x.on && x.beside && !now.includes(x)) now.push(x);
     const cur = now.length ? now : open.slice(0, 1);
     const track = [1, 2, 3].map((a) => `<li class="pg-track-act"><span class="pg-track-n">${esc(t('saveAct', { n: num(a) }))}</span><ul class="pg-track-row">${list.filter((x) => x.act === a)
-      .map((x) => `<li class="${x.got ? 'is-done' : ''}${cur.includes(x) ? ' is-now' : ''}" title="${esc(x.name)}"><img src="${x.icon}" alt="${esc(x.name)}" loading="lazy">${x.got ? `<span class="sr-only">${esc(t('pgGot'))}</span>` : ''}</li>`).join('')}</ul></li>`).join('');
+      .map((x) => `<li class="${x.got ? 'is-done' : ''}${cur.includes(x) ? ' is-now' : ''}"${marking ? '' : ` title="${esc(x.name)}"`}>${marking ? wishBox(x, 'pg-pic', `<img src="${x.icon}" alt="" loading="lazy">`)
+        : `<img src="${x.icon}" alt="${esc(x.name)}" loading="lazy">${x.got ? `<span class="sr-only">${esc(t('pgGot'))}</span>` : ''}`}</li>`).join('')}</ul></li>`).join('');
     return `<section class="pg-tasks-sec">${tasksHead(t('pgTasksMain'), list, g)}
-        <div class="pg-nows">${cur.map((x) => `<div class="pg-now"><img src="${x.icon}" alt="" loading="lazy"><div><p class="pg-now-act">${esc(t('saveAct', { n: num(x.act) }))}</p>
+        <div class="pg-nows">${cur.map((x) => `<div class="pg-now${marking ? ' is-own' : ''}">${marking ? wishBox(x, 'pg-mark check is-own', '<span class="check-box" aria-hidden="true"></span>') : ''}<img src="${x.icon}" alt="" loading="lazy"><div><p class="pg-now-act">${esc(t('saveAct', { n: num(x.act) }))}</p>
           <p class="pg-now-name"${NT}>${esc(x.name)}</p>${x.desc ? `<p class="pg-now-says">${esc(x.desc)}</p>` : ''}</div>
           ${x.focus ? `<button type="button" class="pg-onmap" data-act="pgFocus" data-value="${esc(x.focus)}" aria-label="${esc(t('mapOnMap') + ': ' + x.name)}" title="${esc(t('mapOnMap'))}">${App.pin}</button>` : '<span></span>'}</div>`).join('')}</div>
         <ol class="pg-track">${track}</ol></section>`;
@@ -626,7 +633,7 @@
   /* A piece's row: who gives it or what to beat, and where. The Caretaker's lines on each
      (CARETAKER_SNARE_REPEAT_*) said it in his voice, and went (design/118, 11 A: a guide, not lore). */
   const snareRow = (x) => ({ name: pick(x.name), got: x.ok, act: 2, area: SNARE_AREA[x.save] || null,
-    how: SNARE_HOW[x.save] ? SNARE_HOW[x.save]() : '', mark: snareMark(x) });
+    how: SNARE_HOW[x.save] ? SNARE_HOW[x.save]() : '', mark: snareMark(x), save: x.save });
   /* Where a wish is taken (js/quests.js FROM, the game's): its Wishwall, or else the NPC who offers
      it, as a room and as the Map's mark there (js/app-map.js: board:, giver:). A wish after another
      (prev) is taken where the first one not done yet is: the board's Pre, then, once it's taken, the
@@ -1118,11 +1125,12 @@
   /* Where you are, over the tabs (design/40-progress-clarity-variants.html, 1 A): the three Acts as
      the game titles them (ACT_n_SUPER, ACT_n_NAME), yours marked, and one sentence: what the next
      Act asks, or what's left of the 100%. Without a save, what the tab is. */
+  const freeLine = () => `<strong>${esc(t('pgHereFreeK'))}</strong> ${esc(t('pgHereFree'))} <button type="button" class="pg-here-import" data-act="homeImport">${esc(t('homeInviteBtn'))}</button>`;
   function actsTop(own, next, c, sum) {
     const act = own ? own.act : 0;
     const full = !!(own && c && c.total >= c.max);
     let line;
-    if (!own) line = marking ? `<strong>${esc(t('pgHereFreeK'))}</strong> ${esc(t('pgHereFree'))}` : esc(t('pgHereNone'));
+    if (!own) line = marking ? freeLine() : esc(t('pgHereNone'));
     else if (next && stepAt(next) >= 0) {
       const at = stepAt(next);
       // What's left of the step, as its rings count it (a point short is one); a step of one thing, just its number.
@@ -1132,6 +1140,8 @@
         { m: num(next.act), of: num(next.steps.length), i: num(at + 1), n: num(left) }))}`;
     } else if (full) line = `<strong>${esc(t('pgHereFull', { max: num(c.max) + App.pctSpace() }))}</strong>`;
     else line = `<strong>${esc(t('pgHereAct', { n: num(act) }))}</strong> ${esc(t('pgHere100', { pct: num(Math.max(0, c.max - c.total)) + App.pctSpace(), max: num(c.max) + App.pctSpace() }))}`;
+    // Free mode has an Act too (design/144): where its marks are, as a save's, and what it counts under it.
+    if (own && marking) line = `${line}<br>${freeLine()}`;
     const f = !own ? 0 : act <= 1 ? 0 : act === 2 ? 50 : 100;
     const acts = [1, 2, 3].map((n) => {
       const cls = !own ? '' : n < act || (full && n === 3) ? 'is-done' : n === act ? 'is-cur' : '';
@@ -1242,17 +1252,22 @@
     const x = { ...w, alt: true };
     const body = open && !done ? `<div class="pg-rt-body">${stepCard(r, x, g)}</div>` : '';
     return `<li class="pg-rt-st is-alt${done ? ' is-done' : guide ? '' : ' is-later'}">
-          <h3 class="pg-rt-h"><span class="pg-rt-dia" aria-hidden="true"></span><span class="pg-rt-or" aria-hidden="true">${esc(t('roadOr'))}</span><button type="button" class="pg-rt-open" data-act="pgRoute" data-value="${key}" aria-expanded="${open}">
+          <h3 class="pg-rt-h">${diaHtml(r, w, g, done, stepTitle(r, w))}<span class="pg-rt-or" aria-hidden="true">${esc(t('roadOr'))}</span><button type="button" class="pg-rt-open" data-act="pgRoute" data-value="${key}" aria-expanded="${open}">
             <img class="pg-rt-art" src="${STEP_ART[w.id] || BOARD}" alt="" loading="lazy">
             <span class="pg-rt-t"><span class="pg-rt-k">${esc(t('roadInstead', ab))}</span><span class="pg-rt-name">${esc(stepTitle(r, w))}</span><span class="pg-rt-sub">${esc(lead)}</span>${needs}</span>
             <span class="pg-rt-n">${done ? `<span class="pg-mark">${App.tick}</span><span class="sr-only">${esc(t('pgPeekDone'))}</span>` : ''}</span><span class="disc-ring">${App.chevron(open)}</span></button></h3>${body}<span class="pg-rt-join" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0 C100 50 0 50 0 100" vector-effect="non-scaling-stroke"/></svg></span></li>`;
   }
+  /* A station's diamond on the thread; in Free mode it's the step's box (design/144, 1 A): pressed
+     once marked, lit as a save's step done. */
+  const diaHtml = (r, s, g, on, label) => (marking && g
+    ? `<button type="button" class="pg-rt-dia is-box" data-act="pgFree" data-value="step:${roadKey(r)}:${s.id}" aria-pressed="${!!on}" aria-label="${esc(label)}"></button>`
+    : '<span class="pg-rt-dia" aria-hidden="true"></span>');
   function routeHtml(r, g) {
     // Without a save it's the guide: no step is yours, each says how much it asks and opens on all
     // of it, every station shut at first (their open or shut kept apart from a save's: 'guide:').
     const guide = !g;
     const at = guide ? -1 : stepAt(r);
-    const stale = !guide && !g.quests.length && g.wishes.length;
+    const stale = !guide && !marking && !g.quests.length && g.wishes.length;
     const ways = r.alt || [];
     const beside = new Set(ways.flatMap((w) => w.skips));
     const stations = r.steps.map((s, i) => {
@@ -1270,7 +1285,7 @@
         const x = (done || skipped) && STEP_SAYS[s.id] ? STEP_SAYS[s.id](s) : null;
         body = `<div class="pg-rt-body">${done || skipped ? (x ? `<div class="pg-says">${saysHtml(x)}</div>` : '') : stepCard(r, s, g)}${cur && stale ? `<p class="pg-note is-warn">${esc(t('roadStale'))}</p>` : ''}${cur || guide ? routeParts(r, s, g) : ''}${ps.length && !one ? todoHtml(r, s, ps, g) : ''}</div>`;
       }
-      const li = `<li class="pg-rt-st${done ? ' is-done' : skipped ? ' is-skipped' : cur ? ' is-cur' : guide ? '' : ' is-later'}${beside.has(s.id) ? ' is-beside' : ''}"${cur ? ' aria-current="step"' : ''}><span class="pg-rt-dia" aria-hidden="true"></span>
+      const li = `<li class="pg-rt-st${done ? ' is-done' : skipped ? ' is-skipped' : cur ? ' is-cur' : guide ? '' : ' is-later'}${beside.has(s.id) ? ' is-beside' : ''}"${cur ? ' aria-current="step"' : ''}>${diaHtml(r, s, g, done, `${t('pgPeekStep', { n: num(i + 1) })}: ${stepTitle(r, s)}`)}
           <h3 class="pg-rt-h"><button type="button" class="pg-rt-open" data-act="pgRoute" data-value="${key}" aria-expanded="${open}">
             <img class="pg-rt-art" src="${STEP_ART[s.id] || BOARD}" alt="" loading="lazy">
             <span class="pg-rt-t"><span class="pg-rt-k">${esc(t('pgPeekStep', { n: num(i + 1) }))}${cur ? `<em>${esc(t('pgHere'))}</em>` : ''}</span>
@@ -1339,6 +1354,18 @@
      and what it asks, «More» with the game's words, its area, its pin to where it stands now). One
      open at a time, kept by its wish while the page is (optOpen, as routeOpen). */
   let optOpen = -1;
+  /* A row's number; in Free mode, when it's a thing a box can mark, its box (design/144, 1 A): a wish,
+     a Bellshrine, a piece of the snare, a condition (the Faydown Cloak, an Old Heart and the
+     Everbloom are the Inventory's own marks), Lost Lace (the ending). */
+  const todoKey = (x) => (!marking ? null : x.wish >= 0 ? 'wish:' + x.wish : x.part === 'shrines' && x.mark ? x.mark : x.part === 'snare' && x.save ? 'snare:' + x.save
+    : x.test === 'doubleJump' ? 'own:arts:faydown-cloak' : x.test ? 'test:' + x.test : x.part === 'hearts' && x.mark ? 'own:' + x.mark
+      : x.mark === 'everbloom' ? 'own:everbloom' : x.mark === 'boss:lost-lace' ? 'step:end:last-dive' : null);
+  function numBox(x, inner, done) {
+    const key = todoKey(x);
+    if (!key) return `<span class="pg-num${done ? ' is-done' : ''}" aria-hidden="true">${inner}</span>`;
+    const act = key.startsWith('own:') ? `data-act="pgOwn" data-value="${esc(key.slice(4))}"` : `data-act="pgFree" data-value="${esc(key)}"`;
+    return `<button type="button" class="pg-num is-box${done ? ' is-done' : ''}" ${act} aria-pressed="${done}" aria-label="${esc(x.name)}">${inner}</button>`;
+  }
   function todoHtml(r, s, ps, g) {
     const toggle = !!g, heads = ps.length > 1;
     const items = todo(r, s, ps, !!prefs.pgAll);
@@ -1362,7 +1389,7 @@
         <button type="button" data-act="pgShow" data-value="all" aria-pressed="${!!prefs.pgAll}">${esc(t('pgAll'))}</button>
       </div>` : ''}${(() => { const li = (x) => {
       if (x.done) {
-        return `<li class="pg-item is-got"><span class="pg-num is-done" aria-hidden="true">${App.tick}</span>
+        return `<li class="pg-item is-got">${numBox(x, App.tick, true)}
           <span class="pg-art"><img src="${x.icon}" alt="" loading="lazy"></span>
           <span class="pg-main"><span class="pg-name">${esc(x.name)}</span><span class="sr-only">${esc(t('pgGot'))}</span></span>
           <span class="pg-place"><span class="pg-where">${x.area ? `<span${NT}>${esc(areaName(x.area))}</span>` : ''}</span></span>
@@ -1372,7 +1399,7 @@
       // A wish goes where it stands now (focus, taskPin), as the Tasks tab's pin.
       const onMap = x.focus || (x.mark && App.mapHas && App.mapHas(x.mark));
       const more = x.opts ? x.opts.length - OPTS : 0;
-      return `<li class="pg-item"><span class="pg-num" aria-hidden="true"><b>${num(++n)}</b></span>
+      return `<li class="pg-item">${numBox(x, `<b>${num(++n)}</b>`, false)}
           <span class="pg-art"><img src="${x.icon}" alt="" loading="lazy"></span>
           <span class="pg-main"><span class="pg-name">${esc(x.name)}</span>${foldHtml(x.how, x.more, x.says, x.lead)}
             ${x.opts ? `<ul class="pg-opts" id="${hid}-opts">${x.opts.map(opt).join('')}${x.had.map(had).join('')}${more > 0 ? `<li class="is-more"><button type="button" class="text-btn" data-act="pgOpts" aria-expanded="false" aria-controls="${hid}-opts">${esc(t('pgTodoMore', { n: num(more) }))}</button></li>` : ''}</ul>` : ''}</span>
@@ -1401,6 +1428,18 @@
       </section>`).join('');
   }
 
+  /* Free mode's road (design/144, 3 A): only the one its marks are on, as a save's, and above it the
+     roads walked, folded to one line each (its title, its count, ticked), open to unmark a step. */
+  function freeRoadHtml(g) {
+    const { walked, road } = A.freeRoads(g);
+    return walked.map((r) => {
+      const key = 'walked:' + roadKey(r), open = routeOpen.get(key) || false;
+      return `<section class="pg-walked"><h3 class="pg-walked-h"><button type="button" class="disc-btn" data-act="pgRoute" data-value="${key}" aria-expanded="${open}">
+          <span class="pg-mark">${App.tick}</span><span class="pg-walked-t">${esc(t('roadTitle', { n: num(r.act) }))}</span>${count(r.done, r.total)}<span class="disc-ring">${App.chevron(open)}</span></button></h3>
+        ${open ? routeHtml(r, g) : ''}</section>`;
+    }).join('') + routeHtml(road, g);
+  }
+
   /* Free mode's game for Progress: the Inventory's marks, a New Game until you mark (design/42,
      3 A), and its ladders (masks, silk, Silk Hearts, Needle, Kit, Pouch) as the Inventory sets
      them: their pieces had in order up to the level, so the lists and the counts agree. In Act 3,
@@ -1427,17 +1466,18 @@
     const [cat, id] = key.split(':');
     return HW.HOW[cat] && HW.HOW[cat][id] ? howText(ways || HW.HOW[cat][id], (HW.NEEDS[cat] || {})[id], cat + ':' + id) : '';
   };
-  App.freeView = () => { const f = App.freeGame(); return f ? freeView(f) : null; };   // the Map's too
+  App.freeView = (f = App.freeGame()) => (f ? freeView(f) : null);   // the Map's too, and Your game's, the bar's and Profiles' (a game passed)
 
   App.screens.progress = (sec) => {
     howN = 0;
     const own = App.game();
     /* Free mode counts its marks (the Inventory's or these boxes', js/app-saves.js App.freeGame:
-       0 % on a New Game), as a game in Act 3 so nothing reads as later; its road stays the guide,
-       as no save told it. */
+       0 % on a New Game), as a game in Act 3 so nothing in the 100% reads as later. Its road and
+       Tasks go by the Act its marks are in (design/144), the Faydown Cloak the Inventory's. */
     const free = own ? null : App.freeGame();
     const g = own || (free ? freeView(free) : null);
     marking = !!free;
+    const mine = own || (free ? { ...g, act: free.act, doubleJump: g.arts.includes('faydown-cloak') } : null);
     const from = R.sceneIn(g), w = from ? R.walk(from, g.lit) : null;
     away = (scene) => (w ? R.steps(from, scene, g.lit, w) : null);
     cur = g;
@@ -1457,7 +1497,7 @@
         <p class="pg-ring-k">${esc(t('pgCompletion'))}</p></div>
         ${own && theirs != null && theirs !== c.total ? `<p class="hm-check is-off">${esc(t('homeDiffers', { pct: num(theirs) + App.pctSpace() }))}</p>` : ''}</div>` : '';
     // Before Act 3, the road to the next Act; in it, the road to its end (js/acts.js end()).
-    const next = own ? A.next(own) || A.end(own) : null;
+    const next = mine ? A.next(mine) || A.end(mine) : null;
     const hundred = CP.CATEGORIES.map((k, i) => {
       const cat = c ? c.categories[i] : { got: 0, max: k.max };
       return group(k.id, t('cat_' + k.id), all[k.id], g, cat.got, cat.max);
@@ -1494,7 +1534,7 @@
     const tab = TABS.includes(prefs.pgTab) ? prefs.pgTab : 'act';
     const s = next && stepAt(next) >= 0 ? next.steps[stepAt(next)] : null;
     // What's done of the step, in the units its rings count (a point a point, a check a check).
-    const sum = s && !s.bypassed ? partsSum(parts(next, s, own)) : null;
+    const sum = s && !s.bypassed ? partsSum(parts(next, s, mine)) : null;
     const x = (html) => `<span class="pg-tab-x">${html}</span>`;
     const actCard = next
       ? { art: STEP_ART[s ? s.id : next.end ? 'last-dive' : 'citadel'], label: next.end ? t('roadTitleEnd') : t('roadTitle', { n: num(next.act) }),
@@ -1504,7 +1544,7 @@
       : { art: QUEST('grand_gate_final'), label: t('roadAll'), sub: '' };
     /* Every wish on its wall, those the road to Act 3 requires too (Albert, 21 October 2026: the
        walls as the game's, their counts its own), though the road's tab lists them as well. */
-    const taskList = tasks(g);
+    const taskList = tasks(mine);
     const card = (id, art, label, sub) => `<button type="button" class="pg-tab" role="tab" id="pg-tab-${id}" aria-controls="pg-panel" aria-selected="${tab === id}" tabindex="${tab === id ? 0 : -1}" data-act="pgTab" data-value="${id}">
         <span class="pg-tab-art" aria-hidden="true">${art}</span><span class="pg-tab-l">${esc(label)}</span>${sub ? `<span class="pg-tab-s">${sub}</span>` : ''}</button>`;
     const tabs = `<div class="pg-tabs" role="tablist" aria-label="${esc(t('navProgress'))}">
@@ -1516,12 +1556,12 @@
     // How the % splits: one line of the game's whole, in its categories (splitBar).
     const cats = CP.CATEGORIES.map((k, i) => ({ name: t('cat_' + k.id), max: k.max, got: c ? Math.min(k.max, c.categories[i].got) : 0 }));
     // Without a save (design/40, 5 A): what importing one shows, on every tab.
-    const invite = own ? '' : `<div class="banner is-hint pg-invite"><span class="banner-tag lbl">${esc(t('pgInviteTag'))}</span><span class="banner-text">${esc(t('pgInvite'))}</span>
+    const invite = own || marking ? '' : `<div class="banner is-hint pg-invite"><span class="banner-tag lbl">${esc(t('pgInviteTag'))}</span><span class="banner-text">${esc(t('pgInvite'))}</span>
         <button type="button" class="btn btn-primary" data-act="homeImport">${esc(t('homeInviteBtn'))}</button></div>`;
     /* The 100% and Tasks open straight on their rows, with no line over them (design/75, Albert);
        their rows take the whole width (2 B), and the part's title carries the masthead's filigree
        (6 B). */
-    const panel = tab === 'act' ? (next ? actHtml(next, own) : roadHtml())
+    const panel = tab === 'act' ? (own ? actHtml(next, own) : free ? freeRoadHtml(mine) : roadHtml())
       : tab === '100' ? `${total}${splitBar(cats)}
         ${controls}
         <p class="pg-colhead" aria-hidden="true">${esc(t(g ? 'pgColHead' : 'pgColHeadNone'))}</p>
@@ -1530,7 +1570,7 @@
         <div class="pg-groups is-wide">${beyond}</div>`
         : taskList.html;
     sec.innerHTML = `<div class="pg">${brackets}${screenHead(esc(t('navProgress')))}
-        ${actsTop(own, next, c, sum)}
+        ${actsTop(mine, next, c, sum)}
         ${tabs}
         <div class="pg-panel" id="pg-panel" role="tabpanel" aria-labelledby="pg-tab-${tab}">${invite}${panel}</div>
       </div>`;
@@ -1562,7 +1602,7 @@
       const v = node.dataset.value;
       routeOpen.set(v, node.getAttribute('aria-expanded') !== 'true');
       render();
-      const b = document.querySelector(`.pg-rt-open[data-value="${v}"]`);
+      const b = document.querySelector(`[data-act="pgRoute"][data-value="${v}"]`);
       if (b) b.focus({ preventScroll: true });
     },
     // A step's «See on the map»: the Map on what's left of it (js/app-map.js App.mapFocus).
@@ -1605,6 +1645,14 @@
       render();
       const tab = document.getElementById('pg-tab-' + prefs.pgTab);
       if (tab) tab.focus();
+    },
+    /* Free mode's road and Tasks (design/144): a step's, a wish's or a condition's box, as js/acts.js
+       freeMark toggles it (a step marks the ones before it, unmarking clears the ones after). */
+    pgFree(node) {
+      const v = node.dataset.value;
+      App.freeMark((m) => Object.assign(m, A.freeMark(m, v)));
+      const b = document.querySelector(`[data-act="pgFree"][data-value="${v}"]`);
+      if (b) b.focus({ preventScroll: true });
     },
     /* Free mode: a row's box marks it had or not (the Inventory's own marks). A Tool's row is its
        point (js/collectibles.js COUNTED): marked with its upgrade (the Curvesickle), the box
