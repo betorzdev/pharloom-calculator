@@ -157,6 +157,9 @@ From the study (`design/00-study.md`) and the wiki's damage page:
 - **A hand-written key that names a mark by its place in a list** (`extra:N`, `task:N`, `piece:N`, `pin:N`, `shop:<id>:N`: the rows of `tools/gen-requires.js` HAND, EVENTS…) follows the mark the same way, in the same pass as `js/map-fixes.js` (one pairing, `tools/follow-fixes.js`): the generators rewrite only the key literals in its strings (and `EXTRAS[N]`-style cites in its comments), never the rest of the file, and stop, naming file, line and key, if a mark vanished. A new hand file keyed by index has to go through `follow-fixes.js` too (add it to `run()`), never be rekeyed by hand.
 - **Six wiki pages carry a `CODEname` that isn't their Journal key** (`CORAL_GOOMBA` for
   `NAME_CORAL_GOOMBAS`); `tools/names.js` falls back to the title.
+- **A picture from the game is never drawn larger than its own pixels**, only at its size or
+  smaller: a reelbug's is 95 to 150 px, and the card that showed it at 260 blurred it (step 6n).
+  Size its box in CSS px from the file's width, not from the layout's room.
 - **The game selects with white on grey, with no selection hue**: don't invent one from
   Hornet's red (`design/02-silksong.md` §3).
 - **Silksong is still patched, and Sea of Sorrow (a free expansion) is due in 2026**: every
