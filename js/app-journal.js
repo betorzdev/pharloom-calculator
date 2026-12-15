@@ -10,7 +10,13 @@
    boss's minions, the Void Tendrils' tablet), as the author's full Journal shows, and npm run
    check-pack checks it against Nuu's Memento (258 required since 1.1, 259 in Steel Soul; 230 and 231
    for a save of 1.0, whose game hasn't Sea of Sorrow's entries: js/completion.js inBook; six optional). An
-   entry not yet seen is in shadow in a dashed ring, «???». In Free mode, the whole Journal, complete.
+   entry not yet seen is in shadow in a dashed ring, «???». In Free mode, your Journal marked by hand
+   (design/03-redesign.md, step 7, Free mode's marks: all A): it starts as a New Game's, every entry in
+   shadow; an entry's card marks it Not encountered, Encountered (no kills) or Completed (the kills it
+   asks), each area's head has «All · None» and the ring «Start from»; the marks are pharloom.journal,
+   kills by entry as a save keeps them (js/app-saves.js setFreeGame), so the Map, Progress and Your
+   game read them as a save's (App.journalNow). Free mode has no mode: Steel Soul's entry shows and is
+   marked, outside the 258 Nuu asks.
    Where to find each one: js/journal-rooms.js, from the game's own files: the enemies it places in
    each scene, and for the 33 it makes at run time (bosses, a hive's, a corpse's, a hazard's) the
    scenes whose objects name or spawn them; an arena off the map (Lost Lace's, the Bell Eater's)
@@ -63,15 +69,29 @@
     return best;
   }
 
+  /* The Journal the site shows, for every screen: a save's, or Free mode's marks (js/app-saves.js
+     freeGame), the kills by entry. { journal, meta, free } (meta null in Free mode: no mode, no
+     version, so Nuu asks 258), or null. journalCount: Nuu's count of it, { done, need }. */
+  App.journalNow = () => {
+    const g = App.game();
+    if (g) return { journal: g.journal, meta: App.gameMeta(), free: false };
+    const f = App.freeGame ? App.freeGame() : null;
+    return f ? { journal: f.journal || {}, meta: null, free: true } : null;
+  };
+  App.journalCount = () => {
+    const j = App.journalNow();
+    return j ? { done: SS.completion.bookDone(j.journal, j.meta), need: SS.completion.bookNeed(j.meta) } : null;
+  };
+
   // Each entry's state in a game: 'done', 'seen' (listed, kills short) or 'unseen'.
   function states() {
-    const g = App.game(), m = App.gameMeta();
+    const g = App.game(), now = App.journalNow(), m = now ? now.meta : null, jr = now ? now.journal : {};
     const book = J.BOOK.filter((e) => !g || SS.completion.inBook(e, m));   // the save's own game's; in Free mode, all
     return {
-      g, m,
+      g, m, free: !!now && now.free,
       list: book.map((e) => {
-        const kills = g ? g.journal[e.id] : e.kills;
-        const state = !g || SS.completion.journalDone(e, g.journal) ? 'done' : kills !== undefined ? 'seen' : 'unseen';
+        const kills = jr[e.id];
+        const state = SS.completion.journalDone(e, jr) ? 'done' : kills !== undefined ? 'seen' : 'unseen';
         return { e, kills: kills || 0, state };
       }),
     };
@@ -87,9 +107,21 @@
      lit) and the way to it, and the game's page: the description and the Hunter's note under his
      symbol, which the game shows only once the entry is complete. */
   const art = (e) => `assets/journal/art/${e.key.toLowerCase()}.webp`;
-  function sheet(x) {
+  /* Free mode's mark, under the kills: the game's two words and the one before them, as a
+     choose-one (design/145, 1 A). Completed sets the kills the entry asks; Encountered, none. The
+     Void Tendrils, with no kills, is either. */
+  function marker(x) {
+    const { e, state } = x;
+    const opts = [['unseen', t('hjMarkUnseen')], ...(e.inspect ? [] : [['seen', t('hjMarkSeen')]]), ['done', t('hjDone')]];
+    return `<div class="seg sm hj-mark" role="group" aria-label="${esc(t('hjMarkAs'))}">${opts.map(([v, text]) =>
+      `<button type="button" data-act="hjMark" data-key="${e.id}" data-value="${v}" aria-pressed="${state === v}">${esc(text)}</button>`).join('')}</div>`;
+  }
+  let shownSheet = '';   // the entry the card showed last: drawn again after a mark, it doesn't slide in again
+  function sheet(x, free) {
     if (!x) return '';
     const { e, kills, state } = x;
+    const again = shownSheet === e.id;
+    shownSheet = e.id;
     const by = (e.by || []).map((id) => (NAME.get(id) ? pick(NAME.get(id).name) : null)).filter(Boolean);
     const name = pick(e.name);
     const f = state === 'done' ? 1 : Math.min(1, kills / (e.kills || 1));
@@ -98,10 +130,10 @@
       : `<p class="sh-state"><i class="sh-dot" aria-hidden="true"></i><span>${esc(e.inspect ? t('hjInspect') : state === 'unseen' ? t('hjUnseen') : t('hjNotesDefeat', { 0: num(Math.max(0, e.kills - kills)) }))}</span></p>`;
     const notes = !e.note ? '' : state === 'done' ? `<img class="hj-sym" src="assets/journal/hunter-symbol.webp" alt=""><p class="hj-note">${esc(pick(e.note))}</p>`
       : '<img class="hj-sym is-locked" src="assets/journal/hunter-symbol.webp" alt="">';
-    return `<dialog class="hj-sheet" tabindex="-1" aria-label="${esc(name)}"${NT}>${App.sheetHead(esc(name))}
+    return `<dialog class="hj-sheet${again ? ' is-again' : ''}" tabindex="-1" aria-label="${esc(name)}"${NT}>${App.sheetHead(esc(name))}
       <button type="button" class="icon-btn hj-sheet-x" data-act="hjPick" data-key="" aria-label="${esc(t('mapCardClose'))}" title="${esc(t('mapCardClose'))}">${App.cross}</button>
-      <div class="sh-top"><div class="sh-art is-${state}"><img src="${art(e)}" alt="" decoding="async"></div>
-      <div class="sh-id">${count}${left}</div></div>
+      <div class="sh-top${free ? ' has-mark' : ''}"><div class="sh-art is-${state}"><img src="${art(e)}" alt="" decoding="async"></div>
+      <div class="sh-id">${count}${left}</div>${free ? marker(x) : ''}</div>
       <div class="sh-body">${whereHtml(e, state, name)}
       ${e.optional ? `<p class="inv-not">${esc(t('hjOptional'))}</p>` : ''}
       ${e.steel ? `<p class="inv-not">${esc(t('steelSoul'))}</p>` : ''}
@@ -124,6 +156,11 @@
       : tags || pin ? `<div class="hj-where">${tags}${pin}</div>` : '');
   }
 
+  /* Free mode, beside the ring: what it is, and where to start from (design/145, 3 A), as the
+     Inventory's: a New Game's Journal, or every entry complete. */
+  const freeSide = () => `<div class="hj-free"><p class="inv-lead">${esc(t('hjFreeLead'))}</p>
+      <p class="inv-presets"><span class="lbl">${esc(t('invStart'))}</span><button type="button" class="text-btn" data-act="hjStart" data-value="base">${esc(t('invBase'))}</button>
+        <span class="lbl" aria-hidden="true">·</span><button type="button" class="text-btn" data-act="hjStart" data-value="all">${esc(t('hjAllDone'))}</button></p></div>`;
   // The hunts: what's missing closest to your bench, by rooms, as cards.
   function hunts(list, g) {
     if (!g || !g.bench) return '';
@@ -175,26 +212,32 @@
     return App.groupPin('hj:' + a.name, (here.length ? here : marks).map((m) => m.key), a.name, 'hj-pin');
   }
   // The portraits, by area or in the Journal's order, with what the two choose-ones and the search keep.
-  function shelf(list, g) {
+  /* An area's «All · None» in Free mode (design/145, 3 A), as the Inventory's shelves: every entry
+     of it complete, or none of it marked. */
+  const areaAll = (a) => `<span class="inv-all hj-all">
+      <button type="button" class="text-btn" data-act="hjArea" data-area="${esc(a.name)}" data-value="1">${esc(t('invAll'))}</button><span aria-hidden="true">·</span>
+      <button type="button" class="text-btn" data-act="hjArea" data-area="${esc(a.name)}" data-value="0">${esc(t('invNone'))}</button></span>`;
+  function shelf(list, free) {
     const q = fold(query.trim());
-    const missing = !!g && !prefs.hjAll && !q;
+    const missing = !prefs.hjAll && !q;
     const keep = (x) => (!missing || x.state !== 'done') && (!q || matches(x, q));
     const groups = prefs.hjBy !== 'book' ? byArea(list, keep) : [{ name: '', xs: list.filter(keep) }];
     const grid = groups.map((a) => (a.name ? `<section class="hj-area-group"><h3 class="ct-h"><span${NT}>${esc(a.name)}</span>
-        <span class="hj-area-n">${num(a.done)}/${num(a.all)}</span>${areaPin(a)}</h3>` : '')
+        <span class="hj-area-n">${num(a.done)}/${num(a.all)}</span>${free ? areaAll(a) : ''}${areaPin(a)}</h3>` : '')
       + `<ul class="hj-grid">${a.xs.map(cell).join('')}</ul>${a.name ? '</section>' : ''}`).join('');
     const empty = q ? `<p class="pg-note">${esc(t('hjNone'))}</p>` : `<p class="pg-done">${App.tick}${esc(t('pgDone'))}</p>`;
     return `<div class="hj-shelf">${groups.some((a) => a.xs.length) ? grid : empty}</div>`;
   }
 
   App.screens.journal = (sec) => {
-    const { g, m, list } = states();
+    const { g, m, free, list } = states();
     shown = list;
-    const req = list.filter((x) => !x.e.optional);
+    // Nuu's count: in Free mode Steel Soul's entry shows but isn't asked, as in Classic (design/145, 4 A).
+    const req = list.filter((x) => !x.e.optional && SS.completion.inBook(x.e, m));
     const done = req.filter((x) => x.state === 'done').length;
     const need = SS.completion.bookNeed(m);
     const seen = list.filter((x) => x.state !== 'unseen').length;
-    const missing = !!g && !prefs.hjAll;
+    const missing = !prefs.hjAll;
     const area = prefs.hjBy !== 'book';
     /* Two choose-ones, each in words under its label, as the Crest screen's «Try with»
        (design/48-journal-controls-variants.html, 1 A: the icons alone didn't read). */
@@ -203,7 +246,7 @@
       `<button type="button" data-act="${act}" data-value="${v}" aria-pressed="${on}">${esc(text)}</button>`).join('')}</div></div>`;
     const search = `<label class="search hj-find"><span class="sr-only">${esc(t('hjFind'))}</span>${App.lens}
         <input type="search" data-act="hjQuery" value="${esc(query)}" placeholder="${esc(t('hjFind'))}" autocomplete="off"></label>`;
-    const tools = `<div class="hj-tools">${search}<div class="hj-ctl">${g ? pair('show', 'hjShow', t('pgShow'), [['missing', missing, t('pgMissing')], ['all', !missing, t('pgAll')]]) : ''}
+    const tools = `<div class="hj-tools">${search}<div class="hj-ctl">${g || free ? pair('show', 'hjShow', t('pgShow'), [['missing', missing, t('pgMissing')], ['all', !missing, t('pgAll')]]) : ''}
         ${pair('order', 'hjBy', t('hjOrder'), [['area', area, t('hjByArea')], ['book', !area, t('hjByBook')]])}</div></div>`;
     /* The Memento as a ring: complete, and a dimmer arc for what's seen and not yet complete. A game
        that got it before 1.1, when Nuu asked for 230 (231), keeps it with Sea of Sorrow's still to do:
@@ -216,18 +259,24 @@
        shows (its «See on the map» took the page elsewhere), it would lock that screen, so leaving
        closes it for good. */
     if (prefs.view !== 'journal') picked = null;
+    if (!picked) shownSheet = '';
     // One the save's game hasn't (Sea of Sorrow's, with a 1.0 save) opens from its boss's card on the Map all the same.
     const current = picked ? list.find((x) => x.e.id === picked) || (NAME.has(picked) ? { e: NAME.get(picked), kills: 0, state: 'unseen' } : null) : null;
     sec.innerHTML = `<div class="hj">${brackets}${screenHead(esc(t('navJournal')))}
-      ${g ? `<div class="hj-hero">${memento}${hunts(list, g)}</div>` : ''}
+      ${g || free ? `<div class="hj-hero">${memento}${g ? hunts(list, g) : freeSide()}</div>` : ''}
       ${tools}
-      ${shelf(list, g)}
-      ${sheet(current)}</div>`;
+      ${shelf(list, free)}
+      ${sheet(current, free)}</div>`;
     const d = sec.querySelector('dialog.hj-sheet');
     if (d) {
       d.showModal();
-      // The sheet itself takes the focus, after render() has put back the one it had (no ring on the ×).
-      setTimeout(() => { const o = document.querySelector('dialog.hj-sheet[open]'); if (o) o.focus(); });
+      // The sheet itself takes the focus, after render() has put back the one it had (no ring on the ×);
+      // drawn again after a mark, the focus stays on the mark.
+      const again = d.classList.contains('is-again');
+      setTimeout(() => {
+        const o = document.querySelector('dialog.hj-sheet[open]'), on = document.activeElement;
+        if (o && (!again || !o.contains(on) || on.classList.contains('hj-sheet-x'))) o.focus();
+      });
       d.addEventListener('close', () => { if (d.isConnected) close(d); });   // not when a render replaces it
       // A tap on the dim around it closes it too.
       d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
@@ -265,9 +314,35 @@
       opener = node.classList.contains('hj-hunt') ? 'hunt' : 'cell';
       render();
     },
+    /* Free mode's marks (js/app-saves.js setFreeGame): one entry from its card, an area, or the
+       whole Journal from the ring's «Start from». */
+    hjMark(node) {
+      const e = NAME.get(node.dataset.key);
+      if (e) setMarks((j) => mark(j, e, node.dataset.value));
+    },
+    hjArea(node) {
+      const v = node.dataset.value === '1' ? 'done' : 'unseen';
+      setMarks((j) => { for (const x of shown) if ((whereOf(x.e)[0] || t('hjElsewhere')) === node.dataset.area) mark(j, x.e, v); });
+    },
+    hjStart(node) {
+      setMarks((j) => { for (const e of J.BOOK) mark(j, e, node.dataset.value === 'all' ? 'done' : 'unseen'); });
+    },
     hjShow(node) { prefs.hjAll = node.dataset.value === 'all'; savePrefs(); render(); },
     hjBy(node) { prefs.hjBy = node.dataset.value; savePrefs(); render(); },
   });
+  // An entry marked in a Journal (kills by entry): not encountered, encountered with none, or complete.
+  function mark(j, e, v) {
+    if (v === 'unseen') delete j[e.id];
+    else j[e.id] = v === 'done' || e.inspect ? e.kills || 0 : 0;
+  }
+  function setMarks(f) {
+    const g = App.game() ? null : App.freeGame && App.freeGame();
+    if (!g) return;
+    g.journal = { ...(g.journal || {}) };
+    f(g.journal);
+    App.setFreeGame(g);
+    render();
+  }
   // Each entry asks for the game: read once, as in a render (js/app-saves.js oneReading; one cached from before it hasn't it).
   const once = (fn) => (App.oneReading ? App.oneReading(fn) : fn());
   // The search filters as you type; only the portraits are repainted, so the field keeps its focus.
@@ -277,7 +352,7 @@
     const old = document.querySelector('.hj-shelf');
     if (!old) return;
     const box = document.createElement('div');
-    once(() => { const { g, list } = states(); box.innerHTML = shelf(list, g); });
+    once(() => { const { free, list } = states(); box.innerHTML = shelf(list, free); });
     old.replaceWith(box.firstElementChild);
   });
 })();

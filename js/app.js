@@ -424,11 +424,13 @@
     if (subGame) { subGame.hidden = prefs.view !== 'home' && prefs.view !== 'game'; subGame.setAttribute('aria-label', t('navHome')); }
     paintNavNums();
   }
-  // The figures on the bar: only with a save, empty in free mode.
+  /* The figures on the bar: with a save; in free mode only Progress's, once something is marked
+     (design/03-redesign.md, step 3, Free mode's marks), counted as Progress counts it. */
   function paintNavNums() {
     const g = App.game ? App.game() : null, m = g && App.gameMeta ? App.gameMeta() : null;
+    const free = !g && App.freeMarked && App.freeView && App.freeMarked() ? App.freeView() : null;
     const pg = el.nav.querySelector('#nav-pg .nav-num'), hj = el.nav.querySelector('#nav-hj .nav-num'), rb = el.nav.querySelector('#nav-rb .nav-num');
-    if (pg) pg.textContent = g ? App.NF[0].format(Math.floor(SS.completion.count(g).total)) + pctSpace() : '';
+    if (pg) pg.textContent = g || free ? App.NF[0].format(Math.floor(SS.completion.count(g || free).total)) + pctSpace() : '';
     if (hj) hj.textContent = g && m ? SS.completion.bookDone(g.journal, m) + '/' + SS.completion.bookNeed(m) : '';
     if (rb) rb.textContent = g && g.reelRead ? g.reelGiven.length + g.reelNet.length + '/' + SS.reelbugs.BUGS.length : '';
   }

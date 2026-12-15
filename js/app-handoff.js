@@ -3,8 +3,9 @@
    with it, and the phone keeps it in a profile. Shares SS.app with js/app.js (see there).
    On the computer: a square button with a QR code's drawing left of the header's profile (on every
    screen) and one more item in the profile's row on Profiles, only for a profile imported from a
-   save (not Free mode, not a copy handed over) and only on a computer (App.isDesktop: a phone is
-   the end it arrives at). It opens a pause-menu plate under it: the code on a bone plate, Copy link
+   save (not a copy handed over) and only on a computer (App.isDesktop: a phone is the end it
+   arrives at). In Free mode the header's button hands Free mode's marks instead, once there's
+   more than a New Game marked (js/handoff.js marked), to the phone's Free mode. It opens a pause-menu plate under it: the code on a bone plate, Copy link
    (the same game as a link, to send yourself), the profile and when the game saved. The code is
    made when the plate opens (Nayuki's library, js/vendor/qrcodegen.js, loaded then) and made again
    whenever the slot changes while it's open (the live link reads a new save).
@@ -12,9 +13,11 @@
    here, before js/app-boot.js reads the hash and before anything else could keep it; it never
    goes anywhere. It goes into its profile (js/handoff.js arrive) and the page reloads into Your
    game, where the toast says so. All four profiles holding other games, it asks which one it
-   replaces. Its row then says it's a copy, from when, and how to bring it up to date.
+   replaces. Its row then says it's a copy, from when, and how to bring it up to date. Free mode's
+   marks replace the phone's Free mode's, asked first if it has marks of its own.
    Footworn hears phone-open, phone-copy, phone-arrive (result, via) and phone-pick (via): what
-   was done and how the game came, never the game (track() adds pct and act, as for every event). */
+   was done and how the game came, never the game (track() adds pct and act, as for every event);
+   each with from: 'free' when it's Free mode's marks. */
 (() => {
   'use strict';
   const SS = globalThis.SS;
@@ -47,10 +50,15 @@
   }
 
   /* ── The computer ─────────────────────────────────────────────────────── */
-  const slotSnap = (n) => { if (!store) return null; const x = S.list(store).find((s) => s.n === n); return x ? x.snap : null; };
-  // Offered for a profile imported from a save, on a computer whose browser can compress.
-  const offered = (n, snap) => n !== S.FREE && !!snap && !!snap['pharloom.progress'] && !H.handoffOf(snap).id
+  // A slot's keys; Free mode's, only its marks (js/handoff.js freeKeys: not the Crest screen's build to try).
+  const slotSnap = (n) => { if (!store) return null; const x = S.list(store).find((s) => s.n === n); return !x || !x.snap ? null : n === S.FREE ? H.freeKeys(x.snap) : x.snap; };
+  // Free mode marked beyond a New Game, asked once per change of its keys (the header asks every render).
+  const freeMarked = { key: null, yes: false };
+  const isMarked = (snap) => { const k = keyOf(snap); if (freeMarked.key !== k) Object.assign(freeMarked, { key: k, yes: H.marked(snap, App.newGame()) }); return freeMarked.yes; };
+  // Offered for a profile imported from a save, or Free mode with marks, on a computer whose browser can compress.
+  const offered = (n, snap) => !!snap && (n === S.FREE ? isMarked(snap) : !!snap['pharloom.progress'] && !H.handoffOf(snap).id)
     && !!App.isDesktop && App.isDesktop() && H.canDeflate();
+  const fromOf = (n) => (n === S.FREE ? { from: 'free' } : undefined);
   let open = null;   // 'head' (the header's) or a slot's number (its row's): where the plate is
   const openSlot = () => (open === 'head' ? App.activeSlot() : open);
   function device() {
@@ -81,7 +89,7 @@
       <span class="ho-qr">${code}</span>
       <p class="ho-cap">${CAMERA}${esc(t('handoffScan'))}</p>
       <p class="ho-foot"><button type="button" class="text-btn" data-act="handoffCopy">${esc(t('copyLink'))}</button>
-        <span class="ho-when">${esc(t('saveSlot', { n }))}${m.saved ? ' · ' + esc(t('handoffSaved', { when: whenOf(m.saved) })) : ''}</span></p>
+        <span class="ho-when">${esc(n === S.FREE ? t('freeMode') : t('saveSlot', { n }))}${m.saved ? ' · ' + esc(t('handoffSaved', { when: whenOf(m.saved) })) : ''}</span></p>
     </div>`;
   }
   let lib = null;
@@ -121,7 +129,7 @@
   }
   // Into the header, round the save's link (js/app.js renderMasthead).
   App.handoffWrap = (saveHtml) => {
-    const n = App.activeSlot ? App.activeSlot() : 0, snap = n ? slotSnap(n) : null;
+    const n = App.activeSlot ? App.activeSlot() : S.FREE, snap = slotSnap(n);
     if (!offered(n, snap)) return saveHtml;
     return `<div class="mh-end">${button('head')}${open === 'head' ? plate(n, snap) : ''}${saveHtml}</div>`;
   };
@@ -159,12 +167,12 @@
       open = v;
       node.setAttribute('aria-expanded', 'true');
       node.insertAdjacentHTML('afterend', plate(n, snap));
-      track('phone-open');
+      track('phone-open', fromOf(n));
     },
     handoffClose() { close(true); },
     handoffCopy() {
       if (!made.link) return;
-      track('phone-copy');
+      track('phone-copy', fromOf(openSlot()));
       const done = () => toast(t('linkCopied'));
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(made.link).then(done, () => prompt(t('copyThis'), made.link));
       else prompt(t('copyThis'), made.link);
@@ -182,12 +190,13 @@
   const MSG = { stale: 'handoffStale', bad: 'handoffBad', old: 'handoffOld' };
   // Into the profile it went to: the page reloads into Your game, as entering any game does.
   async function landed(o) {
+    const free = o.from === 'free';
     // A file this browser kept for that profile would be read again over it at the next start (js/app-saves.js refreshSlots).
-    try { if (SS.live) await Promise.all([SS.live.games.drop(o.n), SS.live.links.drop(o.n)]); } catch (e) { /* none kept */ }
+    try { if (SS.live && !free) await Promise.all([SS.live.games.drop(o.n), SS.live.links.drop(o.n)]); } catch (e) { /* none kept */ }
     try {
-      sessionStorage.setItem(DONE_KEY, JSON.stringify({ n: o.n, result: o.result, via: o.via }));
+      sessionStorage.setItem(DONE_KEY, JSON.stringify({ n: o.n, result: o.result, via: o.via, ...(free ? { from: 'free' } : {}) }));
       // Your game asks for a donation on the visit a new game lands on (js/app.js, askHtml), as after an import.
-      if (o.result !== 'same') sessionStorage.setItem('pharloom.fresh', '1');
+      if (o.result !== 'same' && !free) sessionStorage.setItem('pharloom.fresh', '1');
     } catch (e) { /* no toast after the reload */ }
     prefs.view = 'home';
     savePrefs();
@@ -199,6 +208,7 @@
   let asked = null;
   function ask(o) {
     asked = o;
+    if (o.from === 'free') { askFree(); return; }
     const rows = S.list(store).filter((x) => x.n !== S.FREE).map((x) => {
       const g = F.gameOf(x.snap), m = F.metaOf(x.snap);
       return `<li><button type="button" class="ho-pick" data-act="handoffPick" data-value="${x.n}"><b>${x.n}</b>
@@ -207,6 +217,16 @@
     document.body.insertAdjacentHTML('beforeend', `<dialog class="ho-dialog" aria-labelledby="ho-ask-q">${CORNERS}
       <p class="ho-h" id="ho-ask-q">${esc(t('handoffAsk'))}</p><ul class="ho-picks">${rows}</ul>
       <p class="ho-ask-acts"><button type="button" class="save-act" data-act="handoffCancel">${FLEURS}<span class="save-act-t">${esc(t('cancel'))}</span></button></p></dialog>`);
+    const box = document.body.lastElementChild;
+    box.addEventListener('close', () => { box.remove(); asked = null; });
+    try { box.showModal(); } catch (e) { box.setAttribute('open', ''); }
+  }
+  // Free mode's marks, to a phone whose Free mode has its own: replace them, or leave them be.
+  function askFree() {
+    document.body.insertAdjacentHTML('beforeend', `<dialog class="ho-dialog" aria-labelledby="ho-ask-q">${CORNERS}
+      <p class="ho-h" id="ho-ask-q">${esc(t('handoffFreeAsk'))}</p>
+      <p class="ho-ask-acts is-two"><button type="button" class="save-act" data-act="handoffPick" data-value="${S.FREE}">${FLEURS}<span class="save-act-t">${esc(t('handoffFreeReplace'))}</span></button>
+        <button type="button" class="save-act" data-act="handoffCancel">${FLEURS}<span class="save-act-t">${esc(t('cancel'))}</span></button></p></dialog>`);
     const box = document.body.lastElementChild;
     box.addEventListener('close', () => { box.remove(); asked = null; });
     try { box.showModal(); } catch (e) { box.setAttribute('open', ''); }
@@ -226,7 +246,7 @@
     if (!store) { toast(t('savesNoStorage')); return; }
     html.classList.add('is-leaving');
     let o;
-    try { o = await H.arrive(found, { store, S }); } catch (e) { o = { result: 'bad', via: found.via }; }
+    try { o = await H.arrive(found, { store, S, blank: App.newGame() }); } catch (e) { o = { result: 'bad', via: found.via }; }
     if (o.result === 'ok' || o.result === 'same') { await landed(o); return; }
     html.classList.remove('is-leaving');
     tell(o);
@@ -237,8 +257,9 @@
   function after() {
     let done = null;
     try { done = JSON.parse(sessionStorage.getItem(DONE_KEY) || 'null'); sessionStorage.removeItem(DONE_KEY); } catch (e) { done = null; }
-    if (!done || !S.SLOT_IDS.includes(done.n) || !['ok', 'same', 'pick'].includes(done.result) || !['qr', 'link'].includes(done.via)) return;
-    toast(t(done.result === 'same' ? 'handoffUpdated' : 'handoffArrived', { name: t('saveSlot', { n: done.n }) }));
+    const free = !!done && done.from === 'free' && done.n === S.FREE;
+    if (!done || !(free || S.SLOT_IDS.includes(done.n)) || !['ok', 'same', 'pick'].includes(done.result) || !['qr', 'link'].includes(done.via)) return;
+    toast(free ? t('handoffFreeArrived') : t(done.result === 'same' ? 'handoffUpdated' : 'handoffArrived', { name: t('saveSlot', { n: done.n }) }));
     tell(done);
   }
   // Once js/app-boot.js has painted the page.
