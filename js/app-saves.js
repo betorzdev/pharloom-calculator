@@ -699,7 +699,8 @@
      Silk Skills and abilities, pharloom.progress for the ladders (the Needle, the Kit, the Pouch,
      masks, silk, Silk Hearts), the Hunter's evolution (build.hunterStage), the Everbloom, the
      pieces, the purse (the held counts and the two currencies), the Farsight, the Journal and the
-     Relics and Mementos. With nothing marked it's a New Game (design/42, 1 A): Hornet as the game
+     Relics and Mementos; pharloom.journal for the Hunter's Journal, its kills by entry as a save
+     keeps them (js/app-journal.js marks them). With nothing marked it's a New Game (design/42, 1 A): Hornet as the game
      starts her, the Hunter Crest and nothing else. App.game() stays null, so the screens that
      read only a save are Free mode's; the Inventory, Progress, the Map and the Crest screen's
      «What I have» read this. The Crest screen's own build (pharloom.build) is apart: to try. */
@@ -716,6 +717,7 @@
     return snap ? F.gameOf(snap) : { ...F.gameOf({}), ...NEW_GAME };
   });
   App.newGame = () => ({ ...F.gameOf({}), ...NEW_GAME });
+  const JOURNAL_IDS = new Set(SS.journal.BOOK.map((e) => e.id));
   App.setFreeGame = (g) => {
     if (activeSlot() !== S.FREE) return;
     const int = (v, max) => Math.max(0, Math.min(max, Number.isInteger(v) ? v : 0));
@@ -728,10 +730,12 @@
         everbloom: !!g.everbloom, pieces: g.pieces.map((i) => F.pieceKey(SS.collectibles.PIECES[i])),
         purse: g.purse || {}, silkeaters: g.silkeaters || 0, rosaries: g.rosaries || 0, shards: g.shards || 0, farsight: !!g.farsight, hasJournal: !!g.hasJournal, items: g.items || {},
         extras: (g.extras || []).map((i) => F.pieceKey(SS.spots.EXTRAS[i])) }),
+      'pharloom.journal': JSON.stringify(Object.fromEntries(Object.entries(g.journal || {})
+        .filter(([id, k]) => JOURNAL_IDS.has(id) && Number.isInteger(k) && k >= 0))),
     };
     if (!store || memFree !== undefined) { memFree = snap; return; }
     try {
-      for (const k of ['pharloom.owned', 'pharloom.progress']) if (snap) store.setItem(k, snap[k]); else store.removeItem(k);
+      for (const k of ['pharloom.owned', 'pharloom.progress', 'pharloom.journal']) if (snap) store.setItem(k, snap[k]); else store.removeItem(k);
     } catch (e) { memFree = snap; }
   };
   /* Free mode's marks from an older visit, when the ladders were the build's (js/saves.js

@@ -45,7 +45,7 @@ the work up reads it first, then the step it's on.
 | 4 | Inventory (`game`) | **Built** (28 Sep; purse, masks and silk 11 Oct; Free mode's start 13 Oct; third round 13 Oct; the materials and the lent Tools 14 Oct; the review's round 14 Oct; the Silkeater 18 Oct) | [`07-inventory-variants.html`](07-inventory-variants.html), `29-inventory-variants.html`, `42-free-mode-start-variants.html`, `43-inventory-round3-variants.html`, `49-inventory-materials-variants.html`, `51-lent-tools-variants.html`, `62-inventory-variants.html`, `91-silkeater-variants.html` |
 | 5 | Progress (`progress`) | **Built** (28 Sep; two tabs 11 Oct; at first sight, the leftovers and the steps in the game's words 13 Oct; the 100%'s look and a Tasks tab 14 Oct; the task's picture on the road, Tasks' pins to the Map and the main objectives' head 15 Oct; each wish's state from the save 15 Oct; the road's one list 15 Oct; the road to Act 2 as the whole route 16 Oct; Act 3's too 16 Oct; the guide's too 16 Oct; the road to Act 2 fixed, with the Phantom's way beside it, 16 Oct; the Silk and Soul step lighter, 21 Oct; Tasks as the three Wishwalls 21 Oct; every closed row's pictures 22 Oct; a pin per group, here and on the Inventory and the Journal, 22 Oct; the wishes for points open in place, 24 Oct; Tasks' people as rows, 24 Oct; Act 3's road to the end, 25 Oct; why a wish isn't posted yet, 31 Oct; a guide, not lore, 31 Oct; the bar's second round open) | [`10-progress-variants.html`](10-progress-variants.html), `75-progress-100-variants.html`, `78-task-pins-variants.html`, `79-road-task-variants.html`, `80-main-objectives-emblem-variants.html`, `81-task-states-variants.html`, `82-road-list-variants.html`, `83-road-route-variants.html`, `84-road-route-act3-variants.html`, `90c-act2-road-variants.html`, `103-silk-soul-step-variants.html`, `104-tasks-variants.html`, `104b-tasks-look-variants.html`, `105-progress-strip-variants.html`, `106-group-pins-variants.html`, `97-road-points-links-variants.html`, `110-tasks-givers-variants.html`, `111-act3-road-variants.html`, `117-tasks-why-variants.html`, `118-guide-not-lore-variants.html` |
 | 6 | Map (`map`) | **Built** (28 Sep; the selector 11 Oct; Passages, the wishes and objectives 11 Oct; the groups 12 Oct; its ground 14 Oct; counts, names and the card 14 Oct; the marks' size 14 Oct; a room's parts not mapped 14 Oct; what you already have 15 Oct; the Journal's enemies, every room 16 Oct; the switches' contents 16 Oct; the save checks 16 Oct; their leftovers 16 Oct; the way out of a pin's focus 24 Oct; the Act filter 24 Oct; the focus's long name 24 Oct; the switches off 24 Oct; the givers' figures 25 Oct; the Act filter's «All» 25 Oct; the legend's groups 30 Oct; a guide, not lore, 31 Oct; the card, 31 Oct; the done tick, 31 Oct) | [`12-map-variants.html`](12-map-variants.html), `50-map-ground-variants.html`, `64-map-variants.html`, `70-mark-size-variants.html`, `74-map-parts-variants.html`, `77-map-had-variants.html`, `87-map-contents-variants.html`, `86-map-save-checks-variants.html`, `89-map-leftovers-variants.html`, `96-map-pin-exit-variants.html`, `98-map-act-filter-variants.html`, `107-focus-name-variants.html`, `109-legend-contrast-variants.html`, `108-giver-figures-variants.html`, `112-act-filter-variants.html`, `113-map-legend-groups-variants.html`, `118-guide-not-lore-variants.html`, `119-map-card-variants.html`, `120-map-tick-variants.html` |
-| 7 | Journal (`journal`) | **Built** (28 Sep, three rounds; the controls 13 Oct; the pin to the Map 14 Oct; every room of an entry 16 Oct) | [`15-journal-variants.html`](15-journal-variants.html), `48-journal-controls-variants.html`, `69-map-button-variants.html` |
+| 7 | Journal (`journal`) | **Built** (28 Sep, three rounds; the controls 13 Oct; the pin to the Map 14 Oct; every room of an entry 16 Oct; Free mode's marks 15 Dec) | [`15-journal-variants.html`](15-journal-variants.html), `48-journal-controls-variants.html`, `69-map-button-variants.html`, `145-journal-marks-variants.html` (drawn, not kept) |
 | 8 | Crest (`tools`) | **Built** (28 Sep; the slots as the game draws them, 13 Oct; middle widths 14 Oct) | [`18-crest-variants.html`](18-crest-variants.html), `43-crest-review-variants.html`, `52-crest-hud-variants.html` (kept out of the repo) |
 | 9 | Combat (`fight`) | **Built** (28 Sep) | [`21-combat-variants.html`](21-combat-variants.html) |
 | 10 | **Built** (28 Sep) · The static pages (`tools/pages*.js`: `bosses/`, `es/jefes/`, the landing folders): they inherit steps 1 and 2; only what's theirs | To do | |
@@ -3317,3 +3317,29 @@ lit), `App.sheetHead` in `js/app.js` (and `sizeTitles`, which now sizes a card's
 `.hj-sheet`, `.sh-*`, `.rb-art`, `.rb-waters`, `.rb-facts`, `.hj-areas` in `css/app.css`. The name wraps on the plaque
 («Lugoli, chef caída en desgracia», 31 letters); on a phone the frame's top line sits lower to leave it room.
 Three strings: `hjDone` (the game's COMPLETED), `hjUnseen` and `rbRow`, written for context.
+
+## Step 7b · The Journal marked by hand in Free mode
+
+15 December 2026. From the study of Free mode (about 40% of the screens viewed, many of them console
+players marking by hand): its Journal showed every entry complete («5/5», «11/11» per area) while Free
+mode starts as a New Game, Your game said «?/258», and nothing could be marked. Decided before the page:
+Free mode's Journal starts empty, in shadow as a New Game's, the areas and Nuu's ring count the marks, and
+they're kept as a save keeps the Journal so every screen reads them.
+
+`145-journal-marks-variants.html` (the real site in Free mode, with Save 2's Journal as marks): 1 · the
+mark on an entry's card, **A** «Not encountered · Encountered · Completed» as a choose-one (the game's
+ENCOUNTERED and COMPLETED), B the kills, − N +, C one box, Completed; 2 · from the grid, **A** not at all
+(a tap opens the card), B a «Mark» switch that makes a tap step it, C holding a portrait, D a box under
+each; 3 · in bulk, **A** «All · None» per area and «Start from: New Game · All completed» by the ring, B
+per area only, C «Start from» only, D none; 4 · Steel Soul's entry, **A** shown and marked, outside the
+258, B marking it makes the ring ask 259; 5 · the card of one not encountered, **A** as a save's (shadow,
+no description, the note locked), B everything, as a guide. Albert's choice: A in all five.
+
+Built: `js/app-journal.js` (`marker`, `freeSide`, `areaAll`, the `hjMark`, `hjArea` and `hjStart`
+actions, and `App.journalNow` / `App.journalCount`, the one reading of the Journal shown, a save's or
+Free mode's, for every screen); `js/app-saves.js` `setFreeGame` writes `pharloom.journal`, kills by
+entry; the Map's Journal layer is there in Free mode from the marks (`saveOnly` in `js/app-map.js`) and
+its cards say each entry's kills; the Inventory's «Start from» leaves the Journal's marks alone
+(`js/app-tools.js`). On the card the choose-one sits under the kills, and on a phone under the drawing
+too. Strings: `hjMarkSeen` (the game's ENCOUNTERED), `hjMarkUnseen`, `hjMarkAs`, `hjAllDone` and
+`hjFreeLead`, written for context.

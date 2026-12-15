@@ -38,8 +38,9 @@
                     Shell Shards (bundles lying or given, the caches)
      Secrets        breakable walls and each room's hidden corners (off at first; from afar, a count
                     per room), and the small silk cocoons
-   Your cocoon and the Journal show only with a save (OWN_ONLY): in Free mode their switches aren't
-   there (design/03-redesign.md, step 6, the legend's groups).
+   Your cocoon and the wishes in progress show only with a save (OWN_ONLY, saveOnly): in Free mode
+   their switches aren't there (design/03-redesign.md, step 6, the legend's groups). The Journal's is
+   there too, from its marks (App.journalNow; step 7, Free mode's marks).
    Each layer's switch is the game's own picture, with had of total (in Free mode, the total),
    counted by thing: marks that share one save check count once; "Only the 100%" turns on just
    the layers that count (design/03-redesign.md, step 6, the switches' contents).
@@ -226,7 +227,7 @@
     ['secrets', ['wall', 'masked', 'silk-cocoon']],
   ];
   // A group's switches as the legend shows them: without a save, none of the layers only a save has.
-  const shownIds = (ids, own) => (own ? ids : ids.filter((k) => !OWN_ONLY.has(k)));
+  const shownIds = (ids, own) => (own ? ids : ids.filter((k) => !saveOnly(k)));
   const layersOf = (ids) => ids.flatMap((k) => (SETS[k] ? SETS[k].layers : [k]));
   const GROUP_OF = new Map(GROUPS.flatMap(([g, ids]) => layersOf(ids).map((k) => [k, g])));
   const groupName = (g) => t('mapGroup_' + g);
@@ -241,6 +242,8 @@
   const FINE = new Set(['rosary-cache', 'shard-cache', 'wall', 'bead', 'masked']);
   // The layers that only a save can say anything about.
   const OWN_ONLY = new Set(['cocoon', 'journal', 'doing']);
+  // Of those, the ones Free mode hasn't: its Journal is its marks (js/app-journal.js App.journalNow).
+  const saveOnly = (k) => OWN_ONLY.has(k) && k !== 'journal';
   /* Passages: the extras that open a way (js/spots.js EXTRAS, from the game's scenes), each drawn
      as its layer's: the mark's name, and the game's art where it reads at a mark's size, else the
      glyph (design/03-redesign.md, step 6). A pressure plate goes among the levers; a one-way wall the completionist
@@ -853,15 +856,16 @@
        whose cores have a switch of their own (the Void Mass). The layer still counts the whole
        Journal (journalTally). */
     const bossEntries = new Set(SP.BOSSES.map(([foe]) => (bookOfFoe(foe) || {}).id).filter(Boolean));
-    if (own) for (const e of J.BOOK) {
+    const jg = own || (App.freeGame ? App.freeGame() : null);   // in Free mode, its Journal's marks
+    if (jg) for (const e of J.BOOK) {
       if (!SS.completion.inBook(e, App.gameMeta()) || bossEntries.has(e.id) || OWN_SWITCH.has(e.key)) continue;
       const rooms = (SS.journalRooms[e.key] || []).map(([sc]) => sc).filter((sc) => R.roomOf(sc));
-      const side = (sc) => inAct(e.key, sc, own.act >= 3);
+      const side = (sc) => inAct(e.key, sc, (jg.act || 1) >= 3);
       const scene = rooms.find((sc) => side(sc) === 1) || rooms.find((sc) => Array.isArray(side(sc)) && !wavesWon(side(sc)))
         || rooms.find((sc) => side(sc)) || rooms[0];
       const xy = scene && scene !== rooms[0] ? SP.XY['journal:' + e.id + ':' + lower(scene)] : null;
       add({ key: 'journal:' + e.id, layer: 'journal', scene, at: xy ? { x: xy[0], y: xy[1] } : undefined, act: J3.has(e.key) ? 3 : undefined,
-        got: complete(own, e), name: pick(e.name), entry: e.id, waves: Array.isArray(side(scene)) ? side(scene) : null,
+        got: complete(jg, e), name: pick(e.name), entry: e.id, waves: Array.isArray(side(scene)) ? side(scene) : null,
         draw: (s, ti, k, c) => badge('journal', portrait(e.id), s, ti, k, c) });
     }
     /* Every room each Journal entry's enemies are in (js/journal-rooms.js) and how many: shown only
@@ -984,7 +988,7 @@
     return (p && p.at === at && p.n >= 0 && p.n <= 3 ? p.n : at) || 3;
   }
   function passes(m, g, own, act = actShown(own)) {
-    if (OWN_ONLY.has(m.layer) && !own) return false;
+    if (saveOnly(m.layer) && !own) return false;
     return m.layer === 'cocoon' || markAct(m) <= act;
   }
 
@@ -1370,7 +1374,8 @@
     placed = lay.placed;
     const { count, items, fine } = lay;
     // The Journal switch counts as the Journal does, whatever of it the layer draws (design/64, 1 A).
-    if (own) count.journal = journalTally(own);
+    const jg = own || (App.freeGame ? App.freeGame() : null);
+    if (jg) count.journal = journalTally(jg);
     const marks = items.map(({ m, p, had, lost }) => pinSvg(m, p, markTitle(m), (FINE.has(m.layer) ? ' is-fine' : '') + (had ? ' is-had' : lost ? ' is-lost' : ''))).join('');
     // From afar, the caches and walls of a room one mark per layer: its picture, how many in a corner.
     const clusters = [...fine.values()].map((f) => `<g class="mp-mk mp-cluster is-${f.m.layer}" style="--px:${n2(f.x)}px;--py:${n2(f.y)}px" aria-hidden="true"><circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(f.m)}`
@@ -2226,8 +2231,9 @@
       .map((q) => ab(abImg('assets/icons/wishes/hunt.webp'), t('mapHuntShort'), t('mapHuntGo', { wish: pick(QU.CHAIN[q].name) }), 'mapHunt', q)).join('');
     // A count in the state row, as the Progress meters and the Cogheart Pieces read it: «Ragpelt 3/25» (design/118, 3 A).
     const count = (what, n, of) => `${what} ${num(Math.min(n, of))}/${num(of)}`;
-    // An entry's state with a save: not encountered, its kills of those the Journal asks, or encountered.
-    const killsState = (e, k) => (!own ? '' : state(k === undefined ? t('hjState_unseen') : e.kills != null ? count(t('mapDefeated'), k, e.kills) : t('hjState_seen')));
+    // An entry's state with a save or Free mode's marks: not encountered, its kills of those the Journal asks, or encountered.
+    const jn = App.journalNow ? App.journalNow() : null;
+    const killsState = (e, k) => (!jn ? '' : state(k === undefined ? t('hjState_unseen') : e.kills != null ? count(t('mapDefeated'), k, e.kills) : t('hjState_seen')));
     // Two sentences of a card's note, one after the other.
     const then = (a, b) => (a && b ? a + (/[.!?)]$/.test(a) ? ' ' : '. ') + b : a || b);
     // Only in a gauntlet's waves (js/spots.js JOURNAL): which ones, and whether this game has won them all.
@@ -2469,7 +2475,7 @@
           return hi(w.kind === 'shop' ? { ...whoItem(w.vendor), to: x.key } : { icon: markSrc(x), name: variantPlace(tid, i, x.scene), to: x.key, nt: false }); }).join('');
       }
     } else if (kind === 'beast') {
-      const e = BOOK.get(m.entry), k = own && own.journal[e.id];
+      const e = BOOK.get(m.entry), k = jn ? jn.journal[e.id] : undefined;
       card.note = [t('mapBeastHere', { n: num(m.n) }), m.before3 ? t('mapLostAct3') : '', wavesNote(m.waves)].filter(Boolean).join(' · ');
       /* What it gives here for a hunt still open (js/spots.js HUNTS), and with the wish taken how
          many Hornet has of how many (js/savefile.js carried: the quest's count, the thing held). */
@@ -2484,7 +2490,7 @@
       card.states = killsState(e, k) + counts;
       card.acts = journalAb(e.id);
     } else if (kind === 'journal') {
-      const e = BOOK.get(m.entry), k = own && own.journal[e.id];
+      const e = BOOK.get(m.entry), k = jn ? jn.journal[e.id] : undefined;
       card.note = wavesNote(m.waves);
       card.states = killsState(e, k);
       card.acts = journalAb(e.id);
@@ -2699,7 +2705,7 @@
     const seen = new Set();
     for (const m of list) {
       // What the map can show: in a save, only what's missing (whatever its layer or the filters), and what's had with "Show Completed".
-      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || m.layer === 'reelspot' || (OWN_ONLY.has(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
+      if (FINE.has(m.layer) || m.layer === 'bench' || m.layer === 'beast' || m.layer === 'reelwater' || m.layer === 'reelspot' || (saveOnly(m.layer) && !own) || (closed(m, g) && !prefs.mapHad)) continue;
       // One result per name, layer and area (Shakra's many spots in one area are one).
       const area = areaName(R.areaOf(m.scene) || m.area);
       const id = m.name + '|' + m.layer + '|' + area;

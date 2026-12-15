@@ -780,6 +780,13 @@
     hjByBook:       { es: 'Como el Diario', en: 'Journal order' },
     hjDone:         { es: 'Completado', en: 'Completed' },   // COMPLETED
     hjUnseen:       { es: 'Aún sin encontrar', en: 'Not encountered yet' },   // after ENCOUNTERED, as hjState_unseen
+    // Free mode's marks on an entry's card: the game's ENCOUNTERED and COMPLETED (hjDone), and the one before them.
+    hjMarkUnseen:   { es: 'Sin encontrar', en: 'Not encountered' },   // after ENCOUNTERED, as hjUnseen
+    hjMarkSeen:     { es: 'Encontrado', en: 'Encountered' },   // ENCOUNTERED
+    hjMarkAs:       { es: 'Marcar en tu Diario', en: 'Mark in your Journal' },   // the Journal as the pane names it
+    hjAllDone:      { es: 'Todo completado', en: 'All completed' },   // after COMPLETED
+    hjFreeLead:     { es: 'Modo libre: tu Diario, marcado a mano desde una partida nueva. Abre una entrada para marcarla.',
+      en: 'Free mode: your Journal, marked by hand from a New Game. Open an entry to mark it.' },
     hjNotesDefeat:  { es: 'Derrota {0} más para completar las notas de caza.', en: 'Defeat {0} more to complete the hunter\'s notes.' },   // NOTES_DEFEAT
     hjFind:         { es: 'Buscar en el Diario: un bicho, una zona', en: 'Search the Journal: a bug, an area' },
     hjNone:         { es: 'Nada con ese nombre en el Diario.', en: 'Nothing by that name in the Journal.' },

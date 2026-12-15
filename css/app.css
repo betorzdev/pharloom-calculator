@@ -2477,6 +2477,12 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
 .hj-memento .u { font-style: normal; font-size: var(--fs-sm); color: var(--muted); }
 .hj-memento span { margin-top: var(--sp-1); font-size: var(--fs-2xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--label); }
 .hj-hero:not(:has(.hj-hunts)) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+/* Free mode beside the ring: one line and «Start from», as the Inventory's (design/145, 3 A). */
+.hj-hero:has(.hj-free) { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; }
+.hj-free { display: grid; justify-items: start; gap: var(--sp-2); }
+.hj-free .inv-lead { text-align: left; }
+.hj-free .inv-presets { justify-content: flex-start; }
+.hj-all { margin-left: 0; }
 .hj-hunts .ct-h { margin-top: 0; }
 .hj-hunt-row { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
 .hj-hunt {
@@ -2591,12 +2597,24 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
 .sh-kills b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-lg); line-height: 1; color: var(--ink-strong); }
 .sh-kills .u { font-family: var(--font-num); font-style: normal; font-size: var(--fs-2xs); color: var(--muted); }
 .hj-sheet .sh-id:has(.sh-kills) .sh-state { font-size: var(--fs-sm); }
+/* Free mode's mark on the card (design/03-redesign.md, step 7, Free mode's marks, 1 A): the
+   choose-one under the kills and what's left (on a phone, under the drawing too). Drawn again after
+   a mark, the card stays put. */
+.sh-top.has-mark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); align-items: center; }
+.sh-top.has-mark .sh-art { grid-row: 1 / span 2; }
+.sh-top.has-mark .sh-id { align-self: end; }
+.sh-top.has-mark .hj-mark { align-self: start; justify-self: start; }
+.hj-sheet.is-again { animation: none; }
 .hj-sym { display: block; width: 110px; margin: var(--sp-2) 0 0; opacity: 0.8; }
 .hj-sym.is-locked { opacity: 0.25; }
 .hj-sheet .hj-note { margin: 0; padding: 0; border: 0; }
 @keyframes hj-sheet-in { from { opacity: 0; transform: translateY(var(--sp-4)); } }
 @media (max-width: 899px) {
   .hj-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--sp-4); }
+  .hj-hero:has(.hj-free) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .hj-free { justify-items: center; }
+  .hj-free .inv-lead { text-align: center; }
+  .hj-free .inv-presets { justify-content: center; }
   .hj-memento { width: 120px; }
   .hj-hunts { width: 100%; }
   .hj-hunt-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-1); }
@@ -2624,6 +2642,10 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
   .sh-top { gap: var(--sp-4); }
   .sh-body { margin-top: var(--sp-4); }
   .sh-art { --sh: 120px; }
+  .sh-top.has-mark { column-gap: var(--sp-4); }
+  .sh-top.has-mark .sh-art { grid-row: auto; }
+  .sh-top.has-mark .sh-id { align-self: center; }
+  .sh-top.has-mark .hj-mark { grid-column: 1 / -1; justify-self: center; }
   .sh-sub { flex-direction: column; gap: 0; }
   .sh-sub span + span::before { content: none; }
   @keyframes hj-sheet-up { from { opacity: 0; transform: translateY(var(--sp-8)); } }

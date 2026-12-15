@@ -404,10 +404,12 @@
   }
   /* Start from (the Inventory, Free mode): a New Game (Hornet as the game starts her: every ladder
      at the bottom, the Hunter Crest unevolved and nothing else), or everything marked, every
-     ladder at the top (a game at 100%). Your game's marks only: the build tried here is apart. */
+     ladder at the top (a game at 100%). Your game's marks only: the build tried here is apart, and
+     the Journal's marks stay (it has its own «Start from», js/app-journal.js). */
   Object.assign(actions, {
     ctPreset(node) {
-      App.setFreeGame(node.dataset.value === 'base' ? App.newGame() : App.fullGame());
+      const journal = (App.freeGame() || {}).journal || {};
+      App.setFreeGame({ ...(node.dataset.value === 'base' ? App.newGame() : App.fullGame()), journal });
       render();
     },
     ctTry(node) {

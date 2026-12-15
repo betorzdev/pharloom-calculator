@@ -258,7 +258,7 @@ left unfilled. The Rosaries and Shell Shards are typed: Enter or leaving the fie
 takes the figure, and the shards stop at what your Pouch holds. With the keyboard, the focus stays
 where it was through each mark. «Start from»: «New Game» (the
 game's own words) takes it all back to the start; «Everything maxed» marks everything, every level
-at the top (a game at 100%). Progress counts what you mark, the Map leaves out what you have (unless «Show Completed» is on), and
+at the top (a game at 100%). Neither touches the Journal's marks, which have their own «Start from». Progress counts what you mark, the Map leaves out what you have (unless «Show Completed» is on), and
 the Crest screen tries it on «What I have». A visit from before this (when the levels belonged to
 the Crest screen's build and started at the top) keeps the levels you moved and puts the ones still
 at the top back to a New Game's, without a notice.
@@ -351,7 +351,7 @@ save, or one whose version isn't known, the Journal is today's. Under it, the 26
 first and each with its count (6/20) and a small round pin, which opens the Map on the rooms of
 that area where its entries not yet complete are met, or **in the Journal's order**; entries with no
 place go last, under "Elsewhere". Beside the search, two choices in words under their labels: **Show** "What's
-missing / Everything" (with a save; Free mode shows everything) and **Order** "By area / Journal
+missing / Everything" and **Order** "By area / Journal
 order". The search finds entries by name (in either language) or by area (in the page's), with or without accents; while
 it has text it looks through the whole Journal, what's complete included. Each portrait
 sits in a ring that fills with its kills and lights up once complete; one not seen yet is in
@@ -368,8 +368,17 @@ is dimmed, and each room's card says when it has them: Act 3 only, gone when Act
 only in a gauntlet's waves), the description, and under the Hunter's symbol the Hunter's note once
 complete (the Void Tendrils has no kills: it says «Completed by inspecting its rune-scroll.» instead). An entry is complete when the save lists it
 with its kills done: the game writes them even for the entries it completes another way, and on
-the saves where Nuu has given the Memento the site counts all 230 of the base game's. In Free mode, the whole
-Journal.
+the saves where Nuu has given the Memento the site counts all 230 of the base game's.
+
+In **Free mode** it's your Journal, marked by hand, and it starts as a New Game's: every entry in
+shadow, the ring at 0/258. Beside the ring, a line says so, and «Start from»: «New Game» clears every
+mark, «All completed» completes every entry. An entry's card has, under its kills, «Not encountered ·
+Encountered · Completed» (the last two the game's words): Encountered lights it with no kills,
+Completed fills its kills to what it asks (the Void Tendrils is only not encountered or completed).
+Each area's head has «All · None», as the Inventory's shelves. Free mode has no mode, so the Summoned
+Saviour, Steel Soul's entry, shows and can be marked (its card says Steel Soul), but the ring asks 258,
+as in Classic. The marks are kept as a save keeps the Journal (kills by entry, `pharloom.journal`), so
+the Map's Journal layer, Progress, Your game and the hand-off to a phone read them as a save's.
 
 **Where**: each entry says the places it's found, the most first, from the game's own files: for
 232 of the 265, the areas its enemies are placed in; for the other 33, which the game makes as you
@@ -631,8 +640,8 @@ the total (a layer complete in green); for places and people, which aren't had, 
 are; in Free mode, the total. They count things, not marks: the marks that share one save check
 (the two places one map or key may be found in, a Flintbeetle's two, the Silver Bells of one wish, the Bell Beast's
 spots) are one. A group's title counts its layers the same way, all but your cocoon, with the
-Journal's switch counted as the Journal counts. Your cocoon and the Journal show only with a save:
-in Free mode their switches aren't there.
+Journal's switch counted as the Journal counts. Your cocoon shows only with a save: in Free mode its
+switch isn't there; the Journal's is, from the entries you've marked on the Journal.
 
 What counts for the 100% is in the first two groups and the Everbloom, each thing in the room where
 it's had: lying there, at the shop that sells it, with whoever hands over a wish's reward (Shakra
