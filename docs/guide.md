@@ -952,7 +952,9 @@ while the wish is on, as the game shows him one at a time; the rescues and
 
 Each mark is the thing's own picture on a dark disc with a thin rim, as the Hollow Knight site
 draws them, over a pale plate so a dark portrait reads, about the same size at any zoom, a little
-bigger close up. Every picture shows at the same visible size, whatever margin its file carries: its
+bigger close up. With a great many on the map (over 800: every layer on and «Show Completed»), the
+marks and Hornet move whole while you drag, pinch or turn the wheel, growing and shrinking with the
+zoom, and take their places and their size once you let go. Every picture shows at the same visible size, whatever margin its file carries: its
 opaque part is measured (tools/fit-marks.py, js/mark-fit.js), centred and drawn at 0.8 of the disc,
 or smaller where it would cross the plate; the selector under the map and Your game's lists measure
 them the same way. What has no picture of its own takes one of the game's: Shakra's Journal portrait, a key of the
