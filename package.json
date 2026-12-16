@@ -21,6 +21,7 @@
     "pages": "node tools/pages.js",
     "admin": "node tools/admin.js",
     "drive": "node tools/drive.js",
+    "clean-map": "node tools/clean-map.js",
     "perf": "node tools/perf.js",
     "trailer": "node tools/trailer/make.js"
   }
