@@ -64,7 +64,8 @@ test('the actions are a picture and one word, the full words their accessible na
 
 test('had is the map\'s tick on the picture, the state in words for a screen reader', () => {
   // One shape for the map's marks and the card (design/120, 1 A), in --good on both.
-  assert.match(MAP, /const HAD_TICK = `<g class="mp-tick"[^`]*\$\{TICK_SHAPE\}<\/g>`;/);
+  assert.match(MAP, /const TICK_SHAPE = TICK_AT\(0, 0\);/);
+  assert.match(MAP, /const HAD_TICK = `<g class="mp-tick"[^`]*\$\{TICK_AT\(0\.36, -0\.36\)\}<\/g>`;/);
   assert.match(MAP, /const SEAL = `<svg class="mp-card-seal"[^`]*\$\{TICK_SHAPE\}<\/svg>`;/);
   assert.match(MAP, /const seal = c\.had \? SEAL : '';/);
   assert.match(MAP, /<span class="sr-only">, \$\{esc\(c\.sr\)\}<\/span>/);
