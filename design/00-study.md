@@ -3009,6 +3009,45 @@ and file://, the same but for one level in 255 in the backdrop (composed in memo
 layer its own way) and what `dev` differs from itself from one run to the next (a mark's picture on
 the Map); `check-pack`, 93 of 93.
 
+**Four heavy profiles, and the Map with everything on** (16 December 2026, Albert: how the site does
+for a user with four big saves, loading and moving round, and what makes it worse, «showing everything
+on the map»). Four games at 100 to 106% (680 KB in `localStorage`) cost the same as one: the load and
+every change of tab within a few ms of one profile's (the fix above holds). The worst case is the Map
+with every layer on and «Show Completed»: 2,544 marks where a 100% game shows 75 by default. Measured
+with headless Chrome as above, the clicks and moves sent to the page itself (scripts kept out of the
+repo); the median step, desktop / phone:
+
+| | Before | Now |
+|---|---|---|
+| A layer switched | 264 / 1,035 ms | 97 / 312 ms |
+| A step of the wheel, closer | 103 / 224 ms | 49 / 83 ms |
+| A step of a drag, whole map | 138 / 124 ms | 42 / 66 ms |
+| A step of a drag, close up | 25 / 64 ms | 16 / 30 ms |
+| Back to the Map from another tab | 220 / 823 ms | 152 / 581 ms |
+
+1. **A switch drew the whole screen again** (`js/app-map.js paintScreen`): now, when nothing but the
+   marks, the area names and the legend changed, only the marks whose HTML changed are made, the rest
+   kept as they are. Checked against a whole render after every switch of the legend (layers, groups,
+   Acts, names, whole map, show and hide all, only the 100%, a mark picked, zoomed in): the same
+   marks, names and legend.
+2. **Opacity on each disc, plate and picture of a mark had**, and its tick moved by a transform: each
+   one a piece of its own for the browser, sorted out again at every frame. The disc and the plate dim
+   their paints (`fill-opacity`, `stroke-opacity`), the tick is drawn in place (`TICK_AT`). On screen
+   the same but for the inner half pixel of a dimmed disc's rim (its fill no longer under it); the
+   pictures keep their opacity (no paint of their own to dim).
+3. **Every mark placed again at every step of a move**: with over 800 marks, the SVG and Hornet slide
+   and scale whole while the view moves (`.mp-move`, on its own layer) and are drawn at the view when it
+   ends; the pins grow and shrink with a zoom until then. Close up, a slide past what's laid out draws
+   it again.
+4. **Things on one point grouped by a walk through every group** (`arrange`): by cells now, the same
+   groups (`test/map-heavy.test.js` checks it against the walk).
+
+Left: Hornet's glow (a `filter`) makes the browser sort out every piece of the page at each frame of a
+slide, most of what the phone's drag still takes (66 ms; 16 without it); building the 2,544 marks the
+first time (1.3 s on the phone, a freeze of 1.2 s when the site opens straight on such a Map); and the
+first visit on a slow phone (7.5 s, the network's). The Map as it starts, and every other screen, as
+before.
+
 Seen and not touched: «Songclave» on the whole Map at 1440, hidden for being over a neighbour's name when the
 Map opens by its tab, shows in most loads of the Map's own address: the names are measured again on
 `document.fonts.ready` (js/app-map.js), which can resolve before their typeface has begun to load.
