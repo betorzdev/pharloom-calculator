@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-/* tools/perf.js: how long the site takes to load and to change tab, in headless Chrome.
+/* tools/perf.js: how long the site takes to load, to change tab and to move round the Map, in headless Chrome.
      npm run perf -- load --state free,<user#.dat> --profile desktop,phone --cache cold,stale,warm --runs 5
      npm run perf -- tabs --state free,<user#.dat> --profile desktop,phone
      npm run perf -- why  --state <user#.dat> --profile phone --view map
-   Three measures:
+     npm run perf -- map  --state <a.dat>+<b.dat>+<c.dat>+<d.dat> --profile desktop,phone --layers default,all
+   Four measures:
      load   the page opened on each view: first paint (fp), largest paint (lcp), the screen drawn
             and in a painted frame (shown), the last long task's end (quiet), the long tasks'
             time over 50 ms (tbt), the layout shift (cls), and what came over the network.
@@ -12,6 +13,12 @@
             the next frame's end on the main thread (frame), and the last long task the change left
             behind (settled).
      why    a CPU profile of going to a tab and back, the functions by their own and their whole time.
+     map    the Map, on a page opened on Your game: its first opening, a layer of the legend switched
+            off and on, the wheel 14 steps closer, a drag there, 14 steps back, a drag of the whole map
+            and four letters in its search. Each the click (or step) to the next frame's end, and what
+            the action left running after it (the long tasks till 700 ms pass with none). The heaviest
+            Map is --layers all: every layer on, «Show Completed», the names, the whole map and Act 3
+            (16-Dec-2026: with four games at 100%, 2,544 marks against the 75 it starts with).
    Options (comma lists where it says so):
      --root <dir>      the copy of the site to measure (default this one): an older one, for a before
      --state <list>    free (Free mode), or saves: <a.dat>, or <a.dat>+<b.dat>+… for several
@@ -21,10 +28,12 @@
      --cache <list>    cold (first visit), stale (a visit more than ten minutes later: GitHub Pages'
                        max-age is 600, so every file is asked for again and comes back 304) and warm
      --view <list>     the views a load opens, or the ones `tabs` and `why` go to (default home; all)
+     --layers <list>   (map) default (the Map as it starts) and all (everything on it)
      --first           (why) each visit a tab's first
      --file            over file:// in place of the server (no cache to speak of, no network)
-     --runs <n>        default 5 (load), 2 tours (tabs), 10 (why)
-     --port <n>        Chrome's debug port (default 9451; 9333 is refused, it's Albert's)
+     --runs <n>        default 5 (load), 2 tours (tabs), 10 (why), 3 (map)
+     --port <n>        Chrome's debug port (default 9451; 9333 is refused, it's Albert's). A port that
+                       answers already is refused too: another Chrome on it would be measured instead.
      --json <file>     the raw figures, for a comparison
    The server is one like GitHub Pages: HTTP/2 over TLS, text gzipped, max-age=600 and an ETag. Its
    certificate is made for the run (openssl) and trusted by that Chrome alone, by its key, as a page
@@ -50,12 +59,12 @@ const list = (s) => String(s).split(',').map((x) => x.trim()).filter(Boolean);
 
 function usage(msg) {
   if (msg) console.error(msg);
-  console.error('usage: npm run perf -- load|tabs|why [--root dir] [--state free,<a.dat>+<b.dat>] [--profile desktop,phone] [--cache cold,stale,warm] [--view home,map] [--first] [--file] [--runs n] [--port 9451] [--json file]');
+  console.error('usage: npm run perf -- load|tabs|why|map [--root dir] [--state free,<a.dat>+<b.dat>] [--profile desktop,phone] [--cache cold,stale,warm] [--view home,map] [--layers default,all] [--first] [--file] [--runs n] [--port 9451] [--json file]');
   process.exit(2);
 }
 const mode = process.argv[2];
-if (!['load', 'tabs', 'why'].includes(mode)) usage();
-const opt = { root: path.resolve(__dirname, '..'), state: 'free', profile: 'desktop,phone', cache: 'cold,stale,warm', view: '', runs: '', port: '9451', json: '' };
+if (!['load', 'tabs', 'why', 'map'].includes(mode)) usage();
+const opt = { root: path.resolve(__dirname, '..'), state: 'free', profile: 'desktop,phone', cache: 'cold,stale,warm', view: '', layers: 'default,all', runs: '', port: '9451', json: '' };
 for (let i = 3; i < process.argv.length; i++) {
   const m = /^--([a-z]+)$/.exec(process.argv[i]);
   if (m && ['file', 'first'].includes(m[1])) { opt[m[1]] = true; continue; }
@@ -66,7 +75,9 @@ const ROOT = path.resolve(opt.root), PORT = Number(opt.port);
 if (PORT === 9333) usage("port 9333 is Albert's other sessions: pick another one");
 const profiles = list(opt.profile), caches = opt.file ? ['file'] : list(opt.cache), states = list(opt.state);
 const views = list(opt.view || (mode === 'load' ? 'home' : VIEWS.join(',')));
-const runs = Number(opt.runs || { load: 5, tabs: 2, why: 10 }[mode]);
+const runs = Number(opt.runs || { load: 5, tabs: 2, why: 10, map: 3 }[mode]);
+const layerSets = list(opt.layers);
+if (layerSets.some((l) => !['default', 'all'].includes(l))) usage('--layers takes: default, all');
 if (profiles.some((p) => !PROFILES[p])) usage('--profile takes: ' + Object.keys(PROFILES).join(', '));
 if (views.some((v) => !VIEWS.includes(v) && v !== 'saves')) usage('--view takes: ' + VIEWS.join(', '));
 const stateName = (s) => (s === 'free' ? 'free' : s.split('+').map((f) => path.basename(f).replace(/\.dat$/, '')).join('+'));
@@ -136,6 +147,9 @@ async function connect(wsUrl) {
 /* One Chrome per state and profile, with a profile of its own on disk (as a visitor's: its cache
    and its scripts' compiled code are kept between visits), on the GPU where there's one. */
 async function chrome(tmp) {
+  // A Chrome still on the port (one a run before left behind) would answer for this one.
+  const taken = await fetch(`http://127.0.0.1:${PORT}/json/version`).then(() => true, () => false);
+  if (taken) throw new Error(`port ${PORT} is answering already: another Chrome is on it (pick --port, or close it)`);
   const dir = fs.mkdtempSync(path.join(tmp, 'chrome-'));
   const proc = spawn(findChrome(), ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check',
     '--hide-scrollbars', '--ignore-gpu-blocklist', '--use-angle=gl', `--ignore-certificate-errors-spki-list=${server.spki}`, 'about:blank'], { stdio: 'ignore', detached: true });
@@ -430,6 +444,91 @@ async function why(c, state, name, prof) {
   }
 }
 
+/* ── The Map ─────────────────────────────────────────────────────────── */
+// What `--layers all` turns on (the Act is the game's own: a 100% game's, the last), the rest of the Map's choices as they start; the language, English.
+const MAP_PREFS = (set) => `(() => {
+  let p = {}; try { p = JSON.parse(localStorage.getItem('pharloom.prefs') || '{}') || {}; } catch (e) { p = {}; }
+  for (const k of Object.keys(p)) if (/^map/.test(k)) delete p[k];
+  p.lang = 'en';
+  if (${JSON.stringify(set)} === 'all') Object.assign(p, { mapLayers: SS.app.mapApi.LAYERS.map((l) => l.id), mapHad: true, mapNames: true, mapGame: false });
+  localStorage.setItem('pharloom.prefs', JSON.stringify(p));
+})()`;
+/* The actions, from inside the page: each as a person's (the wheel, the pointer, the legend's button),
+   timed to the next frame's end; `rest`, what they left running. */
+const MAPGO = `window.__map = (() => {
+  const P = window.__perf, frame = (t0) => new Promise((ok) => P.after((t) => ok(t - t0)));
+  const at = (fx, fy) => { const r = document.querySelector('#map .mp-view').getBoundingClientRect(); return [r.left + r.width * fx, r.top + r.height * fy]; };
+  let down = null, dx = 0, from = 0;
+  return {
+    mark() { from = P.long.length; },
+    marks: () => document.querySelectorAll('#map .mp-svg [data-mk]').length,
+    wheel(dy) { const [x, y] = at(0.45, 0.5), t0 = performance.now();
+      document.elementFromPoint(x, y).dispatchEvent(new WheelEvent('wheel', { deltaY: dy, clientX: x, clientY: y, bubbles: true, cancelable: true })); return frame(t0); },
+    drag(step) { const [x, y] = at(0.5, 0.5), t0 = performance.now(), o = { pointerId: 1, pointerType: 'mouse', button: 0, bubbles: true, clientY: y };
+      if (!down) { document.elementFromPoint(x, y).dispatchEvent(new PointerEvent('pointerdown', { ...o, clientX: x })); down = x; dx = 0; }
+      dx += step; window.dispatchEvent(new PointerEvent('pointermove', { ...o, clientX: down + dx })); return frame(t0); },
+    up() { window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1, bubbles: true })); down = null; },
+    click(sel) { const t0 = performance.now(); document.querySelector(sel).click(); return frame(t0); },
+    type(q) { const i = document.querySelector('#map .mp-find input'), t0 = performance.now(); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); return frame(t0); },
+    rest: () => new Promise((ok) => { const t0 = performance.now(); setTimeout(function wait() {
+      const l = P.long.slice(from), end = l.length ? l[l.length - 1][0] + l[l.length - 1][1] : t0;
+      if (performance.now() - end < 700) { setTimeout(wait, 100); return; }
+      ok(l.reduce((s, x) => s + x[1], 0));
+    }, 700); }),
+  };
+})()`;
+async function map(c, state, name, prof) {
+  server.maxAge = 600;
+  const all = [];
+  for (const set of layerSets) {
+    { const p = await page(c, prof); await p.open(HOME()); await p.quiet(); await p.evaluate(MAP_PREFS(set)); await p.close(); }
+    const start = async () => {
+      const p = await page(c, prof);
+      await p.emulate(true);
+      await p.open(HOME());
+      await p.quiet();
+      await p.evaluate(GO);
+      await p.evaluate(MAPGO);
+      return p;
+    };
+    for (let i = 0; i < 2; i++) { const p = await start(); await p.evaluate(`__go('map')`); await p.close(); }   // the files, their code and the Map's sheets kept
+    const got = new Map(), add = (k, x) => { if (!got.has(k)) got.set(k, []); got.get(k).push(x); };
+    let marks = 0, errors = 0;
+    for (let r = 0; r < runs; r++) {
+      const p = await start();
+      const open = await p.evaluate(`__go('map')`);
+      add('open', { frame: open.frame, settled: open.settled, steps: [open.frame], busy: open.busy });
+      marks = await p.evaluate('__map.marks()');
+      // Steps: each the step to its frame's end; then what they left running.
+      const steps = async (k, n, expr) => {
+        await p.evaluate('__map.mark()');
+        const s = [];
+        for (let i = 0; i < n; i++) s.push(await p.evaluate(expr(i)));
+        const busy = await p.evaluate('__map.rest()');
+        add(k, { frame: median(s), settled: worst(s), steps: s, busy });
+      };
+      await steps('layer off', 1, () => `__map.click('#map [data-act="mapLayer"]')`);
+      await steps('layer on', 1, () => `__map.click('#map [data-act="mapLayer"]')`);
+      await steps('wheel closer', 14, () => '__map.wheel(-100)');
+      await steps('drag, close', 30, (i) => `__map.drag(${i < 15 ? 12 : -12})`);
+      await p.evaluate('__map.up()');
+      await steps('wheel back', 14, () => '__map.wheel(100)');
+      await steps('drag, whole', 30, (i) => `__map.drag(${i < 15 ? 12 : -12})`);
+      await p.evaluate('__map.up()');
+      for (const q of ['b', 'be', 'ben', 'benc']) await steps('search', 1, () => `__map.type('${q}')`);
+      errors += p.errors.length;
+      if (p.errors.length) console.error(p.errors.slice(0, 3).join('\n'));
+      await p.close();
+    }
+    for (const [k, g] of got) {
+      const steps = g.flatMap((x) => x.steps);
+      row(stateName(state), name, set, k, r0(median(steps)), r0(worst(steps)), both(g.map((x) => x.busy || 0)), r0(marks), errors);
+    }
+    all.push({ set, marks, errors, got: Object.fromEntries(got) });
+  }
+  out.push({ mode, state: stateName(state), profile: name, runs: all });
+}
+
 async function main() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pharloom-perf-'));
   process.on('exit', () => { server.stop(); fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
@@ -438,11 +537,12 @@ async function main() {
   console.log('# ' + ROOT + ', ms as median/worst');
   if (mode === 'load') row('state', 'profile', 'cache', 'view', 'fp', 'lcp', 'shown', 'quiet', 'tbt', 'longest', 'cls', 'KB', 'files', 'lcp is');
   if (mode === 'tabs') row('state', 'profile', 'visit', 'to', 'script', 'frame', 'settled', 'js', 'style', 'layout', 'task', 'worst');
+  if (mode === 'map') row('state', 'profile', 'layers', 'action', 'step', 'worst step', 'left running', 'marks', 'errors');
   for (const state of states) for (const name of profiles) {
     const { c, kill } = await chrome(tmp);
     try {
       await seed(c, state, PROFILES[name]);
-      await { load, tabs, why }[mode](c, state, name, PROFILES[name]);
+      await { load, tabs, why, map }[mode](c, state, name, PROFILES[name]);
     } finally { c.close(); await kill(); }
   }
   if (opt.json) fs.writeFileSync(opt.json, JSON.stringify(out));
