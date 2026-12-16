@@ -356,7 +356,7 @@
     logLine(t('ftLogStart', { name: pick(c.title), hp: num(c.hp || 0) }), 'sys');
     hudPrev = null; foePrev = null;
   }
-  const snapshot = () => { undoStack.push(structuredClone({ ...fight })); if (undoStack.length > UNDO_MAX) undoStack.shift(); };
+  const snapshot = () => { undoStack.push(SS.savefile.clone({ ...fight })); if (undoStack.length > UNDO_MAX) undoStack.shift(); };
   function undo() {
     const snap = undoStack.pop();
     if (!snap) return false;
