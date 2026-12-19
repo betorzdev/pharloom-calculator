@@ -2858,7 +2858,7 @@
       ['bool', 'Shellwood_26', 'Shell Shard Fossil Shellwood (2)'],
       'Shellwood_26',
       undefined,
-      { gone: 'act3' },
+      { gone: 'act3', how: { kind: 'high' } },
     ],
     ['shard-cache', 0, ['bool', 'Slab_19b', 'City Shard Chest'], 'Slab_19b', undefined],
     ['shard-cache', 0, ['bool', 'Under_17', 'Shell Shard 03 Persistent'], 'Under_17', undefined],

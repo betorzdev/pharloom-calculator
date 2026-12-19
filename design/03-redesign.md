@@ -3357,6 +3357,24 @@ and the High Halls' bank corner never done.
   in the scene and nothing switches it on), and the pocket under it ends in two solid pipe ends. Its
   cover is out (`NEVER`), so the corner is done with the other four, set in all 39 saves that entered
   the bank. Act 3's caved-in ceiling there is elsewhere in the room and covers nothing asked for.
+- **Shellwood_26's fossil can be broken** (left open by the above, settled the same day from the game's
+  files): «Shell Shard Fossil Shellwood (2)» hangs in a notch at the top of the cave above the room's
+  two middle ledges, open below. Nothing above it but rock to the scene's top (the room's only doors are
+  `left1` and `bot1`), so it isn't a sealed pocket. Its «Control» FSM breaks it on one hit of any kind
+  (`ReceivedDamage`, no damage type ignored) and is on from the start, under «Normal World», so gone in
+  Act 3 as the Map already had it. Nothing in the scene refers to it, and the ceiling around it is a
+  `ShardRegion` (its `OnNailSlashTerrainThunked` drops shards when the needle strikes the rock there):
+  the game expects Hornet's needle up there. The reach, from HeroController and the hero prefab: a full
+  jump is 18.6 for 9 steps of 0.02 s under gravity 60, 5.48 up; the Hunter's up-slash reaches 3.19 over
+  Hornet's middle, which is 1.55 over her feet. From the ledge on its right (x 54 to 60, y 108, a hazard
+  respawn spot) that's y 118.2 under the fossil, whose trigger starts at 117.6: every Crest's up-slash
+  reaches it near the jump's top, the Shaman's excepted. The Faydown Cloak's second jump (about 4 more)
+  reaches it from anywhere under it. Every save that entered the room had the Cling Grip, which climbs
+  the shafts up to the cave. Unbroken in all 86 saves that entered the room (the report's 101-hour game
+  too), though 71 had been in the cave (its twig wall broken), 16 of them before Act 3 with the Faydown
+  Cloak. The likely reason, not checked in the game: the camera stops at y 111.6 there, so the view's
+  top edge is near 120.3 and the fossil sits in its top strip. Its card now says where to strike it from
+  (`more.how` kind `high`, tools/gen-spots.js `HIGH`).
 
 ## Step 6i · A wish in progress on the Map
 

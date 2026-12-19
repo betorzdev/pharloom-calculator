@@ -559,6 +559,9 @@
     // How an extra is had when no one sells it (js/spots.js EXTRAS more.how).
     mapSpeedPrize:  { es: 'Premio de un reto de velocidad', en: 'A speed challenge\'s prize' },
     mapThroughChapel: { es: 'Por la {place}, tras «{wish}»', en: 'Through the {place}, after "{wish}"' },
+    // One hanging at the screen's top edge (tools/gen-spots.js HIGH): where to strike it from. Written for
+    // context; «golpear hacia arriba» / "striking upwards" as the game's FG_JUGGLE_INTRO_REPEAT, «salta» BUTTON_JUMP.
+    mapHighUp:      { es: 'En lo alto de la cueva: desde el saliente de su derecha, salta y golpea hacia arriba', en: 'At the top of the cave: from the ledge on its right, jump and strike upwards' },
     // An objective's steps the game pins on one point (js/spots.js STEPS).
     mapSteps:       { es: 'Pasos: {list}', en: 'Steps: {list}' },
     mapStepNow:     { es: 'en curso', en: 'current' },
