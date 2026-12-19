@@ -3340,6 +3340,24 @@ of them the site's fault.
   before Act 3 (`WISH_GONE`, from js/quests.js `when`), and Queen's Egg never in Steel Soul, where
   Styx is dead. Off the Map, the Couriers' card, Liquid Lacquer's needs and the Tasks tab.
 
+**Two players' reports** (18 and 19 December 2026, both in Act 3): «pending, and not on the map»,
+and the High Halls' bank corner never done.
+
+- **What's gone was still counted as missing**: a mark the game took away is hidden with «Show
+  Completed» off, but the layer's count kept it in its total (Enemy gauntlets 42/44, the two gone).
+  Now out of the total, as Progress already left the gauntlets gone out of its count; the area's card
+  the same.
+- **A Crest's chapel shuts behind Hornet**: its one door closes for good as she comes out with the
+  Crest, so what wasn't had inside is gone (`person: 'CHAPEL'`, by Crest). The Reaper's, the
+  Wanderer's and the Beast's door sets `chapelClosed_<crest>`; the Architect's (Under_17's shrine
+  door) sets nothing and locks once the Crest is had, unless the save was made inside. Its wall and
+  corner were missed in 38 of the 49 saves that entered it, the Wanderer chapel's bead (2) in 22 of 72.
+- **The bank's corner can't be done**: correcting the 14 December note above, the hatch in the
+  corridor's floor opens only from below (its «Lever Top», the one struck from above, is switched off
+  in the scene and nothing switches it on), and the pocket under it ends in two solid pipe ends. Its
+  cover is out (`NEVER`), so the corner is done with the other four, set in all 39 saves that entered
+  the bank. Act 3's caved-in ceiling there is elsewhere in the room and covers nothing asked for.
+
 ## Step 6i · A wish in progress on the Map
 
 13 December 2026. From the plasmium wishes: the first one's buds were on a layer off at first, and

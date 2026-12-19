@@ -591,6 +591,8 @@
     mapLostShip:    { es: 'No se puede volver al barco una vez que escapas de él.', en: 'There\'s no going back to the ship once you\'ve escaped it.' },
     // What lies under a gauntlet's lava once it stops (js/spots.js EXTRAS, the Far Fields').
     mapLostLava:    { es: 'Al superar el desafío de esta sala, la lava lo cubre para siempre.', en: 'Once you clear this room\'s gauntlet, the lava covers it for good.' },
+    // What's left in a Crest's chapel (js/spots.js EXTRAS, person CHAPEL): {crest} CREST_<X>_NAME (Reaper, Wanderer, Beast, Architect); «blasón de», as UI_MSG_TITLE_CREST.
+    mapLostChapel:  { es: 'La puerta de esta capilla se cierra para siempre en cuanto sales de ella con el blasón de {crest}.', en: 'This chapel\'s door locks for good once you leave it with the {crest} Crest.' },
 
     /* Combat: your build against one enemy (js/app-fight.js) */
     ftToWin:        { es: 'tajos para ganar', en: 'slashes to win' },

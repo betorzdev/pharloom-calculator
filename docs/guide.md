@@ -656,9 +656,12 @@ Songclave (the game also moves them there when Act 3 begins), what was left aboa
 Hornet has escaped her, the other arena of the Slab's pair once you've fought one, and Grindle's
 cell door in the Marrow once he's left it by himself (Shellwood or Far Fields reached, or Widow
 beaten, before it was broken), what was left in the High Halls' bank once its Snitchfly comes, what
-the lava covers in the Far Fields' gauntlet room once it's won, what was left in a memory once its boss falls and it closes for good (Lost Verdania's corners), and Hunter's
-March's fifth gauntlet once the game can't put it there any more. Progress leaves the gauntlets gone
-out of its count too. What only
+the lava covers in the Far Fields' gauntlet room once it's won, what was left in a memory once its boss falls and it closes for good (Lost Verdania's corners), what was left in a Crest's chapel once
+its door shuts behind Hornet with the Crest (the Reaper's, the Wanderer's, the Beast's and the
+Architect's; the Architect's while the save wasn't made inside), and Hunter's
+March's fifth gauntlet once the game can't put it there any more. What's gone isn't counted as
+missing: the layers' counts leave it out of the total (and the area's card too), as Progress leaves
+the gauntlets gone out of its count. What only
 one mode has (a silkeater outside Steel Soul, a wall only in it) isn't on the other mode's map.
 Then ten groups, each a row that folds (its caret; all open
 at first, only the first two on a phone, then as you left them) whose title is the switch for the
@@ -944,7 +947,8 @@ while the wish is on, as the game shows him one at a time; the rescues and
   covers part of a room until you walk in, one mark per room, its card saying how many are in it, gone once all of it is uncovered: a
   cover inside a breakable wall counts once the wall is broken, one the game takes away once it's
   gone, and one only the other mode has isn't asked for, nor one shut in the rock or that the save
-  never keeps, nor what only darkens the rest of the room while you're inside a place), so many
+  never keeps (or in a pocket no way leads into: the High Halls' bank has one, under a hatch that
+  opens only from below), nor what only darkens the rest of the room while you're inside a place), so many
   that they're drawn one by one only close up; from afar, one mark per room and kind, with how
   many in its corner (the caches and loose rosaries too, in Items). Marks that would cover each
   other step a little apart, more the closer you zoom.
