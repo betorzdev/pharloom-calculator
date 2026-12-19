@@ -209,8 +209,8 @@ test('leftovers 3 A: Bone_12\'s cell doors are struck open, and Grindle\'s goes 
   assert.ok(broken.extras.includes(two) && !broken.lostExtras.includes(two), 'broken first: had');
   assert.deepEqual(F.gameOf(F.toSnapshot({ ...base, visitedShellwood: true })).lostExtras, away.lostExtras, 'the slot keeps it');
   assert.ok(!F.game({ ...base }).lostExtras.includes(two), 'still there');
-  // Only Grindle's, the Dauntilus, the bank's Snitchfly and a gauntlet's lava: another that goes with someone needs its own words on the card.
-  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['DAUNTILUS', 'GRINDLE', 'RISEN_LAVA', 'ROSARY_THIEF']);
+  // Only Grindle's, the Dauntilus, the bank's Snitchfly, a gauntlet's lava and a Crest's chapel: another that goes with someone needs its own words on the card.
+  assert.deepEqual([...new Set(SP.EXTRAS.filter((x) => x[5] && x[5].person).map((x) => x[5].person))].sort(), ['CHAPEL', 'DAUNTILUS', 'GRINDLE', 'RISEN_LAVA', 'ROSARY_THIEF']);
   // A slot kept while they were locks still has them.
   const old = 'lock ' + JSON.stringify(['bool', 'Bone_12', 'jail_door (1)']);
   assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(one));
@@ -402,6 +402,44 @@ test('6k: what\'s left in the High Halls\' bank goes once its Snitchfly comes', 
   assert.ok(F.gameOf(F.toSnapshot(robbed)).lostExtras.includes(i), 'the slot keeps it');
   const had = F.game(robbed, bools(['Hang_06_bank', 'Chest']));
   assert.ok(had.extras.includes(i) && !had.lostExtras.includes(i), 'had first: had');
+});
+
+test('the bank\'s corner doesn\'t ask for the cover under the hatch that opens only from below', () => {
+  // Players' reports (19-Dec-2026): the four others uncovered, the corner stayed missing in every save.
+  const i = extraOf('masked', 'Hang_06_bank', 'Secret Mask New');
+  assert.ok(i >= 0 && !JSON.stringify(SP.EXTRAS[i][2]).includes('Remasker New Sharp (2)'));
+  const four = ['Remasker New Sharp', 'Remasker New Sharp Ultra', 'Remasker New Sharp Ultra (1)', 'Secret Mask New'].map((id) => ['Hang_06_bank', id]);
+  assert.ok(done({}, bools(...four), i), 'the four others: done');
+  assert.ok(!done({}, bools(...four.slice(1)), i), 'one of the four missing: not done');
+  // A slot kept with the five still has it, by its old check.
+  const old = 'masked ' + JSON.stringify(['all', ...['Remasker New Sharp', 'Remasker New Sharp (2)', 'Remasker New Sharp Ultra', 'Remasker New Sharp Ultra (1)', 'Secret Mask New'].map((id) => ['bool', 'Hang_06_bank', id])]);
+  assert.ok(F.gameOf({ 'pharloom.progress': JSON.stringify({ extras: [old] }) }).extras.includes(i));
+});
+
+test('what\'s left in a Crest\'s chapel is gone once Hornet leaves it with the Crest', () => {
+  // Each chapel's one door shuts for good as she comes out with its Crest: a player's report, 18-Dec-2026.
+  const CHAPELS = { Greymoor_20c: 'reaper', Chapel_Wanderer: 'wanderer', Ant_19: 'beast', Under_20: 'architect' };
+  for (const [scene, crest] of Object.entries(CHAPELS)) {
+    const inside = SP.EXTRAS.filter((x) => x[3] === scene);
+    assert.ok(inside.length && inside.every((x) => x[5].person === 'CHAPEL' && x[5].crest === crest), scene);
+  }
+  // The Reaper's, the Wanderer's and the Beast's: the flag their door sets as it shuts.
+  const bead = extraOf('bead', 'Chapel_Wanderer', 'Geo Small Persistent (2)');
+  assert.ok(bead >= 0);
+  assert.ok(!F.game(base).lostExtras.includes(bead), 'not shut: still there');
+  assert.ok(F.game({ ...base, chapelClosed_wanderer: true }).lostExtras.includes(bead), 'shut: gone');
+  const kept = F.game({ ...base, chapelClosed_wanderer: true }, bools(['Chapel_Wanderer', 'Geo Small Persistent (2)']));
+  assert.ok(kept.extras.includes(bead) && !kept.lostExtras.includes(bead), 'had first: had');
+  // The Architect's sets none: the Crest had, unless the save was made inside.
+  const wall = extraOf('wall', 'Under_20', 'Breakable Wall'), corner = extraOf('masked', 'Under_20', 'Remasker New Sharp Ultra');
+  assert.ok(wall >= 0 && corner >= 0);
+  const crest = { ...base, ToolEquips: { savedData: [{ Name: 'Toolmaster', Data: { IsUnlocked: true } }] } };
+  assert.ok(!F.game(base).lostExtras.includes(wall), 'no Crest yet: still there');
+  assert.ok([wall, corner].every((i) => F.game(crest).lostExtras.includes(i)), 'the Crest had: gone');
+  assert.ok(!F.game({ ...crest, respawnScene: 'Under_20' }).lostExtras.includes(wall), 'saved inside: not passed the door yet');
+  const had = F.game(crest, bools(['Under_20', 'Breakable Wall']));
+  assert.ok(had.extras.includes(wall) && !had.lostExtras.includes(wall), 'broken first: had');
+  assert.ok(F.gameOf(F.toSnapshot(crest)).lostExtras.includes(corner), 'the slot keeps it');
 });
 
 test('6k: what the Far Fields\' gauntlet leaves under its lava is gone once it\'s won', () => {

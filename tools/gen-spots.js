@@ -2665,6 +2665,40 @@ const STEPS = [], GOAL_ACT = {};
   }
 }
 
+/* What was left in a Crest's chapel once its Crest is had (19-Dec-2026, a player's report): each of these
+   chapels is entered by one door (entrances.json), and the door shuts for good once Hornet comes out with
+   the Crest (the scenes' FSMs, read on 19-Dec-2026):
+   - the Reaper's, the Wanderer's and the Beast's: «Chapel Door Control» (Greymoor_20b, Bonegrave, Ant_20;
+     its Crest Type 1, 2, 3) shuts it as she comes out with the Crest unlocked and sets chapelClosed_<crest>,
+     which the save keeps;
+   - the Architect's: Under_17's «Architect Shrine Door» locks once the Crest is unlocked (GetIsCrestUnlocked
+     Toolmaster: «Got Crest?» → Lock as she comes out, «Got Crest? 2» → Locked at every other entry) and sets
+     no flag: the Crest had, unless the save was made inside (respawnScene Under_20, the door not yet passed).
+   Over the saves: chapelClosed_<crest> unset only in those made inside the chapel; the Wanderer's bead «Geo Small Persistent (2)»
+   missed in 22 of the 72 shut, the Architect's wall and corner in 38 of 49, never had after. */
+{
+  const CHAPELS = [
+    ['Greymoor_20c', 'greymoor_20b', 'reaper', ['flag', 'chapelClosed_reaper']],
+    ['Chapel_Wanderer', 'bonegrave', 'wanderer', ['flag', 'chapelClosed_wanderer']],
+    ['Ant_19', 'ant_20', 'beast', ['flag', 'chapelClosed_beast']],
+    ['Under_20', 'under_17', 'architect', ['all', ['crest', 'Toolmaster'], ['not', ['is', 'respawnScene', 'Under_20']]]],
+  ];
+  if (CO.CRESTS.architect !== 'Toolmaster') fail(`the Architect Crest's save name is ${CO.CRESTS.architect}: the shrine door tests Toolmaster`);
+  const { doors } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kb', 'data', 'game', 'entrances.json'), 'utf8'));
+  for (const [chapel, from, crest, lost] of CHAPELS) {
+    const ways = doors[lower(chapel)] || [];
+    if (ways.length !== 1 || ways[0][0] !== from || ways[0][1] !== 'door1') fail(`${chapel} is entered by ${JSON.stringify(ways)}, not ${from}'s door alone: which shuts now?`);
+    if (!D.CRESTS.some((c) => c.id === crest)) fail(`no Crest ${crest} for ${chapel}`);
+    const inside = EXTRAS.filter((x) => lower(x[3]) === lower(chapel));
+    if (!inside.length) fail(`nothing in ${chapel}, the ${crest} chapel: has it another name?`);
+    for (const x of inside) {
+      if (x[5] && (x[5].lost || x[5].gone)) fail(`${x[0]} ${x[3]} goes before the chapel shuts: which says it?`);
+      while (x.length < 5) x.push(null);
+      x[5] = { ...(x[5] || {}), lost, person: 'CHAPEL', crest };
+    }
+  }
+}
+
 /* What lava covers for good: the lava a gauntlet raises stays where it stops (reelbugs.json, a lava whose
    `when` is one flag: tools/extract-reelbugs.py RISEN), so what lies under it and wasn't had by then is gone:
    the Far Fields' gauntlet leaves it at 241.8 of Bone_East_LavaChallenge, over the hidden chamber at 190 (14-Dec-2026).
@@ -2889,7 +2923,7 @@ const size = write(OUT, `js/spots.js — where the Map draws each thing, and wha
               one a vendor sells (Frey's furnishings), { icon, melody } for the Sacred Cylinder
               (its picture in assets/map/icons/, the CO.PIECES melody it leads to), { gone: 'act3' }
               for what the game takes away when Act 3 begins, { lost: check, person } for what the game takes away with someone once that check holds
-              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries; what a gauntlet's lava covers), { mode: 'steel' or 'normal' } for what only that mode has,
+              (Grindle's cell door; the Dauntilus and what's aboard; the bank's rosaries; what a gauntlet's lava covers; what's left in a Crest's chapel), { mode: 'steel' or 'normal' } for what only that mode has,
               { was } the check it had before the save checks and { wasKind } the kind it had
               before (a slot kept before has its marks by those, js/savefile.js gameOf: had then
               is had now, as the new check takes in the old); check as

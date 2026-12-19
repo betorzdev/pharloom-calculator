@@ -82,3 +82,25 @@ test('a mark had is dimmed by its paints, its tick drawn in place, never by opac
   const tick = /const HAD_TICK = `([^`]*)`;/.exec(MAP)[1];
   assert.ok(!/transform/.test(tick), tick);
 });
+
+test('what the game took away is out of the legend\'s count, not counted as missing', () => {
+  // A player's report (18-Dec-2026): «Enemy gauntlets 42/44», the two gone hidden with Show Completed off.
+  const src = slice('function layout(', '\n  /* Things on the same point');
+  const closed = (m, g) => !!g && (m.got || !!m.lost);
+  const layout = new Function('focusSet', 'passes', 'actShown', 'prefs', 'closed', 'pointOf', 'FINE', 'R', 'arrange', 'REST', `${src}; return layout;`)(
+    null, () => true, () => 3, { mapHad: false }, closed, () => ({ x: 0, y: 0 }), new Set(), { roomOf: () => null }, () => {}, 0.53);
+  const list = [
+    { key: 'gaunt:a', layer: 'gauntlet', got: true },
+    { key: 'gaunt:b', layer: 'gauntlet', got: false, lost: { act3: true } },
+    { key: 'gaunt:c', layer: 'gauntlet', got: false },
+    // One thing in two places (a shared check): gone from one, still there in the other, counted once.
+    { key: 'extra:1', layer: 'wall', chk: 'w', got: false, lost: { left: 'x' } },
+    { key: 'extra:1:found', layer: 'wall', chk: 'w', got: false },
+    { key: 'extra:2', layer: 'wall', chk: 'v', got: false, lost: { person: 'P' } },
+  ];
+  const { count } = layout(list, {}, {}, new Set(['gauntlet', 'wall']));
+  assert.deepEqual([count.gauntlet.all, count.gauntlet.had, count.gauntlet.shown], [2, 1, 1]);
+  assert.deepEqual([count.wall.all, count.wall.had, count.wall.shown], [1, 0, 1]);
+  // Free mode has nothing taken away: every mark counts.
+  assert.equal(layout(list, null, null, new Set(['gauntlet'])).count.gauntlet.all, 3);
+});

@@ -477,6 +477,7 @@
   const LOST_WITH = { GRINDLE: () => t('mapLostCell', { npc: pick(HW.NPCS.grindle), a: pick(CO.AREAS.SHELLWOOD), b: pick(CO.AREAS.WILDS),
     boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }), DAUNTILUS: () => t('mapLostShip'),
     ROSARY_THIEF: () => t('mapLostBank', { foe: pick(FOE.get('snitchfly').name) }), RISEN_LAVA: () => t('mapLostLava'),
+    CHAPEL: (lost) => t('mapLostChapel', { crest: pick(D.CRESTS.find((x) => x.id === lost.crest).name) }),
     MOTTLED_SKARR: () => t('mapLostSkarr', { npc: pick(HW.NPCS['mottled-skarr']), tool: pick(D.TOOLS.find((x) => x.id === 'curveclaw').name) }) };
   // What picks among the places one thing may be in (js/spots.js TASKS alt.by) → its card's words, [shut, open].
   const ALT_BY = { shortcut: ['mapAltShortcutShut', 'mapAltShortcutOpen'] };
@@ -792,7 +793,7 @@
       if (own && x[5] && x[5].mode && (x[5].mode === 'steel') !== !!(App.gameMeta() || {}).steel) return;
       /* What the game takes away with someone (more.lost: Grindle's cell door, design/89-map-leftovers, 3 A), as the
          save says (js/savefile.js lostExtras), or when Act 3 begins. */
-      const lost = x[5] && x[5].lost && own && own.lostExtras.includes(i) ? { person: x[5].person }
+      const lost = x[5] && x[5].lost && own && own.lostExtras.includes(i) ? { person: x[5].person, crest: x[5].crest }
         : x[5] && x[5].gone === 'act3' ? goneAct3(own) : null;
       // The other unique enemies (Rhinogrunds, Covetous Pilgrims, Shardillards) are found from their
       // Journal entry, every room they're in (App.mapBeast).
@@ -1156,14 +1157,16 @@
       const inFocus = !!focusSet && focusSet.keys.includes(m.key);
       if (!inFocus && !passes(m, g, own, act)) continue;
       const c = count[m.layer] || (count[m.layer] = { all: 0, had: 0, shown: 0, seen: new Set() });
-      // Counted by thing: marks that share one save check (two places for one map, a wish's Silver
-      // Bells, the Bell Beast's spots) count once (design/03-redesign.md, step 6, the switches' contents).
-      const id = m.chk || m.key, first = !c.seen.has(id);
-      if (first) { c.seen.add(id); c.all++; }
       // What's had: counted, and on the map only with "Show Completed" (prefs.mapHad), dimmed and ticked.
       // What the game took away goes with it, crossed (design/03-redesign.md, step 6, the save checks, 3 A).
       // In a focus, its marks whatever the filter, had and lost ones dimmed as always (the sibling's).
       const had = !!(g && m.got), lost = !had && closed(m, g), hide = !prefs.mapHad && !inFocus;
+      /* Counted by thing: marks that share one save check (two places for one map, a wish's Silver
+         Bells, the Bell Beast's spots) count once (design/03-redesign.md, step 6, the switches' contents).
+         What the game took away isn't missing any more: out of the total too, as Progress leaves out the
+         gauntlets gone (19-Dec-2026: hidden with Show Completed off, it was still counted as missing). */
+      const id = m.chk || m.key, first = !lost && !c.seen.has(id);
+      if (first) { c.seen.add(id); c.all++; }
       if (had) { if (first) c.had++; if (hide) continue; } else if (lost) { if (hide) continue; } else if (first) c.shown++;
       if (m.vanish) continue;   // counted as had (the Bellbeast's wish, done), but no pin
       const p = m.fix || pointOf(m);
@@ -2396,14 +2399,14 @@
       card.art = badge('maps', GLYPH.map);
       card.area = id;
       const inArea = list.filter((m) => m.scene && R.areaOf(m.scene) === id);
-      const hundred = inArea.filter((m) => HUNDRED.includes(m.layer) && (!g || !m.got)).length;
+      const hundred = inArea.filter((m) => HUNDRED.includes(m.layer) && !closed(m, g)).length;
       const visited = own ? a.rooms.filter((s) => own.visited.some((v) => lower(v) === lower(s))).length : null;
       card.area = '';
       card.subs = [visited != null ? t('mapAreaRooms', { n: num(visited), m: num(a.rooms.length) }) : t('mapAreaRoomsAll', { m: num(a.rooms.length) }),
         own && MAPPABLE.has(id) && !mapped(own).has(id) ? t('mapUnmapped') : ''];
       card.glow = id;
       // Its counts, a zero left out (design/118, 7 A).
-      const journal = own ? inArea.filter((m) => m.layer === 'journal' && !m.got).length : 0;
+      const journal = own ? inArea.filter((m) => m.layer === 'journal' && !closed(m, g)).length : 0;
       const gauntlets = inArea.filter((m) => m.layer === 'gauntlet' && !closed(m, g)).length;
       card.note = [hundred ? t('mapAreaHundred', { n: num(hundred) }) : '', journal ? t('mapAreaJournal', { n: num(journal) }) : '',
         gauntlets ? t('mapAreaGauntlets', { n: num(gauntlets) }) : ''].filter(Boolean).join(' · ');
@@ -2622,7 +2625,7 @@
     /* Taken away (design/86, 2 A): «No longer there», and why, from the save: the Act, or the other
        arena of the pair, fought. A gauntlet keeps its way to Fight. */
     if (own && m.lost) {
-      const why = m.lost.person ? LOST_WITH[m.lost.person]() : m.lost.left ? t('mapShotLeft', { npc: pick(HW.NPCS[m.lost.left]) }) : m.lost.arena ? t('mapLostArena', { name: App.gauntletName(m.lost.arena) })
+      const why = m.lost.person ? LOST_WITH[m.lost.person](m.lost) : m.lost.left ? t('mapShotLeft', { npc: pick(HW.NPCS[m.lost.left]) }) : m.lost.arena ? t('mapLostArena', { name: App.gauntletName(m.lost.arena) })
         : m.lost.memory ? t('mapLostMemory', { boss: pick(FOE.get(m.lost.memory).name) }) : t('mapLostAct3');
       card.note = card.note ? card.note + (/[.!?]$/.test(card.note) ? ' ' : '. ') + why : why;
       card.states = state(t('mapLost'));
