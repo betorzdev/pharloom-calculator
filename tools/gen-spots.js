@@ -2751,7 +2751,8 @@ const MEMORIES = {};
    person gives or a challenge awards (read in their scenes, design/00-study.md, 21 Oct): more.how
    { kind: 'boss', foe } | { kind: 'npc' | 'challenge', who } | { kind: 'speed' } (the Weavenest's
    timed run in the Far Fields) | { kind: 'reelbugs', who, n } (Scratch's, for n species) | { kind: 'chapel', place, wish } (Shellwood's Weaver Effigy, reached
-   through the Chapel of the Witch after Rite of Rebirth: wiki Weaver Effigy). */
+   through the Chapel of the Witch after Rite of Rebirth: wiki Weaver Effigy) | { kind: 'high' } (HIGH,
+   below: easy to miss, and where to strike it from). */
 {
   // What Frey's furnishings wait for that the site names (js/shop.js needs): the Bellhome entered, a
   // relic sold to Scrounge, the Vaultkeeper's collection complete, the Desk; BelltownFurnishingSpaAvailable
@@ -2788,6 +2789,21 @@ const MEMORIES = {};
     const x = EXTRAS.find((y) => y[2] && y[2][1] === thing) || fail(`HOW_EXTRA: no extra ${thing}`);
     if (how.foe && !BOSSES.some((b) => b[0] === how.foe)) fail(`HOW_EXTRA: no boss ${how.foe}`);
     x[5] = { ...(x[5] || {}), how };
+  }
+  /* Easy to miss (19-Dec-2026, design/03-redesign.md): Shellwood_26's fossil hangs at the top of a cave, at
+     the screen's top edge. Unbroken in all 86 saves that entered the room, though 71 had been in the cave
+     (its twig wall broken), 16 of them before Act 3 with the Faydown Cloak. Read in the scene: its «Control»
+     (one hit of any kind) is on from the start, under «Normal World» (gone in Act 3), in a notch of the
+     cave's dome open below, and nothing in the room switches it off. The camera stops at y 111.6 there
+     (its view's top edge near 120.3); the fossil's trigger spans y 117.6 to 119.4. From the ledge on its
+     right (x 54 to 60, y 108, a hazard respawn spot), a full jump (HeroController.Jump: 18.6 for 9 steps
+     of 0.02 s, gravity 60: 5.48 up) and an upward slash near its top (the Hunter's reaches 3.19 over
+     Hornet's middle, 1.55 over her feet) get to y 118.2 under it: so does every Crest's but the
+     Shaman's. With the Faydown Cloak's second jump (about 4 more), from anywhere under it. */
+  const HIGH = [['Shellwood_26', 'Shell Shard Fossil Shellwood (2)']];
+  for (const [scene, id] of HIGH) {
+    const x = EXTRAS.find((y) => y[2] && y[2][0] === 'bool' && y[2][1] === scene && y[2][2] === id) || fail(`HIGH: no extra ${scene}|${id}`);
+    x[5] = { ...(x[5] || {}), how: { kind: 'high' } };
   }
   console.log(`how they're had: ${sold} extras sold by a vendor, ${Object.keys(HOW_EXTRA).length} by a fight, a person or a challenge; `
     + `${Object.keys(JOURNAL).length} Journal entries with rooms by Act (${JOURNAL_ACT3.length} Act 3 only); ${Object.keys(OPENS).length} fights opened by something; `

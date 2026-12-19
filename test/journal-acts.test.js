@@ -118,6 +118,12 @@ test('an extra\'s card says how it\'s had: who sells it, the fight, the person o
   assert.strictEqual(extra('Hunter Memento')[5].how.who.key, 'HUNTER_FAN_MAIN');
   assert.strictEqual(extra('Weaver Record Sprint_Challenge')[5].how.kind, 'speed');
   assert.strictEqual(Q.CHAIN[extra('Weaver Totem Witch')[5].how.wish].name.key, 'QUEST_WITCH_CURSE_TITLE');
+  // Shellwood_26's fossil hangs at the screen's top edge: its card says where to strike it from, and it's still
+  // gone in Act 3 (tools/gen-spots.js HIGH).
+  const fossil = SP.EXTRAS.find((x) => x[2] && x[2][0] === 'bool' && x[2][1] === 'Shellwood_26' && x[2][2] === 'Shell Shard Fossil Shellwood (2)');
+  assert.deepEqual(fossil[5], { gone: 'act3', how: { kind: 'high' } });
+  const map = require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'app-map.js'), 'utf8');
+  assert.match(map, /h\.kind === 'high' \? t\('mapHighUp'\)/);
   // The keys a vendor also sells aren't touched: the Roachkeeper's Simple Key is another one.
   assert.ok(!extra('CollectedDustCageKey')[5].shop);
 });
