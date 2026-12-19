@@ -3036,11 +3036,29 @@ repo); the median step, desktop / phone:
    the same but for the inner half pixel of a dimmed disc's rim (its fill no longer under it); the
    pictures keep their opacity (no paint of their own to dim).
 3. **Every mark placed again at every step of a move**: with over 800 marks, the SVG and Hornet slide
-   and scale whole while the view moves (`.mp-move`, on its own layer) and are drawn at the view when it
-   ends; the pins grow and shrink with a zoom until then. Close up, a slide past what's laid out draws
-   it again.
+   whole while a drag moves the view (`.mp-move`, on its own layer) and are drawn at the view when it
+   ends. Close up, a slide past what's laid out draws it again. A zoom slid and scaled whole too until
+   19 December (below).
 4. **Things on one point grouped by a walk through every group** (`arrange`): by cells now, the same
    groups (`test/map-heavy.test.js` checks it against the walk).
+
+**The zoom with every layer on** (19 December 2026, Albert: with «Show all», the marks' size changes
+during a zoom, most of all closer). Scaled whole with the slide, the pins went from 21 to 48 px in six
+steps of the wheel, blurred (the layer was scaled as a picture) and snapped back to 25 once it ended.
+Now a zoom sets the view and, at each step, gives the marks in it their size and pushes all of them
+apart as at rest, writing only the ones in view (`zoomMarks`); the zoom's levels (the caches and walls,
+the other waters) show at the step that reaches them. Measured in headless Chrome, Free mode at 1440
+and 390: the same size during a zoom as after it, and 0 px moved when it ends. Pushing only the marks
+near the view was tried and left: a crowd's pushes carry far, and 5% of the marks then moved up to
+16 px at the end. The cost, `npm run perf -- map --layers all` with the four saves, median (worst)
+step, desktop / phone:
+
+| | Before | Now |
+|---|---|---|
+| A step of the wheel, closer | 49 (177) / 84 (226) ms | 64 (113) / 180 (691) ms |
+| A step of the wheel, back | 63 (104) / 168 (564) ms | 60 (105) / 191 (491) ms |
+
+The drags, the layers and the rest as before.
 
 Left: Hornet's glow (a `filter`) makes the browser sort out every piece of the page at each frame of a
 slide, most of what the phone's drag still takes (66 ms; 16 without it); building the 2,544 marks the
