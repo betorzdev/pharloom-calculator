@@ -1772,6 +1772,12 @@
     const stamp = `${k.toFixed(4)}|${close}|${near}|${max.toFixed(3)}`;
     if (stamp === m._spread) return;
     m._spread = stamp;
+    spreadOver(els, k, max);
+  }
+  // How far a mark may be pushed, in pins, at a zoom.
+  const spreadMax = (z) => SPREAD_MAX * Math.min(1, Math.max(0, (z - 1.5) / 2.5));
+  // `place`, if given, says which of them to place now (zoomMarks): the rest still push them.
+  function spreadOver(els, k, max, place = null) {
     // In pins: where each starts (x0, y0) and where it's pushed to (x, y).
     const n = els.length, x0 = new Float64Array(n), y0 = new Float64Array(n), x = new Float64Array(n), y = new Float64Array(n);
     els.forEach((el, i) => { const b = baseOf(el); x0[i] = x[i] = b.x / k + b.ox; y0[i] = y[i] = b.y / k + b.oy; });
@@ -1799,7 +1805,7 @@
       }
       if (!moved) break;
     }
-    els.forEach((el, i) => { const b = baseOf(el); placeMark(el, k, b.ox + x[i] - x0[i], b.oy + y[i] - y0[i]); });
+    els.forEach((el, i) => { const b = baseOf(el); if (!place || place(el, b)) placeMark(el, k, b.ox + x[i] - x0[i], b.oy + y[i] - y0[i]); });
   }
   /* Close up, the marks well outside the view (a quarter of it past each edge) leave the layout
      (.is-away): a move then lays out and paints the marks near the view, not every mark of every
@@ -1836,12 +1842,14 @@
   }
   const NEAR = 1.8;   // how close the waters that are no reelbug's best show: over a hundred, from afar they'd cover the map
   /* With many marks laid out (every layer on, «Show Completed»), placing each again at every step of
-     a drag, a pinch or the wheel took a phone 100 to 200 ms a step (16-Dec-2026): while the view
-     moves, the SVG as last drawn slides and scales whole, Hornet with it (.mp-move, a transform on
-     its own layer; the map's canvas is drawn at the view as always), and it's drawn at the view once
-     the move ends (the pointer up, or SETTLE ms still). Its pins, and she, grow and shrink with a
-     zoom until then. Moved apart, her glow (a filter) had the browser sort out every piece of the
-     page again at every frame. With fewer marks, every step is drawn as it was. */
+     a drag, a pinch or the wheel took a phone 100 to 200 ms a step (16-Dec-2026): while a drag
+     moves the view, the SVG as last drawn slides whole, Hornet with it (.mp-move, a transform on its
+     own layer; the map's canvas is drawn at the view as always), and it's drawn at the view once the
+     move ends (the pointer up, or SETTLE ms still). Moved apart, her glow (a filter) had the browser
+     sort out every piece of the page again at every frame. A zoom isn't slid: scaled whole, the pins
+     grew with it (21 to 48 px in six steps of the wheel), blurred (the layer is scaled as a picture)
+     and shrank back once it ended (19-Dec-2026). It sets the view instead and places only the marks
+     in it (zoomMarks), all of them once it ends. With fewer marks, every step is drawn as it was. */
   const SLIDE_MANY = 800;
   let slideEnd = 0;
   // The SVG's box as laid out: while it slides, the canvas's (the same box, never moved).
@@ -1868,9 +1876,12 @@
     const d = m._drawn;
     if (!still && d && d.many && performance.now() - movedAt < SETTLE && Math.abs(d.rw - r.width) < 1 && Math.abs(d.rh - r.height) < 1
       && (!d.near || (vb.x >= d.near.x0 && vb.y >= d.near.y0 && vb.x + vb.w <= d.near.x1 && vb.y + vb.h <= d.near.y1))) {
+      m._slid = true;
+      const zooming = Math.abs(d.w - vb.w) > d.w * 1e-6;
+      m.parentNode.classList.toggle('is-sliding', !zooming);
+      if (zooming) zoomMarks(v, m, r, d);
       // The drawing as it was at d, put where the view is now: a point at (x - d.x) / d.w of the box goes to (x - vb.x) / vb.w.
-      m.parentNode.style.transform = `translate(${(d.x - vb.x) / vb.w * r.width}px, ${(d.y - vb.y) / vb.h * r.height}px) scale(${d.w / vb.w})`;
-      if (!m._slid) { m._slid = true; m.parentNode.classList.add('is-sliding'); }
+      else m.parentNode.style.transform = `translate(${(d.x - vb.x) / vb.w * r.width}px, ${(d.y - vb.y) / vb.h * r.height}px)`;
       composeMap(r);
       paintCard();
       clearTimeout(slideEnd);
@@ -1881,15 +1892,9 @@
     m.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     // The pins' size on screen: about 22 px with the whole map (18 on a phone), up to a quarter
     // more close up, so zooming in makes room between them rather than making them bigger.
-    const px = (r.width < 600 ? 18 : 22) * Math.min(1.25, Math.max(1, Math.pow(zoom, 0.15)));
-    pinPx = px;
-    const k = vb.w / r.width * px;
-    // The names (and whatever else on the map isn't a mark) still take the pins' size from --k.
-    for (const g of m.querySelectorAll(':scope > g:not(.mp-marks)')) g.style.setProperty('--k', String(k));
-    v.classList.toggle('is-zoomed', zoom > 1.5);
-    v.classList.toggle('is-near', zoom > NEAR);   // the reelbugs' other waters
-    spread(m, k, zoom > NEAR, zoom > 3, SPREAD_MAX * Math.min(1, Math.max(0, (zoom - 1.5) / 2.5)));
-    v.classList.toggle('is-close', zoom > 3);   // the caches and walls, one by one
+    const k = pinsAt(m, r);
+    showLevels(v);
+    spread(m, k, zoom > NEAR, zoom > 3, spreadMax(zoom));
     cull(m, zoom > 1.5);
     /* What a slide may show of this drawing: with the marks far off culled (cull), as far as they're
        laid out; past that, it's drawn again. */
@@ -1906,6 +1911,40 @@
     composeMap(r);
     for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
     paintCard();
+  }
+  /* The pins' size on screen: about 22 px with the whole map (18 on a phone), up to a quarter more
+     close up, so zooming in makes room between them rather than making them bigger. Set on the
+     names (and whatever else on the map isn't a mark), which take it from --k; the pins' size in
+     the image's pixels is returned, for the marks. */
+  // What shows at this zoom, and which of the marks (marksOf) are laid out: from afar, close up.
+  function showLevels(v) {
+    v.classList.toggle('is-zoomed', zoom > 1.5);
+    v.classList.toggle('is-near', zoom > NEAR);   // the reelbugs' other waters
+    v.classList.toggle('is-close', zoom > 3);   // the caches and walls, one by one
+    return zoom > 3 ? 'close' : zoom > NEAR ? 'far' : 'whole';
+  }
+  function pinsAt(m, r) {
+    const px = (r.width < 600 ? 18 : 22) * Math.min(1.25, Math.max(1, Math.pow(zoom, 0.15)));
+    pinPx = px;
+    const k = vb.w / r.width * px;
+    for (const g of m.querySelectorAll(':scope > g:not(.mp-marks)')) g.style.setProperty('--k', String(k));
+    return k;
+  }
+  /* A step of a zoom with many marks (applyView): the view set, and the marks in it and a little past
+     its edges (a pin and the most a mark is shifted) at the pins' size and pushed apart as at rest
+     (spreadOver, all of them pushing: a crowd's pushes, by passes, carry far, and taken in part they
+     came out elsewhere), the ones that show at this zoom. The rest wait for the end of the move,
+     which places them all (spread, made to run again). The drawing is then at this view, so a drag
+     next slides from here. */
+  function zoomMarks(v, m, r, d) {
+    if (m.parentNode.style.transform) m.parentNode.style.transform = '';
+    m.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const k = pinsAt(m, r), pad = k * (1 + SPREAD_MAX) + 2;
+    const x0 = vb.x - pad, y0 = vb.y - pad, x1 = vb.x + vb.w + pad, y1 = vb.y + vb.h + pad;
+    spreadOver(marksOf(m)[showLevels(v)], k, spreadMax(zoom), (el, b) => !el._away && b.x >= x0 && b.x <= x1 && b.y >= y0 && b.y <= y1);
+    m._spread = '';
+    d.x = vb.x; d.y = vb.y; d.w = vb.w;
+    for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
   }
   /* The marks' figures (m.tag): of those that meet, or would cover another mark, the first in the
      focus's order stays; closer up there's room for the rest. Once a frame, once the view has settled. */
