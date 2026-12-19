@@ -71,7 +71,7 @@ An element that shows only a game name carries `${NT}` (`translate="no"`), so a 
 translator leaves it as the game says it.
 
 1. **The game's text**: the dump of its TextAssets, `kb/data/all_text.json` (downloaded the
-   first time, pinned to patch 1.0.30000, from stradivari96/silksong-translator; 11 languages).
+   first time, pinned to patch 1.1.33339, from stradivari96/silksong-translator; 11 languages).
    Tools `<TOOL>_NAME` and `_DESC` (`STRAIGHT_PIN_NAME`; `BARBED_WIRE_NAME` is Barbed Bracelet,
    «Cilicio»), Crests `CREST_<X>_NAME` (`CREST_PILGRIM` is Wanderer «Errante», `CREST_WARRIOR`
    Beast «Bestia», `CREST_SPELL` Shaman «Chamana», `CREST_TOOLMASTER` Architect «Arquitecta»),
