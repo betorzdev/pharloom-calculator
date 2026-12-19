@@ -75,7 +75,8 @@ The order, and why:
    `wishes` (and the hunts), `combat` (hero, stagger, phases, enemy damage).
 5. `wiki-art`, `game-art` (the Crests read the icons' sizes; the benches the wiki's bench art),
    `marks` (`tools/fit-marks.py` measures every picture a mark shows).
-6. `data` and `pages`; then it checks the one loop in the chain: if `npm run data` changed
+6. `data`, `pages` and `clean-map` (`tools/clean-map.js`: the whole Map with no marks, served at
+   `/map/pharloom-map.png` for whoever asks for the clean map; needs Chrome); then it checks the one loop in the chain: if `npm run data` changed
    `wanted.json`, the scenes were read with an old list, and it says to run again `--from=wanted`.
 
 A step that stops is the run doing its job on a new patch (a Tool the wiki's tables don't know, a

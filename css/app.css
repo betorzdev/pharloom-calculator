@@ -3227,6 +3227,11 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 /* The map's pieces, composed on a canvas under the SVG (js/map-paint.js), in the map's tone. */
 .mp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: var(--map-tone); }
 .mp-view.is-grabbing .mp-svg { cursor: grabbing; }
+/* The SVG and Hornet over it, in the view's box. While a view with many marks moves, they slide
+   whole on their own layer, what's past the box shown (js/app-map.js applyView). */
+.mp-move { position: absolute; inset: 0; }
+.mp-move.is-sliding { transform-origin: 0 0; will-change: transform; }
+.mp-move.is-sliding > .mp-svg { overflow: visible; }
 /* The marks' own cursor (each mark's, below) set on their group too, so that the grab's, changing
    at each drag's start and end, isn't passed down to every mark (a restyle of all of them). */
 .mp-marks { cursor: pointer; }
@@ -3250,14 +3255,21 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 .mp-mk.is-off { opacity: 0.4; }
 /* What's had, with "Show Completed" (design/77, 3 A): dimmed, a tick in --good on its upper right;
    whole again on hover or picked. */
-.mp-mk.is-had > :not(.mp-tick, .mp-arrive) { opacity: var(--mp-had-dim); }
+/* The disc and the plate dim their paints (fill-opacity, stroke-opacity), the same to the eye as
+   opacity: opacity makes each its own piece for the browser to paint apart and blend back, and
+   with every layer and «Show Completed» on, two thousand of them made each frame of a drag several
+   times slower (16-Dec-2026). The picture has no such paint: it keeps its opacity. */
+.mp-mk.is-had > :not(.mp-tick, .mp-arrive, circle) { opacity: var(--mp-had-dim); }
+.mp-mk:is(.is-had, .is-lost) > circle:first-of-type:not(.mp-arrive) { fill-opacity: var(--mp-had-dim); stroke-opacity: var(--mp-had-dim); }
+.mp-mk:is(.is-had, .is-lost) > .mp-plate { fill-opacity: var(--mp-had-dim); }
 .mp-mk.is-had:is(:hover, :focus-visible, .is-sel) > :not(.mp-arrive) { opacity: 1; }
+.mp-mk:is(.is-had, .is-lost):is(:hover, :focus-visible, .is-sel) > :is(circle:first-of-type:not(.mp-arrive), .mp-plate) { fill-opacity: 1; stroke-opacity: 1; }
 .mp-tick { pointer-events: none; }
 .mp-tick circle { fill: var(--scene-bg); stroke: var(--good); stroke-width: 0.05; }
 .mp-tick path { fill: none; stroke: var(--good); stroke-width: 0.06; stroke-linecap: round; stroke-linejoin: round; }
 /* What the game took away (design/86, 1 A), shown with what's done: dimmed the same, a cross in
    --muted where the tick goes. */
-.mp-mk.is-lost > :not(.mp-cross, .mp-arrive) { opacity: var(--mp-had-dim); }
+.mp-mk.is-lost > :not(.mp-cross, .mp-arrive, circle) { opacity: var(--mp-had-dim); }
 .mp-mk.is-lost:is(:hover, :focus-visible, .is-sel) > :not(.mp-arrive) { opacity: 1; }
 .mp-cross { pointer-events: none; }
 .mp-cross circle { fill: var(--scene-bg); stroke: var(--muted); stroke-width: 0.05; }

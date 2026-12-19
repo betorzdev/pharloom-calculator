@@ -104,6 +104,8 @@ const STEPS = [
     run: () => [{ cmd: 'npm', args: ['run', '--silent', 'data'] }] },
   { id: 'pages', reads: 'js/ and tools/pages-text.js', writes: 'index.html\'s head, the pages, sitemap.xml',
     run: () => [node('tools/pages.js')] },
+  { id: 'clean-map', reads: 'js/map.js, rooms.js, assets/map/pieces-hd.webp (and google-chrome)', writes: 'map/pharloom-map.png',
+    run: () => [node('tools/clean-map.js')] },
 ];
 const IDS = STEPS.map((s) => s.id);
 

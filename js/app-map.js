@@ -477,6 +477,7 @@
   const LOST_WITH = { GRINDLE: () => t('mapLostCell', { npc: pick(HW.NPCS.grindle), a: pick(CO.AREAS.SHELLWOOD), b: pick(CO.AREAS.WILDS),
     boss: pick(FOE.get('widow').name) }), GARMOND: () => t('mapLostGarmond', { a: pick(CO.AREAS.ENCLAVE) }), DAUNTILUS: () => t('mapLostShip'),
     ROSARY_THIEF: () => t('mapLostBank', { foe: pick(FOE.get('snitchfly').name) }), RISEN_LAVA: () => t('mapLostLava'),
+    CHAPEL: (lost) => t('mapLostChapel', { crest: pick(D.CRESTS.find((x) => x.id === lost.crest).name) }),
     MOTTLED_SKARR: () => t('mapLostSkarr', { npc: pick(HW.NPCS['mottled-skarr']), tool: pick(D.TOOLS.find((x) => x.id === 'curveclaw').name) }) };
   // What picks among the places one thing may be in (js/spots.js TASKS alt.by) → its card's words, [shut, open].
   const ALT_BY = { shortcut: ['mapAltShortcutShut', 'mapAltShortcutOpen'] };
@@ -792,7 +793,7 @@
       if (own && x[5] && x[5].mode && (x[5].mode === 'steel') !== !!(App.gameMeta() || {}).steel) return;
       /* What the game takes away with someone (more.lost: Grindle's cell door, design/89-map-leftovers, 3 A), as the
          save says (js/savefile.js lostExtras), or when Act 3 begins. */
-      const lost = x[5] && x[5].lost && own && own.lostExtras.includes(i) ? { person: x[5].person }
+      const lost = x[5] && x[5].lost && own && own.lostExtras.includes(i) ? { person: x[5].person, crest: x[5].crest }
         : x[5] && x[5].gone === 'act3' ? goneAct3(own) : null;
       // The other unique enemies (Rhinogrunds, Covetous Pilgrims, Shardillards) are found from their
       // Journal entry, every room they're in (App.mapBeast).
@@ -1127,9 +1128,13 @@
   const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
         data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? COUNT_DISC(num(m.n)) : m.others && !cls.includes(' is-had') ? COUNT_DISC('+' + num(m.others)) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
-  // One shape in the mark's units, centred; the card's seal draws the same (design/120, 1 A).
-  const TICK_SHAPE = '<circle r="0.22"/><path d="M-0.11 0 L-0.03 0.08 L0.12 -0.09"/>';
-  const HAD_TICK = `<g class="mp-tick" aria-hidden="true" transform="translate(0.36 -0.36)">${TICK_SHAPE}</g>`;
+  // One shape in the mark's units, drawn round a point (TICK_AT); the card's seal draws it centred (design/120, 1 A).
+  const TICK_AT = (x, y) => `<circle${x || y ? ` cx="${n2(x)}" cy="${n2(y)}"` : ''} r="0.22"/><path d="M${n2(x - 0.11)} ${n2(y)} L${n2(x - 0.03)} ${n2(y + 0.08)} L${n2(x + 0.12)} ${n2(y - 0.09)}"/>`;
+  const TICK_SHAPE = TICK_AT(0, 0);
+  /* On the mark, the same shape drawn at its upper right (TICK_AT), not moved there by a transform:
+     each transform in a mark is one more piece the browser sorts out at every frame, and with every
+     layer and «Show Completed» on, two thousand ticks made a phone's drag several times slower (16-Dec-2026). */
+  const HAD_TICK = `<g class="mp-tick" aria-hidden="true">${TICK_AT(0.36, -0.36)}</g>`;
   /* A giver's herald (round 108, C): the tick's disc mirrored onto the lower right, so it never meets
      the tick, the cross or a cluster's count (all on the upper right), the herald inside. */
   const GIVER_DISC = `<g class="mp-giver" aria-hidden="true"><circle cx="0.36" cy="0.36" r="0.22"/><image href="${HERALD}" x="0.2" y="0.2" width="0.32" height="0.32"/></g>`;
@@ -1152,14 +1157,16 @@
       const inFocus = !!focusSet && focusSet.keys.includes(m.key);
       if (!inFocus && !passes(m, g, own, act)) continue;
       const c = count[m.layer] || (count[m.layer] = { all: 0, had: 0, shown: 0, seen: new Set() });
-      // Counted by thing: marks that share one save check (two places for one map, a wish's Silver
-      // Bells, the Bell Beast's spots) count once (design/03-redesign.md, step 6, the switches' contents).
-      const id = m.chk || m.key, first = !c.seen.has(id);
-      if (first) { c.seen.add(id); c.all++; }
       // What's had: counted, and on the map only with "Show Completed" (prefs.mapHad), dimmed and ticked.
       // What the game took away goes with it, crossed (design/03-redesign.md, step 6, the save checks, 3 A).
       // In a focus, its marks whatever the filter, had and lost ones dimmed as always (the sibling's).
       const had = !!(g && m.got), lost = !had && closed(m, g), hide = !prefs.mapHad && !inFocus;
+      /* Counted by thing: marks that share one save check (two places for one map, a wish's Silver
+         Bells, the Bell Beast's spots) count once (design/03-redesign.md, step 6, the switches' contents).
+         What the game took away isn't missing any more: out of the total too, as Progress leaves out the
+         gauntlets gone (19-Dec-2026: hidden with Show Completed off, it was still counted as missing). */
+      const id = m.chk || m.key, first = !lost && !c.seen.has(id);
+      if (first) { c.seen.add(id); c.all++; }
       if (had) { if (first) c.had++; if (hide) continue; } else if (lost) { if (hide) continue; } else if (first) c.shown++;
       if (m.vanish) continue;   // counted as had (the Bellbeast's wish, done), but no pin
       const p = m.fix || pointOf(m);
@@ -1181,10 +1188,21 @@
      around it in a small grid, in pins, so it keeps its shape at any zoom. */
   const SAME = 6;
   function arrange(list) {
-    const groups = [];
+    /* Each joins the first group made (its first thing's point) within SAME of it, else starts one:
+       the groups looked for in the cells of SAME round it, not one by one (with every layer on, the
+       list's walk took a phone 20 ms a render). */
+    const groups = [], cells = new Map(), cellOf = (x, y) => Math.floor(x / SAME) * 65536 + Math.floor(y / SAME);
     for (const it of list) {
-      const g = groups.find((x) => Math.abs(x.x - it.p.x) < SAME && Math.abs(x.y - it.p.y) < SAME);
-      if (g) g.list.push(it); else groups.push({ x: it.p.x, y: it.p.y, list: [it] });
+      const cx = Math.floor(it.p.x / SAME), cy = Math.floor(it.p.y / SAME);
+      let g = null;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const x of cells.get((cx + dx) * 65536 + cy + dy) || []) {
+        if ((!g || x.i < g.i) && Math.abs(x.x - it.p.x) < SAME && Math.abs(x.y - it.p.y) < SAME) g = x;
+      }
+      if (g) { g.list.push(it); continue; }
+      g = { i: groups.length, x: it.p.x, y: it.p.y, list: [it] };
+      groups.push(g);
+      const c = cellOf(g.x, g.y), l = cells.get(c);
+      if (l) l.push(g); else cells.set(c, [g]);
     }
     for (const g of groups) {
       const n = g.list.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
@@ -1371,6 +1389,49 @@
     return xy || (room && { x: room.x, y: room.y });
   }
 
+  /* The screen drawn (`frame`, given the view, the area names, the marks and the legend): whole the
+     first time and whenever anything else in it changed; else only those three, and of the marks
+     only the ones whose drawing changed (each known by its HTML), the rest left as they are. Drawn
+     whole, a switch of the legend with every layer on made, styled and laid out 2,500 marks anew: a
+     second on a phone (16-Dec-2026). What's put into the drawn marks later (a ring, ringOn) leaves
+     them to be made again; the admin's pieces (js/app-map-admin.js), the whole screen. */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function paintScreen(sec, frame, viewBox, namesHtml, parts, legendHtml) {
+    const shell = frame('', '', '', '');
+    const svg = sec.querySelector('.mp-svg'), mg = svg && svg.querySelector(':scope > .mp-marks'), ng = svg && svg.querySelector(':scope > .mp-names');
+    const lg = sec.querySelector('.mp-legend');
+    if (sec._shell !== shell || !mg || !ng || !lg || sec.querySelector('.mp-adm')) {
+      sec.innerHTML = frame(viewBox, namesHtml, parts.join(''), legendHtml);
+      sec._shell = shell;
+      const m = sec.querySelector('.mp-svg');
+      [...m.querySelector('.mp-marks').children].forEach((el, i) => { el._html = parts[i]; });
+      m.querySelector('.mp-names')._html = namesHtml;
+      sec.querySelector('.mp-legend')._html = legendHtml;
+      return;
+    }
+    if (ng._html !== namesHtml) { ng.innerHTML = namesHtml; ng._html = namesHtml; svg._clutter = ''; }
+    if (lg._html !== legendHtml) { lg.outerHTML = legendHtml; sec.querySelector('.mp-legend')._html = legendHtml; }
+    // The marks kept, by their HTML; the rest gone, the new ones made in one go and put in order.
+    const old = new Map();
+    for (const el of mg.children) { const l = old.get(el._html); if (l) l.push(el); else old.set(el._html, [el]); }
+    const want = parts.map((h) => { const l = old.get(h); return l && l.length ? l.shift() : null; });
+    for (const l of old.values()) for (const el of l) el.remove();
+    const fresh = parts.filter((h, i) => !want[i]);
+    if (fresh.length) {
+      const tmp = document.createElementNS(SVG_NS, 'g');
+      tmp.innerHTML = fresh.join('');
+      const made = tmp.children;
+      let j = 0;
+      want.forEach((el, i) => { if (!el) { want[i] = made[j++]; } });
+      want.forEach((el, i) => { el._html = parts[i]; });
+    }
+    let at = mg.firstChild;
+    for (const el of want) { if (el === at) at = at.nextSibling; else mg.insertBefore(el, at); }
+    // Listed again (marksOf) and spread again (spread) at the next applyView, the open card drawn again (paintCard).
+    svg._marks = null; svg._spread = ''; svg._drawn = null;
+    const card = sec.querySelector('.mp-card-wrap');
+    if (card) card.dataset.key = '';
+  }
   // Full screen's button: the four corners of a frame, opening out, and closing in to leave it.
   const corners = (d) => `<svg class="ic is-lg" width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const FULL_IN = corners('M1.5 4.5 V1.5 H4.5 M7.5 1.5 H10.5 V4.5 M10.5 7.5 V10.5 H7.5 M4.5 10.5 H1.5 V7.5');
@@ -1387,10 +1448,10 @@
     // The Journal switch counts as the Journal does, whatever of it the layer draws (design/64, 1 A).
     const jg = own || (App.freeGame ? App.freeGame() : null);
     if (jg) count.journal = journalTally(jg);
-    const marks = items.map(({ m, p, had, lost }) => pinSvg(m, p, markTitle(m), (FINE.has(m.layer) ? ' is-fine' : '') + (had ? ' is-had' : lost ? ' is-lost' : ''))).join('');
+    const marks = items.map(({ m, p, had, lost }) => pinSvg(m, p, markTitle(m), (FINE.has(m.layer) ? ' is-fine' : '') + (had ? ' is-had' : lost ? ' is-lost' : '')));
     // From afar, the caches and walls of a room one mark per layer: its picture, how many in a corner.
     const clusters = [...fine.values()].map((f) => `<g class="mp-mk mp-cluster is-${f.m.layer}" style="--px:${n2(f.x)}px;--py:${n2(f.y)}px" aria-hidden="true"><circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(f.m)}`
-      + `${f.n > 1 ? `<g class="mp-count"><circle cx="0.36" cy="-0.36" r="0.21"/><text x="0.36" y="-0.34">${num(f.n)}</text></g>` : ''}</g>`).join('');
+      + `${f.n > 1 ? `<g class="mp-count"><circle cx="0.36" cy="-0.36" r="0.21"/><text x="0.36" y="-0.34">${num(f.n)}</text></g>` : ''}</g>`);
     const exact = !!own && !!prefs.mapGame, view = R.mapView(own, { all: !exact }), shownPins = R.pinsOn(own);
     const bench = own ? R.restPoint(own, shownPins) : null;
     // Hornet at her bench, sitting, or standing where the game respawns her: the page's own sprite
@@ -1477,18 +1538,19 @@
         <button type="button" class="mp-full" data-act="mapFull" aria-pressed="${full}" aria-label="${esc(t('mapFullScreen'))}" title="${fsTitle}">${full ? FULL_OUT : FULL_IN}</button></div>`;
     const search = focusSet ? focusBar() : `<div class="mp-find"><label class="search">${App.lens}<input type="search" data-change="mapFind" placeholder="${esc(t(matchMedia('(max-width: 599px)').matches ? 'mapFindShort' : 'mapFind'))}" aria-label="${esc(t('mapFind'))}" autocomplete="off"></label>
         <ul class="mp-found" hidden></ul></div>`;
-    sec.innerHTML = `<div class="mp${big ? ' is-big' : ''}${full ? ' is-full' : ''}">${brackets}${screenHead(esc(t('navMap')))}
+    const frame = (viewBox, namesHtml, marksHtml, legendHtml) => `<div class="mp${big ? ' is-big' : ''}${full ? ' is-full' : ''}">${brackets}${screenHead(esc(t('navMap')))}
       <div class="mp-stage">
         <div class="mp-view">
           <canvas class="mp-canvas" aria-hidden="true"></canvas>
-          <svg class="mp-svg" viewBox="${vb ? `${vb.x} ${vb.y} ${vb.w} ${vb.h}` : `0 0 ${M.W} ${M.H}`}" role="img" aria-label="${esc(t('mapAlt'))}">
+          <div class="mp-move"><svg class="mp-svg" viewBox="${viewBox}" role="img" aria-label="${esc(t('mapAlt'))}">
             <defs><radialGradient id="mp-plate"><stop offset="0"/><stop offset="0.6"/><stop offset="1"/></radialGradient></defs>
-            <g class="mp-names">${namesSvg}</g><g class="mp-marks">${clusters}${marks}</g>
-          </svg>${hornet}
+            <g class="mp-names">${namesHtml}</g><g class="mp-marks">${marksHtml}</g>
+          </svg>${hornet}</div>
         </div>
         ${search}${tools}
       </div>
-      ${legend}</div>`;
+      ${legendHtml}</div>`;
+    paintScreen(sec, frame, vb ? `${vb.x} ${vb.y} ${vb.w} ${vb.h}` : `0 0 ${M.W} ${M.H}`, namesSvg, [...clusters, ...marks], legend);
     cardCtx = { g, own };
     // The pieces: composed again only when what's shown changes.
     const viewKey = MP.keyOf(view, 0);
@@ -1538,12 +1600,13 @@
     arrive = { keys: new Set(keys), at: performance.now() };
     const { m } = nodes();
     if (!m) return;
-    for (const x of m.querySelectorAll('.mp-arrive, .mp-arrive-at')) x.remove();
-    for (const el of m.querySelectorAll('.mp-mk[data-mk]')) if (arrive.keys.has(el.dataset.mk)) el.insertAdjacentHTML('beforeend', `${RING}/>`);
+    // What's changed here no longer matches its HTML: made again at the next render (paintScreen).
+    for (const x of m.querySelectorAll('.mp-arrive, .mp-arrive-at')) { const p = x.parentNode.closest('.mp-mk, .mp-names'); if (p) p._html = ''; x.remove(); }
+    for (const el of m.querySelectorAll('.mp-mk[data-mk]')) if (arrive.keys.has(el.dataset.mk)) { el.insertAdjacentHTML('beforeend', `${RING}/>`); el._html = ''; }
     const names = m.querySelector('.mp-names');
     for (const k of keys) {
       const a = k.startsWith('area:') && names && AREA_NAMES().find((x) => 'area:' + x.id === k);
-      if (a) names.insertAdjacentHTML('beforeend', `<g class="mp-arrive-at" style="transform:translate(${n2(a.x)}px,${n2(a.y)}px) scale(var(--k,1))">${RING}/></g>`);
+      if (a) { names.insertAdjacentHTML('beforeend', `<g class="mp-arrive-at" style="transform:translate(${n2(a.x)}px,${n2(a.y)}px) scale(var(--k,1))">${RING}/></g>`); names._html = ''; }
     }
   }
   /* Another screen's "on the map" (Progress, the Journal) and the search's result: the Map shows
@@ -1649,7 +1712,7 @@
   function fitTo(keys) {
     const { m } = nodes(), pts = keys.map((k) => placed.get(k)).filter(Boolean);
     if (!m || !pts.length) return;
-    const r = m.getBoundingClientRect(), fit = fitView(r.width, r.height), ratio = r.height / r.width;
+    const r = boxOf(m), fit = fitView(r.width, r.height), ratio = r.height / r.width;
     const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y), pad = fit.w / 10;
     const w = Math.min(fit.w, Math.max(fit.w / 4, Math.max(...xs) - Math.min(...xs) + 2 * pad, (Math.max(...ys) - Math.min(...ys) + 2 * pad) / ratio));
     vb = { x: (Math.max(...xs) + Math.min(...xs)) / 2 - w / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2 - (w * ratio) / 2, w, h: w * ratio };
@@ -1772,10 +1835,26 @@
     return { ...fit, x: Math.min(M.W - fit.w, Math.max(0, x - fit.w / 2)) };
   }
   const NEAR = 1.8;   // how close the waters that are no reelbug's best show: over a hundred, from afar they'd cover the map
-  function applyView() {
+  /* With many marks laid out (every layer on, «Show Completed»), placing each again at every step of
+     a drag, a pinch or the wheel took a phone 100 to 200 ms a step (16-Dec-2026): while the view
+     moves, the SVG as last drawn slides and scales whole, Hornet with it (.mp-move, a transform on
+     its own layer; the map's canvas is drawn at the view as always), and it's drawn at the view once
+     the move ends (the pointer up, or SETTLE ms still). Its pins, and she, grow and shrink with a
+     zoom until then. Moved apart, her glow (a filter) had the browser sort out every piece of the
+     page again at every frame. With fewer marks, every step is drawn as it was. */
+  const SLIDE_MANY = 800;
+  let slideEnd = 0;
+  // The SVG's box as laid out: while it slides, the canvas's (the same box, never moved).
+  const boxOf = (m) => (m._slid && m.closest('.mp-view').querySelector('.mp-canvas') || m).getBoundingClientRect();
+  function slideEnded() {
+    clearTimeout(slideEnd);
+    const { m } = nodes();
+    if (m && m._slid) applyView(true);
+  }
+  function applyView(still = false) {
     const { v, m } = nodes();
     if (!v || !m) return;
-    const r = m.getBoundingClientRect();
+    const r = boxOf(m);
     if (!r.width) return;
     const fit = fitView(r.width, r.height);
     if (!vb) vb = firstView(r) || withHornet(fit, v);
@@ -1785,8 +1864,21 @@
     // It doesn't wander off the map: its middle stays over it.
     vb.x = Math.min(M.W - vb.w / 2, Math.max(-vb.w / 2, vb.x));
     vb.y = Math.min(M.H - vb.h / 2, Math.max(-vb.h / 2, vb.y));
-    m.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     zoom = fit.w / vb.w;
+    const d = m._drawn;
+    if (!still && d && d.many && performance.now() - movedAt < SETTLE && Math.abs(d.rw - r.width) < 1 && Math.abs(d.rh - r.height) < 1
+      && (!d.near || (vb.x >= d.near.x0 && vb.y >= d.near.y0 && vb.x + vb.w <= d.near.x1 && vb.y + vb.h <= d.near.y1))) {
+      // The drawing as it was at d, put where the view is now: a point at (x - d.x) / d.w of the box goes to (x - vb.x) / vb.w.
+      m.parentNode.style.transform = `translate(${(d.x - vb.x) / vb.w * r.width}px, ${(d.y - vb.y) / vb.h * r.height}px) scale(${d.w / vb.w})`;
+      if (!m._slid) { m._slid = true; m.parentNode.classList.add('is-sliding'); }
+      composeMap(r);
+      paintCard();
+      clearTimeout(slideEnd);
+      slideEnd = setTimeout(slideEnded, SETTLE);
+      return;
+    }
+    if (m._slid) { m._slid = false; m.parentNode.style.transform = ''; m.parentNode.classList.remove('is-sliding'); }
+    m.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     // The pins' size on screen: about 22 px with the whole map (18 on a phone), up to a quarter
     // more close up, so zooming in makes room between them rather than making them bigger.
     const px = (r.width < 600 ? 18 : 22) * Math.min(1.25, Math.max(1, Math.pow(zoom, 0.15)));
@@ -1799,6 +1891,11 @@
     spread(m, k, zoom > NEAR, zoom > 3, SPREAD_MAX * Math.min(1, Math.max(0, (zoom - 1.5) / 2.5)));
     v.classList.toggle('is-close', zoom > 3);   // the caches and walls, one by one
     cull(m, zoom > 1.5);
+    /* What a slide may show of this drawing: with the marks far off culled (cull), as far as they're
+       laid out; past that, it's drawn again. */
+    const ax = vb.w * AWAY, ay = vb.h * AWAY;
+    m._drawn = { x: vb.x, y: vb.y, w: vb.w, rw: r.width, rh: r.height, many: marksOf(m).all.length > SLIDE_MANY,
+      near: zoom > 1.5 ? { x0: vb.x - ax, y0: vb.y - ay, x1: vb.x + vb.w + ax, y1: vb.y + vb.h + ay } : null };
     // The box measured above serves the rest: measured again, the marks just moved would be laid
     // out there and then, in the middle of the frame.
     unclutter(m, zoom > 1.5, r);
@@ -1832,7 +1929,7 @@
   /* The area names, from afar (design/64, 2 A): one that would overlap another waits for the zoom,
      the larger area's (by its rooms) staying; zoomed in, all of them. Their size on screen is the
      same at any zoom, so only the view's size and the names shown change it. */
-  function unclutter(m, zoomed, r0 = m.getBoundingClientRect()) {
+  function unclutter(m, zoomed, r0 = boxOf(m)) {
     // Worked out again only when the map (a render makes a new one), its size or the zoom change.
     const stamp = `${zoomed}|${Math.round(r0.width)}x${Math.round(r0.height)}`;
     if (m._clutter === stamp) return;
@@ -1887,13 +1984,13 @@
   function placeOver(el, r) {
     const { m } = nodes();
     if (!m || !vb || el.dataset.x === undefined) return;
-    r = r || m.getBoundingClientRect();
+    r = r || boxOf(m);
     el.style.left = ((el.dataset.x - vb.x) / vb.w * r.width) + 'px';
     el.style.top = ((el.dataset.y - vb.y) / vb.h * r.height - (Number(el.dataset.lift) || 0) * pinPx) + 'px';
   }
   // A point on screen → the image's pixels.
   function toMap(clientX, clientY) {
-    const r = nodes().m.getBoundingClientRect();
+    const r = boxOf(nodes().m);
     return [vb.x + ((clientX - r.left) / r.width) * vb.w, vb.y + ((clientY - r.top) / r.height) * vb.h];
   }
 
@@ -2302,14 +2399,14 @@
       card.art = badge('maps', GLYPH.map);
       card.area = id;
       const inArea = list.filter((m) => m.scene && R.areaOf(m.scene) === id);
-      const hundred = inArea.filter((m) => HUNDRED.includes(m.layer) && (!g || !m.got)).length;
+      const hundred = inArea.filter((m) => HUNDRED.includes(m.layer) && !closed(m, g)).length;
       const visited = own ? a.rooms.filter((s) => own.visited.some((v) => lower(v) === lower(s))).length : null;
       card.area = '';
       card.subs = [visited != null ? t('mapAreaRooms', { n: num(visited), m: num(a.rooms.length) }) : t('mapAreaRoomsAll', { m: num(a.rooms.length) }),
         own && MAPPABLE.has(id) && !mapped(own).has(id) ? t('mapUnmapped') : ''];
       card.glow = id;
       // Its counts, a zero left out (design/118, 7 A).
-      const journal = own ? inArea.filter((m) => m.layer === 'journal' && !m.got).length : 0;
+      const journal = own ? inArea.filter((m) => m.layer === 'journal' && !closed(m, g)).length : 0;
       const gauntlets = inArea.filter((m) => m.layer === 'gauntlet' && !closed(m, g)).length;
       card.note = [hundred ? t('mapAreaHundred', { n: num(hundred) }) : '', journal ? t('mapAreaJournal', { n: num(journal) }) : '',
         gauntlets ? t('mapAreaGauntlets', { n: num(gauntlets) }) : ''].filter(Boolean).join(' · ');
@@ -2528,7 +2625,7 @@
     /* Taken away (design/86, 2 A): «No longer there», and why, from the save: the Act, or the other
        arena of the pair, fought. A gauntlet keeps its way to Fight. */
     if (own && m.lost) {
-      const why = m.lost.person ? LOST_WITH[m.lost.person]() : m.lost.left ? t('mapShotLeft', { npc: pick(HW.NPCS[m.lost.left]) }) : m.lost.arena ? t('mapLostArena', { name: App.gauntletName(m.lost.arena) })
+      const why = m.lost.person ? LOST_WITH[m.lost.person](m.lost) : m.lost.left ? t('mapShotLeft', { npc: pick(HW.NPCS[m.lost.left]) }) : m.lost.arena ? t('mapLostArena', { name: App.gauntletName(m.lost.arena) })
         : m.lost.memory ? t('mapLostMemory', { boss: pick(FOE.get(m.lost.memory).name) }) : t('mapLostAct3');
       card.note = card.note ? card.note + (/[.!?]$/.test(card.note) ? ' ' : '. ') + why : why;
       card.states = state(t('mapLost'));
@@ -2648,7 +2745,7 @@
   function centreOn(px, py, times) {
     const { m } = nodes();
     if (!m) return;
-    const r = m.getBoundingClientRect(), fit = fitView(r.width, r.height);
+    const r = boxOf(m), fit = fitView(r.width, r.height);
     const w = fit.w / times, h = w * (r.height / r.width);
     vb = { x: px - w / 2, y: py - h / 2, w, h };
     applyView();
@@ -2685,7 +2782,7 @@
     touches.set(e.pointerId, [e.clientX, e.clientY]);
     const { m } = nodes();
     if (!m) return;
-    const r = m.getBoundingClientRect();
+    const r = boxOf(m);
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
@@ -2702,7 +2799,7 @@
   });
   const end = (e) => {
     if (!touches.delete(e.pointerId)) return;
-    if (!touches.size) { drag = null; pinch = null; const { v } = nodes(); if (v) v.classList.remove('is-grabbing'); }
+    if (!touches.size) { drag = null; pinch = null; const { v } = nodes(); if (v) v.classList.remove('is-grabbing'); slideEnded(); }
   };
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', end);

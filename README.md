@@ -167,6 +167,7 @@ npm run palette                # measures the game's colours on the wiki's sprit
 npm run mark-fit               # measures each Map mark picture so all draw at one visible size
 npm run admin                  # the Map's admin mode: place a mark right, saved to js/map-fixes.js
 npm run check-pack -- <folder> # the site against a folder of real saves: the 100% must match
+npm run clean-map              # the whole Map with no marks, map/pharloom-map.png (needs Chrome)
 npm run drive -- --save <.dat> # any screen in headless Chrome with a real save, screenshotted
 npm run perf -- tabs --state <.dat>  # how long the load and each change of tab take (tools/perf.js)
 npm run trailer -- --before <save> --after <save>  # the announcement video (tools/trailer/make.js)
