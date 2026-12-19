@@ -773,6 +773,9 @@ leaves those off.
   rosary shrines; a loose rosary is one
   bead, cut from the game's picture of the Rosaries, so it doesn't look like a cache. Caches and
   loose rosaries are so many that, as the Secrets, they're drawn one by one only close up.
+  One cache easy to miss says where to strike it from: the fossil hanging at the top of a Shellwood
+  cave, at the screen's top edge ("At the top of the cave: from the ledge on its right, jump and
+  strike upwards"). It's gone in Act 3.
   And the **Key items** lying in a room (the Cogheart Pieces, Farsight, the Materium, and the
   Crawbell, after the Court of Craws; the Ruined Tool goes with the Silkshot, among the Tools).
 - **Places**: benches (off at first: there are 82, the game's own bench pins, the Songclave's, the Bellhome's (dimmed until the house is unlocked) and the Border Caves' (dimmed until Act 3),

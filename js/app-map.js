@@ -570,10 +570,12 @@
   /* How an extra is had, on its card (design/00-study.md, 21 Oct: D16; js/spots.js EXTRAS more), when
      no picture says it (cardHtml draws who sells it, the fight that drops it, the gauntlet it's the
      reward of; its Needs the wishes first and what else the shop waits for): the person who gives
-     it, the challenge that awards it, the speed run, the way through the chapel. */
+     it, the challenge that awards it, the speed run, the way through the chapel, where to strike one
+     hanging out of sight from (tools/gen-spots.js HIGH). */
   const howExtra = (h) => (h.kind === 'boss' || h.kind === 'reelbugs' ? '' : h.kind === 'npc' ? t('howGift', { npc: pick(h.who) })
     : h.kind === 'challenge' ? t('howChallenge', { npc: pick(h.who) }) : h.kind === 'speed' ? t('mapSpeedPrize')
-      : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) }) : '');
+      : h.kind === 'chapel' ? t('mapThroughChapel', { place: pick(h.place), wish: pick(QU.CHAIN[h.wish].name) })
+        : h.kind === 'high' ? t('mapHighUp') : '');
   // Nothing left to do with a mark: had, or taken away.
   const closed = (m, g) => !!g && (m.got || !!m.lost);
   function things(g, own) {
