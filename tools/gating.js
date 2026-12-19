@@ -41,6 +41,12 @@ const NEVER = {
   'Dock_12|Remasker New Sharp Ultra': 'over a trapdoor that only opens with the cover gone (BallowMovedToDivingBell)',
   'Belltown_06|Remasker New Sharp Ultra': 'an attic shut on all sides but its door, to Belltown_Room_Fisher, a room the game doesn\'t have',
   'Clover_10_web|Remasker New Sharp Ultra': 'in the rock over the right wall',
+  /* 19-Dec-2026, from two players' reports (the High Halls' bank corner never done): the pocket under the
+     corridor's hatch at the bank's left end. The hatch (Pipe_Vent_Hatch, a Trapdoor) opens only from below:
+     its «Lever Top», the one struck from above, is switched off in the scene and nothing switches it on;
+     the pocket's two ends are pipe ends (pipe_vent_end (3) and (4), solid, only a TinkEffect). Unset in the
+     39 saves that entered the bank, the other four covers set in all of them. */
+  'Hang_06_bank|Remasker New Sharp (2)': 'under a hatch that opens only from below, in a pocket two pipe ends shut',
   // Only there in the flight off the Dauntilus, once (its planks and fossils are left out too), off the way out.
   'Bay_Ship_01|Remasker New Sharp Ultra (3)': 'the flight off the Dauntilus',
   'Bay_Ship_02|Remasker New Sharp Ultra': 'the flight off the Dauntilus',

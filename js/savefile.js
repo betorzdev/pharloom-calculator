@@ -706,6 +706,12 @@
      (Free mode's Progress, two hundred), and reading it each time took a good part of one
      (22-Oct-2026). Each caller gets its own copy, so none changes another's. */
   const READ = [];
+  /* A deep copy of plain data (objects, arrays, values). structuredClone where the browser has it;
+     an old one lacks it (Chrome for Android before 98, an app's old webview: Footworn, Dec 2026),
+     and there the whole page stopped drawing. js/app-fight.js copies its undo steps with it too. */
+  const copy = (v) => Array.isArray(v) ? v.map(copy)
+    : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copy(x)])) : v;
+  const clone = typeof structuredClone === 'function' ? (v) => structuredClone(v) : copy;
   function gameOf(snap) {
     const s = snap || {};
     const owned = s['pharloom.owned'], progress = s['pharloom.progress'], journal = s['pharloom.journal'];
@@ -715,7 +721,7 @@
       READ.unshift(hit);
       if (READ.length > 6) READ.pop();
     }
-    return structuredClone(hit.game);
+    return clone(hit.game);
   }
   // Each field only if it has the type an empty game gives it.
   function readGame(s) {
@@ -816,7 +822,7 @@
   const metaOf = (snap) => ({ version: '', time: 0, completion: 0, rosaries: 0, shards: 0, steel: false, dead: false, saved: null,
     ...parse((snap || {})['pharloom.meta']) });
 
-  SS.savefile = { ENDINGS, EMPTY, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, meta, game, toSnapshot, snapOf, gameOf, metaOf, HERE_KEYS: [...HERE_KEYS], LIGHTS: LIGHTS.map(pinKey), MAP_AREAS: MAP_FLAGS.map((f) => f.slice(3, -3)),
+  SS.savefile = { clone, ENDINGS, EMPTY, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, meta, game, toSnapshot, snapOf, gameOf, metaOf, HERE_KEYS: [...HERE_KEYS], LIGHTS: LIGHTS.map(pinKey), MAP_AREAS: MAP_FLAGS.map((f) => f.slice(3, -3)),
     HELD: HELD.map((x) => x.id), POSTING: ['read', ...POSTING, 'house'], SENTINEL: ['read', 'woke', 'met', 'ready', 'clave', 'pieces'], importProps };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.savefile;
 })();
