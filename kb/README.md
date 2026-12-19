@@ -86,9 +86,9 @@ read the diff, run `npm test` and `npm run text -- --audit`, and `npm run check-
 Left out on purpose: `extract-battles.py` (prints, writes nothing), `extract-knight.py` (Hollow
 Knight's), `site-icons.py`, `site-card.py` and `measure-palette.py` (the site's own look, not the game's data).
 
-**The text dump's plan B.** The dump is pinned to the translator's commit for 1.0.30000
-(`tools/game-text.js` `DUMP` and `PATCH`), and the run stops when the game is another patch. If
-stradivari96/silksong-translator has the new patch, move the pin and delete `all_text.json`; if
+**The text dump's plan B.** The dump is pinned to the translator's commit for 1.1.33339
+(`tools/game-text.js` `DUMP`, `PATCH` and `SHA`; `npm run text` flags a local file that isn't it), and the run stops when the game is another patch. If
+stradivari96/silksong-translator has the new patch, move the pin (with the new file's `SHA`) and delete `all_text.json`; if
 not, `npm run refresh -- --text=game` makes the dump from the game with `tools/extract-text.py`
 (the same TextAssets, cipher and shape the translator uses). On 1.0.30000 it reproduces the
 pinned `all_text.json` byte for byte (11 languages, 5,597 English keys).

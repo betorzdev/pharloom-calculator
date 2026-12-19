@@ -3,8 +3,9 @@
      npm run text -- --key CREST_       lists the keys that start like that
      npm run text -- --audit            cross-checks the game names the site carries against their text
    The dump is the game's decrypted TextAssets, per language ({ EN: { key: text }, ES: … }, 11
-   languages), from stradivari96/silksong-translator, pinned by commit to patch 1.0.30000 (7 April
-   2026). It's downloaded to kb/data/all_text.json the first time (9 MB) and read from there.
+   languages), from stradivari96/silksong-translator, pinned by commit to patch 1.1.33339 (12 December
+   2026, Sea of Sorrow). It's downloaded to kb/data/all_text.json the first time (10 MB) and read from
+   there; a local file that isn't the pinned one (an older download) is flagged on every run.
    Carried over from hallownest-calculator's tools/game-text.js: the audit's lists are this
    site's, and grow with each phase. No dependencies; needs Node 18 (fetch). */
 'use strict';
@@ -12,10 +13,12 @@ const fs = require('fs');
 const path = require('path');
 
 const DUMP = 'https://raw.githubusercontent.com/stradivari96/silksong-translator/'
-  + '2750f966a7161d6289ee138907d92296da1a09f6/src/all_text.json';
+  + '3224d5836c5c2a378b7ba713f1b8d1c009db1623/src/all_text.json';
 /* The game's patch that commit is: npm run refresh stops when the installed game is another one,
    until the pin moves (DUMP and PATCH together) or the dump is made from the game (tools/extract-text.py). */
-const PATCH = '1.0.30000';
+const PATCH = '1.1.33339';
+/* The pinned file's SHA-256: tools/extract-text.py makes the same bytes from the game on this patch. */
+const SHA = '9886e7d92551ade3fa900018ccf13e1e5be44d8a5089a5656b085ba91fac95f0';
 const FILE = path.join(__dirname, '..', 'kb', 'data', 'all_text.json');
 const JS = (f) => path.join(__dirname, '..', 'js', f);
 
@@ -30,6 +33,11 @@ async function load() {
     const res = await fetch(DUMP, { headers: { 'User-Agent': 'pharloom-calculator (game-text.js)' } });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     fs.writeFileSync(FILE, Buffer.from(await res.arrayBuffer()));
+  }
+  const sha = require('crypto').createHash('sha256').update(fs.readFileSync(FILE)).digest('hex');
+  if (sha !== SHA) {
+    console.error(`! ${path.relative(process.cwd(), FILE)} isn't the dump pinned for ${PATCH}: delete it to download `
+      + 'that one, unless it was made from a newer game on purpose (tools/extract-text.py).');
   }
   const d = JSON.parse(fs.readFileSync(FILE, 'utf8'));
   return { EN: d.EN, ES: d.ES };
