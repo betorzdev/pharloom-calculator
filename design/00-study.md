@@ -385,8 +385,8 @@ the wiki templates; the approach doesn't.
 **5,597 English keys**, Spanish complete but for 50 keys. The TextAssets are decrypted with **the
 same AES key as the saves** (`decrypt_textassets.py` in that repo), so a dump can be made from
 the game's files if the repo ever stops (done on 30 November 2026: `tools/extract-text.py`, which
-reproduces the pinned dump byte for byte; `npm run refresh -- --text=game`). It's pinned by commit as today (`Patch 1.0.30000`, 7
-April 2026), and the repo keeps a `changelog.json` **per patch, key by key**, which is exactly
+reproduces the pinned dump byte for byte; `npm run refresh -- --text=game`). It's pinned by commit (`Patch 1.1.33339`, 12
+December 2026; `Patch 1.0.30000` until 19 December), and the repo keeps a `changelog.json` **per patch, key by key**, which is exactly
 what's needed to know when a name moved.
 
 In the game the texts are XML "sheets" stored as TextAssets in `Hollow Knight Silksong_Data/resources.assets`
