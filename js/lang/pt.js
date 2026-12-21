@@ -34,6 +34,7 @@
       sosStale: 'Seu jogo salvo foi importado antes de o site ler {name}: o jogo mostra {game} e aqui aparece {site}. Importe-o de novo para que tudo conte.',
       sosStaleBook: 'Seu jogo salvo foi importado antes de o site ler tudo de {name}. Importe-o de novo para que conte.',
       linkCopied: 'Link copiado',
+      linkCopiedDiscord: 'Link copiado: cole no Discord',
       copyThis: 'Copie este link:',
       docTitle: 'Silksong: seu jogo salvo, checklist de 100%, mapa e Ferramentas · Calculadora de Fiarlongo',
       metaDescription: 'Importe seu jogo salvo de Hollow Knight: Silksong e veja o que falta para os 100% (107% com Sea of Sorrow), no próprio mapa do jogo, e como cada Ferramenta e Brasão muda a Hornet.',

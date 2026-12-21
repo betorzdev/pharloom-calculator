@@ -41,6 +41,7 @@
     sosStaleBook:   { es: 'Tu partida se importó antes de que la web leyera todo lo de {name}. Vuelve a importarla para que cuente.',
       en: 'Your save was imported before the site read all of {name}. Import it again so it counts.' },
     linkCopied:     { es: 'Enlace copiado', en: 'Link copied' },
+    linkCopiedDiscord: { es: 'Enlace copiado: pégalo en Discord', en: 'Link copied: paste it in Discord' },
     copyThis:       { es: 'Copia este enlace:', en: 'Copy this link:' },
     docTitle:       { es: 'Tu partida de Silksong: el 100 %, el mapa y las herramientas · Calculadora de Telalejana', en: 'Silksong save tracker, 100% checklist, map and Tools · Pharloom Calculator' },
     metaDescription:{ es: 'Importa tu partida de Hollow Knight: Silksong y mira qué te falta para el 100 % (107 % con Sea of Sorrow), en el mapa del propio juego, y cómo cambia Hornet con cada herramienta.',
