@@ -434,9 +434,12 @@ the Map count them; the ring alone counts what's given) and a round pin
 that takes every one you still lack to the Map (one species alone has its own pin under it). A species
 is its picture, its name, the area of its best water, of how many («best of 10 waters»), its share of the
 bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
-waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
+waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture is the one it bites: the Linecaster Lure (grey), the Lava Lure (red) or the Lifeblood Lure (blue), and Chask two (the Linecaster Lure in water, the Lava Lure in lava). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
-Journal.
+Journal. With a save, **Lure** before them says the one its Linecaster has on, as the HUD draws the Tool with it. The line over
+the list ends with the game's own on lures: «Change Lures while resting at a bench.» One lure at a time: the Linecaster's own bites
+in water, the Lava Lure only in lava (the others burn there), the Lifeblood Lure only the five Plasmified ones, so a species, in a
+water, bites one lure.
 
 In **Free mode** you mark them by hand: where a given one's tick goes, each species has an empty ring, a box of
 its own («Given», «Entregado»); the picture still opens its page, which has the same box. What you mark counts
@@ -456,7 +459,7 @@ tap on a ring marks that species given, to copy his board from the game.
 Tapping a species opens its page, a small screen with the Reelbugs' frame and its name on the plaque:
 its picture at its own size (never blown up), in the ring of its place on Scratch's board, and beside it
 its region, that row of the board and where it stands (you don't have it yet, in your net with the way to
-Scratch, or given). Under them the lure it needs and where that is, its **best waters** one per area (four
+Scratch, or given). Under them the lure it bites and where that is (both for Chask, its waters each with its lure), its **best waters** one per area (four
 at most), each with a bar at its share and its pin, a button under them, centred, with all its waters on the
 Map at once, and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
 named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
@@ -478,7 +481,11 @@ and junk aren't listed. With a save, a one-off that **has bitten** is ticked, di
 switch counts them (`3/11`). The game writes it down as it bites, not as it's landed, so the site can't say
 whether you caught it, and doesn't. In Free mode it's all there as a guide, with nothing to mark.
 
-The share is the game's own odds for that water with the lure the species takes, by its files: the
+The share is how much of what bites in that water it is, fishing a while with the lure the species takes:
+the game's draw played over and over from its files (`tools/gen-reelbugs.js` `longRun`). Not a first cast's
+odds: after each draw the game makes everything that didn't come 1.4 times likelier, until it goes back to the
+main menu, so what bites often bites less than its weight says (Muckbaby: 62% of a first cast, 43% of the
+bites). The
 best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
 Lure, but for the eight that live in nothing else.
 
@@ -1072,12 +1079,15 @@ island alone. Here they are all on the one map, in the black east of Pharloom, e
 own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
-map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
-water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, every
-other water where something you lack bites has its mark too: the one you lack that bites most there, with how many
-more you lack on its corner («+2»), and the best waters get a light rim. Its card says the share of the
-bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in, with its share under each; in Free mode, its «Given» box too. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
+map» work there as anywhere. **Reelbugs** is a switch of its own, off at first, whose caret opens one per lure
+(the Linecaster Lure, the Lava Lure, the Lifeblood Lure), each with how many of its species you have: the sixty, each at its best
+water for its lure on the waves (Chask twice, at its best water and its best lava, counted once), ticked once you've caught it; search finds them with the switch off. From a little closer, every
+other water where something you lack bites has its mark too: one per water, the one you lack that bites most there with a lure switched on,
+the lure you have on first and then the lures you have, with how many
+more you lack with that lure on its corner («+2»), and the best waters get a light rim. Its card says the share of the
+bites, what else bites there with its own (a tap goes to that one's page; where two lures bite, a list under each, each list's shares its own),
+what it needs, and a button to every
+water it lives in, with its share under each; with a save whose Linecaster has another lure on, which one and the game's line on changing it; in Free mode, its «Given» box too. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
 picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's
 with «Show Completed», ticked and dimmed). Its card says that it bites only once, what it needs and what else bites there;
 and any water's card lists the strings and bundles among its bites. Scratch's card has what there is to give him and the count, which opens the list,

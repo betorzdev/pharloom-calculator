@@ -30,13 +30,19 @@ How the Linecaster catches, read in Assembly-CSharp's IL and the lure's own FSM 
     Lure too: Locket Retry throws away what doesn't ask for that lure and draws again every half second.
   · ReelbugGroup.GetReelbug draws one by weight: a species' Probability over the sum of its group's,
     junk and rosaries included; nothing in the group asks for an Act, a state of the world or what's
-    already caught. After each draw what didn't come weighs 1.25 times more and what came goes back
-    to its Probability: the longer one doesn't come, the likelier it is, until the game is closed.
+    already caught. After each draw what didn't come weighs 1.4 times more (NOT_CHOSEN_MULTIPLIER) and what came goes back
+    to its Probability: the longer one doesn't come, the likelier it is, until the game goes back to the main
+    menu (GameManager.ReturnToMainMenu → Reelbugs.ResetProbabilities, its only caller). The weights live on
+    the group, so every water with that group shares them. The site's % is the share of the bites this gives
+    fishing a while, played over in tools/gen-reelbugs.js (longRun), not a first cast's odds.
     (Its near-the-edge rule, ten times the junk, is off in the code: the argument is set to false.)
   · Reelbug.requiredLureType (LureTypes: -1 none, 0 the plain lure, 1 lava, 2 Lifeblood): one that asks for another lure
     than the one set (PlayerData.LinecasterToolState) weighs 0. With the Lifeblood Lure the FSM draws again
-    until what comes asks for it (Interest Score → Locket Retry), so only those five bite. No reelbug asks for lure 1: the
-    Lava Lure is what doesn't burn in lava (Lava Enter), and nothing bites it in water (Lava Lure Fails In Water).
+    until what comes asks for it (Interest Score: Is Locket Lure and not Attracted To Locket → NO INTEREST → Locket Retry,
+    half a second, and draw again), so only those five bite. No reelbug asks for lure 1: the Lava Lure is what doesn't burn
+    in lava (Lava Enter: not Is Lava Lure → Lava Fail), and nothing bites it in water (Water Enter: Lava Lure Fails In Water
+    → Lava Lure In Water Fail → No Catch Fail). So a species bites one lure in a water: the Linecaster's own in water, the
+    Lava Lure in lava, or the Lifeblood Lure (in water) for those five; checked again in the FSM on 21-Dec-2026.
   · catchDifficulty (0 junk, 1 easy, 2 normal, 3 hard) is the time to strike once hooked (2, 1, 0.65 s) and the pulls it
     takes (4-5, 6-8, 9-10). affinityTools: with one equipped it bites sooner (the wait by 0.7 to 0.95) and
     there's half as much time again to strike; disaffinityTools, later. Neither changes which one comes.

@@ -3420,6 +3420,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 /* The lure it bites, the game's own, in a ring of its colour; one in the net, the net where the tick goes. */
 .rb-lure { --rb-lure: var(--lure-lava); position: absolute; right: 2%; bottom: calc(var(--sp-half) * -1); display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid var(--rb-lure); border-radius: 50%; background: var(--scene-bg); }
 .rb-lure.is-lifeblood { --rb-lure: var(--lure-lifeblood); }
+.rb-lure.is-base { --rb-lure: var(--lure-base); }
+/* A second lure (Chask: water and lava), beside the first, towards the picture (step 6o). */
+.rb-lure.is-next { right: calc(2% + 42px + var(--sp-1)); }
 .rb-lure img { width: 30px; height: 30px; object-fit: contain; }
 .rb-netted { position: absolute; left: 8%; top: 0; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--accent-line); border-radius: 50%; background: var(--scene-bg); }
 .rb-netted img { width: 26px; height: 26px; object-fit: contain; }
@@ -3438,6 +3441,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-name { align-self: end; font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
 .rb-tile:is(.is-given, .is-net) .rb-name { color: var(--muted); }
 .rb-where { display: grid; justify-items: center; align-content: start; gap: var(--sp-half); font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
+/* The lure the save has on, by the list's switches: the Linecaster as the HUD draws it, and the lure's name (step 6o, 2 A). */
+.rb-on-v { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--ink-strong); }
+.rb-on-v img { width: 22px; height: 26px; object-fit: contain; }
 .rb-key { margin: 0 0 var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); text-align: center; }
 .rb-at { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .rb-at b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
@@ -3462,6 +3468,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .is-slot:has(.rb-where:empty) .rb-name { grid-row: 1 / span 2; align-self: center; }
 .is-slot .rb-lure { width: 34px; height: 34px; }
 .is-slot .rb-lure img { width: 24px; height: 24px; }
+.is-slot .rb-lure.is-next { right: calc(2% + 34px + var(--sp-half)); }
 .is-slot :is(.rb-tick, .rb-netted) { left: 0; top: 0; }
 .is-slot .rb-box { left: 0; top: var(--sp-2); }
 @media (max-width: 999px) {
@@ -3475,6 +3482,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .is-slot .rb-name { align-self: start; font-family: var(--font-body); font-size: var(--fs-2xs); line-height: 1.15; }   /* the longest word whole in a quarter of 390 */
   .is-slot .rb-lure { width: 26px; height: 26px; }
   .is-slot .rb-lure img { width: 18px; height: 18px; }
+  .is-slot .rb-lure.is-next { right: calc(2% + 26px + var(--sp-half)); }
   .is-slot :is(.rb-netted, .rb-tick, .rb-box) { width: 22px; height: 22px; }
   .is-slot .rb-box { top: 0; }
   .is-slot .rb-netted img { width: 16px; height: 16px; }
@@ -3572,12 +3580,14 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-art.is-missing img { filter: grayscale(0.35); }
 .rb-art .rb-lure { z-index: 1; right: -2%; bottom: 2%; width: 44px; height: 44px; }
 .rb-art .rb-lure img { width: 30px; height: 30px; }
+.rb-art .rb-lure.is-next { right: calc(-2% + 44px + var(--sp-1)); }
 .rb-waters { display: grid; gap: var(--sp-2); }
 .rb-waters .lbl { margin: 0; }
 .rb-waters ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
 .rb-waters li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-sm); }
 .rb-waters li::before, .rb-waters li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(100% - 28px - var(--sp-3)); background: var(--line-row); }
 .rb-waters li::after { width: calc((100% - 28px - var(--sp-3)) * var(--p)); background: color-mix(in oklab, var(--tab) 80%, var(--silk)); }
+.rb-w-at { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; }
 .rb-waters li b { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink-strong); }
 .rb-all { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
 .rb-all .ic { width: 10px; }
@@ -3597,6 +3607,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-c b { margin-left: auto; font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: var(--fs-xs); color: var(--ink-2); }
 .rb-c-t { color: var(--good); }
 .rb-c-lure { width: 20px; height: 20px; object-fit: contain; }
+/* A water's card with two lures: a list each, under its lure (step 6o, 3 A). */
+.rb-c-h { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) 0 0; font-size: var(--fs-2xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--label); }
+.rb-c-h img { width: 18px; height: 18px; object-fit: contain; }
 .rb-c .is-had :is(.rb-c-n, b) { color: var(--muted); }
 .rb-c .is-had button > img:first-child { opacity: var(--mp-had-dim); }
 .rb-ab-n { color: var(--ink-strong); }

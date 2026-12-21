@@ -296,6 +296,8 @@
        reelGiven, reelNet the reelbugs (js/reelbugs.js ids) given to Saltservant Scratch (ReelbugsDeposited)
                           and those in the net, caught and not given (Collectables, Amount above 0);
                           reelRead true: the save has said (a slot kept before has none)
+       lure               the lure on the Linecaster (LinecasterToolState): 0 its own, 1 the Lava Lure, 2 the
+                          Lifeblood Lure, changed at a bench; -1 unknown (a slot kept before has none)
        reelOnce           the rooms (js/reelbugs.js ONCE) whose water's one-off has bitten already, caught or
                           lost: the game doesn't say which. Its source's bool is true from the moment it's
                           drawn (the game's code; the author's saves have no row of one yet); no row, not yet
@@ -452,6 +454,7 @@
       // The Seafarer Crest evolved (Seafarer_v2): its own point of the game's % (CountGameCompletion)
       seafarerUp: pd.upgradedSeafarerCrest === true,
       ...reels(pd, items),
+      lure: [0, 1, 2].includes(pd.LinecasterToolState) ? pd.LinecasterToolState : -1,
       reelOnce: ONCE.filter(([scene, , , , , , , save]) => has(['bool', scene, save])).map(([scene]) => scene),
       purse: Object.fromEntries(CO.PURSE.map((p) => [p[0], Math.max(0, int((items.get(p[1]) || {}).Amount))])),
       silkeaters: Math.min(EATERS, Math.max(0, int((items.get('Silk Grub') || {}).Amount))),
@@ -700,7 +703,7 @@
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
     visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], lostBosses: [], comingRead: false, lostGauntlets: [],
     tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false,
-    reelGiven: [], reelNet: [], reelOnce: [], reelRead: false });
+    reelGiven: [], reelNet: [], reelOnce: [], reelRead: false, lure: -1 });
   const parse = (v) => { try { const x = JSON.parse(v); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
   /* The last games read, by their keys' text: the screens ask for the game many times a render
      (Free mode's Progress, two hundred), and reading it each time took a good part of one
@@ -753,6 +756,7 @@
     out.reelGiven = RB.BUGS.map((b) => b.id).filter((id) => out.reelGiven.includes(id));
     out.reelNet = RB.BUGS.map((b) => b.id).filter((id) => out.reelNet.includes(id) && !out.reelGiven.includes(id));
     out.reelOnce = ONCE.map(([scene]) => scene).filter((s) => out.reelOnce.includes(s));
+    if (![0, 1, 2].includes(out.lure)) out.lure = -1;
     // The Second Sentinel's fields, each of its type; a slot kept before has none (read false).
     const sn = out.sentinel, whole = (v) => (Number.isInteger(v) ? Math.max(0, v) : 0);
     out.sentinel = sn.read === true ? { read: true, woke: sn.woke === true, met: whole(sn.met), ready: sn.ready === true, clave: whole(sn.clave), pieces: whole(sn.pieces) } : {};
