@@ -147,6 +147,9 @@
     impOr:          { es: 'o', en: 'or' },
     impChoose:      { es: 'Seleccionar archivo', en: 'Choose file' },
     impOther:       { es: 'Elegir otro archivo', en: 'Choose another file' },
+    // shared.dat dropped where a profile goes: kept as the account's achievements (js/app-feats.js), and the profile still asked for.
+    impShared:      { es: 'Es shared.dat: los logros de tu cuenta ({n}/{max}), ya en Progreso. Para tu partida, elige user1.dat (o user2, 3 o 4).',
+                      en: 'That\'s shared.dat: your account\'s achievements ({n}/{max}), now in Progress. For your game, choose user1.dat (or user2, 3 or 4).' },
     impPrivate:     { es: 'Se lee en tu navegador: no se envía ni se cambia.', en: 'Read in your browser: never sent, never changed.' },
     impTime:        { es: '{h} h {m} min', en: '{h} h {m} min' },
     impVersion:     { es: 'Guardada con la versión {v}', en: 'Saved with version {v}' },
@@ -908,6 +911,27 @@
     pgOtherArts:    { es: 'Otras habilidades', en: 'Other abilities' },
     pgTasks:        { es: 'Tareas', en: 'Tasks' },   // PANE_QUESTS
     pgTasksMain:    { es: 'Objetivos principales', en: 'Main objectives' },
+    /* The Achievements tab (design/149, all A): the game's achievements, what's left in this game first,
+       those only another game can earn, then the earned as a shelf; the 30 hours' clock over them; and
+       shared.dat, the account's (js/app-feats.js). */
+    achTitle:       { es: 'Logros', en: 'Achievements' },   // MAIN_ACHIEVEMENTS
+    achSecret:      { es: 'Secreto', en: 'Secret' },   // HIDDEN_ACHIEVEMENT_TITLE
+    achLeft:        { es: 'Te faltan en esta partida', en: 'Left in this game' },
+    achNewGame:     { es: 'En una partida nueva', en: 'In a new game' },
+    achEarned:      { es: 'Conseguidos', en: 'Earned' },
+    achOverTime:    { es: 'Esta partida pasa de {h} h', en: 'This game is past {h} h' },
+    achSteelOnly:   { es: 'Solo en una partida de {mode}', en: 'Only in a {mode} game' },
+    achTimeLeft:    { es: 'Te quedan {time}', en: '{time} left' },
+    achClockOf:     { es: 'restantes de {h} h', en: 'left of {h} h' },
+    achTime:        { es: 'Tiempo', en: 'Time' },   // GAME_COMPLETE_TIME
+    achSameRun:     { es: 'En la misma partida:', en: 'Same run:' },
+    achThenEnd:     { es: 'y termina el juego', en: 'then finish the game' },
+    achEndToo:      { es: 'Luego, termina el juego', en: 'Then finish the game' },
+    achShared:      { es: 'Los logros de todas tus partidas: {file}, junto a {user}', en: 'Achievements from all your games: {file}, beside {user}' },
+    achSharedAdd:   { es: 'Añadir shared.dat', en: 'Add shared.dat' },
+    achSharedOn:    { es: '{n}/{max} en esta cuenta', en: '{n}/{max} on this account' },
+    achSharedDrop:  { es: 'Quitar', en: 'Remove' },
+    achSharedBad:   { es: 'Ese archivo no es shared.dat: búscalo junto a user1.dat.', en: 'That file isn\'t shared.dat: look for it beside user1.dat.' },
     // Tasks as the three Wishwalls (design/104): their head, and the pictures under each wall's lines.
     pgTasksWalls:   { es: 'Muros de deseos', en: 'Wishwalls' },   // QUESTBOARD_TITLE, the three of them
     pgTasksLater:   { es: 'Más adelante', en: 'Later' },
@@ -1163,8 +1187,8 @@
                       en: 'Donations on {kofi} are voluntary and unlock nothing: the site is the same for everyone.' },
     footPrivNone:   { es: 'Esta web no usa cookies ni rastreadores.',
                       en: 'This site uses no cookies and no trackers.' },
-    footPrivLocal:  { es: 'Lo que marcas (perfiles, herramientas y blasones, diario, progreso, preferencias) se guarda solo en este navegador, con una copia de cada archivo guardado que importas; si pones «Seguir al juego», también el acceso a tu archivo guardado.',
-                      en: 'What you mark (profiles, Tools and Crests, journal, progress, preferences) is kept only in this browser, with a copy of each save file you import; if you turn on "Follow the game", so is the access to your save file.' },
+    footPrivLocal:  { es: 'Lo que marcas (perfiles, herramientas y blasones, diario, progreso, logros, preferencias) se guarda solo en este navegador, con una copia de cada archivo guardado que importas; si pones «Seguir al juego», también el acceso a tu archivo guardado.',
+                      en: 'What you mark (profiles, Tools and Crests, journal, progress, achievements, preferences) is kept only in this browser, with a copy of each save file you import; if you turn on "Follow the game", so is the access to your save file.' },
     footPrivSaves:  { es: 'Tus archivos guardados se leen aquí mismo y no se suben a ningún sitio; el código que lleva tu partida al móvil la lleva en el propio enlace, que no llega a ningún servidor.',
                       en: 'Your save files are read right here and never uploaded anywhere; the code that takes your game to your phone carries it in the link itself, which reaches no server.' },   // the files as SAVE_CORRUPTED_TITLE and PS4_SAVE_IMPORT_RESULT_SUCCESS call them
     footPrivCount:  { es: 'Las visitas se cuentan con {gc}: páginas, desde dónde llegas, navegador y sistema, ancho de pantalla, idioma, país, qué pantallas abres y qué botones y enlaces pulsas. Con una partida cargada, esos eventos llevan además su porcentaje de progreso y su acto. El dueño las ve como recuentos por día y, las de hoy, una a una con la hora al minuto. No guarda tu IP ni usa cookies.',

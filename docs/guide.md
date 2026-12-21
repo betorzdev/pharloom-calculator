@@ -1138,8 +1138,8 @@ Act 3 what the end takes («Step 4 of 8 to the end: 2 things left»), and past i
 107%, at 107% that you have it all.
 Without a save it says what the tab is: the guide to the three Acts and to the 100%.
 
-Then three tabs, as three cards, each with its own picture of how far you are; the one you used last
-opens, the road's the first time. On a phone a card keeps its figure and leaves out the words after
+Then four tabs, as four cards, each with its own picture of how far you are; the one you used last
+opens, the road's the first time. On a phone they go two by two, and a card keeps its figure and leaves out the words after
 it («step 1 of 5», «85% to go»). From the keyboard, Tab reaches the one selected and the arrows,
 Home and End move to another and open it.
 
@@ -1459,6 +1459,37 @@ to Songclave's wishwall…»). A delivery is ready as soon as you take it: you c
 first step you've taken (a board's notice that sends you to someone) is promised with nothing
 counted yet, and a promised wish is never «later», whatever its Act.
 
+**Achievements** («Logros», the game's menu), the fourth tab (its card: Completion's picture and how
+many are earned of the game's 56): the game's achievements, each with its own picture from the game,
+its name and its condition as the game words them. The 18 the game keeps secret are shown, tagged
+«Secret» as the game tags them (the site shows every boss already). In a save:
+- **Left in this game**, the nearest first (by how much of each is done), each with what's left:
+  how far, in the condition's own units, with a bar (Mask Shards 17/20, maps 27/33, the Journal's
+  entries as Nuu counts them, the reelbugs given 37/60, the completion for the 100% ones), the few
+  Tools, Crests or Silk Skills still missing by name, a boss's area with the round pin to its mark
+  on the Map, or the wish it asks for and where it's taken. Not earned yet, a picture is greyed, as
+  the game's locked ones.
+- Over them, while this game can still earn it, **Speed Completion's clock**: the time left of the
+  30 hours in large figures, the time played and the completion as bars, and what the same run earns
+  with it (Completion, and Steel Heart in Steel Soul) by their pictures, «then finish the game».
+- **In a new game**: what this one can no longer earn (Speedrunner past 5 hours, Speed Completion past
+  30, the Steel Soul ones in a game that isn't one, or is lost), and why.
+- **Earned**: their pictures on a shelf (a picture's name shows on hovering it).
+What a save says, as the game decides it: the counts at each pickup (masks, spools, Silk Hearts,
+Tools, Crests, Silk Skills, maps, Bellways, Ventrica Stations), the bosses' and the wishes' flags,
+the endings seen, and the five challenges at an ending: Completion with 100%, Speedrunner in 5 hours,
+Speed Completion with 100% in 30, Steel Soul and Steel Heart in Steel Soul mode. The save keeps
+today's completion, not the one at each ending, so for those the site takes today's. A game of 1.0
+is counted against the base game, as the game counted it then. On Albert's saves every achievement
+his account has is earned in one of them (`npm run check-pack`).
+**shared.dat**, beside the profiles, is where the game keeps what the whole account has earned (every
+profile in that folder, deleted ones too): «Add shared.dat» on the tab reads it, and from then on
+what it has counts as earned, as Steam shows them (the line says «shared.dat · 55/56 on this account»,
+with «Remove»). It names no profile, so the site keeps one, whichever profile is open. Dropped where
+a profile goes, in the import, it's read as that too, and the import says so and still asks for the
+profile. It can lack one Steam already had (earned on another computer with no cloud saves). Without
+a save, the whole list, as a guide (and what shared.dat has, earned).
+
 The 100% tab, in a save, shows what's missing, or everything with a tick where you have it; without a save,
 the whole list, as a guide. Which piece you have is read from the save one by one, and on the
 92 real saves it agrees with the game's own counters (masks, spools, the three upgrade ladders,
@@ -1587,7 +1618,8 @@ The footer carries a folded **Privacy** notice. The site sets **no cookies**, so
 cookie banner: what it keeps on the device is strictly necessary for the service the visitor asks
 for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 
-- `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences).
+- `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences),
+  and `pharloom.shared`, the achievements a shared.dat had (its keys only).
 - `sessionStorage`: `pharloom.cleared` and `pharloom.entered`, for the screen transitions, and
   `pharloom.handoff`, where a handed game went, through the reload; `pharloom.reloaded` and
   `pharloom.mended`, so the page reloads itself only once when a script didn't load or a screen

@@ -35,6 +35,7 @@ the site's data files. None is edited by hand:
 | `tools/gen-spots.js` | `js/spots.js` | `game/pickups.json`, `completionist/` and the site's generated data: the room where the Map draws each thing, the extras beyond the 100% with their checks, the bosses, vendors, people, Bellshrines and maps |
 | `tools/gen-requires.js` | `js/requires.js` | The site's generated data (each wish's test and what it waits for, each thing's way and keys, what a fight waits for, the Acts), the areas' "How to Access", the wishes' prerequisites and the things' location tables, and its hand table with each row's page: what each Map mark, area and wish asks first (`design/00-study.md` §4.10) |
 | `tools/gen-reelbugs.js` | `js/reelbugs.js` | `game/reelbugs.json` (`tools/extract-reelbugs.py`, the game's files), `game/map-drawn.json`: the sixty reelbugs, the waters that hold them and how likely each is there |
+| `tools/gen-achievements.js` | `js/achievements.js` | `game/achievements.json` (`tools/extract-achievements.py`, the game's Achievements List) and the dump's `<KEY>_NAME`, `<KEY>_DESC`: the 56 achievements in the game's order, which are hidden; what each asks of a save is `js/feats.js`, by hand |
 
 Shared by them: `tools/wiki.js` (pages, templates, `{{Localisation}}`, tables with rowspans),
 `tools/names.js` (the game's names by key, by English, and a page's Journal key),

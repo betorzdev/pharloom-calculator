@@ -73,6 +73,7 @@ the work up reads it first, then the step it's on.
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
 | 6o | The Linecaster's three lures: which one each reelbug bites, the one the save has on, a water's card by lure, the Map's Reelbugs switch by lure | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A) | `147-lures-variants.html` (drawn, not kept) |
+| 5b | The game's achievements in Progress: where they live, the list, the secret ones, Speed Completion's 30 hours, shared.dat | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A, 5A) | `149-achievements-variants.html` (drawn, not kept; the research in [`149-achievements-study.md`](149-achievements-study.md)) |
 
 ## Step 1 · The shell
 

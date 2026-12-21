@@ -1,0 +1,229 @@
+{
+ "patch": "1.1.33404",
+ "list": [
+  {
+   "key": "FIRST_TOOL",
+   "hidden": false
+  },
+  {
+   "key": "ALL_TOOLS",
+   "hidden": false
+  },
+  {
+   "key": "FIRST_SILK_SKILL",
+   "hidden": false
+  },
+  {
+   "key": "ALL_SILK_SKILLS",
+   "hidden": false
+  },
+  {
+   "key": "FIRST_CREST",
+   "hidden": false
+  },
+  {
+   "key": "ALL_CRESTS",
+   "hidden": false
+  },
+  {
+   "key": "FIRST_MASK",
+   "hidden": false
+  },
+  {
+   "key": "ALL_MASKS",
+   "hidden": false
+  },
+  {
+   "key": "FIRST_SILK_SPOOL",
+   "hidden": false
+  },
+  {
+   "key": "ALL_SILK_SPOOLS",
+   "hidden": false
+  },
+  {
+   "key": "ALL_SILK_HEARTS",
+   "hidden": false
+  },
+  {
+   "key": "ALL_MAPS",
+   "hidden": false
+  },
+  {
+   "key": "BELLWAYS_FULL",
+   "hidden": false
+  },
+  {
+   "key": "BELLWAY_MELODY",
+   "hidden": true
+  },
+  {
+   "key": "TUBES_FULL",
+   "hidden": false
+  },
+  {
+   "key": "JOURNAL_HALF",
+   "hidden": false
+  },
+  {
+   "key": "JOURNAL_FULL",
+   "hidden": false
+  },
+  {
+   "key": "FLEAS_HALF",
+   "hidden": false
+  },
+  {
+   "key": "FLEAS_ALL",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_BELLBEAST",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_LACE_1",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_SONG_GOLEM",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_WIDOW",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_LAST_JUDGE_1",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_COGWORK_DANCERS",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_TROBBIO",
+   "hidden": false
+  },
+  {
+   "key": "DEFEATED_LACE_2",
+   "hidden": true
+  },
+  {
+   "key": "DEFEATED_PHANTOM_1",
+   "hidden": true
+  },
+  {
+   "key": "DEFEATED_FIRST_SINNER",
+   "hidden": true
+  },
+  {
+   "key": "DEFEATED_CORAL_KING",
+   "hidden": true
+  },
+  {
+   "key": "DEFEATED_FLOWER_QUEEN",
+   "hidden": true
+  },
+  {
+   "key": "DEFEATED_HUNTER_QUEEN",
+   "hidden": true
+  },
+  {
+   "key": "DEFEATED_GREEN_PRINCE",
+   "hidden": true
+  },
+  {
+   "key": "FIRST_WISH",
+   "hidden": false
+  },
+  {
+   "key": "GOURMAND_WISH",
+   "hidden": false
+  },
+  {
+   "key": "SHAKRA_FINAL_QUEST",
+   "hidden": false
+  },
+  {
+   "key": "GARMOND_FINAL_QUEST",
+   "hidden": true
+  },
+  {
+   "key": "PINSTRESS_WISH",
+   "hidden": true
+  },
+  {
+   "key": "EVA_FINAL_QUEST",
+   "hidden": true
+  },
+  {
+   "key": "BELLHOME",
+   "hidden": false
+  },
+  {
+   "key": "CITADEL_SONG",
+   "hidden": false
+  },
+  {
+   "key": "WHITE_FLOWER_GAINED",
+   "hidden": true
+  },
+  {
+   "key": "ENDING_A",
+   "hidden": true
+  },
+  {
+   "key": "ENDING_C",
+   "hidden": true
+  },
+  {
+   "key": "ENDING_D",
+   "hidden": true
+  },
+  {
+   "key": "ENDING_E",
+   "hidden": true
+  },
+  {
+   "key": "HERALD_WISH",
+   "hidden": true
+  },
+  {
+   "key": "COMPLETION",
+   "hidden": false
+  },
+  {
+   "key": "SPEEDRUN_1",
+   "hidden": false
+  },
+  {
+   "key": "SPEED_COMPLETION",
+   "hidden": false
+  },
+  {
+   "key": "STEEL_SOUL",
+   "hidden": false
+  },
+  {
+   "key": "STEEL_SOUL_FULL",
+   "hidden": false
+  },
+  {
+   "key": "BAY_DEFEAT_BLUEBLOOD",
+   "hidden": false
+  },
+  {
+   "key": "BAY_DEFEAT_ANGEL",
+   "hidden": true
+  },
+  {
+   "key": "BAY_GET_SUB",
+   "hidden": false
+  },
+  {
+   "key": "BAY_GET_MEMENTO",
+   "hidden": false
+  }
+ ]
+}

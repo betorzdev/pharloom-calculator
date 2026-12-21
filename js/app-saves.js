@@ -47,8 +47,9 @@
   } catch (e) { /* it came in unveiled */ }
   if (justCleared) setTimeout(() => { justCleared = 0; }, 1000);
   /* The import view: the slot it's for (0: the list shows), the system whose steps it shows,
-     and the file: 'idle', 'reading', 'ready' (read: { name, snap, meta, restore }) or 'error'. */
-  const imp = { n: 0, os: 'win', state: 'idle', file: null, fresh: false, copied: 0, sync: true, chosen: false };
+     and the file: 'idle', 'reading', 'ready' (read: { name, snap, meta, restore }), 'shared' (it was
+     shared.dat, kept as the account's achievements: shared, how many) or 'error'. */
+  const imp = { n: 0, os: 'win', state: 'idle', shared: 0, file: null, fresh: false, copied: 0, sync: true, chosen: false };
   /* The link with the game (js/live.js): the linked slots ({ n: file name }), and the active
      slot's watcher and what it says: '' (not linked), 'live', 'paused', 'blocked' or 'lost'. */
   const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null };
@@ -259,6 +260,13 @@
             <button type="button" class="btn btn-primary" data-act="importDo">${esc(t('impTitle', { n: imp.n }))}</button>
             <button type="button" class="text-btn" data-act="importPick">${esc(t('impOther'))}</button>
           </div>
+        </div>`;
+    }
+    if (imp.state === 'shared') {
+      return `<div class="imp-still">
+          <img class="imp-figure is-feat" src="${SS.feats.icon('COMPLETION')}" alt="" width="128" height="128">
+          <p class="imp-hint" role="status">${esc(t('impShared', { n: num(imp.shared), max: num(SS.achievements.LIST.length) }))}</p>
+          ${choose('impChoose', true)}
         </div>`;
     }
     if (imp.state === 'error') {
@@ -619,7 +627,13 @@
     const reader = new FileReader();
     reader.onload = () => {
       const r = F.read(new Uint8Array(reader.result));
-      if (!r.ok) { imp.state = 'error'; paintDrop(); track('import-bad', F.importProps(file.name, r.error)); return; }
+      if (!r.ok) {
+        /* shared.dat where a profile goes (40 of December's import-bad): the account's achievements,
+           kept for Progress (js/app-feats.js), and the profile still asked for. */
+        const sh = r.error === 'notSave' && App.takeShared ? App.takeShared(new Uint8Array(reader.result), file.lastModified, 'import') : null;
+        if (sh && sh.ok) { imp.state = 'shared'; imp.shared = sh.n; paintDrop(); return; }
+        imp.state = 'error'; paintDrop(); track('import-bad', F.importProps(file.name, r.error)); return;
+      }
       // A restore point isn't the game's live file: it can be imported, not followed.
       imp.file = { name: file.name, snap: F.toSnapshot(r.pd, r.sd, file.lastModified), meta: F.meta(r.pd), raw: rawOf(r, file),
         restore: r.restore || null, handle: r.restore || noFollow(file) ? null : handle, stamp: L.stampOf(file) };
