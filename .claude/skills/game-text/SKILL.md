@@ -23,11 +23,14 @@ CLAUDE.md, "Translations", is the source. A game word is never translated by han
 7. **The other languages** (Brazilian Portuguese, Russian; `js/i18n.js` `LANGS`):
    - A game text with its key (`{ es, en, key }`, or a `// KEY` string of `js/i18n.js`) needs nothing
      more: `npm run data` puts it in `js/lang/<id>-game.js` from the dump.
-   - A string the site writes goes into `js/lang/pt.js` and `ru.js` under the same id, once those
-     exist (the plan's phase C): written for the context and reviewed thoroughly, every game word in
-     it from `npm run text` (its PT and RU line), the same `{x}` placeholders, a count as
-     `{ one, few, many, other }` where the language needs it. Russian: put a game name where its
-     case doesn't change (the dump has the nominative only). No note anywhere that it's written.
+   - A string the site writes goes into `js/lang/pt.js` and `ru.js` under the same id, in the same
+     PR: written for the context and reviewed thoroughly, every game word in it from `npm run text`
+     (its PT and RU line), the same `{x}` placeholders, a count as `{ one, few, many, other }` where
+     the language needs it (`by: 'price'` when the count isn't `{n}`). Russian: put a game name where
+     its case doesn't change (the dump has the nominative only): after a colon, or after a noun that
+     classifies it («персонаж {npc}», «предмет «{tool}»»). Reuse the terms already in the pack (grep
+     it) so a concept keeps one word. No note anywhere that it's written.
+   - A label written in a generator carries `pt` and `ru` beside `es` and `en`.
    - A language in the selector carries every string: `test/languages.test.js` fails otherwise.
 8. Check: `npm test` (accents or Spanish in the English, placeholders, the languages' packs) and
    `npm run text -- --audit` (which also checks the packs against the dump).

@@ -1,9 +1,10 @@
 # 148: More languages, Brazilian Portuguese and Russian first (research and plan)
 
-Status (21 December 2026): researched, decided (§0) and **phases A and B built**: the engine
-speaks any number of languages and the game's text in pt and ru comes from the dump, both out of
-the selector until phase C. Phase C waits on Russian's title face, drawn in
-`design/148-languages-variants.html` (D6).
+Status (21 December 2026): researched, decided (§0) and **built, phases A to C**: the engine
+speaks any number of languages, the game's text in pt and ru comes from the dump, and the site's
+own strings are written in both and reviewed (§8); both are in the selector and the browser's
+choice. Russian's titles take Cormorant SC's Cyrillic (D6, picked on a variants page since
+deleted). Next: two weeks of numbers (D7).
 
 ## 0. Albert's decisions (21 December 2026)
 
@@ -315,6 +316,57 @@ Polish isn't an option: the game has no Polish text.
   adds another (`langGroup`); the pack's `ui` overrides it. Russian's DONATE is «Подарить» (to
   gift): check it in context. Areas with no key (Reelers' Raft) and the wiki's names stay English
   until their `PTname` / `RUname` are carried.
+
+## 8b. What C built, and its review (21 December 2026)
+
+**Built.** `js/lang/pt.js` and `ru.js` carry the 862 strings the site writes (every id of
+`js/i18n.js` the game's text doesn't give, plus four that say the game's words better in context:
+`langGroup` without PT's colon, `support` «Поддержать», since RU's DONATE «Подарить» is to gift).
+A count takes `{ one, few, many, other }` (Russian) or `{ one, other }` (Portuguese), counted by
+`{n}` or by the placeholder its `by` names (`{ by: 'price' }`: «70 бусин», «41 бусина»).
+Portuguese joins a preposition and a name's article (`contract` in its pack, `js/i18n.js`
+`contract()`): «Templo do Campanário da Medula», «Entre no Berço». pt and ru are `live`; the
+Cyrillic subsets (Spectral 300 to 600 and its italic, Cormorant SC 500 to 700) are self-hosted
+and reached only by Cyrillic letters; the Hunter's notes, in Patrick Hand (no Cyrillic), fall to
+Spectral in Russian. Labels written in generators carry pt and ru (`tools/gen-data.js`
+MODE_NAMES and VARIANTS, the Forge Daughter in `tools/gen-gauntlets.js`); the Bay Crest riddle's
+four lines on the Map are now `{ key, line }`, so each language shows the game's own line; the
+four places no area names (`js/rooms.js` PLACE: Border Caves, Reelers' Raft, Hatchery Rock,
+Undersea) carry their keys. The Inventory's Silk Hearts and Lost Fleas rows and two screen-reader
+mask counts («10 Маски») went through `t()`.
+
+**How it was reviewed.** Every string was written from its English and Spanish and the comment
+beside it in `js/i18n.js`, then read again on the page: a crawler (CDP, port 9450) opened every
+screen in pt, ru and en, with Albert's save (107%, Act 3, 390 px) and in Free mode (1440 px),
+clicked through the Inventory's items, Progress's three tabs and their folds, about 900 Map cards
+(a sample of every layer), 40 Journal entries, every reelbug, the Crest screen's options, the
+import dialog for each system, Clear's question, Share, the language menu and the phone hand-off,
+and gathered every line of visible text and every title, aria-label, placeholder and alt. The
+lines that aren't a game text were read one by one in each language, and the screens looked at
+at 1440 and 390. Checked: each game word against the dump (`npm run text` PT and RU lines), one
+term per concept (§ CLAUDE.md "The other languages"), Russian names kept in the nominative,
+plurals with Intl.PluralRules, «50%» / «50 %» and the decimal comma, tab and header length at
+390.
+
+**What the review changed.**
+- Russian: a name after a verb or a preposition rephrased so it stands in the nominative
+  («Что даёт Ева», «Путь: {place}», «Руна ({area})», «Мушка, спасено блох: 12»); «Подарить» never
+  used for Ko-fi; the game's «ловушка» for the Soul Snare (not «силок»), «Блошетопия» as the game
+  spells it; a rosary price by its own plural; «лучшие воды из {n}». At 390 the masthead puts the
+  profile on a second row in Russian (the title, «Калькулятор Фарлума», is wider than the others):
+  a shorter expansion line didn't change it, so the natural one stays; the layout wraps cleanly.
+- Portuguese: «Teia» for the Soul Snare and «Entrelace» for snaring Grand Mother Silk, as the
+  game; «Com o Mar da Mágoa»; the article contraction above (it read «Templo do Campanário de A
+  Medula»).
+- Both: the riddle lines, the four keyless places and the Inventory's two English rows above.
+
+**Not covered, or left as is.**
+- Combat is hidden: its enemy variants and the wiki's attack names stay English (rule 3), and
+  its `pair()` builds only `{ es, en }`. When it comes back, those need a pass.
+- The SEO landing block (`index.html` about, `es/`) stays English and Spanish (D3): the page hides
+  it in pt and ru.
+- `Cloakless Crest` and `Cursed Crest` have no game text in any language and stay English.
+- A Cyrillic hand for the Hunter's notes is a design choice for Albert (today Spectral).
 
 ## 9. Once decided
 

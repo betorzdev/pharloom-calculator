@@ -97,7 +97,11 @@ test('pick() and t() find a pack\'s words, and English where it has none', () =>
   assert.equal(I.pick({ es: 'hola', en: 'hi' }), 'hi', 'with no key and no Russian, the English');
   assert.equal(I.pick({ es: 'hola', en: 'hi', key: 'NOT_A_KEY' }), 'hi');
   assert.equal(I.t('navMap'), ru.gameUi.navMap, 'the Map\'s tab, as the game\'s menu says it');
-  assert.equal(I.t('saveClear'), I.UI.saveClear.en, 'a string the site writes, in English until the pack has it');
+  const kept = ru.ui.saveClear;
+  delete ru.ui.saveClear;
+  assert.equal(I.t('saveClear'), I.UI.saveClear.en, 'a string the site writes, in English if the pack lacks it');
+  ru.ui.saveClear = kept;
+  assert.equal(I.t('saveClear'), kept);
   assert.equal(I.locale(), 'ru-RU');
   I.setLang('pt');
   assert.equal(I.pick(pin.name), pt.game[pin.name.key]);
@@ -106,15 +110,23 @@ test('pick() and t() find a pack\'s words, and English where it has none', () =>
   const split = keyedTexts().find((v) => v.key.split('+').length > 1);
   assert.ok(split, 'the data has a split title');
   assert.equal(I.pick(split), split.key.split('+').filter((k) => pt.game[k] != null).map((k) => pt.game[k]).join(' '));
-  // A pack's count in its plural forms (Russian has three): Intl.PluralRules picks one.
-  const P = globalThis.SS.langPacks;
-  P.ru.ui = Object.assign({}, P.ru.ui, { ftWaves: { one: '{n} волна', few: '{n} волны', many: '{n} волн', other: '{n} волны' } });
+  // A pack's count in its plural forms (Russian has three): Intl.PluralRules picks one, by {n} or
+  // by the placeholder its `by` names.
   I.setLang('ru');
   assert.equal(I.t('ftWaves', { n: '1' }), '1 волна');
   assert.equal(I.t('ftWaves', { n: '3' }), '3 волны');
   assert.equal(I.t('ftWaves', { n: '5' }), '5 волн');
   assert.equal(I.t('ftWaves', { n: '21' }), '21 волна');
-  delete P.ru.ui.ftWaves;
+  assert.equal(I.t('ftWaves', { n: '1,5' }), '1,5 волны', 'a decimal comma, read as a number');
+  assert.equal(I.t('howShop', { vendor: 'Фрея', price: '1 200' }), 'Фрея: 1 200 бусин');
+  assert.equal(I.t('howShop', { vendor: 'Фрея', price: '41' }), 'Фрея: 41 бусина');
+  I.setLang('pt');
+  // Portuguese joins a preposition and the name's article: «de» + «A Medula» is «da Medula».
+  assert.equal(I.t('mapBell', { area: 'A Medula' }), 'Templo do Campanário da Medula');
+  assert.equal(I.t('pgStepEnter', { area: 'O Berço' }), 'Entre no Berço');
+  assert.equal(I.t('mapBell', { area: 'Campânula' }), 'Templo do Campanário de Campânula');
+  assert.equal(I.t('ftWaves', { n: '1' }), '1 onda');
+  assert.equal(I.t('ftWaves', { n: '2' }), '2 ondas');
   I.setLang('en');
 });
 
@@ -126,7 +138,13 @@ test('a language in the selector carries every string of the dictionary', () => 
     for (const [key, v] of Object.entries(I.UI)) {
       const own = (P.ui && P.ui[key]) != null ? P.ui[key] : (P.gameUi || {})[key];
       assert.ok(own != null, `UI.${key} has no ${l.name} (js/lang/${l.id}.js)`);
-      for (const form of typeof own === 'string' ? [own] : Object.values(own)) {
+      if (typeof own !== 'string') {
+        const cats = Object.keys(own).filter((c) => c !== 'by');
+        assert.ok(cats.includes('other') && cats.every((c) => ['zero', 'one', 'two', 'few', 'many', 'other'].includes(c)), `UI.${key}: ${l.id}'s plural forms are Intl.PluralRules categories, other among them`);
+        if (own.by) assert.ok(String(v.en).includes('{' + own.by + '}'), `UI.${key}: ${l.id} counts by {${own.by}}, a placeholder of the string`);
+        else assert.ok(String(v.en).includes('{n}'), `UI.${key}: ${l.id} counts by {n}, so the string needs it (or a by)`);
+      }
+      for (const form of typeof own === 'string' ? [own] : Object.entries(own).filter(([c]) => c !== 'by').map(([, x]) => x)) {
         assert.equal(slots(form), slots(v.en), `UI.${key}: the ${l.id} has other placeholders than the English`);
       }
     }

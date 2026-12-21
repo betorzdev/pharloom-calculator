@@ -1174,18 +1174,20 @@
 
   /* The languages the site speaks, in the selector's order (English first: it's the default).
      `tag` is the HTML language, `code` what a phone's header shows and `name` the language's own
-     name, as the game writes it in its menu (its LANG_CURRENT): never translated. `locale` formats
-     numbers and dates, `pct` goes between a figure and its % sign. A language that isn't English or
-     Spanish brings its words in packs (js/lang/, design/148-languages-plan.md), loaded only when
-     it's the one in use: `packs` lists them. `live` puts it in the selector and lets a browser in
-     that language land on it; until its own strings are written (the plan's phase C) it's reached
-     only through a link's #lang=, to check it. The selector (js/app.js, renderMasthead) lists the
-     live ones; a new language starts with a row here. */
+     name, as the game writes it in its menu (its LANG_CURRENT; Portuguese adds «(Brasil)»: the
+     game's is Brazilian, design/148 D6): never translated. `locale` formats numbers and dates, `pct`
+     goes between a figure and its % sign. A language that isn't English or Spanish brings its words
+     in packs (js/lang/, design/148-languages-plan.md), loaded only when it's the one in use: `packs`
+     lists them, the game's text (<id>-game.js, generated) and the site's own words (<id>.js,
+     written). `live` puts it in the selector and lets a browser in that language land on it; a
+     language whose words aren't written yet stays out, reached only through a link's #lang=, to
+     check it. The selector (js/app.js, renderMasthead) lists the live ones; a new language starts
+     with a row here. */
   const LANGS = [
     { id: 'en', tag: 'en', code: 'EN', name: 'English', locale: 'en-GB', pct: '%', live: true },   // EN: LANG_CURRENT
     { id: 'es', tag: 'es', code: 'ES', name: 'Español', locale: 'es-ES', pct: ' %', live: true },   // ES: LANG_CURRENT
-    { id: 'pt', tag: 'pt-BR', code: 'PT', name: 'Português (Brasil)', locale: 'pt-BR', pct: '%', packs: ['js/lang/pt-game.js'], live: false },   // PT: LANG_CURRENT
-    { id: 'ru', tag: 'ru', code: 'RU', name: 'Русский', locale: 'ru-RU', pct: ' %', packs: ['js/lang/ru-game.js'], live: false },   // RU: LANG_CURRENT
+    { id: 'pt', tag: 'pt-BR', code: 'PT', name: 'Português (Brasil)', locale: 'pt-BR', pct: '%', packs: ['js/lang/pt-game.js', 'js/lang/pt.js'], live: true },   // PT: LANG_CURRENT
+    { id: 'ru', tag: 'ru', code: 'RU', name: 'Русский', locale: 'ru-RU', pct: ' %', packs: ['js/lang/ru-game.js', 'js/lang/ru.js'], live: true },   // RU: LANG_CURRENT
   ];
   const langOf = (id) => LANGS.find((l) => l.id === id);
   const speaks = (id) => !!langOf(id);
@@ -1226,7 +1228,12 @@
   function pick(v) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
     if (v[lang] !== undefined) return v[lang];
-    if (typeof v.key === 'string') { const s = gameText(v.key); if (s !== undefined) return s; }
+    if (typeof v.key === 'string') {
+      const s = gameText(v.key);
+      // One line of a longer text ({ key, line }: a riddle's line on the Map, js/spots.js).
+      if (s !== undefined && v.line != null) { const x = s.split(/\n+/)[v.line]; if (x) return x; }
+      else if (s !== undefined) return s;
+    }
     return v.en !== undefined ? v.en : v.es;
   }
 
@@ -1245,7 +1252,8 @@
   }
 
   /* A dictionary entry's text in the active language. In a pack, an entry may be a string or, for a
-     count, one per plural category ({ one, few, many, other }, Intl.PluralRules: Russian's three). */
+     count, one per plural category ({ one, few, many, other }, Intl.PluralRules: Russian's three),
+     counted by {n} or by the placeholder its by names ({ by: 'price', ... }). */
   function own(key) {
     const P = packOf(lang);
     if (!P) return undefined;
@@ -1259,7 +1267,8 @@
     const o = own(key);
     if (o !== undefined) {
       if (typeof o === 'string') return o;
-      const cat = vars && vars.n !== undefined ? pluralOf(vars.n) : 'other';
+      const v = vars ? vars[o.by || 'n'] : undefined;
+      const cat = v !== undefined ? pluralOf(v) : 'other';
       return o[cat] !== undefined ? o[cat] : o.other;
     }
     return entry ? (entry.en !== undefined ? entry.en : entry.es) : undefined;
@@ -1273,8 +1282,24 @@
     const single = one && (UI[key + '1'][lang] !== undefined || own(key + '1') !== undefined || own(key) === undefined);
     let s = uiText(single ? key + '1' : key, vars);
     if (s === undefined) s = key;
-    if (vars) for (const k of Object.keys(vars)) s = s.split('{' + k + '}').join(vars[k]);
+    if (vars) {
+      const C = (packOf(lang) || {}).contract;
+      for (const k of Object.keys(vars)) s = (C ? contract(s, k, String(vars[k]), C) : s).split('{' + k + '}').join(vars[k]);
+    }
     return s;
+  }
+  /* A language whose prepositions join the article of the name after them (Portuguese: «de» and
+     «A Medula» make «da Medula», «em» and «O Berço» «no Berço»): the pack's `contract`, by
+     preposition and article. Only where the template puts the preposition right before the slot. */
+  function contract(s, k, v, C) {
+    const a = /^(os|as|o|a) (?=\S)/i.exec(v);
+    if (!a) return s;
+    const re = new RegExp('(^|[^\\p{L}])(' + Object.keys(C).join('|') + ') \\{' + k + '\\}', 'giu');
+    return s.replace(re, (m, pre, prep) => {
+      const w = (C[prep.toLowerCase()] || {})[a[1].toLowerCase()];
+      if (!w) return m;
+      return pre + (prep[0] !== prep[0].toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w) + ' ' + v.slice(a[0].length);
+    });
   }
 
   const locale = () => (langOf(lang) || LANGS[0]).locale;
@@ -1295,7 +1320,7 @@
   function ready(id, done) {
     const L = langOf(id);
     const files = (L && L.packs) || [];
-    const has = () => { const P = packOf(id); return !!(P && P.game); };
+    const has = () => { const P = packOf(id); return !!(P && P.game && (P.ui || files.every((f) => /-game\.js$/.test(f)))); };
     if (!files.length || has() || typeof document === 'undefined') { done(true); return; }
     if (loading[id]) { loading[id].push(done); return; }
     loading[id] = [done];

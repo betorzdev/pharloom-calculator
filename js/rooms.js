@@ -150,10 +150,11 @@
   /* The places no area of the site names (areaOf: null), by the game's names: the map's Surface
      branch holds the Border Caves (their scenes, Cradle_Destroyed_Challenge_*), and Sea of Sorrow
      has the raft, Hatchery Rock's two scenes (both titled so) and the open water, off the Map. */
-  const PLACE = [[/^Cradle_Destroyed_Challenge/i, { es: 'Cuevas Fronterizas', en: 'Border Caves' }],   // ABOVE_CRADLE
-    [/^bay_raft$/i, { es: 'Balsa de faenantes', en: 'Reelers\' Raft' }],   // BAY_LOCATION_RAFT
-    [/^bay_(armada|treasure_island)$/i, { es: 'Roca Eclosión', en: 'Hatchery Rock' }],   // BAY_LOCATION_ARMADA
-    [/^bay_open_sea$/i, { es: 'Sotomar', en: 'Undersea' }]];   // UNDERSEA
+  const PLACE = [[/^Cradle_Destroyed_Challenge/i, { es: 'Cuevas Fronterizas', en: 'Border Caves', key: 'ABOVE_CRADLE' }],
+    [/^bay_raft$/i, { es: 'Balsa de faenantes', en: 'Reelers\' Raft', key: 'BAY_LOCATION_RAFT' }],
+    [/^bay_(armada|treasure_island)$/i, { es: 'Roca Eclosión', en: 'Hatchery Rock', key: 'BAY_LOCATION_ARMADA' }],
+    [/^bay_open_sea$/i, { es: 'Sotomar', en: 'Undersea', key: 'UNDERSEA' }]];
+  const PLACES = PLACE.map(([, name]) => name);   // exported for the text checks (tools/gen-lang.js, --audit)
   const placeOf = (scene) => (PLACE.find(([re]) => re.test(scene)) || [])[1] || null;
 
   /* The ways out of a scene: its doors, and from a station a save has opened (lit: the map's
@@ -419,6 +420,6 @@
     return best && { x: best.x, y: best.y };
   }
 
-  SS.rooms = { ENTRANCE, MOORINGS, sceneIn, mapScene, placeOf, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT };
+  SS.rooms = { ENTRANCE, MOORINGS, sceneIn, mapScene, placeOf, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT, PLACES };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.rooms;
 })();

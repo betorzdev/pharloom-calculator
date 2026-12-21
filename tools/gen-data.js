@@ -57,15 +57,16 @@ function plainHits(cell, where) {
 }
 
 /* Rows that aren't the plain shape, by the row's label as the wiki writes it (its plain text).
-   modes: the cell's "/" separates alternatives, one attack each, not a total.
+   modes: the cell's "/" separates alternatives, one attack each, not a total. Their names are the
+   site's words (no game text), so they carry every language the site speaks (js/i18n.js LANGS).
    each: the cell is "per hit / total" and the hit count is in the label. */
 const MODE_NAMES = {
-  spike:  { es: 'una púa', en: 'one spike' },
-  full:   { es: 'golpe completo', en: 'full hit' },
-  high:   { es: 'rosario alto', en: 'high rosary' },
-  low:    { es: 'rosario bajo', en: 'low rosary' },
-  direct: { es: 'impacto directo', en: 'direct hit' },
-  snare:  { es: 'trampa', en: 'snare' },
+  spike:  { es: 'una púa', en: 'one spike', pt: 'uma ponta', ru: 'один шип' },
+  full:   { es: 'golpe completo', en: 'full hit', pt: 'golpe completo', ru: 'полный удар' },
+  high:   { es: 'rosario alto', en: 'high rosary', pt: 'rosário alto', ru: 'верхняя бусина' },
+  low:    { es: 'rosario bajo', en: 'low rosary', pt: 'rosário baixo', ru: 'нижняя бусина' },
+  direct: { es: 'impacto directo', en: 'direct hit', pt: 'impacto direto', ru: 'прямое попадание' },
+  snare:  { es: 'trampa', en: 'snare', pt: 'armadilha', ru: 'ловушка' },
 };
 const SHAPES = {
   'Sting Shard (one spike/full hit)': { modes: ['spike', 'full'] },
@@ -117,11 +118,11 @@ function damageRows(heading, levelCells = 5) {
 const VARIANTS = {
   // Silkshot has no _DESC: each variant has its own, and its own ammo (the infobox's block whose
   // label is the variant's) and picture. A game holds one: the save's Tools say which (js/savefile.js).
-  'Silkshot (Original)': { id: 'original', name: { es: 'Original', en: 'Original' }, desc: 'SILKSHOT_DESC_WEAVER', variant: 'Original' },   // "forma original"
+  'Silkshot (Original)': { id: 'original', name: { es: 'Original', en: 'Original', pt: 'Original', ru: 'Первоначальный' }, desc: 'SILKSHOT_DESC_WEAVER', variant: 'Original' },   // "forma original"
   'Silkshot (Twelfth Architect) (1st+2nd+3rd hit)': { id: 'architect', name: 'ARCHITECT_SHOP_TITLE', desc: 'SILKSHOT_DESC_ARCHITECT', roundDown: true, variant: 'Twelfth Architect' },
-  'Silkshot (Forge Daughter)': { id: 'forge', name: { es: 'Hija de la Forja', en: 'Forge Daughter' }, desc: 'SILKSHOT_DESC_FORGE', variant: 'Forge Daughter' },   // the Spanish is the desc's
-  'Voltvessels (Spear) (needle + zap, 6 zaps / total) (Attack uses Needle upgrade)': { id: 'spear', name: { es: 'Lanza', en: 'Spear' } },   // LIGHTNING_ROD_DESC
-  'Voltvessels (Bola) (orb + zap, 4 zaps / total)': { id: 'bola', name: { es: 'Boleadora', en: 'Bola' } },   // LIGHTNING_ROD_DESC
+  'Silkshot (Forge Daughter)': { id: 'forge', name: { es: 'Hija de la Forja', en: 'Forge Daughter', pt: 'Filha da Forja', ru: 'Дочь Кузни' }, desc: 'SILKSHOT_DESC_FORGE', variant: 'Forge Daughter' },   // each language's is the desc's
+  'Voltvessels (Spear) (needle + zap, 6 zaps / total) (Attack uses Needle upgrade)': { id: 'spear', name: { es: 'Lanza', en: 'Spear', pt: 'Haste', ru: 'Копьё' } },   // LIGHTNING_ROD_DESC
+  'Voltvessels (Bola) (orb + zap, 4 zaps / total)': { id: 'bola', name: { es: 'Boleadora', en: 'Bola', pt: 'Boleadeira', ru: 'Бола' } },   // LIGHTNING_ROD_DESC
 };
 /* The wiki's rounding exceptions (the damage page, "Rounding"): the follow-up hits round down. */
 const ROUND_DOWN = new Set(['Threefold Pin']);
@@ -208,7 +209,7 @@ const CLOUD_SECONDS = 2.4;
 const GAME_FIGURES = {
   Saltpillo: { save: 'Dustpilo', attacks: (d) => [
     { scale: 'kit', hits: byKit(d.burst.value).map((x) => [[x, 1]]) },
-    { id: 'cloud', name: { es: 'nube', en: 'cloud' }, scale: 'kit', bonus: true,
+    { id: 'cloud', name: { es: 'nube', en: 'cloud', pt: 'nuvem', ru: 'облако' }, scale: 'kit', bonus: true,
       hits: byKit(d.tick.damageAmount).map((x) => [[x, 1 + Math.floor(CLOUD_SECONDS / d.tick.delayPerHit)]]) },
   ] },
   'Salt Satchel': { save: 'Salt Satchel', attacks: (d) => [
@@ -471,7 +472,7 @@ function buildSkills(rows) {
     const row = rows[name.en];
     if (!row) fail(`no damage row for ${name.en}`);
     const attacks = [{ scale: 'needle', hits: row.hits }];
-    if (id === 'thread-storm') attacks.push({ id: 'extended', name: { es: 'prolongada', en: 'extended' }, scale: 'needle', hits: rows['Thread Storm (Extended) (per extra hit, max 6 hits / Total)'].hits });
+    if (id === 'thread-storm') attacks.push({ id: 'extended', name: { es: 'prolongada', en: 'extended', pt: 'prolongada', ru: 'продлённая' }, scale: 'needle', hits: rows['Thread Storm (Extended) (per extra hit, max 6 hits / Total)'].hits });
     // Rune Rage: the nth rune of a cast on the same enemy deals 1/n (the damage page's note).
     // Pale Nails' description drops the SKILL_ of its name's key: INV_DESC_SILKBOSS_NEEDLE (its ToolItem says so).
     return { id, key: 'INV_NAME_SKILL_' + k, name, desc: text('INV_DESC_SKILL_' + k, true) || text('INV_DESC_' + k, true) || undefined, silk: 4, attacks };

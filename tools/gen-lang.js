@@ -41,7 +41,7 @@ function usedKeys() {
       if (!v || typeof v !== 'object' || seen.has(v)) return;
       seen.add(v);
       if (typeof v.key === 'string' && typeof v.es === 'string' && typeof v.en === 'string') {
-        const nl = v.en.includes('\n');
+        const nl = v.en.includes('\n') || v.line != null;
         for (const k of v.key.split('+')) keys.set(k, keys.get(k) || nl);
         return;
       }

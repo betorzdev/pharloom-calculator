@@ -1503,14 +1503,17 @@ none. The language saved in `pharloom.prefs` only counts if it was chosen. All t
 `js/i18n.js` or through a `{ es, en }` in the data. The game names are copied from its own texts
 (`npm run text`), and the rules are in `CLAUDE.md`, "Translations".
 
-Brazilian Portuguese and Russian are on the way (`design/148-languages-plan.md`). Their words
-come in packs (`js/lang/`), loaded only while the site speaks them, before the page draws: the
-game's text by its key (`js/lang/pt-game.js`, `ru-game.js`, generated from the dump by
-`npm run data`), and the site's own strings (`js/lang/pt.js`, `ru.js`, to come). Where a pack
-has nothing, the page shows English. Until their own strings are written they're out of the
-selector and of the browser's choice: a link with `#lang=pt` or `#lang=ru` opens them, to check
-them. Each language formats its numbers and dates (`pt-BR`, `ru-RU`); the searches look in Spanish,
-English and the language in use.
+The site also speaks Brazilian Portuguese («Português (Brasil)» in the selector; any Portuguese
+browser, pt-PT too, lands on it: it's the game's only Portuguese) and Russian
+(`design/148-languages-plan.md`). Their words come in packs (`js/lang/`), loaded only while the
+site speaks them, before the page draws: the game's text by its key (`js/lang/pt-game.js`,
+`ru-game.js`, generated from the dump by `npm run data`), and the site's own strings
+(`js/lang/pt.js`, `ru.js`, written for the context). Where a pack has nothing, the page shows
+English. Each language formats its numbers and dates (`pt-BR`, `ru-RU`: «50%» and «50 %», a
+decimal comma), and a count takes the language's plural (Russian has three). In Russian the
+titles' Cyrillic is Cormorant SC (Cinzel has none), and the text's Spectral's own. The searches
+look in Spanish, English and the language in use. There are no Portuguese or Russian landing
+pages: a shared link opens the English one, and the browser's language does the rest.
 
 ## Credits and licences
 
@@ -1555,7 +1558,7 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   what a wish asks for (its slim bar and its dots, `assets/icons/tasks/`), and the four Wishwalls
   as they stand in Bone Bottom, Bellhart, the Songclave and Pharloom Bay (`assets/icons/wishes/wall-*.webp`), for
   the Tasks tab.
-- **Fonts**: Cinzel, Spectral and Patrick Hand SC, under the
+- **Fonts**: Cinzel, Spectral, Cormorant SC (the titles' Cyrillic) and Patrick Hand SC, under the
   [SIL Open Font License 1.1](../assets/fonts/OFL.txt).
 - **The QR code**: [Project Nayuki's QR Code generator](https://www.nayuki.io/page/qr-code-generator-library)
   (MIT), vendored in `js/vendor/qrcodegen.js` with its licence at the top.

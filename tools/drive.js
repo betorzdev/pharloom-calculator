@@ -17,7 +17,7 @@
                      kept behind it, to see how today's code reads it (instead of --save)
      --view <list>   home, game, progress, map, journal, reelbugs, tools, fight, saves (default home)
      --width <list>  viewport widths in px; under 700 emulates a phone (default 1440,390)
-     --lang <list>   en, es, and the languages still out of the selector (pt, ru) (default en,es)
+     --lang <list>   en, es, pt, ru (js/i18n.js LANGS; default en,es)
      --out <dir>     where the PNGs go (default a new temp dir, printed; never the repo)
      --port <n>      Chrome's private debug port (default 9446; 9333 is refused, it's Albert's)
      --wait <ms>     how long a screen settles before it's shot (default 1500; the Map 3500)
