@@ -2316,6 +2316,15 @@ two weeks of September 2026).
 8. **Pages and launch** (1–2 days). The generated pages per intent in both languages, the
    sitemap, Search Console. Timing: before Sea of Sorrow if the date firms up, since the wave of
    returning players will search for what's new; and a re-fetch the week it ships.
+9. **More languages** (added 21 December 2026; `design/148-languages-plan.md`). Brazilian
+   Portuguese and Russian first: 31% of the views came from browsers in languages the site didn't
+   speak. **Built, phases A to C**: the engine speaks any number of languages, with English
+   where one lacks a word, and loads a language's packs only while it's in use (`js/i18n.js`
+   `ready()`); the game's text in pt and ru comes from the dump (`tools/gen-lang.js`,
+   `js/lang/*-game.js`), checked by the audit; the site's own 862 strings are written in each
+   (`js/lang/pt.js`, `ru.js`) and reviewed on every screen (the plan's §8); Russian's titles take
+   Cormorant SC's Cyrillic. Both are in the selector and the browser's choice. No pt or ru
+   landing pages for now; **next: two weeks of numbers** decide the next language (D7).
 
 About **18 to 27 days** of work for the whole of it, with a first release after phase 2 (about
 a week). What to decide before phase 0: the repository's name (§5.3), and whether the first

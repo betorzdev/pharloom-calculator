@@ -1,5 +1,5 @@
 /* tools/game-text.js — the game's texts, to translate without inventing (CLAUDE.md, "Translations").
-     npm run text -- "Straight Pin"     searches the keys, the English and the Spanish
+     npm run text -- "Straight Pin"     searches the keys and the texts (English, Spanish, Portuguese, Russian)
      npm run text -- --key CREST_       lists the keys that start like that
      npm run text -- --audit            cross-checks the game names the site carries against their text
    The dump is the game's decrypted TextAssets, per language ({ EN: { key: text }, ES: … }, 11
@@ -39,20 +39,27 @@ async function load() {
     console.error(`! ${path.relative(process.cwd(), FILE)} isn't the dump pinned for ${PATCH}: delete it to download `
       + 'that one, unless it was made from a newer game on purpose (tools/extract-text.py).');
   }
-  const d = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-  return { EN: d.EN, ES: d.ES };
+  // Every language, by the dump's code (EN, ES, PT, RU…): the generators read EN and ES, tools/gen-lang.js the rest.
+  return JSON.parse(fs.readFileSync(FILE, 'utf8'));
 }
 
 /* ── Search ─────────────────────────────────────────────────────────────── */
-function search({ EN, ES }, q, byKey) {
+/* One row per key: English, Spanish, and the other languages the site speaks (Brazilian Portuguese,
+   Russian: js/i18n.js LANGS) under it. The search looks in all of them. */
+function search(dump, q, byKey) {
+  const { EN, ES } = dump;
+  const more = ['PT', 'RU'].filter((L) => dump[L]);
   const needle = q.toLowerCase();
   const rows = [];
   for (const k of Object.keys(EN).sort()) {
-    const en = norm(EN[k]), es = norm(ES[k]);
-    const hit = byKey ? k.startsWith(q) : (k.toLowerCase().includes(needle) || en.toLowerCase().includes(needle) || es.toLowerCase().includes(needle));
-    if (hit) rows.push([k, en, es]);
+    const en = norm(EN[k]), es = norm(ES[k]), rest = more.map((L) => norm(dump[L][k]));
+    const hit = byKey ? k.startsWith(q) : [k, en, es, ...rest].some((x) => x.toLowerCase().includes(needle));
+    if (hit) rows.push([k, en, es, rest]);
   }
-  for (const [k, en, es] of rows) console.log(`${k.padEnd(34)} | ${cut(en, 70).padEnd(70)} | ${cut(es, 90)}`);
+  for (const [k, en, es, rest] of rows) {
+    console.log(`${k.padEnd(34)} | ${cut(en, 70).padEnd(70)} | ${cut(es, 90)}`);
+    console.log(`${''.padEnd(34)} | ${more.map((L, i) => L.toLowerCase() + ': ' + cut(rest[i], 70)).join(' | ')}`);
+  }
   console.log(rows.length + ' keys');
 }
 
@@ -121,14 +128,16 @@ function audit(dump) {
       // A split title (tools/names.js text()): each language joins the parts it has.
       const split = ks.length > 1;
       if (ks.some((k) => !(k in dump.EN) && !(split && k in dump.ES))) { bad += 1; console.log(`✗  ${where.padEnd(30)} the key ${v.key} isn't in the dump`); return; }
-      const say = (L) => (split ? ks.filter((k) => L[k] != null).map((k) => norm(L[k])) : [norm(L[v.key] != null ? L[v.key] : dump.EN[v.key])]).join(' ');
+      // One line of a longer text ({ key, line }): that line.
+      const of = (s) => (v.line != null ? String(s).split(/\n+/)[v.line] : s);
+      const say = (L) => (split ? ks.filter((k) => L[k] != null).map((k) => norm(L[k])) : [norm(of(L[v.key] != null ? L[v.key] : dump.EN[v.key]))]).join(' ');
       if (norm(v.en) !== say(dump.EN)) { bad += 1; console.log(`✗  ${where.padEnd(30)} en "${v.en}" ≠ ${v.key} "${say(dump.EN)}"`); }
       if (norm(v.es) !== say(dump.ES)) { bad += 1; console.log(`✗  ${where.padEnd(30)} es "${v.es}" ≠ ${v.key} "${say(dump.ES)}"`); }
       return;
     }
     for (const [k, x] of Object.entries(v)) walk(x, where + '.' + k);
   };
-  for (const [f, M] of [['data.js', D], ['enemies.js', F], ['journal.js', J], ['collectibles.js', CO], ['gauntlets.js', G], ['quests.js', QU], ['how.js', H], ['requires.js', RQ], ['achievements.js', AC]]) if (M) walk(M, f);
+  for (const [f, M] of [['data.js', D], ['enemies.js', F], ['journal.js', J], ['collectibles.js', CO], ['gauntlets.js', G], ['quests.js', QU], ['how.js', H], ['requires.js', RQ], ['spots.js', optional('spots.js')], ['rooms.js', optional('rooms.js')], ['achievements.js', AC]]) if (M) walk(M, f);
 
   for (const p of pairs) {
     const es = map.get(low(p.en));
@@ -151,7 +160,24 @@ function audit(dump) {
     if (low(unesc(en)) !== low(dump.EN[key])) { bad += 1; console.log(`✗  UI.${id.padEnd(27)} en "${unesc(en)}" ≠ ${key} "${norm(dump.EN[key])}"`); }
     if (low(unesc(es)) !== low(dump.ES[key])) { bad += 1; console.log(`✗  UI.${id.padEnd(27)} es "${unesc(es)}" ≠ ${key} "${norm(dump.ES[key])}"`); }
   }
-  console.log(`${pairs.length} names, ${keyedData} keyed data texts and ${keyed} keyed strings: ${bad} that don't say what the game says, ${none} with no game text`);
+  /* The other languages' packs (js/lang/<id>-game.js, tools/gen-lang.js): each holds what the game
+     says for every key above, in that language. A pack behind the data or the dump is stale. */
+  let packed = 0;
+  for (const [id, x] of Object.entries(require('./gen-lang.js').expected(dump))) {
+    const file = JS(path.join('lang', `${id}-game.js`));
+    if (!fs.existsSync(file)) { bad += 1; console.log(`✗  js/lang/${id}-game.js is missing: npm run data`); continue; }
+    delete require.cache[require.resolve(file)];
+    const P = require(file);
+    const has = P.game || {}, ui = P.gameUi || {};
+    let off = 0;
+    for (const [k, v] of Object.entries(x.game)) if (has[k] !== v) off += 1;
+    for (const k of Object.keys(has)) if (!(k in x.game)) off += 1;
+    for (const [uid, k, v] of x.gameUi) if (ui[uid] !== v) { off += 1; console.log(`✗  ${id} UI.${uid.padEnd(24)} "${ui[uid]}" ≠ ${k} "${v}"`); }
+    if (off) { bad += off; console.log(`✗  js/lang/${id}-game.js: ${off} texts that aren't the game's ${x.L} or the data's keys: npm run data`); }
+    packed += Object.keys(x.game).length + x.gameUi.length;
+  }
+  console.log(`${pairs.length} names, ${keyedData} keyed data texts, ${keyed} keyed strings and ${packed} texts in the other languages' packs: `
+    + `${bad} that don't say what the game says, ${none} with no game text`);
   return bad;
 }
 

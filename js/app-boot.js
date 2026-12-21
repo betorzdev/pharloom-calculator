@@ -56,21 +56,29 @@
   prefs.lang = I.current;
   if (fromUrl) prefs.langChosen = true;   // a link with a language counts as choosing it
   rebuildNF();
-  // A build in the link goes to Free mode (js/app-tools.js); without one, Free mode's own shows in the URL.
-  if (App.adoptBuild) App.adoptBuild();
-  // A boss's page opens Combat on that boss (js/app-fight.js).
-  if (App.adoptFoe) App.adoptFoe(urlHash.view);
-  persist();
-  render();
-  if (App.hornet) App.hornet.start();    // Hornet on the page, from now on (js/app-hornet.js)
-  if (App.sister) App.sister.start();    // and the Knight on the sister site's link (js/app-sister.js)
-  // The saves read again by today's code (js/app-saves.js), and the one you're in, if it follows the game's file, starts watching it.
-  if (App.refreshSlots) App.refreshSlots();
-  if (App.liveStart) App.liveStart();
-  /* The Map's marks, some three thousand, that the Map, Progress, the Journal and the Inventory ask for:
-     made once the page is at rest, so the first of them you open doesn't wait for it (half of that
-     visit's time on a phone, 13-Dec-2026). A browser without requestIdleCallback (Safari) makes them then. */
-  if (window.requestIdleCallback && App.oneReading && App.mapApi && App.mapApi.byKey) {
-    addEventListener('load', () => requestIdleCallback(() => { try { App.oneReading(App.mapApi.byKey); } catch (e) { /* the screen that asks will say */ } }));
+  /* A language past English and Spanish brings its words in packs (js/lang/, js/i18n.js ready):
+     the page starts once they're here, or without them (English where they'd go) if they fail. */
+  I.ready(I.current, (ok) => {
+    if (!ok && App.track) App.track('error', { part: 'lang', msg: 'no pack for ' + I.current, at: 'js/lang/' + I.current });
+    start();
+  });
+  function start() {
+    // A build in the link goes to Free mode (js/app-tools.js); without one, Free mode's own shows in the URL.
+    if (App.adoptBuild) App.adoptBuild();
+    // A boss's page opens Combat on that boss (js/app-fight.js).
+    if (App.adoptFoe) App.adoptFoe(urlHash.view);
+    persist();
+    render();
+    if (App.hornet) App.hornet.start();    // Hornet on the page, from now on (js/app-hornet.js)
+    if (App.sister) App.sister.start();    // and the Knight on the sister site's link (js/app-sister.js)
+    // The saves read again by today's code (js/app-saves.js), and the one you're in, if it follows the game's file, starts watching it.
+    if (App.refreshSlots) App.refreshSlots();
+    if (App.liveStart) App.liveStart();
+    /* The Map's marks, some three thousand, that the Map, Progress, the Journal and the Inventory ask for:
+       made once the page is at rest, so the first of them you open doesn't wait for it (half of that
+       visit's time on a phone, 13-Dec-2026). A browser without requestIdleCallback (Safari) makes them then. */
+    if (window.requestIdleCallback && App.oneReading && App.mapApi && App.mapApi.byKey) {
+      addEventListener('load', () => requestIdleCallback(() => { try { App.oneReading(App.mapApi.byKey); } catch (e) { /* the screen that asks will say */ } }));
+    }
   }
 })();

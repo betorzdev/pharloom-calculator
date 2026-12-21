@@ -39,7 +39,7 @@
   const PHONE = '<svg class="ho-phone" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="8" height="12" rx="1.5"/><path d="M4 11 H6"/></svg>';
   const CAMERA = '<svg class="ho-cam" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4 H5 L6.5 1.8 H11.5 L13 4 H16.5 V12.5 H1.5 Z"/><circle cx="9" cy="8.2" r="2.7"/></svg>';
   const CORNERS = brackets.replace(/<span class="frame-line"[^>]*><\/span>/, '');
-  const locale = () => (prefs.lang === 'es' ? 'es-ES' : 'en-GB');
+  const locale = () => SS.i18n.locale();
   const whenOf = (ms) => { try { return new Date(ms).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
   // Footworn loads on its own (async): an event waits for it a few seconds, then goes or is dropped.
   function tell(o) {

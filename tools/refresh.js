@@ -100,7 +100,7 @@ const STEPS = [
       'extract-wish-icons', 'extract-hornet', 'extract-benches', 'extract-sea-art', 'extract-achievements'].map((x) => py(`tools/${x}.py`)) },
   { id: 'marks', reads: 'every picture a Map mark shows, js/crest-slots.js', writes: 'assets/icons/extras/rosary-bead.webp, js/mark-fit.js',
     run: () => [{ cmd: PY, args: ['tools/crop-rosary-bead.py'] }, { cmd: PY, args: ['tools/fit-marks.py'] }] },
-  { id: 'data', reads: 'all of the above', writes: 'every generated js/ file (npm run data)',
+  { id: 'data', reads: 'all of the above', writes: 'every generated js/ file (npm run data), the language packs js/lang/*-game.js last',
     run: () => [{ cmd: 'npm', args: ['run', '--silent', 'data'] }] },
   { id: 'pages', reads: 'js/ and tools/pages-text.js', writes: 'index.html\'s head, the pages, sitemap.xml',
     run: () => [node('tools/pages.js')] },

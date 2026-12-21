@@ -1,7 +1,8 @@
 # Pharloom Calculator: project instructions
 
 A site for seeing **how each of Hornet's stats changes with each Tool, Crest and upgrade** in
-*Hollow Knight: Silksong*, and for following your real game from its save. Spanish and English.
+*Hollow Knight: Silksong*, and for following your real game from its save. English, Spanish,
+Brazilian Portuguese and Russian (`design/148-languages-plan.md`).
 It's the sibling of [hallownest-calculator](https://github.com/betorzdev/hallownest-calculator):
 started from its skeleton, with the same rules, and the two repositories diverge freely (what's
 fixed in one is ported by hand to the other when it matters).
@@ -51,20 +52,23 @@ Neither folder is part of the page: `index.html` doesn't load them.
 - **`js/data.js`, `js/enemies.js` and `js/journal.js` are generated** (`npm run data`, from
   `kb/data/raw/` and the dump, offline): change `tools/gen-*.js`, never the output. Every game
   text in them carries its key, `{ es, en, key }`, and `--audit` checks each one against it.
-- **Every visible string carries its `{ es, en }` pair**, and the engine, when it exists,
-  receives the language: `compute(state, lang)`. The maths never depends on the language.
+- **Every visible string carries its `{ es, en }` pair**, and every other language the site
+  speaks (`js/i18n.js` `LANGS`: Brazilian Portuguese and Russian) has it in its pack (`js/lang/`),
+  "Translations" below. The engine, when it exists, receives the language:
+  `compute(state, lang)`. The maths never depends on the language.
 - **The numbers come from `hollowknight.wiki`**, with the game's rounding (half to the even
   integer, with the exceptions the wiki names on its damage page). The odd cases are noted
   where they're used.
 - **The repo is written in English**: code, identifiers, comments, tests, docs (`design/`,
-  `kb/`) and commit messages. Only the site's Spanish side is Spanish: the `es` of each
-  `{ es, en }` pair and the Spanish texts the tests check.
+  `kb/`) and commit messages. Only the site's other languages aren't: the `es` of each
+  `{ es, en }` pair, the packs' strings (`js/lang/`) and the texts the tests check in them.
 
 ## Translations
 
-**Nothing is translated by hand.** Every visible string carries `{ es, en }` and comes from a
-source, in this order, **both sides**: the English is copied from the game as much as the
-Spanish, never one side from the game and the other written by hand.
+**The game's words come from the game, in every language.** Every visible string carries
+`{ es, en }` and, if it names something of the game, comes from a source, in this order, **every
+side**: the English is copied from the game as much as the Spanish, the Portuguese and the
+Russian, never one side from the game and another written by hand.
 `npm run text -- "Straight Pin"` searches the first one; `--key CREST_` lists by key; `--audit`
 cross-checks every game name the site carries against its text.
 An element that shows only a game name carries `${NT}` (`translate="no"`), so a browser
@@ -90,12 +94,37 @@ translator leaves it as the game says it.
    names are the English wiki's fan names; the Spanish Fandom wiki has nothing usable for Silksong.
 
 What the site says and the game doesn't **is written for the context**, not word for word:
-the two languages say the same thing in their own way. A label that copies an element of the
+the languages say the same thing each in its own way. A label that copies an element of the
 game carries its text («Blasón», «Enlazar», «Finalización»); in prose the plain word will do. A
 game name inside a sentence goes as in the game. Numbers: Spanish «50 %» and «0,25 s»; English
 "50%" and "0.25 s". The `{x}` placeholders are the same in both languages. `npm test` catches
 Spanish accents or words in the English and mismatched placeholders; `npm run text -- --audit`,
 a game name that doesn't say what the game says.
+
+**The other languages** (`design/148-languages-plan.md`; Brazilian Portuguese and Russian, the
+game's PT and RU) travel in packs, loaded only while the site speaks them (`js/i18n.js`
+`ready()`), so the data keeps its `{ es, en, key }` shape:
+
+- **The game's text**, `js/lang/<id>-game.js`, is generated from the dump by `tools/gen-lang.js`
+  (`npm run data`): every key the data carries, and the `// KEY` strings of `js/i18n.js`.
+  `pick()` finds a text by its key there, and shows English where the dump has none. Nothing to
+  write by hand: a game name in Portuguese or Russian exists as soon as its `{ es, en, key }` does.
+  Any Portuguese browser (pt-PT too) gets the game's only Portuguese, Brazil's.
+- **The site's own strings**, `js/lang/<id>.js` (`{ uiKey: text }`, a count as
+  `{ one, few, many, other }`, counted by `{n}` or by the placeholder its `by` names), are
+  **written by Claude and thoroughly reviewed**: every game word
+  inside from the dump (`npm run text` shows PT and RU), the sense from the English, checked
+  against the Spanish, in the language's own way, and nothing on the page says they're written.
+  Russian puts a game name where its case doesn't change (after a colon, as a label: the dump
+  only has the nominative). Portuguese «50%», «0,25 s»; Russian «50 %», «0,25 с». One word per
+  concept, the game's: Ko-fi is «Doar» and «Поддержать» (the game's «Подарить» is a gift), the
+  Soul Snare «Teia» and «ловушка», a wish is «desejo» and «желание». A label the site writes in a
+  generator (`tools/gen-data.js` MODE_NAMES) carries `pt` and `ru` beside `es` and `en`; one line of
+  a game text is `{ es, en, key, line }`.
+- **Strict**: a language in the selector (`live` in `LANGS`) carries every string, with the
+  same placeholders, and `test/languages.test.js` fails otherwise: a new string is written in the
+  four languages in the same PR. A new language stays out of the selector (reached only by
+  `#lang=<id>`) until all its strings are written.
 
 ## When you finish
 
