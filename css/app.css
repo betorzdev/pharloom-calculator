@@ -3601,8 +3601,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-thing { display: grid; justify-items: center; align-content: start; min-width: 0; }
 .rb-thing:focus { outline: none; }
 .rb-thing:focus-visible { outline: 1px solid var(--accent); outline-offset: var(--sp-2); }
-.rb-thing-art { display: grid; place-items: center; width: 100%; height: 178px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
-.rb-thing-art img { width: 156px; height: 156px; object-fit: contain; }
+/* The pictures are 99 to 132 px: capped under that, never drawn larger than their own pixels. */
+.rb-thing-art { display: grid; place-items: center; width: 100%; height: 124px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
+.rb-thing-art img { max-width: 96px; max-height: 96px; object-fit: contain; }
 .rb-thing.is-had .rb-thing-art img { opacity: var(--mp-had-dim); }
 .rb-thing h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: 1.2; text-align: center; color: var(--ink-strong); }
 .rb-thing-n { display: inline-flex; align-items: center; gap: var(--sp-1); margin: var(--sp-half) 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
@@ -3621,9 +3622,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .rb-side { flex: 1 0 100%; justify-content: center; margin-right: 0; }
   .rb-loot-key { flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin-bottom: var(--sp-4); }
   .rb-things { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .rb-thing { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
-  .rb-thing-art { grid-row: 1 / span 2; width: 112px; height: 108px; }
-  .rb-thing-art img { width: 108px; height: 108px; }
+  .rb-thing { grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
+  .rb-thing-art { grid-row: 1 / span 2; width: 88px; height: 84px; }
+  .rb-thing-art img { max-width: 72px; max-height: 72px; }
   .rb-thing h3 { align-self: end; text-align: left; font-size: var(--fs-md); }
   .rb-thing-n { align-self: start; }
   .rb-loot { grid-column: 1 / -1; }
