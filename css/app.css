@@ -380,8 +380,9 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   content: ''; position: absolute; top: 50%; left: calc(var(--tools-gap) / -2 - 0.5px);
   width: 1px; height: var(--sp-4); transform: translateY(-50%); background: var(--line-ctl);
 }
-/* From 1100px the ask is the plaque in the bar (.nav-ask), and the header's link goes. */
-@media (min-width: 1100px) { .mh-support { display: none; } }
+/* From 1100px the ask is the plaque in the bar (.nav-ask), and under 900px the stop at the end of
+   the tabs (.nav-stop): the header's link only shows in between. */
+@media (min-width: 1100px), (max-width: 899px) { .mh-support { display: none; } }
 /* The repo's needs a little more, so the Spanish title stays in the middle. */
 @media (max-width: 1199px) { .mh-git { display: none; } }
 /* The ask (js/app.js, askLink; design/03-redesign.md, step 1d, fourth round): the game's rosaries,
@@ -400,8 +401,8 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The rosaries hop once when they first show (the bar's when the page opens, Your game's when it's
    arrived at) and on hover; still otherwise, and always with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .ask.is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
-  .ask:is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
+  :is(.ask, .nav-stop).is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
+  :is(.ask, .nav-stop):is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
 }
 @keyframes ask-hop { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
 @keyframes ask-hop-again { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
@@ -591,6 +592,25 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The ask at the right of the tabs (.ask, above); under 1100px the header's link is there instead. */
 .nav > .nav-ask { margin-left: auto; align-self: center; }
 @media (max-width: 1099px) { .nav > .nav-ask { display: none; } }
+/* On a phone (under 900px) the ask is the tab row's last stop (js/app.js, stopLink; design/03-redesign.md,
+   step 1d, fifth round): the rosaries over the word, in the plaque's thin frame, after a thin rule.
+   The bar keeps its height and stays on top. */
+.nav-stop { display: none; }
+@media (max-width: 899px) {
+  .nav-tabs > .nav-stop {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; align-self: center;
+    min-height: 44px; padding: var(--sp-half) var(--sp-2); margin-left: var(--sp-1);
+    border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg);
+    font-size: var(--fs-xs); line-height: 1.2; letter-spacing: var(--track-label); color: var(--ink-strong); text-decoration: none; white-space: nowrap;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .nav-stop::before {
+    content: ''; position: absolute; top: 50%; left: calc(var(--sp-2) * -1 - 1px); width: 1px; height: var(--sp-6);
+    transform: translateY(-50%); background: var(--line-ctl);
+  }
+  .nav-stop img { width: 22px; height: 22px; object-fit: contain; transform-origin: 50% 100%; }
+  .nav-stop:is(:hover, :focus-visible) { border-color: var(--filigree); }
+}
 /* The phone's fold (js/app.js, renderNav): the Build tab and the second rows only show there. */
 .nav-tools, .nav-sub { display: none; }
 
@@ -3598,8 +3618,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-thing { display: grid; justify-items: center; align-content: start; min-width: 0; }
 .rb-thing:focus { outline: none; }
 .rb-thing:focus-visible { outline: 1px solid var(--accent); outline-offset: var(--sp-2); }
-.rb-thing-art { display: grid; place-items: center; width: 100%; height: 178px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
-.rb-thing-art img { width: 156px; height: 156px; object-fit: contain; }
+/* The pictures are 99 to 132 px: capped under that, never drawn larger than their own pixels. */
+.rb-thing-art { display: grid; place-items: center; width: 100%; height: 124px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
+.rb-thing-art img { max-width: 96px; max-height: 96px; object-fit: contain; }
 .rb-thing.is-had .rb-thing-art img { opacity: var(--mp-had-dim); }
 .rb-thing h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: 1.2; text-align: center; color: var(--ink-strong); }
 .rb-thing-n { display: inline-flex; align-items: center; gap: var(--sp-1); margin: var(--sp-half) 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
@@ -3618,9 +3639,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .rb-side { flex: 1 0 100%; justify-content: center; margin-right: 0; }
   .rb-loot-key { flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin-bottom: var(--sp-4); }
   .rb-things { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .rb-thing { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
-  .rb-thing-art { grid-row: 1 / span 2; width: 112px; height: 108px; }
-  .rb-thing-art img { width: 108px; height: 108px; }
+  .rb-thing { grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
+  .rb-thing-art { grid-row: 1 / span 2; width: 88px; height: 84px; }
+  .rb-thing-art img { max-width: 72px; max-height: 72px; }
   .rb-thing h3 { align-self: end; text-align: left; font-size: var(--fs-md); }
   .rb-thing-n { align-self: start; }
   .rb-loot { grid-column: 1 / -1; }
