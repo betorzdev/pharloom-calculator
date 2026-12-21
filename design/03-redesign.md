@@ -3503,3 +3503,12 @@ the three layers in the set `reelbug` (a stored `reelbug` turns into the three, 
 (`spotOf` in `layout`). The plain lure's ring is `--lure-base`. Strings: `lureBase` (UI_POPUP_LINECASTERLURE),
 `rbBench` (EQUIP_BENCH_MSG_LURES), `rbOr`, `rbLure`, `rbLureOn`. None of Albert's saves has the Lava or the
 Lifeblood Lure yet (all LinecasterToolState 0): the lure on is known from the game's code, to check with a real one.
+
+The same day, a review of all the fishing against the game (Albert: «haz una comprobación a fondo de toda la
+pesca»): the lures, the 241 odds of a species in a group, the junk, the no-bite group, the boss's group, the one-off
+roll (1 to 99), the waters that take no lure and the snagged Psalm Cylinder all read as the site has them. Two
+things didn't. The % was a first cast's odds, and the game makes all that didn't come 1.4 times likelier after
+each draw, until the main menu: over a while 40 of the 60 move 5 points or more at their best water (Muckbaby 62
+to 43) and four best waters change. Albert chose the real share: `tools/gen-reelbugs.js` plays the game's draw
+(`longRun`, 500,000 draws, a fixed seed) and `chance` reads it. And the three one-offs in lava said the Lifeblood
+Lure loses them, when in lava it burns before any draw.

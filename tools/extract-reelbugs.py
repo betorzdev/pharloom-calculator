@@ -31,7 +31,10 @@ How the Linecaster catches, read in Assembly-CSharp's IL and the lure's own FSM 
   · ReelbugGroup.GetReelbug draws one by weight: a species' Probability over the sum of its group's,
     junk and rosaries included; nothing in the group asks for an Act, a state of the world or what's
     already caught. After each draw what didn't come weighs 1.4 times more (NOT_CHOSEN_MULTIPLIER) and what came goes back
-    to its Probability: the longer one doesn't come, the likelier it is, until the game is closed.
+    to its Probability: the longer one doesn't come, the likelier it is, until the game goes back to the main
+    menu (GameManager.ReturnToMainMenu → Reelbugs.ResetProbabilities, its only caller). The weights live on
+    the group, so every water with that group shares them. The site's % is the share of the bites this gives
+    fishing a while, played over in tools/gen-reelbugs.js (longRun), not a first cast's odds.
     (Its near-the-edge rule, ten times the junk, is off in the code: the argument is set to false.)
   · Reelbug.requiredLureType (LureTypes: -1 none, 0 the plain lure, 1 lava, 2 Lifeblood): one that asks for another lure
     than the one set (PlayerData.LinecasterToolState) weighs 0. With the Lifeblood Lure the FSM draws again

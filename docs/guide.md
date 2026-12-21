@@ -478,7 +478,11 @@ and junk aren't listed. With a save, a one-off that **has bitten** is ticked, di
 switch counts them (`3/11`). The game writes it down as it bites, not as it's landed, so the site can't say
 whether you caught it, and doesn't. In Free mode it's all there as a guide, with nothing to mark.
 
-The share is the game's own odds for that water with the lure the species takes, by its files: the
+The share is how much of what bites in that water it is, fishing a while with the lure the species takes:
+the game's draw played over and over from its files (`tools/gen-reelbugs.js` `longRun`). Not a first cast's
+odds: after each draw the game makes everything that didn't come 1.4 times likelier, until it goes back to the
+main menu, so what bites often bites less than its weight says (Muckbaby: 62% of a first cast, 43% of the
+bites). The
 best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
 Lure, but for the eight that live in nothing else.
 

@@ -13,15 +13,17 @@
               be in), wish (its quest) or gaunt (a js/gauntlets.js id) }. Only the rooms of the Map
      OFF      waters on no room of the Map, but a place to go: { name, group }
      GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries, loot?: { a CATCHES id:
-              its weight, in rest too } }
+              its weight, in rest too }, share: { a species or CATCHES id: its share of the bites fishing a
+              while, with the lure it asks for (longRun in tools/gen-reelbugs.js) } }
      CATCHES  what isn't a reelbug and is kept: { id (its picture, assets/icons/items), name, gives
               ('rosaries' or 'shards'), n (how many, used) }
      ONCE     what a water gives once: [scene, x, y, kind, group, what (a CATCHES id), its chance in 100 of
               each bite, rolled before the rest, the save's ID of it (sceneData.persistentBools, with the
               scene: true once it has bitten, caught or lost)]
      GIFTS    Saltservant Scratch's rewards: how many species delivered give each
-     chance(id, group)  how likely a species, or a thing of CATCHES, is on a first cast, with the lure it
-                        asks for (0 to 1); what a water gives once has its own chance, in ONCE
+     chance(id, group)  how much of what bites there a species, or a thing of CATCHES, is, fishing a while
+                        with the lure it asks for (0 to 1: its share); what a water gives once has its own
+                        chance, in ONCE
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
      lureIn(id, kind)   the lure it bites in a water of that kind ('water', 'lava'); luresOf(id) every one it
                         bites somewhere, in LURES' order ('base' the Linecaster's own, 'lava', 'lifeblood')
@@ -1026,17 +1028,57 @@
   };
 
   const GROUPS = {
-    'bay-blue-island': { bugs: { 'blue-prawn': 0.5, 'blue-tock': 1, 'deep-jelly': 0.3 }, rest: 1 },
-    'bay-blue-island-basement': { bugs: { 'blue-prawn': 0.5, 'blue-tock': 0.25, 'deep-jelly': 0.15 }, rest: 1 },
-    'bay-blue-island-left': { bugs: { 'blue-prawn': 1, 'blue-tock': 0.6, 'deep-jelly': 0.4 }, rest: 1 },
-    'bay-blue-island-right': { bugs: { 'blue-prawn': 0.8, 'blue-tock': 0.4, 'deep-jelly': 0.7 }, rest: 1 },
-    'bay-clam': { bugs: { urchin: 1, 'sea-crab': 1, 'red-crab': 0.5 }, rest: 0.6 },
-    'bay-fort': { bugs: { 'prawn-baby': 1, flit: 0.6, 'sea-slug': 0.3 }, rest: 1 },
-    'bay-fort-inside': { bugs: { 'sea-slug': 0.5, 'prawn-baby': 1 }, rest: 1 },
-    'bay-kelp-deep': { bugs: { 'deep-fly': 0.8, 'grand-jelly': 0.5, 'deep-worm': 0.3 }, rest: 0.6 },
+    'bay-blue-island': {
+      bugs: { 'blue-prawn': 0.5, 'blue-tock': 1, 'deep-jelly': 0.3 },
+      rest: 1,
+      share: { 'blue-prawn': 0.312, 'blue-tock': 0.433, 'deep-jelly': 0.255 },
+    },
+    'bay-blue-island-basement': {
+      bugs: { 'blue-prawn': 0.5, 'blue-tock': 0.25, 'deep-jelly': 0.15 },
+      rest: 1,
+      share: { 'blue-prawn': 0.425, 'blue-tock': 0.315, 'deep-jelly': 0.26 },
+    },
+    'bay-blue-island-left': {
+      bugs: { 'blue-prawn': 1, 'blue-tock': 0.6, 'deep-jelly': 0.4 },
+      rest: 1,
+      share: { 'blue-prawn': 0.408, 'blue-tock': 0.321, 'deep-jelly': 0.271 },
+    },
+    'bay-blue-island-right': {
+      bugs: { 'blue-prawn': 0.8, 'blue-tock': 0.4, 'deep-jelly': 0.7 },
+      rest: 1,
+      share: { 'blue-prawn': 0.373, 'blue-tock': 0.276, 'deep-jelly': 0.351 },
+    },
+    'bay-clam': {
+      bugs: { urchin: 1, 'sea-crab': 1, 'red-crab': 0.5 },
+      rest: 0.6,
+      share: { urchin: 0.255, 'sea-crab': 0.256, 'red-crab': 0.186 },
+    },
+    'bay-fort': {
+      bugs: { 'prawn-baby': 1, flit: 0.6, 'sea-slug': 0.3 },
+      rest: 1,
+      share: { 'prawn-baby': 0.262, flit: 0.205, 'sea-slug': 0.155 },
+    },
+    'bay-fort-inside': {
+      bugs: { 'sea-slug': 0.5, 'prawn-baby': 1 },
+      rest: 1,
+      share: { 'sea-slug': 0.227, 'prawn-baby': 0.322 },
+    },
+    'bay-kelp-deep': {
+      bugs: { 'deep-fly': 0.8, 'grand-jelly': 0.5, 'deep-worm': 0.3 },
+      rest: 0.6,
+      share: { 'deep-fly': 0.333, 'grand-jelly': 0.26, 'deep-worm': 1 },
+    },
     'bay-kelp-east': {
       bugs: { seahorse: 1, jelly: 0.8, worm: 1, 'kelp-jelly': 1, 'blue-jelly': 1, 'deep-worm': 0.5 },
       rest: 0.6,
+      share: {
+        seahorse: 0.193,
+        jelly: 0.175,
+        worm: 0.193,
+        'kelp-jelly': 0.193,
+        'blue-jelly': 0.556,
+        'deep-worm': 0.444,
+      },
     },
     'bay-kelp-entrance': {
       bugs: {
@@ -1048,44 +1090,143 @@
         'deep-worm': 0.3,
       },
       rest: 0.6,
+      share: {
+        seahorse: 0.208,
+        worm: 0.208,
+        'sea-slug': 0.209,
+        'kelp-jelly': 0.115,
+        'blue-jelly': 0.538,
+        'deep-worm': 0.462,
+      },
     },
     'bay-kelp-lower': {
       bugs: { seahorse: 1, jelly: 0.5, worm: 1, 'kelp-jelly': 0.4, 'blue-jelly': 1, 'deep-worm': 0.8 },
       rest: 0.6,
+      share: {
+        seahorse: 0.213,
+        jelly: 0.16,
+        worm: 0.214,
+        'kelp-jelly': 0.148,
+        'blue-jelly': 0.519,
+        'deep-worm': 0.481,
+      },
     },
     'bay-kelp-upper': {
       bugs: { seahorse: 1, worm: 1, jelly: 1, 'kelp-jelly': 0.4, 'blue-jelly': 0.5, 'deep-worm': 0.3 },
       rest: 0.6,
+      share: {
+        seahorse: 0.202,
+        worm: 0.201,
+        jelly: 0.202,
+        'kelp-jelly': 0.141,
+        'blue-jelly': 0.537,
+        'deep-worm': 0.463,
+      },
     },
     'bay-kelp-west': {
       bugs: { seahorse: 1, worm: 0.5, jelly: 0.5, 'kelp-jelly': 1, 'blue-jelly': 1, 'deep-worm': 0.5 },
       rest: 0.6,
+      share: {
+        seahorse: 0.21,
+        worm: 0.158,
+        jelly: 0.158,
+        'kelp-jelly': 0.211,
+        'blue-jelly': 0.558,
+        'deep-worm': 0.442,
+      },
     },
-    'bay-left': { bugs: { 'sea-slug': 1, 'prawn-baby': 1 }, rest: 0.6 },
-    'bay-mansion': { bugs: { flit: 1, cucumber: 1, 'blue-prawn': 0.15, 'prawn-baby': 1 }, rest: 0.4 },
-    'bay-mansion-basement': { bugs: { 'blue-prawn': 1 }, rest: 1 },
-    'bay-open-sea': { bugs: { flit: 1 }, rest: 0 },
-    'bay-pillars': { bugs: { spindle: 1, cucumber: 1, 'red-crab': 1 }, rest: 1 },
-    'bay-raft': { bugs: { 'blue-prawn': 0.5, flit: 0.3 }, rest: 0.6 },
-    'bay-reef-left': { bugs: { 'hermit-basic': 1, 'hermit-point': 0.4, 'hermit-pod': 0.3 }, rest: 0.2 },
-    'bay-reef-mid': { bugs: { 'hermit-basic': 0.8, 'hermit-point': 0.8, 'hermit-pod': 0.5 }, rest: 0.6 },
-    'bay-reef-right': { bugs: { 'hermit-basic': 0.4, 'hermit-point': 1, 'hermit-pod': 0.5 }, rest: 0.2 },
-    'bay-tavern': { bugs: { 'sea-slug': 1, spindle: 0.5, urchin: 1 }, rest: 0.8 },
-    'bay-town': { bugs: { 'sea-slug': 1, 'prawn-baby': 1, 'sea-crab': 0.5 }, rest: 0.6 },
-    'bay-treasure-island': { bugs: { 'blue-prawn': 0.5, 'red-crab': 0.5, flit: 0.1 }, rest: 0.6 },
-    'bay-twins': { bugs: { 'sea-slug': 0.8, 'prawn-baby': 0.8, spindle: 1 }, rest: 1 },
+    'bay-left': {
+      bugs: { 'sea-slug': 1, 'prawn-baby': 1 },
+      rest: 0.6,
+      share: { 'sea-slug': 0.32, 'prawn-baby': 0.321 },
+    },
+    'bay-mansion': {
+      bugs: { flit: 1, cucumber: 1, 'blue-prawn': 0.15, 'prawn-baby': 1 },
+      rest: 0.4,
+      share: { flit: 0.247, cucumber: 0.248, 'blue-prawn': 1, 'prawn-baby': 0.248 },
+    },
+    'bay-mansion-basement': { bugs: { 'blue-prawn': 1 }, rest: 1, share: { 'blue-prawn': 1 } },
+    'bay-open-sea': { bugs: { flit: 1 }, rest: 0, share: { flit: 1 } },
+    'bay-pillars': {
+      bugs: { spindle: 1, cucumber: 1, 'red-crab': 1 },
+      rest: 1,
+      share: { spindle: 0.222, cucumber: 0.223, 'red-crab': 0.223 },
+    },
+    'bay-raft': { bugs: { 'blue-prawn': 0.5, flit: 0.3 }, rest: 0.6, share: { 'blue-prawn': 1, flit: 0.333 } },
+    'bay-reef-left': {
+      bugs: { 'hermit-basic': 1, 'hermit-point': 0.4, 'hermit-pod': 0.3 },
+      rest: 0.2,
+      share: { 'hermit-basic': 0.343, 'hermit-point': 0.216, 'hermit-pod': 0.19 },
+    },
+    'bay-reef-mid': {
+      bugs: { 'hermit-basic': 0.8, 'hermit-point': 0.8, 'hermit-pod': 0.5 },
+      rest: 0.6,
+      share: { 'hermit-basic': 0.243, 'hermit-point': 0.244, 'hermit-pod': 0.196 },
+    },
+    'bay-reef-right': {
+      bugs: { 'hermit-basic': 0.4, 'hermit-point': 1, 'hermit-pod': 0.5 },
+      rest: 0.2,
+      share: { 'hermit-basic': 0.205, 'hermit-point': 0.324, 'hermit-pod': 0.228 },
+    },
+    'bay-tavern': {
+      bugs: { 'sea-slug': 1, spindle: 0.5, urchin: 1 },
+      rest: 0.8,
+      share: { 'sea-slug': 0.246, spindle: 0.18, urchin: 0.246 },
+    },
+    'bay-town': {
+      bugs: { 'sea-slug': 1, 'prawn-baby': 1, 'sea-crab': 0.5 },
+      rest: 0.6,
+      share: { 'sea-slug': 0.255, 'prawn-baby': 0.256, 'sea-crab': 0.186 },
+    },
+    'bay-treasure-island': {
+      bugs: { 'blue-prawn': 0.5, 'red-crab': 0.5, flit: 0.1 },
+      rest: 0.6,
+      share: { 'blue-prawn': 1, 'red-crab': 0.334, flit: 0.158 },
+    },
+    'bay-twins': {
+      bugs: { 'sea-slug': 0.8, 'prawn-baby': 0.8, spindle: 1 },
+      rest: 1,
+      share: { 'sea-slug': 0.211, 'prawn-baby': 0.211, spindle: 0.234 },
+    },
     bonegrave: {
       bugs: { 'bone-worm-tiny': 0.3, moss: 0.5, dragonfly: 1 },
       rest: 2.1,
       loot: { 'frayed-rosary-string': 0.1 },
+      share: { 'bone-worm-tiny': 0.095, moss: 0.109, dragonfly: 0.137, 'frayed-rosary-string': 0.073 },
     },
-    'citadel-towers-high': { bugs: { 'gold-spindle': 1, angel: 0.8 }, rest: 1.5, loot: { 'rosary-necklace': 0.1 } },
-    'citadel-towers-low': { bugs: { 'gold-spindle': 1, angel: 0.3 }, rest: 2.2, loot: { 'frayed-rosary-string': 0.1 } },
-    'greymoor-craw': { bugs: { redleaf: 0.5, greyrag: 0.5, chunky: 1 }, rest: 0.4 },
-    'greymoor-craw-room': { bugs: { greyrag: 0.5, chunky: 1 }, rest: 0.9 },
-    'greymoor-high': { bugs: { redleaf: 1, scuttler: 0.3, greyrag: 1 }, rest: 1.2 },
-    'greymoor-low': { bugs: { redleaf: 0.8, scuttler: 0.2, greyrag: 1, chunky: 0.1 }, rest: 0.9 },
-    'greymoor-wisp': { bugs: { scuttler: 0.8, wispcroak: 1, redleaf: 0.2 }, rest: 0.3 },
+    'citadel-towers-high': {
+      bugs: { 'gold-spindle': 1, angel: 0.8 },
+      rest: 1.5,
+      loot: { 'rosary-necklace': 0.1 },
+      share: { 'gold-spindle': 0.2, angel: 0.182, 'rosary-necklace': 0.092 },
+    },
+    'citadel-towers-low': {
+      bugs: { 'gold-spindle': 1, angel: 0.3 },
+      rest: 2.2,
+      loot: { 'frayed-rosary-string': 0.1 },
+      share: { 'gold-spindle': 0.175, angel: 0.114, 'frayed-rosary-string': 0.085 },
+    },
+    'greymoor-craw': {
+      bugs: { redleaf: 0.5, greyrag: 0.5, chunky: 1 },
+      rest: 0.4,
+      share: { redleaf: 0.176, greyrag: 0.176, chunky: 0.24 },
+    },
+    'greymoor-craw-room': { bugs: { greyrag: 0.5, chunky: 1 }, rest: 0.9, share: { greyrag: 0.207, chunky: 0.291 } },
+    'greymoor-high': {
+      bugs: { redleaf: 1, scuttler: 0.3, greyrag: 1 },
+      rest: 1.2,
+      share: { redleaf: 0.192, scuttler: 0.123, greyrag: 0.193 },
+    },
+    'greymoor-low': {
+      bugs: { redleaf: 0.8, scuttler: 0.2, greyrag: 1, chunky: 0.1 },
+      rest: 0.9,
+      share: { redleaf: 0.172, scuttler: 0.107, greyrag: 0.189, chunky: 0.089 },
+    },
+    'greymoor-wisp': {
+      bugs: { scuttler: 0.8, wispcroak: 1, redleaf: 0.2 },
+      rest: 0.3,
+      share: { scuttler: 0.304, wispcroak: 0.344, redleaf: 0.161 },
+    },
     lava: {
       bugs: {
         'bone-basic': 1,
@@ -1097,60 +1238,214 @@
         'rock-glow': 1,
       },
       rest: 2,
+      share: {
+        'bone-basic': 0.111,
+        'bone-worm': 0.111,
+        'bone-worm-tiny': 0.111,
+        'bone-urchin': 0.111,
+        'tar-slug': 0.111,
+        rock: 0.111,
+        'rock-glow': 0.111,
+      },
     },
-    'lava-cauldron': { bugs: { shardswimmer: 0.5, 'cauldron-bug': 0.5 }, rest: 2.8 },
-    'lava-cauldron-core': { bugs: { shardswimmer: 1, 'cauldron-bug': 1 }, rest: 1.4 },
+    'lava-cauldron': {
+      bugs: { shardswimmer: 0.5, 'cauldron-bug': 0.5 },
+      rest: 2.8,
+      share: { shardswimmer: 0.154, 'cauldron-bug': 0.155 },
+    },
+    'lava-cauldron-core': {
+      bugs: { shardswimmer: 1, 'cauldron-bug': 1 },
+      rest: 1.4,
+      share: { shardswimmer: 0.217, 'cauldron-bug': 0.218 },
+    },
     'lava-dock-high': {
       bugs: { 'tar-slug': 0.8, 'bone-basic': 0.3, 'bone-worm': 0.3, rock: 0.5 },
       rest: 2.1,
       loot: { 'shard-bundle': 0.1 },
+      share: {
+        'tar-slug': 0.167,
+        'bone-basic': 0.119,
+        'bone-worm': 0.118,
+        rock: 0.14,
+        'shard-bundle': 0.088,
+      },
     },
-    'lava-dock-low': { bugs: { 'tar-slug': 1, rock: 0.5, 'rock-glow': 1 }, rest: 1 },
+    'lava-dock-low': {
+      bugs: { 'tar-slug': 1, rock: 0.5, 'rock-glow': 1 },
+      rest: 1,
+      share: { 'tar-slug': 0.237, rock: 0.175, 'rock-glow': 0.237 },
+    },
     'lava-dock-mid': {
       bugs: { 'tar-slug': 1, rock: 0.8, 'rock-glow': 0.5 },
       rest: 1.5,
       loot: { 'shard-bundle': 0.5 },
+      share: { 'tar-slug': 0.203, rock: 0.184, 'rock-glow': 0.153, 'shard-bundle': 0.153 },
     },
-    'lava-fields-left': { bugs: { 'bone-worm-tiny': 0.4, 'bone-urchin': 0.5, 'tar-slug': 0.2, rock: 0.5 }, rest: 2 },
-    'lava-fields-right': { bugs: { 'bone-urchin': 1, rock: 0.2, shardswimmer: 1 }, rest: 2 },
-    'lava-fields-mid': { bugs: { 'bone-urchin': 1, rock: 0.2, shardswimmer: 1 }, rest: 2 },
-    'lava-marrow-left': { bugs: { 'bone-basic': 0.8, 'bone-worm': 0.5, 'bone-worm-tiny': 0.4, rock: 0.1 }, rest: 1 },
-    'lava-marrow-right': { bugs: { 'bone-basic': 0.4, 'bone-worm': 0.8, 'bone-worm-tiny': 0.8, rock: 0.3 }, rest: 1.3 },
-    'lava-marrow-weave': { bugs: { 'bone-worm': 0.3, 'bone-worm-tiny': 0.3, rock: 0.5, 'rock-glow': 0.1 }, rest: 1 },
-    'memorium-shellwood': { bugs: { 'stick-insect': 0.5, pondskater: 0.8, scuttler: 0.4 }, rest: 0.6 },
-    'memorium-verdania': { bugs: { cloverleaf: 1, dragonfly: 0.5 }, rest: 0.6 },
-    moss: { bugs: { 'bone-worm-tiny': 0.3, moss: 0.6, dragonfly: 1 }, rest: 1.2 },
-    'moss-crawl': { bugs: { 'bone-worm-tiny': 0.8, moss: 0.6, dragonfly: 0.3 }, rest: 1 },
-    'moss-weave': { bugs: { 'bone-worm-tiny': 0.3, moss: 0.6, dragonfly: 1, scuttler: 0.5 }, rest: 1.2 },
-    'moss-weave-low': { bugs: { dragonfly: 0.8, servitor: 1 }, rest: 0.4 },
-    'peak-core': { bugs: { 'grand-iceflake': 1, iceflake: 0.5, iceshard: 0.5 }, rest: 0.4 },
-    'peak-high': { bugs: { 'grand-iceflake': 0.25, iceflake: 1, iceshard: 0.3 }, rest: 1 },
-    'peak-low': { bugs: { iceflake: 0.2, iceshard: 1 }, rest: 1 },
-    'peak-mid': { bugs: { iceflake: 0.5, iceshard: 0.8 }, rest: 1 },
-    'shakra-master-cave': { bugs: { 'long-kite': 0.5, redwing: 0.2 }, rest: 1.1 },
-    'shakra-master-cave-outer': { bugs: { 'long-kite': 0.6, redwing: 0.6 }, rest: 0.5 },
-    'shellwood-high': { bugs: { 'stick-insect': 1, kite: 1, scuttler: 0.3 }, rest: 1.2 },
-    'shellwood-low': { bugs: { scuttler: 0.2, 'stick-insect': 0.2, pondskater: 1, kite: 0.5 }, rest: 0.8 },
-    'shellwood-under': { bugs: { scuttler: 0.5, 'stick-insect': 1, pondskater: 1 }, rest: 0.4 },
-    slab: { bugs: { coralnut: 1, scuttler: 0.5 }, rest: 1 },
-    'sprintmaster-cave': { bugs: { redwing: 0.5, sail: 1 }, rest: 0.3 },
-    'swamp-aqueduct-high': { bugs: { 'mosquito-spit-larva': 1, 'swamp-worm': 0.3, gourd: 0.6, goldsack: 0.1 }, rest: 0.6 },
+    'lava-fields-left': {
+      bugs: { 'bone-worm-tiny': 0.4, 'bone-urchin': 0.5, 'tar-slug': 0.2, rock: 0.5 },
+      rest: 2,
+      share: { 'bone-worm-tiny': 0.146, 'bone-urchin': 0.158, 'tar-slug': 0.115, rock: 0.158 },
+    },
+    'lava-fields-right': {
+      bugs: { 'bone-urchin': 1, rock: 0.2, shardswimmer: 1 },
+      rest: 2,
+      share: { 'bone-urchin': 0.22, rock: 0.119, shardswimmer: 0.221 },
+    },
+    'lava-fields-mid': {
+      bugs: { 'bone-urchin': 1, rock: 0.2, shardswimmer: 1 },
+      rest: 2,
+      share: { 'bone-urchin': 0.22, rock: 0.119, shardswimmer: 0.221 },
+    },
+    'lava-marrow-left': {
+      bugs: { 'bone-basic': 0.8, 'bone-worm': 0.5, 'bone-worm-tiny': 0.4, rock: 0.1 },
+      rest: 1,
+      share: { 'bone-basic': 0.214, 'bone-worm': 0.175, 'bone-worm-tiny': 0.16, rock: 0.102 },
+    },
+    'lava-marrow-right': {
+      bugs: { 'bone-basic': 0.4, 'bone-worm': 0.8, 'bone-worm-tiny': 0.8, rock: 0.3 },
+      rest: 1.3,
+      share: { 'bone-basic': 0.144, 'bone-worm': 0.189, 'bone-worm-tiny': 0.189, rock: 0.131 },
+    },
+    'lava-marrow-weave': {
+      bugs: { 'bone-worm': 0.3, 'bone-worm-tiny': 0.3, rock: 0.5, 'rock-glow': 0.1 },
+      rest: 1,
+      share: { 'bone-worm': 0.156, 'bone-worm-tiny': 0.157, rock: 0.192, 'rock-glow': 0.109 },
+    },
+    'memorium-shellwood': {
+      bugs: { 'stick-insect': 0.5, pondskater: 0.8, scuttler: 0.4 },
+      rest: 0.6,
+      share: { 'stick-insect': 0.209, pondskater: 0.262, scuttler: 0.191 },
+    },
+    'memorium-verdania': {
+      bugs: { cloverleaf: 1, dragonfly: 0.5 },
+      rest: 0.6,
+      share: { cloverleaf: 0.359, dragonfly: 0.248 },
+    },
+    moss: {
+      bugs: { 'bone-worm-tiny': 0.3, moss: 0.6, dragonfly: 1 },
+      rest: 1.2,
+      share: { 'bone-worm-tiny': 0.138, moss: 0.18, dragonfly: 0.225 },
+    },
+    'moss-crawl': {
+      bugs: { 'bone-worm-tiny': 0.8, moss: 0.6, dragonfly: 0.3 },
+      rest: 1,
+      share: { 'bone-worm-tiny': 0.241, moss: 0.211, dragonfly: 0.158 },
+    },
+    'moss-weave': {
+      bugs: { 'bone-worm-tiny': 0.3, moss: 0.6, dragonfly: 1, scuttler: 0.5 },
+      rest: 1.2,
+      share: { 'bone-worm-tiny': 0.121, moss: 0.153, dragonfly: 0.188, scuttler: 0.144 },
+    },
+    'moss-weave-low': {
+      bugs: { dragonfly: 0.8, servitor: 1 },
+      rest: 0.4,
+      share: { dragonfly: 0.314, servitor: 0.357 },
+    },
+    'peak-core': {
+      bugs: { 'grand-iceflake': 1, iceflake: 0.5, iceshard: 0.5 },
+      rest: 0.4,
+      share: { 'grand-iceflake': 0.293, iceflake: 0.209, iceshard: 0.209 },
+    },
+    'peak-high': {
+      bugs: { 'grand-iceflake': 0.25, iceflake: 1, iceshard: 0.3 },
+      rest: 1,
+      share: { 'grand-iceflake': 0.152, iceflake: 0.281, iceshard: 0.163 },
+    },
+    'peak-low': { bugs: { iceflake: 0.2, iceshard: 1 }, rest: 1, share: { iceflake: 0.163, iceshard: 0.35 } },
+    'peak-mid': { bugs: { iceflake: 0.5, iceshard: 0.8 }, rest: 1, share: { iceflake: 0.234, iceshard: 0.297 } },
+    'shakra-master-cave': {
+      bugs: { 'long-kite': 0.5, redwing: 0.2 },
+      rest: 1.1,
+      share: { 'long-kite': 0.275, redwing: 0.18 },
+    },
+    'shakra-master-cave-outer': {
+      bugs: { 'long-kite': 0.6, redwing: 0.6 },
+      rest: 0.5,
+      share: { 'long-kite': 0.305, redwing: 0.307 },
+    },
+    'shellwood-high': {
+      bugs: { 'stick-insect': 1, kite: 1, scuttler: 0.3 },
+      rest: 1.2,
+      share: { 'stick-insect': 0.192, kite: 0.192, scuttler: 0.123 },
+    },
+    'shellwood-low': {
+      bugs: { scuttler: 0.2, 'stick-insect': 0.2, pondskater: 1, kite: 0.5 },
+      rest: 0.8,
+      share: { scuttler: 0.109, 'stick-insect': 0.109, pondskater: 0.195, kite: 0.148 },
+    },
+    'shellwood-under': {
+      bugs: { scuttler: 0.5, 'stick-insect': 1, pondskater: 1 },
+      rest: 0.4,
+      share: { scuttler: 0.165, 'stick-insect': 0.222, pondskater: 0.222 },
+    },
+    slab: { bugs: { coralnut: 1, scuttler: 0.5 }, rest: 1, share: { coralnut: 0.321, scuttler: 0.227 } },
+    'sprintmaster-cave': { bugs: { redwing: 0.5, sail: 1 }, rest: 0.3, share: { redwing: 0.306, sail: 0.458 } },
+    'swamp-aqueduct-high': {
+      bugs: { 'mosquito-spit-larva': 1, 'swamp-worm': 0.3, gourd: 0.6, goldsack: 0.1 },
+      rest: 0.6,
+      share: { 'mosquito-spit-larva': 0.25, 'swamp-worm': 0.149, gourd: 0.198, goldsack: 0.105 },
+    },
     'swamp-aqueduct-low': {
       bugs: { 'mosquito-spit-larva': 0.8, 'swamp-worm': 0.3, gourd: 0.5, goldsack: 0.2 },
       rest: 0.6,
+      share: { 'mosquito-spit-larva': 0.228, 'swamp-worm': 0.152, gourd: 0.185, goldsack: 0.132 },
     },
-    'swamp-bilewater-high': { bugs: { 'mosquito-larva': 1, 'swamp-worm': 0.5, goldsack: 0.4 }, rest: 0.9 },
-    'swamp-bilewater-low': { bugs: { 'mosquito-larva': 1, mucklip: 0.3, 'swamp-worm': 0.5, goldsack: 0.05 }, rest: 0.9 },
-    'swamp-bilewater-pens': { bugs: { muckbaby: 1 }, rest: 0.6 },
-    'swamp-bilewater-pens-outer': { bugs: { 'mosquito-larva': 0.3, 'swamp-worm': 0.5, muckbaby: 0.6 }, rest: 0.9 },
-    'swamp-bilewater-weavehome': { bugs: { 'mosquito-larva': 0.8, 'swamp-worm': 0.5, servitor: 1 }, rest: 0.6 },
-    'swamp-bilewater-weavehome-salt': { bugs: { 'sea-slug': 0.5, 'prawn-baby': 0.5, servitor: 0.8 }, rest: 0.4 },
-    'swamp-sinners-high': { bugs: { mucklip: 0.8, 'swamp-worm': 1, scuttler: 0.1 }, rest: 1.5 },
-    'swamp-sinners-low': { bugs: { mucklip: 1, 'swamp-worm': 0.6, scuttler: 0.2 }, rest: 1.5 },
-    'swamp-sinners-mid': { bugs: { mucklip: 0.8, 'swamp-worm': 1, scuttler: 0.1 }, rest: 0.9 },
-    verdania: { bugs: { cloverleaf: 1, dragonfly: 0.8 }, rest: 1 },
-    'white-lake': { bugs: { 'white-flit': 1, redwing: 0.5, 'long-kite': 0.5 }, rest: 0.2 },
-    'white-lake-descent': { bugs: { 'white-flit': 0.5, redwing: 1, 'long-kite': 0.8 }, rest: 0.2 },
+    'swamp-bilewater-high': {
+      bugs: { 'mosquito-larva': 1, 'swamp-worm': 0.5, goldsack: 0.4 },
+      rest: 0.9,
+      share: { 'mosquito-larva': 0.237, 'swamp-worm': 0.174, goldsack: 0.16 },
+    },
+    'swamp-bilewater-low': {
+      bugs: { 'mosquito-larva': 1, mucklip: 0.3, 'swamp-worm': 0.5, goldsack: 0.05 },
+      rest: 0.9,
+      share: { 'mosquito-larva': 0.218, mucklip: 0.135, 'swamp-worm': 0.162, goldsack: 0.081 },
+    },
+    'swamp-bilewater-pens': { bugs: { muckbaby: 1 }, rest: 0.6, share: { muckbaby: 0.435 } },
+    'swamp-bilewater-pens-outer': {
+      bugs: { 'mosquito-larva': 0.3, 'swamp-worm': 0.5, muckbaby: 0.6 },
+      rest: 0.9,
+      share: { 'mosquito-larva': 0.153, 'swamp-worm': 0.187, muckbaby: 0.203 },
+    },
+    'swamp-bilewater-weavehome': {
+      bugs: { 'mosquito-larva': 0.8, 'swamp-worm': 0.5, servitor: 1 },
+      rest: 0.6,
+      share: { 'mosquito-larva': 0.213, 'swamp-worm': 0.174, servitor: 0.237 },
+    },
+    'swamp-bilewater-weavehome-salt': {
+      bugs: { 'sea-slug': 0.5, 'prawn-baby': 0.5, servitor: 0.8 },
+      rest: 0.4,
+      share: { 'sea-slug': 0.216, 'prawn-baby': 0.216, servitor: 0.272 },
+    },
+    'swamp-sinners-high': {
+      bugs: { mucklip: 0.8, 'swamp-worm': 1, scuttler: 0.1 },
+      rest: 1.5,
+      share: { mucklip: 0.198, 'swamp-worm': 0.218, scuttler: 0.097 },
+    },
+    'swamp-sinners-low': {
+      bugs: { mucklip: 1, 'swamp-worm': 0.6, scuttler: 0.2 },
+      rest: 1.5,
+      share: { mucklip: 0.218, 'swamp-worm': 0.175, scuttler: 0.118 },
+    },
+    'swamp-sinners-mid': {
+      bugs: { mucklip: 0.8, 'swamp-worm': 1, scuttler: 0.1 },
+      rest: 0.9,
+      share: { mucklip: 0.218, 'swamp-worm': 0.242, scuttler: 0.103 },
+    },
+    verdania: {
+      bugs: { cloverleaf: 1, dragonfly: 0.8 },
+      rest: 1,
+      share: { cloverleaf: 0.302, dragonfly: 0.269 },
+    },
+    'white-lake': {
+      bugs: { 'white-flit': 1, redwing: 0.5, 'long-kite': 0.5 },
+      rest: 0.2,
+      share: { 'white-flit': 0.35, redwing: 0.243, 'long-kite': 0.244 },
+    },
+    'white-lake-descent': {
+      bugs: { 'white-flit': 0.5, redwing: 1, 'long-kite': 0.8 },
+      rest: 0.2,
+      share: { 'white-flit': 0.229, redwing: 0.326, 'long-kite': 0.29 },
+    },
   };
 
   const WATERS = [
@@ -1478,16 +1773,9 @@
   ];
 
   const BY_ID = new Map(BUGS.map((b) => [b.id, b]));
-  /* With the plain lure (or the lava one) everything but the Lifeblood ones weighs; with the
-     Lifeblood Lure, those alone (the game draws again until one comes). */
-  function chance(id, group) {
-    const g = GROUPS[group], own = g && (g.bugs[id] || (g.loot || {})[id]);
-    if (!own) return 0;
-    const blue = !!(BY_ID.get(id) || {}).lure;
-    let sum = blue ? 0 : g.rest;
-    for (const [b, w] of Object.entries(g.bugs)) if (!!BY_ID.get(b).lure === blue) sum += w;
-    return own / sum;
-  }
+  /* How much of what bites there it is, fishing a while with the lure it asks for: the game's draw played
+     over and over (tools/gen-reelbugs.js longRun), not a first cast's odds. */
+  const chance = (id, group) => ((GROUPS[group] || {}).share || {})[id] || 0;
   const lureOf = (id) => (BY_ID.get(id).lure ? 'lifeblood' : WATERS.every((w) => w[3] === 'lava' || !chance(id, w[4])) ? 'lava' : 'base');
   /* The lure a species bites in a water of this kind (tools/extract-reelbugs.py: one lure in a water):
      the Lifeblood Lure for the five that ask for it, else the Lava Lure in lava and the Linecaster's own in water. */

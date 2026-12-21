@@ -350,7 +350,8 @@
     if (m.once) {
       const b = bitten(m.once, own);
       card.subs = b ? [t('rbBittenHere')] : [t('rbOnce'), t('rbBites', { pct: pct(m.once.chance) })];
-      if (!b) card.note = t('rbOnceNote') + (hasLure('lifeblood', own) ? ` ${t('rbBlueKey', { lure: LURES.lifeblood.name() })}.` : '');
+      // The Lifeblood Lure loses one in water (drawn, then thrown away); in lava it burns before any draw.
+      if (!b) card.note = t('rbOnceNote') + (hasLure('lifeblood', own) && m.once.kind !== 'lava' ? ` ${t('rbBlueKey', { lure: LURES.lifeblood.name() })}.` : '');
       card.had = own ? b : null; card.sr = own ? t(b ? 'rbBitten' : 'rbNotBitten') : '';
     } else if (!m.bug) { card.had = null; card.sr = ''; } else if (own) { card.had = had(m.bug, own); card.sr = t(given(m.bug, own) ? 'rbGivenOne' : net(m.bug, own) ? 'rbNet' : 'invMissing'); }
     if (m.bug && net(m.bug, own)) card.states = state(t('rbNet'));
