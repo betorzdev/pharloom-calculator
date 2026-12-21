@@ -824,6 +824,12 @@
     rbRow:          { es: 'fila {n}', en: 'row {n}' },   // a row of his board, as the board view numbers them
     rbNone:         { es: 'Ninguno con ese nombre.', en: 'None by that name.' },
     rbAsks:         { es: 'Pica con', en: 'Bites the' },
+    rbOr:           { es: 'o con', en: 'or the' },   // between two lures: Chask bites the Linecaster's own in water, the Lava Lure in lava
+    // The Linecaster's three lures: its own (the other two are named by their marks, js/spots.js EXTRAS), changed at a bench.
+    lureBase:       { es: 'Señuelo de lanzasedales', en: 'Linecaster Lure' },   // UI_POPUP_LINECASTERLURE
+    rbBench:        { es: 'Cambia los señuelos mientras descansas en un banco.', en: 'Change Lures while resting at a bench.' },   // EQUIP_BENCH_MSG_LURES
+    rbLure:         { es: 'Señuelo', en: 'Lure' },   // the one the save has on, by the list's switches
+    rbLureOn:       { es: 'Llevas puesto el {lure}.', en: 'You have the {lure} on.' },
     rbWhere:        { es: 'Dónde pica más', en: 'Best waters' },
     rbAllWaters:    { es: 'Sus {n} aguas en el mapa', en: 'All {n} of its waters on the map' },
     rbWaters:       { es: '{n} aguas', en: '{n} waters' },

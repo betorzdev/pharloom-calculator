@@ -72,6 +72,7 @@ the work up reads it first, then the step it's on.
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
+| 6o | The Linecaster's three lures: which one each reelbug bites, the one the save has on, a water's card by lure, the Map's Reelbugs switch by lure | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A) | `147-lures-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -3474,3 +3475,31 @@ the Map doesn't shrink for them until they mark). The 100% tab still reads Free 
 row reads as later. The Inventory's «Start from» (`ctPreset`, `js/app-tools.js`) keeps these
 fields as they are (Albert, the same day: it sets only what the Inventory shows). One string reworded: `pgHereFree` («the road is the guide» no longer held).
 
+## Step 6o · The Linecaster's lures
+
+Albert, 21 Dec: the Linecaster has three lures, and Reelbugs and the Map should show which one each
+reelbug bites. Read again in the game (1.1.33339; `tools/extract-reelbugs.py`'s header): one lure on at a
+time (LinecasterToolState), changed at a bench; the Linecaster's own bites in water, the Lava Lure only in
+lava (the other two burn there, its FSM's Lava Enter) and nothing in water (Lava Lure Fails In Water); the
+Lifeblood Lure only the five that ask for it (Interest Score → Locket Retry draws again). So a species bites
+one lure in a water; Chask bites two, in different waters (its own in water, the Lava Lure in lava). Fourteen
+waters (the kelp caves, Saltbreak Manor) bite different species by lure. What the site had wrong: the 46
+plain ones said no lure, Chask's lava rows had none, a water's card mixed the shares of two lures in one
+list, and a water's mark took a Lifeblood one even without that lure.
+
+`147-lures-variants.html`, over user1.dat's real HTML: 1 · each species' lure, **A** every one in a ring
+by its picture, the Linecaster Lure too (grey, T_cast_reel_lure_basic), with the game's EQUIP_BENCH_MSG_LURES
+under the list, B the ring only for lava and Lifeblood, the page saying the rest; 2 · the lure on, **A**
+by Reelbugs' switches (the Linecaster as the HUD draws it, tiny_tool_icon_cast_reel*) and on a Map card
+whose lure isn't it, B Reelbugs only; 3 · a water's card, **A** a list per lure under its lure, B one list,
+a lure on each row; 4 · the Map's switch, **A** Reelbugs a set like Tools, its caret opening one per lure,
+B three small lure switches beside it. Albert's choice: A in all four.
+
+Built: `js/reelbugs.js` `lureIn`, `luresOf`, `LURES` (`tools/gen-reelbugs.js`); `js/savefile.js` `lure`
+(LinecasterToolState, -1 unknown); `js/app-reelbugs.js` rings, the page's «Bites the» for each lure, the
+`rbOn` pair, `reelMarks` by lure (layers `reel-base`, `reel-lava`, `reel-lifeblood`; Chask's second best mark
+`uncounted`; a water's own mark per lure, `spotOf`), `reelCard` by lure with the lure-on note; `js/app-map.js`
+the three layers in the set `reelbug` (a stored `reelbug` turns into the three, silently), one mark per water
+(`spotOf` in `layout`). The plain lure's ring is `--lure-base`. Strings: `lureBase` (UI_POPUP_LINECASTERLURE),
+`rbBench` (EQUIP_BENCH_MSG_LURES), `rbOr`, `rbLure`, `rbLureOn`. None of Albert's saves has the Lava or the
+Lifeblood Lure yet (all LinecasterToolState 0): the lure on is known from the game's code, to check with a real one.

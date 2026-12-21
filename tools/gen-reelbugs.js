@@ -267,6 +267,8 @@ const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].include
      chance(id, group)  how likely a species, or a thing of CATCHES, is on a first cast, with the lure it
                         asks for (0 to 1); what a water gives once has its own chance, in ONCE
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
+     lureIn(id, kind)   the lure it bites in a water of that kind ('water', 'lava'); luresOf(id) every one it
+                        bites somewhere, in LURES' order ('base' the Linecaster's own, 'lava', 'lifeblood')
      watersOf(id, { lava, open, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
                         group, waits, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
                         while there's water to be had, and one that waits for something (open(waits): the
@@ -305,6 +307,12 @@ function addCode() {
     return own / sum;
   }
   const lureOf = (id) => (BY_ID.get(id).lure ? 'lifeblood' : WATERS.every((w) => w[3] === 'lava' || !chance(id, w[4])) ? 'lava' : 'base');
+  /* The lure a species bites in a water of this kind (tools/extract-reelbugs.py: one lure in a water):
+     the Lifeblood Lure for the five that ask for it, else the Lava Lure in lava and the Linecaster's own in water. */
+  const lureIn = (id, kind) => (BY_ID.get(id).lure ? 'lifeblood' : kind === 'lava' ? 'lava' : 'base');
+  // Every lure it bites somewhere, in LURES' order: one, but for Chask (water and lava).
+  const LURES = ['base', 'lava', 'lifeblood'];
+  const luresOf = (id) => LURES.filter((k) => WATERS.some((w) => chance(id, w[4]) && lureIn(id, w[3]) === k));
   function watersOf(id, { lava = false, open = () => false, away = () => 0 } = {}) {
     const home = PLACES[BY_ID.get(id).place].areas;
     const xs = WATERS.map(([scene, x, y, kind, group, w, waits], i) => ({ i, scene, x, y, kind, group, w, waits, chance: chance(id, group), area: SS.rooms.areaOf(scene) })).filter((w) => w.chance > 0);
@@ -313,5 +321,5 @@ function addCode() {
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 `;
-  fs.writeFileSync(OUT, src.replace('\n  SS.reelbugs = {', `${code}\n  SS.reelbugs = {`).replace('GIFTS };', 'GIFTS, BY_ID, chance, lureOf, watersOf };'));
+  fs.writeFileSync(OUT, src.replace('\n  SS.reelbugs = {', `${code}\n  SS.reelbugs = {`).replace('GIFTS };', 'GIFTS, BY_ID, LURES, chance, lureOf, lureIn, luresOf, watersOf };'));
 }

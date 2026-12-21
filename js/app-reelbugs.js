@@ -31,9 +31,15 @@
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const extraOf = (check) => SP.EXTRAS.findIndex((x) => same(x[2], check));
   const lureOf = (check, src) => { const i = extraOf(check); return { i, art: src, mark: 'extra:' + i, name: () => pick(SP.EXTRAS[i][4]) }; };
+  /* The Linecaster's three lures (js/reelbugs.js LURES), one on at a time, changed at a bench: its own
+     comes with it (its mark, the Linecaster's), the other two from their marks. `on`, the Linecaster as the
+     HUD draws it with that lure on (the save's lure: 0, 1, 2, LURE_ON's order). */
   const LURES = {
+    base: { art: 'assets/map/icons/t_cast_reel_lure_basic.webp', mark: 'tools:linecaster', name: () => t('lureBase') },
     lava: lureOf(['flag', 'hasLavaLure'], 'assets/map/icons/t_cast_reel_lure_lava.webp'),
     lifeblood: lureOf(['flag', 'HasLocketLure'], 'assets/map/icons/t_cast_reel_lure_locket.webp') };
+  const LURE_ON = RB.LURES;
+  const ON_ART = { base: 'tiny_tool_icon_cast_reel', lava: 'tiny_tool_icon_cast_reel_lava', lifeblood: 'tiny_tool_icon_cast_reel_locket' };
   const SCRATCH = { mark: 'person:scratch', art: 'assets/map/people/bay-mansion-attendant.webp',
     name: () => pick(SP.EXTRAS[LURES.lava.i][5].how.who) };
   const NET = 'assets/map/icons/i_catchers_net_single.webp';
@@ -49,7 +55,9 @@
   const had = (id, g) => given(id, g) || net(id, g);
   // A slot kept before the site read them says nothing of them: a guide (its notice asks for the save again). Free mode, its marks.
   const read = (g) => (g && g.reelRead ? g : freeGame());
-  const hasLure = (k, g) => !!g && g.extras.includes(LURES[k].i);
+  const hasLure = (k, g) => !!g && (k === 'base' ? g.tools.includes('linecaster') : g.extras.includes(LURES[k].i));
+  // The lure a save has on, with the Linecaster had; null without (Free mode, a slot kept before it, none yet).
+  const lureOn = (g) => (g && !g.free && g.lure >= 0 && g.tools.includes('linecaster') ? LURE_ON[g.lure] : null);
   // What a water waits for (js/reelbugs.js WATERS waits): the wish's place among js/collectibles.js WISHES, and whether a game has it.
   const wishAt = (x) => CO.WISHES.findIndex((w) => same(w[2], ['quest', x.wish]));
   const open = (x, g) => !!g && (x.wish ? g.wishes.includes(wishAt(x)) : g.gauntlets.includes(x.gaunt));
@@ -80,6 +88,8 @@
   /* ── The list ── */
   const pinBtn = (act, value, label) => `<button type="button" class="pg-onmap" data-act="${act}" data-value="${esc(value)}" aria-label="${esc(label)}" title="${esc(t('mapOnMap'))}">${App.pin}</button>`;
   const lureImg = (k, cls) => (LURES[k] ? `<img class="${cls}" src="${LURES[k].art}" alt="${esc(LURES[k].name())}" title="${esc(LURES[k].name())}">` : '');
+  // Each lure a species bites, in a ring by its picture (step 6o, 1 A): one, two for Chask (water and lava).
+  const rings = (id) => RB.luresOf(id).map((k, n) => `<span class="rb-lure is-${k}${n ? ' is-next' : ''}">${lureImg(k, '')}</span>`).join('');
   // Likelier somewhere the Map has no room of (Reelers' Raft).
   const offMap = (id) => RB.OFF.map((o) => ({ name: pick(o.name), p: RB.chance(id, o.group) })).filter((o) => o.p > watersOf(id)[0].chance);
   // To Scratch with what's in the net.
@@ -93,13 +103,13 @@
      In Free mode the tick's place is a box of its own, empty until marked; the picture still opens the page.
      `slot`: on Scratch's board, in the ring of its empty place there, and out of reach if the search leaves it out. */
   function tile(b, g, slot) {
-    const xs = watersOf(b.id), w = xs[0], name = pick(b.name), k = RB.lureOf(b.id), st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
+    const xs = watersOf(b.id), w = xs[0], name = pick(b.name), st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
     const where = st === 'given' ? '' : st === 'net' ? `<span>${esc(t('rbNet'))}</span>`
       : `<span${NT}>${esc(areaName(w.area))}</span>${!slot && xs.length > 1 && !offMap(b.id).length ? `<span>${esc(t('rbBestOf', { n: num(xs.length) }))}</span>` : ''}<span class="rb-at"><b${slot ? ` title="${esc(t('rbBites', { pct: pct(w.chance) }))}"` : ''}>${pct(w.chance)}</b>${pinBtn('rbMap', b.id, t('mapOnMap') + ': ' + name)}</span>`;
     const free = isFree(g);
     const box = free ? `<button type="button" class="rb-box" data-act="rbMark" data-value="${b.id}" aria-pressed="${st === 'given'}" aria-label="${esc(t('rbMark') + ': ' + name)}" title="${esc(t('rbMark'))}">${App.tick}</button>` : '';
     return `<li class="rb-tile is-${st}${slot ? ' is-slot' : ''}"${slot ? ` style="--hue:${RB.HUES[b.hint]}"${slot.out ? ' inert' : ''}` : ''}><button type="button" class="rb-pic" data-act="rbPick" data-value="${b.id}" aria-label="${esc(name)}">
-        <img src="${art(b.id)}" alt="" loading="lazy">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}${st === 'given' && !free ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>${box}
+        <img src="${art(b.id)}" alt="" loading="lazy">${rings(b.id)}${st === 'given' && !free ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>${box}
       <span class="rb-name"${NT}>${esc(name)}</span><span class="rb-where">${where}</span></li>`;
   }
   /* By region, in the game's order, each as wide as what it holds. The search, in both languages and
@@ -191,15 +201,16 @@
   function sheet(g) {
     const b = RB.BY_ID.get(sheetOf);
     if (!b) return '';
-    const name = pick(b.name), k = RB.lureOf(b.id), xs = watersOf(b.id), areas = new Map();
+    const name = pick(b.name), ks = RB.luresOf(b.id), xs = watersOf(b.id), areas = new Map();
     for (const w of xs) if (!areas.has(w.area)) areas.set(w.area, w);
     const step = (mark, src, text, nt = '') => `<button type="button" class="pg-step" data-act="mapShow" data-value="${mark}" title="${esc(t('mapOnMap'))}"><img class="pg-step-ic" src="${src}" alt=""><span${nt}>${esc(text)}</span></button>`;
     // Likelier off the Map: first, with the way to who takes you there. Each bar at its share of the best one's.
     const away = offMap(b.id), best = [...areas.values()].slice(0, 4 - away.length);
     const top = Math.max(...away.map((o) => o.p), ...best.map((w) => w.chance));
-    const row = (place, p, btn) => `<li style="--p:${(p / top).toFixed(3)}"><span${NT}>${esc(place)}</span><b>${pct(p)}</b>${btn}</li>`;
+    // Of one that bites two lures (Chask), each water with the lure it takes there.
+    const row = (place, p, btn, k) => `<li style="--p:${(p / top).toFixed(3)}"><span class="rb-w-at"><span${NT}>${esc(place)}</span>${k ? lureImg(k, 'rb-loot-lure') : ''}</span><b>${pct(p)}</b>${btn}</li>`;
     const rows = away.map((o) => row(o.name, o.p, pinBtn('mapShow', 'shop:boatbug:0', t('mapOnMap') + ': ' + o.name)))
-      .concat(best.map((w) => row(areaName(w.area), w.chance, pinBtn('mapShow', waterKey(b.id, w), t('mapOnMap') + ': ' + areaName(w.area)))));
+      .concat(best.map((w) => row(areaName(w.area), w.chance, pinBtn('mapShow', waterKey(b.id, w), t('mapOnMap') + ': ' + areaName(w.area)), ks.length > 1 ? RB.lureIn(b.id, w.kind) : '')));
     const likes = (b.likes || []).map((id) => D.TOOLS.find((x) => x.id === id)).filter(Boolean);
     const st = given(b.id, g) ? 'given' : net(b.id, g) ? 'net' : 'missing';
     const state = isFree(g) ? `<p class="sh-state"><button type="button" class="check rb-mark" data-act="rbMark" data-value="${b.id}" aria-pressed="${given(b.id, g)}"><span class="check-box" aria-hidden="true">${App.tick}</span><span>${esc(t('rbGivenOne'))}</span></button></p>`
@@ -209,10 +220,10 @@
     const row4 = Math.floor(RB.BUGS.indexOf(b) / ROW) + 1;
     const pips = `<span class="sh-pips" aria-hidden="true">${[1, 2, 3].map((n) => `<i${n <= b.hard ? ' class="on"' : ''}></i>`).join('')}</span>`;
     return `<dialog class="hj-sheet rb-sheet" tabindex="-1" aria-label="${esc(name)}">${App.sheetHead(esc(name), NT)}<button type="button" class="icon-btn hj-sheet-x" data-act="rbPick" data-value="" aria-label="${esc(t('mapCardClose'))}" title="${esc(t('mapCardClose'))}">${App.cross}</button>
-      <div class="sh-top"><div class="sh-art rb-art is-${st}" style="--hue:${RB.HUES[b.hint]}"><img src="${art(b.id)}" alt="">${LURES[k] ? `<span class="rb-lure is-${k}">${lureImg(k, '')}</span>` : ''}</div>
+      <div class="sh-top"><div class="sh-art rb-art is-${st}" style="--hue:${RB.HUES[b.hint]}"><img src="${art(b.id)}" alt="">${rings(b.id)}</div>
       <div class="sh-id"><p class="sh-sub"><span${NT}>${esc(pick(RB.PLACES[b.place]))}</span><span>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}, ${esc(t('rbRow', { n: num(row4) }))}</span></p>${state}
       ${st === 'net' ? `<p class="rb-st">${step(SCRATCH.mark, SCRATCH.art, t('rbTakeTo') + ' ' + SCRATCH.name())}</p>` : ''}</div></div>
-      <div class="sh-body">${LURES[k] ? `<p class="rb-st"><span>${esc(t('rbAsks'))}</span>${step(LURES[k].mark, LURES[k].art, LURES[k].name(), NT)}</p>` : ''}
+      <div class="sh-body"><p class="rb-st"><span>${esc(t('rbAsks'))}</span>${ks.map((k, n) => (n ? `<span>${esc(t('rbOr'))}</span>` : '') + step(LURES[k].mark, LURES[k].art, LURES[k].name(), NT)).join('')}</p>
       ${st === 'given' && !isFree(g) ? '' : `<div class="rb-waters"><p class="lbl">${esc(t('rbWhere'))}</p><ul>${rows.join('')}</ul>
       ${xs.length > 1 ? `<button type="button" class="btn rb-all" data-act="rbMap" data-value="${b.id}">${App.pin}${esc(t('rbAllWaters', { n: num(xs.length) }))}</button>` : ''}</div>`}
       <ul class="rb-facts"><li>${pips}<span>${esc(t('rbHard' + b.hard))}</span></li>${likes.length ? `<li><img src="assets/icons/tools/${likes[0].id}.webp" alt=""><span>${esc(t('rbLikes', { tool: pick(likes[0].name) }))}</span></li>` : ''}</ul></div></dialog>`;
@@ -229,11 +240,13 @@
     const pair = (id, act, label, opts) => `<div class="hj-pair"><span class="lbl" id="rb-${id}-l">${esc(t(label))}</span><div class="seg sm" role="group" aria-labelledby="rb-${id}-l">${opts
       .map(([v, on, text]) => `<button type="button" data-act="${act}" data-value="${v}" aria-pressed="${on}">${esc(text)}</button>`).join('')}</div></div>`;
     // On the board none is left out: nothing to choose to show.
-    const seg = (g && !onBoard() ? pair('show', 'rbShow', 'pgShow', [['', !prefs.rbAll, t('pgMissing')], ['1', !!prefs.rbAll, t('pgAll')]]) : '')
+    // The lure the save has on (step 6o, 2 A), as the HUD draws the Linecaster with it.
+    const on = lureOn(g), onPair = on ? `<div class="hj-pair rb-on"><span class="lbl">${esc(t('rbLure'))}</span><span class="rb-on-v"><img src="assets/map/icons/${ON_ART[on]}.webp" alt=""><span${NT}>${esc(LURES[on].name())}</span></span></div>` : '';
+    const seg = onPair + (g && !onBoard() ? pair('show', 'rbShow', 'pgShow', [['', !prefs.rbAll, t('pgMissing')], ['1', !!prefs.rbAll, t('pgAll')]]) : '')
       + pair('order', 'rbBy', 'hjOrder', [['', !onBoard(), t('rbByRegion')], ['board', onBoard(), t('rbByBoard', { npc: SCRATCH.name() })]]);
     sec.innerHTML = `<div class="hj rb">${brackets}${screenHead(esc(t('navReelbugs')))}${hero(g)}
       ${other ? `<div class="hj-tools">${side}</div>${loot(g)}` : `<div class="hj-tools">${side}<label class="search hj-find"><span class="sr-only">${esc(t('rbFind'))}</span>${App.lens}<input type="search" data-act="rbQuery" value="${esc(query)}" placeholder="${esc(t('rbFind'))}" autocomplete="off"></label><div class="hj-ctl">${seg}</div></div>
-      ${onBoard() ? '' : `<p class="rb-key">${esc(t('rbKey'))}</p>`}<div class="hj-shelf ${onBoard() ? 'rb-slots' : 'rb-shelf'}">${shelf(g)}</div>${sheet(g)}`}</div>`;
+      ${onBoard() ? '' : `<p class="rb-key">${esc(t('rbKey'))} ${esc(t('rbBench'))}</p>`}<div class="hj-shelf ${onBoard() ? 'rb-slots' : 'rb-shelf'}">${shelf(g)}</div>${sheet(g)}`}</div>`;
     const d = sec.querySelector('dialog.rb-sheet');
     if (!d) return;
     d.showModal();
@@ -261,34 +274,50 @@
      share under it, ticked once it has bitten: a layer of its own ('reelonce'). And, only in a focus
      ('reelwater'), a species' own waters with its share under each: the likeliest the size of
      any mark, its rim light, the rest the smaller the less it bites; the first last, drawn over the others. */
+  /* By lure (step 6o, 4 A): a layer each (reel-base, reel-lava, reel-lifeblood, one switch in What the map
+     shows with a caret), every species at its best water for each lure it bites (Chask twice, its lava one
+     not counted again: `uncounted`). A water's own mark, one per lure there, `under` that lure's layer, the
+     likeliest still to catch with it; the Map shows one per water (`spotOf`, js/app-map.js layout): a
+     species' own best mark first, then of these the first whose layer is on, in the order added here: what's
+     still to catch, the lure on, the lures had, the likeliest. */
   App.reelMarks = (add, game, dot) => {
-    const own = game || freeGame();
-    const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: w.waits ? w.waits.act : 2 }), taken = new Set();
+    const own = game || freeGame(), on = lureOn(own);
+    const at = (w) => ({ scene: w.scene, at: { x: w.x, y: w.y }, act: w.waits ? w.waits.act : 2 });
     for (const b of RB.BUGS) {
       const xs = watersOf(b.id), top = xs[0].chance, got = had(b.id, own), one = { name: pick(b.name), bug: b.id, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) };
-      add({ key: 'reelbug:' + b.id, layer: 'reelbug', ...at(xs[0]), ...one, got, water: xs[0], ...(got ? {} : { lit: true }) });
-      if (!got) taken.add(xs[0].i);
+      const main = RB.lureIn(b.id, xs[0].kind);
+      for (const k of RB.luresOf(b.id)) {
+        const w = xs.find((x) => RB.lureIn(b.id, x.kind) === k);
+        add({ key: 'reelbug:' + b.id + (k === main ? '' : ':' + k), layer: 'reel-' + k, lure: k, spotOf: w.i, ...(k === main ? {} : { uncounted: true }), ...at(w), ...one, got, water: w, ...(got ? {} : { lit: true }) });
+      }
       for (const w of [...xs].reverse()) {
         const k = w.chance / top, lit = k > 0.995;
-        add({ key: waterKey(b.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, ...(lit ? { lit } : { size: 0.6 + 0.3 * k }), tag: pct(w.chance) });
+        add({ key: waterKey(b.id, w), layer: 'reelwater', lure: RB.lureIn(b.id, w.kind), ...at(w), ...one, got: false, water: w, ...(lit ? { lit } : { size: 0.6 + 0.3 * k }), tag: pct(w.chance) });
       }
     }
     for (const c of THINGS) {
       const one = { name: pick(c.name), thing: c.id, draw: (s, ti, k, cl) => dot('reelonce', c.art, s, ti, k, cl) };
       for (const o of c.once) {
         const got = bitten(o, own);
-        add({ key: o.key, layer: 'reelonce', ...at(o), ...one, got, once: o, water: o, fished: true, tag: got ? '' : pct(o.chance) });
+        add({ key: o.key, layer: 'reelonce', lure: o.kind === 'lava' ? 'lava' : 'base', ...at(o), ...one, got, once: o, water: o, fished: true, tag: got ? '' : pct(o.chance) });
       }
-      for (const w of c.again.flat()) add({ key: waterKey(c.id, w), layer: 'reelwater', ...at(w), ...one, got: false, water: w, tag: pct(w.chance) });
+      for (const w of c.again.flat()) add({ key: waterKey(c.id, w), layer: 'reelwater', lure: w.kind === 'lava' ? 'lava' : 'base', ...at(w), ...one, got: false, water: w, tag: pct(w.chance) });
     }
     RB.WATERS.forEach(([scene, x, y, kind, group, , waits], i) => {
-      const ids = Object.keys(RB.GROUPS[group].bugs);
-      if (taken.has(i) || !ids.length) return;
-      const left = ids.filter((id) => !had(id, own)), [b, ...more] = (left.length ? left : ids).map((id) => ({ id, p: RB.chance(id, group) })).sort((a, b) => b.p - a.p);
-      add({ key: 'reelspot:' + i, layer: 'reelspot', under: 'reelbug', ...at({ scene, x, y, waits }), got: !left.length, name: pick(RB.BY_ID.get(b.id).name), bug: b.id,
-        sub: more.map((x) => pick(RB.BY_ID.get(x.id).name)).join(', '), others: left.length ? more.length : 0, water: { i, scene, x, y, kind, group, waits, chance: b.p }, draw: (s, ti, k, c) => dot('reelbug', art(b.id), s, ti, k, c) });
+      const spots = RB.LURES.map((k) => {
+        const ids = Object.keys(RB.GROUPS[group].bugs).filter((id) => RB.lureIn(id, kind) === k);
+        if (!ids.length) return null;
+        const left = ids.filter((id) => !had(id, own)), [b, ...more] = (left.length ? left : ids).map((id) => ({ id, p: RB.chance(id, group) })).sort((a, z) => z.p - a.p);
+        return { k, b, more, left, rank: [left.length ? 0 : 1, k === on ? 0 : 1, hasLure(k, own) ? 0 : 1, -b.p] };
+      }).filter(Boolean).sort((a, z) => { const n = a.rank.findIndex((v, j) => v !== z.rank[j]); return n < 0 ? 0 : a.rank[n] - z.rank[n]; });
+      for (const { k, b, more, left } of spots) {
+        add({ key: 'reelspot:' + i + (spots.length > 1 ? ':' + k : ''), layer: 'reelspot', under: 'reel-' + k, lure: k, spotOf: i, ...at({ scene, x, y, waits }), got: !left.length, name: pick(RB.BY_ID.get(b.id).name), bug: b.id,
+          sub: more.map((z) => pick(RB.BY_ID.get(z.id).name)).join(', '), others: left.length ? more.length : 0, water: { i, scene, x, y, kind, group, waits, chance: b.p }, draw: (s, ti, kk, c) => dot('reelbug', art(b.id), s, ti, kk, c) });
+      }
     });
   };
+  // The lure a mark of the fishing's bites with: its own, else its water's (a species, a thing).
+  const markLure = (m) => m.lure || (m.bug ? RB.lureIn(m.bug, m.water.kind) : m.water.kind === 'lava' ? 'lava' : 'base');
   // What a species' water waits for: the Linecaster, the lure it bites, and what comes before that water is there (Needs chips).
   const waitChip = (x, own) => {
     if (x.wish) { const i = wishAt(x); return { kind: 'wish', name: pick(CO.WISHES[i][4]), icon: App.wishIcon(i), to: null, met: open(x, own) }; }
@@ -296,9 +325,9 @@
     return { kind: 'boss', name: App.gauntletName(x.gaunt), icon: `assets/icons/journal/${last}.webp`, to: 'gaunt:' + x.gaunt, met: open(x, own) };
   };
   App.reelNeeds = (m, own) => {
-    const k = (m.bug && RB.BY_ID.get(m.bug).lure) || (m.water.kind === 'lava' ? 'lava' : null), tool = D.TOOLS.find((x) => x.id === 'linecaster');
+    const k = markLure(m), tool = D.TOOLS.find((x) => x.id === 'linecaster');
     return [{ kind: 'item', name: pick(tool.name), icon: 'assets/icons/tools/linecaster.webp', to: 'tools:linecaster', met: !!own && own.tools.includes('linecaster') },
-      ...(k ? [{ kind: 'item', name: LURES[k].name(), icon: LURES[k].art, to: LURES[k].mark, met: hasLure(k, own) }] : []), ...(m.water.waits ? [waitChip(m.water.waits, own)] : [])];
+      ...(k !== 'base' ? [{ kind: 'item', name: LURES[k].name(), icon: LURES[k].art, to: LURES[k].mark, met: hasLure(k, own) }] : []), ...(m.water.waits ? [waitChip(m.water.waits, own)] : [])];
   };
   // The Map's button to the list, with how many Scratch has of n (a reward's, the sixty); in the net alone, how many to give.
   const listBtn = (own, n) => `<button type="button" class="mp-ab" data-act="rbList" aria-label="${esc(t('navReelbugs'))}" title="${esc(t('navReelbugs'))}"><img src="assets/icons/tools/linecaster.webp" alt=""><span aria-hidden="true">${esc(t('navReelbugs'))} ${own ? `<b class="rb-ab-n">${num(Math.min(own.reelGiven.length, n))}</b>/` : ''}${num(n)}</span></button>`;
@@ -311,7 +340,9 @@
     const w = m.water, mine = m.bug ? watersOf(m.bug) : [], all = mine.length;
     // Two waters hold no species, only their one-off: no group of theirs in the data.
     const grp = RB.GROUPS[w.group] || { bugs: {} }, here = m.once ? null : ONCE.find((o) => o.scene === w.scene && o.x === w.x && o.y === w.y);
-    const others = Object.keys(grp.bugs).filter((id) => id !== m.bug).map((id) => ({ id, p: RB.chance(id, w.group) }))
+    // What else bites there, by the lure it takes in this water (step 6o, 3 A), the card's own lure first.
+    const mine1 = markLure(m), lureOfId = (id) => RB.lureIn(id, w.kind);
+    const others = Object.keys(grp.bugs).filter((id) => id !== m.bug).map((id) => ({ id, p: RB.chance(id, w.group), k: lureOfId(id) }))
       .sort((a, b) => had(a.id, own) - had(b.id, own) || b.p - a.p);
     card.tags = [];
     card.subs = m.bug ? [t('rbBites', { pct: pct(w.chance) }), ...(all > 1 && mine[0].i === w.i && !offMap(m.bug).length ? [t('rbItsBest')] : [])] : [];
@@ -323,13 +354,23 @@
       card.had = own ? b : null; card.sr = own ? t(b ? 'rbBitten' : 'rbNotBitten') : '';
     } else if (!m.bug) { card.had = null; card.sr = ''; } else if (own) { card.had = had(m.bug, own); card.sr = t(given(m.bug, own) ? 'rbGivenOne' : net(m.bug, own) ? 'rbNet' : 'invMissing'); }
     if (m.bug && net(m.bug, own)) card.states = state(t('rbNet'));
-    const row = (x) => `<li${had(x.id, own) ? ' class="is-had"' : ''}><button type="button" data-act="rbOpen" data-value="${x.id}"><img src="${art(x.id)}" alt=""><span class="rb-c-n"${NT}>${esc(pick(RB.BY_ID.get(x.id).name))}</span>${lureImg(RB.BY_ID.get(x.id).lure, 'rb-c-lure')}${had(x.id, own) ? `<span class="rb-c-t">${App.tick}</span>` : ''}<b>${pct(x.p)}</b></button></li>`;
+    // Another lure on than this mark's (step 6o, 2 A): which, and how to change it, the game's own words.
+    const on = lureOn(own);
+    if (on && on !== mine1) card.note = [card.note, `${t('rbLureOn', { lure: LURES[on].name() })} ${t('rbBench')}`].filter(Boolean).join(' ');
+    const row = (x) => `<li${had(x.id, own) ? ' class="is-had"' : ''}><button type="button" data-act="rbOpen" data-value="${x.id}"><img src="${art(x.id)}" alt=""><span class="rb-c-n"${NT}>${esc(pick(RB.BY_ID.get(x.id).name))}</span>${had(x.id, own) ? `<span class="rb-c-t">${App.tick}</span>` : ''}<b>${pct(x.p)}</b></button></li>`;
     const thing = (id, p, o) => `<li${o && bitten(o, own) ? ' class="is-had"' : ''}><button type="button" data-act="rbThing" data-value="${id}"><img src="${THING.get(id).art}" alt=""><span class="rb-c-n"${NT}>${esc(pick(THING.get(id).name))}</span>${o ? `<span class="rb-c-once">${esc(t(bitten(o, own) ? 'rbBitten' : 'rbOnce'))}</span>` : ''}${o && bitten(o, own) ? `<span class="rb-c-t">${App.tick}</span>` : `<b>${pct(p)}</b>`}</button></li>`;
-    const rows = [...(here ? [thing(here.thing, here.chance, here)] : []), ...others.map(row),
-      ...Object.keys(grp.loot || {}).filter((id) => m.once || id !== m.thing).map((id) => thing(id, RB.chance(id, w.group)))];
+    // The things (a one-off, strings and bundles) bite the water's own lure, never the Lifeblood Lure.
+    const plainK = w.kind === 'lava' ? 'lava' : 'base';
+    const lists = RB.LURES.map((k) => [k, [...(k === plainK && here ? [thing(here.thing, here.chance, here)] : []), ...others.filter((x) => x.k === k).map(row),
+      ...(k === plainK ? Object.keys(grp.loot || {}).filter((id) => m.once || id !== m.thing).map((id) => thing(id, RB.chance(id, w.group))) : [])]])
+      .filter(([, xs]) => xs.length).sort(([a], [b]) => (b === mine1) - (a === mine1));
+    // Two lures in a water: a list each, under its lure; one: the list alone, as it was.
+    const many = lists.length > 1 || (lists.length === 1 && lists[0][0] !== mine1);
+    const rows = lists.flatMap(([, xs]) => xs);
+    const listsHtml = lists.map(([k, xs]) => (many ? `<p class="rb-c-h">${lureImg(k, '')}<span${NT}>${esc(LURES[k].name())}</span></p>` : '') + `<ul class="rb-c">${xs.join('')}</ul>`).join('');
     const more = all > 1 ? `<button type="button" class="mp-ab" data-act="rbMap" data-value="${m.bug}" aria-label="${esc(t('rbAllWaters', { n: num(all) }))}" title="${esc(t('rbAllWaters', { n: num(all) }))}">${App.pin}<span aria-hidden="true">${esc(t('rbWaters', { n: num(all) }))}</span></button>` : '';
     if (isFree(own) && m.bug) card.acts += `<button type="button" class="mp-ab" data-act="rbMark" data-value="${m.bug}" aria-label="${esc(t('rbMark'))}" title="${esc(t('rbMark'))}" aria-pressed="${given(m.bug, own)}"><span class="mp-ab-box" aria-hidden="true"></span><span aria-hidden="true">${esc(t('rbGivenOne'))}</span></button>`;
-    card.steps = (rows.length || more ? `<p class="rb-c-l"><span class="lbl">${rows.length ? esc(t('rbAlso')) : ''}</span>${more}</p>` : '') + (rows.length ? `<ul class="rb-c">${rows.join('')}</ul>` : '');
+    card.steps = (rows.length || more ? `<p class="rb-c-l"><span class="lbl">${rows.length ? esc(t('rbAlso')) : ''}</span>${more}</p>` : '') + listsHtml;
   };
   // A reward of Scratch's (mark key): how many of how many he has, and the list. '' for any other mark.
   App.reelPrize = (key, own) => { const x = GIFTS.find((g) => g.mark === key); return x ? listBtn(read(own), x.n) : ''; };

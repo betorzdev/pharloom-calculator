@@ -123,6 +123,8 @@
      the game's walls don't read that small. */
   const PIN = (n) => `assets/map/pins/${n}.webp`, ICON = (n) => `assets/map/icons/${n}.webp`, FACE = (id) => `assets/icons/journal/${id}.webp`;
   const L = (id, name, art) => ({ id, name, art });
+  // A lure's mark among js/spots.js EXTRAS, by the flag that has it (hasLavaLure, HasLocketLure): its name, the game's.
+  const lureAt = (flag) => SP.EXTRAS.findIndex((x) => x[2][0] === 'flag' && x[2][1] === flag);
   const PIECE_NAME = { flea: 'kind_flea', needle: 'cat_needle', 'silk-heart': 'kind_silkHeart', 'old-heart': 'kind_oldHearts', melody: 'kind_melodies' };
   const piece = (k) => L(k, () => (PIECE_NAME[k] ? t(PIECE_NAME[k]) : itemName(k)), pieceIcon(k));
   const LAYERS = [
@@ -183,8 +185,11 @@
     L('wall', () => t('mapExtra_wall'), null),   // the glyph
     L('bead', () => t('mapExtra_beads'), 'assets/icons/extras/rosary-bead.webp'),
     L('masked', () => t('mapExtra_hidden'), null),   // the glyph
-    // Sea of Sorrow's fishing, each species at its best water, and what isn't a species, once each (js/app-reelbugs.js reelMarks).
-    L('reelbug', () => t('navReelbugs'), 'assets/icons/tools/linecaster.webp'),
+    /* Sea of Sorrow's fishing, each species at its best water, and what isn't a species, once each (js/app-reelbugs.js reelMarks):
+       the species by the lure they bite (design/03-redesign.md, step 6o), a layer each in the set Reelbugs, each named
+       there by its lure (`legend`) and elsewhere (a search's line) as Reelbugs. */
+    ...[['base', () => t('lureBase'), 'assets/map/icons/t_cast_reel_lure_basic.webp'], ['lava', () => pick(SP.EXTRAS[lureAt('hasLavaLure')][4]), 'assets/map/icons/t_cast_reel_lure_lava.webp'],
+      ['lifeblood', () => pick(SP.EXTRAS[lureAt('HasLocketLure')][4]), 'assets/map/icons/t_cast_reel_lure_locket.webp']].map(([k, name, art]) => ({ ...L('reel-' + k, () => t('navReelbugs'), art), legend: name })),
     L('reelonce', () => t('rbOther'), 'assets/icons/items/pristine-core.webp'),
     L('cocoon', () => t('mapLayer_cocoon'), PIN('shade_pin')),
     L('journal', () => t('mapLayer_journal'), ICON('hornet_inv_pane_icons_0003_journal')),
@@ -197,6 +202,7 @@
     L('doing', () => t('mapLayer_doing'), 'assets/icons/wishes/hunt.webp'),
   ];
   const LAYER = new Map(LAYERS.map((l) => [l.id, l]));
+  const REEL_LAYERS = ['reel-base', 'reel-lava', 'reel-lifeblood'];
   /* The sets: one switch in the selector for several layers, its caret opening them one by one
      (the sibling's, design/24 there). */
   const SETS = { relics: { name: () => t('mapSet_relics'), art: 'assets/icons/extras/bone-scroll.webp', layers: RELICS },
@@ -204,7 +210,9 @@
     // The two currencies, each with its caches (and the rosaries' loose beads).
     coin: { name: () => t('mapExtra_rosaries'), art: 'assets/icons/items/rosary-string.webp', layers: ['rosaries', 'rosary-cache', 'bead'] },
     shard: { name: () => t('mapExtra_shards'), art: 'assets/icons/items/shard-bundle.webp', layers: ['shards', 'shard-cache'] },
-    abilities: { name: () => t('cat_arts'), art: 'assets/icons/arts/swift-step.webp', layers: ['arts', 'arts-other'] } };
+    abilities: { name: () => t('cat_arts'), art: 'assets/icons/arts/swift-step.webp', layers: ['arts', 'arts-other'] },
+    // The reelbugs, by the lure they bite (step 6o, 4 A).
+    reelbug: { name: () => t('navReelbugs'), art: 'assets/icons/tools/linecaster.webp', layers: REEL_LAYERS } };
   /* The selector's groups, in this order (design/03-redesign.md, step 6, the groups and the
      switches' contents, and the legend's groups: Albert's choices); what counts for the 100% in the
      first two and the Everbloom. Eva's rewards are the Crest pane's; Places is the game's map key
@@ -314,7 +322,8 @@
       prefs.mapDoing = true;
       savePrefs();
     }
-    if (Array.isArray(prefs.mapLayers)) return prefs.mapLayers.flatMap((k) => (k === 'tools' ? ['tools-red', 'tools-blue', 'tools-yellow'] : [k])).filter((k) => LAYER.has(k));
+    // The reelbugs were one layer before they went by lure (step 6o): the three where it was.
+    if (Array.isArray(prefs.mapLayers)) return prefs.mapLayers.flatMap((k) => (k === 'tools' ? ['tools-red', 'tools-blue', 'tools-yellow'] : k === 'reelbug' ? REEL_LAYERS : [k])).filter((k) => LAYER.has(k));
     // The earlier switches (mapKinds, mapPlaces), kept where they said something.
     const on = new Set(FIRST_ON);
     if (Array.isArray(prefs.mapKinds)) for (const k of ['mask-shard', 'spool-fragment', 'memory-locket', 'craftmetal', 'pale-oil', 'flea']) if (!prefs.mapKinds.includes(k)) on.delete(k);
@@ -1154,7 +1163,7 @@
   // Per layer: how many there are, how many had, how many show. REST: a resting mark's lift.
   const REST = 0.53;
   function layout(list, g, own, on) {
-    const count = {}, items = [], fine = new Map(), placed = new Map(), act = actShown(own);
+    const count = {}, items = [], fine = new Map(), placed = new Map(), act = actShown(own), waters = new Set();
     for (const m of list) {
       const inFocus = !!focusSet && focusSet.keys.includes(m.key);
       if (!inFocus && !passes(m, g, own, act)) continue;
@@ -1167,7 +1176,7 @@
          Bells, the Bell Beast's spots) count once (design/03-redesign.md, step 6, the switches' contents).
          What the game took away isn't missing any more: out of the total too, as Progress leaves out the
          gauntlets gone (19-Dec-2026: hidden with Show Completed off, it was still counted as missing). */
-      const id = m.chk || m.key, first = !lost && !c.seen.has(id);
+      const id = m.chk || m.key, first = !lost && !m.uncounted && !c.seen.has(id);
       if (first) { c.seen.add(id); c.all++; }
       if (had) { if (first) c.had++; if (hide) continue; } else if (lost) { if (hide) continue; } else if (first) c.shown++;
       if (m.vanish) continue;   // counted as had (the Bellbeast's wish, done), but no pin
@@ -1175,6 +1184,9 @@
       if (!p) continue;
       placed.set(m.key, { x: p.x, y: p.y, lift: m.rests ? REST : 0 });
       if (focusSet ? !inFocus : !on.has(m.under || m.layer)) continue;   // under: the layer whose switch shows it
+      /* One mark per water of the fishing's (js/app-reelbugs.js reelMarks, `spotOf`): a species' own best
+         mark takes it; a water's own mark shows only where nothing shown has taken it yet. */
+      if (m.spotOf != null && !focusSet) { if (m.layer === 'reelspot' && waters.has(m.spotOf)) continue; waters.add(m.spotOf); }
       if (FINE.has(m.layer) && !had && !lost) { const k = ((R.roomOf(m.scene) || {}).scene || m.key) + '|' + m.layer; const f = fine.get(k) || { ...p, m, n: 0 }; f.n++; fine.set(k, f); }
       items.push({ m, p: { x: p.x, y: p.y }, had, lost });
     }
