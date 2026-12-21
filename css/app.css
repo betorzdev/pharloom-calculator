@@ -1025,6 +1025,8 @@ kbd {
 .imp-still { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; }
 .imp-figure { height: calc(var(--sp-16) * 2.25); width: auto; margin-bottom: var(--sp-3); transition: opacity var(--dur-slow) var(--ease), filter var(--dur-slow) var(--ease); }
 .imp-figure.is-fallen { height: calc(var(--sp-16) * 1.75); }
+/* shared.dat read (js/app-feats.js): Completion's picture, at most its 128 px. */
+.imp-figure.is-feat { height: calc(var(--sp-16) * 1.75); }
 .imp-drop.is-drag .imp-figure { filter: drop-shadow(0 0 18px color-mix(in oklab, var(--spotlight) 45%, transparent)); }
 .imp-drop[data-state="reading"] .imp-figure { opacity: 0.45; }
 .imp-drop-title, .imp-drop-drag { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); letter-spacing: var(--track-title); color: var(--ink-strong); }
@@ -1528,7 +1530,8 @@ kbd {
 /* The tabs (design/27b-progress-variants.html, 1 D; the third, Tasks, design/75, 3 A): cards, each
    with its own picture of how far you are. The game selects with value, not hue: the open one white
    on the picked grey. On a phone a card keeps its figure, not the words after it (.pg-tab-x). */
-.pg-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); max-width: calc(var(--column) + var(--sp-16) * 2); margin: var(--sp-2) auto var(--sp-4); }
+/* Four since the Achievements (design/149, 1 A): wider, so each card keeps its words; two by two on a phone. */
+.pg-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); max-width: calc(var(--column) + var(--sp-16) * 6); margin: var(--sp-2) auto var(--sp-4); }
 .pg-tab {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-1) var(--sp-4);
   padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); color: var(--muted); text-align: left;
@@ -1548,6 +1551,50 @@ kbd {
 .pg-tab[aria-selected="true"] .pg-tab-art img { filter: none; }
 .pg-tab[aria-selected="true"] .pg-tab-s { color: var(--ink-2); }
 .pg-tab:not([aria-selected="true"]) .pg-ring::before { opacity: 0.6; }
+/* The Achievements tab (design/149, all A; js/app-feats.js): what's left in this game, each with the
+   game's own picture (greyed until earned, as the game's locked ones), its name and condition, and
+   how far, where or how long on the right; then what only a new game earns; then the earned, a
+   shelf of pictures. Over them shared.dat's line and, while it runs, the 30 hours' clock. */
+.ach { max-width: calc(var(--column) + var(--sp-16) * 2); margin: 0 auto; display: grid; gap: var(--sp-6); }
+.ach-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-row);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--label); }
+.ach-h-n { font-family: var(--font-num); letter-spacing: 0; color: var(--muted); }
+.ach-rows { list-style: none; margin: 0; padding: 0; }
+.ach-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-row); }
+.ach-ic { display: block; width: 56px; height: 56px; }
+.ach-row:not(.is-got) .ach-ic { filter: var(--missing-art); }
+.ach-name { margin: 0; font-family: var(--font-display); font-size: var(--fs-md); color: var(--ink-strong); }
+.ach-cond { margin: var(--sp-half) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.ach-tag { display: inline-block; margin-left: var(--sp-2); padding: 0 var(--sp-1); border: 1px solid var(--line-ctl); font-family: var(--font-body); font-size: var(--fs-2xs);
+  letter-spacing: var(--track-label); text-transform: uppercase; color: var(--label); vertical-align: middle; }
+.ach-left { display: grid; justify-items: end; gap: var(--sp-1); max-width: 260px; text-align: right; font-size: var(--fs-sm); color: var(--ink-2); }
+.ach-n { font-family: var(--font-num); color: var(--muted); }
+.ach-n b { font-size: var(--fs-lg); font-weight: 600; color: var(--ink-strong); }
+.ach-names { font-size: var(--fs-xs); color: var(--muted); }
+.ach-where { display: flex; align-items: center; gap: var(--sp-2); }
+.ach-bar { display: block; width: 120px; height: 3px; background: var(--ring-track); }
+.ach-bar i { display: block; height: 100%; background: var(--accent); }
+.ach-row.is-new .ach-left { color: var(--muted); }
+.ach-tick { color: var(--good); }
+.ach-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.ach-shelf img { display: block; width: 48px; height: 48px; }
+/* The clock: Speed Completion's picture, the time left in large figures, then the time and the 100% as bars. */
+.ach-clock { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); align-items: center; padding: var(--sp-4) var(--sp-6); border: 1px solid var(--accent-line); background: var(--picked); }
+.ach-clock-ic { grid-row: span 4; width: 112px; height: 112px; }
+.ach-clock-t { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--label); }
+.ach-clock-n { margin: 0; font-family: var(--font-num); font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; color: var(--ink-strong); }
+.ach-clock-n small { margin-left: var(--sp-2); font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.ach-clock-m { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-items: center; font-size: var(--fs-xs); color: var(--muted); }
+.ach-clock-m .ach-bar { width: 100%; }
+.ach-clock-m b { font-family: var(--font-num); font-weight: 600; color: var(--ink-2); }
+.ach-clock-also { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.ach-clock-also img { width: 32px; height: 32px; }
+/* shared.dat: a dashed line until added, a plain one after. */
+.ach-shared { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px dashed var(--line-ctl); font-size: var(--fs-sm); color: var(--ink-2); }
+.ach-shared-t { flex: 1; }
+.ach-file { font-family: var(--font-num); color: var(--ink-strong); }
+.ach-shared-bad { display: block; margin-top: var(--sp-1); color: var(--bad); }
+.ach-shared.is-on { border-style: solid; border-color: var(--line-row); color: var(--muted); }
 /* What's left for the next Act (2 C): the step you're on with its picture, then one ring per
    part of it, the game's picture inside and the figure under; under each only what's missing. */
 /* The step in the game's own words (design/28, 1 A): what the pane «Tareas» (or the Journal) says
@@ -1877,6 +1924,16 @@ button.pg-rt-dia.is-box { padding: 0; cursor: pointer; }
   .pg-tab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: var(--sp-2); }
   .pg-tab-art { grid-row: auto; }
   .pg-tab-l { font-size: var(--fs-xs); letter-spacing: var(--track-label); }
+  .pg-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ach-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .ach-row .ach-ic { grid-row: span 2; width: 48px; height: 48px; }
+  .ach-left { grid-column: 2; justify-items: start; max-width: none; text-align: left; }
+  .ach-clock { gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); }
+  .ach-clock-ic { grid-row: span 2; width: 72px; height: 72px; }
+  .ach-clock-n { font-size: var(--fs-xl); }
+  .ach-clock-n small { display: block; margin-left: 0; }
+  .ach-clock-m, .ach-clock-also { grid-column: 1 / -1; }
+  .ach-shared { flex-wrap: wrap; }
 }
 .pg-count { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-md); color: var(--ink-strong); white-space: nowrap; }
 .pg-count .u { font-size: var(--fs-xs); font-style: normal; color: var(--muted); }
