@@ -1971,6 +1971,8 @@
       hjDone: 'Завершено',   // COMPLETED
       hjMarkSeen: 'Встречено',   // ENCOUNTERED
       hjNotesDefeat: 'Победите ещё {0}, чтобы закончить охотничьи заметки.',   // NOTES_DEFEAT
+      lureBase: 'Приманка для лескомёта',   // UI_POPUP_LINECASTERLURE
+      rbBench: 'Приманку можно сменить во время отдыха на скамейке.',   // EQUIP_BENCH_MSG_LURES
       invRelics: 'Реликвии',   // COLLECTION_HEADING_RELICDEALER
       invMementos: 'Сувениры',   // COLLECTION_HEADING_MOMENTOS
       invBase: 'Новая игра',   // PROFILE_NEW_GAME
