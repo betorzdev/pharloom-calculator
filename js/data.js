@@ -271,13 +271,13 @@
       attacks: [
         {
           id: 'spike',
-          name: { es: 'una púa', en: 'one spike' },
+          name: { es: 'una púa', en: 'one spike', pt: 'uma ponta', ru: 'один шип' },
           scale: 'kit',
           hits: [[[4, 1]], [[6, 1]], [[9, 1]], [[11, 1]], [[14, 1]]],
         },
         {
           id: 'full',
-          name: { es: 'golpe completo', en: 'full hit' },
+          name: { es: 'golpe completo', en: 'full hit', pt: 'golpe completo', ru: 'полный удар' },
           scale: 'kit',
           hits: [[[10, 1]], [[15, 1]], [[20, 1]], [[30, 1]], [[35, 1]]],
         },
@@ -386,7 +386,7 @@
         { scale: 'kit', hits: [[[6, 1]], [[10, 1]], [[13, 1]], [[17, 1]], [[20, 1]]] },
         {
           id: 'cloud',
-          name: { es: 'nube', en: 'cloud' },
+          name: { es: 'nube', en: 'cloud', pt: 'nuvem', ru: 'облако' },
           scale: 'kit',
           bonus: true,
           hits: [[[2, 5]], [[3, 5]], [[4, 5]], [[6, 5]], [[7, 5]]],
@@ -417,7 +417,7 @@
       attacks: [
         {
           id: 'original',
-          name: { es: 'Original', en: 'Original' },
+          name: { es: 'Original', en: 'Original', pt: 'Original', ru: 'Первоначальный' },
           desc: {
             es: 'Antigua arma de las Tejedoras, reparada a su forma original. Utiliza cartuchos de coraza y la propia seda del portador para disparar.',
             en: 'Ancient weapon of the Weavers, repaired to its original form. Uses shell canisters and the wielder\'s own Silk to fire.',
@@ -452,7 +452,7 @@
         },
         {
           id: 'forge',
-          name: { es: 'Hija de la Forja', en: 'Forge Daughter' },
+          name: { es: 'Hija de la Forja', en: 'Forge Daughter', pt: 'Filha da Forja', ru: 'Дочь Кузни' },
           desc: {
             es: 'Antigua arma de las Tejedoras, reparada y modificada por la Hija de la Forja. Utiliza cartuchos de coraza y la propia seda del portador para disparar.',
             en: 'Ancient weapon of the Weavers, repaired and modified by Forge Daughter. Uses shell canisters and the wielder\'s own Silk to fire.',
@@ -523,13 +523,13 @@
       attacks: [
         {
           id: 'high',
-          name: { es: 'rosario alto', en: 'high rosary' },
+          name: { es: 'rosario alto', en: 'high rosary', pt: 'rosário alto', ru: 'верхняя бусина' },
           scale: 'kit',
           hits: [[[2, 1]], [[3, 1]], [[4, 1]], [[6, 1]], [[7, 1]]],
         },
         {
           id: 'low',
-          name: { es: 'rosario bajo', en: 'low rosary' },
+          name: { es: 'rosario bajo', en: 'low rosary', pt: 'rosário baixo', ru: 'нижняя бусина' },
           scale: 'kit',
           hits: [[[1, 1]], [[2, 1]], [[2, 1]], [[3, 1]], [[3, 1]]],
         },
@@ -550,7 +550,7 @@
       attacks: [
         {
           id: 'spear',
-          name: { es: 'Lanza', en: 'Spear' },
+          name: { es: 'Lanza', en: 'Spear', pt: 'Haste', ru: 'Копьё' },
           scale: 'needle',
           hits: [
             [[5, 1], [3, 6]],
@@ -562,7 +562,7 @@
         },
         {
           id: 'bola',
-          name: { es: 'Boleadora', en: 'Bola' },
+          name: { es: 'Boleadora', en: 'Bola', pt: 'Boleadeira', ru: 'Бола' },
           scale: 'kit',
           hits: [
             [[5, 1], [3, 4]],
@@ -610,13 +610,13 @@
       attacks: [
         {
           id: 'direct',
-          name: { es: 'impacto directo', en: 'direct hit' },
+          name: { es: 'impacto directo', en: 'direct hit', pt: 'impacto direto', ru: 'прямое попадание' },
           scale: 'kit',
           hits: [[[7, 1]], [[11, 1]], [[15, 1]], [[20, 1]], [[24, 1]]],
         },
         {
           id: 'snare',
-          name: { es: 'trampa', en: 'snare' },
+          name: { es: 'trampa', en: 'snare', pt: 'armadilha', ru: 'ловушка' },
           scale: 'kit',
           hits: [[[25, 1]], [[40, 1]], [[55, 1]], [[70, 1]], [[85, 1]]],
         },
@@ -1197,7 +1197,7 @@
         },
         {
           id: 'extended',
-          name: { es: 'prolongada', en: 'extended' },
+          name: { es: 'prolongada', en: 'extended', pt: 'prolongada', ru: 'продлённая' },
           scale: 'needle',
           hits: [
             [[4, 4], [1, 1], [1, 6]],

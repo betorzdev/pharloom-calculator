@@ -179,7 +179,7 @@ What's read from the installed game (each script's header says how):
 |---|---|---|
 | `tools/extract-map.py` | `assets/map/`, `js/map.js` | The map's pieces and the rules that draw them |
 | `tools/door-map.py` | `assets/map/door.webp` | The map's picture on Your game without a save |
-| `tools/extract-graph.py` | `js/graph.js` | How the rooms connect |
+| `tools/extract-graph.py` | `js/graph.js`, `js/doors.js` | How the rooms connect, and where each door is on the map |
 | `tools/extract-entrances.py` | `kb/data/game/entrances.json` | Where each room's doors are, so what's inside an interior sits at its door on the Map |
 | `tools/extract-battles.py` | | The arenas, and how a save marks each gauntlet cleared |
 | `tools/extract-benches.py` | `js/benches.js`, `assets/benches/` | Which bench each bench room has, and the pictures drawn from the game |
@@ -196,6 +196,7 @@ What's read from the installed game (each script's header says how):
 | `tools/extract-wish-icons.py` | `assets/icons/wishes/`, `assets/icons/tasks/` | Each type of wish's emblem, and the pictures the pane «Tasks» draws by each wish and main objective |
 | `tools/extract-shops.py` | `js/shop.js` | What each vendor sells, for how much, and what each wish gives |
 | `tools/extract-text.py` | `kb/data/all_text.json` | The game's text dump, when the translator's hasn't caught up with a patch |
+| `tools/read-fsm.py` | | A PlayMaker FSM read as text (states, events, actions and their values), to check a rule in the game's own logic |
 
 `npm run data` then joins the shops into `js/how.js`: how to get each thing of the 100%.
 

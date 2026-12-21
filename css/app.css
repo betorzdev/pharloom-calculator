@@ -380,8 +380,9 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   content: ''; position: absolute; top: 50%; left: calc(var(--tools-gap) / -2 - 0.5px);
   width: 1px; height: var(--sp-4); transform: translateY(-50%); background: var(--line-ctl);
 }
-/* From 1100px the ask is the plaque in the bar (.nav-ask), and the header's link goes. */
-@media (min-width: 1100px) { .mh-support { display: none; } }
+/* From 1100px the ask is the plaque in the bar (.nav-ask), and under 900px the stop at the end of
+   the tabs (.nav-stop): the header's link only shows in between. */
+@media (min-width: 1100px), (max-width: 899px) { .mh-support { display: none; } }
 /* The repo's needs a little more, so the Spanish title stays in the middle. */
 @media (max-width: 1199px) { .mh-git { display: none; } }
 /* The ask (js/app.js, askLink; design/03-redesign.md, step 1d, fourth round): the game's rosaries,
@@ -400,8 +401,8 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The rosaries hop once when they first show (the bar's when the page opens, Your game's when it's
    arrived at) and on hover; still otherwise, and always with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .ask.is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
-  .ask:is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
+  :is(.ask, .nav-stop).is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
+  :is(.ask, .nav-stop):is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
 }
 @keyframes ask-hop { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
 @keyframes ask-hop-again { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
@@ -453,6 +454,9 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* Its last row: the code, privacy and the legal notice; one opened takes the whole row, under them. */
 .colophon-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1) var(--sp-4); }
 .colophon-row details[open] { flex-basis: 100%; order: 1; }
+/* «Your key» (js/app-premium.js footLink), only once a paid key is kept here: a link in the row. */
+.colophon .colophon-key { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); font-size: inherit; }
+.colophon .colophon-key:hover { color: var(--accent-ink); }
 .colophon .gh { display: inline-flex; align-items: center; gap: var(--sp-1); text-decoration: none; }
 .colophon .gh span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 /* The privacy notice, folded: its summary responds to the finger, so it takes the links' accent; open,
@@ -591,6 +595,25 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The ask at the right of the tabs (.ask, above); under 1100px the header's link is there instead. */
 .nav > .nav-ask { margin-left: auto; align-self: center; }
 @media (max-width: 1099px) { .nav > .nav-ask { display: none; } }
+/* On a phone (under 900px) the ask is the tab row's last stop (js/app.js, stopLink; design/03-redesign.md,
+   step 1d, fifth round): the rosaries over the word, in the plaque's thin frame, after a thin rule.
+   The bar keeps its height and stays on top. */
+.nav-stop { display: none; }
+@media (max-width: 899px) {
+  .nav-tabs > .nav-stop {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; align-self: center;
+    min-height: 44px; padding: var(--sp-half) var(--sp-2); margin-left: var(--sp-1);
+    border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg);
+    font-size: var(--fs-xs); line-height: 1.2; letter-spacing: var(--track-label); color: var(--ink-strong); text-decoration: none; white-space: nowrap;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .nav-stop::before {
+    content: ''; position: absolute; top: 50%; left: calc(var(--sp-2) * -1 - 1px); width: 1px; height: var(--sp-6);
+    transform: translateY(-50%); background: var(--line-ctl);
+  }
+  .nav-stop img { width: 22px; height: 22px; object-fit: contain; transform-origin: 50% 100%; }
+  .nav-stop:is(:hover, :focus-visible) { border-color: var(--filigree); }
+}
 /* The phone's fold (js/app.js, renderNav): the Build tab and the second rows only show there. */
 .nav-tools, .nav-sub { display: none; }
 
@@ -1025,6 +1048,8 @@ kbd {
 .imp-still { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; }
 .imp-figure { height: calc(var(--sp-16) * 2.25); width: auto; margin-bottom: var(--sp-3); transition: opacity var(--dur-slow) var(--ease), filter var(--dur-slow) var(--ease); }
 .imp-figure.is-fallen { height: calc(var(--sp-16) * 1.75); }
+/* shared.dat read (js/app-feats.js): Completion's picture, at most its 128 px. */
+.imp-figure.is-feat { height: calc(var(--sp-16) * 1.75); }
 .imp-drop.is-drag .imp-figure { filter: drop-shadow(0 0 18px color-mix(in oklab, var(--spotlight) 45%, transparent)); }
 .imp-drop[data-state="reading"] .imp-figure { opacity: 0.45; }
 .imp-drop-title, .imp-drop-drag { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); letter-spacing: var(--track-title); color: var(--ink-strong); }
@@ -1192,6 +1217,93 @@ kbd {
 .ho-ask-acts { display: flex; justify-content: center; margin: 0; }
 /* Free mode's question: no list above, its two answers side by side. */
 .ho-ask-acts.is-two { flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-4); }
+/* The paid extras (js/app-premium.js; design/150: 1 A, 2 B, 3 B, 5 A, 6 A). A locked button keeps
+   its look, a small round lock on its icon's corner; the free try is a tag by it; the plate is the
+   centred pause-menu dialog above, with the three extras as tiles, the one asked for lit as the
+   game selects (white on grey, no hue). */
+.pm-padlock { display: block; width: 100%; height: 100%; }
+.pm-badge {
+  position: absolute; top: calc(var(--sp-2) * -1); left: calc(var(--sp-2) * -1); display: grid; place-items: center;
+  width: calc(var(--sp-4) - 1px); height: calc(var(--sp-4) - 1px); border-radius: 50%; background: var(--scene-bg); border: 1px solid var(--line-ctl);
+  color: var(--ink-strong); pointer-events: none;
+}
+.pm-badge .pm-padlock { width: var(--sp-2); height: calc(var(--sp-2) + 1px); }
+.pm-ico { position: relative; display: inline-grid; flex: none; }
+.ho-btn { position: relative; }
+.ho-btn .pm-badge { top: calc(var(--sp-3) * -1); left: auto; right: calc(var(--sp-3) * -1); }
+.imp-bench-flow { position: relative; }
+.imp-bench-flow .pm-badge { top: auto; bottom: calc(var(--sp-4) * -1); left: 50%; transform: translateX(-50%); }
+.imp-sync-v { position: relative; }
+.imp-sync-v .pm-badge { position: static; margin-left: var(--sp-2); }
+.pm-try { margin-left: var(--sp-2); vertical-align: 1px; }
+.save-act .pm-try { letter-spacing: var(--track-label); }
+.imp-bench-try { margin: 0; }
+.mh-live .pm-left { color: var(--muted); font-weight: 400; }
+.mh-live.is-locked .pm-padlock { width: var(--sp-2); height: calc(var(--sp-2) + 1px); }
+.mh-save-short .pm-count { display: none; }
+.pm-plate { display: grid; justify-items: center; gap: var(--sp-4); }
+.pm-plate:not([open]) { display: none; }
+.pm-plate.ho-dialog { width: min(calc(100vw - var(--sp-6)), calc(var(--sp-16) * 7)); max-height: calc(100dvh - var(--sp-4)); overflow: auto; }
+.pm-body { display: grid; justify-items: center; gap: var(--sp-4); width: 100%; }
+.pm-plate .ho-close { position: absolute; top: var(--sp-2); right: var(--sp-2); }
+.pm-h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-strong); text-align: center; }
+.pm-three { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pm-tile { display: grid; justify-items: center; align-content: start; gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); border: 1px solid var(--line-row); color: var(--muted); text-align: center; }
+.pm-tile b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink-2); line-height: 1.3; }
+.pm-tile span { font-size: var(--fs-xs); line-height: 1.35; }
+.pm-tile.is-on { border-color: var(--ink-2); background: var(--picked); color: var(--ink-2); }
+.pm-tile.is-on b { color: var(--ink-strong); }
+.pm-art { display: grid; place-items: center; height: var(--sp-16); color: var(--ink-2); }
+.pm-tile.is-on .pm-art { color: var(--ink-strong); }
+.pm-art .imp-rest { position: relative; display: block; width: calc(var(--sp-16) - 2px); height: var(--sp-16); }
+.pm-art .imp-rest img { position: absolute; }
+.pm-also { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); width: 100%; margin: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid transparent; font-size: var(--fs-xs); color: var(--muted); }
+.pm-also .ho-glyph { flex: none; width: var(--sp-4); height: var(--sp-4); }
+.pm-also.is-on { border-color: var(--ink-2); background: var(--picked); color: var(--ink-strong); }
+.pm-art-marks { display: grid; grid-template-columns: repeat(4, var(--sp-3)); gap: var(--sp-2); }
+.pm-art-marks i { width: var(--sp-3); height: var(--sp-3); transform: rotate(45deg) scale(0.8); border: 1px solid currentColor; }
+.pm-art-marks i.is-on { background: currentColor; }
+.pm-price { display: flex; align-items: baseline; justify-content: center; gap: var(--sp-2); margin: 0; }
+.pm-price b { font-family: var(--font-num); font-size: var(--fs-2xl); font-weight: 600; color: var(--ink-strong); }
+.pm-price span { font-size: var(--fs-xs); color: var(--muted); }
+.pm-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3) var(--sp-8); margin: 0; }
+.pm-acts .text-btn { font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-ctl); }
+.pm-acts a.btn { text-decoration: none; }
+.pm-key { display: grid; gap: var(--sp-2); width: 100%; margin: 0; }
+.pm-key-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-4); }
+.pm-key input {
+  flex: 1 1 calc(var(--sp-16) * 4); min-width: 0; min-height: var(--ctl); padding: 0 var(--sp-3); background: var(--well); border: 1px solid var(--well-line);
+  color: var(--ink-strong); font-family: var(--font-num); font-size: var(--fs-sm);
+}
+.pm-key input::placeholder { color: var(--ink-idle); }
+.pm-key input:focus-visible { outline: none; border-color: var(--accent-line); }
+.pm-key.is-bad input { border-color: var(--bad); }
+.pm-key .btn { flex: none; }
+.pm-key-msg { margin: 0; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
+.pm-key.is-bad .pm-key-msg { color: var(--bad); }
+.pm-ok { display: grid; justify-items: center; gap: var(--sp-2); text-align: center; }
+.pm-ok-mark { display: grid; place-items: center; width: calc(var(--sp-12) - var(--sp-1)); height: calc(var(--sp-12) - var(--sp-1)); transform: rotate(45deg); border: 1px solid var(--ink-strong); background: var(--picked); }
+.pm-ok-mark svg { width: calc(var(--sp-4) + var(--sp-half)); transform: rotate(-45deg); color: var(--ink-strong); }
+.pm-ok .pm-h { margin-top: var(--sp-2); }
+.pm-ok p { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.pm-spin { width: var(--sp-3); height: var(--sp-3); border: 1.5px solid var(--line-ctl); border-top-color: var(--ink-strong); border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pm-spin { animation: pm-spin 0.9s linear infinite; }
+}
+@keyframes pm-spin { to { transform: rotate(360deg); } }
+@media (max-width: 779px) {
+  .mh-save-short:has(.pm-count) { position: relative; }
+  .mh-save-short .pm-count { display: block; position: absolute; top: calc(100% + 2px); right: 0; white-space: nowrap; color: var(--ink-2); }
+}
+@media (max-width: 539px) {
+  .pm-three { grid-template-columns: 1fr; }
+  .pm-tile { grid-template-columns: var(--sp-16) minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; gap: 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); }
+  .pm-tile .pm-art { grid-row: span 2; height: var(--sp-12); width: var(--sp-16); }
+  .pm-tile .pm-art .imp-rest { width: calc(var(--sp-12) - 2px); height: var(--sp-12); }
+  .pm-tile   .pm-tile   .pm-tile .pm-art-marks { grid-template-columns: repeat(4, var(--sp-2)); gap: var(--sp-1); }
+  .pm-tile .pm-art-marks i { width: var(--sp-2); height: var(--sp-2); }
+  .pm-plate, .pm-body { gap: var(--sp-3); }
+}
 @media (max-width: 699px) {
   .ho-btn, .save-act.is-phone { display: none; }
   /* The header's profile is the figure and a short word there: the phone sits by Hornet, taking no width. */
@@ -1528,7 +1640,8 @@ kbd {
 /* The tabs (design/27b-progress-variants.html, 1 D; the third, Tasks, design/75, 3 A): cards, each
    with its own picture of how far you are. The game selects with value, not hue: the open one white
    on the picked grey. On a phone a card keeps its figure, not the words after it (.pg-tab-x). */
-.pg-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); max-width: calc(var(--column) + var(--sp-16) * 2); margin: var(--sp-2) auto var(--sp-4); }
+/* Four since the Achievements (design/149, 1 A): wider, so each card keeps its words; two by two on a phone. */
+.pg-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); max-width: calc(var(--column) + var(--sp-16) * 6); margin: var(--sp-2) auto var(--sp-4); }
 .pg-tab {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-1) var(--sp-4);
   padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); color: var(--muted); text-align: left;
@@ -1548,6 +1661,50 @@ kbd {
 .pg-tab[aria-selected="true"] .pg-tab-art img { filter: none; }
 .pg-tab[aria-selected="true"] .pg-tab-s { color: var(--ink-2); }
 .pg-tab:not([aria-selected="true"]) .pg-ring::before { opacity: 0.6; }
+/* The Achievements tab (design/149, all A; js/app-feats.js): what's left in this game, each with the
+   game's own picture (greyed until earned, as the game's locked ones), its name and condition, and
+   how far, where or how long on the right; then what only a new game earns; then the earned, a
+   shelf of pictures. Over them shared.dat's line and, while it runs, the 30 hours' clock. */
+.ach { max-width: calc(var(--column) + var(--sp-16) * 2); margin: 0 auto; display: grid; gap: var(--sp-6); }
+.ach-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0; padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line-row);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--label); }
+.ach-h-n { font-family: var(--font-num); letter-spacing: 0; color: var(--muted); }
+.ach-rows { list-style: none; margin: 0; padding: 0; }
+.ach-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line-row); }
+.ach-ic { display: block; width: 56px; height: 56px; }
+.ach-row:not(.is-got) .ach-ic { filter: var(--missing-art); }
+.ach-name { margin: 0; font-family: var(--font-display); font-size: var(--fs-md); color: var(--ink-strong); }
+.ach-cond { margin: var(--sp-half) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.ach-tag { display: inline-block; margin-left: var(--sp-2); padding: 0 var(--sp-1); border: 1px solid var(--line-ctl); font-family: var(--font-body); font-size: var(--fs-2xs);
+  letter-spacing: var(--track-label); text-transform: uppercase; color: var(--label); vertical-align: middle; }
+.ach-left { display: grid; justify-items: end; gap: var(--sp-1); max-width: 260px; text-align: right; font-size: var(--fs-sm); color: var(--ink-2); }
+.ach-n { font-family: var(--font-num); color: var(--muted); }
+.ach-n b { font-size: var(--fs-lg); font-weight: 600; color: var(--ink-strong); }
+.ach-names { font-size: var(--fs-xs); color: var(--muted); }
+.ach-where { display: flex; align-items: center; gap: var(--sp-2); }
+.ach-bar { display: block; width: 120px; height: 3px; background: var(--ring-track); }
+.ach-bar i { display: block; height: 100%; background: var(--accent); }
+.ach-row.is-new .ach-left { color: var(--muted); }
+.ach-tick { color: var(--good); }
+.ach-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.ach-shelf img { display: block; width: 48px; height: 48px; }
+/* The clock: Speed Completion's picture, the time left in large figures, then the time and the 100% as bars. */
+.ach-clock { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); align-items: center; padding: var(--sp-4) var(--sp-6); border: 1px solid var(--accent-line); background: var(--picked); }
+.ach-clock-ic { grid-row: span 4; width: 112px; height: 112px; }
+.ach-clock-t { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--label); }
+.ach-clock-n { margin: 0; font-family: var(--font-num); font-size: var(--fs-2xl); font-weight: 600; line-height: 1.1; color: var(--ink-strong); }
+.ach-clock-n small { margin-left: var(--sp-2); font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.ach-clock-m { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-items: center; font-size: var(--fs-xs); color: var(--muted); }
+.ach-clock-m .ach-bar { width: 100%; }
+.ach-clock-m b { font-family: var(--font-num); font-weight: 600; color: var(--ink-2); }
+.ach-clock-also { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.ach-clock-also img { width: 32px; height: 32px; }
+/* shared.dat: a dashed line until added, a plain one after. */
+.ach-shared { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px dashed var(--line-ctl); font-size: var(--fs-sm); color: var(--ink-2); }
+.ach-shared-t { flex: 1; }
+.ach-file { font-family: var(--font-num); color: var(--ink-strong); }
+.ach-shared-bad { display: block; margin-top: var(--sp-1); color: var(--bad); }
+.ach-shared.is-on { border-style: solid; border-color: var(--line-row); color: var(--muted); }
 /* What's left for the next Act (2 C): the step you're on with its picture, then one ring per
    part of it, the game's picture inside and the figure under; under each only what's missing. */
 /* The step in the game's own words (design/28, 1 A): what the pane «Tareas» (or the Journal) says
@@ -1877,6 +2034,16 @@ button.pg-rt-dia.is-box { padding: 0; cursor: pointer; }
   .pg-tab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: var(--sp-2); }
   .pg-tab-art { grid-row: auto; }
   .pg-tab-l { font-size: var(--fs-xs); letter-spacing: var(--track-label); }
+  .pg-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ach-row { grid-template-columns: 48px minmax(0, 1fr); }
+  .ach-row .ach-ic { grid-row: span 2; width: 48px; height: 48px; }
+  .ach-left { grid-column: 2; justify-items: start; max-width: none; text-align: left; }
+  .ach-clock { gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); }
+  .ach-clock-ic { grid-row: span 2; width: 72px; height: 72px; }
+  .ach-clock-n { font-size: var(--fs-xl); }
+  .ach-clock-n small { display: block; margin-left: 0; }
+  .ach-clock-m, .ach-clock-also { grid-column: 1 / -1; }
+  .ach-shared { flex-wrap: wrap; }
 }
 .pg-count { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--fs-md); color: var(--ink-strong); white-space: nowrap; }
 .pg-count .u { font-size: var(--fs-xs); font-style: normal; color: var(--muted); }
@@ -2943,7 +3110,7 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
 .mp.is-full .mp-stage { position: fixed; z-index: 4; inset: 0; width: auto; margin: 0; display: block; }
 .mp.is-full .mp-view { height: 100%; }
 .mp.is-full .mp-big { display: none; }
-.mp.is-full .mp-find { position: absolute; order: 0; top: var(--sp-3); left: var(--sp-3); margin: 0; padding: 0; width: auto; right: calc(var(--ctl-sm) * 3 + var(--sp-3) * 2 + var(--sp-2)); max-width: 26rem; }
+.mp.is-full .mp-find { position: absolute; order: 0; top: var(--sp-3); left: var(--sp-3); margin: 0; padding: 0; width: auto; right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-3) * 2 + var(--sp-2)); max-width: 26rem; }
 .mp.is-full .mp-tools { top: var(--sp-3); }
 html:has(.mp.is-full) { overflow: hidden; }
 .mp-float { background: color-mix(in oklab, var(--scene-bg) 88%, transparent); border: 1px solid var(--line-ctl); }
@@ -2959,7 +3126,7 @@ html:has(.mp.is-full) { overflow: hidden; }
 .mp-found-none { padding: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); color: var(--muted); }
 /* The focus (App.mapFocus): in the search's place, what the marks are, ‹ i of n › and its way
    out, a labelled button (design/96, 1 A); as wide as it needs, short of the zoom's buttons. */
-.mp-find.mp-focus { width: auto; max-width: calc(100% - var(--ctl-sm) * 4 - var(--sp-3) * 3); }
+.mp-find.mp-focus { width: auto; max-width: calc(100% - var(--ctl-sm) * (4 + var(--rt-n, 0)) - var(--sp-3) * 3); }
 .mp-focus { display: flex; align-items: center; gap: var(--sp-1); min-height: var(--ctl-sm); padding: 0 var(--sp-1) 0 var(--sp-3);
   background: color-mix(in oklab, var(--scene-bg) 88%, transparent); border: 1px solid var(--line-ctl); font-size: var(--fs-sm); color: var(--ink); }
 .mp-focus-t { display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; }
@@ -2970,6 +3137,30 @@ html:has(.mp.is-full) { overflow: hidden; }
 .mp-focus .mp-focus-x { flex: none; min-height: calc(var(--ctl-sm) - var(--sp-2)); margin-left: var(--sp-2); padding: 0 var(--sp-3); border: 1px solid var(--line-ctl); font-size: var(--fs-sm); color: var(--ink); white-space: nowrap; }
 .mp-focus :is(.mp-focus-go, .mp-focus-x):is(:hover, :focus-visible) { color: var(--ink-strong); background: var(--veil); }
 .mp-tools { position: absolute; z-index: 4; top: var(--sp-3); right: var(--sp-3); display: flex; border: 1px solid var(--line-ctl); background: color-mix(in oklab, var(--scene-bg) 88%, transparent); }
+/* The route to 100% (design/151-route-study.md, all A): its button the tools' last (one more for the
+   search and the focus to leave room for), a silk thread from Hornet through the doors to the next
+   five marks, numbered on them; the rest of the way faint, its stops numbered knots; a ride (a
+   station's, the sea's, the caravan's) dotted between two rings. Thin at any zoom. */
+.mp.has-route { --rt-n: 1; }
+.mp-route .ic { margin: auto; }
+.mp-route[aria-pressed="true"] { color: var(--ink-strong); background: var(--picked); }
+.rt { pointer-events: none; }
+.rt path { fill: none; vector-effect: non-scaling-stroke; }
+.rt-way { stroke: var(--silk); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px var(--focus-glow)); }
+.rt-ride { stroke: var(--silk); stroke-width: 1.2px; stroke-linecap: round; stroke-dasharray: 2 4; opacity: .55; }
+.rt :is(.rt-way, .rt-ride).is-later { stroke-width: 1.4px; opacity: .38; filter: none; }
+.rt-stn circle { stroke: var(--silk); stroke-width: .06px; fill: var(--scene-bg); }
+.rt-n { pointer-events: none; }
+.rt-n circle { fill: var(--silk); stroke: var(--scene-bg); stroke-width: .05px; }
+.rt-n text { font-family: var(--font-num); font-size: .38px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--scene-bg); }
+.rt-knot circle { fill: var(--scene-bg); stroke: var(--ink-2); }
+.rt-knot text { font-size: .3px; fill: var(--ink-2); }
+.rt-what { flex: none; font-family: var(--font-num); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+/* Progress's way to it, beside «Nearest first»: the round pin. */
+.pg-sort { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.pg-route { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line-ctl); border-radius: 50%; color: var(--ink-2); transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.pg-route .ic { width: 10px; }
+.pg-route:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
 .mp-tools button { width: var(--ctl-sm); height: var(--ctl-sm); font-family: var(--font-num); font-size: var(--fs-md); color: var(--ink-2); }
 .mp-tools button + button { border-left: 1px solid var(--line-ctl); }
 .mp-tools button:is(:hover, :focus-visible):not(:disabled) { color: var(--ink-strong); background: var(--veil); }
@@ -3244,20 +3435,21 @@ button.mp-chip:is(:hover, :focus-visible) { border-color: var(--accent-line); ba
 @keyframes mp-arrive { 0% { opacity: 1; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) { .mp-arrive { animation: none; opacity: 1; } }
 @media (max-width: 899px) {
-  .mp-find { width: auto; right: calc(var(--ctl-sm) * 3 + var(--sp-3) * 2); }   /* the zoom's three buttons (no large map here) */
+  .mp-find { width: auto; right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-3) * 2); }   /* the zoom's three buttons (no large map here), and the route's */
 }
 /* Whole on a phone the names would cover the map: they come with the zoom. */
 @media (max-width: 599px) {
   .mp-view:not(.is-zoomed) .mp-name { display: none; }
   /* Whole, the map is too short to float the search on: it goes above it. */
   .mp-stage { display: flex; flex-direction: column; }
-  .mp-find { position: static; order: -1; width: auto; margin: 0 var(--sp-3) var(--sp-2); padding-right: calc(var(--ctl-sm) * 3 + var(--sp-3)); }
+  .mp-find { position: static; order: -1; width: auto; margin: 0 var(--sp-3) var(--sp-2); padding-right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-3)); }
   /* The focus's line takes the whole width, the zoom's three buttons over its top right corner:
      its name beside them, whole (it wraps) with one thing's area under it as the card writes it
      (design/107, A), then ‹ i of n › and the way out (that at the right) on one row below them. */
   .mp-find.mp-focus { flex-wrap: wrap; width: auto; max-width: none; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); }
   .mp.is-full .mp-find.mp-focus { right: var(--sp-3); padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); }
-  .mp-focus-t { flex-basis: 100%; min-height: calc(var(--ctl-sm) - var(--sp-1)); padding-right: calc(var(--ctl-sm) * 3 + var(--sp-2)); }
+  .mp-focus-t { flex-basis: 100%; min-height: calc(var(--ctl-sm) - var(--sp-1)); padding-right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-2)); }
+  .rt-what { display: none; }
   .mp-focus-t > span { overflow: visible; white-space: normal; }
   .mp-focus-dot { display: none; }
   .mp-focus-a { display: block; font-size: var(--fs-xs); color: var(--muted); }
@@ -3467,6 +3659,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 /* The lure it bites, the game's own, in a ring of its colour; one in the net, the net where the tick goes. */
 .rb-lure { --rb-lure: var(--lure-lava); position: absolute; right: 2%; bottom: calc(var(--sp-half) * -1); display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid var(--rb-lure); border-radius: 50%; background: var(--scene-bg); }
 .rb-lure.is-lifeblood { --rb-lure: var(--lure-lifeblood); }
+.rb-lure.is-base { --rb-lure: var(--lure-base); }
+/* A second lure (Chask: water and lava), beside the first, towards the picture (step 6o). */
+.rb-lure.is-next { right: calc(2% + 42px + var(--sp-1)); }
 .rb-lure img { width: 30px; height: 30px; object-fit: contain; }
 .rb-netted { position: absolute; left: 8%; top: 0; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--accent-line); border-radius: 50%; background: var(--scene-bg); }
 .rb-netted img { width: 26px; height: 26px; object-fit: contain; }
@@ -3485,6 +3680,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-name { align-self: end; font-family: var(--font-display); font-size: var(--fs-sm); line-height: 1.25; color: var(--ink-strong); }
 .rb-tile:is(.is-given, .is-net) .rb-name { color: var(--muted); }
 .rb-where { display: grid; justify-items: center; align-content: start; gap: var(--sp-half); font-size: var(--fs-xs); line-height: 1.35; color: var(--muted); }
+/* The lure the save has on, by the list's switches: the Linecaster as the HUD draws it, and the lure's name (step 6o, 2 A). */
+.rb-on-v { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--ink-strong); }
+.rb-on-v img { width: 22px; height: 26px; object-fit: contain; }
 .rb-key { margin: 0 0 var(--sp-4); font-size: var(--fs-sm); color: var(--ink-2); text-align: center; }
 .rb-at { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .rb-at b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
@@ -3509,6 +3707,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .is-slot:has(.rb-where:empty) .rb-name { grid-row: 1 / span 2; align-self: center; }
 .is-slot .rb-lure { width: 34px; height: 34px; }
 .is-slot .rb-lure img { width: 24px; height: 24px; }
+.is-slot .rb-lure.is-next { right: calc(2% + 34px + var(--sp-half)); }
 .is-slot :is(.rb-tick, .rb-netted) { left: 0; top: 0; }
 .is-slot .rb-box { left: 0; top: var(--sp-2); }
 @media (max-width: 999px) {
@@ -3522,6 +3721,7 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .is-slot .rb-name { align-self: start; font-family: var(--font-body); font-size: var(--fs-2xs); line-height: 1.15; }   /* the longest word whole in a quarter of 390 */
   .is-slot .rb-lure { width: 26px; height: 26px; }
   .is-slot .rb-lure img { width: 18px; height: 18px; }
+  .is-slot .rb-lure.is-next { right: calc(2% + 26px + var(--sp-half)); }
   .is-slot :is(.rb-netted, .rb-tick, .rb-box) { width: 22px; height: 22px; }
   .is-slot .rb-box { top: 0; }
   .is-slot .rb-netted img { width: 16px; height: 16px; }
@@ -3619,21 +3819,20 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-art.is-missing img { filter: grayscale(0.35); }
 .rb-art .rb-lure { z-index: 1; right: -2%; bottom: 2%; width: 44px; height: 44px; }
 .rb-art .rb-lure img { width: 30px; height: 30px; }
+.rb-art .rb-lure.is-next { right: calc(-2% + 44px + var(--sp-1)); }
 .rb-waters { display: grid; gap: var(--sp-2); }
 .rb-waters .lbl { margin: 0; }
 .rb-waters ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
 .rb-waters li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: var(--sp-3); padding: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-sm); }
 .rb-waters li::before, .rb-waters li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(100% - 28px - var(--sp-3)); background: var(--line-row); }
 .rb-waters li::after { width: calc((100% - 28px - var(--sp-3)) * var(--p)); background: color-mix(in oklab, var(--tab) 80%, var(--silk)); }
+.rb-w-at { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; }
 .rb-waters li b { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink-strong); }
-.rb-all { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.rb-all { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
 .rb-all .ic { width: 10px; }
 .rb-facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line-row); font-size: var(--fs-xs); color: var(--ink-2); }
 .rb-facts li { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .rb-facts img { width: 26px; height: 26px; object-fit: contain; }
-.sh-pips { display: inline-flex; gap: var(--sp-1); }
-.sh-pips i { width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--ink-2); }
-.sh-pips i.on { background: var(--ink-2); }
 /* Its card on the Map: what else bites in that water, a row each, its way to its page. */
 .rb-c-l { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; }
 .rb-c-l .mp-ab { min-height: var(--sp-6); }
@@ -3647,6 +3846,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-c b { margin-left: auto; font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; font-size: var(--fs-xs); color: var(--ink-2); }
 .rb-c-t { color: var(--good); }
 .rb-c-lure { width: 20px; height: 20px; object-fit: contain; }
+/* A water's card with two lures: a list each, under its lure (step 6o, 3 A). */
+.rb-c-h { display: flex; align-items: center; gap: var(--sp-2); margin: var(--sp-2) 0 0; font-size: var(--fs-2xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--label); }
+.rb-c-h img { width: 18px; height: 18px; object-fit: contain; }
 .rb-c .is-had :is(.rb-c-n, b) { color: var(--muted); }
 .rb-c .is-had button > img:first-child { opacity: var(--mp-had-dim); }
 .rb-ab-n { color: var(--ink-strong); }
@@ -3668,8 +3870,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-thing { display: grid; justify-items: center; align-content: start; min-width: 0; }
 .rb-thing:focus { outline: none; }
 .rb-thing:focus-visible { outline: 1px solid var(--accent); outline-offset: var(--sp-2); }
-.rb-thing-art { display: grid; place-items: center; width: 100%; height: 178px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
-.rb-thing-art img { width: 156px; height: 156px; object-fit: contain; }
+/* The pictures are 99 to 132 px: capped under that, never drawn larger than their own pixels. */
+.rb-thing-art { display: grid; place-items: center; width: 100%; height: 124px; background: radial-gradient(closest-side, var(--area-spot), transparent); }
+.rb-thing-art img { max-width: 96px; max-height: 96px; object-fit: contain; }
 .rb-thing.is-had .rb-thing-art img { opacity: var(--mp-had-dim); }
 .rb-thing h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lg); line-height: 1.2; text-align: center; color: var(--ink-strong); }
 .rb-thing-n { display: inline-flex; align-items: center; gap: var(--sp-1); margin: var(--sp-half) 0 var(--sp-2); font-size: var(--fs-xs); color: var(--muted); }
@@ -3688,9 +3891,9 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
   .rb-side { flex: 1 0 100%; justify-content: center; margin-right: 0; }
   .rb-loot-key { flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin-bottom: var(--sp-4); }
   .rb-things { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
-  .rb-thing { grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
-  .rb-thing-art { grid-row: 1 / span 2; width: 112px; height: 108px; }
-  .rb-thing-art img { width: 108px; height: 108px; }
+  .rb-thing { grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--sp-3); justify-items: start; align-items: center; }
+  .rb-thing-art { grid-row: 1 / span 2; width: 88px; height: 84px; }
+  .rb-thing-art img { max-width: 72px; max-height: 72px; }
   .rb-thing h3 { align-self: end; text-align: left; font-size: var(--fs-md); }
   .rb-thing-n { align-self: start; }
   .rb-loot { grid-column: 1 / -1; }

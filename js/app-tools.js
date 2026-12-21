@@ -300,7 +300,7 @@
     // Hornet as the HUD shows her: her masks drawn, the spool with its silk, what a Bind heals.
     const masks = r.health.masks, silk = r.silk.spool, heals = r.health.bind.heals;
     const hud = `<div class="ct-hud">
-        <span class="ct-masks" role="img" aria-label="${esc(num(masks) + ' ' + t('cat_masks'))}">${'<img src="assets/hud/mask.png" alt="">'.repeat(masks)}</span>
+        <span class="ct-masks" role="img" aria-label="${esc(t('chMasks', { n: num(masks) }))}">${'<img src="assets/hud/mask.png" alt="">'.repeat(masks)}</span>
         <span class="ct-spool" title="${esc(t('ctCasts', { n: num(r.silk.casts), c: num(r.silk.skill) }))}"><img src="assets/hud/spool.png" alt=""><b>${num(silk)}</b><span class="sr-only">${esc(t('invSilk'))}</span></span>
         ${r.health.bind.fails ? `<span class="ct-heal">${esc(t('ctBindFails'))}</span>`
     : `<span class="ct-heal" title="${esc(t('ctBindSub', { parts: r.health.bind.parts.map((p) => num(p)).join(' + '), s: num(r.health.bind.seconds, 2) }))}">${esc(t('ctBindHeals', { n: num(heals) }))}</span>`}</div>`;

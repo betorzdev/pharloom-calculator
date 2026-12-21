@@ -20,7 +20,7 @@
   const num = (n) => App.NF[0].format(n);
   const hours = (s) => t('runHours', { h: num(Math.floor(s / 3600)) });
   const pct = (p) => num(p) + App.pctSpace();
-  const locale = () => (prefs.lang === 'es' ? 'es-ES' : 'en-GB');
+  const locale = () => SS.i18n.locale();
   const dayOf = (d) => { try { return d.toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
   const ymd = (s) => { const [y, m, d] = String(s).split('/').map(Number); return y && m && d ? dayOf(new Date(y, m - 1, d)) : ''; };
 
@@ -295,6 +295,8 @@
     run.on = !run.on;
     stop(); run.done = false; run.t = null; run.shown = -1;
     if (run.on) track('run-open');
+    // The route to 100% (js/app-map.js) draws its thread to marks the mode hides: it ends here.
+    if (run.on && App.mapApi && App.mapApi.route && App.mapApi.route()) { actions.mapFocusOff(); return; }
     render();
   };
   actions.runPlay = () => {

@@ -123,6 +123,8 @@
      the game's walls don't read that small. */
   const PIN = (n) => `assets/map/pins/${n}.webp`, ICON = (n) => `assets/map/icons/${n}.webp`, FACE = (id) => `assets/icons/journal/${id}.webp`;
   const L = (id, name, art) => ({ id, name, art });
+  // A lure's mark among js/spots.js EXTRAS, by the flag that has it (hasLavaLure, HasLocketLure): its name, the game's.
+  const lureAt = (flag) => SP.EXTRAS.findIndex((x) => x[2][0] === 'flag' && x[2][1] === flag);
   const PIECE_NAME = { flea: 'kind_flea', needle: 'cat_needle', 'silk-heart': 'kind_silkHeart', 'old-heart': 'kind_oldHearts', melody: 'kind_melodies' };
   const piece = (k) => L(k, () => (PIECE_NAME[k] ? t(PIECE_NAME[k]) : itemName(k)), pieceIcon(k));
   const LAYERS = [
@@ -183,8 +185,11 @@
     L('wall', () => t('mapExtra_wall'), null),   // the glyph
     L('bead', () => t('mapExtra_beads'), 'assets/icons/extras/rosary-bead.webp'),
     L('masked', () => t('mapExtra_hidden'), null),   // the glyph
-    // Sea of Sorrow's fishing, each species at its best water, and what isn't a species, once each (js/app-reelbugs.js reelMarks).
-    L('reelbug', () => t('navReelbugs'), 'assets/icons/tools/linecaster.webp'),
+    /* Sea of Sorrow's fishing, each species at its best water, and what isn't a species, once each (js/app-reelbugs.js reelMarks):
+       the species by the lure they bite (design/03-redesign.md, step 6o), a layer each in the set Reelbugs, each named
+       there by its lure (`legend`) and elsewhere (a search's line) as Reelbugs. */
+    ...[['base', () => t('lureBase'), 'assets/map/icons/t_cast_reel_lure_basic.webp'], ['lava', () => pick(SP.EXTRAS[lureAt('hasLavaLure')][4]), 'assets/map/icons/t_cast_reel_lure_lava.webp'],
+      ['lifeblood', () => pick(SP.EXTRAS[lureAt('HasLocketLure')][4]), 'assets/map/icons/t_cast_reel_lure_locket.webp']].map(([k, name, art]) => ({ ...L('reel-' + k, () => t('navReelbugs'), art), legend: name })),
     L('reelonce', () => t('rbOther'), 'assets/icons/items/pristine-core.webp'),
     L('cocoon', () => t('mapLayer_cocoon'), PIN('shade_pin')),
     L('journal', () => t('mapLayer_journal'), ICON('hornet_inv_pane_icons_0003_journal')),
@@ -197,6 +202,7 @@
     L('doing', () => t('mapLayer_doing'), 'assets/icons/wishes/hunt.webp'),
   ];
   const LAYER = new Map(LAYERS.map((l) => [l.id, l]));
+  const REEL_LAYERS = ['reel-base', 'reel-lava', 'reel-lifeblood'];
   /* The sets: one switch in the selector for several layers, its caret opening them one by one
      (the sibling's, design/24 there). */
   const SETS = { relics: { name: () => t('mapSet_relics'), art: 'assets/icons/extras/bone-scroll.webp', layers: RELICS },
@@ -204,7 +210,9 @@
     // The two currencies, each with its caches (and the rosaries' loose beads).
     coin: { name: () => t('mapExtra_rosaries'), art: 'assets/icons/items/rosary-string.webp', layers: ['rosaries', 'rosary-cache', 'bead'] },
     shard: { name: () => t('mapExtra_shards'), art: 'assets/icons/items/shard-bundle.webp', layers: ['shards', 'shard-cache'] },
-    abilities: { name: () => t('cat_arts'), art: 'assets/icons/arts/swift-step.webp', layers: ['arts', 'arts-other'] } };
+    abilities: { name: () => t('cat_arts'), art: 'assets/icons/arts/swift-step.webp', layers: ['arts', 'arts-other'] },
+    // The reelbugs, by the lure they bite (step 6o, 4 A).
+    reelbug: { name: () => t('navReelbugs'), art: 'assets/icons/tools/linecaster.webp', layers: REEL_LAYERS } };
   /* The selector's groups, in this order (design/03-redesign.md, step 6, the groups and the
      switches' contents, and the legend's groups: Albert's choices); what counts for the 100% in the
      first two and the Everbloom. Eva's rewards are the Crest pane's; Places is the game's map key
@@ -314,7 +322,8 @@
       prefs.mapDoing = true;
       savePrefs();
     }
-    if (Array.isArray(prefs.mapLayers)) return prefs.mapLayers.flatMap((k) => (k === 'tools' ? ['tools-red', 'tools-blue', 'tools-yellow'] : [k])).filter((k) => LAYER.has(k));
+    // The reelbugs were one layer before they went by lure (step 6o): the three where it was.
+    if (Array.isArray(prefs.mapLayers)) return prefs.mapLayers.flatMap((k) => (k === 'tools' ? ['tools-red', 'tools-blue', 'tools-yellow'] : k === 'reelbug' ? REEL_LAYERS : [k])).filter((k) => LAYER.has(k));
     // The earlier switches (mapKinds, mapPlaces), kept where they said something.
     const on = new Set(FIRST_ON);
     if (Array.isArray(prefs.mapKinds)) for (const k of ['mask-shard', 'spool-fragment', 'memory-locket', 'craftmetal', 'pale-oil', 'flea']) if (!prefs.mapKinds.includes(k)) on.delete(k);
@@ -948,7 +957,7 @@
     const own = App.game(), from = own || (App.freeGame ? App.freeGame() : null);
     // The very game it was made from (a render's one reading, js/app-saves.js): nothing to compare.
     if (cache && from && cache.from === from && cache.lang === prefs.lang) return cache;
-    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length, (own.reelOnce || []).length]
+    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length, (own.reelOnce || []).length, own.lure]
       : from, prefs.lang]);
     if (!cache || cache.stamp !== stamp) {
       const g = own || (App.freeView ? App.freeView() : null);
@@ -1128,7 +1137,7 @@
      (a reelbug's waters, js/app-reelbugs.js); `m.others` how many more you lack there (a water's; never
      `more`, which is an extra's own data). */
   const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
-        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? COUNT_DISC(num(m.n)) : m.others && !cls.includes(' is-had') ? COUNT_DISC('+' + num(m.others)) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${ringOf(m.key)}</g>`;
+        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? COUNT_DISC(num(m.n)) : m.others && !cls.includes(' is-had') ? COUNT_DISC('+' + num(m.others)) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${routeNum(m.key)}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
   // One shape in the mark's units, drawn round a point (TICK_AT); the card's seal draws it centred (design/120, 1 A).
   const TICK_AT = (x, y) => `<circle${x || y ? ` cx="${n2(x)}" cy="${n2(y)}"` : ''} r="0.22"/><path d="M${n2(x - 0.11)} ${n2(y)} L${n2(x - 0.03)} ${n2(y + 0.08)} L${n2(x + 0.12)} ${n2(y - 0.09)}"/>`;
@@ -1154,7 +1163,7 @@
   // Per layer: how many there are, how many had, how many show. REST: a resting mark's lift.
   const REST = 0.53;
   function layout(list, g, own, on) {
-    const count = {}, items = [], fine = new Map(), placed = new Map(), act = actShown(own);
+    const count = {}, items = [], fine = new Map(), placed = new Map(), act = actShown(own), waters = new Set();
     for (const m of list) {
       const inFocus = !!focusSet && focusSet.keys.includes(m.key);
       if (!inFocus && !passes(m, g, own, act)) continue;
@@ -1167,7 +1176,7 @@
          Bells, the Bell Beast's spots) count once (design/03-redesign.md, step 6, the switches' contents).
          What the game took away isn't missing any more: out of the total too, as Progress leaves out the
          gauntlets gone (19-Dec-2026: hidden with Show Completed off, it was still counted as missing). */
-      const id = m.chk || m.key, first = !lost && !c.seen.has(id);
+      const id = m.chk || m.key, first = !lost && !m.uncounted && !c.seen.has(id);
       if (first) { c.seen.add(id); c.all++; }
       if (had) { if (first) c.had++; if (hide) continue; } else if (lost) { if (hide) continue; } else if (first) c.shown++;
       if (m.vanish) continue;   // counted as had (the Bellbeast's wish, done), but no pin
@@ -1175,6 +1184,9 @@
       if (!p) continue;
       placed.set(m.key, { x: p.x, y: p.y, lift: m.rests ? REST : 0 });
       if (focusSet ? !inFocus : !on.has(m.under || m.layer)) continue;   // under: the layer whose switch shows it
+      /* One mark per water of the fishing's (js/app-reelbugs.js reelMarks, `spotOf`): a species' own best
+         mark takes it; a water's own mark shows only where nothing shown has taken it yet. */
+      if (m.spotOf != null && !focusSet) { if (m.layer === 'reelspot' && waters.has(m.spotOf)) continue; waters.add(m.spotOf); }
       if (FINE.has(m.layer) && !had && !lost) { const k = ((R.roomOf(m.scene) || {}).scene || m.key) + '|' + m.layer; const f = fine.get(k) || { ...p, m, n: 0 }; f.n++; fine.set(k, f); }
       items.push({ m, p: { x: p.x, y: p.y }, had, lost });
     }
@@ -1438,9 +1450,13 @@
   const corners = (d) => `<svg class="ic is-lg" width="16" height="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   const FULL_IN = corners('M1.5 4.5 V1.5 H4.5 M7.5 1.5 H10.5 V4.5 M10.5 7.5 V10.5 H7.5 M4.5 10.5 H1.5 V7.5');
   const FULL_OUT = corners('M4.5 1.5 V4.5 H1.5 M10.5 4.5 H7.5 V1.5 M7.5 10.5 V7.5 H10.5 M1.5 7.5 H4.5 V10.5');
+  // The route's button (design/151, 2 A): a needle and its silk thread.
+  const THREAD = '<svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13.5 2.5 L5 11"/><ellipse cx="13" cy="3" rx="1.1" ry="1.8" transform="rotate(45 13 3)"/><path d="M5 11 C2 14 1.5 9 4.5 9.5 S8 14 3 14.5"/></svg>';
 
   App.screens.map = (sec) => {
     delete prefs.mapAct; delete prefs.mapReach;   // the two filters' choices, from before they went: gone with the next save of the prefs
+    // The route worked out again for another game (a save read again, another slot, the language).
+    if (focusSet && focusSet.route && focusSet.route.list !== all().list) { const r = routeNow(); focusSet = r ? { ...focusSet, keys: r.legs.slice(0, RT.NEXT).map((l) => l.key), name: t('mapRoute'), i: 0, fit: true, route: r } : null; }
     const { list, g, own } = all();
     // «Your run» (js/app-run.js): the map as the game drew it at a moment of the run, with no marks.
     const runG = own && App.runMap ? App.runMap(own) : null, mapG = runG || own;
@@ -1535,20 +1551,22 @@
       </section>`;
     const big = !!prefs.mapBig;
     const fsTitle = esc(t(full ? 'mapFullExit' : 'mapFullScreen'));
+    const routeCan = App.mapRouteCan();
     const tools = `<div class="mp-tools" role="group" aria-label="${esc(t('mapZoom'))}">${own && App.runTool ? App.runTool(!!runG) : ''}
         <button type="button" data-act="mapZoom" data-value="in" aria-label="${esc(t('mapCloser'))}" title="${esc(t('mapCloser'))}">+</button>
         <button type="button" data-act="mapZoom" data-value="out" aria-label="${esc(t('mapFurther'))}" title="${esc(t('mapFurther'))}">−</button>
         <button type="button" class="mp-big" data-act="mapBig" aria-pressed="${big}" aria-label="${esc(t(big ? 'mapSmall' : 'mapFull'))}" title="${esc(t(big ? 'mapSmall' : 'mapFull'))}">${big ? '⤡' : '⤢'}</button>
-        <button type="button" class="mp-full" data-act="mapFull" aria-pressed="${full}" aria-label="${esc(t('mapFullScreen'))}" title="${fsTitle}">${full ? FULL_OUT : FULL_IN}</button></div>`;
+        <button type="button" class="mp-full" data-act="mapFull" aria-pressed="${full}" aria-label="${esc(t('mapFullScreen'))}" title="${fsTitle}">${full ? FULL_OUT : FULL_IN}</button>${routeCan ? `
+        <button type="button" class="mp-route" data-act="mapRoute" aria-pressed="${!!(focusSet && focusSet.route)}" aria-label="${esc(t('mapRoute'))}" title="${esc(t('mapRoute'))}">${THREAD}</button>` : ''}</div>`;
     const search = focusSet ? focusBar() : `<div class="mp-find"><label class="search">${App.lens}<input type="search" data-change="mapFind" placeholder="${esc(t(matchMedia('(max-width: 599px)').matches ? 'mapFindShort' : 'mapFind'))}" aria-label="${esc(t('mapFind'))}" autocomplete="off"></label>
         <ul class="mp-found" hidden></ul></div>`;
-    const frame = (viewBox, namesHtml, marksHtml, legendHtml) => `<div class="mp${big ? ' is-big' : ''}${full ? ' is-full' : ''}">${brackets}${screenHead(esc(t('navMap')))}
+    const frame = (viewBox, namesHtml, marksHtml, legendHtml) => `<div class="mp${big ? ' is-big' : ''}${full ? ' is-full' : ''}${routeCan ? ' has-route' : ''}">${brackets}${screenHead(esc(t('navMap')))}
       <div class="mp-stage">
         <div class="mp-view">
           <canvas class="mp-canvas" aria-hidden="true"></canvas>
           <div class="mp-move"><svg class="mp-svg" viewBox="${viewBox}" role="img" aria-label="${esc(t('mapAlt'))}">
             <defs><radialGradient id="mp-plate"><stop offset="0"/><stop offset="0.6"/><stop offset="1"/></radialGradient></defs>
-            <g class="mp-names">${namesHtml}</g><g class="mp-marks">${marksHtml}</g>
+            <g class="mp-names">${namesHtml}</g>${focusSet && focusSet.route ? '<g class="rt" aria-hidden="true"></g>' : ''}<g class="mp-marks">${marksHtml}</g>
           </svg>${hornet}</div>
         </div>
         ${search}${tools}
@@ -1564,7 +1582,7 @@
     // The view as it was, once the screen shows; or the thing another screen asked for.
     requestAnimationFrame(() => {
       applyView();
-      if (focusSet && focusSet.fit) { focusSet.fit = false; fitTo(focusSet.keys); ringOn(focusSet.i < 0 ? focusSet.keys : [focusSet.keys[0]]); tidyTags(); }
+      if (focusSet && focusSet.fit) { focusSet.fit = false; fitTo(focusSet.keys, focusSet.route ? [focusSet.route.start].filter(Boolean) : []); ringOn(focusSet.i < 0 ? focusSet.keys : [focusSet.keys[0]]); tidyTags(); }
       if (pending) { const k = pending; pending = ''; focusOn(k); }
     });
   };
@@ -1702,6 +1720,139 @@
     }
     App.mapFocus(keys, f.name);
   }
+  /* ── The route to 100% (design/151-route-study.md; Albert's picks, all A) ──
+     A focus (the Map's own): what of the 100% the legend and the Act let through can be had now,
+     and the first step of what waits (the Wishwall or the person a wish is taken from, the boss,
+     the key), ordered from Hornet's point by js/route.js: the next NEXT with their marks, numbered,
+     a silk thread through the doors the way takes; the rest a faint thread with numbered knots.
+     What has no way there yet (an island with no boat) waits. On from the thread in the Map's
+     tools and Progress's round pin beside «Nearest first»; with nothing of the 100% left, neither. */
+  const RT = SS.route, RQS = (SS.requires || {}).WISHES || {};
+  // A wish that can be taken now: not this game's to miss, the wishes it waits for done, and what
+  // js/requires.js says it waits for met (as the cards check it: by the save's own flag).
+  function wishOpen(q, g, own) {
+    if (App.wishShut(q, own) || (App.wishWaits && App.wishWaits(wishOf(q), g).length)) return false;
+    const met = (r) => !!own.needsRead && r.check != null && (own.needs || []).includes(r.check);
+    const reqs = RQS[q] || [], alts = new Map();
+    for (const r of reqs) if (r.alt) alts.set(r.alt, (alts.get(r.alt) || false) || met(r));
+    return reqs.every((r) => (r.alt ? alts.get(r.alt) : met(r)));
+  }
+  // What of the 100% the route is about: what the switches and the Act show, still to have.
+  const routeMarks = (list, g, own) => {
+    const on = new Set(layersOn()), act = actShown(own);
+    return list.filter((m) => HUNDRED.includes(m.layer) && on.has(m.layer) && left(m) && m.scene && passes(m, g, own, act));
+  };
+  function routeStops(list, g, own) {
+    const by = byKey(), stops = new Map(), wait = [];
+    for (const m of routeMarks(list, g, own)) {
+      const id = m.chk || m.key, s = stops.get(id) || { id, places: [], wait: [] };
+      stops.set(id, s);
+      const needs = needsOf(m.key, own).filter((n) => !n.met);
+      (needs.length ? s.wait : s.places).push({ key: m.key, scene: m.scene, needs });
+    }
+    for (const s of stops.values()) if (!s.places.length) { wait.push(s); stops.delete(s.id); }
+    // A waiting thing's first step: where what it waits for is had or done, a mark that can be had now.
+    const can = (k) => { const x = by.get(k); return left(x) && x.scene && !needsOf(k, own).some((n) => !n.met) ? k : null; };
+    const firsts = new Map();
+    for (const s of wait) {
+      for (const n of s.wait[0].needs) {
+        let ks = [];
+        if (n.kind === 'act') continue;
+        if (n.kind === 'wish' && n.q) {
+          // Taken: its errand's marks (what it asks for), else whoever takes it back; else where it's taken, once it can be.
+          const errand = list.filter((x) => x.quest === n.q && (x.layer === 'doing' || x.layer === 'qitem') && left(x) && x.scene).map((x) => x.key);
+          if ((own.taken || []).includes(n.q)) ks = errand.length ? errand : [n.to].filter((k) => left(by.get(k)));
+          else if (wishOpen(n.q, g, own)) ks = [n.to].filter((k) => left(by.get(k)) && by.get(k).scene);
+        } else ks = String(n.to || '').split(',').map(can).filter(Boolean).slice(0, 1);
+        if (!ks.length) continue;
+        const id = 'u:' + ks.join(',');
+        if (!stops.has(id) && !firsts.has(id)) firsts.set(id, { id, places: ks.map((k) => ({ key: k, scene: by.get(k).scene })) });
+      }
+    }
+    // A first step that is a stop already (a boss that is both) goes once.
+    const keys = new Set([...stops.values()].flatMap((s) => s.places.map((p) => p.key)));
+    for (const f of firsts.values()) if (!f.places.some((p) => keys.has(p.key))) stops.set(f.id, f);
+    return { stops: [...stops.values()], waiting: wait.length };
+  }
+  function routeOf() {
+    const { list, g, own } = all();
+    // From Hornet as the Map draws her; where it draws her nowhere (Act 3's waking, Tut_05), from her
+    // scene's room, else from the first stop.
+    const from = own && R.sceneIn(own), start = own && (R.restPoint(own, R.pinsOn(own)) || R.roomOf(from));
+    if (!RT || !from) return null;
+    const t0 = performance.now();
+    const { stops, waiting } = routeStops(list, g, own);
+    const t1 = performance.now();
+    const D = RT.distances(own.lit), { legs, none } = RT.order(from, stops, D.dist);
+    const t2 = performance.now();
+    if (!legs.length) return null;
+    let at = from, pt = start ? { x: start.x, y: start.y } : null;
+    const out = legs.map(({ place }) => {
+      const m = byKey().get(place.key), q = m.fix || pointOf(m) || R.roomOf(place.scene) || pt, p = q && { x: q.x, y: q.y };
+      const leg = { key: place.key, from: pt, to: p, way: pt && p ? RT.ways(pt, p, R.path(at, place.scene, own.lit, D.from(at))) : { runs: [], rides: [] } };
+      at = place.scene; pt = leg.to;
+      return leg;
+    }).filter((l) => l.to);
+    if (!out.length) return null;
+    // ms: how long its stops, order and ways took (for a check in the browser, App.mapApi.route()).
+    return { list, legs: out, waiting: waiting + none.length, start: start && { x: start.x, y: start.y }, ms: [t1 - t0, t2 - t1, performance.now() - t2].map(Math.round) };
+  }
+  /* The route as it stands, worked out once per game, switches and Act, at the click (20 to 100 ms on
+     a desktop, four times that on a phone: too much for every drawing of the Map). The buttons show
+     with anything of the 100% left that the switches show; with all of it waiting (nothing to have
+     now, no first step to take), the route is a plain focus on what's left, each card saying why. */
+  let routeMemo = null;
+  function routeNow() {
+    const c = all(), stamp = layersOn().join() + '|' + actShown(c.own);
+    if (!routeMemo || routeMemo.list !== c.list || routeMemo.stamp !== stamp) routeMemo = { list: c.list, stamp, r: routeOf() };
+    return routeMemo.r;
+  }
+  App.mapRouteCan = () => { const { list, g, own } = all(); return !!RT && !!own && routeMarks(list, g, own).length > 0; };
+  function routeOn() {
+    const r = routeNow();
+    if (!r) { const { list, g, own } = all(); App.mapFocus(own ? routeMarks(list, g, own).map((m) => m.key) : [], t('mapRoute')); return; }
+    if (App.runOff) App.runOff();   // the route needs its marks: out of «Your run», as focusMarks does
+    focusSet = { keys: r.legs.slice(0, RT.NEXT).map((l) => l.key), name: t('mapRoute'), area: '', i: 0, fit: true, route: r };
+    pick1('');
+    pending = '';
+    if (prefs.view === 'map') render(); else App.go('map');
+  }
+  // A mark's number on the route, inside its own <g>, so it stays on the mark wherever the grid puts it.
+  const routeNum = (key) => {
+    const i = focusSet && focusSet.route ? focusSet.keys.indexOf(key) : -1;
+    return i < 0 ? '' : `<g class="rt-n" aria-hidden="true"><circle cx="-0.44" cy="-0.44" r="0.3"/><text x="-0.44" y="-0.42">${num(i + 1)}</text></g>`;
+  };
+  /* The thread, at each settled view (applyView): from Hornet through the doors to each mark as it's
+     drawn (its grid and spread move it a little); rides dotted between two rings. */
+  function drawRoute(m) {
+    const gr = m.querySelector(':scope > .rt'), r = focusSet && focusSet.route;
+    if (!gr || !r) return;
+    const drawn = (key) => {
+      const el = m.querySelector(`.mp-mk[data-mk="${CSS.escape(key)}"]`), a = el && el._at;
+      if (!a) return null;
+      const b = baseOf(el);
+      return { x: b.x + a.k * a.ox, y: b.y + a.k * a.oy };
+    };
+    const pts = r.legs.map((l, i) => (i < RT.NEXT && drawn(l.key)) || l.to);
+    const stamp = pts.map((p) => `${n2(p.x)},${n2(p.y)}`).join(' ');
+    if (gr._stamp === stamp) return;
+    gr._stamp = stamp;
+    const arc = (a, b) => {
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
+      return `M${n2(a.x)},${n2(a.y)} Q${n2(mx - dy * 0.2)},${n2(my + dx * 0.2)} ${n2(b.x)},${n2(b.y)}`;
+    };
+    const ring = (p) => `<g class="rt-stn" style="transform:translate(${n2(p.x)}px,${n2(p.y)}px) scale(var(--k,1))"><circle r="0.16"/></g>`;
+    let ways = '', rides = '', rings = '', knots = '';
+    r.legs.forEach((l, i) => {
+      const later = i >= RT.NEXT ? ' is-later' : '', from = i ? pts[i - 1] : r.start, to = pts[i];
+      // Its ends where the marks are drawn (the way was worked out from their points).
+      const at = (p) => (p === l.from ? from : p === l.to ? to : p);
+      for (const run of l.way.runs) ways += `<path class="rt-way${later}" d="${RT.curve(run.map(at))}"/>`;
+      for (const [a, b] of l.way.rides) { rides += `<path class="rt-ride${later}" d="${arc(at(a), at(b))}"/>`; rings += (a === l.from ? '' : ring(at(a))) + (b === l.to ? '' : ring(at(b))); }
+      if (later) knots += `<g class="rt-n rt-knot" style="transform:translate(${n2(to.x)}px,${n2(to.y)}px) scale(var(--k,1))"><circle r="0.24"/><text y="0.015">${num(i + 1)}</text></g>`;
+    });
+    gr.innerHTML = rides + ways + rings + knots;
+  }
   function focusBar() {
     const f = focusSet, n = f.keys.length;
     const b = (dir, label, glyph) => `<button type="button" class="mp-focus-go" data-act="mapFocusStep" data-value="${dir}" aria-label="${esc(label)}" title="${esc(label)}">${glyph}</button>`;
@@ -1710,13 +1861,15 @@
     // One thing's area comes apart from its name: «name · area» on one line, under the name on a
     // phone, where the name wraps whole (design/107, A).
     const area = f.area ? `<span class="mp-focus-a"><span class="mp-focus-dot"> · </span>${esc(f.area)}</span>` : '';
-    return `<div class="mp-find mp-focus${n < 2 ? ' is-one' : ''}" role="group" aria-label="${esc([f.name, f.area].filter(Boolean).join(' · '))}"><span class="mp-focus-t">${App.pin}<span>${esc(f.name)}${area}</span></span>
-        ${n < 2 ? '' : `${b(-1, t('mapFocusPrev'), '‹')}<span class="mp-focus-n">${esc(t('mapFocusOf', { i: f.i < 0 ? '–' : num(f.i + 1), n: num(n) }))}</span>${b(1, t('mapFocusNext'), '›')}`}
+    // The route's: its thread, and how many stops and how many things wait.
+    const what = f.route ? `<span class="rt-what">${esc(t(f.route.legs.length === 1 ? 'mapRouteStop' : 'mapRouteStops', { n: num(f.route.legs.length) }))}${f.route.waiting ? ' · ' + esc(t('mapRouteWait', { n: num(f.route.waiting) })) : ''}</span>` : '';
+    return `<div class="mp-find mp-focus${n < 2 ? ' is-one' : ''}" role="group" aria-label="${esc([f.name, f.area].filter(Boolean).join(' · '))}"><span class="mp-focus-t">${f.route ? THREAD : App.pin}<span>${esc(f.name)}${area}</span></span>
+        ${what}${n < 2 ? '' : `${b(-1, t('mapFocusPrev'), '‹')}<span class="mp-focus-n">${esc(t('mapFocusOf', { i: f.i < 0 ? '–' : num(f.i + 1), n: num(n) }))}</span>${b(1, t('mapFocusNext'), '›')}`}
         <button type="button" class="mp-focus-x" data-act="mapFocusOff">${esc(t('mapFocusOff'))}</button></div>`;
   }
-  // The view around the focus's marks, a little room round them, never closer than a quarter of the map.
-  function fitTo(keys) {
-    const { m } = nodes(), pts = keys.map((k) => placed.get(k)).filter(Boolean);
+  // The view around the focus's marks (and the route's start, Hornet), a little room round them, never closer than a quarter of the map.
+  function fitTo(keys, also = []) {
+    const { m } = nodes(), pts = [...keys.map((k) => placed.get(k)), ...also].filter(Boolean);
     if (!m || !pts.length) return;
     const r = boxOf(m), fit = fitView(r.width, r.height), ratio = r.height / r.width;
     const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y), pad = fit.w / 10;
@@ -1916,6 +2069,7 @@
     if (r.width * (window.devicePixelRatio || 1) / vb.w > 1) wantFine = true;
     composeMap(r);
     for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
+    drawRoute(m);
     paintCard();
   }
   /* The pins' size on screen: about 22 px with the whole map (18 on a phone), up to a quarter more
@@ -1951,6 +2105,7 @@
     m._spread = '';
     d.x = vb.x; d.y = vb.y; d.w = vb.w;
     for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
+    drawRoute(m);
   }
   /* The marks' figures (m.tag): of those that meet, or would cover another mark, the first in the
      focus's order stays; closer up there's room for the rest. Once a frame, once the view has settled. */
@@ -2200,7 +2355,7 @@
     };
     // A wish, by its quest; to take (tpl) or done first. One by its WISHES index (a main objective checked by a flag has no quest).
     const wishNeed = (q, tpl) => { const i = wishOf(q);
-      add({ kind: 'wish', name: i >= 0 ? pick(CO.WISHES[i][4]) : pick(QU.CHAIN[q].name), icon: wishIcon(i), to: wishTo(q, list, g, own), tpl,
+      add({ kind: 'wish', q, name: i >= 0 ? pick(CO.WISHES[i][4]) : pick(QU.CHAIN[q].name), icon: wishIcon(i), to: wishTo(q, list, g, own), tpl,
         met: tpl ? (own && ((own.taken || []).includes(q) || (own.quests || []).includes(q))) : wishDone(g, q) }); };
     const wishNeedAt = (i) => { const q = questOf(i);
       if (q && QU.CHAIN[q]) wishNeed(q); else add({ kind: 'wish', name: pick(CO.WISHES[i][4]), icon: wishIcon(i), to: null, met: !!g && g.wishes.includes(i) }); };
@@ -2294,7 +2449,8 @@
         if (r.tpl && tos.includes(key)) return;
         // Nor a wish this game can't have: Liquid Lacquer waits for Queen's Egg, but not in Steel Soul (Liquid_Lacquer_(Wish).wiki).
         if (r.kind === 'wish' && CO.WISHES.some((w, i) => w[4].en === r.name.en && App.wishShut(questOf(i), own))) return;
-        add({ kind: r.kind || 'other', name, icon: reqIcon(r, tos[0] && list.find((x) => x.key === tos[0])), to: tos.length ? tos.join(',') : null, n: r.n, tpl: r.tpl,
+        const wi = r.kind === 'wish' ? CO.WISHES.findIndex((w) => w[4].en === r.name.en) : -1;
+        add({ kind: r.kind || 'other', q: wi >= 0 ? questOf(wi) : undefined, name, icon: reqIcon(r, tos[0] && list.find((x) => x.key === tos[0])), to: tos.length ? tos.join(',') : null, n: r.n, tpl: r.tpl,
           alt: r.alt || null, grp: r.alt ? 'rq' + li : null, met: !!own && !!own.needsRead && r.check != null && (own.needs || []).includes(r.check) });
       }));
     }
@@ -2984,6 +3140,12 @@
     // Another screen's "on the map" button.
     mapShow(node) { App.mapShow(node.dataset.value); },
     mapFocusGroup(node) { focusGroup(node.dataset.value); },
+    // The route to 100%: on, or off when it's on (the Map's thread button pressed again).
+    mapRoute(node) {
+      if (focusSet && focusSet.route && prefs.view === 'map') { actions.mapFocusOff(); return; }
+      App.track('route', { from: node.closest('.mp') ? 'map' : 'progress' });
+      routeOn();
+    },
     // The Ruined Tool's card: the places it's repaired in, as a focus (js/spots.js VARIANTS).
     mapShotSee(node) { const ks = node.dataset.value.split(','), m = all().list.find((x) => x.key === ks[0]); App.mapFocus(ks, m ? m.name : ''); },
     mapBeast(node) { App.mapBeast(node.dataset.value); },
@@ -3021,7 +3183,7 @@
     el.style.setProperty('--py', p.y + 'px');
     placeMark(el, at.k, at.ox, at.oy);
   }
-  App.mapApi = { LAYER, LAYERS, OWN_ONLY, layersOn, pointOf, toMap, nodes, focusOn, needsOf, pick: pick1, picked: () => picked, list: () => all().list, byKey, placed: () => placed,
+  App.mapApi = { LAYER, LAYERS, OWN_ONLY, layersOn, pointOf, toMap, nodes, focusOn, needsOf, pick: pick1, picked: () => picked, list: () => all().list, byKey, placed: () => placed, route: () => focusSet && focusSet.route,
     view: () => vb, dirty: () => { cache = null; }, moveMark, bookOf: bookOfFoe,
     // The view moved to a point at the zoom it has (js/app-run.js follows the run on a phone).
     centre: (x, y) => { if (!vb) return; vb = { ...vb, x: x - vb.w / 2, y: y - vb.h / 2 }; applyView(); } };

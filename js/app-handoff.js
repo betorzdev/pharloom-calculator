@@ -39,7 +39,7 @@
   const PHONE = '<svg class="ho-phone" viewBox="0 0 10 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="8" height="12" rx="1.5"/><path d="M4 11 H6"/></svg>';
   const CAMERA = '<svg class="ho-cam" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4 H5 L6.5 1.8 H11.5 L13 4 H16.5 V12.5 H1.5 Z"/><circle cx="9" cy="8.2" r="2.7"/></svg>';
   const CORNERS = brackets.replace(/<span class="frame-line"[^>]*><\/span>/, '');
-  const locale = () => (prefs.lang === 'es' ? 'es-ES' : 'en-GB');
+  const locale = () => SS.i18n.locale();
   const whenOf = (ms) => { try { return new Date(ms).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
   // Footworn loads on its own (async): an event waits for it a few seconds, then goes or is dropped.
   function tell(o) {
@@ -72,10 +72,20 @@
     }
     return d.match(/../g).map((h) => parseInt(h, 16));
   }
-  const button = (where) => (where === 'head'
-    ? `<button type="button" class="ho-btn" data-act="handoff" data-value="head" aria-haspopup="dialog" aria-expanded="${open === 'head'}" title="${esc(t('handoff'))}" aria-label="${esc(t('handoff'))}">${GLYPH}</button>`
-    : `<button type="button" class="save-act is-phone" data-act="handoff" data-value="${where}" aria-haspopup="dialog" aria-expanded="${open === where}"
-        aria-label="${esc(t('saveSlot', { n: where }) + ': ' + t('handoff'))}">${FLEURS}${GLYPH.replace('ho-glyph', 'save-ico')}<span class="save-act-t">${esc(t('handoffShort'))}</span></button>`);
+  /* A paid extra once its free code is used (js/app-premium.js): the lock on its icon's corner,
+     and «Free try» on the profile's row while the free one is there. */
+  const PM = () => App.premium;
+  const paid = App.paid;   // js/app.js: fixed there, taken once here; with the premium's scripts missing it says locked
+  const locked = () => !paid('qr');
+  // The free code: the game it was shown for (its keys' text), while its plate stays open. Only that one.
+  let freeOne = '';
+  const button = (where) => {
+    const says = PM() ? PM().lockedSays('qr') : '', lock = (icon) => (PM() ? PM().lockIcon('qr', icon) : icon);
+    return where === 'head'
+      ? `<button type="button" class="ho-btn" data-act="handoff" data-value="head" aria-haspopup="dialog" aria-expanded="${open === 'head'}" title="${esc(t('handoff'))}" aria-label="${esc(t('handoff') + says)}">${lock(GLYPH)}</button>`
+      : `<button type="button" class="save-act is-phone" data-act="handoff" data-value="${where}" aria-haspopup="dialog" aria-expanded="${open === where}"
+        aria-label="${esc(t('saveSlot', { n: where }) + ': ' + t('handoff') + says)}">${FLEURS}${lock(GLYPH.replace('ho-glyph', 'save-ico'))}<span class="save-act-t">${esc(t('handoffShort'))}${PM() && PM().trial('qr') ? PM().tryTag(t('premiumTry')) : ''}</span></button>`;
+  };
   // The code, made once per slot as it is now (its keys' text), and kept until the slot changes.
   const made = { key: '', svg: '', link: '' };
   const keyOf = (snap) => JSON.stringify(snap || {});
@@ -112,6 +122,8 @@
   async function make(n) {
     const snap = slotSnap(n), key = keyOf(snap);
     if (!snap || made.key === key || making === key) return;
+    // The paid extra checked where the code is made: open (a key, or the switch off), or the free one, for its own game only.
+    if (locked() && freeOne !== key) return;
     making = key;
     try {
       const [Q, bytes] = await Promise.all([qrLib(), H.encode(snap, [...device(), n])]);
@@ -153,6 +165,8 @@
     if (open === null) return;
     const was = open;
     open = null;
+    freeOne = '';
+    Object.assign(made, { key: '', svg: '', link: '' });   // made again next time, through the check
     for (const p of document.querySelectorAll('.ho-plate')) p.remove();
     for (const b of document.querySelectorAll('[data-act="handoff"]')) b.setAttribute('aria-expanded', 'false');
     if (focus) { const b = document.querySelector(`[data-act="handoff"][data-value="${was}"]`); if (b) b.focus(); }
@@ -164,6 +178,10 @@
       close();
       const n = v === 'head' ? App.activeSlot() : v, snap = slotSnap(n);
       if (!offered(n, snap)) return;
+      // Its free code used: the plate, and after the key, the code as asked.
+      if (locked()) { if (PM()) PM().plate('qr', () => { App.render(); const b = document.querySelector(`[data-act="handoff"][data-value="${v}"]`); if (b) actions.handoff(b); }); return; }
+      // The free one: used now, and good for this game while this plate stays open (a new save in it isn't a second code).
+      if (PM() && PM().trial('qr')) { PM().useQr(); freeOne = keyOf(snap); }
       open = v;
       node.setAttribute('aria-expanded', 'true');
       node.insertAdjacentHTML('afterend', plate(n, snap));

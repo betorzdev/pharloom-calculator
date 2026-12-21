@@ -29,7 +29,15 @@ Song_Tower_01's Travel Control), the Cradle's only way on foot, without which a 
 Terminus with no Ventrica station open reached nothing. A ride with no way back is an event, not
 a way (a Slab Fly's cage carries Hornet to the Slab, a memory or a boss's arena ends, an ending).
 Not in it: the Bellways and the Ventrica, which aren't doors (js/rooms.js adds the stations a
-save has opened). """
+save has opened).
+
+And where each door is, into js/doors.js (design/151-route-study.md, for the Map's route): a
+TransitionPoint's position in its scene (its Transform and its parents', their scale; no door is
+rotated), placed on the map as js/rooms.js mapPoint places a point: the scene's own room in js/map.js,
+its size from kb/data/game/pickups.json (tools/extract-pickups.py). "from>to" in lower case → the
+points of from's doors to to, in the map's pixels. A door in a scene the map doesn't draw (an
+interior) has no point. The two sides of a doorway land a couple of pixels apart (median 2.1 px on
+21-Dec-2026). """
 import json, os, re, struct, sys
 import UnityPy
 
@@ -37,6 +45,8 @@ UnityPy.config.FALLBACK_UNITY_VERSION = '6000.0.50f1'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'js', 'graph.js')
+DOORS_OUT = os.path.join(ROOT, 'js', 'doors.js')
+PICKUPS = os.path.join(ROOT, 'kb', 'data', 'game', 'pickups.json')
 
 
 def rides_of(tt, names_set):
@@ -60,6 +70,37 @@ def rides_of(tt, names_set):
     return out
 
 
+def world_xy(objs, go):
+    """A GameObject's position in its scene: its Transform's, carried up through its parents' (their
+    position and scale)."""
+    o = objs.get(go)
+    if o is None:
+        return None
+    comps = o.read_typetree().get('m_Component', [])
+    tid = comps[0]['component']['m_PathID'] if comps else 0
+    x = y = 0.0
+    while tid and tid in objs:
+        t = objs[tid].read_typetree()
+        p, sc = t['m_LocalPosition'], t['m_LocalScale']
+        x, y = x * sc['x'] + p['x'], y * sc['y'] + p['y']
+        tid = t['m_Father']['m_PathID']
+    return x, y
+
+
+def map_point(rooms, sizes, scene, x, y):
+    """js/rooms.js mapPoint: a point of a scene on the map, by its own room and its size."""
+    key = rooms.get(scene.lower())
+    size = sizes.get(scene.lower())
+    if not key or not size or not key[2] or not key[3] or not size[0] or not size[1]:
+        return None
+    p = [round(key[0] + x / size[0] * key[2], 1), round(key[1] + (1 - y / size[1]) * key[3], 1)]
+    # One well past its room's edge is a trigger the scene keeps off where Hornet goes (Bay_Fort_07's
+    # floor of trapdoors has one 560 px past its end, the sea's scenes others): no point.
+    if p[0] < key[0] - 10 or p[0] > key[0] + key[2] + 10 or p[1] < key[1] - 10 or p[1] > key[1] + key[3] + 10:
+        return None
+    return p
+
+
 def main(game):
     aa = os.path.join(game, 'Hollow Knight Silksong_Data', 'StreamingAssets', 'aa', 'StandaloneLinux64')
     scenes = os.path.join(aa, 'scenes_scenes_scenes')
@@ -68,11 +109,12 @@ def main(game):
     ids = {c: {k for k, v in classes.items() if v == c} for c in
            ('TransitionPoint', 'DoorTargetCondition', 'PlayerDataTestResponse', 'SceneAdditiveLoadConditional',
             'MazeController', 'PlayMakerFSM')}
-    out, extra, back, mazes, rides = {}, {}, set(), {}, {}
+    out, extra, back, mazes, rides, doors = {}, {}, set(), {}, {}, {}
     names = sorted(f[:-7] for f in os.listdir(scenes) if f.endswith('.bundle'))
     names_set = set(names)
     for i, name in enumerate(names):
         env = UnityPy.load(os.path.join(scenes, name + '.bundle'))
+        objs = {o.path_id: o for o in env.objects}
         to, dyn, cond, memory = set(), [], {}, set()
         # The objects named "Memory Scene" (their raw data holds the name), for their FSMs.
         for o in env.objects:
@@ -98,6 +140,10 @@ def main(game):
                     dyn.append(go)
                 elif t and t.lower() != name:
                     to.add(t)
+                if t and t != '[dynamic]' and t.lower() != name:
+                    xy = world_xy(objs, go)
+                    if xy:
+                        doors.setdefault(name, []).append((t.lower(), xy))
             elif kind == 'DoorTargetCondition':
                 cond.setdefault(go, set()).update(x for x in (tt.get('targetIfTrue'), tt.get('targetIfFalse')) if x)
             elif kind == 'PlayerDataTestResponse':
@@ -184,6 +230,35 @@ def main(game):
         f"  SS.graph = {data};\n"
         "  if (typeof module !== 'undefined' && module.exports) module.exports = SS.graph;\n})();\n")
     print(f'{len(GRAPH)} scenes with ways out, {edges} ways → js/graph.js ({os.path.getsize(OUT) // 1024} KB)')
+    write_doors(doors, src)
+
+
+def write_doors(doors, map_src):
+    """js/doors.js: each door's point on the map, "from>to" → [[x, y]], a point once (two doors of a
+    room to the same room a few pixels apart, a door and its firstEntry twin, are one)."""
+    rooms = {k.lower(): v for k, v in json.loads(re.search(r'SS\.map = (\{.*\});', map_src).group(1))['ROOMS'].items()}
+    sizes = json.load(open(PICKUPS))['sizes']
+    out, n, placed = {}, 0, 0
+    for scene in sorted(doors):
+        for target, (x, y) in doors[scene]:
+            n += 1
+            p = map_point(rooms, sizes, scene, x, y)
+            if not p:
+                continue
+            placed += 1
+            pts = out.setdefault(scene + '>' + target, [])
+            if not any(abs(q[0] - p[0]) + abs(q[1] - p[1]) < 3 for q in pts):
+                pts.append(p)
+    data = json.dumps({k: out[k] for k in sorted(out)}, separators=(',', ':'))
+    open(DOORS_OUT, 'w').write(
+        "/* js/doors.js: where each door is on the map: \"from>to\" (the scenes in lower case) → the points\n"
+        "   of from's ways out to to, in the map's pixels (js/map.js). GENERATED by tools/extract-graph.py from\n"
+        "   the game's TransitionPoints and kb/data/game/pickups.json's scene sizes: not edited by hand. The\n"
+        "   Map's route draws its thread through them (js/route.js); a scene the map doesn't draw has none. */\n"
+        "(() => {\n  'use strict';\n  const SS = globalThis.SS || (globalThis.SS = {});\n"
+        f"  SS.doors = {data};\n"
+        "  if (typeof module !== 'undefined' && module.exports) module.exports = SS.doors;\n})();\n")
+    print(f'{placed} of {n} doors on the map, {len(out)} ways → js/doors.js ({os.path.getsize(DOORS_OUT) // 1024} KB)')
 
 
 if __name__ == '__main__':
