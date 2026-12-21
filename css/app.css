@@ -380,8 +380,9 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
   content: ''; position: absolute; top: 50%; left: calc(var(--tools-gap) / -2 - 0.5px);
   width: 1px; height: var(--sp-4); transform: translateY(-50%); background: var(--line-ctl);
 }
-/* From 1100px the ask is the plaque in the bar (.nav-ask), and the header's link goes. */
-@media (min-width: 1100px) { .mh-support { display: none; } }
+/* From 1100px the ask is the plaque in the bar (.nav-ask), and under 900px the stop at the end of
+   the tabs (.nav-stop): the header's link only shows in between. */
+@media (min-width: 1100px), (max-width: 899px) { .mh-support { display: none; } }
 /* The repo's needs a little more, so the Spanish title stays in the middle. */
 @media (max-width: 1199px) { .mh-git { display: none; } }
 /* The ask (js/app.js, askLink; design/03-redesign.md, step 1d, fourth round): the game's rosaries,
@@ -400,8 +401,8 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The rosaries hop once when they first show (the bar's when the page opens, Your game's when it's
    arrived at) and on hover; still otherwise, and always with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .ask.is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
-  .ask:is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
+  :is(.ask, .nav-stop).is-hop img { animation: ask-hop 0.9s var(--ease) 0.6s 1; }
+  :is(.ask, .nav-stop):is(:hover, :focus-visible) img { animation: ask-hop-again 0.9s var(--ease) 1; }
 }
 @keyframes ask-hop { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
 @keyframes ask-hop-again { 0%, 100% { transform: none; } 20% { transform: translateY(1px) scale(1.08, 0.9); } 50% { transform: translateY(calc(var(--sp-2) * -1)) scale(0.95, 1.06); } 78% { transform: scale(1.05, 0.95); } }
@@ -591,6 +592,25 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* The ask at the right of the tabs (.ask, above); under 1100px the header's link is there instead. */
 .nav > .nav-ask { margin-left: auto; align-self: center; }
 @media (max-width: 1099px) { .nav > .nav-ask { display: none; } }
+/* On a phone (under 900px) the ask is the tab row's last stop (js/app.js, stopLink; design/03-redesign.md,
+   step 1d, fifth round): the rosaries over the word, in the plaque's thin frame, after a thin rule.
+   The bar keeps its height and stays on top. */
+.nav-stop { display: none; }
+@media (max-width: 899px) {
+  .nav-tabs > .nav-stop {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; align-self: center;
+    min-height: 44px; padding: var(--sp-half) var(--sp-2); margin-left: var(--sp-1);
+    border: 1px solid color-mix(in oklab, var(--filigree) 40%, transparent); background: var(--inv-bg);
+    font-size: var(--fs-xs); line-height: 1.2; letter-spacing: var(--track-label); color: var(--ink-strong); text-decoration: none; white-space: nowrap;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .nav-stop::before {
+    content: ''; position: absolute; top: 50%; left: calc(var(--sp-2) * -1 - 1px); width: 1px; height: var(--sp-6);
+    transform: translateY(-50%); background: var(--line-ctl);
+  }
+  .nav-stop img { width: 22px; height: 22px; object-fit: contain; transform-origin: 50% 100%; }
+  .nav-stop:is(:hover, :focus-visible) { border-color: var(--filigree); }
+}
 /* The phone's fold (js/app.js, renderNav): the Build tab and the second rows only show there. */
 .nav-tools, .nav-sub { display: none; }
 

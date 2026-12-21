@@ -52,7 +52,7 @@ the work up reads it first, then the step it's on.
 | 6c | The Map's people: everyone in the world and every place that sells | **Built** (11 Oct) | `30-map-people-variants.html` (kept out of the repo) |
 | 6b | The Map's admin mode (`#view=map&admin=1`): the panel, adding, the save check, hide and delete, the marks | **Built** (11 Oct) | `30-map-admin-variants.html` (kept out of the repo) |
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
-| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov; the ask in the bar, no flea, 12 Dec) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html`, `128-kofi-clear-variants.html`, `128b-kofi-bar-variants.html` (kept out of the repo) |
+| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov; the ask in the bar, no flea, 12 Dec; a stop on a phone's bar, 21 Dec) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html`, `128-kofi-clear-variants.html`, `128b-kofi-bar-variants.html`, `147-kofi-phone-variants.html` (kept out of the repo) |
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov), gone 12 Dec (its place went to the donation's ask, step 1d) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
@@ -2879,6 +2879,26 @@ A in every row. One plaque (`askLink` in `js/app.js`, `.ask`), at the right of t
 and under Your 100%, never both at once; under 1100px the header's "Donate". The bar's rosaries hop
 once when the page opens and on hover, not on each screen. Its clicks are `support` with
 `at: 'bar'`; `frame` ends here. Sea of Sorrow's notice (step 1e) is gone, code, strings and art.
+
+### Fifth round: phones (21 December 2026)
+
+Footworn, 13 to 21 December: phones are 42% of the visitors but made 12 `support` clicks, against
+102 on desktop, about 70 of them the bar's plaque. That plaque works because it's a picture and it's
+always on screen; under 1100px it's hidden, and a phone only has the header's "Donate", which the
+first scroll takes away, and the plaque under Your 100%. `147-kofi-phone-variants.html` (the real
+site, Save 1, at 390, 360 and 1440) drew: 1 · donating on a phone, **A** a stop at the end of the
+tab row, B a plaque hanging from the bar on two silk threads once the header has scrolled away, C
+the header's word turned into a small plaque, D the title's plaque at the bottom of every screen's
+frame. Desktop unchanged in all four.
+
+### Decision (21 December 2026)
+
+A. Under 900px the tab row ends, after a thin rule, with the rosaries over «Donar» / "Donate" in the
+plaque's thin frame (`stopLink` in `js/app.js`, `.nav-stop`): the bar keeps its 60px and stays on
+top, what for in its hover text. The header's link goes there (one ask at a time) and stays only
+from 900 to 1099px, where the bar has room for neither. It steps aside with the bar's when the
+plaque under Your 100% shows. At 360px "Your game" takes two lines, as Progress already does. Its
+clicks are `support` with `at: 'tabs'`.
 
 ## Step 1e · Sea of Sorrow's notice
 
