@@ -12,8 +12,9 @@ its code on a phone) open a list of the site's languages, each in its own name; 
 and the arrows walk it. **Share** sends the site to someone: its front page in your language, with
 no screen or build. On a phone or a tablet it opens the device's own sheet, with the apps it has;
 on a computer (or where the browser has no sheet) a short list like the language's: **Copy link**,
-WhatsApp, Telegram, Reddit and X, each opened with the link in it (Discord takes none, so the copy
-is for it). The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
+WhatsApp, Telegram, Discord, Reddit and X. Each opens with the link in it, except Discord, which
+takes none: its entry copies the link and says «Enlace copiado: pégalo en Discord» (Footworn's `share`
+with `via: discord`). The screen bar has seven screens in a row, in the order the site matters: Your game, Map,
 Progress, Reelbugs, Journal, Inventory and Crest.
 With a profile loaded, Progress carries your completion, Journal the entries Nuu counts and
 Reelbugs the species you've caught (`63%`, `120/258`, `13/60`); in Free mode only Progress
