@@ -3559,14 +3559,11 @@ span.mp-pin { border-radius: 50%; background: var(--scene-bg); border: 1px solid
 .rb-waters li::before, .rb-waters li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(100% - 28px - var(--sp-3)); background: var(--line-row); }
 .rb-waters li::after { width: calc((100% - 28px - var(--sp-3)) * var(--p)); background: color-mix(in oklab, var(--tab) 80%, var(--silk)); }
 .rb-waters li b { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink-strong); }
-.rb-all { justify-self: start; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+.rb-all { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
 .rb-all .ic { width: 10px; }
 .rb-facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: 0; padding: var(--sp-3) 0 0; border-top: 1px solid var(--line-row); font-size: var(--fs-xs); color: var(--ink-2); }
 .rb-facts li { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .rb-facts img { width: 26px; height: 26px; object-fit: contain; }
-.sh-pips { display: inline-flex; gap: var(--sp-1); }
-.sh-pips i { width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--ink-2); }
-.sh-pips i.on { background: var(--ink-2); }
 /* Its card on the Map: what else bites in that water, a row each, its way to its page. */
 .rb-c-l { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; }
 .rb-c-l .mp-ab { min-height: var(--sp-6); }
