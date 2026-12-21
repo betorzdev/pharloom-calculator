@@ -36,9 +36,10 @@
 
   // Every key starts with pharloom.: the Hollow Knight site shares this origin (CLAUDE.md).
   const KEY = { prefs: 'pharloom.prefs' };
-  /* The page's own language: es/index.html will be the Spanish copy, with its own address so
-     that search engines index the Spanish too. Read before setLang() rewrites <html lang>. */
-  const PAGE_LANG = document.documentElement.lang === 'es' ? 'es' : 'en';
+  /* The page's own language: es/index.html is the Spanish copy, with its own address so that
+     search engines index the Spanish too (the other languages have no pages: they speak at
+     these addresses). Read before setLang() rewrites <html lang>. */
+  const PAGE_LANG = (I.LANGS.find((l) => l.tag === document.documentElement.lang) || I.LANGS[0]).id;
   /* The page's own screen: each search intent will have a page of its own (phase 8), the whole
      site opened on one screen, and <html data-view> says which. The root pages have none. */
   const PAGE_VIEW = document.documentElement.dataset.view || null;
@@ -75,26 +76,23 @@
   const save = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* no storage */ } };
   App.NF = {};
   const rebuildNF = () => { App.NF = { 0: I.nf(0), 1: I.nf(1), 2: I.nf(2), 3: I.nf(3) }; };
-  const pctSpace = () => (I.current === 'es' ? ' %' : '%');
+  const pctSpace = () => I.pct();
 
   /* ── Preferences ─────────────────────────────────────────────────────── */
   let prefs = { lang: 'en', langChosen: false, view: 'home', tool: 'tools' };
   function loadPrefs() {
     try { Object.assign(prefs, JSON.parse(load(KEY.prefs) || '{}')); } catch (e) { /* corrupt prefs */ }
     // Until someone chooses (selector or link), the browser's language.
-    if (!prefs.langChosen || !['es', 'en'].includes(prefs.lang)) prefs.lang = browserLang();
+    if (!prefs.langChosen || !I.speaks(prefs.lang)) prefs.lang = browserLang();
     if (!VIEWS.includes(prefs.view)) prefs.view = 'home';
     if (!TOOLS.includes(prefs.tool)) prefs.tool = 'tools';
   }
   const savePrefs = () => save(KEY.prefs, JSON.stringify(prefs));
+  // The first of the browser's languages the selector lists (js/i18n.js fromBrowser), else English.
   function browserLang() {
     let list = [];
     try { list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]; } catch (e) { /* no navigator */ }
-    for (const tag of list) {
-      const base = String(tag || '').toLowerCase().split('-')[0];
-      if (base === 'es' || base === 'en') return base;
-    }
-    return 'en';
+    return I.fromBrowser(list);
   }
 
   /* ── The URL and the history ─────────────────────────────────────────── */
@@ -112,7 +110,7 @@
       else if (/^[ng]=/.test(pair)) continue;
       else if (pair) keep.push(pair);
     }
-    return { build: keep.join('&'), lang: ['es', 'en'].includes(lang) ? lang : null, view: VIEWS.includes(view) ? view : null, admin };
+    return { build: keep.join('&'), lang: I.speaks(lang) ? lang : null, view: VIEWS.includes(view) ? view : null, admin };
   }
   App.build = '';   // the build's share of the hash, as it came (phase 3 encodes it)
   const hashFor = (view = prefs.view) => '#' + App.build + (prefs.lang !== PAGE_LANG ? '&lang=' + prefs.lang : '')
@@ -204,7 +202,7 @@
     for (const v of VIEWS) { const sec = screenOf(v); if (sec) sec.setAttribute('aria-label', t(VIEW_KEY[v])); }
     /* The language (the sibling's design/29-language-selector.html): what's chosen and a chevron
        (its name on a wide screen, its code on a phone), and under it the site's languages
-       (I.LANGS), each by its own name and a link to this page in it (langPage; inside a frame,
+       (I.LANGS: the live ones, and the one in use if a link brought one that isn't yet), each by its own name and a link to this page in it (langPage; inside a frame,
        where the language changes in place, to where you are). */
     const now = I.LANGS.find((l) => l.id === prefs.lang) || I.LANGS[0];
     const langItem = (l) => `<li><a href="${esc(langPage(l.id) || here(hashFor()))}" lang="${l.tag}" hreflang="${l.tag}"${NT} data-act="lang" data-value="${l.id}"${l === now ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`;
@@ -217,7 +215,7 @@
       <div class="mh-tools">
         <div class="langsel">
           <button type="button" class="text-btn lang-btn" data-act="langMenu" aria-haspopup="true" aria-expanded="${langOpen}" aria-controls="lang-menu" aria-label="${esc(t('langGroup') + ': ' + now.name)}" title="${esc(t('langGroup'))}"><span class="lang-name" lang="${now.tag}"${NT}>${esc(now.name)}</span><span class="lang-code" aria-hidden="true">${now.code}</span>${chevron(langOpen)}</button>
-          <ul class="mh-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.map(langItem).join('')}</ul>
+          <ul class="mh-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.filter((l) => l.live || l === now).map(langItem).join('')}</ul>
         </div>
         <div class="sharesel">
           <button type="button" class="text-btn mh-link share-btn" data-act="share" aria-haspopup="${!shareSheet()}" aria-expanded="${menuOpen === 'share'}" aria-controls="share-menu" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
@@ -341,7 +339,8 @@
      stays on top, and under Your 100% on the first visit to Your game after a save is read (the
      import sets FRESH_KEY, which the reload carries; leaving Your game spends it) and on every visit
      from Act 3 or once at 100%, when those who click are. Where that one shows, the bar's steps
-     aside: one ask at a time. Under 1100px the header's link is the one instead (css/app.css). */
+     aside: one ask at a time. Under 900px it's a stop at the end of the tabs (stopLink), and from 900
+     to 1099px, where the bar has no room for either, the header's link (css/app.css). */
   const FRESH_KEY = 'pharloom.fresh';
   let fresh = false;
   try { if (sessionStorage.getItem(FRESH_KEY)) { sessionStorage.removeItem(FRESH_KEY); fresh = true; } } catch (e) { /* no ask for the import */ }
@@ -355,16 +354,25 @@
   const askLink = (cls) => `<a class="ask${cls}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
       <img src="assets/icons/items/rosaries.webp" alt="" width="111" height="114"><span class="ask-t"><b>${esc(t('support'))}</b><span>${esc(t('supportWhy'))}</span></span></a>`;
   App.askHtml = () => (asking() ? askLink(' hm-ask is-hop') : '');
+  /* On a phone (under 900px) the bar's ask is a stop at the end of its tab row instead: the
+     rosaries over the word, in the plaque's thin frame, what for in its hover text (design/03-redesign.md,
+     step 1d, fifth round). Only one of the two shows, by the width (css/app.css). */
+  const stopLink = (cls) => `<a class="nav-stop${cls}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
+      <img src="assets/icons/items/rosaries.webp" alt="" width="111" height="114"><span>${esc(t('support'))}</span></a>`;
   /* The bar's: its rosaries hop once when the page opens, not again on each change of screen. It's
      only rewritten when the language changes, so the focus and the motion aren't lost. */
   let barHopped = false;
   function renderBarAsk() {
-    const old = el.nav.querySelector('.nav-ask');
-    if (asking()) { if (old) old.remove(); return; }
+    const tabs = el.nav.querySelector('.nav-tabs');
+    const old = el.nav.querySelector('.nav-ask'), oldStop = el.nav.querySelector('.nav-stop');
+    if (asking()) { if (old) old.remove(); if (oldStop) oldStop.remove(); return; }
     if (old && old.dataset.lang === prefs.lang) return;
     if (old) old.remove();
-    el.nav.insertAdjacentHTML('beforeend', askLink(' nav-ask' + (barHopped ? '' : ' is-hop')));
+    if (oldStop) oldStop.remove();
+    const hop = barHopped ? '' : ' is-hop';
+    el.nav.insertAdjacentHTML('beforeend', askLink(' nav-ask' + hop));
     el.nav.lastElementChild.dataset.lang = prefs.lang;
+    if (tabs) tabs.insertAdjacentHTML('beforeend', stopLink(hop));
     barHopped = true;
   }
   // Who runs the site, for the legal notice (LSSI art. 10).
@@ -670,9 +678,12 @@
       track('lang', { lang: prefs.lang });
       savePrefs();
       if (page) { persist(); location.href = page; return; }
-      rebuildNF();
-      persist();
-      render();
+      // Its packs first (js/i18n.js ready): at once for English and Spanish.
+      I.ready(prefs.lang, () => {
+        rebuildNF();
+        persist();
+        render();
+      });
     },
     /* Footworn's `share` says how it was sent (`via`: sheet, copy or the app), once it was: opening
        the list, or closing the phone's sheet, isn't one. */
@@ -705,7 +716,7 @@
        tabs, ask: the one under Your 100%, footer, about: the About block's answer), and `other` one
        placed nowhere of those. */
     const kofi = ev.target.closest(`a[href="${KOFI}"]`);
-    if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.nav-ask') ? 'bar'
+    if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.nav-ask') ? 'bar' : kofi.closest('.nav-stop') ? 'tabs'
       : kofi.closest('.hm-ask') ? 'ask' : kofi.closest('#colophon') ? 'footer' : kofi.closest('#about') ? 'about' : 'other' });
     // The repo's links: the header's, and the footer's three (its code, the star and where to report a bug).
     const git = ev.target.closest(`a[href^="${REPO}"]`);
@@ -744,7 +755,7 @@
     if (h.build && h.build !== App.build) { App.build = h.build; if (App.adoptBuild) App.adoptBuild(); }
     setView(h.view || BARE_VIEW);
     writeUrl(false);
-    render();
+    I.ready(prefs.lang, () => render());
   }
   window.addEventListener('popstate', onHistory);
   window.addEventListener('hashchange', onHistory);

@@ -26,6 +26,11 @@
                  And nothing the Progress tab files under an Act (js/collectibles.js: the Tools,
                  Crests, skills, abilities and Everbloom of WHERE, every piece and every wish) is
                  held in a save of an earlier Act (must: exit code 1 if not).
+     achievements  the game's achievements each save has earned (js/feats.js), printed per save;
+                 with the folder's shared.dat (the account's, where the game writes them), every
+                 achievement it has is earned in at least one save under the folder (must: exit
+                 code 1 if not), and one earned in a save but missing from it is named (a warning:
+                 shared.dat lacks what Steam already had, or the save is another account's).
    On Linux the game's folder is ~/.config/unity3d/Team Cherry/Hollow Knight Silksong/<id>/.
    The saves stay where they are: they're somebody's games and don't go in the repo. */
 'use strict';
@@ -37,6 +42,8 @@ const CP = require('../js/completion.js');
 const E = require('../js/engine.js');
 require('../js/journal.js');
 const A = require('../js/acts.js');
+const FE = require('../js/feats.js');
+const ACH = require('../js/achievements.js').LIST.map((a) => a.key);
 
 const root = process.argv[2];
 if (!root || !fs.existsSync(root)) {
@@ -79,6 +86,7 @@ function early(g) {
 }
 
 let bad = 0, badP = 0, unreadable = 0;
+const earned = new Set();   // the achievements some save under the folder has earned
 const cleared = new Map();   // game → [[playTime, Set of gauntlets, file]]
 const roads = new Map();     // game → [[playTime, Set of road steps done (both roads, as if from Act 1 and 2), file]]
 for (const file of files) {
@@ -115,12 +123,14 @@ for (const file of files) {
   const key = path.dirname(path.relative(root, file)).split(path.sep)[0] + '#' + r.pd.profileID;
   (cleared.get(key) || cleared.set(key, []).get(key)).push([Number(r.pd.playTime) || 0, new Set(g.gauntlets), name]);
   (roads.get(key) || roads.set(key, []).get(key)).push([Number(r.pd.playTime) || 0, met, name]);
+  const feats = FE.state(g, F.meta(r.pd)), got = ACH.filter((k) => feats[k].got);
+  for (const k of got) earned.add(k);
   if (!ok) bad++;
   if (pd.length) badP++;
   const parts = ok ? '' : '  ' + c.categories.map((k) => `${k.id} ${k.got}/${k.max}`).join(', ');
   const at = r.restore ? `  (${r.restore.date} ${r.restore.event})` : '';
   console.log(`${ok ? 'ok' : 'XX'}  ${String(c.total).padStart(3)}% (game ${String(game).padStart(3)}%)  act ${g.act} ${road ? `(${road.done}/${road.total} ${stepOn ? stepOn.id : '-'})`.padEnd(18) : ''.padEnd(18)}  gauntlets ${String(g.gauntlets.length).padStart(2)}  `
-    + `${name}  v${r.pd.version || '?'}${F.meta(r.pd).steel ? ' Steel Soul' : ''}${at}${parts}${pd.length ? '  pieces: ' + pd.join(', ') : ''}`);
+    + `ach ${String(got.length).padStart(2)}/${ACH.length}  ${name}  v${r.pd.version || '?'}${F.meta(r.pd).steel ? ' Steel Soul' : ''}${at}${parts}${pd.length ? '  pieces: ' + pd.join(', ') : ''}`);
 }
 let lost = 0;
 for (const list of roads.values()) {
@@ -137,6 +147,20 @@ for (const list of cleared.values()) {
     if (gone.length) { lost++; console.log(`XX  ${list[i][2]}: gauntlets cleared before and not now: ${gone.join(', ')}`); }
   }
 }
+// The account's achievements (shared.dat, beside the profiles) against what the saves earned.
+let unearned = 0;
+const sharedFile = path.join(root, 'shared.dat');
+if (fs.existsSync(sharedFile)) {
+  const sh = F.readShared(fs.readFileSync(sharedFile));
+  if (!sh.ok) { unreadable++; console.log(`??  shared.dat: ${sh.error}`); } else {
+    const has = new Set(sh.keys.filter((k) => ACH.includes(k)));
+    const never = [...has].filter((k) => !earned.has(k)), extra = [...earned].filter((k) => !has.has(k));
+    unearned = never.length;
+    console.log(`\nshared.dat: ${has.size}/${ACH.length} achievements, ${earned.size} earned in the saves`);
+    if (never.length) console.log(`XX  in shared.dat and earned in no save: ${never.join(', ')}`);
+    if (extra.length) console.log(`!!  earned in a save and not in shared.dat (Steam had it already, or another account's save): ${extra.join(', ')}`);
+  }
+}
 console.log(`\n${files.length} saves · completion: ${files.length - bad - unreadable} match, ${bad} differ`
-  + ` · pieces: ${badP} differ · gauntlets or road steps: ${lost} lost · ${unreadable} unreadable`);
-process.exit(bad || badP || lost || unreadable ? 1 : 0);
+  + ` · pieces: ${badP} differ · gauntlets or road steps: ${lost} lost · ${unreadable} unreadable · achievements: ${unearned} in shared.dat and no save`);
+process.exit(bad || badP || lost || unreadable || unearned ? 1 : 0);

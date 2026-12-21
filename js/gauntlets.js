@@ -109,7 +109,7 @@
     {
       id: 'deep-docks-1',
       area: 'DOCKS',
-      reward: { es: 'Forge Daughter', en: 'Forge Daughter' },
+      reward: { es: 'Forge Daughter', en: 'Forge Daughter', pt: 'Filha da Forja', ru: 'Дочь Кузни' },
       waves: [
         [['smelt-shoveller', 1], ['flintstone-flyer', 1]],
         [['smokerock-sifter', 1]],

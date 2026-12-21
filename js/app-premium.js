@@ -40,7 +40,7 @@
   const st = () => P.read(store);
   const on = () => P.on();
   const now = () => Date.now();
-  const locale = () => (prefs.lang === 'es' ? 'es-ES' : 'en-GB');
+  const locale = () => SS.i18n.locale();
   const can = (what) => P.can(what, st());
   const locked = (what) => !P.can(what, st());
   const trial = (what) => P.trial(what, st());

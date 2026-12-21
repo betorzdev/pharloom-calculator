@@ -52,7 +52,7 @@ the work up reads it first, then the step it's on.
 | 6c | The Map's people: everyone in the world and every place that sells | **Built** (11 Oct) | `30-map-people-variants.html` (kept out of the repo) |
 | 6b | The Map's admin mode (`#view=map&admin=1`): the panel, adding, the save check, hide and delete, the marks | **Built** (11 Oct) | `30-map-admin-variants.html` (kept out of the repo) |
 | 1c | The site's icon: the favicon, the home-screen icon | **Built** (14 Oct) | `72-site-icon-variants.html` (kept out of the repo) |
-| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov; the ask in the bar, no flea, 12 Dec) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html`, `128-kofi-clear-variants.html`, `128b-kofi-bar-variants.html` (kept out of the repo) |
+| 1d | The donation link (Ko-fi) | **Built** (18 Oct; the caravan flea, 24 Oct; the ask under Your 100%, 30 Nov; the ask in the bar, no flea, 12 Dec; a stop on a phone's bar, 21 Dec) | `94-donate-variants.html`, `94b-donate-variants.html`, `99-support-nudge-variants.html`, `121-kofi-ask-variants.html`, `128-kofi-clear-variants.html`, `128b-kofi-bar-variants.html`, `147-kofi-phone-variants.html` (kept out of the repo) |
 | 1e | Sea of Sorrow's notice (Silksong's free expansion) | **Built** (30 Nov), gone 12 Dec (its place went to the donation's ask, step 1d) | `122-sos-notice-variants.html` (kept out of the repo) |
 | 1f | Your game on your phone: the save from the computer to a phone in a QR code | **Built** (30 Nov) | `124-phone-handoff-variants.html` (kept out of the repo) |
 | 1g | Sea of Sorrow's completion past 100% (107): where its seven points go and how the figure shows (Your game, Progress's ring, card and split bar) | **Built** (12 Dec; Albert chose 1A, 2A) | `126-completion-above-100-variants.html` (kept out of the repo) |
@@ -72,6 +72,8 @@ the work up reads it first, then the step it's on.
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
+| 6o | The Linecaster's three lures: which one each reelbug bites, the one the save has on, a water's card by lure, the Map's Reelbugs switch by lure | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A) | `147-lures-variants.html` (drawn, not kept) |
+| 5b | The game's achievements in Progress: where they live, the list, the secret ones, Speed Completion's 30 hours, shared.dat | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A, 5A) | `149-achievements-variants.html` (drawn, not kept; the research in [`149-achievements-study.md`](149-achievements-study.md)) |
 | 1l | The paid extras (switched off): the lock on a button, the plate that sells them, the free try, Free mode's cap, the key | **Built** (21 Dec; Albert chose 1A, 2B, 3B, 4B, 5A, 6A, the game's Purchase) | `150-premium-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
@@ -2881,6 +2883,26 @@ and under Your 100%, never both at once; under 1100px the header's "Donate". The
 once when the page opens and on hover, not on each screen. Its clicks are `support` with
 `at: 'bar'`; `frame` ends here. Sea of Sorrow's notice (step 1e) is gone, code, strings and art.
 
+### Fifth round: phones (21 December 2026)
+
+Footworn, 13 to 21 December: phones are 42% of the visitors but made 12 `support` clicks, against
+102 on desktop, about 70 of them the bar's plaque. That plaque works because it's a picture and it's
+always on screen; under 1100px it's hidden, and a phone only has the header's "Donate", which the
+first scroll takes away, and the plaque under Your 100%. `147-kofi-phone-variants.html` (the real
+site, Save 1, at 390, 360 and 1440) drew: 1 · donating on a phone, **A** a stop at the end of the
+tab row, B a plaque hanging from the bar on two silk threads once the header has scrolled away, C
+the header's word turned into a small plaque, D the title's plaque at the bottom of every screen's
+frame. Desktop unchanged in all four.
+
+### Decision (21 December 2026)
+
+A. Under 900px the tab row ends, after a thin rule, with the rosaries over «Donar» / "Donate" in the
+plaque's thin frame (`stopLink` in `js/app.js`, `.nav-stop`): the bar keeps its 60px and stays on
+top, what for in its hover text. The header's link goes there (one ask at a time) and stays only
+from 900 to 1099px, where the bar has room for neither. It steps aside with the bar's when the
+plaque under Your 100% shows. At 360px "Your game" takes two lines, as Progress already does. Its
+clicks are `support` with `at: 'tabs'`.
+
 ## Step 1e · Sea of Sorrow's notice
 
 ### The options (30 November 2026)
@@ -3474,6 +3496,44 @@ everything, as before (a New Game is Act 1, but most of Free mode's Map visits a
 the Map doesn't shrink for them until they mark). The 100% tab still reads Free mode as Act 3, so no
 row reads as later. The Inventory's «Start from» (`ctPreset`, `js/app-tools.js`) keeps these
 fields as they are (Albert, the same day: it sets only what the Inventory shows). One string reworded: `pgHereFree` («the road is the guide» no longer held).
+
+## Step 6o · The Linecaster's lures
+
+Albert, 21 Dec: the Linecaster has three lures, and Reelbugs and the Map should show which one each
+reelbug bites. Read again in the game (1.1.33339; `tools/extract-reelbugs.py`'s header): one lure on at a
+time (LinecasterToolState), changed at a bench; the Linecaster's own bites in water, the Lava Lure only in
+lava (the other two burn there, its FSM's Lava Enter) and nothing in water (Lava Lure Fails In Water); the
+Lifeblood Lure only the five that ask for it (Interest Score → Locket Retry draws again). So a species bites
+one lure in a water; Chask bites two, in different waters (its own in water, the Lava Lure in lava). Fourteen
+waters (the kelp caves, Saltbreak Manor) bite different species by lure. What the site had wrong: the 46
+plain ones said no lure, Chask's lava rows had none, a water's card mixed the shares of two lures in one
+list, and a water's mark took a Lifeblood one even without that lure.
+
+`147-lures-variants.html`, over user1.dat's real HTML: 1 · each species' lure, **A** every one in a ring
+by its picture, the Linecaster Lure too (grey, T_cast_reel_lure_basic), with the game's EQUIP_BENCH_MSG_LURES
+under the list, B the ring only for lava and Lifeblood, the page saying the rest; 2 · the lure on, **A**
+by Reelbugs' switches (the Linecaster as the HUD draws it, tiny_tool_icon_cast_reel*) and on a Map card
+whose lure isn't it, B Reelbugs only; 3 · a water's card, **A** a list per lure under its lure, B one list,
+a lure on each row; 4 · the Map's switch, **A** Reelbugs a set like Tools, its caret opening one per lure,
+B three small lure switches beside it. Albert's choice: A in all four.
+
+Built: `js/reelbugs.js` `lureIn`, `luresOf`, `LURES` (`tools/gen-reelbugs.js`); `js/savefile.js` `lure`
+(LinecasterToolState, -1 unknown); `js/app-reelbugs.js` rings, the page's «Bites the» for each lure, the
+`rbOn` pair, `reelMarks` by lure (layers `reel-base`, `reel-lava`, `reel-lifeblood`; Chask's second best mark
+`uncounted`; a water's own mark per lure, `spotOf`), `reelCard` by lure with the lure-on note; `js/app-map.js`
+the three layers in the set `reelbug` (a stored `reelbug` turns into the three, silently), one mark per water
+(`spotOf` in `layout`). The plain lure's ring is `--lure-base`. Strings: `lureBase` (UI_POPUP_LINECASTERLURE),
+`rbBench` (EQUIP_BENCH_MSG_LURES), `rbOr`, `rbLure`, `rbLureOn`. None of Albert's saves has the Lava or the
+Lifeblood Lure yet (all LinecasterToolState 0): the lure on is known from the game's code, to check with a real one.
+
+The same day, a review of all the fishing against the game (Albert: «haz una comprobación a fondo de toda la
+pesca»): the lures, the 241 odds of a species in a group, the junk, the no-bite group, the boss's group, the one-off
+roll (1 to 99), the waters that take no lure and the snagged Psalm Cylinder all read as the site has them. Two
+things didn't. The % was a first cast's odds, and the game makes all that didn't come 1.4 times likelier after
+each draw, until the main menu: over a while 40 of the 60 move 5 points or more at their best water (Muckbaby 62
+to 43) and four best waters change. Albert chose the real share: `tools/gen-reelbugs.js` plays the game's draw
+(`longRun`, 500,000 draws, a fixed seed) and `chance` reads it. And the three one-offs in lava said the Lifeblood
+Lure loses them, when in lava it burns before any draw.
 
 ## Step 1l · The paid extras (switched off)
 

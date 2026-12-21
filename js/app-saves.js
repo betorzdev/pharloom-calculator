@@ -47,8 +47,9 @@
   } catch (e) { /* it came in unveiled */ }
   if (justCleared) setTimeout(() => { justCleared = 0; }, 1000);
   /* The import view: the slot it's for (0: the list shows), the system whose steps it shows,
-     and the file: 'idle', 'reading', 'ready' (read: { name, snap, meta, restore }) or 'error'. */
-  const imp = { n: 0, os: 'win', state: 'idle', file: null, fresh: false, copied: 0, sync: true, chosen: false };
+     and the file: 'idle', 'reading', 'ready' (read: { name, snap, meta, restore }), 'shared' (it was
+     shared.dat, kept as the account's achievements: shared, how many) or 'error'. */
+  const imp = { n: 0, os: 'win', state: 'idle', shared: 0, file: null, fresh: false, copied: 0, sync: true, chosen: false };
   /* The link with the game (js/live.js): the linked slots ({ n: file name }), and the active
      slot's watcher and what it says: '' (not linked), 'live', 'paused', 'blocked' or 'lost'. */
   const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null, locked: 0 };
@@ -68,7 +69,7 @@
   // A restore point's day (yyyy/mm/dd) in the language's own way: «6 sept 2026», "6 Sept 2026".
   const dayOf = (ymd) => {
     const [y, m, d] = ymd.split('/').map(Number);
-    try { return new Date(y, m - 1, d).toLocaleDateString(App.prefs.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ymd; }
+    try { return new Date(y, m - 1, d).toLocaleDateString(SS.i18n.locale(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ymd; }
   };
   /* The Hunter's Journal as Nuu counts it: the required entries with their kills done, of the ones
      the save's own game asks for (js/completion.js inBook: its mode and version). */
@@ -268,6 +269,13 @@
           </div>
         </div>`;
     }
+    if (imp.state === 'shared') {
+      return `<div class="imp-still">
+          <img class="imp-figure is-feat" src="${SS.feats.icon('COMPLETION')}" alt="" width="128" height="128">
+          <p class="imp-hint" role="status">${esc(t('impShared', { n: num(imp.shared), max: num(SS.achievements.LIST.length) }))}</p>
+          ${choose('impChoose', true)}
+        </div>`;
+    }
     if (imp.state === 'error') {
       return `<div class="imp-still">
           <img class="imp-figure is-fallen" src="${ART.corpse}" alt="" width="92" height="108">
@@ -464,7 +472,11 @@
     async importPick() {
       const any = SYSTEMS[imp.os].files === 'gp';
       picker.accept = any ? '' : '.dat,.json';
-      if (!L.canLive()) { picker.value = ''; picker.click(); return; }
+      /* A Game Pass profile is never followed (noFollow below), so it needs no handle, and its folder
+         (AppData\Local\Packages) is one Chromium blocks: Opera hands the picked file over and then
+         refuses to read it (Footworn, Dec 2026: 175 failed reads from 8 players, none on Chrome or
+         Edge). The plain input has no such list. */
+      if (any || !L.canLive()) { picker.value = ''; picker.click(); return; }
       let h;
       try { [h] = await pickSave(any); } catch (e) {
         if (!e || e.name !== 'AbortError') { picker.value = ''; picker.click(); }
@@ -606,10 +618,17 @@
   document.body.appendChild(picker);
   picker.addEventListener('change', () => { if (picker.files && picker.files[0]) readFile(picker.files[0]); });
 
-  async function readHandle(h) {
+  /* A handle the browser won't read (a folder on Chromium's blocklist) falls back to the plain
+     file, which has no such list: the one dropped beside it, or, while the click that picked it
+     still counts, the hidden input. */
+  async function readHandle(h, dropped = null) {
     if (!imp.n || !h || h.kind !== 'file') return;
     let file;
-    try { file = await h.getFile(); } catch (e) { imp.state = 'error'; imp.file = null; paintDrop(); track('import-bad', F.importProps('', 'io')); return; }
+    try { file = await h.getFile(); } catch (e) {
+      if (dropped) { readFile(dropped); return; }
+      if (navigator.userActivation && navigator.userActivation.isActive) { picker.value = ''; picker.click(); return; }
+      imp.state = 'error'; imp.file = null; paintDrop(); track('import-bad', F.importProps('', 'io')); return;
+    }
     readFile(file, h);
   }
   // A Game Pass profile is imported once, never followed: its file has no extension and, as far as is known, is replaced by a new one on each save.
@@ -621,7 +640,13 @@
     const reader = new FileReader();
     reader.onload = () => {
       const r = F.read(new Uint8Array(reader.result));
-      if (!r.ok) { imp.state = 'error'; paintDrop(); track('import-bad', F.importProps(file.name, r.error)); return; }
+      if (!r.ok) {
+        /* shared.dat where a profile goes (40 of December's import-bad): the account's achievements,
+           kept for Progress (js/app-feats.js), and the profile still asked for. */
+        const sh = r.error === 'notSave' && App.takeShared ? App.takeShared(new Uint8Array(reader.result), file.lastModified, 'import') : null;
+        if (sh && sh.ok) { imp.state = 'shared'; imp.shared = sh.n; paintDrop(); return; }
+        imp.state = 'error'; paintDrop(); track('import-bad', F.importProps(file.name, r.error)); return;
+      }
       // A restore point isn't the game's live file: it can be imported, not followed.
       imp.file = { name: file.name, snap: F.toSnapshot(r.pd, r.sd, file.lastModified), meta: F.meta(r.pd), raw: rawOf(r, file),
         restore: r.restore || null, handle: r.restore || noFollow(file) ? null : handle, stamp: L.stampOf(file) };
@@ -649,7 +674,7 @@
     const item = e.dataTransfer.items && e.dataTransfer.items[0];
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
     if (L.canLive() && item && item.getAsFileSystemHandle) {
-      item.getAsFileSystemHandle().then(readHandle, () => { if (file) readFile(file); });
+      item.getAsFileSystemHandle().then((h) => readHandle(h, file), () => { if (file) readFile(file); });
       return;
     }
     if (file) readFile(file);
@@ -669,7 +694,7 @@
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
     const handle = L.canLive() && item && item.getAsFileSystemHandle ? item.getAsFileSystemHandle() : null;
     App.importFirstEmpty();
-    if (handle) handle.then(readHandle, () => { if (file) readFile(file); });
+    if (handle) handle.then((h) => readHandle(h, file), () => { if (file) readFile(file); });
     else if (file) readFile(file);
   });
   document.addEventListener('keydown', (e) => {

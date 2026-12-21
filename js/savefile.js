@@ -54,6 +54,8 @@
   const LEFT = Object.entries(SP.LEFT || {});
   // js/people.js, the Map's people: the playerData fields that say whom you've met and where they are.
   const PE = SS.people || (() => { try { return require('./people.js'); } catch (e) { return { VARS: [] }; } })();
+  // The achievements' own fields (js/feats.js read): kept as feats, read back by its clean.
+  const FE = SS.feats || require('./feats.js');
   // Their spots that go by the save (PEOPLE here, and HERE for Shakra's and Jubilana's), as ['<id>:<scene>', check].
   const HERE = [...(PE.PEOPLE || []).filter((x) => x.here).flatMap((x) => Object.entries(x.here).map(([sc, c]) => [x.id + ':' + sc.toLowerCase(), c])),
     ...Object.entries(PE.HERE || {}).flatMap(([id, m]) => Object.entries(m).map(([sc, c]) => [id + ':' + sc.toLowerCase(), c]))];
@@ -193,6 +195,22 @@
     return { ok: true, pd, sd };
   }
 
+  /* shared.dat, the file beside the profiles where the game keeps what the whole account has earned
+     (design/149-achievements-study.md §4): the same cipher as a save, { pairs: [{ Key, Value }] },
+     a key set to "1" per achievement, in the order earned, among a few others (the Map's pins, the
+     menu styles, Steel Soul unlocked). → { ok: true, keys } (the keys set, as the file has them; the
+     site keeps those of js/achievements.js) or { ok: false, error } as read()'s. */
+  function readShared(bytes) {
+    const text = unwrap(bytes);
+    let json = null;
+    try { json = text && JSON.parse(text); } catch (e) { json = null; }
+    if (!json || typeof json !== 'object') return { ok: false, error: 'unreadable' };
+    if (!Array.isArray(json.pairs)) return { ok: false, error: 'notSave' };
+    const on = (v) => v === '1' || v === 1 || v === true || v === 'True' || v === 'true';
+    const keys = [...new Set(json.pairs.filter((p) => p && typeof p.Key === 'string' && /^[A-Z0-9_]{1,64}$/.test(p.Key) && on(p.Value)).map((p) => p.Key))];
+    return { ok: true, keys };
+  }
+
   /* What the `import-bad` event says about a file that couldn't be read, with nothing that
      identifies it: why (the reader's `unreadable` / `notSave`, or `io` when the browser couldn't
      read the bytes), the lowercased extension (`none` without one, `odd` if it isn't a plain
@@ -296,6 +314,8 @@
        reelGiven, reelNet the reelbugs (js/reelbugs.js ids) given to Saltservant Scratch (ReelbugsDeposited)
                           and those in the net, caught and not given (Collectables, Amount above 0);
                           reelRead true: the save has said (a slot kept before has none)
+       lure               the lure on the Linecaster (LinecasterToolState): 0 its own, 1 the Lava Lure, 2 the
+                          Lifeblood Lure, changed at a bench; -1 unknown (a slot kept before has none)
        reelOnce           the rooms (js/reelbugs.js ONCE) whose water's one-off has bitten already, caught or
                           lost: the game doesn't say which. Its source's bool is true from the moment it's
                           drawn (the game's code; the author's saves have no row of one yet); no row, not yet
@@ -452,6 +472,7 @@
       // The Seafarer Crest evolved (Seafarer_v2): its own point of the game's % (CountGameCompletion)
       seafarerUp: pd.upgradedSeafarerCrest === true,
       ...reels(pd, items),
+      lure: [0, 1, 2].includes(pd.LinecasterToolState) ? pd.LinecasterToolState : -1,
       reelOnce: ONCE.filter(([scene, , , , , , , save]) => has(['bool', scene, save])).map(([scene]) => scene),
       purse: Object.fromEntries(CO.PURSE.map((p) => [p[0], Math.max(0, int((items.get(p[1]) || {}).Amount))])),
       silkeaters: Math.min(EATERS, Math.max(0, int((items.get('Silk Grub') || {}).Amount))),
@@ -567,6 +588,8 @@
       // Whether each spot that goes by the save (js/people.js PEOPLE here, HERE: Shakra's, Jubilana's) has them
       // now, by '<id>:<scene>'; a spot a slot has no word of is shown.
       peopleHere: Object.fromEntries(HERE.map(([k, c]) => [k, has(c)])),
+      // What the game's achievements ask of the save and the site keeps nowhere else (js/feats.js).
+      feats: FE.read(pd),
     };
   }
 
@@ -700,7 +723,7 @@
     bellhomeKey: false, snareOffered: false, snarePieces: [], snareReady: false, endings: [], sentinel: {}, posting: {},
     visited: [], mapped: [], mappedRead: false, quill: true, mapAll: false, maps: [], cocoon: '', cocoonAt: [], extras: [], foundNow: [], foundRead: false, placesNow: [], placesRead: false, left: [], leftRead: false, lostExtras: [], bosses: [], coming: [], lostBosses: [], comingRead: false, lostGauntlets: [],
     tasks: [], elsewhere: [], steelSpots: [], peopleVars: {}, peopleHere: {}, evaSlots: 0, silkshot: '', cocoonRosaries: 0, opens: [], opensRead: false, needs: [], needsRead: false,
-    reelGiven: [], reelNet: [], reelOnce: [], reelRead: false });
+    reelGiven: [], reelNet: [], reelOnce: [], reelRead: false, feats: {}, lure: -1 });
   const parse = (v) => { try { const x = JSON.parse(v); return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
   /* The last games read, by their keys' text: the screens ask for the game many times a render
      (Free mode's Progress, two hundred), and reading it each time took a good part of one
@@ -753,6 +776,7 @@
     out.reelGiven = RB.BUGS.map((b) => b.id).filter((id) => out.reelGiven.includes(id));
     out.reelNet = RB.BUGS.map((b) => b.id).filter((id) => out.reelNet.includes(id) && !out.reelGiven.includes(id));
     out.reelOnce = ONCE.map(([scene]) => scene).filter((s) => out.reelOnce.includes(s));
+    if (![0, 1, 2].includes(out.lure)) out.lure = -1;
     // The Second Sentinel's fields, each of its type; a slot kept before has none (read false).
     const sn = out.sentinel, whole = (v) => (Number.isInteger(v) ? Math.max(0, v) : 0);
     out.sentinel = sn.read === true ? { read: true, woke: sn.woke === true, met: whole(sn.met), ready: sn.ready === true, clave: whole(sn.clave), pieces: whole(sn.pieces) } : {};
@@ -814,6 +838,8 @@
     out.mapVars = Object.fromEntries(Object.entries(out.mapVars).filter(([k, x]) => MAP.VARS.includes(k) && mapValue(x, undefined) !== undefined));
     out.peopleVars = Object.fromEntries(Object.entries(out.peopleVars).filter(([k, x]) => PE.VARS.includes(k) && mapValue(x, undefined) !== undefined));
     out.peopleHere = Object.fromEntries(Object.entries(out.peopleHere).filter(([k, x]) => HERE_KEYS.has(k) && typeof x === 'boolean'));
+    // A slot kept before the achievements has none (read false): its kept save reads them at the next start.
+    out.feats = FE.clean(out.feats);
     return out;
   }
   // The posting fields that are bools (house is a number).
@@ -822,7 +848,7 @@
   const metaOf = (snap) => ({ version: '', time: 0, completion: 0, rosaries: 0, shards: 0, steel: false, dead: false, saved: null,
     ...parse((snap || {})['pharloom.meta']) });
 
-  SS.savefile = { clone, ENDINGS, EMPTY, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, meta, game, toSnapshot, snapOf, gameOf, metaOf, HERE_KEYS: [...HERE_KEYS], LIGHTS: LIGHTS.map(pinKey), MAP_AREAS: MAP_FLAGS.map((f) => f.slice(3, -3)),
+  SS.savefile = { clone, ENDINGS, EMPTY, pinKey, pieceKey, SKILL_PD, ART_PD, decrypt, unwrap, read, readShared, meta, game, toSnapshot, snapOf, gameOf, metaOf, HERE_KEYS: [...HERE_KEYS], LIGHTS: LIGHTS.map(pinKey), MAP_AREAS: MAP_FLAGS.map((f) => f.slice(3, -3)),
     HELD: HELD.map((x) => x.id), POSTING: ['read', ...POSTING, 'house'], SENTINEL: ['read', 'woke', 'met', 'ready', 'clave', 'pieces'], importProps };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.savefile;
 })();
