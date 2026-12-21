@@ -1067,6 +1067,12 @@
     mapFocusPrev:   { es: 'La anterior', en: 'Previous' },
     mapFocusNext:   { es: 'La siguiente', en: 'Next' },
     mapFocusOff:    { es: 'Volver al mapa', en: 'Return to the map' },   // the game's words: CTRL_RETURN + PANE_MAP
+    /* The route to 100% (js/app-map.js routeOn, design/151): «ruta» as the game says it
+       (QUEST_COURIER_BAY_ACCESS_INV); its stops, and the things that wait on something first. */
+    mapRoute:       { es: 'Ruta al 100 %', en: 'Route to 100%' },
+    mapRouteStop:   { es: '1 parada', en: '1 stop' },
+    mapRouteStops:  { es: '{n} paradas', en: '{n} stops' },
+    mapRouteWait:   { es: '{n} en espera', en: '{n} waiting' },
     /* What posts a required wish later than the rest (its playerData test in js/quests.js CHAIN when,
        and the wiki's prerequisites for what sets it; checked on the author's saves). */
     roadOpensShakra:{ es: 'sale con todos los mapas de {npc}, la {art} y dos melodías o {foe} derrotado', en: 'posted with all of {npc}\'s maps, the {art}, and two melodies or {foe} defeated' },

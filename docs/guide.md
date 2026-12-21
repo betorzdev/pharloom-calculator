@@ -1031,6 +1031,20 @@ nearest to your bench first, «1 of 2», each centred with its card and its ring
 «Return to the map» (on a phone, one row with the ‹ ›). Esc ends it too (once no card or full screen is open: those close first), as do
 the Map's tab and any switch below; Back returns to Progress.
 
+**Route to 100%.** With a save that still lacks something of the 100%, the zoom's buttons end in a
+needle and its thread, and Progress has the same round pin beside «Nearest first»: both open the
+route, a focus of its own. Its stops are what the switches and the Act show of the 100% that can be
+had now, plus the first step of what waits on something (the Wishwall or the person a wish is taken
+from once nothing else holds it back, the errand of one already taken, the boss, the key); what
+has no way there yet (an island with no boat) waits. They're ordered from Hornet, in rooms through
+the game's doors and the stations your save has opened (the nearest first, then improved, in at
+most 0.2 s), and the map is framed on Hornet and the next five, their marks numbered on their
+upper left, a white silk thread from her to each through the doors the way takes. The rest of the
+route is a faint thread with numbered knots. A ride (a Bellway, a Ventrica station, the sea, the
+caravan) is a dotted arc between two rings. The line names it, how many stops and how many things
+wait (not on a phone), and ‹ › goes through the next five. The thread button again, «Return to
+the map», Esc or any switch end it; with nothing of the 100% left there is no button.
+
 Pharloom as the game's own map screen draws it for your game, piece by piece and by its own
 rules, taken from its files and its code, in a dim tone, with Hornet sitting at her bench, her feet
 where the bench's own feet are in the game's files (not on the game's bench pin, which it sets by
@@ -1351,7 +1365,8 @@ Curvesickle; and the Silkshot's first repair closes the other two versions. Mask
 shards or two fragments are 1%.
 
 "Nearest first" orders the missing things by rooms from your bench, the ones with no room after;
-the wishes, in the road and in Tasks, by the rooms to where they're taken.
+the wishes, in the road and in Tasks, by the rooms to where they're taken. The round pin beside it opens the Map's
+route to 100% (above, in the Map).
 
 Then **other collectibles**, under a title with the masthead's filigree. They don't count for
 completion, and what each is for is here, not on the page:
@@ -1594,7 +1609,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `route` with `from` (the route to 100% opened: `map`, the thread in the Map's tools; `progress`, the pin beside «Nearest first»), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or
