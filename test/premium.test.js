@@ -8,11 +8,15 @@ const assert = require('node:assert');
 globalThis.SS = globalThis.SS || {};
 const P = require('../js/premium.js');
 
-const ON = { ...P.CONFIG, premium: true };
+// The switch on and the store filled in (with made-up ids, as Polar's are: UUIDs).
+const ORG = '11111111-2222-4333-8444-555555555555', BEN = '66666666-7777-4888-8999-aaaaaaaaaaaa';
+const ON = { ...P.CONFIG, premium: true, polar: { ...P.CONFIG.polar, organization: ORG, benefit: BEN, checkout: 'https://buy.polar.sh/polar_cl_test' } };
+const ACT = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee', LK = '12345678-1234-4123-8123-123456789abc';
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
 test('the master switch is off: nothing is locked, nothing counted', () => {
   assert.equal(P.CONFIG.premium, false, 'keep it off until Team Cherry answers');
+  assert.equal(P.on(), false);
   const st = { ...P.read(null), benches: 99, qr: true };
   for (const what of ['live', 'qr', 'marks']) assert.equal(P.can(what, st), true);
   assert.equal(P.trial('live', st), 0);
@@ -21,7 +25,7 @@ test('the master switch is off: nothing is locked, nothing counted', () => {
 
 const BLANK = { benches: 0, qr: false, key: '', keyId: '', act: '', status: '', at: 0 };
 const NOW = Date.UTC(2026, 11, 21);
-const KEYED = { key: 'KEY', keyId: 'lk-1', act: 'act-1', status: 'granted', at: NOW };
+const KEYED = { key: 'KEY', keyId: LK, act: ACT, status: 'granted', at: NOW };
 
 test('the state lives in pharloom.premium and again in IndexedDB, read as the most of both', async () => {
   const s = memory();
@@ -48,7 +52,7 @@ test('the state lives in pharloom.premium and again in IndexedDB, read as the mo
     assert.deepEqual(await P.load(s), { ...BLANK, benches: 7, qr: true });
   } finally { delete globalThis.SS.live; await P.write(null, BLANK); }
   // The tries only grow; the key is the copy checked last.
-  assert.deepEqual(P.merge({ benches: 9, qr: false, ...KEYED, at: 5 }, { benches: 2, qr: true, key: 'OLD', act: 'a0', status: 'granted', at: 4 }),
+  assert.deepEqual(P.merge({ benches: 9, qr: false, ...KEYED, at: 5 }, { benches: 2, qr: true, key: 'OLD', act: ACT, status: 'granted', at: 4 }),
     { benches: 9, qr: true, ...KEYED, at: 5 });
   // A storage that throws (file:// can) breaks nothing: the page keeps its own copy.
   const bad = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); } };
@@ -65,10 +69,20 @@ test('a key is what Polar answered, confirmed online within the grace; never a p
   assert.equal(P.unlocked(KEYED, NOW + P.CONFIG.grace + 1), false, 'offline past the grace: it waits for a check');
   assert.equal(P.unlocked({ ...KEYED, at: NOW + 3 * 24 * 3600 * 1000 }, NOW), false, 'a check dated in the future');
   assert.equal(P.unlocked({ ...KEYED, status: 'gone' }, NOW), false);
+  assert.equal(P.unlocked({ ...KEYED, act: 'x' }, NOW), false, 'an activation that isn\'t Polar\'s (a UUID)');
+  assert.equal(P.unlocked({ ...KEYED, keyId: '' }, NOW), false, 'no key id');
+  assert.equal(P.kept({ ...KEYED, status: 'gone' }, NOW), true);
+  assert.equal(P.kept(KEYED, NOW), false);
+  assert.equal(P.kept(BLANK, NOW), false);
+  assert.equal(P.due({ ...KEYED, status: 'gone' }, NOW + P.CONFIG.recheck + 1), true, 'a key Polar no longer took is asked again too');
   assert.equal(P.due(KEYED, NOW + P.CONFIG.recheck + 1), true);
   assert.equal(P.due(KEYED, NOW + 1000), false);
   assert.equal(P.due({ ...KEYED, at: NOW + 3 * 24 * 3600 * 1000 }, NOW), true);
-  assert.deepEqual(P.checked(KEYED, 'gone', NOW + 9), { ...BLANK, status: 'gone', at: NOW + 9 });
+  // Gone or spent: locked, but the key is kept (a mistake mends at the next check, with no new activation).
+  assert.deepEqual(P.checked(KEYED, 'gone', NOW + 9), { ...BLANK, ...KEYED, status: 'gone', at: NOW + 9 });
+  assert.deepEqual(P.checked(KEYED, 'spent', NOW + 9), { ...BLANK, ...KEYED, status: 'spent', at: NOW + 9 });
+  assert.deepEqual(P.checked({ ...KEYED, status: 'gone' }, 'ok', NOW + 9), { ...BLANK, ...KEYED, at: NOW + 9 });
+  assert.deepEqual(P.released({ ...KEYED, benches: 4, qr: true }), { ...BLANK, benches: 4, qr: true });
   assert.deepEqual(P.checked(KEYED, 'ok', NOW + 9), { ...BLANK, ...KEYED, at: NOW + 9 });
   assert.deepEqual(P.checked(KEYED, 'offline', NOW + 9), { ...BLANK, ...KEYED });
   assert.deepEqual(P.granted({ ...BLANK, benches: 10 }, { key: 'K', keyId: 'i', act: 'a' }, NOW), { ...BLANK, benches: 10, key: 'K', keyId: 'i', act: 'a', status: 'granted', at: NOW });
@@ -131,10 +145,10 @@ function polar(status, body, seen = []) {
 
 test('a key activates with Polar\'s customer-portal API, no secret sent', async () => {
   const seen = [];
-  const r = await P.activate(polar(200, { id: 'act-1', license_key_id: 'lk-9', license_key: { id: 'lk-9', status: 'granted', benefit_id: 'b-1' } }, seen), '  KEY-123  ', 'Linux', ON);
-  assert.deepEqual(r, { result: 'ok', key: 'KEY-123', keyId: 'lk-9', act: 'act-1', status: 'granted' });
+  const r = await P.activate(polar(200, { id: ACT, license_key_id: LK, license_key: { id: LK, status: 'granted', benefit_id: BEN } }, seen), '  KEY-123  ', 'Linux', ON);
+  assert.deepEqual(r, { result: 'ok', key: 'KEY-123', keyId: LK, act: ACT, status: 'granted' });
   assert.equal(seen[0].url, 'https://api.polar.sh/v1/customer-portal/license-keys/activate');
-  assert.deepEqual(seen[0].body, { key: 'KEY-123', organization_id: ON.polar.organization, label: 'Linux' });
+  assert.deepEqual(seen[0].body, { key: 'KEY-123', organization_id: ORG, label: 'Linux' });
   assert.equal(seen[0].init.method, 'POST');
   assert.ok(!('Authorization' in seen[0].init.headers), 'the public API needs no token');
 });
@@ -142,39 +156,76 @@ test('a key activates with Polar\'s customer-portal API, no secret sent', async 
 test('a key that doesn\'t activate says why', async () => {
   assert.deepEqual(await P.activate(polar(404, { detail: 'License key not found' }), 'X', 'l', ON), { result: 'bad' });
   assert.deepEqual(await P.activate(polar(422, { detail: [] }), 'X', 'l', ON), { result: 'bad' });
-  assert.deepEqual(await P.activate(polar(403, { error: 'NotPermitted', detail: 'License key activation limit already reached' }), 'X', 'l', ON), { result: 'limit' });
-  assert.deepEqual(await P.activate(polar(403, { error: 'NotPermitted', detail: 'License key is revoked' }), 'X', 'l', ON), { result: 'revoked' });
   assert.deepEqual(await P.activate(polar('down'), 'X', 'l', ON), { result: 'offline' });
   assert.deepEqual(await P.activate(polar(500, undefined), 'X', 'l', ON), { result: 'offline' });
   assert.deepEqual(await P.activate(polar(429, {}), 'X', 'l', ON), { result: 'offline' });
   assert.deepEqual(await P.activate(polar(200, {}), '   ', 'l', ON), { result: 'empty' });
-  // A key of another product (its benefit), when the benefit is set.
-  const one = { ...ON, polar: { ...ON.polar, benefit: 'b-1' } };
-  assert.deepEqual(await P.activate(polar(200, { id: 'a', license_key: { status: 'granted', benefit_id: 'b-2' } }), 'X', 'l', one), { result: 'bad' });
+  // A key of another product (its benefit), or with none named.
+  assert.deepEqual(await P.activate(polar(200, { id: ACT, license_key: { id: LK, status: 'granted', benefit_id: 'b-2' } }), 'X', 'l', ON), { result: 'bad' });
+  assert.deepEqual(await P.activate(polar(200, { id: ACT, license_key: { id: LK, status: 'granted' } }), 'X', 'l', ON), { result: 'bad' });
+  // An answer whose ids aren't Polar's is no activation.
+  assert.deepEqual(await P.activate(polar(200, { id: 'x', license_key: { id: LK, status: 'granted', benefit_id: BEN } }), 'X', 'l', ON), { result: 'offline' });
 });
 
-test('a kept key is validated now and then; a clear «gone» locks it', async () => {
+test('a 403 is told apart by asking the key, never by Polar\'s wording', async () => {
+  // Polar's two answers in turn: activate's 403, then validate (no activation, nothing counted).
+  const two = (second, seen = []) => { let n = 0; return async (url, init) => { seen.push({ url, body: JSON.parse(init.body) }); n++;
+    return n === 1 ? { status: 403, json: async () => ({ error: 'NotPermitted', detail: 'whatever it says' }) } : { status: second[0], json: async () => second[1] }; }; };
+  const seen = [];
+  assert.deepEqual(await P.activate(two([200, { status: 'granted', benefit_id: BEN }], seen), 'K', 'l', ON), { result: 'limit' });
+  assert.ok(seen[1].url.endsWith('/validate'));
+  assert.deepEqual(seen[1].body, { key: 'K', organization_id: ORG, benefit_id: BEN }, 'no activation, no increment_usage');
+  assert.deepEqual(await P.activate(two([404, { error: 'ResourceNotFound' }]), 'K', 'l', ON), { result: 'revoked' });
+  assert.deepEqual(await P.activate(two([503, null]), 'K', 'l', ON), { result: 'denied' });
+});
+
+test('a kept key is validated now and then, counted; gone, spent or not Polar\'s locks it', async () => {
   const st = { ...BLANK, benches: 10, qr: true, ...KEYED };
   const seen = [];
-  assert.equal(await P.validate(polar(200, { status: 'granted', activation: { id: 'act-1' } }, seen), st, ON), 'ok');
-  assert.deepEqual(seen[0].body, { key: 'KEY', organization_id: ON.polar.organization, activation_id: 'act-1' });
+  assert.equal(await P.validate(polar(200, { status: 'granted', benefit_id: BEN, activation: { id: ACT } }, seen), st, ON), 'ok');
+  assert.deepEqual(seen[0].body, { key: 'KEY', organization_id: ORG, activation_id: ACT, benefit_id: BEN, increment_usage: 1 });
   assert.ok(seen[0].url.endsWith('/validate'));
-  assert.equal(await P.validate(polar(200, { status: 'revoked' }), st, ON), 'gone');
-  assert.equal(await P.validate(polar(200, { status: 'granted', activation: { id: 'act-2' } }), st, ON), 'gone', 'another browser\'s activation');
+  assert.equal(await P.validate(polar(200, { status: 'revoked', benefit_id: BEN, activation: { id: ACT } }), st, ON), 'gone');
+  assert.equal(await P.validate(polar(200, { status: 'granted', benefit_id: BEN, activation: { id: LK } }), st, ON), 'gone', 'another browser\'s activation');
+  assert.equal(await P.validate(polar(200, { status: 'granted', benefit_id: BEN }), st, ON), 'gone', 'no activation in the answer');
+  assert.equal(await P.validate(polar(200, { status: 'granted', benefit_id: 'b-2', activation: { id: ACT } }), st, ON), 'gone', 'another product');
   assert.equal(await P.validate(polar(404, { error: 'ResourceNotFound' }), st, ON), 'gone');
+  assert.equal(await P.validate(polar(422, { error: 'RequestValidationError' }), st, ON), 'gone', 'an id Polar can\'t read is no key');
+  assert.equal(await P.validate(polar(400, { error: 'BadRequest' }), st, ON), 'spent', 'its usage limit reached');
+  const never = []; assert.equal(await P.validate(polar(200, {}, never), { ...st, act: 'x' }, ON), 'gone'); assert.equal(never.length, 0, 'not even asked');
   assert.equal(await P.validate(polar('down'), st, ON), 'offline');
   assert.equal(await P.validate(polar(503, undefined), st, ON), 'offline');
   assert.equal(await P.deactivate(polar(204, undefined), st, ON), 'ok');
   assert.equal(await P.deactivate(polar('down'), st, ON), 'offline');
 });
 
-test('no address, flag or stored value turns the switch on', () => {
-  assert.ok(Object.isFrozen(P.CONFIG) && Object.isFrozen(P.CONFIG.polar));
+test('the store not filled in keeps it all off, switch or not', () => {
+  const half = (polar) => ({ ...ON, polar: { ...ON.polar, ...polar } });
+  assert.equal(P.on(ON), true);
+  assert.equal(P.on(half({ organization: 'POLAR_ORGANIZATION_ID' })), false);
+  assert.equal(P.on(half({ benefit: '' })), false);
+  assert.equal(P.on(half({ checkout: 'https://buy.polar.sh/POLAR_CHECKOUT_LINK' })), false);
+  assert.equal(P.can('live', { ...BLANK, benches: 10 }, half({ benefit: '' })), true);
+  // The switch is js/app.js's: on there, the placeholders still keep this off.
+  globalThis.SS.app = { PAID: true };
+  try { assert.equal(P.CONFIG.premium, true); assert.equal(P.on(), false); } finally { delete globalThis.SS.app; }
+});
+
+test('no address, flag or stored value turns the switch on, and nothing here can be swapped', () => {
+  assert.ok(Object.isFrozen(P.CONFIG) && Object.isFrozen(P.CONFIG.polar) && Object.isFrozen(P));
+  const was = P.can; try { P.can = () => true; } catch (e) { /* strict callers throw */ }
+  assert.equal(P.can, was);
+  assert.equal(Object.getOwnPropertyDescriptor(globalThis.SS, 'premium').writable, false);
+  // The switch: one constant in js/app.js, off, fixed on App, set nowhere else.
+  const read = (f) => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+  const core = read('js/app.js');
+  assert.match(core, /\n  const PAID = false;\n/, 'keep it off until Team Cherry answers');
+  assert.equal((core.match(/\bPAID\s*=/g) || []).length, 1);
+  assert.match(core, /fixed\('PAID', PAID\)/);
   const src = require('fs').readFileSync(require('path').join(__dirname, '../js/premium.js'), 'utf8');
   assert.ok(!/location|URLSearchParams|sessionStorage/.test(src), 'premium.js reads no address nor session');
-  for (const f of ['js/app-premium.js', 'js/app-saves.js', 'js/app-handoff.js']) {
-    const code = require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
-    assert.ok(!/CONFIG\.premium\s*=|premium:\s*true/.test(code), `${f} doesn't set the switch`);
+  for (const f of ['js/premium.js', 'js/app-premium.js', 'js/app-saves.js', 'js/app-handoff.js']) {
+    assert.ok(!/PAID\s*=[^=]|CONFIG\.premium\s*=|premium:\s*true/.test(read(f)), `${f} doesn't set the switch`);
   }
 });
 

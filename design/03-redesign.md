@@ -3499,3 +3499,8 @@ Built: `js/premium.js` (the rules, the state and Polar's API, pure and tested in
 `test/premium.test.js`), `js/app-premium.js` (the lock, the tags, the plate), the checks where each
 extra runs (`js/app-saves.js` liveStart, onData and setFreeGame; `js/app-handoff.js` make), the
 `.pm-*` styles in `css/app.css`.
+
+After the bypass audit (21 December 2026): the plate's unlocked state carries «Release this browser»
+(Polar's deactivate), a kept key Polar no longer took shows why with «Check again», and the footer
+carries «Your key» once a key is kept, which opens the plate on it. Drawn in the plate's own look,
+no new options.

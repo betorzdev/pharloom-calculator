@@ -21,6 +21,19 @@
   const t = (k, v) => I.t(k, v);
   const pick = (v) => I.pick(v);
 
+  /* The paid extras' master switch (js/premium.js, docs/guide.md «Paid extras»): keep it off until
+     Team Cherry answers. It lives here, in the core, and so do the two gates every extra goes
+     through where it runs (js/app-saves.js, js/app-handoff.js): with it on and the premium's own
+     scripts missing (blocked, or failed to load) they answer «locked», never «open». Fixed on App,
+     so neither the switch nor the gates can be replaced from the console. */
+  const PAID = false;
+  const fixed = (name, value) => Object.defineProperty(App, name, { value, enumerable: true, writable: false, configurable: false });
+  fixed('PAID', PAID);
+  // Whether an extra (live, qr) works now.
+  fixed('paid', (what) => !PAID || (!!App.premium && App.premium.can(what)));
+  // Whether Free mode's marks may go from the snapshot `before` to `after` (refused: the plate opens).
+  fixed('paidMarks', (before, after) => !PAID || (!!App.premium && App.premium.allowMarks(before, after)));
+
   // Every key starts with pharloom.: the Hollow Knight site shares this origin (CLAUDE.md).
   const KEY = { prefs: 'pharloom.prefs' };
   /* The page's own language: es/index.html will be the Spanish copy, with its own address so
@@ -370,6 +383,7 @@
       <p>${t('footSupport', { kofi: ext(KOFI, 'Ko-fi'), star: ext(REPO + '#readme', t('footStar')) })}</p>
       <div class="colophon-row">
       <a class="gh" href="${REPO}" target="_blank" rel="noopener">${GITHUB}<span>${esc(t('footCode'))}</span></a>
+      ${App.premium ? App.premium.footLink() : ''}
       <details class="colophon-privacy">
         <summary>${esc(t('footPrivacy'))}</summary>
         <ul>

@@ -208,15 +208,19 @@
     const hunterStage = kept(b.hunterStage, 1, STAGE_TOP) ?? 1;
     return { ...snap, 'pharloom.progress': JSON.stringify({ ...prog, ...ladders, build: { hunterStage } }) };
   }
-  // The same over the store, wherever Free mode's slot is (the live keys, or its copy). Whether it moved.
-  function migrateFree(store) {
+  /* The same over the store, wherever Free mode's slot is (the live keys, or its copy). Whether it
+     moved. `fits(before, after)` says whether the marks it adds stay within Free mode's free ones
+     (js/app-premium.js fits): past them, it's left as it was. */
+  function migrateFree(store, fits = () => true) {
     const saves = read(store);
     if (saves.active === FREE) {
-      const next = freeLadders(snapshot(store));
+      const now = snapshot(store), next = freeLadders(now);
+      if (next && !fits(now, next)) return false;
       if (next) put(store, 'pharloom.progress', next['pharloom.progress']);
       return !!next;
     }
     const next = freeLadders(saves.slots[FREE]);
+    if (next && !fits(saves.slots[FREE], next)) return false;
     if (next) { saves.slots[FREE] = next; write(store, saves); }
     return !!next;
   }

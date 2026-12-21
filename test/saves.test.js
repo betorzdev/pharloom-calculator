@@ -217,6 +217,16 @@ test('an older visit\'s marks: the levels moved by hand come across, the ones le
   assert.equal(s.getItem('pharloom.progress'), once);
 });
 
+test('an older visit\'s marks past Free mode\'s free ones (the paid extras on) stay as they were', () => {
+  const s = fakeStore({ 'pharloom.owned': OLD_OWNED, 'pharloom.progress': OLD_PROGRESS, 'pharloom.build': OLD_BUILD });
+  const asked = [];
+  assert.equal(S.migrateFree(s, (before, after) => { asked.push([before, after]); return false; }), false);
+  assert.equal(s.getItem('pharloom.progress'), OLD_PROGRESS);
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0][0]['pharloom.progress'], OLD_PROGRESS, 'asked with the marks before');
+  assert.equal(JSON.parse(asked[0][1]['pharloom.progress']).needle, 2, 'and after');
+});
+
 test('an older visit with marks and no build kept: every level at a New Game\'s', () => {
   const s = fakeStore({ 'pharloom.owned': OLD_OWNED });
   assert.equal(S.migrateFree(s), true);

@@ -54,7 +54,9 @@
   const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null, locked: 0 };
   /* Following is a paid extra once its free benches are used (js/app-premium.js): `locked` is the
      linked slot left unfollowed then. The link stays stored, so a key brings it back as it was. */
-  const liveLocked = () => !!App.premium && App.premium.locked('live');
+  const paid = App.paid, paidMarks = App.paidMarks;   // js/app.js: fixed there, taken once here
+  const liveLocked = () => !paid('live');
+  const PM = () => App.premium;   // missing (blocked or failed): the gates above say locked, and nothing is drawn
   /* The game's file picker. Game Pass keeps a profile as a file with a long name and no extension
      (see SYSTEMS below), which a .dat/.json filter hides, so on that tab it takes any file. */
   const pickSave = (any = false) => any ? showOpenFilePicker({ id: 'ss-gamepass', multiple: false })
@@ -297,7 +299,7 @@
         <span class="imp-where-row"><span class="save-k">${esc(t('impOnlyIn'))}</span>${tag('Chrome')}${tag('Edge')}${tag('Opera')}<span class="save-k">${esc(t('impOnOs'))}</span>${tag('Windows')}${tag('macOS')}</span>
       </div>` : '';
     return `<div class="imp-bench${off ? ' is-off' : ''}">
-        <div class="imp-bench-pic">${REST}<span class="imp-bench-flow" aria-hidden="true">${ICON_FOLLOW}${!off && liveLocked() ? App.premium.badge() : ''}</span><span class="imp-bench-prof" aria-hidden="true">${prof}</span></div>
+        <div class="imp-bench-pic">${REST}<span class="imp-bench-flow" aria-hidden="true">${ICON_FOLLOW}${!off && liveLocked() && PM() ? PM().badge() : ''}</span><span class="imp-bench-prof" aria-hidden="true">${prof}</span></div>
         <p class="imp-bench-t">${esc(t('impBench', { n: imp.n }))}</p>
         ${!off && App.premium && App.premium.trial('live') ? `<p class="imp-bench-try">${App.premium.tryTag(App.premium.benchesTry(App.premium.trial('live')))}</p>` : ''}
         ${where}
@@ -306,7 +308,7 @@
   // Following the game: one line on the site's on/off box (what it gives is drawn before the file, bench()). A press switches it.
   const syncOpt = () => `<div class="imp-sync">
       <button type="button" class="check imp-sync-v" role="switch" aria-checked="${imp.sync && !liveLocked()}"
-        data-act="importSync"${liveLocked() ? ` aria-label="${esc(t('impSync') + App.premium.lockedSays('live'))}"` : ''}><span class="check-box" aria-hidden="true">${App.tick}</span><span class="imp-sync-t">${esc(t('impSync'))}</span>${liveLocked() ? App.premium.badge() : ''}</button>
+        data-act="importSync"${liveLocked() && PM() ? ` aria-label="${esc(t('impSync') + PM().lockedSays('live'))}"` : ''}><span class="check-box" aria-hidden="true">${App.tick}</span><span class="imp-sync-t">${esc(t('impSync'))}</span>${liveLocked() ? App.premium.badge() : ''}</button>
     </div>`;
   const drop = () => `<div class="imp-drop" data-state="${imp.state}">
       <div class="imp-light" aria-hidden="true"></div>
@@ -471,7 +473,7 @@
       readHandle(h);
     },
     importSync(node) {
-      if (liveLocked()) { App.premium.plate('live', () => { imp.sync = true; render(); }); return; }
+      if (liveLocked()) { if (PM()) PM().plate('live', () => { imp.sync = true; render(); }); return; }
       imp.sync = !imp.sync;
       node.setAttribute('aria-checked', String(imp.sync));
     },
@@ -494,7 +496,7 @@
       const n = Number(node.dataset.value);
       if (!store) return;
       // A paid extra once its free benches are used: the plate, and after the key, on as asked.
-      if (liveLocked()) { App.premium.plate('live', () => actions.liveFollow(node)); return; }
+      if (liveLocked()) { if (PM()) PM().plate('live', () => actions.liveFollow(node)); return; }
       // Linked already (left unfollowed while locked): followed again from the link kept.
       if (live.links[n] != null) { if (n === activeSlot()) { stopLive(); live.locked = 0; await liveStart(); } render(); return; }
       let h, file, r;
@@ -777,7 +779,7 @@
   App.setFreeGame = (g) => {
     if (activeSlot() !== S.FREE) return false;
     const snap = App.freeSnapOf(g);
-    if (snap && App.premium && !App.premium.allowMarks(freeSnap(), snap)) return false;
+    if (snap && !paidMarks(freeSnap(), snap)) return false;
     if (!store || memFree !== undefined) { memFree = snap; return true; }
     try {
       for (const k of ['pharloom.owned', 'pharloom.progress', 'pharloom.journal']) if (snap) store.setItem(k, snap[k]); else store.removeItem(k);
@@ -788,7 +790,9 @@
      migrateFree, design/42, 4 A): moved over once, on load, without a notice (Albert, 13 Oct
      2026: no «New» notices). The notice's old flag, pharloom.freeNote, is cleared. */
   if (store) {
-    try { S.migrateFree(store); store.removeItem('pharloom.freeNote'); } catch (e) { /* left as it was */ }
+    // Its marks count as any (the bypass audit, B8); with the premium's scripts missing it waits.
+    const fits = (before, after) => !App.PAID || (!!PM() && PM().fits(before, after));
+    try { S.migrateFree(store, fits); store.removeItem('pharloom.freeNote'); } catch (e) { /* left as it was */ }
   }
 
   /* ── Following the game ───────────────────────────────────────────────
@@ -907,7 +911,7 @@
         await keep(n, rawOf(r, next), changed);
         await L.links.put(n, { ...rec, stamp });
         // A save taken in uses one of the free benches; the last one ends the following.
-        if (changed && App.premium && !App.premium.useBench()) {
+        if (changed && PM() && !PM().useBench()) {
           stopLive();
           live.locked = n;
           render();
@@ -997,7 +1001,7 @@
     const shut = !lv && n && live.locked === n;
     const marks = !n && App.premium ? App.premium.marksLine(freeSnap()) : '';
     const liveHtml = lv ? `<span class="mh-live" aria-hidden="true"><i class="mh-live-dot"></i><span class="mh-live-t">${esc(st)}${tried ? `<span class="pm-left">${esc(tried)}</span>` : ''}</span></span>`
-      : shut ? `<span class="mh-live is-locked" aria-hidden="true">${App.premium.PADLOCK}<span class="mh-live-t">${esc(t('premiumNotFollowing'))}</span></span>`
+      : shut ? `<span class="mh-live is-locked" aria-hidden="true">${App.premium ? App.premium.PADLOCK : ""}<span class="mh-live-t">${esc(t('premiumNotFollowing'))}</span></span>`
         : marks ? `<span class="mh-live pm-count" aria-hidden="true">${esc(marks)}</span>` : '';
     const title = lv ? t('liveFollows', { file: lv.name }) + ' · ' + st : t('saveBtnHint');
     // A copy handed over from the computer (js/app-handoff.js): a small phone by its name.
