@@ -68,7 +68,7 @@
     if (!ms) return '';
     const m = Math.round((ms - Date.now()) / 60000);
     try {
-      const rtf = new Intl.RelativeTimeFormat(App.prefs.lang, { numeric: 'auto' });
+      const rtf = new Intl.RelativeTimeFormat(SS.i18n.locale(), { numeric: 'auto' });
       return Math.abs(m) < 60 ? rtf.format(m, 'minute') : Math.abs(m) < 60 * 24 ? rtf.format(Math.round(m / 60), 'hour') : rtf.format(Math.round(m / 1440), 'day');
     } catch (e) { return ''; }
   }
@@ -262,7 +262,7 @@
     if (!w) return her;
     const act = `<p class="hm-act"${NT}><span class="hm-act-sup">${esc(t('saveAct', { n: num(g.act) }))}</span><span class="hm-act-name">${esc(t('pgActName' + g.act))}</span></p>`;
     const hud = `<div class="hm-hud">
-          <span class="hm-masks" role="img" aria-label="${esc(num(w.masks) + ' ' + t('cat_masks'))}">${'<img src="assets/hud/mask.png" alt="">'.repeat(w.masks)}</span>
+          <span class="hm-masks" role="img" aria-label="${esc(t('chMasks', { n: num(w.masks) }))}">${'<img src="assets/hud/mask.png" alt="">'.repeat(w.masks)}</span>
           <span class="hm-spool"><img src="assets/hud/spool.png" alt=""><b>${num(w.silk)}</b><span class="sr-only">${esc(t('invSilk'))}</span></span></div>`;
     return `<div class="hm-flank">
         <div class="hm-self">${act}${hud}</div>

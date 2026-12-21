@@ -2264,6 +2264,36 @@ game's four rosary shrines. Left out: the planks and fossils that only stand dur
 escape, and the windows, as in the base game. With no layer for them, no mark: cannons, thread
 memories (a bool each: Bay_Fort_15's, the Manor's two), lore and collapsing floors.
 
+**The achievements** (21 December 2026, feat/achievements; 1.1.33404). The game's 56 (52 and Sea of
+Sorrow's 4), as Progress's fourth tab (design/149-achievements-study.md, the research and the
+choices, all A: a card in Progress, what's left in this game first then a shelf of the earned, the
+secret ones shown and tagged, Speed Completion's 30 hours as a clock, shared.dat as Steam has them).
+The list, its order, the 18 hidden and the pictures come from the game (`tools/extract-achievements.py`,
+in `npm run refresh`'s game-art step; `tools/gen-achievements.js` → `js/achievements.js`, the dump's
+names and conditions); what each asks of a save is `js/feats.js`, read in the game's code where it
+awards them, and the slot keeps the few fields it needs and nothing else did (`game().feats`).
+shared.dat, the account's (where the game writes each one as it awards it), is read too
+(`savefile.js readShared`), from the tab or the import, which rejected it before (40 import-bad in
+December), and kept once (`pharloom.shared`). check-pack checks every achievement in the folder's
+shared.dat is earned in one of its saves: on Albert's 94, all 55. Left open (the study's §6):
+Completion and the challenges take today's completion for the one at the ending; Angler is read as
+the 60 reelbugs given (the memento's save name unseen); which of the 34 map flags the game's 33
+leaves out; Marauder's flag (the town assault, as the Map's mark, or the armada's last fight).
+
+**The route to 100%** (21 December 2026, feat/route-100; 1.1.33339; the study and the numbers in
+`design/151-route-study.md`, Albert's picks all A). A focus of the Map: what of the 100% the switches
+and the Act show and can be had now, and the first step of what waits (a wish's Wishwall or giver
+once nothing holds it back, by `js/requires.js` WISHES and the wishes it waits for; a taken wish's
+errand; the boss, the key, the person), from Hornet's point. `js/route.js`: greedy, then Or-opt
+(runs of 1 to 3 moved, never reversed: a drop goes one way) in at most 200 ms; rooms are the cost,
+stations and the sea one each. The thread goes through the doors: `tools/extract-graph.py` now also
+writes `js/doors.js`, each TransitionPoint placed as `mapPoint` places a point (1,510 of 1,607, the
+rest in scenes the map doesn't draw or well past their room: the sea's triggers). A ride, or a
+doorway whose two sides the map draws apart (the caravan), is a dotted arc between two rings. The
+next five are numbered on their marks and framed with Hornet; the rest a faint thread with knots.
+Swept over the author's 94 saves with the real page (the study's §9): 92 routes, no error, no leg
+without a way, the longest straight piece 339 px (in the open sea), worked out in 133 ms at worst.
+
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
 two weeks of September 2026).
@@ -2300,6 +2330,15 @@ two weeks of September 2026).
 8. **Pages and launch** (1–2 days). The generated pages per intent in both languages, the
    sitemap, Search Console. Timing: before Sea of Sorrow if the date firms up, since the wave of
    returning players will search for what's new; and a re-fetch the week it ships.
+9. **More languages** (added 21 December 2026; `design/148-languages-plan.md`). Brazilian
+   Portuguese and Russian first: 31% of the views came from browsers in languages the site didn't
+   speak. **Built, phases A to C**: the engine speaks any number of languages, with English
+   where one lacks a word, and loads a language's packs only while it's in use (`js/i18n.js`
+   `ready()`); the game's text in pt and ru comes from the dump (`tools/gen-lang.js`,
+   `js/lang/*-game.js`), checked by the audit; the site's own 862 strings are written in each
+   (`js/lang/pt.js`, `ru.js`) and reviewed on every screen (the plan's §8); Russian's titles take
+   Cormorant SC's Cyrillic. Both are in the selector and the browser's choice. No pt or ru
+   landing pages for now; **next: two weeks of numbers** decide the next language (D7).
 
 About **18 to 27 days** of work for the whole of it, with a first release after phase 2 (about
 a week). What to decide before phase 0: the repository's name (§5.3), and whether the first
@@ -3079,3 +3118,13 @@ visit ever on a slow 4G, nearly all of it the scripts' 720 KB; a visit past the 
 Pages' `max-age`, which asks for the 80 files again (1.7 s against 0.6 on that 4G); the Map in Free mode
 on a phone, its 2,800 marks («The Map with every mark shown», step B); and the 3.4 MB of the fine
 sheet for Your game's backdrop alone, now behind everything else.
+
+**Your run** (21 December 2026, feat/run-story; design/150-run-story-study.md, Albert's picks A, A, A,
+A). A mode of the Map: the thread through the rooms in the order Hornet first walked in (the save keeps
+it, `pharloom.trail`), and with the game's Auto Saves added (a multiple-file pick, each kept only if it
+belongs to the save, cut down to a few hundred bytes in `pharloom.story`) the map as the game had it at
+each one, played an Auto Save a second, each moment with the thing's picture and game name, the area,
+the hours, the %, the day and what came since the one before. Checked against all four of Albert's
+saves and all 83 Auto Saves: each folder's own kept, none of another game's. Left: Portuguese and
+Russian for its strings (the languages engine, PR #333, wasn't merged when it was built).
+

@@ -107,9 +107,12 @@ saves, so there the file is read once through the plain file dialog and isn't fo
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
-`.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
+`.dat`/`.json` filter would hide, so on that tab the plain file dialog takes any file (the
+browser's own picker isn't used there: Opera refuses to read what it picks in that folder). It's imported once and
 never followed (no bench picture nor on/off: the game likely writes a new file each time). Its folder
-structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
+structure comes from community reports and hasn't been checked on a real Game Pass save. When the
+browser refuses to read a file it picked itself (a folder on its blocklist), the dropped file is read
+instead, or the plain dialog opens while the click still counts. After a file
 the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
 `container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
@@ -432,9 +435,12 @@ the Map count them; the ring alone counts what's given) and a round pin
 that takes every one you still lack to the Map (one species alone has its own pin under it). A species
 is its picture, its name, the area of its best water, of how many («best of 10 waters»), its share of the
 bites there (a line over the list says what the % is), and a round pin that takes it to the Map with **all its
-waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture says it needs the Lava Lure (red) or the Lifeblood Lure (blue). One given has a tick. Beside the
+waters**, the share under each: the likeliest with a light rim, the rest the smaller the less it bites there; the lure in a ring by the picture is the one it bites: the Linecaster Lure (grey), the Lava Lure (red) or the Lifeblood Lure (blue), and Chask two (the Linecaster Lure in water, the Lava Lure in lava). One given has a tick. Beside the
 search (a reelbug in either language, or an area), **Show** "What's missing / Everything", as the
-Journal.
+Journal. With a save, **Lure** before them says the one its Linecaster has on, as the HUD draws the Tool with it. The line over
+the list ends with the game's own on lures: «Change Lures while resting at a bench.» One lure at a time: the Linecaster's own bites
+in water, the Lava Lure only in lava (the others burn there), the Lifeblood Lure only the five Plasmified ones, so a species, in a
+water, bites one lure.
 
 In **Free mode** you mark them by hand: where a given one's tick goes, each species has an empty ring, a box of
 its own («Given», «Entregado»); the picture still opens its page, which has the same box. What you mark counts
@@ -454,9 +460,9 @@ tap on a ring marks that species given, to copy his board from the game.
 Tapping a species opens its page, a small screen with the Reelbugs' frame and its name on the plaque:
 its picture at its own size (never blown up), in the ring of its place on Scratch's board, and beside it
 its region, that row of the board and where it stands (you don't have it yet, in your net with the way to
-Scratch, or given). Under them the lure it needs and where that is, its **best waters** one per area (four
-at most), each with a bar at its share and its pin, all its waters on the Map at once, how hard it is to
-reel in (one to three diamonds) and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
+Scratch, or given). Under them the lure it bites and where that is (both for Chask, its waters each with its lure), its **best waters** one per area (four
+at most), each with a bar at its share and its pin, a button under them, centred, with all its waters on the
+Map at once, and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
 named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
 sends you to catch Flinn (the game lets you use no Tool there) and the last shore of Hatchery Rock, at the
 expansion's end, which bites (Red Grendis) but has no way back once you leave. Nor are Lost Verdania's: what's
@@ -476,7 +482,11 @@ and junk aren't listed. With a save, a one-off that **has bitten** is ticked, di
 switch counts them (`3/11`). The game writes it down as it bites, not as it's landed, so the site can't say
 whether you caught it, and doesn't. In Free mode it's all there as a guide, with nothing to mark.
 
-The share is the game's own odds for that water with the lure the species takes, by its files: the
+The share is how much of what bites in that water it is, fishing a while with the lure the species takes:
+the game's draw played over and over from its files (`tools/gen-reelbugs.js` `longRun`). Not a first cast's
+odds: after each draw the game makes everything that didn't come 1.4 times likelier, until it goes back to the
+main menu, so what bites often bites less than its weight says (Muckbaby: 62% of a first cast, 43% of the
+bites). The
 best water is always the likeliest (of two alike, its own region's, then the nearest to you), and lava counts only once you have the Lava
 Lure, but for the eight that live in nothing else.
 
@@ -1032,6 +1042,20 @@ nearest to your bench first, «1 of 2», each centred with its card and its ring
 «Return to the map» (on a phone, one row with the ‹ ›). Esc ends it too (once no card or full screen is open: those close first), as do
 the Map's tab and any switch below; Back returns to Progress.
 
+**Route to 100%.** With a save that still lacks something of the 100%, the zoom's buttons end in a
+needle and its thread, and Progress has the same round pin beside «Nearest first»: both open the
+route, a focus of its own. Its stops are what the switches and the Act show of the 100% that can be
+had now, plus the first step of what waits on something (the Wishwall or the person a wish is taken
+from once nothing else holds it back, the errand of one already taken, the boss, the key); what
+has no way there yet (an island with no boat) waits. They're ordered from Hornet, in rooms through
+the game's doors and the stations your save has opened (the nearest first, then improved, in at
+most 0.2 s), and the map is framed on Hornet and the next five, their marks numbered on their
+upper left, a white silk thread from her to each through the doors the way takes. The rest of the
+route is a faint thread with numbered knots. A ride (a Bellway, a Ventrica station, the sea, the
+caravan) is a dotted arc between two rings. The line names it, how many stops and how many things
+wait (not on a phone), and ‹ › goes through the next five. The thread button again, «Return to
+the map», Esc or any switch end it; with nothing of the 100% left there is no button.
+
 Pharloom as the game's own map screen draws it for your game, piece by piece and by its own
 rules, taken from its files and its code, in a dim tone, with Hornet sitting at her bench, her feet
 where the bench's own feet are in the game's files (not on the game's bench pin, which it sets by
@@ -1070,12 +1094,15 @@ island alone. Here they are all on the one map, in the black east of Pharloom, e
 own scale and named as the game names it (Twin Isles, Clambite Cove, Sharpshoal Reef, The Pillars,
 The Salty Shell, Saltbreak Manor, Gamorga, Scourer's Fort, the Dauntilus, the Drowned Depths): where
 each one goes is the site's, the game has no place for them together. Search, the marks and «Show on
-map» work there as anywhere. **Reelbugs** is a layer of its own, off at first: the sixty, each at its best
-water on the waves, ticked once you've caught it; search finds them with the layer off. From a little closer, every
-other water where something you lack bites has its mark too: the one you lack that bites most there, with how many
-more you lack on its corner («+2»), and the best waters get a light rim. Its card says the share of the
-bites, what else bites there with its own (a tap goes to that one's page), what it needs, and a button to every
-water it lives in, with its share under each; in Free mode, its «Given» box too. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
+map» work there as anywhere. **Reelbugs** is a switch of its own, off at first, whose caret opens one per lure
+(the Linecaster Lure, the Lava Lure, the Lifeblood Lure), each with how many of its species you have: the sixty, each at its best
+water for its lure on the waves (Chask twice, at its best water and its best lava, counted once), ticked once you've caught it; search finds them with the switch off. From a little closer, every
+other water where something you lack bites has its mark too: one per water, the one you lack that bites most there with a lure switched on,
+the lure you have on first and then the lures you have, with how many
+more you lack with that lure on its corner («+2»), and the best waters get a light rim. Its card says the share of the
+bites, what else bites there with its own (a tap goes to that one's page; where two lures bite, a list under each, each list's shares its own),
+what it needs, and a button to every
+water it lives in, with its share under each; with a save whose Linecaster has another lure on, which one and the game's line on changing it; in Free mode, its «Given» box too. **Fished items**, a switch of its own among the Items and off at first, has the eleven things a water gives **only once**: the thing's
 picture with a small hook on its corner and its share under it, at its own water, until the save says it has bitten (then it's
 with «Show Completed», ticked and dimmed). Its card says that it bites only once, what it needs and what else bites there;
 and any water's card lists the strings and bundles among its bites. Scratch's card has what there is to give him and the count, which opens the list,
@@ -1096,6 +1123,37 @@ an island are the open air and sea Hornet moves through, so the game draws them 
 at their edges. Where each thing is comes from
 the game's files too: the pickups lying in each room, the vendors, the Wishwalls and their
 givers, the bosses' arenas, the scripts that give an ability.
+
+**Your run.** With a save, the first of the zoom's buttons, a thread wound on the needle («Your run»),
+turns the Map into the story of that game: the marks and the legend step aside, the map is only
+what the game draws, and a silk thread runs through every room in the order Hornet first walked
+into it (the save keeps that order: `scenesVisited` and `scenesMapped` only grow at the end), from
+room to room through the doors between them, through rooms she already knew when the next one is
+a few away, and broken where she travelled (a Bellway, a ride). Under the map, in the legend's place, a
+track: with the save alone, the rooms from the first to the last with a play button (twenty-four
+seconds) and the ask to add the game's **Auto Saves** («Guardados automáticos»), the
+`restoreData#.dat` files in the save's `Restore_Points#` folder beside it (the number is the
+save's own, which the ask names). They're picked with the browser's own picker, several at once (any
+browser, and over `file://`), read in the browser one by one with how many are left, and each is kept
+only if it belongs to this save: its rooms are where the save's begin (one to three a memory took
+off the list allowed) and it's no later, and the game's slot it was written in is the save's. The
+folder's number isn't trusted: on Albert's machine `Restore_Points4` is an old game of his and
+`user4.dat` another player's. If only act starts fit and the rest don't, it's another game's folder
+(every game's first rooms are the same) and none is kept. Nothing of a file is kept but its moment,
+a few hundred bytes (`pharloom.story`, a slot's key that a live read and an import of the same game
+keep, and a different game drops). With Auto Saves the track is the completion climbing, one bead
+per Auto Save with its picture (the act starts a diamond) and the one shown larger; a press, a
+drag or the arrow keys move along it, and play goes an Auto Save a second, the map redrawn as the
+game had it then (the rooms mapped, the maps bought, the Map's state), Hornet at that bench, the
+thread lit from the Auto Save before and the beads of the ones so far at their benches, the
+current one hung above its room. Its moment, at the map's lower left (under the track on a
+phone): what it was for, its picture and its game name (the Crest, the Skill, the ability, the
+Heart, the melody, the act), the area, the game's own label for it as its Auto Saves menu lists
+it (`GotWitchCrest`), the hours, the game's % and the day; and «Since the last one», the
+pictures of the Tools, Crests, Skills, abilities and bosses that came between. On a phone the map
+follows the moment while it plays. The last moment is the save itself («Now»). The game keeps
+only its last twenty Auto Saves and its act starts, so adding the folder again later adds the new
+ones to the ones kept.
 
 **For the maintainer, the admin mode** (`#view=map&admin=1`, nothing a visitor sees). A band
 under the map, above the legend, corrects what the game's files place wrong: a mark is dragged
@@ -1126,8 +1184,8 @@ Act 3 what the end takes («Step 4 of 8 to the end: 2 things left»), and past i
 107%, at 107% that you have it all.
 Without a save it says what the tab is: the guide to the three Acts and to the 100%.
 
-Then three tabs, as three cards, each with its own picture of how far you are; the one you used last
-opens, the road's the first time. On a phone a card keeps its figure and leaves out the words after
+Then four tabs, as four cards, each with its own picture of how far you are; the one you used last
+opens, the road's the first time. On a phone they go two by two, and a card keeps its figure and leaves out the words after
 it («step 1 of 5», «85% to go»). From the keyboard, Tab reaches the one selected and the arrows,
 Home and End move to another and open it.
 
@@ -1352,7 +1410,8 @@ Curvesickle; and the Silkshot's first repair closes the other two versions. Mask
 shards or two fragments are 1%.
 
 "Nearest first" orders the missing things by rooms from your bench, the ones with no room after;
-the wishes, in the road and in Tasks, by the rooms to where they're taken.
+the wishes, in the road and in Tasks, by the rooms to where they're taken. The round pin beside it opens the Map's
+route to 100% (above, in the Map).
 
 Then **other collectibles**, under a title with the masthead's filigree. They don't count for
 completion, and what each is for is here, not on the page:
@@ -1447,6 +1506,37 @@ to Songclave's wishwall…»). A delivery is ready as soon as you take it: you c
 first step you've taken (a board's notice that sends you to someone) is promised with nothing
 counted yet, and a promised wish is never «later», whatever its Act.
 
+**Achievements** («Logros», the game's menu), the fourth tab (its card: Completion's picture and how
+many are earned of the game's 56): the game's achievements, each with its own picture from the game,
+its name and its condition as the game words them. The 18 the game keeps secret are shown, tagged
+«Secret» as the game tags them (the site shows every boss already). In a save:
+- **Left in this game**, the nearest first (by how much of each is done), each with what's left:
+  how far, in the condition's own units, with a bar (Mask Shards 17/20, maps 27/33, the Journal's
+  entries as Nuu counts them, the reelbugs given 37/60, the completion for the 100% ones), the few
+  Tools, Crests or Silk Skills still missing by name, a boss's area with the round pin to its mark
+  on the Map, or the wish it asks for and where it's taken. Not earned yet, a picture is greyed, as
+  the game's locked ones.
+- Over them, while this game can still earn it, **Speed Completion's clock**: the time left of the
+  30 hours in large figures, the time played and the completion as bars, and what the same run earns
+  with it (Completion, and Steel Heart in Steel Soul) by their pictures, «then finish the game».
+- **In a new game**: what this one can no longer earn (Speedrunner past 5 hours, Speed Completion past
+  30, the Steel Soul ones in a game that isn't one, or is lost), and why.
+- **Earned**: their pictures on a shelf (a picture's name shows on hovering it).
+What a save says, as the game decides it: the counts at each pickup (masks, spools, Silk Hearts,
+Tools, Crests, Silk Skills, maps, Bellways, Ventrica Stations), the bosses' and the wishes' flags,
+the endings seen, and the five challenges at an ending: Completion with 100%, Speedrunner in 5 hours,
+Speed Completion with 100% in 30, Steel Soul and Steel Heart in Steel Soul mode. The save keeps
+today's completion, not the one at each ending, so for those the site takes today's. A game of 1.0
+is counted against the base game, as the game counted it then. On Albert's saves every achievement
+his account has is earned in one of them (`npm run check-pack`).
+**shared.dat**, beside the profiles, is where the game keeps what the whole account has earned (every
+profile in that folder, deleted ones too): «Add shared.dat» on the tab reads it, and from then on
+what it has counts as earned, as Steam shows them (the line says «shared.dat · 55/56 on this account»,
+with «Remove»). It names no profile, so the site keeps one, whichever profile is open. Dropped where
+a profile goes, in the import, it's read as that too, and the import says so and still asks for the
+profile. It can lack one Steam already had (earned on another computer with no cloud saves). Without
+a save, the whole list, as a guide (and what shared.dat has, earned).
+
 The 100% tab, in a save, shows what's missing, or everything with a tick where you have it; without a save,
 the whole list, as a guide. Which piece you have is read from the save one by one, and on the
 92 real saves it agrees with the game's own counters (masks, spools, the three upgrade ladders,
@@ -1490,6 +1580,103 @@ marks on a health bar and its reward, with the rest of the text folded under «E
 The questions fold, every boss shows as a portrait on Combat's pages, and the other pages come
 with their icon. With a save loaded the whole block folds, as before.
 
+## Paid extras (switched off)
+
+Built, and **off** until Team Cherry answers Albert's question about them: `const PAID = false` in
+`js/app.js` is the master switch, a constant fixed on `App` (no address, flag or stored value turns
+it on). It's also off while the store isn't filled in (`js/premium.js` `CONFIG.polar`: the
+organization's and the benefit's ids, UUIDs, and the checkout link), so a buyer is never told a
+real key doesn't exist. Off, the site is exactly as before: no lock, no plate, nothing counted,
+nothing stored. On (design/150, Albert's picks of 21-Dec-2026), one key, bought once for 3.99 EUR,
+opens three extras, and each can be tried first:
+
+- **Following the game** (Profiles, "Your game"): the page updating itself from the save file. The
+  first 10 saves the game writes while followed are free, counted across visits («live · 7 benches
+  left» under the header's profile, «Free try» by Follow the game, «Free try: 10 benches» under the
+  bench picture on Import). After the tenth the link stays stored but isn't followed: «not following»
+  with a lock under the profile, a toast once («The free try is over…»), and Follow the game, the
+  bench picture and Import's «Update it at every bench» carry the lock. Importing a save once stays
+  free.
+- **Free mode past 100 marks**: marking by hand (mostly console players) is free up to 100 things
+  (`CONFIG.cap`), counted from the marks themselves (`countMarks`: one per Tool, Crest, piece,
+  wish, task, reelbug given, Journal entry…, one per level of a ladder, one per figure typed in).
+  Nothing shows until 20 are left: then the header's line under «Select Profile» says «20 marks
+  left», and «no marks left» at 0 (on a phone, under «Profiles»). A change that would add past the
+  cap opens the plate and isn't made, wherever it comes from (a mark, «Start from: everything», the
+  Journal's own start); marks already made are never removed or hidden, unmarking always works, and
+  profiles from a save are never counted. A game handed from another browser (the QR code's link,
+  in Free mode) lands whole even past 100: it's a copy, not marks by hand; marks added on top of it
+  count as any (Albert, after the bypass audit). Free mode's old format, moved over once on load,
+  counts too.
+- **Your game on your phone** (the QR code): the first code is free, for the game it was shown for
+  (a new save while its plate stays open doesn't make a second); after it the QR square and On your
+  phone carry the lock.
+
+A locked button keeps its look with a small round lock on its icon's corner; pressing it opens the
+plate (a centred pause-menu dialog): «One key, three extras», following and Free mode as two tiles
+and the phone as a smaller line under them (it weighs less), the one asked for lit as the game
+selects (white on grey), the price once («3,99 €», "€3.99", from `Intl`), **Purchase** (the game's
+shop word, `CTRL_BUY`) to the checkout in a new tab, and «I have a key», which swaps the two for the
+key's field (Activate; the key came in the receipt email). Its answers: the key doesn't exist,
+it's in use on as many browsers as it allows (release one from there, or from Polar's customer
+portal), it was refunded or disabled, no connection. Polar gives the same 403 for the limit and a
+refund, told apart only by its wording, so the page asks the key itself (validate with no
+activation, nothing counted) instead of reading it. Activated: «Unlocked», «Thank you! The three
+extras are yours.», Continue, which goes on with what was asked (the code, following again), and
+**Release this browser** (Polar's deactivate: the key can then be activated in another). Once a key
+is kept, the footer carries «Your key», which opens the plate on it: to release the browser, or,
+when Polar no longer took it, to read why and **Check again** (validate: no new activation).
+
+**The key** is sold by [Polar](https://polar.sh/) (merchant of record: it charges each country's
+VAT) as a License Keys benefit limited to 5 activations (browsers) and a usage limit on its checks
+(1,000), with customers allowed to deactivate their own, all set in Polar. The page
+activates and validates it itself with Polar's customer-portal License Key API, which needs no
+secret and answers any origin, `null` included (a page opened over `file://`): checked on
+21-Dec-2026, `Access-Control-Allow-Origin: *`. Every call goes through `api()` in `js/premium.js`,
+so a small proxy could take its place in one line. The config's placeholders (the organization's
+id, the benefit's, the checkout link) are filled once the store exists. What's kept is what Polar
+answered (the key, its id, this browser's activation, its status and when it was last confirmed),
+never a flag, and its ids have to be Polar's (UUIDs). It works offline and is validated again every
+3 days (at load and every hour on a page left open), each check counted in Polar
+(`increment_usage`): a record copied to many browsers runs out of checks. A clear answer locks it at
+once but keeps it: «gone» (404, 422, another status, benefit or activation) or «spent» (400, the
+usage limit), so a mistake (Polar's, or a setting changed) mends at the next check or with «Check
+again», never costing the buyer a new activation; with no answer for 14 days it waits for the next
+check. The browser's fetch is taken when `js/premium.js` loads, and both `SS.premium` and
+`App.premium` are frozen. (Lemon Squeezy, chosen first, stopped taking new sellers and closes on
+31 March 2027.)
+
+**Where each one is checked**: where it runs, never only on its button, so hiding a lock or the
+plate opens nothing, through `App.paid` and `App.paidMarks` in `js/app.js`, which answer «locked»
+when the switch is on and `js/premium.js` or `js/app-premium.js` is missing (blocked, or failed to
+load): following in `js/app-saves.js` `liveStart` and on each save taken in (`onData`), the QR code
+where it's made (`js/app-handoff.js` `make`), Free mode's marks where they're written
+(`setFreeGame`, and the old format's migration). The tries are kept in `pharloom.premium` and again
+in IndexedDB (`pharloom-live`, store `premium`), read as the most of both: clearing one doesn't give
+them back. A bypass audit ran on it (21-Dec-2026, PR #336) and its fixes are in.
+
+What's still possible (known limits, a static site's, accepted by Albert):
+
+- **Clean storage restarts the tries**: a private window, another browser or profile, the site's
+  data cleared (both copies), or the page opened over `file://` (its own origin). No skill needed;
+  each restart costs a re-import and a re-link, for 10 benches and 1 code.
+- **Changing what the page runs**: code pasted in the console before the page loads (a userscript
+  at document-start), a local copy edited (one character of the switch), DevTools overrides. Once
+  loaded, the gates, the fetch and the premium objects can't be swapped.
+- **A record made up by hand**: pasted in either storage (one is enough: the newer copy wins), with
+  ids shaped like Polar's, it opens the extras until the next check finds Polar doesn't know it (up
+  to 3 days); with `api.polar.sh` blocked as well, it holds for the 14 days' grace and can be
+  pasted again. A buyer's real record copied to other browsers validates as the same activation
+  until the usage limit runs out.
+- **A shared hand-off link fills Free mode** past 100 marks (Albert's pick: it's a copy), and its
+  encoder is public.
+- **Free copies stay free**: the code published under MIT up to `mit-final`, and copies of it.
+
+The next step, if Polar shows abuse (many checks or activations on one key): a small Worker that
+signs the unlocks (Ed25519) after asking Polar, so the page trusts a signature instead of a stored
+date and an unsigned answer. It would close made-up records, faked answers and blocking Polar;
+editing the code would stay possible. Not for now (Albert, 21-Dec-2026).
+
 ## Where the numbers come from
 
 From the community wiki (`hollowknight.wiki`), page by page, with the game's rounding (half to
@@ -1499,21 +1686,33 @@ those of the game's official translation.
 ## Languages
 
 Until someone chooses, the site starts in the browser's language: the first of
-`navigator.languages` that it speaks, and English if none. The language saved in
-`pharloom.prefs` only counts if it was chosen. All text goes through `js/i18n.js` or through a
-`{ es, en }` in the data. Nothing is translated by hand: the game names are copied from its own
-texts (`npm run text`), and the rules are in `CLAUDE.md`, "Translations".
+`navigator.languages` that the selector lists, by its base (`es-MX` is Spanish), and English if
+none. The language saved in `pharloom.prefs` only counts if it was chosen. All text goes through
+`js/i18n.js` or through a `{ es, en }` in the data. The game names are copied from its own texts
+(`npm run text`), and the rules are in `CLAUDE.md`, "Translations".
+
+The site also speaks Brazilian Portuguese («Português (Brasil)» in the selector; any Portuguese
+browser, pt-PT too, lands on it: it's the game's only Portuguese) and Russian
+(`design/148-languages-plan.md`). Their words come in packs (`js/lang/`), loaded only while the
+site speaks them, before the page draws: the game's text by its key (`js/lang/pt-game.js`,
+`ru-game.js`, generated from the dump by `npm run data`), and the site's own strings
+(`js/lang/pt.js`, `ru.js`, written for the context). Where a pack has nothing, the page shows
+English. Each language formats its numbers and dates (`pt-BR`, `ru-RU`: «50%» and «50 %», a
+decimal comma), and a count takes the language's plural (Russian has three). In Russian the
+titles' Cyrillic is Cormorant SC (Cinzel has none), and the text's Spectral's own. The searches
+look in Spanish, English and the language in use. There are no Portuguese or Russian landing
+pages: a shared link opens the English one, and the browser's language does the rest.
 
 ## Credits and licences
 
-**Unofficial fan project**, free, not affiliated with or endorsed by
+**Unofficial fan project**, free to use (the paid extras above, when switched on, are optional), not affiliated with or endorsed by
 [Team Cherry](https://www.teamcherry.com.au/). *Hollow Knight: Silksong*, its artwork, sprites,
 texts and names are © Team Cherry; they're used here only to show the game's own information.
 
 - **Numbers and data**: [hollowknight.wiki](https://hollowknight.wiki/), under
   [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). What's taken or adapted from
   it keeps that licence. Thanks to its editors.
-- **The game's texts**: its official Spanish and English names come from the dump of its
+- **The game's texts**: its official Spanish, English, Portuguese and Russian names come from the dump of its
   TextAssets in [stradivari96/silksong-translator](https://github.com/stradivari96/silksong-translator).
   The dump isn't in this repo: `npm run text` downloads it to `kb/data/all_text.json`.
 - **Save files**: the format was read in [Br3zzly/silksong-completionist](https://github.com/Br3zzly/silksong-completionist)
@@ -1547,7 +1746,7 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
   what a wish asks for (its slim bar and its dots, `assets/icons/tasks/`), and the four Wishwalls
   as they stand in Bone Bottom, Bellhart, the Songclave and Pharloom Bay (`assets/icons/wishes/wall-*.webp`), for
   the Tasks tab.
-- **Fonts**: Cinzel, Spectral and Patrick Hand SC, under the
+- **Fonts**: Cinzel, Spectral, Cormorant SC (the titles' Cyrillic) and Patrick Hand SC, under the
   [SIL Open Font License 1.1](../assets/fonts/OFL.txt).
 - **The QR code**: [Project Nayuki's QR Code generator](https://www.nayuki.io/page/qr-code-generator-library)
   (MIT), vendored in `js/vendor/qrcodegen.js` with its licence at the top.
@@ -1563,13 +1762,18 @@ The footer carries a folded **Privacy** notice. The site sets **no cookies**, so
 cookie banner: what it keeps on the device is strictly necessary for the service the visitor asks
 for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
 
-- `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences).
+- `localStorage`: the `pharloom.*` keys (saves, Tools and Crests, journal, progress, preferences),
+  and `pharloom.shared`, the achievements a shared.dat had (its keys only).
 - `sessionStorage`: `pharloom.cleared` and `pharloom.entered`, for the screen transitions, and
   `pharloom.handoff`, where a handed game went, through the reload; `pharloom.reloaded` and
   `pharloom.mended`, so the page reloads itself only once when a script didn't load or a screen
   fails (an old file next to a new one after a deploy: `mend()` in `js/app.js`).
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
+- With the paid extras switched on, `pharloom.premium` (in localStorage and again in IndexedDB):
+  the free tries used and, once bought, the key with what Polar answered. Activating or checking
+  the key sends Polar the key, this browser's activation and a short label (browser, system and
+  date, so the buyer tells activations apart in Polar's customer portal); never the game.
 - Save files are read in the browser; nothing is uploaded. The game handed to a phone travels in
   the link's hash, which no server receives (GitHub Pages and Footworn see only the path).
 - `pharloom.device`: four random bytes, this computer's half of a handed game's id, so the phone
@@ -1581,8 +1785,10 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
   `pharloom.fresh` in the session; leaving Your game spends it) and on every visit from Act 3 or once
   at 100%; the bar has none while that one shows (`askLink`, `askHtml` and `renderBarAsk` in
   `js/app.js`). Its rosaries hop once when the page opens (Your game's, each time it's arrived at)
-  and on hover, never with reduced motion. Under 1100 px the bar has no room, so it's "Donate" in the
-  header after Share, what for in its hover text. Also a line in the footer and the end of the About
+  and on hover, never with reduced motion. On a phone (under 900 px) it's the last stop of the tab
+  row instead, after a thin rule: the rosaries over "Donate" in the plaque's thin frame, on top as the
+  bar is, what for in its hover text (`stopLink`). From 900 to 1099 px the bar has room for neither,
+  so it's "Donate" in the header after Share. Also a line in the footer and the end of the About
   block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`). Never Ko-fi's widget:
   it loads third-party scripts, and the privacy notice says there are none
   (design/03-redesign.md, step 1d).
@@ -1595,13 +1801,15 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `route` with `from` (the route to 100% opened: `map`, the thread in the Map's tools; `progress`, the pin beside «Nearest first»), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs), `tabs` (the stop at the end of a phone's tabs, from 21 December 2026; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or
 Free mode's marks let replace the phone's); `phone-arrive`, `phone-pick`, `phone-open` and
 `phone-copy` also carry `from: 'free'` when it's Free mode's marks (since 15 December 2026; the
-hand-off is this site's own, so no sibling to keep in step), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
+hand-off is this site's own, so no sibling to keep in step), with the paid extras switched on
+`premium-plate` with `at` (`live`, `qr`, `marks` or `key`, the footer's «Your key»: what opened it), `premium-buy` with `at` (Purchase
+pressed) and `premium-key` with `result` (`ok`, `bad`, `limit`, `revoked`, `denied`, `offline` or `released`; never the key), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
 plain ones: `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own

@@ -10145,6 +10145,8 @@
       {
         es: 'Dos toques sobre la isla en dirección a tierra firme.',
         en: 'Two strikes above the landward isle.',
+        key: 'MQ_BAY_CREST_PT2_DESC',
+        line: 2,
       },
       null,
       null,
@@ -10161,7 +10163,12 @@
       ],
       'Bay_Island_Test',
       'pins/quest_map_icon_round_style',
-      { es: 'Tres golpes junto a la concha más alta.', en: 'Three peels beside the highest shell.' },
+      {
+        es: 'Tres golpes junto a la concha más alta.',
+        en: 'Three peels beside the highest shell.',
+        key: 'MQ_BAY_CREST_PT2_DESC',
+        line: 3,
+      },
       null,
       null,
       null,
@@ -10180,6 +10187,8 @@
       {
         es: 'Uno intenso en el puntiagudo hogar costroso.',
         en: 'One sharp within the spikecrust nest.',
+        key: 'MQ_BAY_CREST_PT2_DESC',
+        line: 4,
       },
       null,
       null,
@@ -10194,6 +10203,8 @@
       {
         es: 'El último, en el extremo donde la sal azota la orilla.',
         en: 'Last call at edge where salt beats shore.',
+        key: 'MQ_BAY_CREST_PT2_DESC',
+        line: 5,
       },
       null,
       null,

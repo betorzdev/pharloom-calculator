@@ -2296,7 +2296,7 @@ const TASKS = [], HUNTS = {}, ASKS = {};
        Bugs Adrift          the raft is out on the open sea, on no map: the Boatbug who takes Hornet
          there, as the wish says. Not here: the last stage of Sea of Sorrow, Hatchery Rock, on no map
          either and reached from any of the Seaswimmer's docks. */
-  const line = (i) => { const t = Q.CHAIN['Bay Crest Pt2'].desc, at = (x) => x.split('\n')[i + 2] || fail('MQ_BAY_CREST_PT2_DESC is no longer the riddle of four chimes'); return { es: at(t.es), en: at(t.en) }; };
+  const line = (i) => { const t = Q.CHAIN['Bay Crest Pt2'].desc, at = (x) => x.split('\n')[i + 2] || fail('MQ_BAY_CREST_PT2_DESC is no longer the riddle of four chimes'); return { es: at(t.es), en: at(t.en), key: t.key, line: i + 2 }; };
   const CHIMES = ['bool', 'Bay_Island_Test', 'Chime Sequence'];
   const from = (...qs) => ['any', ...qs.map((q) => ['quest', Q.CHAIN[q] ? q : fail(`no quest ${q}`)])];
   const crest = art('pins/quest_map_icon_round_style');

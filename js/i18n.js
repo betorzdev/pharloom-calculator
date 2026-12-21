@@ -1,12 +1,14 @@
-/* js/i18n.js — Pharloom: the interface language (Spanish and English).
-   Three pieces:
+/* js/i18n.js: Pharloom's interface language (English and Spanish, and more through packs).
+   Four pieces:
      t(key, vars)    interface strings; {x} is replaced by vars.x
      pick(v)         resolves any { es, en } from the data or the engine
      nf(decimals)    number formatter with the active locale
+     ready(id, cb)   loads a language's packs (js/lang/) before it's used
    The language lives in SS.i18n.lang; setLang() changes it and updates <html lang>.
-   The game data (Tools, Crests, the Needle…) will carry its own { es, en } in js/data.js:
-   only the texts the site writes are here. A string that copies the game carries its key in
-   a comment (CLAUDE.md, "Translations"): tools/game-text.js --audit checks it says the same. */
+   The game data (Tools, Crests, the Needle…) carries its own { es, en, key } in js/data.js and the
+   other generated files; any other language finds the game's text by that key in its pack
+   (design/148-languages-plan.md). Only the texts the site writes are here. A string that copies
+   the game carries its key in a comment (CLAUDE.md, "Translations"): tools/game-text.js --audit checks it says the same. */
 (() => {
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
@@ -128,6 +130,51 @@
     handoffFreeAsk: { es: 'El Modo libre de este móvil ya tiene cosas marcadas. ¿Las sustituyes por las de tu PC?', en: 'Free mode on this phone already has things marked. Replace them with your PC\'s?' },
     handoffFreeReplace: { es: 'Sustituir', en: 'Replace' },
     handoffFreeArrived: { es: 'Modo libre, al día desde tu PC', en: 'Free mode, up to date from your PC' },
+    /* The paid extras (js/premium.js, js/app-premium.js; design/150): one key opens three. The plate
+       names them with the buttons' own words (liveFollow, handoffShort, freeMode); the bench is the
+       game's («rest at a bench», EQUIP_BENCH_MSG); the buy button is the shops' own. */
+    premiumTitle:   { es: 'Una clave, tres extras', en: 'One key, three extras' },
+    premiumLiveWhat:{ es: 'Tu perfil se pone al día solo en cada banco', en: 'Your profile updates itself at every bench' },
+    premiumAlso:    { es: 'Y además, tu partida en el móvil con un código QR', en: 'And also: your game on your phone, in one QR code' },
+    premiumMarksWhat:{ es: 'Más de {n} marcas, para jugar en consola', en: 'Mark past {n}, for console players' },
+    premiumOnce:    { es: 'una vez, para siempre', en: 'once, yours for good' },
+    premiumBuy:     { es: 'Comprar', en: 'Purchase' },   // CTRL_BUY
+    premiumHaveKey: { es: 'Tengo una clave', en: 'I have a key' },
+    premiumKey:     { es: 'Tu clave', en: 'Your key' },
+    premiumActivate:{ es: 'Activar', en: 'Activate' },
+    premiumChecking:{ es: 'Comprobando', en: 'Checking' },
+    premiumKeyWhere:{ es: 'Llegó en el correo del recibo.', en: 'It came in the receipt email.' },
+    premiumEmpty:   { es: 'Escribe o pega la clave.', en: 'Type or paste the key.' },
+    premiumBad:     { es: 'Esa clave no existe. Revísala y prueba otra vez.', en: 'That key doesn\'t exist. Check it and try again.' },
+    premiumLimit:   { es: 'Esa clave ya se usa en todos los navegadores que permite. Libera uno desde él («Tu clave», al pie de la página) o desde el portal de Polar.', en: 'That key is already in use on as many browsers as it allows. Release one from that browser ("Your key", at the foot of the page) or from Polar\'s customer portal.' },
+    premiumRevoked: { es: 'Esa clave ya no vale: se devolvió o se desactivó.', en: 'That key no longer works: it was refunded or disabled.' },
+    premiumDenied:  { es: 'Polar no activa esa clave aquí: ya se usa en todos los navegadores que permite, o se devolvió o se desactivó.', en: 'Polar won\'t activate that key here: it\'s in use on as many browsers as it allows, or it was refunded or disabled.' },
+    premiumOffline: { es: 'Sin conexión. Prueba otra vez en un momento.', en: 'No connection. Try again in a moment.' },
+    premiumBack:    { es: 'Volver', en: 'Back' },
+    premiumOk:      { es: 'Desbloqueado', en: 'Unlocked' },
+    premiumThanks:  { es: '¡Gracias! Los tres extras son tuyos.', en: 'Thank you! The three extras are yours.' },
+    premiumContinue:{ es: 'Continuar', en: 'Continue' },
+    premiumMine:    { es: 'La clave está activa en este navegador.', en: 'The key is active in this browser.' },
+    premiumRelease: { es: 'Liberar este navegador', en: 'Release this browser' },
+    premiumReleaseWhat: { es: 'Para usar la clave en otro navegador.', en: 'To use the key in another browser.' },
+    premiumReleased:{ es: 'Navegador liberado', en: 'Browser released' },
+    premiumReleasedWhat: { es: 'La clave ya se puede activar en otro navegador.', en: 'The key can now be activated in another browser.' },
+    premiumYourKey: { es: 'Tu clave', en: 'Your key' },
+    premiumCheckAgain: { es: 'Comprobar otra vez', en: 'Check again' },
+    premiumGone:    { es: 'Polar ya no acepta la clave guardada aquí: se devolvió, se desactivó o se liberó este navegador.', en: 'Polar no longer takes the key kept here: it was refunded, disabled, or this browser was released.' },
+    premiumSpent:   { es: 'La clave guardada aquí se ha comprobado más veces de las que permite. Escribe a betorzdev@gmail.com.', en: 'The key kept here has been checked more times than it allows. Write to betorzdev@gmail.com.' },
+    premiumStale:   { es: 'La clave guardada aquí lleva días sin comprobarse. Hace falta conexión.', en: 'The key kept here hasn\'t been checked in days. It needs a connection.' },
+    premiumLocked:  { es: 'Extra de pago: {price}', en: 'Paid extra: {price}' },
+    premiumTry:     { es: 'Prueba gratis', en: 'Free try' },
+    premiumTryBenches: { es: 'Prueba gratis: {n} bancos', en: 'Free try: {n} benches' },
+    premiumTryBench1:  { es: 'Prueba gratis: 1 banco', en: 'Free try: 1 bench' },
+    premiumBenchesLeft:{ es: 'quedan {n} bancos', en: '{n} benches left' },
+    premiumBenchLeft1: { es: 'queda 1 banco', en: '1 bench left' },
+    premiumNotFollowing: { es: 'sin seguir', en: 'not following' },
+    premiumTryOver: { es: 'Se acabó la prueba gratis: el Perfil {n} ya no se pone al día solo', en: 'The free try is over: Profile {n} no longer updates itself' },
+    premiumMarksLeft:{ es: 'quedan {n} marcas', en: '{n} marks left' },
+    premiumMarkLeft1:{ es: 'queda 1 marca', en: '1 mark left' },
+    premiumMarksNone:{ es: 'no quedan marcas', en: 'no marks left' },
     cancel:         { es: 'Cancelar', en: 'Cancel' },   // CTRL_CANCEL
     /* The steps say it in few words (design/121): the keys go in a row, not in a sentence. */
     impStep1:       { es: 'Copia la carpeta', en: 'Copy the folder' },
@@ -146,6 +193,9 @@
     impOr:          { es: 'o', en: 'or' },
     impChoose:      { es: 'Seleccionar archivo', en: 'Choose file' },
     impOther:       { es: 'Elegir otro archivo', en: 'Choose another file' },
+    // shared.dat dropped where a profile goes: kept as the account's achievements (js/app-feats.js), and the profile still asked for.
+    impShared:      { es: 'Es shared.dat: los logros de tu cuenta ({n}/{max}), ya en Progreso. Para tu partida, elige user1.dat (o user2, 3 o 4).',
+                      en: 'That\'s shared.dat: your account\'s achievements ({n}/{max}), now in Progress. For your game, choose user1.dat (or user2, 3 or 4).' },
     impPrivate:     { es: 'Se lee en tu navegador: no se envía ni se cambia.', en: 'Read in your browser: never sent, never changed.' },
     impTime:        { es: '{h} h {m} min', en: '{h} h {m} min' },
     impVersion:     { es: 'Guardada con la versión {v}', en: 'Saved with version {v}' },
@@ -411,6 +461,25 @@
     mapSet_relics:  { es: 'Reliquias', en: 'Relics' },   // COLLECTION_HEADING_RELICDEALER
     // The Map shows the whole map, faint where your game's doesn't yet; this leaves that out. No game source: written for context.
     mapWhole:       { es: 'Mapa completo', en: 'Whole map' },   // no game text: the site's own switch
+    /* «Your run», a mode of the Map (js/app-run.js; design/150): the save's story, its Auto Saves
+       (RESTORE_SAVE_SELECTION_TITLE) as the game names them. */
+    runTitle:       { es: 'Tu recorrido', en: 'Your run' },
+    runNow:         { es: 'Ahora', en: 'Now' },
+    runAutoSave:    { es: 'Guardado automático', en: 'Auto save' },   // RESTORE_SAVE_SELECTION_TITLE, in the singular
+    runHours:       { es: '{h} h', en: '{h} h' },
+    runSince:       { es: 'Desde el anterior', en: 'Since the last one' },
+    runSub:         { es: '{n} guardados automáticos · del {a} al {b}', en: '{n} Auto Saves · {a} to {b}' },
+    runRooms:       { es: '{k} de {n} salas, en el orden en que entró en ellas', en: '{k} of {n} rooms, in the order she first walked in' },
+    runAdd:         { es: 'Añade tus guardados automáticos', en: 'Add your Auto Saves' },
+    runAddHint:     { es: 'Los archivos de la carpeta {folder}, junto a tu partida: el día, las horas y el % de cada momento.', en: 'The files in the {folder} folder, beside your save: the day, the hours and the % of each moment.' },
+    runAddMore:     { es: 'Añadir más guardados automáticos', en: 'Add more Auto Saves' },
+    runReading:     { es: 'Leyendo {i} de {n}…', en: 'Reading {i} of {n}…' },
+    runPlay:        { es: 'Reproducir', en: 'Play' },   // CTRL_PLAY
+    runPause:       { es: 'Pausa', en: 'Pause' },
+    runAdded:       { es: 'Guardados automáticos añadidos: {n}', en: 'Auto Saves added: {n}' },
+    runOther:       { es: '{n} de otra partida', en: '{n} from another game' },
+    runNone:        { es: 'Ninguno es de esta partida', en: 'None of them is from this game' },
+    runNoneRead:    { es: 'Ninguno es un guardado automático', en: 'None of them is an Auto Save' },
     mapWholeTip:    { es: 'Con lo que tu partida aún no ha dibujado, en tenue. En color, solo lo que ya dibuja el mapa de tu partida, parte a parte: la parte de una sala en la que aún no has entrado sale en tenue aunque el resto de la sala esté en color. Apágalo para verlo exactamente como el mapa de tu partida: sin las zonas cuyo mapa no has comprado ni lo que está sin cartografiar.',
                       en: 'With what your game hasn\'t drawn yet, faint. In colour, only what your game\'s map already draws, part by part: a part of a room you haven\'t been in yet stays faint even when the rest of the room is in colour. Turn it off to see it exactly as your game\'s map: without the areas whose map you haven\'t bought or what isn\'t mapped yet.' },
     mapArea:        { es: 'Zona', en: 'Area' },
@@ -825,6 +894,12 @@
     rbRow:          { es: 'fila {n}', en: 'row {n}' },   // a row of his board, as the board view numbers them
     rbNone:         { es: 'Ninguno con ese nombre.', en: 'None by that name.' },
     rbAsks:         { es: 'Pica con', en: 'Bites the' },
+    rbOr:           { es: 'o con', en: 'or the' },   // between two lures: Chask bites the Linecaster's own in water, the Lava Lure in lava
+    // The Linecaster's three lures: its own (the other two are named by their marks, js/spots.js EXTRAS), changed at a bench.
+    lureBase:       { es: 'Señuelo de lanzasedales', en: 'Linecaster Lure' },   // UI_POPUP_LINECASTERLURE
+    rbBench:        { es: 'Cambia los señuelos mientras descansas en un banco.', en: 'Change Lures while resting at a bench.' },   // EQUIP_BENCH_MSG_LURES
+    rbLure:         { es: 'Señuelo', en: 'Lure' },   // the one the save has on, by the list's switches
+    rbLureOn:       { es: 'Llevas puesto el {lure}.', en: 'You have the {lure} on.' },
     rbWhere:        { es: 'Dónde pica más', en: 'Best waters' },
     rbAllWaters:    { es: 'Sus {n} aguas en el mapa', en: 'All {n} of its waters on the map' },
     rbWaters:       { es: '{n} aguas', en: '{n} waters' },
@@ -844,9 +919,6 @@
     rbBitten:       { es: 'ya ha picado', en: 'has bitten' },
     rbBittenHere:   { es: 'ya ha picado: aquí no hay más', en: 'has bitten: no more here' },
     rbNotBitten:    { es: 'aún no ha picado', en: 'hasn\'t bitten yet' },
-    rbHard1:        { es: 'Fácil de recoger', en: 'Easy to reel in' },
-    rbHard2:        { es: 'Cuesta recogerlo', en: 'Puts up a fight' },
-    rbHard3:        { es: 'Difícil de recoger', en: 'Hard to reel in' },
     rbLikes:        { es: 'Con {tool} pica antes', en: 'Bites sooner with {tool}' },
     hjElsewhere:    { es: 'En otros sitios', en: 'Elsewhere' },
     // In the Journal's own words, ENCOUNTERED and COMPLETED (an entry: «completada», «encontrada»).
@@ -904,6 +976,27 @@
     pgOtherArts:    { es: 'Otras habilidades', en: 'Other abilities' },
     pgTasks:        { es: 'Tareas', en: 'Tasks' },   // PANE_QUESTS
     pgTasksMain:    { es: 'Objetivos principales', en: 'Main objectives' },
+    /* The Achievements tab (design/149, all A): the game's achievements, what's left in this game first,
+       those only another game can earn, then the earned as a shelf; the 30 hours' clock over them; and
+       shared.dat, the account's (js/app-feats.js). */
+    achTitle:       { es: 'Logros', en: 'Achievements' },   // MAIN_ACHIEVEMENTS
+    achSecret:      { es: 'Secreto', en: 'Secret' },   // HIDDEN_ACHIEVEMENT_TITLE
+    achLeft:        { es: 'Te faltan en esta partida', en: 'Left in this game' },
+    achNewGame:     { es: 'En una partida nueva', en: 'In a new game' },
+    achEarned:      { es: 'Conseguidos', en: 'Earned' },
+    achOverTime:    { es: 'Esta partida pasa de {h} h', en: 'This game is past {h} h' },
+    achSteelOnly:   { es: 'Solo en una partida de {mode}', en: 'Only in a {mode} game' },
+    achTimeLeft:    { es: 'Te quedan {time}', en: '{time} left' },
+    achClockOf:     { es: 'restantes de {h} h', en: 'left of {h} h' },
+    achTime:        { es: 'Tiempo', en: 'Time' },   // GAME_COMPLETE_TIME
+    achSameRun:     { es: 'En la misma partida:', en: 'Same run:' },
+    achThenEnd:     { es: 'y termina el juego', en: 'then finish the game' },
+    achEndToo:      { es: 'Luego, termina el juego', en: 'Then finish the game' },
+    achShared:      { es: 'Los logros de todas tus partidas: {file}, junto a {user}', en: 'Achievements from all your games: {file}, beside {user}' },
+    achSharedAdd:   { es: 'Añadir shared.dat', en: 'Add shared.dat' },
+    achSharedOn:    { es: '{n}/{max} en esta cuenta', en: '{n}/{max} on this account' },
+    achSharedDrop:  { es: 'Quitar', en: 'Remove' },
+    achSharedBad:   { es: 'Ese archivo no es shared.dat: búscalo junto a user1.dat.', en: 'That file isn\'t shared.dat: look for it beside user1.dat.' },
     // Tasks as the three Wishwalls (design/104): their head, and the pictures under each wall's lines.
     pgTasksWalls:   { es: 'Muros de deseos', en: 'Wishwalls' },   // QUESTBOARD_TITLE, the three of them
     pgTasksLater:   { es: 'Más adelante', en: 'Later' },
@@ -1068,6 +1161,12 @@
     mapFocusPrev:   { es: 'La anterior', en: 'Previous' },
     mapFocusNext:   { es: 'La siguiente', en: 'Next' },
     mapFocusOff:    { es: 'Volver al mapa', en: 'Return to the map' },   // the game's words: CTRL_RETURN + PANE_MAP
+    /* The route to 100% (js/app-map.js routeOn, design/151): «ruta» as the game says it
+       (QUEST_COURIER_BAY_ACCESS_INV); its stops, and the things that wait on something first. */
+    mapRoute:       { es: 'Ruta al 100 %', en: 'Route to 100%' },
+    mapRouteStop:   { es: '1 parada', en: '1 stop' },
+    mapRouteStops:  { es: '{n} paradas', en: '{n} stops' },
+    mapRouteWait:   { es: '{n} en espera', en: '{n} waiting' },
     /* What posts a required wish later than the rest (its playerData test in js/quests.js CHAIN when,
        and the wiki's prerequisites for what sets it; checked on the author's saves). */
     roadOpensShakra:{ es: 'sale con todos los mapas de {npc}, la {art} y dos melodías o {foe} derrotado', en: 'posted with all of {npc}\'s maps, the {art}, and two melodies or {foe} defeated' },
@@ -1159,8 +1258,8 @@
                       en: 'Donations on {kofi} are voluntary and unlock nothing: the site is the same for everyone.' },
     footPrivNone:   { es: 'Esta web no usa cookies ni rastreadores.',
                       en: 'This site uses no cookies and no trackers.' },
-    footPrivLocal:  { es: 'Lo que marcas (perfiles, herramientas y blasones, diario, progreso, preferencias) se guarda solo en este navegador, con una copia de cada archivo guardado que importas; si pones «Seguir al juego», también el acceso a tu archivo guardado.',
-                      en: 'What you mark (profiles, Tools and Crests, journal, progress, preferences) is kept only in this browser, with a copy of each save file you import; if you turn on "Follow the game", so is the access to your save file.' },
+    footPrivLocal:  { es: 'Lo que marcas (perfiles, herramientas y blasones, diario, progreso, logros, preferencias) se guarda solo en este navegador, con una copia de cada archivo guardado que importas; si pones «Seguir al juego», también el acceso a tu archivo guardado.',
+                      en: 'What you mark (profiles, Tools and Crests, journal, progress, achievements, preferences) is kept only in this browser, with a copy of each save file you import; if you turn on "Follow the game", so is the access to your save file.' },
     footPrivSaves:  { es: 'Tus archivos guardados se leen aquí mismo y no se suben a ningún sitio; el código que lleva tu partida al móvil la lleva en el propio enlace, que no llega a ningún servidor.',
                       en: 'Your save files are read right here and never uploaded anywhere; the code that takes your game to your phone carries it in the link itself, which reaches no server.' },   // the files as SAVE_CORRUPTED_TITLE and PS4_SAVE_IMPORT_RESULT_SUCCESS call them
     footPrivCount:  { es: 'Las visitas se cuentan con {gc}: páginas, desde dónde llegas, navegador y sistema, ancho de pantalla, idioma, país, qué pantallas abres y qué botones y enlaces pulsas. Con una partida cargada, esos eventos llevan además su porcentaje de progreso y su acto. El dueño las ve como recuentos por día y, las de hoy, una a una con la hora al minuto. No guarda tu IP ni usa cookies.',
@@ -1171,39 +1270,169 @@
                       en: 'To erase it all, clear this site\'s data in your browser.' },
   };
 
-  let lang = 'en';   // English by default
-
-  const pick = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] !== undefined ? v[lang] : v.es) : v);
-
-  /* A count of one takes the key's singular when it has one (ftWaves1 for ftWaves): the
-     figures come formatted, and 1 is "1" in both languages. */
-  function t(key, vars) {
-    const entry = (vars && String(vars.n) === '1' && UI[key + '1']) || UI[key];
-    let s = entry ? pick(entry) : key;
-    if (vars) for (const k of Object.keys(vars)) s = s.split('{' + k + '}').join(vars[k]);
-    return s;
-  }
-
-  const locale = () => (lang === 'en' ? 'en-GB' : 'es-ES');
-  const nf = (max, min = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: min, maximumFractionDigits: max });
-
   /* The languages the site speaks, in the selector's order (English first: it's the default).
      `tag` is the HTML language, `code` what a phone's header shows and `name` the language's own
-     name, as the game writes it in its menu (its LANG_CURRENT): never translated. The selector
-     (js/app.js, renderMasthead) lists them; a new language starts with a row here. */
+     name, as the game writes it in its menu (its LANG_CURRENT; Portuguese adds «(Brasil)»: the
+     game's is Brazilian, design/148 D6): never translated. `locale` formats numbers and dates, `pct`
+     goes between a figure and its % sign. A language that isn't English or Spanish brings its words
+     in packs (js/lang/, design/148-languages-plan.md), loaded only when it's the one in use: `packs`
+     lists them, the game's text (<id>-game.js, generated) and the site's own words (<id>.js,
+     written). `live` puts it in the selector and lets a browser in that language land on it; a
+     language whose words aren't written yet stays out, reached only through a link's #lang=, to
+     check it. The selector (js/app.js, renderMasthead) lists the live ones; a new language starts
+     with a row here. */
   const LANGS = [
-    { id: 'en', tag: 'en', code: 'EN', name: 'English' },   // EN: LANG_CURRENT
-    { id: 'es', tag: 'es', code: 'ES', name: 'Español' },   // ES: LANG_CURRENT
+    { id: 'en', tag: 'en', code: 'EN', name: 'English', locale: 'en-GB', pct: '%', live: true },   // EN: LANG_CURRENT
+    { id: 'es', tag: 'es', code: 'ES', name: 'Español', locale: 'es-ES', pct: ' %', live: true },   // ES: LANG_CURRENT
+    { id: 'pt', tag: 'pt-BR', code: 'PT', name: 'Português (Brasil)', locale: 'pt-BR', pct: '%', packs: ['js/lang/pt-game.js', 'js/lang/pt.js'], live: true },   // PT: LANG_CURRENT
+    { id: 'ru', tag: 'ru', code: 'RU', name: 'Русский', locale: 'ru-RU', pct: ' %', packs: ['js/lang/ru-game.js', 'js/lang/ru.js'], live: true },   // RU: LANG_CURRENT
   ];
-  const speaks = (id) => LANGS.some((l) => l.id === id);
+  const langOf = (id) => LANGS.find((l) => l.id === id);
+  const speaks = (id) => !!langOf(id);
+  const listed = () => LANGS.filter((l) => l.live);
+  /* A browser's languages (navigator.languages) to the first one the site speaks and shows: by the
+     base of the tag, so pt-PT gets the game's only Portuguese, Brazil's. */
+  function fromBrowser(tags) {
+    for (const tag of tags || []) {
+      const base = String(tag || '').toLowerCase().split('-')[0];
+      if (listed().some((l) => l.id === base)) return base;
+    }
+    return 'en';
+  }
+
+  let lang = 'en';   // English by default
+
+  /* The packs (js/lang/<id>-game.js, generated by tools/gen-lang.js from the game's text; the site's
+     own strings will be js/lang/<id>.js): each one adds to SS.langPacks[id]. `game` is the game's
+     text by its key ({ KEY: text }, as the data's { es, en, key } carry it), `gameUi` the
+     dictionary's strings that copy the game (// KEY) by their id, and `ui` the site's own. */
+  const packs = () => SS.langPacks || {};
+  const packOf = (id) => packs()[id] || null;
+
+  /* A key's text in the active language: a title split in parts (X_SUPER+X_MAIN+X_SUB) joins the
+     parts that language has, as tools/names.js text() does. */
+  function gameText(key) {
+    const P = packOf(lang);
+    const game = P && P.game;
+    if (!game) return undefined;
+    const ks = key.split('+');
+    if (ks.length === 1) return game[key];
+    const parts = ks.filter((k) => game[k] != null).map((k) => game[k]);
+    return parts.length ? parts.join(' ') : undefined;
+  }
+
+  /* Any { es, en } from the data or the engine: the active language's, then its pack by the
+     game's key, then English (the site's default; Spanish only if there's no English). */
+  function pick(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+    if (v[lang] !== undefined) return v[lang];
+    if (typeof v.key === 'string') {
+      const s = gameText(v.key);
+      // One line of a longer text ({ key, line }: a riddle's line on the Map, js/spots.js).
+      if (s !== undefined && v.line != null) { const x = s.split(/\n+/)[v.line]; if (x) return x; }
+      else if (s !== undefined) return s;
+    }
+    return v.en !== undefined ? v.en : v.es;
+  }
+
+  /* A figure as it comes formatted ("1", "1,5", "12 000") to the number the plural rules want. */
+  const asNumber = (n) => Number(String(n).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+  let plurals = null, pluralsFor = '';
+  function pluralOf(n) {
+    const L = langOf(lang);
+    if (pluralsFor !== lang) {
+      pluralsFor = lang;
+      try { plurals = new Intl.PluralRules(L.locale); } catch (e) { plurals = null; }
+    }
+    const x = asNumber(n);
+    if (!plurals || !isFinite(x)) return String(n) === '1' ? 'one' : 'other';
+    return plurals.select(x);
+  }
+
+  /* A dictionary entry's text in the active language. In a pack, an entry may be a string or, for a
+     count, one per plural category ({ one, few, many, other }, Intl.PluralRules: Russian's three),
+     counted by {n} or by the placeholder its by names ({ by: 'price', ... }). */
+  function own(key) {
+    const P = packOf(lang);
+    if (!P) return undefined;
+    if (P.ui && P.ui[key] != null) return P.ui[key];
+    if (P.gameUi && P.gameUi[key] != null) return P.gameUi[key];
+    return undefined;
+  }
+  function uiText(key, vars) {
+    const entry = UI[key];
+    if (entry && entry[lang] !== undefined) return entry[lang];
+    const o = own(key);
+    if (o !== undefined) {
+      if (typeof o === 'string') return o;
+      const v = vars ? vars[o.by || 'n'] : undefined;
+      const cat = v !== undefined ? pluralOf(v) : 'other';
+      return o[cat] !== undefined ? o[cat] : o.other;
+    }
+    return entry ? (entry.en !== undefined ? entry.en : entry.es) : undefined;
+  }
+
+  /* A count of one takes the key's singular when it has one (ftWaves1 for ftWaves): the figures
+     come formatted, and 1 is "1" in every language. A language whose pack says the key its own way
+     (its plural forms) uses that instead; English's singular only stands in where the pack has neither. */
+  function t(key, vars) {
+    const one = vars && String(vars.n) === '1' && UI[key + '1'];
+    const single = one && (UI[key + '1'][lang] !== undefined || own(key + '1') !== undefined || own(key) === undefined);
+    let s = uiText(single ? key + '1' : key, vars);
+    if (s === undefined) s = key;
+    if (vars) {
+      const C = (packOf(lang) || {}).contract;
+      for (const k of Object.keys(vars)) s = (C ? contract(s, k, String(vars[k]), C) : s).split('{' + k + '}').join(vars[k]);
+    }
+    return s;
+  }
+  /* A language whose prepositions join the article of the name after them (Portuguese: «de» and
+     «A Medula» make «da Medula», «em» and «O Berço» «no Berço»): the pack's `contract`, by
+     preposition and article. Only where the template puts the preposition right before the slot. */
+  function contract(s, k, v, C) {
+    const a = /^(os|as|o|a) (?=\S)/i.exec(v);
+    if (!a) return s;
+    const re = new RegExp('(^|[^\\p{L}])(' + Object.keys(C).join('|') + ') \\{' + k + '\\}', 'giu');
+    return s.replace(re, (m, pre, prep) => {
+      const w = (C[prep.toLowerCase()] || {})[a[1].toLowerCase()];
+      if (!w) return m;
+      return pre + (prep[0] !== prep[0].toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w) + ' ' + v.slice(a[0].length);
+    });
+  }
+
+  const locale = () => (langOf(lang) || LANGS[0]).locale;
+  const pct = () => (langOf(lang) || LANGS[0]).pct;
+  const nf = (max, min = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: min, maximumFractionDigits: max });
 
   function setLang(next) {
     lang = speaks(next) ? next : 'en';
     SS.i18n.lang = lang;
-    if (typeof document !== 'undefined') document.documentElement.lang = lang;
+    if (typeof document !== 'undefined') document.documentElement.lang = langOf(lang).tag;
     return lang;
   }
 
-  SS.i18n = { UI, LANGS, speaks, lang, t, pick, nf, setLang, get current() { return lang; } };
+  /* Loads the language's packs, once, and then calls done(ok): at once if it needs none or has
+     them. A <script> added to the page works over file:// too (fetch() wouldn't). If one fails, the
+     page goes on in that language with English where its words are missing. */
+  const loading = {};
+  function ready(id, done) {
+    const L = langOf(id);
+    const files = (L && L.packs) || [];
+    const has = () => { const P = packOf(id); return !!(P && P.game && (P.ui || files.every((f) => /-game\.js$/.test(f)))); };
+    if (!files.length || has() || typeof document === 'undefined') { done(true); return; }
+    if (loading[id]) { loading[id].push(done); return; }
+    loading[id] = [done];
+    let left = files.length, ok = true;
+    const end = () => { if (--left) return; const waiting = loading[id]; delete loading[id]; for (const f of waiting) f(ok && has()); };
+    for (const file of files) {
+      const s = document.createElement('script');
+      s.src = file;
+      s.onload = end;
+      s.onerror = () => { ok = false; end(); };
+      document.head.appendChild(s);
+    }
+  }
+
+  SS.i18n = { UI, LANGS, langOf, speaks, listed, fromBrowser, lang, t, pick, nf, locale, pct, setLang, ready, get current() { return lang; } };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.i18n;
 })();

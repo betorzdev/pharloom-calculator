@@ -17,7 +17,7 @@
                      kept behind it, to see how today's code reads it (instead of --save)
      --view <list>   home, game, progress, map, journal, reelbugs, tools, fight, saves (default home)
      --width <list>  viewport widths in px; under 700 emulates a phone (default 1440,390)
-     --lang <list>   en, es (default en,es)
+     --lang <list>   en, es, pt, ru (js/i18n.js LANGS; default en,es)
      --out <dir>     where the PNGs go (default a new temp dir, printed; never the repo)
      --port <n>      Chrome's private debug port (default 9446; 9333 is refused, it's Albert's)
      --wait <ms>     how long a screen settles before it's shot (default 1500; the Map 3500)
@@ -67,7 +67,8 @@ const langs = list(opt.lang);
 const port = Number(opt.port);
 if (!views.length || views.some((v) => !VIEWS.includes(v))) usage('--view takes: ' + VIEWS.join(', '));
 if (!widths.length || widths.some((w) => !(w >= 200 && w <= 4000))) usage('--width takes pixel widths, 200 to 4000');
-if (!langs.length || langs.some((l) => !['en', 'es'].includes(l))) usage('--lang takes: en, es');
+const SPOKEN = require('../js/i18n.js').LANGS.map((l) => l.id);
+if (!langs.length || langs.some((l) => !SPOKEN.includes(l))) usage('--lang takes: ' + SPOKEN.join(', '));
 if (!Number.isInteger(port) || port < 1024 || port > 65535) usage('--port takes a port from 1024 to 65535');
 if (port === 9333) usage('port 9333 is Albert\'s other sessions: pick another one');
 if (!(Number(opt.scale) >= 1 && Number(opt.scale) <= 4)) usage('--scale takes 1 to 4');
