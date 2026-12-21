@@ -106,9 +106,12 @@ saves, so there the file is read once through the plain file dialog and isn't fo
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
-`.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
+`.dat`/`.json` filter would hide, so on that tab the plain file dialog takes any file (the
+browser's own picker isn't used there: Opera refuses to read what it picks in that folder). It's imported once and
 never followed (no bench picture nor on/off: the game likely writes a new file each time). Its folder
-structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
+structure comes from community reports and hasn't been checked on a real Game Pass save. When the
+browser refuses to read a file it picked itself (a folder on its blocklist), the dropped file is read
+instead, or the plain dialog opens while the click still counts. After a file
 the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
 `container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
@@ -457,8 +460,8 @@ Tapping a species opens its page, a small screen with the Reelbugs' frame and it
 its picture at its own size (never blown up), in the ring of its place on Scratch's board, and beside it
 its region, that row of the board and where it stands (you don't have it yet, in your net with the way to
 Scratch, or given). Under them the lure it bites and where that is (both for Chask, its waters each with its lure), its **best waters** one per area (four
-at most), each with a bar at its share and its pin, all its waters on the Map at once, how hard it is to
-reel in (one to three diamonds) and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
+at most), each with a bar at its share and its pin, a button under them, centred, with all its waters on the
+Map at once, and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
 named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
 sends you to catch Flinn (the game lets you use no Tool there) and the last shore of Hatchery Rock, at the
 expansion's end, which bites (Red Grendis) but has no way back once you leave. Nor are Lost Verdania's: what's
@@ -1590,8 +1593,10 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
   `pharloom.fresh` in the session; leaving Your game spends it) and on every visit from Act 3 or once
   at 100%; the bar has none while that one shows (`askLink`, `askHtml` and `renderBarAsk` in
   `js/app.js`). Its rosaries hop once when the page opens (Your game's, each time it's arrived at)
-  and on hover, never with reduced motion. Under 1100 px the bar has no room, so it's "Donate" in the
-  header after Share, what for in its hover text. Also a line in the footer and the end of the About
+  and on hover, never with reduced motion. On a phone (under 900 px) it's the last stop of the tab
+  row instead, after a thin rule: the rosaries over "Donate" in the plaque's thin frame, on top as the
+  bar is, what for in its hover text (`stopLink`). From 900 to 1099 px the bar has room for neither,
+  so it's "Donate" in the header after Share. Also a line in the footer and the end of the About
   block's "Is it free?" answer (`KOFI` in `js/app.js`, `tools/pages-text.js`). Never Ko-fi's widget:
   it loads third-party scripts, and the privacy notice says there are none
   (design/03-redesign.md, step 1d).
@@ -1604,7 +1609,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs), `tabs` (the stop at the end of a phone's tabs, from 21 December 2026; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or

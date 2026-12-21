@@ -218,7 +218,6 @@
       : st === 'net' ? `<p class="sh-state"><img src="${NET}" alt=""><span>${esc(t('rbNet'))}</span></p>`
       : `<p class="sh-state"><i class="sh-dot" aria-hidden="true"></i><span>${esc(t('invMissing'))}</span></p>`;
     const row4 = Math.floor(RB.BUGS.indexOf(b) / ROW) + 1;
-    const pips = `<span class="sh-pips" aria-hidden="true">${[1, 2, 3].map((n) => `<i${n <= b.hard ? ' class="on"' : ''}></i>`).join('')}</span>`;
     return `<dialog class="hj-sheet rb-sheet" tabindex="-1" aria-label="${esc(name)}">${App.sheetHead(esc(name), NT)}<button type="button" class="icon-btn hj-sheet-x" data-act="rbPick" data-value="" aria-label="${esc(t('mapCardClose'))}" title="${esc(t('mapCardClose'))}">${App.cross}</button>
       <div class="sh-top"><div class="sh-art rb-art is-${st}" style="--hue:${RB.HUES[b.hint]}"><img src="${art(b.id)}" alt="">${rings(b.id)}</div>
       <div class="sh-id"><p class="sh-sub"><span${NT}>${esc(pick(RB.PLACES[b.place]))}</span><span>${esc(t('rbByBoard', { npc: SCRATCH.name() }))}, ${esc(t('rbRow', { n: num(row4) }))}</span></p>${state}
@@ -226,7 +225,7 @@
       <div class="sh-body"><p class="rb-st"><span>${esc(t('rbAsks'))}</span>${ks.map((k, n) => (n ? `<span>${esc(t('rbOr'))}</span>` : '') + step(LURES[k].mark, LURES[k].art, LURES[k].name(), NT)).join('')}</p>
       ${st === 'given' && !isFree(g) ? '' : `<div class="rb-waters"><p class="lbl">${esc(t('rbWhere'))}</p><ul>${rows.join('')}</ul>
       ${xs.length > 1 ? `<button type="button" class="btn rb-all" data-act="rbMap" data-value="${b.id}">${App.pin}${esc(t('rbAllWaters', { n: num(xs.length) }))}</button>` : ''}</div>`}
-      <ul class="rb-facts"><li>${pips}<span>${esc(t('rbHard' + b.hard))}</span></li>${likes.length ? `<li><img src="assets/icons/tools/${likes[0].id}.webp" alt=""><span>${esc(t('rbLikes', { tool: pick(likes[0].name) }))}</span></li>` : ''}</ul></div></dialog>`;
+      ${likes.length ? `<ul class="rb-facts"><li><img src="assets/icons/tools/${likes[0].id}.webp" alt=""><span>${esc(t('rbLikes', { tool: pick(likes[0].name) }))}</span></li></ul>` : ''}</div></dialog>`;
   }
 
   App.screens.reelbugs = (sec) => {
