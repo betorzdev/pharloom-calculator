@@ -1,3 +1,27 @@
+Pharloom Calculator: licence
+
+Copyright (c) 2026 Albert (betorzdev). All rights reserved.
+
+This repository has two parts, split by a git tag.
+
+1. The code up to and including the commit tagged `mit-final` (the last commit that was public
+   before the source was closed) was published under the MIT License, whose text is kept below.
+   That stays true for ever for those commits and for every copy taken of them.
+
+2. Everything committed after `mit-final` is proprietary: all rights reserved. It is not licensed
+   for copying, modification, redistribution or reuse, whole or in part, without the author's
+   written permission. The same goes for the minified code the site serves
+   (pharloomcalculator.com).
+
+Not covered by either part, and under their own terms: the game's artwork, texts and names
+(Team Cherry's, *Hollow Knight: Silksong*); the data taken from hollowknight.wiki (CC BY-SA 3.0);
+the fonts (SIL OFL 1.1, assets/fonts/OFL.txt); and the vendored QR code generator by Project
+Nayuki (MIT, its notice is kept in js/vendor/qrcodegen.js).
+
+------------------------------------------------------------------------------------------------
+The MIT License, for the code up to and including the tag `mit-final`
+------------------------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 Albert (betorzdev)

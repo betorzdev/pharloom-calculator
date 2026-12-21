@@ -26,6 +26,13 @@ test('what the page serves is published, and the source stays private', () => {
   for (const d of ['design', 'kb', 'tools', 'test', 'docs', '.claude']) assert.ok(c.priv.includes(d), `${d} is named private`);
 });
 
+test('the source\'s LICENSE names the boundary tag and keeps the MIT text for the old part', () => {
+  const lic = fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8');
+  assert.match(lic, /mit-final/);
+  assert.match(lic, /all rights reserved/i);
+  assert.match(lic, /Permission is hereby granted, free of charge/);
+});
+
 test('every page the site serves is a folder with an index.html, and none of them is private', () => {
   for (const d of P.classify(tracked).pub) {
     if (P.PRIVATE.includes(d)) assert.fail(`${d} is both published and private`);
@@ -81,7 +88,11 @@ test('the build: private folders out, every script versioned and parseable, noth
     assert.match(r.stdout, /nothing was pushed/);
     const site = path.join(out, 'site');
     for (const d of ['design', 'kb', 'tools', 'test', 'docs', '.claude']) assert.ok(!fs.existsSync(path.join(site, d)), `${d} is not in the build`);
-    for (const f of ['CLAUDE.md', 'package.json', 'LICENSE']) assert.ok(!fs.existsSync(path.join(site, f)), `${f} is not in the build`);
+    for (const f of ['CLAUDE.md', 'package.json']) assert.ok(!fs.existsSync(path.join(site, f)), `${f} is not in the build`);
+    const notice = fs.readFileSync(path.join(site, 'LICENSE'), 'utf8');
+    assert.equal(notice, P.NOTICE, 'the build carries the notice, not the source\'s LICENSE');
+    assert.match(notice, /All rights reserved/);
+    assert.match(notice, /stay under it/);
     const html = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
     const scripts = [...html.matchAll(/<script src="(js\/[\w-]+\.js)\?v=([0-9a-f]{8})"/g)];
     const source = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/<script src="(js\/[\w-]+\.js)"/g)];

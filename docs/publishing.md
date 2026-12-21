@@ -16,7 +16,13 @@ dependency with no sub-dependencies that minifies both the JS and the CSS, short
 keeps the names the classic scripts share through the global scope, and runs in under a second.
 
 The code already published (every commit until the repo goes private) **stays MIT forever**:
-clones and forks taken before keep that licence. Closing the repo closes what comes next.
+clones and forks taken before keep that licence. Closing the repo closes what comes next. Albert's
+choice: **all rights reserved for everything new**. The source's `LICENSE` already says so, split at
+a git tag, `mit-final` (the last commit that was public): MIT, its text kept, up to the tag; all
+rights reserved after it. **That text is true only from the move**: this PR must not be merged
+before step 2 below. The build writes its own short `LICENSE` notice into the served folder (the
+served code is proprietary, what was published before stays MIT, the game's assets, the wiki's data
+and the fonts keep their own terms); the source's `LICENSE` is never copied.
 
 ## Building and checking
 
@@ -66,9 +72,14 @@ Do these yourself, in this order. None of it is done by any script here.
 1. **Dry run.** Build to a folder, drive it over `file://` and `--http` with a real save, open it
    by hand in a browser (`npm run serve` style, or double click), look at the Map, Progress and a
    subpage (`map/`, `es/`).
-2. **Decide the licence** for the code that comes after (`LICENSE`; see the options in the PR that
-   added this file). The deploy repo carries no `LICENSE` by default: its JS is public, so decide
-   what the notice there says.
+2. **Create the boundary tag, then merge the licence.** Before the licence change lands anywhere,
+   tag the last commit that is public (the head of the public `main`; if a public branch such as
+   `dev` carries newer code you also want to stay MIT, that commit instead): `git tag -a mit-final
+   <commit> -m "Last commit published under the MIT License"` and `git push origin mit-final`. Only
+   then merge the PR that carries the new `LICENSE` (it has to come after the tag in history, or the
+   text lies about the boundary). Check `git log mit-final..HEAD` is everything the licence calls
+   proprietary. The tag stays in the private repo: the old public commits are MIT with or without
+   it.
 3. **Verify the domain on your GitHub account** (Settings, Pages, Verified domains: a TXT record
    on `pharloomcalculator.com`). It lets the domain move between repos without anyone else being
    able to claim it, and it makes the move below shorter.
@@ -91,8 +102,11 @@ Do these yourself, in this order. None of it is done by any script here.
    Forks of the public repo that already exist stay public copies, under the MIT they were taken
    under. Local clones, the `.githooks` setting (`git config core.hooksPath .githooks`) and the
    token of `gh` keep working.
-9. **Links to the old repo.** The footer of the page (`js/app.js`: `REPO`, the GitHub button, the
-   issues link, the star link and the "study" link to `design/00-study.md`) and the README point
+9. **Links to the old repo.** **The footer's GitHub links must change at the move** (it isn't done
+   in this PR, because another one was editing `js/app.js`). The footer of the page (`js/app.js`:
+   `REPO`, the GitHub button, the issues link, the star link and the "study" link to
+   `design/00-study.md`), the README and `docs/guide.md`'s "Credits and licences" (which still says
+   MIT) point
    at `github.com/betorzdev/pharloom-calculator`, which a private repo makes a 404 for everyone
    else. Point them at the deploy repo (its Issues and its star) or drop the ones that no longer
    make sense; that is a change in the source, published like any other.

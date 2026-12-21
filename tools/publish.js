@@ -21,8 +21,11 @@
         later) gets ?v=<hash of that file's content>, so a browser never mixes an old script with
         a new one after a deploy (the "mend" case of js/app.js). Same content, same URL: the cache
         keeps what didn't change.
-     4. Checks the result: every local src/href of every page exists in the output.
-     5. With --push <remote>: clones the remote's branch (or starts it empty), replaces its whole
+     4. Writes a LICENSE notice into the output (the served code is proprietary, all rights
+        reserved; what was published before under MIT stays MIT; the game's assets, the wiki's data
+        and the fonts keep their own terms). The source's own LICENSE is never copied.
+     5. Checks the result: every local src/href of every page exists in the output.
+     6. With --push <remote>: clones the remote's branch (or starts it empty), replaces its whole
         content with the build, commits ("deploy <source commit>") and pushes, never forced. It
         refuses a remote that is one of this repo's own, so the source can't be overwritten by
         accident. Without --push nothing leaves the machine. --out defaults to a temp folder then.
@@ -43,6 +46,25 @@ const PUBLIC_DIRS = ['assets', 'css', 'js'];
 // What stays in the private source (named, so a new top-level entry shows up as a warning).
 const PRIVATE = ['design', 'kb', 'tools', 'test', 'docs', '.claude', '.githooks', '.gitignore', 'CLAUDE.md',
   'README.md', 'LICENSE', 'package.json', 'package-lock.json', 'node_modules', '.git'];
+
+// The notice the build carries: the served code is proprietary (the source's LICENSE has the full
+// story, with the MIT part for what was public before it closed).
+const NOTICE = `Pharloom Calculator (https://pharloomcalculator.com/)
+Copyright (c) 2026 Albert (betorzdev). All rights reserved.
+
+The code this site serves (its scripts, styles and pages) is proprietary. It is not licensed for
+copying, modification, redistribution or reuse, whole or in part, without the author's written
+permission.
+
+Versions of the code published before the source was closed (the former public repository,
+github.com/betorzdev/pharloom-calculator, up to its tag mit-final) were released under the MIT
+License and stay under it.
+
+Not covered, and under their own terms: the game's artwork, texts and names belong to Team Cherry
+(Hollow Knight: Silksong); data from hollowknight.wiki (CC BY-SA 3.0); the fonts (SIL OFL 1.1,
+assets/fonts/OFL.txt); the QR code generator by Project Nayuki (MIT, notice kept in
+js/vendor/qrcodegen.js).
+`;
 
 function git(args, cwd, opts = {}) {
   const r = spawnSync('git', args, { cwd: cwd || ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, ...opts });
@@ -159,6 +181,7 @@ function build(out, { minify = true } = {}) {
     } else body.set(f, buf);
   }
 
+  body.set('LICENSE', Buffer.from(NOTICE));
   fs.mkdirSync(out, { recursive: true });
   for (const [f, buf] of body) {
     const to = path.join(out, f);
@@ -275,4 +298,4 @@ function usage(msg) {
 }
 
 if (require.main === module) main();
-module.exports = { isOwnRemote, classify, minHtml, minJs, minCss, checkLinks, PUBLIC_FILES, PUBLIC_DIRS, PRIVATE };
+module.exports = { NOTICE, isOwnRemote, classify, minHtml, minJs, minCss, checkLinks, PUBLIC_FILES, PUBLIC_DIRS, PRIVATE };

@@ -229,8 +229,9 @@ names are © Team Cherry.
 
 Data from [hollowknight.wiki](https://hollowknight.wiki/) (CC BY-SA 3.0); game texts from
 [stradivari96/silksong-translator](https://github.com/stradivari96/silksong-translator);
-fonts under the [SIL OFL 1.1](assets/fonts/OFL.txt). The code is [MIT](LICENSE): the licence
-covers the code only, not the game's assets, the wiki's content or the fonts, which keep their
+fonts under the [SIL OFL 1.1](assets/fonts/OFL.txt). The code up to the tag `mit-final` is
+[MIT](LICENSE); what comes after is all rights reserved (see [LICENSE](LICENSE)). The licences
+cover the code only, not the game's assets, the wiki's content or the fonts, which keep their
 own. The details are in the [guide](docs/guide.md#credits-and-licences).
 
 No cookies: your games stay in your browser, and the visit counter
