@@ -826,6 +826,12 @@
     rbRow:          { es: 'fila {n}', en: 'row {n}' },   // a row of his board, as the board view numbers them
     rbNone:         { es: 'Ninguno con ese nombre.', en: 'None by that name.' },
     rbAsks:         { es: 'Pica con', en: 'Bites the' },
+    rbOr:           { es: 'o con', en: 'or the' },   // between two lures: Chask bites the Linecaster's own in water, the Lava Lure in lava
+    // The Linecaster's three lures: its own (the other two are named by their marks, js/spots.js EXTRAS), changed at a bench.
+    lureBase:       { es: 'Señuelo de lanzasedales', en: 'Linecaster Lure' },   // UI_POPUP_LINECASTERLURE
+    rbBench:        { es: 'Cambia los señuelos mientras descansas en un banco.', en: 'Change Lures while resting at a bench.' },   // EQUIP_BENCH_MSG_LURES
+    rbLure:         { es: 'Señuelo', en: 'Lure' },   // the one the save has on, by the list's switches
+    rbLureOn:       { es: 'Llevas puesto el {lure}.', en: 'You have the {lure} on.' },
     rbWhere:        { es: 'Dónde pica más', en: 'Best waters' },
     rbAllWaters:    { es: 'Sus {n} aguas en el mapa', en: 'All {n} of its waters on the map' },
     rbWaters:       { es: '{n} aguas', en: '{n} waters' },
@@ -845,9 +851,6 @@
     rbBitten:       { es: 'ya ha picado', en: 'has bitten' },
     rbBittenHere:   { es: 'ya ha picado: aquí no hay más', en: 'has bitten: no more here' },
     rbNotBitten:    { es: 'aún no ha picado', en: 'hasn\'t bitten yet' },
-    rbHard1:        { es: 'Fácil de recoger', en: 'Easy to reel in' },
-    rbHard2:        { es: 'Cuesta recogerlo', en: 'Puts up a fight' },
-    rbHard3:        { es: 'Difícil de recoger', en: 'Hard to reel in' },
     rbLikes:        { es: 'Con {tool} pica antes', en: 'Bites sooner with {tool}' },
     hjElsewhere:    { es: 'En otros sitios', en: 'Elsewhere' },
     // In the Journal's own words, ENCOUNTERED and COMPLETED (an entry: «completada», «encontrada»).

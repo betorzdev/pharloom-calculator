@@ -1972,6 +1972,8 @@
       hjDone: 'Concluído',   // COMPLETED
       hjMarkSeen: 'Encontrado',   // ENCOUNTERED
       hjNotesDefeat: 'Derrote mais {0} para concluir as notas da caçadora.',   // NOTES_DEFEAT
+      lureBase: 'Isca do Linhador',   // UI_POPUP_LINECASTERLURE
+      rbBench: 'Mude de isca enquanto descansa em um banco.',   // EQUIP_BENCH_MSG_LURES
       invRelics: 'Relíquias',   // COLLECTION_HEADING_RELICDEALER
       invMementos: 'Mementos',   // COLLECTION_HEADING_MOMENTOS
       invBase: 'Novo Jogo',   // PROFILE_NEW_GAME

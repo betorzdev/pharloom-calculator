@@ -44,18 +44,19 @@ test("Scratch's board: the game's order, four to a row, each ring in its region'
 
 test('every reelbug has a room on the Map, its best water first, and no room holds the same water twice', () => {
   for (const b of B.BUGS) {
-    const xs = B.watersOf(b.id), top = Math.max(...xs.filter((w) => w.kind === xs[0].kind).map((w) => w.chance));
+    // The likeliest by the % the page shows (two waters a tenth apart are as likely there).
+    const pc = (w) => Math.round(w.chance * 100), xs = B.watersOf(b.id), top = Math.max(...xs.filter((w) => w.kind === xs[0].kind).map(pc));
     assert.ok(xs.length, b.id);
     xs.forEach((w) => assert.ok(R.roomOf(w.scene) && CO.AREAS[w.area], `${b.id} ${w.scene}`));
     // The likeliest, as the page says («best of n waters»); lava only for what lives in lava alone.
-    assert.equal(xs[0].chance, top, b.id);
+    assert.equal(pc(xs[0]), top, b.id);
     assert.equal(xs[0].kind, B.lureOf(b.id) === 'lava' ? 'lava' : 'water', b.id);
     // Its own place's, when one there is as likely.
-    const home = B.PLACES[b.place].areas, near = xs.filter((w) => w.kind === xs[0].kind && w.chance === top && home.includes(w.area));
+    const home = B.PLACES[b.place].areas, near = xs.filter((w) => w.kind === xs[0].kind && pc(w) === top && home.includes(w.area));
     if (near.length) assert.ok(home.includes(xs[0].area), b.id);
   }
   // Equally likely, the fewest rooms away (js/app-reelbugs.js gives it the bench's).
-  const two = B.watersOf('dragonfly'), far = two.filter((w) => w.area === two[0].area && w.chance === two[0].chance).pop();
+  const two = B.watersOf('dragonfly'), far = two.filter((w) => w.area === two[0].area && Math.round(w.chance * 100) === Math.round(two[0].chance * 100)).pop();
   assert.equal(B.watersOf('dragonfly', { away: (s) => (s === far.scene ? 0 : 9) })[0].scene, far.scene);
   const keys = B.WATERS.map((w) => [R.roomOf(w[0]).scene, w[3], w[4]].join('|'));
   assert.equal(new Set(keys).size, keys.length);
@@ -91,12 +92,40 @@ test('each water is where the game has it: on its surface, in the open, not at t
   }
 });
 
-test('the odds of a cast: a share of all that bites, the junk too; with the Lifeblood Lure, of its five alone', () => {
+/* The game's draw played here on its own (another random source than tools/gen-reelbugs.js): each draw by
+   weight, then what didn't come ×1.4 and what came back to its own; with the Lifeblood Lure (blue) what
+   doesn't ask for it is drawn and thrown away. Junk is one weight per piece, as in the group. */
+function played(weights, blue, n = 200000) {
+  let s = 12345;
+  const rnd = () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296);
+  const own = weights.map((x) => x[1]), w = [...own], got = weights.map(() => 0);
+  for (let k = 0; k < n; ) {
+    const ok = weights.map((x) => !blue || x[2]), sum = w.reduce((a, x, i) => a + (blue || !weights[i][2] ? x : 0), 0);
+    let r = rnd() * sum, at = 0;
+    for (; at < w.length; at++) { if (!blue && weights[at][2]) continue; if (r < w[at]) break; r -= w[at]; }
+    at = Math.min(at, w.length - 1);
+    for (let i = 0; i < w.length; i++) w[i] = i === at ? own[i] : w[i] * 1.4;
+    if (!ok[at]) continue;
+    got[at]++; k++;
+  }
+  return Object.fromEntries(weights.map((x, i) => [x[0], got[i] / n]));
+}
+
+test('the odds: of the bites fishing a while, as the game draws (each miss ×1.4), not a first cast; with the Lifeblood Lure, of its five alone', () => {
   const g = B.GROUPS['bay-twins'];   // ReelbugGroup "Bay Twins": 0.5 + 0.5 junk, 0.8, 0.8, 1
   near(g.rest, 1);
-  near(B.chance('spindle', 'bay-twins'), 1 / 3.6);
-  near(B.chance('blue-jelly', 'bay-kelp-west'), 1 / 1.5);
-  near(B.chance('seahorse', 'bay-kelp-west'), 1 / 3.6);
+  const twins = played([['j1', 0.5], ['j2', 0.5], ...Object.entries(g.bugs)]);
+  for (const id of Object.keys(g.bugs)) assert.ok(Math.abs(B.chance(id, 'bay-twins') - twins[id]) < 0.006, `${id}: ${B.chance(id, 'bay-twins')} vs ${twins[id]}`);
+  // Far from a first cast's: the heaviest gives most of all to the ×1.4.
+  assert.ok(B.chance('spindle', 'bay-twins') < 1 / 3.6 - 0.02);
+  // Kelp West (0.6 junk in two, ReelbugGroup "Bay Kelp West"): with the Lifeblood Lure only its two bite, all of them.
+  const kw = B.GROUPS['bay-kelp-west'], junk = (JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8')).groups['Bay Kelp West']);
+  const raw = Object.entries(junk).map(([k, w]) => [k, w, /Blue Jelly|Deep Worm/.test(k)]);
+  const blue = played(raw, true), plain = played(raw, false);
+  near(B.chance('blue-jelly', 'bay-kelp-west') + B.chance('deep-worm', 'bay-kelp-west'), 1);
+  assert.ok(Math.abs(B.chance('blue-jelly', 'bay-kelp-west') - blue['Reelbug Blue Jelly']) < 0.006);
+  assert.ok(Math.abs(B.chance('seahorse', 'bay-kelp-west') - plain['Reelbug Seahorse']) < 0.006);
+  assert.ok(kw.share.seahorse > 0 && !kw.share.nothing);
   assert.equal(B.chance('spindle', 'lava'), 0);
   // A water with no group of its own has its map zone's: Verdania's pool, the only one left (tools/extract-reelbugs.py).
   const { waters } = JSON.parse(fs.readFileSync(path.join(ROOT, 'kb/data/game/reelbugs.json'), 'utf8'));
@@ -110,7 +139,7 @@ test("the lava that rises and stays: by the Abyss's exit and at the gauntlet's e
   assert.deepEqual([more.length, exit.when, exit.group], [0, [['completedAbyssAscent', true]], 'Lava Dock Low']);
   assert.ok(Math.abs(exit.y - 972.6) < 0.2 && exit.open.some(([a, b]) => b - a > 4 && a > 20 && b < 35), JSON.stringify(exit));
   assert.deepEqual(B.WATERS.filter((w) => w[0].startsWith('Abyss_09')).map((w) => [w[0], w[3], w[4], w[6]]), [['Abyss_09_top', 'lava', 'lava-dock-low', { act: 3, wish: 'Black Thread Pt3 Escape' }]]);
-  assert.deepEqual(['rock-glow', 'tar-slug', 'rock'].map((id) => Math.round(B.chance(id, 'lava-dock-low') * 100)), [29, 29, 14]);
+  assert.deepEqual(['rock-glow', 'tar-slug', 'rock'].map((id) => Math.round(B.chance(id, 'lava-dock-low') * 100)), [24, 24, 18]);   // of the bites fishing a while (29, 29, 14 on a first cast)
   assert.equal(R.areaOf('Abyss_09_top'), 'DOCKS');
   assert.deepEqual(B.WATERS.filter((w) => w[0] === 'Bone_East_LavaChallenge').map((w) => [w[3], w[4], w[6]]), [['lava', 'lava', { act: 2, gaunt: 'far-fields-1' }]]);
   // What each waits for is one the site follows with a save, and until then it's nobody's best water.
@@ -170,7 +199,9 @@ test('what else bites: six things with their name and picture, and the eleven a 
     assert.ok(x >= a.x - 3 && x <= b.x + 3 && Math.abs(y - a.y) <= 12.5, `${scene}: ${x},${y} is off its water`);
     assert.ok(P.drawn(scene, x, y), `${scene}: the Map draws rock at ${x},${y}`);
   }
-  near(B.chance('shard-bundle', 'lava-dock-mid'), B.GROUPS['lava-dock-mid'].loot['shard-bundle'] / (B.GROUPS['lava-dock-mid'].rest + Object.values(B.GROUPS['lava-dock-mid'].bugs).reduce((n, w) => n + w, 0)));
+  // A thing that bites again and again has its share of the bites as a species does (the odds' test above).
+  near(B.chance('shard-bundle', 'lava-dock-mid'), B.GROUPS['lava-dock-mid'].share['shard-bundle']);
+  assert.ok(B.chance('shard-bundle', 'lava-dock-mid') > 0);
 });
 
 test("a save: a water's one-off has bitten only with its own row true, and an older slot reads it from its kept save", () => {

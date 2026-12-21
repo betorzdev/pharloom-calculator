@@ -129,7 +129,9 @@
   --slot-blue: #76def0;
   --slot-yellow: #f0cc7e;
   --slot-skill: #ffffff;
-  /* The Linecaster's lures, by their gem (T_cast_reel_lure_lava, _locket): the ring round it (the Reelbugs). */
+  /* The Linecaster's lures, by their gem (T_cast_reel_lure_lava, _locket; its own, _basic, a grey stone,
+     #8d8f8a at its lightest, lifted as the other two): the ring round it (the Reelbugs). */
+  --lure-base: #b4b4ae;
   --lure-lava: #e46060;
   --lure-lifeblood: #3090fc;
   --slot-locked: #606060;
