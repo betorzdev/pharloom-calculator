@@ -957,7 +957,7 @@
     const own = App.game(), from = own || (App.freeGame ? App.freeGame() : null);
     // The very game it was made from (a render's one reading, js/app-saves.js): nothing to compare.
     if (cache && from && cache.from === from && cache.lang === prefs.lang) return cache;
-    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length, (own.reelOnce || []).length]
+    const stamp = JSON.stringify([own ? [(App.gameMeta() || {}).saved, own.bench, own.pieces.length, own.extras.length, own.visited.length, own.reelGiven.length, own.reelNet.length, (own.reelOnce || []).length, own.lure]
       : from, prefs.lang]);
     if (!cache || cache.stamp !== stamp) {
       const g = own || (App.freeView ? App.freeView() : null);
