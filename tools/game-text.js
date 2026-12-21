@@ -112,6 +112,7 @@ function audit(dump) {
   const QU = optional('quests.js');
   const H = optional('how.js');
   const RQ = optional('requires.js');
+  const ST = optional('story.js');   // the Auto Saves' labels and the names of what they were for
   const AC = optional('achievements.js');
   if (J) (J.BOOK || []).forEach((r) => r.name && add('BOOK.' + r.id, r.name));
 
@@ -137,7 +138,7 @@ function audit(dump) {
     }
     for (const [k, x] of Object.entries(v)) walk(x, where + '.' + k);
   };
-  for (const [f, M] of [['data.js', D], ['enemies.js', F], ['journal.js', J], ['collectibles.js', CO], ['gauntlets.js', G], ['quests.js', QU], ['how.js', H], ['requires.js', RQ], ['spots.js', optional('spots.js')], ['rooms.js', optional('rooms.js')], ['achievements.js', AC]]) if (M) walk(M, f);
+  for (const [f, M] of [['data.js', D], ['enemies.js', F], ['journal.js', J], ['collectibles.js', CO], ['gauntlets.js', G], ['quests.js', QU], ['how.js', H], ['requires.js', RQ], ['spots.js', optional('spots.js')], ['rooms.js', optional('rooms.js')], ['achievements.js', AC], ['story.js', ST && { EVENTS: ST.EVENTS, ACTS: ST.ACTS, AUTO_SAVES: ST.AUTO_SAVES }]]) if (M) walk(M, f);
 
   for (const p of pairs) {
     const es = map.get(low(p.en));

@@ -1458,6 +1458,8 @@
     // The route worked out again for another game (a save read again, another slot, the language).
     if (focusSet && focusSet.route && focusSet.route.list !== all().list) { const r = routeNow(); focusSet = r ? { ...focusSet, keys: r.legs.slice(0, RT.NEXT).map((l) => l.key), name: t('mapRoute'), i: 0, fit: true, route: r } : null; }
     const { list, g, own } = all();
+    // «Your run» (js/app-run.js): the map as the game drew it at a moment of the run, with no marks.
+    const runG = own && App.runMap ? App.runMap(own) : null, mapG = runG || own;
     const on = new Set(layersOn());
     const names = prefs.mapNames !== false;
     const lay = layout(list, g, own, on);
@@ -1470,13 +1472,13 @@
     // From afar, the caches and walls of a room one mark per layer: its picture, how many in a corner.
     const clusters = [...fine.values()].map((f) => `<g class="mp-mk mp-cluster is-${f.m.layer}" style="--px:${n2(f.x)}px;--py:${n2(f.y)}px" aria-hidden="true"><circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(f.m)}`
       + `${f.n > 1 ? `<g class="mp-count"><circle cx="0.36" cy="-0.36" r="0.21"/><text x="0.36" y="-0.34">${num(f.n)}</text></g>` : ''}</g>`);
-    const exact = !!own && !!prefs.mapGame, view = R.mapView(own, { all: !exact }), shownPins = R.pinsOn(own);
-    const bench = own ? R.restPoint(own, shownPins) : null;
+    const exact = !!own && (!!prefs.mapGame || !!runG), view = R.mapView(mapG, { all: !exact }), shownPins = R.pinsOn(own);
+    const bench = mapG ? R.restPoint(mapG, shownPins) : null;
     // Hornet at her bench, sitting, or standing where the game respawns her: the page's own sprite
     // (.hn), over the map at her point (placeOver).
-    const hereName = esc(t(own && !own.rested ? 'mapRespawn' : 'mapBench'));
-    const hornet = bench ? `<span class="mp-hornet hn${own.rested ? ' is-sit' : ''}" role="img" aria-label="${hereName}" title="${hereName}" data-x="${bench.x}" data-y="${bench.y}"></span>` : '';
-    const bought = mapped(own);
+    const hereName = esc(t(mapG && !mapG.rested ? 'mapRespawn' : 'mapBench'));
+    const hornet = bench ? `<span class="mp-hornet hn${mapG.rested ? ' is-sit' : ''}" role="img" aria-label="${hereName}" title="${hereName}" data-x="${bench.x}" data-y="${bench.y}"></span>` : '';
+    const bought = mapped(mapG);
     // An area whose map isn't bought: its name struck through; with only what the game shows,
     // not there, as in the game.
     const namesSvg = names ? AREA_NAMES().map((a) => {
@@ -1550,7 +1552,7 @@
     const big = !!prefs.mapBig;
     const fsTitle = esc(t(full ? 'mapFullExit' : 'mapFullScreen'));
     const routeCan = App.mapRouteCan();
-    const tools = `<div class="mp-tools" role="group" aria-label="${esc(t('mapZoom'))}">
+    const tools = `<div class="mp-tools" role="group" aria-label="${esc(t('mapZoom'))}">${own && App.runTool ? App.runTool(!!runG) : ''}
         <button type="button" data-act="mapZoom" data-value="in" aria-label="${esc(t('mapCloser'))}" title="${esc(t('mapCloser'))}">+</button>
         <button type="button" data-act="mapZoom" data-value="out" aria-label="${esc(t('mapFurther'))}" title="${esc(t('mapFurther'))}">−</button>
         <button type="button" class="mp-big" data-act="mapBig" aria-pressed="${big}" aria-label="${esc(t(big ? 'mapSmall' : 'mapFull'))}" title="${esc(t(big ? 'mapSmall' : 'mapFull'))}">${big ? '⤡' : '⤢'}</button>
@@ -1570,7 +1572,8 @@
         ${search}${tools}
       </div>
       ${legendHtml}</div>`;
-    paintScreen(sec, frame, vb ? `${vb.x} ${vb.y} ${vb.w} ${vb.h}` : `0 0 ${M.W} ${M.H}`, namesSvg, [...clusters, ...marks], legend);
+    paintScreen(sec, frame, vb ? `${vb.x} ${vb.y} ${vb.w} ${vb.h}` : `0 0 ${M.W} ${M.H}`, namesSvg, runG ? [] : [...clusters, ...marks], runG ? App.runPanel(own) : legend);
+    if (App.runAfter) App.runAfter(sec, runG);
     cardCtx = { g, own };
     // The pieces: composed again only when what's shown changes.
     const viewKey = MP.keyOf(view, 0);
@@ -1641,6 +1644,7 @@
   };
   // The Map on these marks alone, whatever its layers and filters: one centred with its card, several fitted.
   function focusMarks(keys, name, area = '', first = false) {
+    if (App.runOff) App.runOff();   // a thing to see takes the Map out of «Your run», whose marks step aside
     focusSet = { keys, name, area, i: keys.length > 1 && !first ? -1 : 0, fit: keys.length > 1 };
     pick1('');
     pending = keys.length > 1 ? '' : keys[0];
@@ -1807,6 +1811,7 @@
   function routeOn() {
     const r = routeNow();
     if (!r) { const { list, g, own } = all(); App.mapFocus(own ? routeMarks(list, g, own).map((m) => m.key) : [], t('mapRoute')); return; }
+    if (App.runOff) App.runOff();   // the route needs its marks: out of «Your run», as focusMarks does
     focusSet = { keys: r.legs.slice(0, RT.NEXT).map((l) => l.key), name: t('mapRoute'), area: '', i: 0, fit: true, route: r };
     pick1('');
     pending = '';
@@ -3179,5 +3184,7 @@
     placeMark(el, at.k, at.ox, at.oy);
   }
   App.mapApi = { LAYER, LAYERS, OWN_ONLY, layersOn, pointOf, toMap, nodes, focusOn, needsOf, pick: pick1, picked: () => picked, list: () => all().list, byKey, placed: () => placed, route: () => focusSet && focusSet.route,
-    view: () => vb, dirty: () => { cache = null; }, moveMark };
+    view: () => vb, dirty: () => { cache = null; }, moveMark, bookOf: bookOfFoe,
+    // The view moved to a point at the zoom it has (js/app-run.js follows the run on a phone).
+    centre: (x, y) => { if (!vb) return; vb = { ...vb, x: x - vb.w / 2, y: y - vb.h / 2 }; applyView(); } };
 })();
