@@ -23,6 +23,10 @@
     "drive": "node tools/drive.js",
     "clean-map": "node tools/clean-map.js",
     "perf": "node tools/perf.js",
-    "trailer": "node tools/trailer/make.js"
+    "trailer": "node tools/trailer/make.js",
+    "publish-site": "node tools/publish.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

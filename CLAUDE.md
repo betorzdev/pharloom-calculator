@@ -24,7 +24,12 @@ Neither folder is part of the page: `index.html` doesn't load them.
 
 ## Hard constraints
 
-- **No framework and no build.** `index.html` loads classic scripts, not modules. The page is
+- **No framework and no build.** (The source, that is: only publishing minifies. The source is
+  meant to be private, and `tools/publish.js` (`npm run publish-site`, `docs/publishing.md`)
+  turns it into the folder the web serves, minified and with `?v=<hash>` on every script and
+  style URL, and pushes only that to a public deploy repo; esbuild is its one devDependency, and
+  neither the page nor `npm test` needs it. Nothing in the source may depend on that build: it has
+  to keep working from a double click.) `index.html` loads classic scripts, not modules. The page is
   `js/app.js` (the core) and one script per screen (`js/app-*.js`), sharing the `SS.app` object,
   and `js/app-boot.js` starts it; the rules for sharing are in `js/app.js`'s header. Plus
   Footworn's (`async`, external, `data-site="pharloom"`), the visit counter: the site has to
@@ -114,6 +119,9 @@ a game name that doesn't say what the game says.
 - To see a screen with a real save (or Free mode) in headless Chrome, console errors counted and
   screenshots taken: `npm run drive -- --save <user#.dat> --view home,map --width 1440,390 --out <dir>`
   (`tools/drive.js`; its header has the options).
+- If you've added a top-level file or folder, or a script or stylesheet the page loads, check
+  `npm run publish-site -- --out <new dir>` (it warns about a top-level entry it doesn't know and
+  checks every link), and `npm run drive -- --site <that dir> [--http]` with a real save.
 - Update the plan's status in `design/00-study.md` §9 when a phase moves.
 
 ## Things that are easy to get wrong without checking
