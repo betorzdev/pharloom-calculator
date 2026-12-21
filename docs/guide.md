@@ -1489,6 +1489,64 @@ marks on a health bar and its reward, with the rest of the text folded under «E
 The questions fold, every boss shows as a portrait on Combat's pages, and the other pages come
 with their icon. With a save loaded the whole block folds, as before.
 
+## Paid extras (switched off)
+
+Built, and **off** until Team Cherry answers Albert's question about them: `premium: false` in
+`js/premium.js` `CONFIG` is the master switch, a constant read nowhere else (no address, flag or
+stored value turns it on). Off, the site is exactly as before: no lock, no plate, nothing counted,
+nothing stored. On (design/150, Albert's picks of 21-Dec-2026), one key, bought once for 3.99 EUR,
+opens three extras, and each can be tried first:
+
+- **Following the game** (Profiles, "Your game"): the page updating itself from the save file. The
+  first 10 saves the game writes while followed are free, counted across visits («live · 7 benches
+  left» under the header's profile, «Free try» by Follow the game, «Free try: 10 benches» under the
+  bench picture on Import). After the tenth the link stays stored but isn't followed: «not following»
+  with a lock under the profile, a toast once («The free try is over…»), and Follow the game, the
+  bench picture and Import's «Update it at every bench» carry the lock. Importing a save once stays
+  free.
+- **Free mode past 100 marks**: marking by hand (mostly console players) is free up to 100 things
+  (`CONFIG.cap`), counted from the marks themselves (`countMarks`: one per Tool, Crest, piece,
+  wish, task, reelbug given, Journal entry…, one per level of a ladder, one per figure typed in).
+  Nothing shows until 20 are left: then the header's line under «Select Profile» says «20 marks
+  left», and «no marks left» at 0 (on a phone, under «Profiles»). A change that would add past the
+  cap opens the plate and isn't made, wherever it comes from (a mark, «Start from: everything», the
+  Journal's own start); marks already made are never removed or hidden, unmarking always works, and
+  profiles from a save are never counted.
+- **Your game on your phone** (the QR code): the first code is free; after it the QR square and On
+  your phone carry the lock.
+
+A locked button keeps its look with a small round lock on its icon's corner; pressing it opens the
+plate (a centred pause-menu dialog): «One key, three extras», following and Free mode as two tiles
+and the phone as a smaller line under them (it weighs less), the one asked for lit as the game
+selects (white on grey), the price once («3,99 €», "€3.99", from `Intl`), **Purchase** (the game's
+shop word, `CTRL_BUY`) to the checkout in a new tab, and «I have a key», which swaps the two for the
+key's field (Activate; the key came in the receipt email). Its answers: the key doesn't exist,
+it's in use on as many browsers as it allows, it was refunded or disabled, no connection. Activated:
+«Unlocked», «Thank you! The three extras are yours.» and Continue, which goes on with what was asked
+(the code, following again).
+
+**The key** is sold by [Polar](https://polar.sh/) (merchant of record: it charges each country's
+VAT) as a License Keys benefit limited to 3 activations (browsers), set in Polar. The page
+activates and validates it itself with Polar's customer-portal License Key API, which needs no
+secret and answers any origin, `null` included (a page opened over `file://`): checked on
+21-Dec-2026, `Access-Control-Allow-Origin: *`. Every call goes through `api()` in `js/premium.js`,
+so a small proxy could take its place in one line. The config's placeholders (the organization's
+id, the benefit's, the checkout link) are filled once the store exists. What's kept is what Polar
+answered (the key, its id, this browser's activation, its status and when it was last confirmed),
+never a flag; it works offline, is validated again every 3 days, locks at once on a clear «gone»
+(404, another status, another activation) and, with no answer for 14 days, waits for the next
+check. (Lemon Squeezy, chosen first, stopped taking new sellers and closes on 31 March 2027.)
+
+**Where each one is checked**: where it runs, never only on its button, so hiding a lock or the
+plate opens nothing: following in `js/app-saves.js` `liveStart` and on each save taken in
+(`onData`), the QR code where it's made (`js/app-handoff.js` `make`), Free mode's marks where
+they're written (`setFreeGame`). The tries are kept in `pharloom.premium` and again in IndexedDB
+(`pharloom-live`, store `premium`), read as the most of both: clearing one doesn't give them back.
+What's still possible (known limits, a static site's): editing the page's code (the console, a
+copy of the site); a new browser profile or a private window for the tries (each starts with its
+own); and a key made up by hand in both storages, which holds until the next check (up to 3 days)
+finds Polar doesn't know it.
+
 ## Where the numbers come from
 
 From the community wiki (`hollowknight.wiki`), page by page, with the game's rounding (half to
@@ -1505,7 +1563,7 @@ texts (`npm run text`), and the rules are in `CLAUDE.md`, "Translations".
 
 ## Credits and licences
 
-**Unofficial fan project**, free, not affiliated with or endorsed by
+**Unofficial fan project**, free to use (the paid extras above, when switched on, are optional), not affiliated with or endorsed by
 [Team Cherry](https://www.teamcherry.com.au/). *Hollow Knight: Silksong*, its artwork, sprites,
 texts and names are © Team Cherry; they're used here only to show the game's own information.
 
@@ -1569,6 +1627,10 @@ for (LSSI art. 22.2, ePrivacy art. 5.3), and never leaves it:
   fails (an old file next to a new one after a deploy: `mend()` in `js/app.js`).
 - IndexedDB: `pharloom-live`, a copy of each imported save (so a slot is read again when the
   site learns something new) and, only after "Follow the game", the save-file handle (`js/live.js`).
+- With the paid extras switched on, `pharloom.premium` (in localStorage and again in IndexedDB):
+  the free tries used and, once bought, the key with what Polar answered. Activating or checking
+  the key sends Polar the key, this browser's activation and a short label (the system's name);
+  never the game.
 - Save files are read in the browser; nothing is uploaded. The game handed to a phone travels in
   the link's hash, which no server receives (GitHub Pages and Footworn see only the path).
 - `pharloom.device`: four random bytes, this computer's half of a handed game's id, so the phone
@@ -1600,7 +1662,9 @@ version, `bad`: the code can't be read, `old`: the browser can't inflate it) and
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or
 Free mode's marks let replace the phone's); `phone-arrive`, `phone-pick`, `phone-open` and
 `phone-copy` also carry `from: 'free'` when it's Free mode's marks (since 15 December 2026; the
-hand-off is this site's own, so no sibling to keep in step), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
+hand-off is this site's own, so no sibling to keep in step), with the paid extras switched on
+`premium-plate` with `at` (`live`, `qr` or `marks`: what opened it), `premium-buy` with `at` (Purchase
+pressed) and `premium-key` with `result` (`ok`, `bad`, `limit`, `revoked` or `offline`; never the key), `live-pause` (the link dropped after being live in this page) with `state` (`paused`, `blocked`: the browser refuses the file with the permission given, or `lost`), `after` (minutes since it went live, bucketed: `<5`, `5-15`, `15-60`, `60+`) and `hidden` (`1` if the page was in the background), `live-resume` (a paused link asked to go on) with `result` (`ok` or `no`), `at` (`start`: the page started paused, `mid`: it dropped while open) and `via` (`banner`: the notice's button, `import`: Import on that profile, `auto`: the permission came back with no click), and the
 plain ones: `save-import`, `save-sync`, `phone-open` (the computer's plate opened),
 `phone-copy` (its Copy link)...). The hand-off's events never carry any part of the game. With a real save loaded (never in Free mode) every event also carries `pct` (the completion as the game shows it, a whole number) and `act` (the save's Act, 1 to 3). The owner sees them as daily
 counts and, for today only, one by one, rounded (the minute, phone/tablet/desktop); its own

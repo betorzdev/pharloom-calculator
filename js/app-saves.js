@@ -51,7 +51,10 @@
   const imp = { n: 0, os: 'win', state: 'idle', file: null, fresh: false, copied: 0, sync: true, chosen: false };
   /* The link with the game (js/live.js): the linked slots ({ n: file name }), and the active
      slot's watcher and what it says: '' (not linked), 'live', 'paused', 'blocked' or 'lost'. */
-  const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null };
+  const live = { links: {}, ready: false, n: 0, name: '', state: '', watcher: null, locked: 0 };
+  /* Following is a paid extra once its free benches are used (js/app-premium.js): `locked` is the
+     linked slot left unfollowed then. The link stays stored, so a key brings it back as it was. */
+  const liveLocked = () => !!App.premium && App.premium.locked('live');
   /* The game's file picker. Game Pass keeps a profile as a file with a long name and no extension
      (see SYSTEMS below), which a .dat/.json filter hides, so on that tab it takes any file. */
   const pickSave = (any = false) => any ? showOpenFilePicker({ id: 'ss-gamepass', multiple: false })
@@ -112,12 +115,13 @@
       fact(t('homeJournal'), s.journal, s.bookMax),
     ].join('');
     const act = `<span class="save-where">${esc(t('saveAct', { n: s.g.act }))}${s.m.steel ? ` · <span${NT}>${esc(t(s.m.dead ? 'saveDefeated' : 'steelSoul'))}</span>` : ''}</span>`;
+    const shut = live.links[n] != null && liveLocked();   // linked, its free benches used: not followed
     const linked = live.links[n] != null ? `<span class="save-link${slot.active && live.state ? ' is-' + live.state : ''}">
-        <span class="save-link-t">${esc(t('liveFollows', { file: live.links[n] }))}${slot.active && live.state ? ` · <b>${esc(t('liveState_' + live.state))}</b>` : ''}</span>
+        <span class="save-link-t">${esc(t('liveFollows', { file: live.links[n] }))}${slot.active && live.state ? ` · <b>${esc(t('liveState_' + live.state))}</b>` : shut ? ` · <b>${esc(t('premiumNotFollowing'))}</b>` : ''}</span>
         <button type="button" class="text-btn" data-act="liveUnlink" data-value="${n}">${esc(t('liveUnlink'))}</button>
       </span>` : '';
     const confirm = clearing === n ? ask('saveClearAsk', 'saveClear', n, 'saveClearNote')
-      : `${App.handoffAct ? App.handoffAct(n, slot.snap) : ''}${linked ? '' : followBtn(n)}${importBtn(n)}<button type="button" class="save-act is-clear" data-act="saveClear" data-value="${n}">
+      : `${App.handoffAct ? App.handoffAct(n, slot.snap) : ''}${linked && !shut ? '' : followBtn(n)}${importBtn(n)}<button type="button" class="save-act is-clear" data-act="saveClear" data-value="${n}">
           ${FLEURS}${ICON_CLEAR}<span class="save-act-t">${esc(t('saveClear'))}</span></button>`;
     return `<li class="save${slot.active ? ' is-active' : ''}${s.m.dead ? ' is-dead' : ''}" data-slot="${n}">
       <button type="button" class="save-main" data-act="savePick" data-value="${n}"${slot.active ? ' aria-current="true"' : ''}
@@ -137,8 +141,9 @@
   const ICON_IMPORT = '<svg class="save-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5 V16.5 H17 V12.5"/><g class="save-ico-arrow"><path d="M10 2.5 V11.5"/><path d="M6.2 8 L10 11.8 L13.8 8"/></g></svg>';
   const ICON_CLEAR = '<svg class="save-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="save-ico-lid"><path d="M3 5.5 H17"/><path d="M7.8 5.5 V3.5 H12.2 V5.5"/></g><path d="M4.8 5.5 L5.8 17.5 H14.2 L15.2 5.5"/><path d="M8.3 8.8 V14.2"/><path d="M11.7 8.8 V14.2"/></svg>';
   const ICON_FOLLOW = '<svg class="save-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="save-ico-turn"><path d="M16 8.5 A6.2 6.2 0 0 0 4.6 6.4"/><path d="M4.2 3.2 V6.8 H7.8"/><path d="M4 11.5 A6.2 6.2 0 0 0 15.4 13.6"/><path d="M15.8 16.8 V13.2 H12.2"/></g></svg>';
+  /* Its icon carries the lock once following is a paid extra, and «Free try» while the free benches last (js/app-premium.js). */
   const followBtn = (n) => (live.ready && L.canLive() ? `<button type="button" class="save-act is-follow" data-act="liveFollow" data-value="${n}"
-    aria-label="${esc(t('saveSlot', { n }) + ': ' + t('liveFollow'))}" title="${esc(t('liveFollowHint'))}">${FLEURS}${ICON_FOLLOW}<span class="save-act-t"><span class="save-act-long">${esc(t('liveFollow'))}</span><span class="save-act-short">${esc(t('liveFollowShort'))}</span></span></button>` : '');
+    aria-label="${esc(t('saveSlot', { n }) + ': ' + t('liveFollow') + (App.premium ? App.premium.lockedSays('live') : ''))}" title="${esc(t('liveFollowHint'))}">${FLEURS}${App.premium ? App.premium.lockIcon('live', ICON_FOLLOW) : ICON_FOLLOW}<span class="save-act-t"><span class="save-act-long">${esc(t('liveFollow'))}</span><span class="save-act-short">${esc(t('liveFollowShort'))}</span>${App.premium && App.premium.trial('live') ? App.premium.tryTag(t('premiumTry')) : ''}</span></button>` : '');
   const importBtn = (n) => `<button type="button" class="save-act is-import" data-act="saveImport" data-value="${n}"
     aria-label="${esc(t('saveSlot', { n }) + ': ' + t('saveImport'))}">${FLEURS}${ICON_IMPORT}<span class="save-act-t"><span class="save-act-long">${esc(t('saveImport'))}</span><span class="save-act-short">${esc(t('saveImportShort'))}</span></span></button>`;
   // The question before clearing, the game's own, with a note under it: yes, no.
@@ -292,15 +297,16 @@
         <span class="imp-where-row"><span class="save-k">${esc(t('impOnlyIn'))}</span>${tag('Chrome')}${tag('Edge')}${tag('Opera')}<span class="save-k">${esc(t('impOnOs'))}</span>${tag('Windows')}${tag('macOS')}</span>
       </div>` : '';
     return `<div class="imp-bench${off ? ' is-off' : ''}">
-        <div class="imp-bench-pic">${REST}<span class="imp-bench-flow" aria-hidden="true">${ICON_FOLLOW}</span><span class="imp-bench-prof" aria-hidden="true">${prof}</span></div>
+        <div class="imp-bench-pic">${REST}<span class="imp-bench-flow" aria-hidden="true">${ICON_FOLLOW}${!off && liveLocked() ? App.premium.badge() : ''}</span><span class="imp-bench-prof" aria-hidden="true">${prof}</span></div>
         <p class="imp-bench-t">${esc(t('impBench', { n: imp.n }))}</p>
+        ${!off && App.premium && App.premium.trial('live') ? `<p class="imp-bench-try">${App.premium.tryTag(App.premium.benchesTry(App.premium.trial('live')))}</p>` : ''}
         ${where}
       </div>`;
   }
   // Following the game: one line on the site's on/off box (what it gives is drawn before the file, bench()). A press switches it.
   const syncOpt = () => `<div class="imp-sync">
-      <button type="button" class="check imp-sync-v" role="switch" aria-checked="${imp.sync}"
-        data-act="importSync"><span class="check-box" aria-hidden="true">${App.tick}</span><span class="imp-sync-t">${esc(t('impSync'))}</span></button>
+      <button type="button" class="check imp-sync-v" role="switch" aria-checked="${imp.sync && !liveLocked()}"
+        data-act="importSync"${liveLocked() ? ` aria-label="${esc(t('impSync') + App.premium.lockedSays('live'))}"` : ''}><span class="check-box" aria-hidden="true">${App.tick}</span><span class="imp-sync-t">${esc(t('impSync'))}</span>${liveLocked() ? App.premium.badge() : ''}</button>
     </div>`;
   const drop = () => `<div class="imp-drop" data-state="${imp.state}">
       <div class="imp-light" aria-hidden="true"></div>
@@ -430,7 +436,7 @@
       const n = Number(node.dataset.value);
       // The slot follows the file and only lost the permission: this click asks for it and the slot catches up; refused, the import as ever.
       if (n === live.n && live.state === 'paused' && await tryResume('import')) return;
-      Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0 });
+      Object.assign(imp, { n, state: 'idle', file: null, fresh: true, copied: 0, sync: !liveLocked() });
       if (!imp.chosen) imp.os = detectOs();
       clearing = 0;
       if (prefs.view !== 'saves') App.go('saves'); else render();
@@ -465,6 +471,7 @@
       readHandle(h);
     },
     importSync(node) {
+      if (liveLocked()) { App.premium.plate('live', () => { imp.sync = true; render(); }); return; }
       imp.sync = !imp.sync;
       node.setAttribute('aria-checked', String(imp.sync));
     },
@@ -475,7 +482,7 @@
       await L.games.put(n, { now: f.raw, prev: null });
       track('save-import');
       let rec = null;
-      if (f.handle && imp.sync) rec = await link(n, f.handle, f.name, f.stamp, true);
+      if (f.handle && imp.sync && !liveLocked()) rec = await link(n, f.handle, f.name, f.stamp, true);
       else if (live.links[n] != null) { await L.links.drop(n); delete live.links[n]; }
       if (S.read(store).active !== n) S.select(store, n);
       // Your game asks for a donation on the visit this import lands on (js/app.js, askHtml).
@@ -486,6 +493,10 @@
     async liveFollow(node) {
       const n = Number(node.dataset.value);
       if (!store) return;
+      // A paid extra once its free benches are used: the plate, and after the key, on as asked.
+      if (liveLocked()) { App.premium.plate('live', () => actions.liveFollow(node)); return; }
+      // Linked already (left unfollowed while locked): followed again from the link kept.
+      if (live.links[n] != null) { if (n === activeSlot()) { stopLive(); live.locked = 0; await liveStart(); } render(); return; }
       let h, file, r;
       try { [h] = await pickSave(); } catch (e) { return; }
       try { file = await h.getFile(); r = F.read(new Uint8Array(await file.arrayBuffer())); } catch (e) { r = null; }
@@ -742,8 +753,8 @@
   const freeRoad = (g) => ({ act: Math.max(1, Math.min(3, g.act | 0 || 1)), quests: g.quests || [], wishes: (g.wishes || []).map((i) => F.pieceKey(SS.collectibles.WISHES[i])),
     bellshrines: g.bellshrines || [], lastJudge: !!g.lastJudge, phantom: !!g.phantom, snareOffered: !!g.snareOffered, snarePieces: g.snarePieces || [],
     snareReady: !!g.snareReady, endings: g.endings || [], caravan: g.caravan | 0, laceTower: !!g.laceTower, bellhomeKey: !!g.bellhomeKey });
-  App.setFreeGame = (g) => {
-    if (activeSlot() !== S.FREE) return;
+  /* Free mode's keys for a game, as setFreeGame writes them (and js/app-premium.js counts them). */
+  App.freeSnapOf = (g) => {
     const int = (v, max) => Math.max(0, Math.min(max, Number.isInteger(v) ? v : 0));
     const top = S.LADDER_TOP;
     const stage = g && g.build && Number.isInteger(g.build.hunterStage) ? Math.max(1, Math.min(3, g.build.hunterStage)) : 1;
@@ -759,10 +770,19 @@
       'pharloom.journal': JSON.stringify(Object.fromEntries(Object.entries(g.journal || {})
         .filter(([id, k]) => JOURNAL_IDS.has(id) && Number.isInteger(k) && k >= 0))),
     };
-    if (!store || memFree !== undefined) { memFree = snap; return; }
+    return snap;
+  };
+  /* Free mode's marks written: → false when they weren't, a change past the free marks
+     (js/app-premium.js allowMarks, which opens the plate; with the switch off it never refuses). */
+  App.setFreeGame = (g) => {
+    if (activeSlot() !== S.FREE) return false;
+    const snap = App.freeSnapOf(g);
+    if (snap && App.premium && !App.premium.allowMarks(freeSnap(), snap)) return false;
+    if (!store || memFree !== undefined) { memFree = snap; return true; }
     try {
       for (const k of ['pharloom.owned', 'pharloom.progress', 'pharloom.journal']) if (snap) store.setItem(k, snap[k]); else store.removeItem(k);
     } catch (e) { memFree = snap; }
+    return true;
   };
   /* Free mode's marks from an older visit, when the ladders were the build's (js/saves.js
      migrateFree, design/42, 4 A): moved over once, on load, without a notice (Albert, 13 Oct
@@ -870,6 +890,9 @@
     const n = activeSlot();
     const rec = n === S.FREE ? null : given || await L.links.get(n);
     if (!rec || !rec.handle) { if (prefs.view === 'saves') render(); return; }
+    if (App.premium) await App.premium.ready;
+    if (liveLocked()) { live.locked = n; render(); return; }
+    live.locked = 0;
     let stamp = rec.stamp || null;
     Object.assign(live, { n, name: rec.name || rec.handle.name, state: '' });
     liveAt = 0; liveEver = false; liveWas = ''; resumeVia = '';
@@ -877,10 +900,20 @@
       source: L.fileSource(rec.handle, parseSave),
       since: stamp,
       async onData(r, next) {
+        // Checked where the save is taken in, not only where following starts.
+        if (liveLocked()) { stopLive(); live.locked = n; render(); return; }
         stamp = next;
         const changed = S.sync(store, n, F.toSnapshot(r.pd, r.sd, next.lastModified));
         await keep(n, rawOf(r, next), changed);
         await L.links.put(n, { ...rec, stamp });
+        // A save taken in uses one of the free benches; the last one ends the following.
+        if (changed && App.premium && !App.premium.useBench()) {
+          stopLive();
+          live.locked = n;
+          render();
+          toast(t('premiumTryOver', { n }));
+          return;
+        }
         if (!changed || activeSlot() !== n) return;
         render();
         if (changed === 'game') { if (document.hidden) held = true; else gainedToast(); }
@@ -958,12 +991,21 @@
     const label = n ? t('saveSlot', { n }) : t('saveSelect');
     const lv = live.watcher && live.state ? { state: live.state, name: live.name } : null;
     const st = lv ? t('liveState_' + lv.state) : '';
-    const liveHtml = lv ? `<span class="mh-live" aria-hidden="true"><i class="mh-live-dot"></i><span class="mh-live-t">${esc(st)}</span></span>` : '';
+    // The free try said while it lasts (the benches left), the link locked once it's over, Free mode's marks left near the cap.
+    const left = lv && App.premium ? App.premium.trial('live') : 0;
+    const tried = left ? ` · ${App.premium.benchesText(left)}` : '';
+    const shut = !lv && n && live.locked === n;
+    const marks = !n && App.premium ? App.premium.marksLine(freeSnap()) : '';
+    const liveHtml = lv ? `<span class="mh-live" aria-hidden="true"><i class="mh-live-dot"></i><span class="mh-live-t">${esc(st)}${tried ? `<span class="pm-left">${esc(tried)}</span>` : ''}</span></span>`
+      : shut ? `<span class="mh-live is-locked" aria-hidden="true">${App.premium.PADLOCK}<span class="mh-live-t">${esc(t('premiumNotFollowing'))}</span></span>`
+        : marks ? `<span class="mh-live pm-count" aria-hidden="true">${esc(marks)}</span>` : '';
     const title = lv ? t('liveFollows', { file: lv.name }) + ' · ' + st : t('saveBtnHint');
     // A copy handed over from the computer (js/app-handoff.js): a small phone by its name.
     const phone = n && App.handoffMark ? App.handoffMark() : '';
     return `<a class="mh-save${lv ? ' is-' + lv.state : ''}" href="${here(App.hashFor('saves'))}" data-act="view" data-value="saves"${prefs.view === 'saves' ? ' aria-current="page"' : ''}
-      aria-label="${esc(label + (lv ? ', ' + st : ''))}" title="${esc(title)}"><span class="mh-save-fig"><span class="mh-save-light" aria-hidden="true"></span><img src="${ART.resting}" alt="">${phone}</span><span class="mh-save-lbl">${FLEURS}${phone}${esc(label)}${liveHtml}</span><span class="mh-save-short" aria-hidden="true">${esc(n ? label : t('savesTitle'))}</span></a>`;
+      aria-label="${esc(label + (lv ? ', ' + st + tried : shut ? ', ' + t('premiumNotFollowing') : marks ? ', ' + marks : ''))}" title="${esc(title)}"><span class="mh-save-fig"><span class="mh-save-light" aria-hidden="true"></span><img src="${ART.resting}" alt="">${phone}</span><span class="mh-save-lbl">${FLEURS}${phone}${esc(label)}${liveHtml}</span><span class="mh-save-short" aria-hidden="true">${esc(n ? label : t('savesTitle'))}${marks ? `<span class="pm-count">${esc(marks)}</span>` : ''}</span></a>`;
   };
+  // A key just activated (js/app-premium.js): the linked slot left unfollowed is followed again.
+  App.liveUnlocked = async () => { if (live.locked && live.locked === activeSlot()) { live.locked = 0; await liveStart(); } };
   Object.assign(App, { activeSlot, liveStart, refreshSlots, isDesktop });
 })();

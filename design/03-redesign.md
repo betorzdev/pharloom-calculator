@@ -72,6 +72,7 @@ the work up reads it first, then the step it's on.
 | 1i | Sea of Sorrow is in: a band on the front page, a line under the title | **Built** (13 Dec; Albert chose 1A, 2A, 3C) | `132-sea-mark-variants.html` (drawn, not kept) |
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
+| 1l | The paid extras (switched off): the lock on a button, the plate that sells them, the free try, Free mode's cap, the key | **Built** (21 Dec; Albert chose 1A, 2B, 3B, 4B, 5A, 6A, the game's Purchase) | `150-premium-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -3474,3 +3475,27 @@ the Map doesn't shrink for them until they mark). The 100% tab still reads Free 
 row reads as later. The Inventory's «Start from» (`ctPreset`, `js/app-tools.js`) keeps these
 fields as they are (Albert, the same day: it sets only what the Inventory shows). One string reworded: `pgHereFree` («the road is the guide» no longer held).
 
+## Step 1l · The paid extras (switched off)
+
+One key, bought once (3.99 EUR, Polar), opens following the game, Free mode past 100 marks and the
+QR code to the phone; each can be tried first; all of it behind a master switch, off until Team
+Cherry answers (docs/guide.md, «Paid extras»). Drawn over the site's own markup with a real save
+(Profiles, Import) and in Free mode (Progress), at 1440 and 390.
+
+### Decision (21 December 2026)
+
+1 · a locked button, **A** a small round lock on its icon's corner, B the lock in place of the icon,
+C greyed with the lock after it; 2 · the plate, **B** the extras together with the one asked for lit
+(white on grey), A only the one asked for; 3 · the free try, **B** said while it lasts («Free try»,
+«live · 7 benches left»), A silent then the lock, C a notice when it ends; 4 · following's try,
+**B** the first 10 saves the game writes (benches), counted across visits, A until the page is
+closed; 5 · Free mode's count, **A** nothing until 20 are left, then «20 marks left» under Select
+Profile, B a toast from 10 left, C always x/100; 6 · the key's field, **A** behind «I have a key»,
+B always open. The buy button is the game's shop word, `CTRL_BUY` («Comprar», "Purchase"). Then,
+the same day: the phone weighs less, so the plate leads with following and Free mode as two tiles
+and the QR code goes under them as one smaller line (lit when it's what was asked).
+
+Built: `js/premium.js` (the rules, the state and Polar's API, pure and tested in
+`test/premium.test.js`), `js/app-premium.js` (the lock, the tags, the plate), the checks where each
+extra runs (`js/app-saves.js` liveStart, onData and setFreeGame; `js/app-handoff.js` make), the
+`.pm-*` styles in `css/app.css`.
