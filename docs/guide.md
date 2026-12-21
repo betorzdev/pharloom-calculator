@@ -1498,10 +1498,19 @@ those of the game's official translation.
 ## Languages
 
 Until someone chooses, the site starts in the browser's language: the first of
-`navigator.languages` that it speaks, and English if none. The language saved in
-`pharloom.prefs` only counts if it was chosen. All text goes through `js/i18n.js` or through a
-`{ es, en }` in the data. Nothing is translated by hand: the game names are copied from its own
-texts (`npm run text`), and the rules are in `CLAUDE.md`, "Translations".
+`navigator.languages` that the selector lists, by its base (`es-MX` is Spanish), and English if
+none. The language saved in `pharloom.prefs` only counts if it was chosen. All text goes through
+`js/i18n.js` or through a `{ es, en }` in the data. The game names are copied from its own texts
+(`npm run text`), and the rules are in `CLAUDE.md`, "Translations".
+
+Brazilian Portuguese and Russian are on the way (`design/148-languages-plan.md`). Their words
+come in packs (`js/lang/`), loaded only while the site speaks them, before the page draws: the
+game's text by its key (`js/lang/pt-game.js`, `ru-game.js`, generated from the dump by
+`npm run data`), and the site's own strings (`js/lang/pt.js`, `ru.js`, to come). Where a pack
+has nothing, the page shows English. Until their own strings are written they're out of the
+selector and of the browser's choice: a link with `#lang=pt` or `#lang=ru` opens them, to check
+them. Each language formats its numbers and dates (`pt-BR`, `ru-RU`); the searches look in Spanish,
+English and the language in use.
 
 ## Credits and licences
 
@@ -1512,7 +1521,7 @@ texts and names are © Team Cherry; they're used here only to show the game's ow
 - **Numbers and data**: [hollowknight.wiki](https://hollowknight.wiki/), under
   [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). What's taken or adapted from
   it keeps that licence. Thanks to its editors.
-- **The game's texts**: its official Spanish and English names come from the dump of its
+- **The game's texts**: its official Spanish, English, Portuguese and Russian names come from the dump of its
   TextAssets in [stradivari96/silksong-translator](https://github.com/stradivari96/silksong-translator).
   The dump isn't in this repo: `npm run text` downloads it to `kb/data/all_text.json`.
 - **Save files**: the format was read in [Br3zzly/silksong-completionist](https://github.com/Br3zzly/silksong-completionist)

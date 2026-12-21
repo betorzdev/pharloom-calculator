@@ -63,7 +63,7 @@
   // A restore point's day (yyyy/mm/dd) in the language's own way: «6 sept 2026», "6 Sept 2026".
   const dayOf = (ymd) => {
     const [y, m, d] = ymd.split('/').map(Number);
-    try { return new Date(y, m - 1, d).toLocaleDateString(App.prefs.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ymd; }
+    try { return new Date(y, m - 1, d).toLocaleDateString(SS.i18n.locale(), { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ymd; }
   };
   /* The Hunter's Journal as Nuu counts it: the required entries with their kills done, of the ones
      the save's own game asks for (js/completion.js inBook: its mode and version). */

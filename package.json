@@ -13,7 +13,7 @@
     "site-card": "python3 tools/site-card.py",
     "mark-fit": "python3 tools/fit-marks.py",
     "refresh": "node tools/refresh.js",
-    "data": "node tools/gating.js && node tools/gen-data.js && node tools/gen-enemies.js && node tools/gen-journal.js && node tools/gen-collectibles.js && node tools/gen-gauntlets.js && node tools/gen-how.js && node tools/gen-spots.js && node tools/gen-people.js && node tools/gen-requires.js && node tools/gen-reelbugs.js",
+    "data": "node tools/gating.js && node tools/gen-data.js && node tools/gen-enemies.js && node tools/gen-journal.js && node tools/gen-collectibles.js && node tools/gen-gauntlets.js && node tools/gen-how.js && node tools/gen-spots.js && node tools/gen-people.js && node tools/gen-requires.js && node tools/gen-reelbugs.js && node tools/gen-lang.js",
     "collectibles": "node tools/fetch-collectibles.js",
     "check-pack": "node tools/check-pack.js",
     "art": "node tools/fetch-art.js",
