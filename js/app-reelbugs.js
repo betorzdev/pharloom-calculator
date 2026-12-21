@@ -112,11 +112,11 @@
         <img src="${art(b.id)}" alt="" loading="lazy">${rings(b.id)}${st === 'given' && !free ? `<span class="rb-tick">${App.tick}</span>` : st === 'net' ? `<span class="rb-netted"><img src="${NET}" alt=""></span>` : ''}</button>${box}
       <span class="rb-name"${NT}>${esc(name)}</span><span class="rb-where">${where}</span></li>`;
   }
-  /* By region, in the game's order, each as wide as what it holds. The search, in both languages and
+  /* By region, in the game's order, each as wide as what it holds. The search, in Spanish, English and the language in use, and
      without accents, by species or by an area one bites in; with text it looks through the sixty. */
   let query = '';
   const fold = (x) => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const found = (q) => (b) => !q || fold([b.name.es, b.name.en, pick(RB.PLACES[b.place]), ...watersOf(b.id).slice(0, 4).map((w) => areaName(w.area))].join(' ')).includes(q);
+  const found = (q) => (b) => !q || fold([b.name.es, b.name.en, pick(b.name), pick(RB.PLACES[b.place]), ...watersOf(b.id).slice(0, 4).map((w) => areaName(w.area))].join(' ')).includes(q);
   /* Or as Scratch's board has them (design/03-redesign.md, step 6m): the sixty in their order, four to a
      row, none left out, so what's a gap there is found by its place here; its rows numbered. The
      search dims the rest without moving any. */

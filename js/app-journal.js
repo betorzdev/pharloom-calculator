@@ -195,12 +195,13 @@
       .filter((a) => a.xs.length);
   }
 
-  /* The search: in both languages and without accents («polilla» finds it in English too), by name
-     or by area. While it has text it looks through the whole Journal, what's complete included. */
+  /* The search: in Spanish, English and the language in use, without accents («polilla» finds it in
+     English too), by name or by area. While it has text it looks through the whole Journal, what's
+     complete included. */
   let query = '';
   const fold = (x) => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const HAY = new Map(J.BOOK.map((e) => [e.id, fold(e.name.es + ' ' + e.name.en)]));
-  const matches = (x, q) => HAY.get(x.e.id).includes(q) || whereOf(x.e).some((a) => fold(a).includes(q));
+  const matches = (x, q) => HAY.get(x.e.id).includes(q) || fold(pick(x.e.name)).includes(q) || whereOf(x.e).some((a) => fold(a).includes(q));
   /* An area's pin (design/106-group-pins-variants.html, 3 A): the Map on the rooms of that area
      where its entries not yet complete are met (the 'beast' marks); an entry met only elsewhere
      (the Bellways') brings all its rooms. */

@@ -68,7 +68,7 @@
     if (!ms) return '';
     const m = Math.round((ms - Date.now()) / 60000);
     try {
-      const rtf = new Intl.RelativeTimeFormat(App.prefs.lang, { numeric: 'auto' });
+      const rtf = new Intl.RelativeTimeFormat(SS.i18n.locale(), { numeric: 'auto' });
       return Math.abs(m) < 60 ? rtf.format(m, 'minute') : Math.abs(m) < 60 * 24 ? rtf.format(Math.round(m / 60), 'hour') : rtf.format(Math.round(m / 1440), 'day');
     } catch (e) { return ''; }
   }

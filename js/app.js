@@ -23,9 +23,10 @@
 
   // Every key starts with pharloom.: the Hollow Knight site shares this origin (CLAUDE.md).
   const KEY = { prefs: 'pharloom.prefs' };
-  /* The page's own language: es/index.html will be the Spanish copy, with its own address so
-     that search engines index the Spanish too. Read before setLang() rewrites <html lang>. */
-  const PAGE_LANG = document.documentElement.lang === 'es' ? 'es' : 'en';
+  /* The page's own language: es/index.html is the Spanish copy, with its own address so that
+     search engines index the Spanish too (the other languages have no pages: they speak at
+     these addresses). Read before setLang() rewrites <html lang>. */
+  const PAGE_LANG = (I.LANGS.find((l) => l.tag === document.documentElement.lang) || I.LANGS[0]).id;
   /* The page's own screen: each search intent will have a page of its own (phase 8), the whole
      site opened on one screen, and <html data-view> says which. The root pages have none. */
   const PAGE_VIEW = document.documentElement.dataset.view || null;
@@ -62,26 +63,23 @@
   const save = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* no storage */ } };
   App.NF = {};
   const rebuildNF = () => { App.NF = { 0: I.nf(0), 1: I.nf(1), 2: I.nf(2), 3: I.nf(3) }; };
-  const pctSpace = () => (I.current === 'es' ? ' %' : '%');
+  const pctSpace = () => I.pct();
 
   /* ── Preferences ─────────────────────────────────────────────────────── */
   let prefs = { lang: 'en', langChosen: false, view: 'home', tool: 'tools' };
   function loadPrefs() {
     try { Object.assign(prefs, JSON.parse(load(KEY.prefs) || '{}')); } catch (e) { /* corrupt prefs */ }
     // Until someone chooses (selector or link), the browser's language.
-    if (!prefs.langChosen || !['es', 'en'].includes(prefs.lang)) prefs.lang = browserLang();
+    if (!prefs.langChosen || !I.speaks(prefs.lang)) prefs.lang = browserLang();
     if (!VIEWS.includes(prefs.view)) prefs.view = 'home';
     if (!TOOLS.includes(prefs.tool)) prefs.tool = 'tools';
   }
   const savePrefs = () => save(KEY.prefs, JSON.stringify(prefs));
+  // The first of the browser's languages the selector lists (js/i18n.js fromBrowser), else English.
   function browserLang() {
     let list = [];
     try { list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]; } catch (e) { /* no navigator */ }
-    for (const tag of list) {
-      const base = String(tag || '').toLowerCase().split('-')[0];
-      if (base === 'es' || base === 'en') return base;
-    }
-    return 'en';
+    return I.fromBrowser(list);
   }
 
   /* ── The URL and the history ─────────────────────────────────────────── */
@@ -99,7 +97,7 @@
       else if (/^[ng]=/.test(pair)) continue;
       else if (pair) keep.push(pair);
     }
-    return { build: keep.join('&'), lang: ['es', 'en'].includes(lang) ? lang : null, view: VIEWS.includes(view) ? view : null, admin };
+    return { build: keep.join('&'), lang: I.speaks(lang) ? lang : null, view: VIEWS.includes(view) ? view : null, admin };
   }
   App.build = '';   // the build's share of the hash, as it came (phase 3 encodes it)
   const hashFor = (view = prefs.view) => '#' + App.build + (prefs.lang !== PAGE_LANG ? '&lang=' + prefs.lang : '')
@@ -191,7 +189,7 @@
     for (const v of VIEWS) { const sec = screenOf(v); if (sec) sec.setAttribute('aria-label', t(VIEW_KEY[v])); }
     /* The language (the sibling's design/29-language-selector.html): what's chosen and a chevron
        (its name on a wide screen, its code on a phone), and under it the site's languages
-       (I.LANGS), each by its own name and a link to this page in it (langPage; inside a frame,
+       (I.LANGS: the live ones, and the one in use if a link brought one that isn't yet), each by its own name and a link to this page in it (langPage; inside a frame,
        where the language changes in place, to where you are). */
     const now = I.LANGS.find((l) => l.id === prefs.lang) || I.LANGS[0];
     const langItem = (l) => `<li><a href="${esc(langPage(l.id) || here(hashFor()))}" lang="${l.tag}" hreflang="${l.tag}"${NT} data-act="lang" data-value="${l.id}"${l === now ? ' aria-current="true"' : ''}>${esc(l.name)}</a></li>`;
@@ -204,7 +202,7 @@
       <div class="mh-tools">
         <div class="langsel">
           <button type="button" class="text-btn lang-btn" data-act="langMenu" aria-haspopup="true" aria-expanded="${langOpen}" aria-controls="lang-menu" aria-label="${esc(t('langGroup') + ': ' + now.name)}" title="${esc(t('langGroup'))}"><span class="lang-name" lang="${now.tag}"${NT}>${esc(now.name)}</span><span class="lang-code" aria-hidden="true">${now.code}</span>${chevron(langOpen)}</button>
-          <ul class="mh-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.map(langItem).join('')}</ul>
+          <ul class="mh-menu" id="lang-menu"${langOpen ? '' : ' hidden'}>${I.LANGS.filter((l) => l.live || l === now).map(langItem).join('')}</ul>
         </div>
         <div class="sharesel">
           <button type="button" class="text-btn mh-link share-btn" data-act="share" aria-haspopup="${!shareSheet()}" aria-expanded="${menuOpen === 'share'}" aria-controls="share-menu" title="${esc(t('shareHint'))}">${esc(t('share'))}</button>
@@ -666,9 +664,12 @@
       track('lang', { lang: prefs.lang });
       savePrefs();
       if (page) { persist(); location.href = page; return; }
-      rebuildNF();
-      persist();
-      render();
+      // Its packs first (js/i18n.js ready): at once for English and Spanish.
+      I.ready(prefs.lang, () => {
+        rebuildNF();
+        persist();
+        render();
+      });
     },
     /* Footworn's `share` says how it was sent (`via`: sheet, copy or the app), once it was: opening
        the list, or closing the phone's sheet, isn't one. */
@@ -740,7 +741,7 @@
     if (h.build && h.build !== App.build) { App.build = h.build; if (App.adoptBuild) App.adoptBuild(); }
     setView(h.view || BARE_VIEW);
     writeUrl(false);
-    render();
+    I.ready(prefs.lang, () => render());
   }
   window.addEventListener('popstate', onHistory);
   window.addEventListener('hashchange', onHistory);

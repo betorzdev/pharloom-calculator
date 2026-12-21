@@ -1,11 +1,11 @@
 ---
 name: game-text
-description: Add or change a visible string on the site - find its Spanish and English from the game's own text, then the wiki, never translating by hand, and check it with the audit. Use whenever a game name (Tool, Crest, item, enemy, area, menu label) or any new { es, en } pair goes into the page.
+description: Add or change a visible string on the site - find its Spanish and English (and Portuguese and Russian) from the game's own text, then the wiki, write what the game doesn't say, and check it with the audit and the tests. Use whenever a game name (Tool, Crest, item, enemy, area, menu label) or any new { es, en } pair goes into the page.
 ---
 
 # Visible text
 
-CLAUDE.md, "Translations", is the source. Nothing is translated by hand.
+CLAUDE.md, "Translations", is the source. A game word is never translated by hand, in any language.
 
 1. **The game's text first**: `npm run text -- "<English name>"`, or `npm run text -- --key <PREFIX_>`
    (`CREST_`, `INV_NAME_`, `PANE_`, `NAME_`…). Copy it as is, capitals and typos included; curly
@@ -20,4 +20,14 @@ CLAUDE.md, "Translations", is the source. Nothing is translated by hand.
 5. An element showing only a game name carries `${NT}` (`translate="no"`).
 6. Generated files (`js/data.js`, `js/enemies.js`, `js/journal.js`): change `tools/gen-*.js`, each
    text as `{ es, en, key }`, then `npm run data`.
-7. Check: `npm test` (accents or Spanish in the English, placeholders) and `npm run text -- --audit`.
+7. **The other languages** (Brazilian Portuguese, Russian; `js/i18n.js` `LANGS`):
+   - A game text with its key (`{ es, en, key }`, or a `// KEY` string of `js/i18n.js`) needs nothing
+     more: `npm run data` puts it in `js/lang/<id>-game.js` from the dump.
+   - A string the site writes goes into `js/lang/pt.js` and `ru.js` under the same id, once those
+     exist (the plan's phase C): written for the context and reviewed thoroughly, every game word in
+     it from `npm run text` (its PT and RU line), the same `{x}` placeholders, a count as
+     `{ one, few, many, other }` where the language needs it. Russian: put a game name where its
+     case doesn't change (the dump has the nominative only). No note anywhere that it's written.
+   - A language in the selector carries every string: `test/languages.test.js` fails otherwise.
+8. Check: `npm test` (accents or Spanish in the English, placeholders, the languages' packs) and
+   `npm run text -- --audit` (which also checks the packs against the dump).

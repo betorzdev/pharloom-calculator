@@ -37,6 +37,9 @@ test('i18n: t() fills the placeholders and pick() chooses the language', () => {
   assert.equal(i18n.t('soon', { n: 3 }), 'Not built yet: it comes in phase 3 of the plan.');
   assert.equal(i18n.pick({ es: 'hola', en: 'hi' }), 'hi');
   assert.equal(i18n.pick({ es: 'solo español' }), 'solo español');   // with no en, it falls back to es
+  i18n.setLang('ru');
+  assert.equal(i18n.pick({ es: 'hola', en: 'hi' }), 'hi');   // a language it lacks: English, the default
+  i18n.setLang('en');
   assert.equal(i18n.pick('texto plano'), 'texto plano');
   assert.equal(i18n.t('missingKey'), 'missingKey');
   // A count of one takes the singular where the key has one, and only then.
