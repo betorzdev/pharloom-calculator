@@ -42,7 +42,7 @@
 
   const MS = 2000;
   const LOST_AFTER = 10000, SLOW = 12000;
-  const DB = 'pharloom-live', LINKS = 'links', GAMES = 'games', PREMIUM = 'premium';
+  const DB = 'pharloom-live', LINKS = 'links', GAMES = 'games';
 
   function topLevel() {
     try { return window.top === window || !!window.top.location.href; } catch (e) { return false; }
@@ -68,10 +68,9 @@
     if (!dbp) {
       dbp = new Promise((ok, ko) => {
         let r;
-        // 3: the paid extras' copy of their state (js/premium.js), beside the one in localStorage.
-        try { r = indexedDB.open(DB, 3); } catch (e) { ko(e); return; }
+        try { r = indexedDB.open(DB, 2); } catch (e) { ko(e); return; }
         r.onupgradeneeded = () => {
-          for (const s of [LINKS, GAMES, PREMIUM]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s);
+          for (const s of [LINKS, GAMES]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s);
         };
         // A newer page in another tab upgrading the database gets it: this one opens it again when it next needs it.
         r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); dbp = null; }; ok(r.result); };
@@ -122,8 +121,6 @@
     for (const n of Object.keys(all)) await links.drop(isNaN(+n) ? n : +n);
   }
   const games = { ...table(GAMES), all: () => every(GAMES, (v) => v) };
-  // premium.get('state') / put('state', …): js/premium.js keeps a second copy of its state here.
-  const premium = table(PREMIUM);
 
   const stampOf = (file) => ({ lastModified: file.lastModified, size: file.size });
   const sameStamp = (a, b) => !!a && !!b && a.lastModified === b.lastModified && a.size === b.size;
@@ -230,6 +227,6 @@
     };
   }
 
-  SS.live = { MS, LOST_AFTER, SLOW, canLive, dropHandheld, links, games, premium, fileSource, watch, stampOf, sameStamp };
+  SS.live = { MS, LOST_AFTER, SLOW, canLive, dropHandheld, links, games, fileSource, watch, stampOf, sameStamp };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.live;
 })();
