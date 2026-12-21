@@ -22,8 +22,13 @@ What each is (read on 11-Oct-2026, in atlases_assets_assets/sprites/_atlases/):
                                          the Materium, the Crawbell (inventory, inventory_furniture_items)
     Bay_Lab_Key, I_fort_cell_key, Bay_Mansion_Key
                                          Sea of Sorrow's three: the Researcher's, the Brig's, the Bedchamber's
-    T_cast_reel_lure_lava, _locket       the Lava Lure and the Lifeblood Lure, each alone (the inventory shows
-                                         them piled on the net, two dark heaps that look the same small)
+    T_cast_reel_lure_basic, _lava, _locket
+                                         the three lures, each alone: the Linecaster's own, the Lava Lure and the
+                                         Lifeblood Lure (the inventory shows them piled on the net, dark heaps that
+                                         look the same small)
+    tiny_tool_icon_cast_reel, _lava, _locket
+                                         the Linecaster with each lure on it, as the HUD shows the Tool: the one
+                                         the save has on (LinecasterToolState 0, 1, 2)
     I_catchers_net_single                the Linecaster's net, for what's caught and not given yet
     Hornet_icon_0000_R_psalm_cylinder_white
                                          the Sacred Cylinder: its relic's own icon (collectableitems.bundle,
@@ -44,7 +49,8 @@ WANT = {
     'inventory': ['I_slab_key', 'Hornet_Inv_pane_icons_0002_wish', 'Hornet_Inv_pane_icons_0003_journal', 'Hornet_Inv_pane_icons_0001_crest', 'I_map',
                   'I_token_of_faith', 'I_slab_key_gold', 'I_slab_key_brass', 'I_key_whiteward', 'cog_heart_pieces', '_0000_T_web_shot_broken',
                   'dock_key', 'belltown_house_key', 'Hornet_icon_0000_R_psalm_cylinder_white'],
-    'inventory_patch': ['Bay_Lab_Key', 'I_fort_cell_key', 'Bay_Mansion_Key', 'T_cast_reel_lure_lava', 'T_cast_reel_lure_locket', 'I_catchers_net_single'],
+    'inventory_patch': ['Bay_Lab_Key', 'I_fort_cell_key', 'Bay_Mansion_Key', 'T_cast_reel_lure_basic', 'T_cast_reel_lure_lava', 'T_cast_reel_lure_locket', 'I_catchers_net_single',
+                        'tiny_tool_icon_cast_reel', 'tiny_tool_icon_cast_reel_lava', 'tiny_tool_icon_cast_reel_locket'],
     'inventory_furniture_items': ['farsight', 'materium', 'crawbell'],
     'wish': ['quest_icon_large__0008_gather', 'quest_icon_large_0006_herald'],
     'core': ['_0005_core_lever_02', 'Silk_Grub_small_cocoon'],

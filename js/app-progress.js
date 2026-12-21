@@ -6,9 +6,10 @@
    Memory Lockets, Craftmetal, Pale Oil and the Lost Fleas, and the enemy gauntlets. In a save, only what's missing by
    default (or everything, ticked where you have it), and what belongs to a later Act than
    yours dimmed; without one, the whole list, as a guide. The exact spot (which room) comes with
-   the map. Two tabs (design/03-redesign.md, step 5, the restructure): the road to the next Act,
-   drawn as a route of what's left (in Act 3, the road to its end: its main objectives), and the 100% with
-   how it splits and the rest; the one used last opens (prefs.pgTab). Over them, where you are
+   the map. Four tabs (design/03-redesign.md, step 5, the restructure; 5b): the road to the next Act,
+   drawn as a route of what's left (in Act 3, the road to its end: its main objectives), the 100% with
+   how it splits and the rest, Tasks, and the game's achievements (js/app-feats.js); the one used
+   last opens (prefs.pgTab). Over them, where you are
    among the three Acts (step 5, at first sight). Shares SS.app with js/app.js (see there). */
 (() => {
   'use strict';
@@ -1526,7 +1527,8 @@
     })();
     // How to show the lists goes just over them.
     const controls = g ? `<div class="pg-controls">${seg}</div>` : '';
-    /* The three tabs (design/27b-progress-variants.html, 1 D; Tasks since design/75, 3 A): cards,
+    /* The four tabs (design/27b-progress-variants.html, 1 D; Tasks since design/75, 3 A; the
+       Achievements since design/149, 1 A, js/app-feats.js): cards,
        each with its picture of how far you are; the one used last opens (prefs.pgTab), the Act's
        the first time. As the ARIA tabs pattern: only the selected one is in the Tab order, and the
        arrows, Home and End move to another and select it (the keydown below). On a phone a card
@@ -1552,6 +1554,7 @@
         ${card('100', `<span class="pg-ring" style="--p:${c ? (100 * Math.min(c.max, c.total) / c.max).toFixed(2) : 0}"><span class="pg-total-n"><b>${num(c ? c.total : CP.MAX)}</b><span class="u">%</span></span></span>`,
           t('pg100', { max: num(CP.MAX) + App.pctSpace() }), x(esc(c ? t('pgToGo', { pct: num(Math.max(0, c.max - c.total)) + App.pctSpace() }) : t('pgInCats', { n: num(CP.CATEGORIES.length) }))))}
         ${card('tasks', `<img src="${BOARD}" alt="" loading="lazy">`, t('pgTasks'), g ? `<b>${num(taskList.got)}</b>/${num(taskList.max)}` : num(taskList.max))}
+        ${card('ach', `<img src="${SS.feats.icon('COMPLETION')}" alt="" loading="lazy">`, t('achTitle'), App.featsCount(own))}
       </div>`;
     // How the % splits: one line of the game's whole, in its categories (splitBar).
     const cats = CP.CATEGORIES.map((k, i) => ({ name: t('cat_' + k.id), max: k.max, got: c ? Math.min(k.max, c.categories[i].got) : 0 }));
@@ -1568,6 +1571,7 @@
         <div class="pg-groups is-wide">${hundred}</div>
         <h3 class="pg-part is-crowned">${esc(t('pgBeyond'))}${App.crown('pg-crown')}</h3>
         <div class="pg-groups is-wide">${beyond}</div>`
+        : tab === 'ach' ? App.featsPanel(own)
         : taskList.html;
     sec.innerHTML = `<div class="pg">${brackets}${screenHead(esc(t('navProgress')))}
         ${actsTop(mine, next, c, sum)}
@@ -1579,7 +1583,7 @@
   /* The tabs from the keyboard (the ARIA tabs pattern, selection following focus): Left and Right
      go to the next tab or the one before, wrapping round, Home to the first and End to the last;
      pgTab selects it, repaints and focuses it. */
-  const TABS = ['act', '100', 'tasks'];
+  const TABS = ['act', '100', 'tasks', 'ach'];
   document.addEventListener('keydown', (ev) => {
     const tab = ev.target.closest && ev.target.closest('.pg-tab[role="tab"]');
     if (!tab || ev.altKey || ev.ctrlKey || ev.metaKey) return;

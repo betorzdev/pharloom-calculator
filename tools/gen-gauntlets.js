@@ -242,6 +242,7 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
   /* A reward's name, the game's: a Crest by js/data.js ("Wanderer Crest" is «Errante»), a flea as
      the game names a Lost Flea, else the game's name for it, but never a title glued from two
      halves the Spanish lacks («Forge Hija»): then the whole title under another key, or English. */
+  const OTHER = { 'Forge Daughter': { pt: 'Filha da Forja', ru: 'Дочь Кузни' } };
   function rewardName(en) {
     const c = D.CRESTS.find((x) => norm(x.name.en + ' Crest') === norm(en));
     if (c) return c.name;
@@ -249,7 +250,10 @@ const norm = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/ \(
     const g = N.gameName(en);
     if (!g || !g.key.includes('+')) return g;
     const whole = Object.keys(TEN).find((k) => !k.includes('+') && norm(TEN[k]) === norm(en) && TES[k] != null);
-    return whole ? N.text(whole) : { es: en, en };
+    // The Forge Daughter: her title card lacks a half in Spanish and Portuguese; the desc's and the
+    // dialogue's words for her (SILKSHOT_DESC_FORGE, FORGE_DAUGHTER_MEET_2) in the other languages.
+    if (whole) return N.text(whole);
+    return Object.assign({ es: en, en }, OTHER[en] || {});
   }
 
   let area = null, place = null;
