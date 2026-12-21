@@ -23,7 +23,7 @@
   const FREE = 0;
   const SAVES_KEY = 'pharloom.saves';
   const KEYS = Object.freeze(['pharloom.build', 'pharloom.owned', 'pharloom.journal', 'pharloom.progress',
-    'pharloom.run', 'pharloom.baseline', 'pharloom.meta', 'pharloom.prev']);
+    'pharloom.run', 'pharloom.baseline', 'pharloom.meta', 'pharloom.prev', 'pharloom.trail', 'pharloom.story']);
   const SLOT_IDS = Array.from({ length: COUNT }, (_, i) => i + 1);
   const ALL_IDS = [FREE, ...SLOT_IDS];
 
@@ -123,8 +123,13 @@
   function importTo(store, n, snap) {
     if (!SLOT_IDS.includes(n)) return false;
     const saves = read(store);
-    if (n === saves.active) restore(store, cleanSnap(snap));
-    else { saves.slots[n] = cleanSnap(snap); write(store, saves); }
+    const next = cleanSnap(snap);
+    // The Auto Saves added to «Your run» (js/story.js) stay while the new save still starts with them.
+    const story = n === saves.active ? get(store, STORY) : (saves.slots[n] || {})[STORY];
+    const kept = story && !next[STORY] && ST() ? ST().keep(story, next) : null;
+    if (kept) next[STORY] = kept;
+    if (n === saves.active) restore(store, next);
+    else { saves.slots[n] = next; write(store, saves); }
     return true;
   }
 
@@ -135,13 +140,15 @@
      (js/changes.js); a save that only moved the clock (a bench sat at with nothing new) keeps the
      previous one. Returns 'game' when the game changed, 'meta' when only the time, the geo or the
      save's moment did, and false when nothing did. */
-  const SITE_ONLY = Object.freeze(['pharloom.run', 'pharloom.baseline']);
+  const STORY = 'pharloom.story';
+  const ST = () => SS.story || (typeof require === 'function' ? require('./story.js') : null);
+  const SITE_ONLY = Object.freeze(['pharloom.run', 'pharloom.baseline', STORY]);
   const OWN = Object.freeze(['pharloom.meta', 'pharloom.prev']);
   const GAME = Object.freeze(KEYS.filter((k) => !SITE_ONLY.includes(k) && !OWN.includes(k)));
   const same = (a, b, k) => (a[k] == null ? null : a[k]) === (b[k] == null ? null : b[k]);
   function prevOf(was) {
     const snap = {};
-    for (const k of GAME) if (was[k] != null) snap[k] = was[k];
+    for (const k of GAME) if (was[k] != null && k !== 'pharloom.trail') snap[k] = was[k];
     let saved = null;
     try { saved = (JSON.parse(was['pharloom.meta'] || 'null') || {}).saved || null; } catch (e) { saved = null; }
     return JSON.stringify({ snap, saved });

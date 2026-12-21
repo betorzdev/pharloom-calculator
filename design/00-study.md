@@ -3079,3 +3079,13 @@ visit ever on a slow 4G, nearly all of it the scripts' 720 KB; a visit past the 
 Pages' `max-age`, which asks for the 80 files again (1.7 s against 0.6 on that 4G); the Map in Free mode
 on a phone, its 2,800 marks («The Map with every mark shown», step B); and the 3.4 MB of the fine
 sheet for Your game's backdrop alone, now behind everything else.
+
+**Your run** (21 December 2026, feat/run-story; design/150-run-story-study.md, Albert's picks A, A, A,
+A). A mode of the Map: the thread through the rooms in the order Hornet first walked in (the save keeps
+it, `pharloom.trail`), and with the game's Auto Saves added (a multiple-file pick, each kept only if it
+belongs to the save, cut down to a few hundred bytes in `pharloom.story`) the map as the game had it at
+each one, played an Auto Save a second, each moment with the thing's picture and game name, the area,
+the hours, the %, the day and what came since the one before. Checked against all four of Albert's
+saves and all 83 Auto Saves: each folder's own kept, none of another game's. Left: Portuguese and
+Russian for its strings (the languages engine, PR #333, wasn't merged when it was built).
+

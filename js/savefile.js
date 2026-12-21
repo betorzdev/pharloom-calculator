@@ -227,6 +227,7 @@
     shards: Math.max(0, int(pd.ShellShards)),
     steel: int(pd.permadeathMode) > 0,
     dead: int(pd.permadeathMode) === 2,   // a Steel Soul game lost: the profile says «Derrota»
+    profile: int(pd.profileID) || null,   // the game's slot it was last played in: its Auto Saves carry the same (js/story.js fits)
   });
 
   /* ── The save in the site's ids ────────────────────────────────────────── */
@@ -677,7 +678,10 @@
   SP.TASKS.forEach((x, i) => { const k = taskKey(x); TASK_AT.set(k, [...(TASK_AT.get(k) || []), i]); });
   // meta.book: how many Journal entries the site read then (js/app-saves.js staleBook: a slot kept before Sea of Sorrow's has none).
   function toSnapshot(pd, sd = null, saved = null) {
-    return snapOf(game(pd, sd), { ...meta(pd), book: Object.keys(CO.JOURNAL).length, saved: Number.isFinite(saved) && saved > 0 ? saved : null });
+    const snap = snapOf(game(pd, sd), { ...meta(pd), book: Object.keys(CO.JOURNAL).length, saved: Number.isFinite(saved) && saved > 0 ? saved : null });
+    // The order of the rooms, which the lists above keep sorted: «Your run» on the Map (js/story.js).
+    snap['pharloom.trail'] = (SS.story || require('./story.js')).trailOf(pd);
+    return snap;
   }
   /* A game (game()'s or gameOf()'s: the lists by their places in today's data) and its profile
      (meta() and when it was saved) → the slot's keys. js/handoff.js makes a slot with it from the

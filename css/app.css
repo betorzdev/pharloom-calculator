@@ -2973,6 +2973,73 @@ html:has(.mp.is-full) { overflow: hidden; }
 .mp-tools button { width: var(--ctl-sm); height: var(--ctl-sm); font-family: var(--font-num); font-size: var(--fs-md); color: var(--ink-2); }
 .mp-tools button + button { border-left: 1px solid var(--line-ctl); }
 .mp-tools button:is(:hover, :focus-visible):not(:disabled) { color: var(--ink-strong); background: var(--veil); }
+/* «Your run» (js/app-run.js; design/150, Albert's picks): the Map as the game drew it at each Auto
+   Save, the thread through the rooms in the order Hornet first walked in, the picture of what each
+   Auto Save was for at its bench. Its switch is one more of the zoom's tools: a thread wound on the needle. */
+.mp-tools .rn-mode { width: auto; display: inline-flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3); font-family: var(--font-display); font-size: var(--fs-2xs); letter-spacing: var(--track-caps); text-transform: uppercase; }
+.mp-tools .rn-mode[aria-pressed="true"] { color: var(--ink-strong); background: var(--card-on); }
+.rn-g { pointer-events: none; }
+.rn-g :is(.rn-old, .rn-new) { fill: none; stroke: var(--silk); vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.rn-g .rn-old { stroke-opacity: 0.28; stroke-width: 1.2px; }
+.rn-g .rn-new { stroke-opacity: 0.95; stroke-width: 1.8px; filter: drop-shadow(0 0 3px color-mix(in oklab, var(--silk) 75%, transparent)); }
+.rn-g :is(.rn-tip, .rn-bead) { transform: translate(var(--px), var(--py)) scale(var(--k, 1)); }
+.rn-g .rn-tip { fill: var(--silk); filter: drop-shadow(0 0 4px var(--silk)); }
+.rn-g .rn-bead image { filter: drop-shadow(0 0 2px var(--scene-bg)) drop-shadow(0 0 1px var(--scene-bg)); }
+.rn-g .rn-bead.is-now image { filter: drop-shadow(0 0 6px color-mix(in oklab, var(--silk) 60%, transparent)); }
+.rn-g .rn-ring { fill: none; stroke: var(--accent); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.rn-g .is-act rect { fill: var(--accent); stroke: var(--scene-bg); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+/* The moment, low on the left of the map, over the sea under Bone Bottom; under the track on a phone. */
+.rn-on-map { position: absolute; z-index: 4; left: var(--sp-6); bottom: var(--sp-6); max-width: 420px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); background: color-mix(in oklab, var(--scene-bg) 72%, transparent); }
+.rn-moment { --area-line: var(--accent); --rn-art: 64px; display: grid; grid-template-columns: var(--rn-art) minmax(0, 1fr); align-items: center; gap: var(--sp-2) var(--sp-4); }
+.rn-moment .rn-art { justify-self: center; max-width: 100%; max-height: var(--rn-art); filter: drop-shadow(0 0 10px color-mix(in oklab, var(--silk) 18%, transparent)); }
+.rn-moment .rn-act-art { width: var(--rn-art); height: var(--rn-art); display: grid; place-items: center; border: 1px solid var(--accent-line); transform: rotate(45deg) scale(0.72); font-family: var(--font-display); font-size: var(--fs-2xl); color: var(--accent); }
+.rn-moment .rn-act-art span { transform: rotate(-45deg); }
+.rn-what p { margin: 0; }
+.rn-moment .rn-sup { font-family: var(--font-display); font-size: var(--fs-2xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--area-line); }
+.rn-moment .rn-name { font-family: var(--font-display); font-size: var(--fs-xl); line-height: 1.1; color: var(--ink-strong); }
+.rn-moment .rn-game { font-family: var(--font-num); font-size: var(--fs-xs); color: var(--muted); }
+.rn-moment .rn-when { margin-top: var(--sp-1); font-size: var(--fs-sm); color: var(--ink-2); }
+.rn-moment .rn-when b { font-family: var(--font-num); font-weight: 600; color: var(--ink); }
+.rn-way { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); }
+.rn-way-t { margin-right: var(--sp-1); font-family: var(--font-display); font-size: var(--fs-2xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted); }
+.rn-way img { width: 28px; height: 28px; object-fit: contain; }
+.rn-way img.is-boss { width: 34px; height: 34px; }
+.rn-more { font-family: var(--font-num); font-size: var(--fs-xs); color: var(--ink-2); }
+/* The panel, in the legend's place: the track (the % climbing, a bead per Auto Save) and the ask. */
+.rn-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-4); }
+.rn-sub { font-size: var(--fs-xs); color: var(--muted); }
+.rn-track { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--sp-3); }
+.rn-svg svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: none; cursor: pointer; }
+.rn-svg svg:focus-visible { outline: 1px solid var(--accent); outline-offset: var(--sp-1); }
+.rn-play { width: var(--ctl-sm); height: var(--ctl-sm); margin-bottom: var(--sp-4); display: grid; place-items: center; border: 1px solid var(--accent-line); border-radius: 50%; color: var(--ink-strong); background: var(--well); }
+.rn-play:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: var(--glow); }
+.rn-track .rn-base { stroke: var(--line-panel); stroke-width: 1px; }
+.rn-track .rn-curve { fill: none; stroke: var(--silk); stroke-opacity: 0.5; stroke-width: 1.2px; }
+.rn-track :is(.rn-curve-on, .rn-on) { fill: none; stroke: var(--silk); stroke-width: 1.8px; filter: drop-shadow(0 0 3px color-mix(in oklab, var(--silk) 60%, transparent)); }
+.rn-track .rn-fill { fill: color-mix(in oklab, var(--silk) 6%, transparent); }
+.rn-track .rn-tick { fill: var(--line-ctl); }
+.rn-track .rn-tick.is-in { fill: var(--accent-line); }
+.rn-track .rn-cur { fill: var(--accent); }
+.rn-track .rn-head { fill: var(--silk); }
+.rn-track image.is-off { opacity: 0.32; }
+.rn-track .rn-needle { stroke: var(--accent); stroke-width: 1px; }
+.rn-track .rn-lab { font-family: var(--font-num); font-size: var(--fs-2xs); fill: var(--muted); }
+.rn-track .rn-lab.is-hi { fill: var(--ink); }
+.rn-track .rn-act { font-family: var(--font-display); font-size: var(--fs-2xs); fill: var(--accent-line); }
+.rn-here:empty { display: none; }
+.rn-reading { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.rn-more-btn { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
+.rn-add { display: inline-flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); border: 1px solid var(--accent-line); color: var(--ink-strong); background: var(--well); text-align: left; }
+.rn-add:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: var(--glow); }
+.rn-add b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-sm); letter-spacing: var(--track-label); }
+.rn-add small { display: block; font-size: var(--fs-xs); color: var(--ink-2); }
+.rn-add code { font-family: var(--font-num); color: var(--ink); }
+.rn-icon { flex: none; }
+@media (max-width: 599px) {
+  .mp-tools .rn-mode span { display: none; }
+  .rn-moment { --rn-art: 48px; }
+  .rn-moment .rn-name { font-size: var(--fs-lg); }
+}
 /* The selector under the map (design/03-redesign.md, step 6, the selector; the sibling's filter):
    its head (title, show all · hide all, the Acts and the three choices), then the groups, each a
    row that folds over its layers, its title its switch. */

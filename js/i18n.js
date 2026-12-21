@@ -410,6 +410,25 @@
     mapSet_relics:  { es: 'Reliquias', en: 'Relics' },   // COLLECTION_HEADING_RELICDEALER
     // The Map shows the whole map, faint where your game's doesn't yet; this leaves that out. No game source: written for context.
     mapWhole:       { es: 'Mapa completo', en: 'Whole map' },   // no game text: the site's own switch
+    /* «Your run», a mode of the Map (js/app-run.js; design/150): the save's story, its Auto Saves
+       (RESTORE_SAVE_SELECTION_TITLE) as the game names them. */
+    runTitle:       { es: 'Tu recorrido', en: 'Your run' },
+    runNow:         { es: 'Ahora', en: 'Now' },
+    runAutoSave:    { es: 'Guardado automático', en: 'Auto save' },   // RESTORE_SAVE_SELECTION_TITLE, in the singular
+    runHours:       { es: '{h} h', en: '{h} h' },
+    runSince:       { es: 'Desde el anterior', en: 'Since the last one' },
+    runSub:         { es: '{n} guardados automáticos · del {a} al {b}', en: '{n} Auto Saves · {a} to {b}' },
+    runRooms:       { es: '{k} de {n} salas, en el orden en que entró en ellas', en: '{k} of {n} rooms, in the order she first walked in' },
+    runAdd:         { es: 'Añade tus guardados automáticos', en: 'Add your Auto Saves' },
+    runAddHint:     { es: 'Los archivos de la carpeta {folder}, junto a tu partida: el día, las horas y el % de cada momento.', en: 'The files in the {folder} folder, beside your save: the day, the hours and the % of each moment.' },
+    runAddMore:     { es: 'Añadir más guardados automáticos', en: 'Add more Auto Saves' },
+    runReading:     { es: 'Leyendo {i} de {n}…', en: 'Reading {i} of {n}…' },
+    runPlay:        { es: 'Reproducir', en: 'Play' },   // CTRL_PLAY
+    runPause:       { es: 'Pausa', en: 'Pause' },
+    runAdded:       { es: 'Guardados automáticos añadidos: {n}', en: 'Auto Saves added: {n}' },
+    runOther:       { es: '{n} de otra partida', en: '{n} from another game' },
+    runNone:        { es: 'Ninguno es de esta partida', en: 'None of them is from this game' },
+    runNoneRead:    { es: 'Ninguno es un guardado automático', en: 'None of them is an Auto Save' },
     mapWholeTip:    { es: 'Con lo que tu partida aún no ha dibujado, en tenue. En color, solo lo que ya dibuja el mapa de tu partida, parte a parte: la parte de una sala en la que aún no has entrado sale en tenue aunque el resto de la sala esté en color. Apágalo para verlo exactamente como el mapa de tu partida: sin las zonas cuyo mapa no has comprado ni lo que está sin cartografiar.',
                       en: 'With what your game hasn\'t drawn yet, faint. In colour, only what your game\'s map already draws, part by part: a part of a room you haven\'t been in yet stays faint even when the rest of the room is in colour. Turn it off to see it exactly as your game\'s map: without the areas whose map you haven\'t bought or what isn\'t mapped yet.' },
     mapArea:        { es: 'Zona', en: 'Area' },

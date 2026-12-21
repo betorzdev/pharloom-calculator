@@ -1096,6 +1096,37 @@ at their edges. Where each thing is comes from
 the game's files too: the pickups lying in each room, the vendors, the Wishwalls and their
 givers, the bosses' arenas, the scripts that give an ability.
 
+**Your run.** With a save, the first of the zoom's buttons, a thread wound on the needle («Your run»),
+turns the Map into the story of that game: the marks and the legend step aside, the map is only
+what the game draws, and a silk thread runs through every room in the order Hornet first walked
+into it (the save keeps that order: `scenesVisited` and `scenesMapped` only grow at the end), from
+room to room through the doors between them, through rooms she already knew when the next one is
+a few away, and broken where she travelled (a Bellway, a ride). Under the map, in the legend's place, a
+track: with the save alone, the rooms from the first to the last with a play button (twenty-four
+seconds) and the ask to add the game's **Auto Saves** («Guardados automáticos»), the
+`restoreData#.dat` files in the save's `Restore_Points#` folder beside it (the number is the
+save's own, which the ask names). They're picked with the browser's own picker, several at once (any
+browser, and over `file://`), read in the browser one by one with how many are left, and each is kept
+only if it belongs to this save: its rooms are where the save's begin (one to three a memory took
+off the list allowed) and it's no later, and the game's slot it was written in is the save's. The
+folder's number isn't trusted: on Albert's machine `Restore_Points4` is an old game of his and
+`user4.dat` another player's. If only act starts fit and the rest don't, it's another game's folder
+(every game's first rooms are the same) and none is kept. Nothing of a file is kept but its moment,
+a few hundred bytes (`pharloom.story`, a slot's key that a live read and an import of the same game
+keep, and a different game drops). With Auto Saves the track is the completion climbing, one bead
+per Auto Save with its picture (the act starts a diamond) and the one shown larger; a press, a
+drag or the arrow keys move along it, and play goes an Auto Save a second, the map redrawn as the
+game had it then (the rooms mapped, the maps bought, the Map's state), Hornet at that bench, the
+thread lit from the Auto Save before and the beads of the ones so far at their benches, the
+current one hung above its room. Its moment, at the map's lower left (under the track on a
+phone): what it was for, its picture and its game name (the Crest, the Skill, the ability, the
+Heart, the melody, the act), the area, the game's own label for it as its Auto Saves menu lists
+it (`GotWitchCrest`), the hours, the game's % and the day; and «Since the last one», the
+pictures of the Tools, Crests, Skills, abilities and bosses that came between. On a phone the map
+follows the moment while it plays. The last moment is the save itself («Now»). The game keeps
+only its last twenty Auto Saves and its act starts, so adding the folder again later adds the new
+ones to the ones kept.
+
 **For the maintainer, the admin mode** (`#view=map&admin=1`, nothing a visitor sees). A band
 under the map, above the legend, corrects what the game's files place wrong: a mark is dragged
 where it really goes, or nudged with the arrow keys (a pixel of the image; Shift, five); one that
