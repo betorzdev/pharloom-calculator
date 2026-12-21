@@ -457,8 +457,8 @@ Tapping a species opens its page, a small screen with the Reelbugs' frame and it
 its picture at its own size (never blown up), in the ring of its place on Scratch's board, and beside it
 its region, that row of the board and where it stands (you don't have it yet, in your net with the way to
 Scratch, or given). Under them the lure it needs and where that is, its **best waters** one per area (four
-at most), each with a bar at its share and its pin, all its waters on the Map at once, how hard it is to
-reel in (one to three diamonds) and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
+at most), each with a bar at its share and its pin, a button under them, centred, with all its waters on the
+Map at once, and the Tool that makes it bite sooner. Flinnlin bites best at Reelers' Raft, which no map draws: it's
 named, with the way to the Boatbug, who takes you. Two more waters aren't listed: the open sea where she
 sends you to catch Flinn (the game lets you use no Tool there) and the last shore of Hatchery Rock, at the
 expansion's end, which bites (Red Grendis) but has no way back once you leave. Nor are Lost Verdania's: what's

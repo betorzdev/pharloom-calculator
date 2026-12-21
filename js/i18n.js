@@ -843,9 +843,6 @@
     rbBitten:       { es: 'ya ha picado', en: 'has bitten' },
     rbBittenHere:   { es: 'ya ha picado: aquí no hay más', en: 'has bitten: no more here' },
     rbNotBitten:    { es: 'aún no ha picado', en: 'hasn\'t bitten yet' },
-    rbHard1:        { es: 'Fácil de recoger', en: 'Easy to reel in' },
-    rbHard2:        { es: 'Cuesta recogerlo', en: 'Puts up a fight' },
-    rbHard3:        { es: 'Difícil de recoger', en: 'Hard to reel in' },
     rbLikes:        { es: 'Con {tool} pica antes', en: 'Bites sooner with {tool}' },
     hjElsewhere:    { es: 'En otros sitios', en: 'Elsewhere' },
     // In the Journal's own words, ENCOUNTERED and COMPLETED (an entry: «completada», «encontrada»).
