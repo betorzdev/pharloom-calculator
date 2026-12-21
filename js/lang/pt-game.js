@@ -2073,7 +2073,6 @@
       steelSoul: 'Alma de Aço',   // MODE_STEEL
       completion: 'Conclusão',   // COMPLETION
       rosaries: 'Rosários',   // INV_NAME_COIN
-      premiumBuy: 'Comprar',   // CTRL_BUY
       cancel: 'Cancelar',   // CTRL_CANCEL
       impAuto: 'Salvamentos Automáticos',   // RESTORE_SAVE_SELECTION_TITLE
       homeJournal: 'Diário',   // PANE_JOURNAL
