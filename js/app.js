@@ -326,7 +326,8 @@
      stays on top, and under Your 100% on the first visit to Your game after a save is read (the
      import sets FRESH_KEY, which the reload carries; leaving Your game spends it) and on every visit
      from Act 3 or once at 100%, when those who click are. Where that one shows, the bar's steps
-     aside: one ask at a time. Under 1100px the header's link is the one instead (css/app.css). */
+     aside: one ask at a time. Under 900px it's a stop at the end of the tabs (stopLink), and from 900
+     to 1099px, where the bar has no room for either, the header's link (css/app.css). */
   const FRESH_KEY = 'pharloom.fresh';
   let fresh = false;
   try { if (sessionStorage.getItem(FRESH_KEY)) { sessionStorage.removeItem(FRESH_KEY); fresh = true; } } catch (e) { /* no ask for the import */ }
@@ -340,16 +341,25 @@
   const askLink = (cls) => `<a class="ask${cls}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
       <img src="assets/icons/items/rosaries.webp" alt="" width="111" height="114"><span class="ask-t"><b>${esc(t('support'))}</b><span>${esc(t('supportWhy'))}</span></span></a>`;
   App.askHtml = () => (asking() ? askLink(' hm-ask is-hop') : '');
+  /* On a phone (under 900px) the bar's ask is a stop at the end of its tab row instead: the
+     rosaries over the word, in the plaque's thin frame, what for in its hover text (design/03-redesign.md,
+     step 1d, fifth round). Only one of the two shows, by the width (css/app.css). */
+  const stopLink = (cls) => `<a class="nav-stop${cls}" href="${KOFI}" target="_blank" rel="noopener" title="${esc(t('supportHint'))}">
+      <img src="assets/icons/items/rosaries.webp" alt="" width="111" height="114"><span>${esc(t('support'))}</span></a>`;
   /* The bar's: its rosaries hop once when the page opens, not again on each change of screen. It's
      only rewritten when the language changes, so the focus and the motion aren't lost. */
   let barHopped = false;
   function renderBarAsk() {
-    const old = el.nav.querySelector('.nav-ask');
-    if (asking()) { if (old) old.remove(); return; }
+    const tabs = el.nav.querySelector('.nav-tabs');
+    const old = el.nav.querySelector('.nav-ask'), oldStop = el.nav.querySelector('.nav-stop');
+    if (asking()) { if (old) old.remove(); if (oldStop) oldStop.remove(); return; }
     if (old && old.dataset.lang === prefs.lang) return;
     if (old) old.remove();
-    el.nav.insertAdjacentHTML('beforeend', askLink(' nav-ask' + (barHopped ? '' : ' is-hop')));
+    if (oldStop) oldStop.remove();
+    const hop = barHopped ? '' : ' is-hop';
+    el.nav.insertAdjacentHTML('beforeend', askLink(' nav-ask' + hop));
     el.nav.lastElementChild.dataset.lang = prefs.lang;
+    if (tabs) tabs.insertAdjacentHTML('beforeend', stopLink(hop));
     barHopped = true;
   }
   // Who runs the site, for the legal notice (LSSI art. 10).
@@ -692,7 +702,7 @@
        tabs, ask: the one under Your 100%, footer, about: the About block's answer), and `other` one
        placed nowhere of those. */
     const kofi = ev.target.closest(`a[href="${KOFI}"]`);
-    if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.nav-ask') ? 'bar'
+    if (kofi) track('support', { at: kofi.closest('#masthead') ? 'header' : kofi.closest('.nav-ask') ? 'bar' : kofi.closest('.nav-stop') ? 'tabs'
       : kofi.closest('.hm-ask') ? 'ask' : kofi.closest('#colophon') ? 'footer' : kofi.closest('#about') ? 'about' : 'other' });
     // The repo's links: the header's, and the footer's three (its code, the star and where to report a bug).
     const git = ev.target.closest(`a[href^="${REPO}"]`);

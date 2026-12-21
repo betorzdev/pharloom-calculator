@@ -150,6 +150,35 @@ function handAt(scene) {
 }
 
 const slug = (asset) => asset.toLowerCase().replace('reelbug ', '').replace(/[^a-z0-9]+/g, '-');
+
+/* How much of what bites in a group is each catch, fishing a while: the game's own draw
+   (ReelbugGroup.GetReelbug, tools/extract-reelbugs.py's header) played DRAWS times. Each draw picks by
+   weight, what asks for another lure than `lure` weighing 0; then everything but what came weighs 1.4
+   times more and what came goes back to its own, until the game goes back to the main menu (the only
+   ResetProbabilities). With the Lifeblood Lure (2) what doesn't ask for it is drawn, thrown away and drawn
+   again (Locket Retry), so it moves the weights but never bites. The first cast's odds (a weight over the
+   sum) are far from it: what bites often loses to the 1.4 (Muckbaby 62% of a first cast, 43% of the bites).
+   A fixed seed, so the same data give the same file. `asks`: the lure each entry asks for (-1 none). */
+const DRAWS = 500000;
+function longRun(what, asks, lure) {
+  let seed = 0x5eed;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const keys = Object.keys(what), own = keys.map((k) => what[k]), w = [...own], ask = keys.map((k) => asks(k));
+  const bites = keys.map(() => 0);
+  for (let n = 0, tries = 0; n < DRAWS; ) {
+    if (++tries > DRAWS * 100) return null;   // nothing here bites this lure
+    let sum = 0;
+    for (let i = 0; i < keys.length; i++) if (ask[i] < 0 || ask[i] === lure) sum += w[i];
+    if (!sum) return null;
+    let x = rnd() * sum, at = 0;
+    for (; at < keys.length - 1; at++) { if (ask[at] >= 0 && ask[at] !== lure) continue; if (x < w[at]) break; x -= w[at]; }
+    while (ask[at] >= 0 && ask[at] !== lure) at--;   // a float's last crumb: the last that weighs
+    for (let i = 0; i < keys.length; i++) w[i] = i === at ? own[i] : w[i] * 1.4;
+    if (lure === 2 && ask[at] !== 2) continue;
+    bites[at]++; n++;
+  }
+  return Object.fromEntries(keys.map((k, i) => [k, bites[i] / DRAWS]));
+}
 const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].includes(save)) || fail(`a Tool js/collectibles.js doesn't know: ${save}`);
 
 (async () => {
@@ -160,15 +189,24 @@ const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].include
 
   const thing = new Map(Object.entries(RB.things).map(([k, x]) => [k, say(x.name).en.toLowerCase().replace(/[^a-z0-9]+/g, '-')]));
 
-  // The groups: what each species weighs, and the rest (junk, rosaries) together.
+  /* The groups: what each species weighs, and the rest (junk, rosaries) together; and `share`, of the
+     bites fishing a while, each species' and each thing's (longRun), the Lifeblood ones' with that lure on
+     and the rest with the Linecaster's own or the Lava Lure (the same: no catch asks for the Lava Lure). */
+  const asks = (k) => { const sp = RB.species.find((x) => x.asset === k); return sp ? sp.lure : -1; };
   const groups = {};
   for (const [g, what] of Object.entries(RB.groups)) {
     const bugs = {};
     let rest = 0;
     for (const [k, w] of Object.entries(what)) { if (id.has(k)) { if (w > 0) bugs[id.get(k)] = w; } else rest += w; }
     const loot = Object.fromEntries(Object.entries(what).filter(([k]) => RB.things[k]).map(([k, w]) => [thing.get(k), w]));
-    if (Object.keys(bugs).length) groups[slug(g)] = { bugs, rest: Math.round(rest * 100) / 100, ...(Object.keys(loot).length && { loot }) };
-    else if (Object.keys(loot).length) fail(`${g} gives ${Object.keys(loot).join()} and no reelbug: its waters aren't in WATERS`);
+    if (!Object.keys(bugs).length) { if (Object.keys(loot).length) fail(`${g} gives ${Object.keys(loot).join()} and no reelbug: its waters aren't in WATERS`); continue; }
+    const plain = longRun(what, asks, 0), blue = Object.keys(what).some((k) => asks(k) === 2) ? longRun(what, asks, 2) : null;
+    const share = {};
+    for (const [k, w] of Object.entries(what)) {
+      const to = id.get(k) || thing.get(k), p = to && w > 0 && (asks(k) === 2 ? blue : plain);
+      if (p && p[k]) share[to] = Math.round(p[k] * 1000) / 1000;
+    }
+    groups[slug(g)] = { bugs, rest: Math.round(rest * 100) / 100, ...(Object.keys(loot).length && { loot }), share };
   }
   // What isn't a reelbug and is kept as an item, the dearest first of each currency; and the waters that give one once.
   const catches = Object.entries(RB.things).map(([k, x]) => ({ id: thing.get(k), name: say(x.name), gives: x.gives[0], n: x.gives[1] }))
@@ -257,16 +295,20 @@ const toolOf = (save) => Object.keys(CO.TOOLS).find((id) => CO.TOOLS[id].include
               be in), wish (its quest) or gaunt (a js/gauntlets.js id) }. Only the rooms of the Map
      OFF      waters on no room of the Map, but a place to go: { name, group }
      GROUPS   id → { bugs: { id: weight }, rest: the weight of junk and rosaries, loot?: { a CATCHES id:
-              its weight, in rest too } }
+              its weight, in rest too }, share: { a species or CATCHES id: its share of the bites fishing a
+              while, with the lure it asks for (longRun in tools/gen-reelbugs.js) } }
      CATCHES  what isn't a reelbug and is kept: { id (its picture, assets/icons/items), name, gives
               ('rosaries' or 'shards'), n (how many, used) }
      ONCE     what a water gives once: [scene, x, y, kind, group, what (a CATCHES id), its chance in 100 of
               each bite, rolled before the rest, the save's ID of it (sceneData.persistentBools, with the
               scene: true once it has bitten, caught or lost)]
      GIFTS    Saltservant Scratch's rewards: how many species delivered give each
-     chance(id, group)  how likely a species, or a thing of CATCHES, is on a first cast, with the lure it
-                        asks for (0 to 1); what a water gives once has its own chance, in ONCE
+     chance(id, group)  how much of what bites there a species, or a thing of CATCHES, is, fishing a while
+                        with the lure it asks for (0 to 1: its share); what a water gives once has its own
+                        chance, in ONCE
      lureOf(id)         the lure it takes: 'lifeblood', 'lava' (it lives in lava alone) or 'base'
+     lureIn(id, kind)   the lure it bites in a water of that kind ('water', 'lava'); luresOf(id) every one it
+                        bites somewhere, in LURES' order ('base' the Linecaster's own, 'lava', 'lifeblood')
      watersOf(id, { lava, open, away })  its waters, the best first: [{ i (in WATERS), scene, x, y, kind,
                         group, waits, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
                         while there's water to be had, and one that waits for something (open(waits): the
@@ -294,17 +336,16 @@ function addCode() {
   const src = fs.readFileSync(OUT, 'utf8');
   const code = `
   const BY_ID = new Map(BUGS.map((b) => [b.id, b]));
-  /* With the plain lure (or the lava one) everything but the Lifeblood ones weighs; with the
-     Lifeblood Lure, those alone (the game draws again until one comes). */
-  function chance(id, group) {
-    const g = GROUPS[group], own = g && (g.bugs[id] || (g.loot || {})[id]);
-    if (!own) return 0;
-    const blue = !!(BY_ID.get(id) || {}).lure;
-    let sum = blue ? 0 : g.rest;
-    for (const [b, w] of Object.entries(g.bugs)) if (!!BY_ID.get(b).lure === blue) sum += w;
-    return own / sum;
-  }
+  /* How much of what bites there it is, fishing a while with the lure it asks for: the game's draw played
+     over and over (tools/gen-reelbugs.js longRun), not a first cast's odds. */
+  const chance = (id, group) => ((GROUPS[group] || {}).share || {})[id] || 0;
   const lureOf = (id) => (BY_ID.get(id).lure ? 'lifeblood' : WATERS.every((w) => w[3] === 'lava' || !chance(id, w[4])) ? 'lava' : 'base');
+  /* The lure a species bites in a water of this kind (tools/extract-reelbugs.py: one lure in a water):
+     the Lifeblood Lure for the five that ask for it, else the Lava Lure in lava and the Linecaster's own in water. */
+  const lureIn = (id, kind) => (BY_ID.get(id).lure ? 'lifeblood' : kind === 'lava' ? 'lava' : 'base');
+  // Every lure it bites somewhere, in LURES' order: one, but for Chask (water and lava).
+  const LURES = ['base', 'lava', 'lifeblood'];
+  const luresOf = (id) => LURES.filter((k) => WATERS.some((w) => chance(id, w[4]) && lureIn(id, w[3]) === k));
   function watersOf(id, { lava = false, open = () => false, away = () => 0 } = {}) {
     const home = PLACES[BY_ID.get(id).place].areas;
     const xs = WATERS.map(([scene, x, y, kind, group, w, waits], i) => ({ i, scene, x, y, kind, group, w, waits, chance: chance(id, group), area: SS.rooms.areaOf(scene) })).filter((w) => w.chance > 0);
@@ -313,5 +354,5 @@ function addCode() {
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 `;
-  fs.writeFileSync(OUT, src.replace('\n  SS.reelbugs = {', `${code}\n  SS.reelbugs = {`).replace('GIFTS };', 'GIFTS, BY_ID, chance, lureOf, watersOf };'));
+  fs.writeFileSync(OUT, src.replace('\n  SS.reelbugs = {', `${code}\n  SS.reelbugs = {`).replace('GIFTS };', 'GIFTS, BY_ID, LURES, chance, lureOf, lureIn, luresOf, watersOf };'));
 }

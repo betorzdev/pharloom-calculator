@@ -456,7 +456,11 @@
     async importPick() {
       const any = SYSTEMS[imp.os].files === 'gp';
       picker.accept = any ? '' : '.dat,.json';
-      if (!L.canLive()) { picker.value = ''; picker.click(); return; }
+      /* A Game Pass profile is never followed (noFollow below), so it needs no handle, and its folder
+         (AppData\Local\Packages) is one Chromium blocks: Opera hands the picked file over and then
+         refuses to read it (Footworn, Dec 2026: 175 failed reads from 8 players, none on Chrome or
+         Edge). The plain input has no such list. */
+      if (any || !L.canLive()) { picker.value = ''; picker.click(); return; }
       let h;
       try { [h] = await pickSave(any); } catch (e) {
         if (!e || e.name !== 'AbortError') { picker.value = ''; picker.click(); }
@@ -593,10 +597,17 @@
   document.body.appendChild(picker);
   picker.addEventListener('change', () => { if (picker.files && picker.files[0]) readFile(picker.files[0]); });
 
-  async function readHandle(h) {
+  /* A handle the browser won't read (a folder on Chromium's blocklist) falls back to the plain
+     file, which has no such list: the one dropped beside it, or, while the click that picked it
+     still counts, the hidden input. */
+  async function readHandle(h, dropped = null) {
     if (!imp.n || !h || h.kind !== 'file') return;
     let file;
-    try { file = await h.getFile(); } catch (e) { imp.state = 'error'; imp.file = null; paintDrop(); track('import-bad', F.importProps('', 'io')); return; }
+    try { file = await h.getFile(); } catch (e) {
+      if (dropped) { readFile(dropped); return; }
+      if (navigator.userActivation && navigator.userActivation.isActive) { picker.value = ''; picker.click(); return; }
+      imp.state = 'error'; imp.file = null; paintDrop(); track('import-bad', F.importProps('', 'io')); return;
+    }
     readFile(file, h);
   }
   // A Game Pass profile is imported once, never followed: its file has no extension and, as far as is known, is replaced by a new one on each save.
@@ -636,7 +647,7 @@
     const item = e.dataTransfer.items && e.dataTransfer.items[0];
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
     if (L.canLive() && item && item.getAsFileSystemHandle) {
-      item.getAsFileSystemHandle().then(readHandle, () => { if (file) readFile(file); });
+      item.getAsFileSystemHandle().then((h) => readHandle(h, file), () => { if (file) readFile(file); });
       return;
     }
     if (file) readFile(file);
@@ -656,7 +667,7 @@
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
     const handle = L.canLive() && item && item.getAsFileSystemHandle ? item.getAsFileSystemHandle() : null;
     App.importFirstEmpty();
-    if (handle) handle.then(readHandle, () => { if (file) readFile(file); });
+    if (handle) handle.then((h) => readHandle(h, file), () => { if (file) readFile(file); });
     else if (file) readFile(file);
   });
   document.addEventListener('keydown', (e) => {
