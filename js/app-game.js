@@ -129,13 +129,15 @@
     }
     for (const i of MEMENTOS) { const id = MEMENTO_ID[SP.EXTRAS[i][2][1]], x = item(id); out.push({ list: 'extras', id, name: x.name, desc: x.desc, got: g.extras.includes(i), shelf: 'mementos', extra: i }); }
     // The Silk Hearts, the Old Hearts and the melodies, each with its own picture.
-    // Their names as js/i18n.js carries them, both languages: kind_silkHeart (MEMORY_MSG_TITLE_SILKHEART), kind_fleas (QUEST_FLEAS_TITLE).
-    out.push({ list: 'pieces', id: 'silk-heart', name: SS.i18n.UI.kind_silkHeart, got: g.hearts > 0, count: `${num(g.hearts)}/3` });
+    // Their names as js/i18n.js carries them, every language (a pack's too): kind_silkHeart
+    // (MEMORY_MSG_TITLE_SILKHEART), kind_fleas (QUEST_FLEAS_TITLE).
+    const named = (id) => Object.assign({}, SS.i18n.UI[id], { [SS.i18n.current]: t(id) });
+    out.push({ list: 'pieces', id: 'silk-heart', name: named('kind_silkHeart'), got: g.hearts > 0, count: `${num(g.hearts)}/3` });
     CO.PIECES.forEach((p, i) => {
       if (p[0] !== 'old-heart' && p[0] !== 'melody') return;
       out.push({ list: 'pieces', id: PIECE_ICON[p[2][1]], name: p[4], desc: p[5], got: g.pieces.includes(i), piece: i });
     });
-    out.push({ list: 'pieces', id: 'flea', name: SS.i18n.UI.kind_fleas, got: found('flea') > 0, count: `${num(found('flea'))}/${num(total('flea'))}`, n: [found('flea'), total('flea')] });
+    out.push({ list: 'pieces', id: 'flea', name: named('kind_fleas'), got: found('flea') > 0, count: `${num(found('flea'))}/${num(total('flea'))}`, n: [found('flea'), total('flea')] });
     return out;
   }
 

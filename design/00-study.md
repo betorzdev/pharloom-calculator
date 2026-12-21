@@ -2302,13 +2302,13 @@ two weeks of September 2026).
    returning players will search for what's new; and a re-fetch the week it ships.
 9. **More languages** (added 21 December 2026; `design/148-languages-plan.md`). Brazilian
    Portuguese and Russian first: 31% of the views came from browsers in languages the site didn't
-   speak. **Phases A and B are built**: the engine speaks any number of languages, with English
+   speak. **Built, phases A to C**: the engine speaks any number of languages, with English
    where one lacks a word, and loads a language's packs only while it's in use (`js/i18n.js`
    `ready()`); the game's text in pt and ru comes from the dump (`tools/gen-lang.js`,
-   `js/lang/*-game.js`), checked by the audit. Both stay out of the selector (`#lang=pt`, `#lang=ru`
-   open them) until **phase C**, the site's own strings, written and thoroughly reviewed; it waits
-   on Russian's title face (Cinzel has no Cyrillic: design/148's variants page). No pt or ru
-   landing pages for now; after them, two weeks of numbers decide the next language.
+   `js/lang/*-game.js`), checked by the audit; the site's own 862 strings are written in each
+   (`js/lang/pt.js`, `ru.js`) and reviewed on every screen (the plan's §8); Russian's titles take
+   Cormorant SC's Cyrillic. Both are in the selector and the browser's choice. No pt or ru
+   landing pages for now; **next: two weeks of numbers** decide the next language (D7).
 
 About **18 to 27 days** of work for the whole of it, with a first release after phase 2 (about
 a week). What to decide before phase 0: the repository's name (§5.3), and whether the first

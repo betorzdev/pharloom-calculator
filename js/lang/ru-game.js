@@ -9,6 +9,7 @@
   const P = (SS.langPacks = SS.langPacks || {});
   P['ru'] = Object.assign(P['ru'] || {}, {
     game: {
+      ABOVE_CRADLE: 'Пограничные пещеры',
       ABYSS: 'Бездна',
       ABYSS_MAP_GET_MSG: 'Карта Бездны',
       ACT_2_SUPER: 'АКТ 2',

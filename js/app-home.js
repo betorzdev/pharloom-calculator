@@ -262,7 +262,7 @@
     if (!w) return her;
     const act = `<p class="hm-act"${NT}><span class="hm-act-sup">${esc(t('saveAct', { n: num(g.act) }))}</span><span class="hm-act-name">${esc(t('pgActName' + g.act))}</span></p>`;
     const hud = `<div class="hm-hud">
-          <span class="hm-masks" role="img" aria-label="${esc(num(w.masks) + ' ' + t('cat_masks'))}">${'<img src="assets/hud/mask.png" alt="">'.repeat(w.masks)}</span>
+          <span class="hm-masks" role="img" aria-label="${esc(t('chMasks', { n: num(w.masks) }))}">${'<img src="assets/hud/mask.png" alt="">'.repeat(w.masks)}</span>
           <span class="hm-spool"><img src="assets/hud/spool.png" alt=""><b>${num(w.silk)}</b><span class="sr-only">${esc(t('invSilk'))}</span></span></div>`;
     return `<div class="hm-flank">
         <div class="hm-self">${act}${hud}</div>

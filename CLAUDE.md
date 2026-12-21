@@ -1,8 +1,8 @@
 # Pharloom Calculator: project instructions
 
 A site for seeing **how each of Hornet's stats changes with each Tool, Crest and upgrade** in
-*Hollow Knight: Silksong*, and for following your real game from its save. English and Spanish,
-with Brazilian Portuguese and Russian on the way (`design/148-languages-plan.md`).
+*Hollow Knight: Silksong*, and for following your real game from its save. English, Spanish,
+Brazilian Portuguese and Russian (`design/148-languages-plan.md`).
 It's the sibling of [hallownest-calculator](https://github.com/betorzdev/hallownest-calculator):
 started from its skeleton, with the same rules, and the two repositories diverge freely (what's
 fixed in one is ported by hand to the other when it matters).
@@ -111,16 +111,20 @@ game's PT and RU) travel in packs, loaded only while the site speaks them (`js/i
   write by hand: a game name in Portuguese or Russian exists as soon as its `{ es, en, key }` does.
   Any Portuguese browser (pt-PT too) gets the game's only Portuguese, Brazil's.
 - **The site's own strings**, `js/lang/<id>.js` (`{ uiKey: text }`, a count as
-  `{ one, few, many, other }`), are **written by Claude and thoroughly reviewed**: every game word
+  `{ one, few, many, other }`, counted by `{n}` or by the placeholder its `by` names), are
+  **written by Claude and thoroughly reviewed**: every game word
   inside from the dump (`npm run text` shows PT and RU), the sense from the English, checked
   against the Spanish, in the language's own way, and nothing on the page says they're written.
   Russian puts a game name where its case doesn't change (after a colon, as a label: the dump
-  only has the nominative). Portuguese «50%», «0,25 s»; Russian «50 %», «0,25 с».
+  only has the nominative). Portuguese «50%», «0,25 s»; Russian «50 %», «0,25 с». One word per
+  concept, the game's: Ko-fi is «Doar» and «Поддержать» (the game's «Подарить» is a gift), the
+  Soul Snare «Teia» and «ловушка», a wish is «desejo» and «желание». A label the site writes in a
+  generator (`tools/gen-data.js` MODE_NAMES) carries `pt` and `ru` beside `es` and `en`; one line of
+  a game text is `{ es, en, key, line }`.
 - **Strict**: a language in the selector (`live` in `LANGS`) carries every string, with the
-  same placeholders, and `test/languages.test.js` fails otherwise. Once a language's
-  `js/lang/<id>.js` exists (the plan's phase C), a new string is written in the four languages in
-  the same PR. A language stays out of the selector (reached only by
-  `#lang=pt`) until all its strings are written.
+  same placeholders, and `test/languages.test.js` fails otherwise: a new string is written in the
+  four languages in the same PR. A new language stays out of the selector (reached only by
+  `#lang=<id>`) until all its strings are written.
 
 ## When you finish
 

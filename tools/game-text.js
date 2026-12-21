@@ -127,14 +127,16 @@ function audit(dump) {
       // A split title (tools/names.js text()): each language joins the parts it has.
       const split = ks.length > 1;
       if (ks.some((k) => !(k in dump.EN) && !(split && k in dump.ES))) { bad += 1; console.log(`✗  ${where.padEnd(30)} the key ${v.key} isn't in the dump`); return; }
-      const say = (L) => (split ? ks.filter((k) => L[k] != null).map((k) => norm(L[k])) : [norm(L[v.key] != null ? L[v.key] : dump.EN[v.key])]).join(' ');
+      // One line of a longer text ({ key, line }): that line.
+      const of = (s) => (v.line != null ? String(s).split(/\n+/)[v.line] : s);
+      const say = (L) => (split ? ks.filter((k) => L[k] != null).map((k) => norm(L[k])) : [norm(of(L[v.key] != null ? L[v.key] : dump.EN[v.key]))]).join(' ');
       if (norm(v.en) !== say(dump.EN)) { bad += 1; console.log(`✗  ${where.padEnd(30)} en "${v.en}" ≠ ${v.key} "${say(dump.EN)}"`); }
       if (norm(v.es) !== say(dump.ES)) { bad += 1; console.log(`✗  ${where.padEnd(30)} es "${v.es}" ≠ ${v.key} "${say(dump.ES)}"`); }
       return;
     }
     for (const [k, x] of Object.entries(v)) walk(x, where + '.' + k);
   };
-  for (const [f, M] of [['data.js', D], ['enemies.js', F], ['journal.js', J], ['collectibles.js', CO], ['gauntlets.js', G], ['quests.js', QU], ['how.js', H], ['requires.js', RQ]]) if (M) walk(M, f);
+  for (const [f, M] of [['data.js', D], ['enemies.js', F], ['journal.js', J], ['collectibles.js', CO], ['gauntlets.js', G], ['quests.js', QU], ['how.js', H], ['requires.js', RQ], ['spots.js', optional('spots.js')], ['rooms.js', optional('rooms.js')]]) if (M) walk(M, f);
 
   for (const p of pairs) {
     const es = map.get(low(p.en));

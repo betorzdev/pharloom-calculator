@@ -9,6 +9,7 @@
   const P = (SS.langPacks = SS.langPacks || {});
   P['pt'] = Object.assign(P['pt'] || {}, {
     game: {
+      ABOVE_CRADLE: 'Cavernas da Borda',
       ABYSS: 'O Abismo',
       ABYSS_MAP_GET_MSG: 'Mapa do Abismo',
       ACT_2_SUPER: 'ATO 2',
