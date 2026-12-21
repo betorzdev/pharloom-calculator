@@ -2280,6 +2280,20 @@ Completion and the challenges take today's completion for the one at the ending;
 the 60 reelbugs given (the memento's save name unseen); which of the 34 map flags the game's 33
 leaves out; Marauder's flag (the town assault, as the Map's mark, or the armada's last fight).
 
+**The route to 100%** (21 December 2026, feat/route-100; 1.1.33339; the study and the numbers in
+`design/151-route-study.md`, Albert's picks all A). A focus of the Map: what of the 100% the switches
+and the Act show and can be had now, and the first step of what waits (a wish's Wishwall or giver
+once nothing holds it back, by `js/requires.js` WISHES and the wishes it waits for; a taken wish's
+errand; the boss, the key, the person), from Hornet's point. `js/route.js`: greedy, then Or-opt
+(runs of 1 to 3 moved, never reversed: a drop goes one way) in at most 200 ms; rooms are the cost,
+stations and the sea one each. The thread goes through the doors: `tools/extract-graph.py` now also
+writes `js/doors.js`, each TransitionPoint placed as `mapPoint` places a point (1,510 of 1,607, the
+rest in scenes the map doesn't draw or well past their room: the sea's triggers). A ride, or a
+doorway whose two sides the map draws apart (the caravan), is a dotted arc between two rings. The
+next five are numbered on their marks and framed with Hornet; the rest a faint thread with knots.
+Swept over the author's 94 saves with the real page (the study's §9): 92 routes, no error, no leg
+without a way, the longest straight piece 339 px (in the open sea), worked out in 133 ms at worst.
+
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
 two weeks of September 2026).

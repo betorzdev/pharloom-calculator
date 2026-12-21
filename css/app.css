@@ -3110,7 +3110,7 @@ button.ct-pip:is(:hover, :focus-visible) { border-color: var(--accent); outline:
 .mp.is-full .mp-stage { position: fixed; z-index: 4; inset: 0; width: auto; margin: 0; display: block; }
 .mp.is-full .mp-view { height: 100%; }
 .mp.is-full .mp-big { display: none; }
-.mp.is-full .mp-find { position: absolute; order: 0; top: var(--sp-3); left: var(--sp-3); margin: 0; padding: 0; width: auto; right: calc(var(--ctl-sm) * 3 + var(--sp-3) * 2 + var(--sp-2)); max-width: 26rem; }
+.mp.is-full .mp-find { position: absolute; order: 0; top: var(--sp-3); left: var(--sp-3); margin: 0; padding: 0; width: auto; right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-3) * 2 + var(--sp-2)); max-width: 26rem; }
 .mp.is-full .mp-tools { top: var(--sp-3); }
 html:has(.mp.is-full) { overflow: hidden; }
 .mp-float { background: color-mix(in oklab, var(--scene-bg) 88%, transparent); border: 1px solid var(--line-ctl); }
@@ -3126,7 +3126,7 @@ html:has(.mp.is-full) { overflow: hidden; }
 .mp-found-none { padding: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); color: var(--muted); }
 /* The focus (App.mapFocus): in the search's place, what the marks are, ‹ i of n › and its way
    out, a labelled button (design/96, 1 A); as wide as it needs, short of the zoom's buttons. */
-.mp-find.mp-focus { width: auto; max-width: calc(100% - var(--ctl-sm) * 4 - var(--sp-3) * 3); }
+.mp-find.mp-focus { width: auto; max-width: calc(100% - var(--ctl-sm) * (4 + var(--rt-n, 0)) - var(--sp-3) * 3); }
 .mp-focus { display: flex; align-items: center; gap: var(--sp-1); min-height: var(--ctl-sm); padding: 0 var(--sp-1) 0 var(--sp-3);
   background: color-mix(in oklab, var(--scene-bg) 88%, transparent); border: 1px solid var(--line-ctl); font-size: var(--fs-sm); color: var(--ink); }
 .mp-focus-t { display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; }
@@ -3137,6 +3137,30 @@ html:has(.mp.is-full) { overflow: hidden; }
 .mp-focus .mp-focus-x { flex: none; min-height: calc(var(--ctl-sm) - var(--sp-2)); margin-left: var(--sp-2); padding: 0 var(--sp-3); border: 1px solid var(--line-ctl); font-size: var(--fs-sm); color: var(--ink); white-space: nowrap; }
 .mp-focus :is(.mp-focus-go, .mp-focus-x):is(:hover, :focus-visible) { color: var(--ink-strong); background: var(--veil); }
 .mp-tools { position: absolute; z-index: 4; top: var(--sp-3); right: var(--sp-3); display: flex; border: 1px solid var(--line-ctl); background: color-mix(in oklab, var(--scene-bg) 88%, transparent); }
+/* The route to 100% (design/151-route-study.md, all A): its button the tools' last (one more for the
+   search and the focus to leave room for), a silk thread from Hornet through the doors to the next
+   five marks, numbered on them; the rest of the way faint, its stops numbered knots; a ride (a
+   station's, the sea's, the caravan's) dotted between two rings. Thin at any zoom. */
+.mp.has-route { --rt-n: 1; }
+.mp-route .ic { margin: auto; }
+.mp-route[aria-pressed="true"] { color: var(--ink-strong); background: var(--picked); }
+.rt { pointer-events: none; }
+.rt path { fill: none; vector-effect: non-scaling-stroke; }
+.rt-way { stroke: var(--silk); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px var(--focus-glow)); }
+.rt-ride { stroke: var(--silk); stroke-width: 1.2px; stroke-linecap: round; stroke-dasharray: 2 4; opacity: .55; }
+.rt :is(.rt-way, .rt-ride).is-later { stroke-width: 1.4px; opacity: .38; filter: none; }
+.rt-stn circle { stroke: var(--silk); stroke-width: .06px; fill: var(--scene-bg); }
+.rt-n { pointer-events: none; }
+.rt-n circle { fill: var(--silk); stroke: var(--scene-bg); stroke-width: .05px; }
+.rt-n text { font-family: var(--font-num); font-size: .38px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--scene-bg); }
+.rt-knot circle { fill: var(--scene-bg); stroke: var(--ink-2); }
+.rt-knot text { font-size: .3px; fill: var(--ink-2); }
+.rt-what { flex: none; font-family: var(--font-num); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+/* Progress's way to it, beside «Nearest first»: the round pin. */
+.pg-sort { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.pg-route { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line-ctl); border-radius: 50%; color: var(--ink-2); transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.pg-route .ic { width: 10px; }
+.pg-route:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); outline: none; }
 .mp-tools button { width: var(--ctl-sm); height: var(--ctl-sm); font-family: var(--font-num); font-size: var(--fs-md); color: var(--ink-2); }
 .mp-tools button + button { border-left: 1px solid var(--line-ctl); }
 .mp-tools button:is(:hover, :focus-visible):not(:disabled) { color: var(--ink-strong); background: var(--veil); }
@@ -3344,20 +3368,21 @@ button.mp-chip:is(:hover, :focus-visible) { border-color: var(--accent-line); ba
 @keyframes mp-arrive { 0% { opacity: 1; transform: scale(0.4); } 100% { opacity: 0; transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) { .mp-arrive { animation: none; opacity: 1; } }
 @media (max-width: 899px) {
-  .mp-find { width: auto; right: calc(var(--ctl-sm) * 3 + var(--sp-3) * 2); }   /* the zoom's three buttons (no large map here) */
+  .mp-find { width: auto; right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-3) * 2); }   /* the zoom's three buttons (no large map here), and the route's */
 }
 /* Whole on a phone the names would cover the map: they come with the zoom. */
 @media (max-width: 599px) {
   .mp-view:not(.is-zoomed) .mp-name { display: none; }
   /* Whole, the map is too short to float the search on: it goes above it. */
   .mp-stage { display: flex; flex-direction: column; }
-  .mp-find { position: static; order: -1; width: auto; margin: 0 var(--sp-3) var(--sp-2); padding-right: calc(var(--ctl-sm) * 3 + var(--sp-3)); }
+  .mp-find { position: static; order: -1; width: auto; margin: 0 var(--sp-3) var(--sp-2); padding-right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-3)); }
   /* The focus's line takes the whole width, the zoom's three buttons over its top right corner:
      its name beside them, whole (it wraps) with one thing's area under it as the card writes it
      (design/107, A), then ‹ i of n › and the way out (that at the right) on one row below them. */
   .mp-find.mp-focus { flex-wrap: wrap; width: auto; max-width: none; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); }
   .mp.is-full .mp-find.mp-focus { right: var(--sp-3); padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); }
-  .mp-focus-t { flex-basis: 100%; min-height: calc(var(--ctl-sm) - var(--sp-1)); padding-right: calc(var(--ctl-sm) * 3 + var(--sp-2)); }
+  .mp-focus-t { flex-basis: 100%; min-height: calc(var(--ctl-sm) - var(--sp-1)); padding-right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-2)); }
+  .rt-what { display: none; }
   .mp-focus-t > span { overflow: visible; white-space: normal; }
   .mp-focus-dot { display: none; }
   .mp-focus-a { display: block; font-size: var(--fs-xs); color: var(--muted); }

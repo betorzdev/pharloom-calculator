@@ -1487,10 +1487,10 @@
     const seg = g ? `<div class="seg pg-seg" role="group" aria-label="${esc(t('pgShow'))}">
         <button type="button" data-act="pgShow" data-value="missing" aria-pressed="${!prefs.pgAll}">${esc(t('pgMissing'))}</button>
         <button type="button" data-act="pgShow" data-value="all" aria-pressed="${!!prefs.pgAll}">${esc(t('pgAll'))}</button>
-      </div>${w ? `<div class="seg pg-seg" role="group" aria-label="${esc(t('pgOrder'))}">
+      </div>${w ? `<span class="pg-sort"><div class="seg pg-seg" role="group" aria-label="${esc(t('pgOrder'))}">
         <button type="button" data-act="pgSort" data-value="act" aria-pressed="${!prefs.pgNear}">${esc(t('pgByAct'))}</button>
         <button type="button" data-act="pgSort" data-value="near" aria-pressed="${!!prefs.pgNear}">${esc(t('pgNear'))}</button>
-      </div>` : ''}` : '';
+      </div>${own && App.mapRouteCan && App.mapRouteCan() ? `<button type="button" class="pg-route" data-act="mapRoute" aria-label="${esc(t('mapRoute'))}" title="${esc(t('mapRoute'))}">${App.pin}</button>` : ''}</span>` : ''}` : '';
     const theirs = own ? Math.round((App.gameMeta() || {}).completion || 0) : null;
     // The figure alone (Albert: no label, no «it matches»); a line only when the game's figure differs.
     // In a ring that fills with it, as the Journal's Memento (design/20-progress-total-variants.html, A).

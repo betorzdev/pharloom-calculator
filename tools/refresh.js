@@ -73,7 +73,7 @@ const STEPS = [
       py('tools/extract-entrances.py')] },
   { id: 'map', game: true, reads: 'the map bundle, pickups.json, js/map-fixes.js', writes: 'js/map.js, assets/map/pieces*.webp, door.webp, kb/data/game/map-drawn.json',
     run: () => [py('tools/extract-map.py'), { cmd: PY, args: ['tools/door-map.py'] }, { cmd: PY, args: ['tools/map-drawn.py'] }] },
-  { id: 'graph', game: true, reads: 'every scene, js/map.js', writes: 'js/graph.js', run: () => [py('tools/extract-graph.py')] },
+  { id: 'graph', game: true, reads: 'every scene, js/map.js, pickups.json', writes: 'js/graph.js, js/doors.js', run: () => [py('tools/extract-graph.py')] },
   { id: 'journal-rooms', game: true, reads: 'every scene, js/enemies.js, journal.js, map.js, rooms.js, graph.js',
     writes: 'js/journal-rooms.js', run: () => [py('tools/extract-journal-rooms.py', cache('journal-rooms'))] },
   { id: 'quests', game: true, reads: 'the quest bundles, the dump, js/graph.js, map.js', writes: 'js/quests.js',
