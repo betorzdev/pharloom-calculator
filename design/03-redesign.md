@@ -74,6 +74,7 @@ the work up reads it first, then the step it's on.
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
 | 6o | The Linecaster's three lures: which one each reelbug bites, the one the save has on, a water's card by lure, the Map's Reelbugs switch by lure | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A) | `147-lures-variants.html` (drawn, not kept) |
 | 5b | The game's achievements in Progress: where they live, the list, the secret ones, Speed Completion's 30 hours, shared.dat | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A, 5A) | `149-achievements-variants.html` (drawn, not kept; the research in [`149-achievements-study.md`](149-achievements-study.md)) |
+| 1l | The paid extras (switched off): the lock on a button, the plate that sells them, the free try, Free mode's cap, the key | **Built** (21 Dec; Albert chose 1A, 2B, 3B, 4B, 5A, 6A, the game's Purchase) | `150-premium-variants.html` (drawn, not kept) |
 
 ## Step 1 · The shell
 
@@ -3533,3 +3534,33 @@ each draw, until the main menu: over a while 40 of the 60 move 5 points or more 
 to 43) and four best waters change. Albert chose the real share: `tools/gen-reelbugs.js` plays the game's draw
 (`longRun`, 500,000 draws, a fixed seed) and `chance` reads it. And the three one-offs in lava said the Lifeblood
 Lure loses them, when in lava it burns before any draw.
+
+## Step 1l · The paid extras (switched off)
+
+One key, bought once (3.99 EUR, Polar), opens following the game, Free mode past 100 marks and the
+QR code to the phone; each can be tried first; all of it behind a master switch, off until Team
+Cherry answers (docs/guide.md, «Paid extras»). Drawn over the site's own markup with a real save
+(Profiles, Import) and in Free mode (Progress), at 1440 and 390.
+
+### Decision (21 December 2026)
+
+1 · a locked button, **A** a small round lock on its icon's corner, B the lock in place of the icon,
+C greyed with the lock after it; 2 · the plate, **B** the extras together with the one asked for lit
+(white on grey), A only the one asked for; 3 · the free try, **B** said while it lasts («Free try»,
+«live · 7 benches left»), A silent then the lock, C a notice when it ends; 4 · following's try,
+**B** the first 10 saves the game writes (benches), counted across visits, A until the page is
+closed; 5 · Free mode's count, **A** nothing until 20 are left, then «20 marks left» under Select
+Profile, B a toast from 10 left, C always x/100; 6 · the key's field, **A** behind «I have a key»,
+B always open. The buy button is the game's shop word, `CTRL_BUY` («Comprar», "Purchase"). Then,
+the same day: the phone weighs less, so the plate leads with following and Free mode as two tiles
+and the QR code goes under them as one smaller line (lit when it's what was asked).
+
+Built: `js/premium.js` (the rules, the state and Polar's API, pure and tested in
+`test/premium.test.js`), `js/app-premium.js` (the lock, the tags, the plate), the checks where each
+extra runs (`js/app-saves.js` liveStart, onData and setFreeGame; `js/app-handoff.js` make), the
+`.pm-*` styles in `css/app.css`.
+
+After the bypass audit (21 December 2026): the plate's unlocked state carries «Release this browser»
+(Polar's deactivate), a kept key Polar no longer took shows why with «Check again», and the footer
+carries «Your key» once a key is kept, which opens the plate on it. Drawn in the plate's own look,
+no new options.
