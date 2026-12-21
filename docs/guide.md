@@ -106,9 +106,12 @@ saves, so there the file is read once through the plain file dialog and isn't fo
 Microsoft Store build on PC) is a fourth tab beside Windows, macOS and Linux, chosen by hand (the site
 never guesses it): its path is `%LOCALAPPDATA%\Packages\TeamCherry.HollowKnightSilksong_…\SystemAppData\wgs`, and the
 profile there is a file with a long name and **no extension** (`container.1` isn't one), which the
-`.dat`/`.json` filter would hide, so on that tab the picker takes any file. It's imported once and
+`.dat`/`.json` filter would hide, so on that tab the plain file dialog takes any file (the
+browser's own picker isn't used there: Opera refuses to read what it picks in that folder). It's imported once and
 never followed (no bench picture nor on/off: the game likely writes a new file each time). Its folder
-structure comes from community reports and hasn't been checked on a real Game Pass save. After a file
+structure comes from community reports and hasn't been checked on a real Game Pass save. When the
+browser refuses to read a file it picked itself (a folder on its blocklist), the dropped file is read
+instead, or the plain dialog opens while the click still counts. After a file
 the site can't read, the message adds a line that follows the tab shown: on Game Pass it names
 `container.1`; on the others, the folder with the number, `shared.dat` and the `.bak` copies. **Clear**
 asks the game's own question («Clear Profile?») and only clears the site's copy.
