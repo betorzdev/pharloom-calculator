@@ -12,7 +12,7 @@
   'use strict';
   const SS = globalThis.SS, App = SS.app;
   const { t, pick, NT, esc, prefs, actions, render, toast, track, load, save } = App;
-  const F = SS.savefile, ST = SS.story, R = SS.rooms, D = SS.data, CO = SS.collectibles;
+  const F = SS.savefile, ST = SS.story, R = SS.rooms, D = SS.data, CO = SS.collectibles, PT = SS.paths;
 
   const run = { on: false, t: null, playing: false, done: false, last: 0, shown: -1, reading: null, followed: false };
   const phone = () => matchMedia('(max-width: 599px)').matches;
@@ -39,6 +39,44 @@
     if (tr && (!linkMemo || linkMemo.text !== trailText)) linkMemo = { text: trailText, rooms: ST.links(tr.v) };
     memo = { stamp, own, tr, pts, moments: [...pts, now], rooms: tr ? linkMemo.rooms : [], profile: m.profile, time: m.time || 0 };
     return memo;
+  }
+  /* The thread by the doors: each step's line through the rooms it crossed (js/paths.js along), once
+     their shapes are in; straight from room to room until then, and where there's no door between two.
+     Worked out a few at a time, so opening the mode never waits for it, and shown whole. */
+  const SLICE = 10;   // ms at a time
+  function weave(md) {
+    if (!md.tr || !PT || !linkMemo || linkMemo.woven) return;
+    linkMemo.woven = true;
+    const mine = linkMemo;
+    PT.ready((ok) => {
+      if (!ok) { mine.woven = false; return; }
+      const from = mine.rooms, out = [], done = new Map();
+      const one = (v) => Math.round(v * 10) / 10;
+      const next = () => {
+        if (linkMemo !== mine || !run.on) { mine.woven = false; return; }
+        const t0 = performance.now();
+        while (out.length < from.length && performance.now() - t0 < SLICE) {
+          const j = out.length, [p, link, way] = from[j], prev = j && out[j - 1][0];
+          const sc = R.graphScene(md.tr.v[j]) || md.tr.v[j];
+          const q = p && PT.stand(sc, { x: p[0], y: p[1] }), at = q && [one(q.x), one(q.y)];
+          let line = null;
+          if (at && prev && way) {
+            const k = way.join() + '|' + prev + '|' + at;
+            if (!done.has(k)) {
+              const pts = PT.along({ x: prev[0], y: prev[1] }, way, { x: at[0], y: at[1] });
+              done.set(k, pts && pts.slice(1).map((v) => `L${one(v.x)} ${one(v.y)}`).join(''));
+            }
+            line = done.get(k);
+          }
+          out.push([at || null, link, way, line]);
+        }
+        if (out.length < from.length) { setTimeout(next); return; }
+        mine.rooms = out;
+        if (memo) memo.rooms = out;
+        paint();
+      };
+      next();
+    });
   }
   // Where the play head can go: an Auto Save each (and now), or with none the rooms from 0 to 1.
   const span = (md) => (md.pts.length ? md.moments.length - 1 : 1);
@@ -162,6 +200,7 @@
       svg.appendChild(g);
     }
     paint();
+    weave(ctx.md);
   };
   // Draws what changes as the head moves: the thread, the beads, the track and the moment.
   function paint() {

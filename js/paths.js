@@ -853,6 +853,51 @@
     return d + ` L${f1(z.x)},${f1(z.y)}`;
   }
 
+  /* The way through rooms given in order, each next to the one before (js/app-run.js: a game's run,
+     whose rooms are known), from a point of the first to one of the last: the line walked, or null where
+     two of them have no door on the map (a ride). Between two rooms, the door nearest to walk to (doorTo),
+     a drop climbed back by its own. */
+  const SHUTIN = 1e5;
+  function doorTo(scene, p, next) {
+    const N = net();
+    let best = null;
+    const see = (n, m, c, ride) => {
+      if (ride || N.nodes[m].scene !== next) return;
+      // A door past a wall of the room (a gate since opened, a lift) still counts, after any she walks to: she did go.
+      const w = walkCost(scene, p, N.nodes[n]), d = (w < Infinity ? w : SHUTIN + apart(p, N.nodes[n])) + c;
+      if (!best || d < best.d) best = { d, n, m };
+    };
+    for (const n of N.byScene.get(scene) || []) for (const [m, c, ride] of N.out[n]) see(n, m, c, ride);
+    for (const m of N.byScene.get(next) || []) for (const [n, c, ride] of N.out[m]) if (N.nodes[n].scene === scene) see(n, m, c, ride);
+    return best;
+  }
+  function along(from, scenes, to) {
+    const N = net(), raw = [from], grids = [], last = scenes[scenes.length - 1];
+    let p = from;
+    scenes.forEach((sc) => { const g = room(sc); if (g && !grids.includes(g)) grids.push(g); });
+    for (let i = 0; i < scenes.length - 1; i++) {
+      const d = doorTo(scenes[i], p, scenes[i + 1]);
+      if (!d) return null;
+      const a = N.nodes[d.n], b = N.nodes[d.m], w = inside(scenes[i], p, a);
+      if (w) raw.push(...w.pts);
+      raw.push({ x: a.x, y: a.y, door: true });
+      if (apart(a, b) > 0.1) raw.push({ x: b.x, y: b.y, door: true });
+      p = b;
+    }
+    const w = inside(last, p, to);
+    raw.push(...(w ? w.pts : []), to);
+    return pull(tidy(undoor(raw, grids)), grids);
+  }
+  // A point of a room as somewhere she can be: the nearest place inside its drawing.
+  function stand(scene, p) {
+    const g = room(scene);
+    if (!g) return { x: p.x, y: p.y };
+    let i = snap(g, p), best = Infinity;
+    // Further than snap looks: the middle of a room that runs aslant (Mount Fay's) is far outside it.
+    if (i < 0) g.dear.forEach((d, k) => { const l = d && d < EDGE ? apart(p, cellPt(g, k)) : Infinity; if (l < best) { best = l; i = k; } });
+    return i < 0 ? { x: p.x, y: p.y } : cellPt(g, i);
+  }
+
   /* Every room's walks between its nodes, for tools/gen-shapes.js: scene → [its nodes' points as
      ptKey gives them, joined by ' '; the costs of each pair (i < j, in order), whole map px in base 36
      joined by '.', '-' for none: a wall between them]. */
@@ -946,6 +991,6 @@
   // After js/way-fixes.js changes (the audit), the walks are worked out again.
   function mended() { WALKS = null; LIGHT = null; nearMemo = { k: '', f: null }; lastGame = null; costs.clear(); POINTS.clear(); BY_POINT = new WeakMap(); }
 
-  SS.paths = { FAR, RIDE, ready, from, farFrom, svg, room, inside, sceneAt, walks, zoneAt, floors: () => Object.fromEntries([...FLOORS].sort(([a], [b]) => (a < b ? -1 : 1))), SHUT, doorName, mended, boxes: () => Object.fromEntries([...BOXES].sort(([a], [b]) => (a < b ? -1 : 1))), net: () => net() };
+  SS.paths = { FAR, RIDE, ready, from, farFrom, along, stand, svg, room, inside, sceneAt, walks, zoneAt, floors: () => Object.fromEntries([...FLOORS].sort(([a], [b]) => (a < b ? -1 : 1))), SHUT, doorName, mended, boxes: () => Object.fromEntries([...BOXES].sort(([a], [b]) => (a < b ? -1 : 1))), net: () => net() };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.paths;
 })();

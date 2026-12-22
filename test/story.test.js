@@ -82,3 +82,17 @@ test('the thread goes through doors and breaks on a jump', () => {
   const d = ST.path(rooms, 0, 4);
   assert.match(d, /^M/);
 });
+
+test('with their lines, the thread goes from room to room by the doors, inside the rooms', () => {
+  require('../js/walks.js'); require('../js/shapes.js');
+  const P = require('../js/paths.js'), R = require('../js/rooms.js');
+  const [a, b] = ST.links(['Tut_01', 'Tut_02']), at = (s, [x, y]) => P.stand(s, { x, y });
+  assert.deepEqual(b[2], ['Tut_01', 'Tut_02'], 'the rooms walked, both in');
+  const p = at('Tut_01', a[0]), q = at('Tut_02', b[0]), w = P.along(p, b[2], q);
+  assert.deepEqual([w[0], w[w.length - 1]].map((v) => [v.x, v.y]), [[p.x, p.y], [q.x, q.y]]);
+  const line = w.slice(1).map((v) => `L${v.x} ${v.y}`).join('');
+  assert.equal(ST.path([[[p.x, p.y], 0, null, null], [[q.x, q.y], 1, b[2], line]], 0, 2), `M${p.x} ${p.y}${line}`);
+  const mid = R.roomOf('Peak_05c'), in05c = P.stand('Peak_05c', mid);
+  assert.ok(Math.hypot(in05c.x - mid.x, in05c.y - mid.y) > 5, 'its middle is outside its drawing: taken inside');
+  assert.equal(P.along(p, ['Tut_01', 'Belltown'], R.roomOf('Belltown')), null, 'no door between them: none');
+});
