@@ -52,3 +52,15 @@ test('a stop with no way there waits, and one of two places goes where it costs 
   assert.deepEqual(r.none.map((s) => s.id), ['x']);
   assert.equal(r.legs[0].place.key, 'c');
 });
+
+test('a long group goes to its nearest, and says of how many', () => {
+  const { dist } = RT.distances([]);
+  const stops = Object.keys(M.ROOMS).filter((s) => R.graphScene(s)).map((s) => ({ id: s, places: [{ key: s, ...place(s) }] }));
+  const near = RT.nearest(start, stops, dist, 5), can = stops.filter((s) => dist(start, s.places[0]) != null);
+  assert.equal(near.cut, can.length);
+  const kept = near.stops.filter((s) => dist(start, s.places[0]) != null).map((s) => dist(start, s.places[0]));
+  assert.equal(kept.length, 5);
+  assert.ok(Math.max(...kept) <= can.map((s) => dist(start, s.places[0])).sort((a, b) => a - b)[4]);
+  assert.equal(near.stops.length - kept.length, stops.length - can.length, 'those with no way stay, to wait');
+  assert.deepEqual(RT.nearest(start, can.slice(0, 3), dist, 5), { stops: can.slice(0, 3), cut: 0 });
+});

@@ -74,6 +74,7 @@ the work up reads it first, then the step it's on.
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
 | 6o | The Linecaster's three lures: which one each reelbug bites, the one the save has on, a water's card by lure, the Map's Reelbugs switch by lure | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A) | `147-lures-variants.html` (drawn, not kept) |
 | 6q | The way to one mark, from its card: the thread, the stations, what's shut, with no save | **Built** (22 Dec; Albert chose 1 A, 2 A, 3 A, 4 A, 5 B) | `152-way-to-variants.html` (drawn, not kept) |
+| 6r | A group's route: from its pin's focus, and the Map's thread with nothing of the 100% on | **Built** (22 Dec; Albert chose 1 B, 2 A, 3 A, 4 A) | `153-group-route-variants.html` (drawn, not kept) |
 | 5b | The game's achievements in Progress: where they live, the list, the secret ones, Speed Completion's 30 hours, shared.dat | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A, 5A) | `149-achievements-variants.html` (drawn, not kept; the research in [`149-achievements-study.md`](149-achievements-study.md)) |
 
 ## Step 1 · The shell
@@ -3554,3 +3555,17 @@ in the line; 4 · what's shut, **A** bright up to it and faint after, B every sh
 
 Built in `js/app-map.js` (`wayOf`, `wayTo`, `drawWay`) as a focus. One thing the page didn't tell apart: a wall she
 can break, or a lever on her side, is marked but doesn't dim the thread, as she goes through it now.
+
+## Step 6r · A group's route
+
+`153-group-route-variants.html`, the real Map with one of Albert's saves (Lost Fleas, Memory Lockets, Spool
+Fragments, a Journal area, the Mossberries): 1 · a group's pin opens A with its route drawn, **B** as before, a
+thread in the line draws it; 2 · **A** every stop numbered, B the next five as the route to 100%; 3 · what can't be
+had yet, **A** its mark faint with no number, B off the map; 4 · the Map's thread button with nothing of the 100%
+on, **A** the route of what is, B not there. Albert chose B in 1, A in the rest.
+
+Built in `js/app-map.js` (`mapFocusWay`, `groupStops`, `groupOn`, `legendGroup`) on the route's own engine.
+Found building it: a creature of a gauntlet won or of another Act isn't in its room, so it waits; and 326 stops
+(the caches and the walls) took 1.8 s, so a route goes to the nearest 40 (`js/route.js` nearest).
+
+Asked for by Albert the same day, next: a list of one's own (things added from their cards), one more group.

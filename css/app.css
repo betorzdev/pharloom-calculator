@@ -3042,6 +3042,7 @@ html:has(.mp.is-full) { overflow: hidden; }
 .mp-focus-t { display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; }
 .mp-focus-t > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mp-focus-t .ic { flex: none; color: var(--ink-2); }
+.mp-focus .rt-go[aria-pressed="true"] { color: var(--ink-strong); background: var(--veil); }
 .mp-focus-n { flex: none; font-family: var(--font-num); font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
 .mp-focus .mp-focus-go { flex: none; display: grid; place-items: center; width: var(--ctl-sm); height: var(--ctl-sm); color: var(--ink-2); font-size: var(--fs-md); }
 .mp-focus .mp-focus-x { flex: none; min-height: calc(var(--ctl-sm) - var(--sp-2)); margin-left: var(--sp-2); padding: 0 var(--sp-3); border: 1px solid var(--line-ctl); font-size: var(--fs-sm); color: var(--ink); white-space: nowrap; }
@@ -3063,6 +3064,7 @@ html:has(.mp.is-full) { overflow: hidden; }
 .rt-here circle { stroke: var(--silk); stroke-width: .07px; fill: var(--scene-bg); }
 .rt-here circle + circle { fill: var(--silk); stroke: none; }
 .rt-name { font-family: var(--font-body); font-size: .56px; dominant-baseline: middle; fill: var(--ink-strong); stroke: var(--scene-bg); stroke-width: .18px; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
+.mp-mk.is-wait:not(:hover, :focus-visible, .is-sel) { opacity: .4; }   /* a group's that can't be had yet */
 .rt-n { pointer-events: none; }
 .rt-n circle { fill: var(--silk); stroke: var(--scene-bg); stroke-width: .05px; }
 .rt-n text { font-family: var(--font-num); font-size: .38px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--scene-bg); }

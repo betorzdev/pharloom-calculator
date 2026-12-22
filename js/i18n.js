@@ -1157,6 +1157,9 @@
     mapRouteStops:  { es: '{n} paradas', en: '{n} stops' },
     mapRouteWait:   { es: '{n} en espera', en: '{n} waiting' },
     /* The way to one mark, from its card (js/app-map.js wayTo, step 6q). */
+    mapRouteOf:     { es: 'Ruta', en: 'Route' },
+    mapRouteCut:    { es: 'las {n} más cercanas de {m}', en: 'the nearest {n} of {m}' },
+    mapRouteGo:     { es: 'Trazar la ruta', en: 'Draw the route' },
     mapWayGo:       { es: 'Cómo llegar', en: 'Way there' },
     mapWayTo:       { es: 'Cómo llegar: {name}', en: 'Way to {name}' },
     mapWayAsk:      { es: 'Marca en el mapa dónde estás', en: 'Mark on the map where you are' },
