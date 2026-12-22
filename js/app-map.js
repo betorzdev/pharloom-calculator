@@ -1909,7 +1909,7 @@
     const from = own && R.sceneIn(own), at = from && (R.restPoint(own, R.pinsOn(own)) || R.roomOf(from));
     const start = at ? { scene: from, x: at.x, y: at.y } : hereIs, out = { list, key, name: m.name, free: !at, start, pts: [], keys: [key], tags: new Map() };
     if (!start) return { ...out, ask: true };
-    const shut = shutOf(list, own), off = R.mapView(own).off, w = PT.from(start, own ? own.lit : [], off, shut.ids).way({ scene: m.scene, ...markPlace(m) });
+    const shut = shutOf(list, own), off = R.mapView(own).off, w = PT.from(start, R.litOf(own), off, shut.ids).way({ scene: m.scene, ...markPlace(m) });
     if (!w) return { ...out, none: true, pts: [start] };
     out.pts = [start, ...w.runs.flat(), ...w.rides.flat()];
     // The stations of each ride: both its ends' marks, of one kind (a doorway drawn apart has none).

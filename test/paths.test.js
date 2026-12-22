@@ -189,10 +189,13 @@ test('what a save has shut: gone round if there is a way, else the way says wher
   assert.ok(round.len > free.len && round.len < P.SHUT, 'the way round is longer');
   assert.deepEqual(broken.stops.map((s) => [s.id, s.open]), [[wall, true]]);
   assert.ok(broken.len > free.len && broken.len < round.len);
-  // The Deep Docks' church: its lever is the only way down to the Abyss.
-  const lever = 'dock_06_church|Song_lever_side', down = go(at('arts:silk-soar', 'Abyss_08'), lever, 'shut');
-  assert.deepEqual(down.stops.map((s) => [s.id, s.open]), [[lever, false]]);
-  assert.ok(down.len >= P.SHUT);
+  // Bellway Peak's crystal wall, the only way to what's past it.
+  const crystal = 'bellway_peak_02|One Way Wall Crystal (2)', past = go(at('extra:512', SP.EXTRAS[512][3]), crystal, 'shut');
+  assert.deepEqual(past.stops.map((s) => [s.id, s.open]), [[crystal, false]]);
+  assert.ok(past.len >= P.SHUT);
+  // Down to the Abyss is by the bell, so the church's lever is in nobody's way.
+  const bell = P.from(a, [...lit, 'bell down'], null, new Map([['dock_06_church|Song_lever_side', { act: 'shut', x: 0, y: 0 }]])).way(at('arts:silk-soar', 'Abyss_08'));
+  assert.deepEqual(bell.stops, []);
 });
 
 test('a door drawn in a little house apart from its room is walked to (Yarnaby\'s, in Wisp_03)', () => {
