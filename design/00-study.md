@@ -2289,7 +2289,7 @@ errand; the boss, the key, the person), from Hornet's point. `js/route.js`: gree
 stations and the sea one each. The thread goes through the doors: `tools/extract-graph.py` now also
 writes `js/doors.js`, each TransitionPoint placed as `mapPoint` places a point (1,510 of 1,607, the
 rest in scenes the map doesn't draw or well past their room: the sea's triggers). A ride, or a
-doorway whose two sides the map draws apart (the caravan), is a dotted arc between two rings. The
+doorway whose two sides the map draws apart, is a dotted arc between two rings. The
 next five are numbered on their marks and framed with Hornet; the rest a faint thread with knots.
 Swept over the author's 94 saves with the real page (the study's §9): 92 routes, no error, no leg
 without a way, the longest straight piece 339 px (in the open sea), worked out in 133 ms at worst.
@@ -2314,6 +2314,11 @@ thousands of random ways over six zones of the map, by agents and by hand, and `
 share of a way off the drawing under 1%, every drawn piece a room's). Left: the route's first draw
 on a phone, 1.5 s against 0.4 s before (only the next five legs need the fine way); Albert's audit
 of the 230 rooms; the Fort's Bay_Fort_08 to 13 crosses rock where the game joins them.
+
+The Flea Caravan is no transport (22 December 2026): its Spa is one scene with a door at each of the
+four stops, and the ways, the route and the counts of rooms went through it from a stop to another.
+The game's way out of it is the one Hornet came in by, and each move of the caravan happens once: a
+way may end in the Spa, never cross it (`js/rooms.js` deadEnd).
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
