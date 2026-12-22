@@ -1205,7 +1205,7 @@ a band under it to try the engine every way on the site is drawn by (`js/paths.j
 A, the next B, and the way between them is drawn as the route draws it (solid where Hornet walks,
 dotted for a ride or a stretch the Map doesn't draw), with its length, rooms, rides and the time it
 took. *Rides open* picks the game's (your save's stations, the Seaswimmer's stops, and the ways in and
-out of the Abyss: the diving bell, the escape's climb until Spell Seeker is done), all or
+out of the Abyss: the diving bell, the escape's climb until Spell Seeker is done, and Silk Soar for the shafts only it climbs), all or
 none; with none found, the band says whether there would be one with every ride open. *Rooms'
 shapes* shows the cells the engine walks. A point lands in the version of a room your game has
 (Cog_09 before Act 3, Cog_09_Destroyed after). *Audit rooms* goes through the rooms whose doors

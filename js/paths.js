@@ -32,7 +32,8 @@
    middle; the edges are a door's crossing (from one side to the other), a ride, and a walk inside a
    room between two of its nodes, as long as the room's own way between them. Dijkstra over them,
    from the start's room to the end's. Inside a room the way is the shortest through its cells,
-   each cell dearer the nearer it is to a wall, so the way keeps to the middle of a passage. */
+   each cell dearer the nearer it is to a wall, so the way keeps to the middle of a passage. Every
+   walk goes both ways but up a drop (DROPS). */
 (() => {
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
@@ -462,6 +463,43 @@
     return c;
   }
 
+  /* ── The drops ──
+     Shafts with nothing to hold on to: the game marks their walls as ones Hornet can't cling to
+     (NonSlider), with no ledge, ring or updraft for further than she jumps. Down is a way; up isn't,
+     or only by Silk Soar, which starts on the ground ('soar', js/rooms.js litOf): over water, or under
+     a "No_super_jump_collider", never. Read in the game's scenes on 22-Dec-2026 (1.1.33339), all of them
+     swept by simulating her climb from door to door; left out, the ones a slightly better jump makes.
+     [scene, its height, the line (from the ground, both in the scene's units), what climbs it (null:
+     nothing), [from which x, of its width]]: from under the line there's no walk to over it. */
+  const DROPS = [
+    ['Shadow_22', 95, 40, null],     // Whispering_Vaults.wiki, Bilewater.wiki: «one-way drop from the Whispering Vaults»
+    ['Library_07', 172, 20, null],   // the same shaft, its upper half
+    ['Bay_05', 148, 112, null],      // the Putrified Ducts into Pharloom Bay, over a pool
+    ['Bay_Fort_01', 55, 30, null],   // off Scourer's Fort into the sea
+    ['Bay_Island_Basement', 264, 40, null],
+    ['Peak_08b', 138, 14, null, [296, 336]],   // off the mountain's side: only its outer foot
+    ['Aspid_01', 273, 97, 'soar'],    // Silk_Soar.wiki: from Moss Grotto to the Blasted Steps in one
+    ['Greymoor_04', 170, 105, 'soar'],
+    ['Ant_05c', 41, 24, 'soar'],     // Far_Fields.wiki: «requires using the Silk Soar» (tools/room-gates.js)
+    ['Abyss_01', 161, 50, 'soar'],
+    ['Abyss_03', 85, 52, 'soar'],
+    ['Abyss_11', 58, 34, 'soar'],
+    ['Song_Tower_Destroyed', 144, 125, 'soar'],   // The_Cradle.wiki: «Returning to the ruined Cradle requires the Silk Soar»
+    ['Cradle_03_Destroyed', 190, 115, 'soar'],    // The_Cradle.wiki: the Border Caves «by using Silk Soar»
+  ];
+  const DROP = new Map();
+  for (const [scene, h, y, by, x] of DROPS) DROP.set(lower(scene), { up: y / h, by, from: x ? x[0] / x[1] : null });
+  // Whether a walk in a scene from p to q is up a drop this game (its lit) can't climb.
+  function upDrop(scene, p, q, lit) {
+    const d = DROP.get(lower(scene));
+    if (!d || (d.by && (lit || []).includes(d.by))) return false;
+    const r = M.ROOMS[ROOM_KEY.get(lower(scene))];
+    if (!r || !r[3]) return false;
+    const line = r[1] + (1 - d.up) * r[3], left = d.from === null ? -Infinity : r[0] + d.from * r[2];
+    const under = (a) => a.y > line && a.x >= left;
+    return under(p) && !under(q);
+  }
+
   /* ── The nodes and the edges between rooms ── */
   /* A station's pin, of its kind (a room may have both: Bellway_City's Bellway and Ventrica, walked
      between), else its room's middle. With no kind, either (a sea stop, a door's far side). */
@@ -673,22 +711,23 @@
       if (R.deadEnd(N.nodes[n].scene, start)) continue;   // the Flea Caravan's Spa: no way from a stop to another
       for (const [m, k] of N.out[n]) go(m, c + k, n);
       for (const [m, k] of hops.get(n) || []) go(m, c + k, n);
-      for (const [m, k] of walks[n] || []) if (!done[m]) go(m, c + k + more(n, m), n);
+      for (const [m, k] of walks[n] || []) if (!done[m] && !upDrop(N.nodes[n].scene, N.nodes[n], N.nodes[m], lit)) go(m, c + k + more(n, m), n);
     }
     return { cost, prev };
   }
   function from(a, lit, off, shut) {
     const A = { scene: R.graphScene(a.scene), x: a.x, y: a.y };
     const N = net(), hops = ridesOf(lit);
-    const { cost, prev } = spread(A.scene, pointWalks(A.scene, A).map(([n, k]) => [n, k + toll(A.scene, A, N.nodes[n], shut)]), lit, off, walksOut(),
+    const { cost, prev } = spread(A.scene, pointWalks(A.scene, A).filter(([n]) => !upDrop(A.scene, A, N.nodes[n], lit)).map(([n, k]) => [n, k + toll(A.scene, A, N.nodes[n], shut)]), lit, off, walksOut(),
       (n, m) => toll(N.nodes[n].scene, N.nodes[n], N.nodes[m], shut));
     // The best node of b's room to walk to b from, and what it all costs.
     const end = (b) => {
       let B = SCENE_OF.get(b);
       if (!B || B.at !== b.scene) { B = { scene: R.graphScene(b.scene), x: b.x, y: b.y, at: b.scene }; SCENE_OF.set(b, B); }
       if (!A.scene || !B.scene) return null;
-      let best = A.scene === B.scene ? { n: -1, c: walkCost(A.scene, A, B) + toll(A.scene, A, B, shut) } : null;
+      let best = A.scene === B.scene && !upDrop(A.scene, A, B, lit) ? { n: -1, c: walkCost(A.scene, A, B) + toll(A.scene, A, B, shut) } : null;
       for (const [n, k] of pointWalks(B.scene, B)) {
+        if (upDrop(B.scene, N.nodes[n], B, lit)) continue;
         const c = cost[n] + k + (cost[n] + k < Infinity ? toll(B.scene, N.nodes[n], B, shut) : 0);
         if (c < Infinity && (!best || c < best.c)) best = { n, c };
       }
@@ -907,7 +946,7 @@
     if (nearMemo.k === k) return nearMemo.f;
     const N = net(), straight = (n) => (at ? apart(at, N.nodes[n]) : 0);
     const go = (start, seeds) => spread(start, seeds, lit, off, lightWalks()).cost, nodesOf = (sc) => N.byScene.get(sc) || [];
-    let cost = go(scene, nodesOf(scene).map((n) => [n, straight(n)]));
+    let cost = go(scene, nodesOf(scene).filter((n) => !at || !upDrop(scene, at, N.nodes[n], lit)).map((n) => [n, straight(n)]));
     /* In a room the Map draws nowhere, or not in this game (Act 3's waking, Tut_05; the last shore), nothing
        leads out of it on the map: from the first rooms its doors lead to that do. */
     const out = (c) => c.some((x, n) => x < Infinity && N.nodes[n].scene !== scene);
@@ -920,8 +959,8 @@
     const f = (to, p) => {
       const s = R.graphScene(to), pt = p && Number.isFinite(p.x) ? p : null;
       if (!s) return null;
-      let best = s === scene ? (pt && at ? apart(at, pt) : 0) : Infinity;
-      for (const n of N.byScene.get(s) || []) best = Math.min(best, cost[n] + (pt ? apart(pt, N.nodes[n]) : 0));
+      let best = s === scene && !(pt && at && upDrop(s, at, pt, lit)) ? (pt && at ? apart(at, pt) : 0) : Infinity;
+      for (const n of N.byScene.get(s) || []) if (!pt || !upDrop(s, N.nodes[n], pt, lit)) best = Math.min(best, cost[n] + (pt ? apart(pt, N.nodes[n]) : 0));
       return best < Infinity ? best : null;
     };
     nearMemo = { k, f };
@@ -946,6 +985,6 @@
   // After js/way-fixes.js changes (the audit), the walks are worked out again.
   function mended() { WALKS = null; LIGHT = null; nearMemo = { k: '', f: null }; lastGame = null; costs.clear(); POINTS.clear(); BY_POINT = new WeakMap(); }
 
-  SS.paths = { FAR, RIDE, ready, from, farFrom, svg, room, inside, sceneAt, walks, zoneAt, floors: () => Object.fromEntries([...FLOORS].sort(([a], [b]) => (a < b ? -1 : 1))), SHUT, doorName, mended, boxes: () => Object.fromEntries([...BOXES].sort(([a], [b]) => (a < b ? -1 : 1))), net: () => net() };
+  SS.paths = { DROPS, FAR, RIDE, ready, from, farFrom, svg, room, inside, sceneAt, walks, zoneAt, floors: () => Object.fromEntries([...FLOORS].sort(([a], [b]) => (a < b ? -1 : 1))), SHUT, doorName, mended, boxes: () => Object.fromEntries([...BOXES].sort(([a], [b]) => (a < b ? -1 : 1))), net: () => net() };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.paths;
 })();
