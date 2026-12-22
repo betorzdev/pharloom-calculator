@@ -7,15 +7,22 @@
    What uses it: the Map's route to 100% (js/route.js). It's meant for any way on the map (the way
    to one thing, the run of a save).
      ready(done)          loads js/shapes.js once (a <script>, as over file://), then done(ok)
-     from(a, lit, off)    the ways from point a ({ scene, x, y }, x and y in the map's pixels) for a
+     from(a, lit, off, shut)  the ways from point a ({ scene, x, y }, x and y in the map's pixels) for a
                           save's lit (its open stations, js/savefile.js) and off (the pieces its map
                           takes off, js/rooms.js mapView: a room as it isn't in that game, the Cradle
                           fallen before Act 3 or standing after): → { len(b), way(b) }
+                          shut (optional): what the save still has shut, 'scene|its name in the save'
+                          (scene in lower case) → { act, x, y }: act 'break' (a wall Hornet breaks as
+                          she goes), 'pull' (a lever or a plate at x, y: hers to pull when it's on her
+                          side) or 'shut' (a gate, a lock, a one-way wall). A piece of the room that
+                          parts it while shut (js/shapes.js cuts) makes a way through it dear: another
+                          is taken if there's any (SHUT), a wall on the way costs a little (OPENS)
                           len(b): how long the way to point b is, in the map's pixels (null: none);
                           way(b): → { runs: [[{ x, y }]], rides: [[p, q]], len } or null: the way
                           drawn, a run a line walked (its first point is a and its last b, as given),
                           a ride from p to q a jump (a station, the sea, the map drawing two sides
-                          of a door apart) that breaks it
+                          of a door apart) that breaks it; with shut, stops: [{ id, act, open, x, y }],
+                          the shut pieces it goes through, in order (open: Hornet opens it from her side)
      svg(points)          an SVG path through a run's points, its corners rounded within the room
      room(scene)          the scene's grid (null: the Map draws it no shape), for tests and checks
      sceneAt(p, off)      the room drawn at a point of the map (or the nearest within a few px), of
@@ -47,6 +54,8 @@
   const WALL = 2;      // how much dearer a cell by a wall is than one in the open (1 + WALL / cells to the wall)
   const SPECK = 80;    // cells: a part of a room's inside smaller than this is a door's box, not a place
   const EDGE = 12;     // what a cell on a line the Map draws costs, against 1 to 3 inside: crossed only when the game goes on there
+  const SHUT = 20000;  // what going through something shut costs, in map px: more than any way round it
+  const OPENS = 40;    // what breaking a wall or pulling a lever on the way costs
   const ZSNAP = 4;     // units of the game's terrain a point may lie off its free space
 
   /* ── Loading ── */
@@ -163,6 +172,22 @@
       const dear = new Float32Array(cw * ch);
       for (let i = 0; i < dear.length; i++) dear[i] = open[i] ? 1 + WALL / clear[i] : house[i] ? 1 + WALL : edge[i] ? EDGE : 0;
       for (let i = 0; i < open.length; i++) if (edge[i]) open[i] = 1;
+      /* A speck with a gap round it (Yarnaby's house in Wisp_03, its door drawn inside it) joins nothing:
+         left out, so its door is walked to from the room. */
+      const seen = new Uint8Array(open.length), specks = [];
+      let most = 0;
+      for (let i = 0; i < open.length; i++) {
+        if (!open[i] || seen[i]) continue;
+        const list = [i];
+        seen[i] = 1;
+        for (let k = 0; k < list.length; k++) {
+          const c = list[k], x = c % cw;
+          for (const j of [x > 0 ? c - 1 : -1, x < cw - 1 ? c + 1 : -1, c - cw, c + cw]) if (j >= 0 && j < open.length && open[j] && !seen[j]) { seen[j] = 1; list.push(j); }
+        }
+        most = Math.max(most, list.length);
+        if (list.length < SPECK) specks.push(list);
+      }
+      if (most >= SPECK) for (const i of specks.flat()) { open[i] = 0; dear[i] = 0; }
       g = { key, cx, cy, cw, ch, C, open, dear };
     }
     grids.set(key, g);
@@ -299,24 +324,25 @@
     const k = lower(scene);
     if (ZONES.has(k)) return ZONES.get(k);
     const S = shapes(), row = S && S.zones && S.zones[k], key = ROOM_KEY.get(k), r = key && M.ROOMS[key];
-    let z = null;
-    if (row && r && r[2] && r[3]) {
-      const [w, h, text] = row, lines = text.split('|'), W = Math.ceil(w), H = lines.length, cells = new Int8Array(W * H).fill(-1);
-      lines.forEach((line, y) => {
-        let x = 0;
-        for (const run of line ? line.split('.') : []) {
-          const [v, n] = run.split('*'), len = n ? parseInt(n, 36) : 1;
-          if (v !== '') cells.fill(parseInt(v, 36), y * W + x, y * W + Math.min(W, x + len));
-          x += len;
-        }
-      });
-      z = { w, h, W, H, cells, r };
-    }
+    const z = row && r && r[2] && r[3] ? parts(row, r) : null;
     ZONES.set(k, z);
     return z;
   }
-  function zoneAt(scene, p) {
-    const z = zones(scene);
+  // Rows of parts of a scene (js/shapes.js) as a grid of units over its room's box r.
+  function parts([w, h, text], r) {
+    const lines = text.split('|'), W = Math.ceil(w), H = lines.length, cells = new Int8Array(W * H).fill(-1);
+    lines.forEach((line, y) => {
+      let x = 0;
+      for (const run of line ? line.split('.') : []) {
+        const [v, n] = run.split('*'), len = n ? parseInt(n, 36) : 1;
+        if (v !== '') cells.fill(parseInt(v, 36), y * W + x, y * W + Math.min(W, x + len));
+        x += len;
+      }
+    });
+    return { w, h, W, H, cells, r };
+  }
+  const zoneAt = (scene, p) => partAt(zones(scene), p);
+  function partAt(z, p) {
     if (!z) return null;
     const ux = (p.x - z.r[0]) / z.r[2] * z.w, uy = (p.y - z.r[1]) / z.r[3] * z.h, x0 = Math.floor(ux), y0 = Math.floor(uy);
     let best = null, bd = Infinity;
@@ -328,6 +354,49 @@
       if (d < bd) { bd = d; best = v; }
     }
     return best;
+  }
+  /* What parts a scene while it's shut (js/shapes.js cuts): [{ ids, x, y (on the map), z (the parts it
+     leaves) }]. through(): what of it a walk from p to q goes through in this game (shut: from()'s):
+     the ones that leave p and q in two parts, still shut by every name the save has for them. */
+  const CUTS = new Map();
+  function cutsOf(scene) {
+    const k = lower(scene);
+    if (CUTS.has(k)) return CUTS.get(k);
+    const S = shapes(), key = ROOM_KEY.get(k), r = key && M.ROOMS[key], list = [];
+    if (S && r && r[2] && r[3]) for (const [ids, x, y, w, h, text] of (S.cuts && S.cuts[k]) || []) {
+      list.push({ ids: ids.map((id) => k + '|' + id), x: r[0] + (x / w) * r[2], y: r[1] + (1 - y / h) * r[3], z: parts([w, h, text], r), at: new Map() });
+    }
+    CUTS.set(k, list);
+    return list;
+  }
+  const side = (c, p) => { const id = p.x + ',' + p.y; if (!c.at.has(id)) c.at.set(id, partAt(c.z, p)); return c.at.get(id); };
+  function through(scene, p, q, shut) {
+    const out = [];
+    for (const c of cutsOf(scene)) {
+      if (!c.ids.every((id) => shut.has(id))) continue;
+      const a = side(c, p), b = side(c, q);
+      if (a === null || b === null || a === b) continue;
+      const how = c.ids.map((id) => ({ id, ...shut.get(id) }));
+      const h = how.find((x) => x.act === 'break') || how.find((x) => x.act === 'pull' && side(c, x) === a);
+      const s = h || how.find((x) => x.act === 'shut') || how[0];
+      out.push({ id: s.id, act: s.act, open: !!h, x: c.x, y: c.y });
+    }
+    return out;
+  }
+  // A walk's toll, kept per game (its shut) and walk: a route asks for the same ones from every stop.
+  const TOLLS = new WeakMap();
+  function toll(scene, p, q, shut) {
+    if (!shut || !shut.size) return 0;
+    let T = TOLLS.get(shut);
+    if (!T) TOLLS.set(shut, T = new Map());
+    let t = T.get(scene);
+    if (t === undefined) T.set(scene, t = cutsOf(scene).some((c) => c.ids.every((id) => shut.has(id))) ? new Map() : null);
+    if (!t) return 0;
+    let by = t.get(p);
+    if (!by) t.set(p, by = new Map());
+    let n = by.get(q);
+    if (n === undefined) by.set(q, n = through(scene, p, q, shut).reduce((k, x) => k + (x.open ? OPENS : SHUT), 0));
+    return n;
   }
   /* A door's name, as js/way-fixes.js gives it: the scene it leads to, and its point where the room
      has more than one to that scene. By its room and its point (ptKey). */
@@ -563,7 +632,7 @@
      solved, Dust_Maze_08_completed, is Sinner's Road's. */
   const MAZE = new Map();
   const maze = (scene) => { if (!MAZE.has(scene)) { const r = R.roomOf(scene); MAZE.set(scene, !!r && r.area === 'Dust Maze'); } return MAZE.get(scene); };
-  function from(a, lit, off) {
+  function from(a, lit, off, shut) {
     const A = { scene: R.graphScene(a.scene), x: a.x, y: a.y };
     const N = net(), hops = ridesOf(lit), walks = walksOut(), n0 = N.nodes.length;
     const cost = new Float64Array(n0).fill(Infinity), prev = new Int32Array(n0).fill(-1), done = new Uint8Array(n0), q = heap();
@@ -571,7 +640,7 @@
     const gone = new Uint8Array(n0);
     if (off && off.size) N.nodes.forEach((n, k) => { if (isOff(n.scene, off)) gone[k] = 1; });
     const go = (n, c, p) => { if (!gone[n] && c < cost[n]) { cost[n] = c; prev[n] = p; q.push(n, c); } };
-    for (const [n, k] of pointWalks(A.scene, A)) go(n, k, -1);
+    for (const [n, k] of pointWalks(A.scene, A)) go(n, k + toll(A.scene, A, N.nodes[n], shut), -1);
     while (q.size) {
       const [n, c] = q.pop();
       if (done[n] || c > cost[n]) continue;
@@ -579,16 +648,16 @@
       if (maze(N.nodes[n].scene) && !maze(A.scene)) continue;
       for (const [m, k] of N.out[n]) go(m, c + k, n);
       for (const [m, k] of hops.get(n) || []) go(m, c + k, n);
-      for (const [m, k] of walks[n] || []) if (!done[m]) go(m, c + k, n);
+      for (const [m, k] of walks[n] || []) if (!done[m]) go(m, c + k + toll(N.nodes[n].scene, N.nodes[n], N.nodes[m], shut), n);
     }
     // The best node of b's room to walk to b from, and what it all costs.
     const end = (b) => {
       let B = SCENE_OF.get(b);
       if (!B || B.at !== b.scene) { B = { scene: R.graphScene(b.scene), x: b.x, y: b.y, at: b.scene }; SCENE_OF.set(b, B); }
       if (!A.scene || !B.scene) return null;
-      let best = A.scene === B.scene ? { n: -1, c: walkCost(A.scene, A, B) } : null;
+      let best = A.scene === B.scene ? { n: -1, c: walkCost(A.scene, A, B) + toll(A.scene, A, B, shut) } : null;
       for (const [n, k] of pointWalks(B.scene, B)) {
-        const c = cost[n] + k;
+        const c = cost[n] + k + (cost[n] + k < Infinity ? toll(B.scene, N.nodes[n], B, shut) : 0);
         if (c < Infinity && (!best || c < best.c)) best = { n, c };
       }
       return best && { ...best, B };
@@ -600,10 +669,11 @@
         if (!e) return null;
         const chain = [];
         for (let n = e.n; n >= 0; n = prev[n]) chain.unshift(n);
-        const runs = [[a]], rides = [];
+        const runs = [[a]], rides = [], stops = [];
         let last = { scene: A.scene, p: a };
         const door = (p) => ({ x: p.x, y: p.y, door: true });
         const walkTo = (scene, p, node) => {
+          if (shut && shut.size) stops.push(...through(scene, last.p, p, shut));
           // No way through the room's drawing: dotted, as the Map doesn't show it (the drawing has a gap,
           // the scene isn't drawn), but a step to a point just off it.
           const w = inside(scene, last.p, p), run = runs[runs.length - 1];
@@ -623,7 +693,7 @@
         walkTo(e.B.scene, b);
         const scenes = [A.scene, ...chain.map((n) => N.nodes[n].scene), e.B.scene].filter((s, i, l) => s !== l[i - 1]);
         const grids = scenes.map(room).filter(Boolean);
-        return { runs: runs.map((r) => pull(tidy(undoor(r, grids)), grids)).filter((r) => r.some((p) => apart(p, r[0]) > 0.5)), rides, len: e.c, scenes };
+        return { runs: runs.map((r) => pull(tidy(undoor(r, grids)), grids)).filter((r) => r.some((p) => apart(p, r[0]) > 0.5)), rides, len: e.c, scenes, stops };
       },
     };
   }
@@ -783,6 +853,6 @@
   // After js/way-fixes.js changes (the audit), the walks are worked out again.
   function mended() { WALKS = null; costs.clear(); POINTS.clear(); BY_POINT = new WeakMap(); }
 
-  SS.paths = { FAR, RIDE, ready, from, svg, room, inside, sceneAt, walks, zoneAt, doorName, mended, net: () => net() };
+  SS.paths = { FAR, RIDE, ready, from, svg, room, inside, sceneAt, walks, zoneAt, SHUT, doorName, mended, net: () => net() };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.paths;
 })();

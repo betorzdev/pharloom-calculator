@@ -138,3 +138,26 @@ test('every door js/way-fixes.js names is still a door of its room', () => {
   for (const scene of Object.keys(FIXES.seen || {})) if (!G[scene]) stale.push(`seen ${scene}`);
   assert.deepEqual(stale, [], 'js/way-fixes.js names a door its room no longer has: look at the room again in the audit');
 });
+
+test('what a save has shut: gone round if there is a way, else the way says where it stops', () => {
+  const SP = require('../js/spots.js'), lit = M.PINS.map((p) => p[0] + ' ' + p[3]);
+  assert.ok(Object.keys(S.cuts).length > 100, `${Object.keys(S.cuts).length} scenes with something that parts them`);
+  const pin = M.PINS.find((p) => p[0] === 'ventrica' && p[3] === 'Under_22'), a = { scene: 'Under_22', x: pin[1], y: pin[2] };
+  const at = (key, scene) => ({ scene, x: SP.XY[key][0], y: SP.XY[key][1] });
+  const go = (b, id, act) => P.from(a, lit, null, id && new Map([[id, { act, x: 0, y: 0 }]])).way(b);
+  // The Underworks' one-way wall: round it by Whiteward; one she breaks, straight on.
+  const wall = 'under_08|One Way Wall', b = at('extra:18', SP.EXTRAS[18][3]);
+  const free = go(b), round = go(b, wall, 'shut'), broken = go(b, wall, 'break');
+  assert.deepEqual([free.stops, round.stops], [[], []]);
+  assert.ok(round.len > free.len && round.len < P.SHUT, 'the way round is longer');
+  assert.deepEqual(broken.stops.map((s) => [s.id, s.open]), [[wall, true]]);
+  assert.ok(broken.len > free.len && broken.len < round.len);
+  // The Deep Docks' church: its lever is the only way down to the Abyss.
+  const lever = 'dock_06_church|Song_lever_side', down = go(at('arts:silk-soar', 'Abyss_08'), lever, 'shut');
+  assert.deepEqual(down.stops.map((s) => [s.id, s.open]), [[lever, false]]);
+  assert.ok(down.len >= P.SHUT);
+});
+
+test('a door drawn in a little house apart from its room is walked to (Yarnaby\'s, in Wisp_03)', () => {
+  assert.ok(P.inside('Wisp_03', { x: 1283.1, y: 1135.5 }, { x: 1398.3, y: 1132.7 }));
+});

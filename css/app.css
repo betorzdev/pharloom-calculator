@@ -3060,6 +3060,9 @@ html:has(.mp.is-full) { overflow: hidden; }
 .rt-ride { stroke: var(--silk); stroke-width: 1.2px; stroke-linecap: round; stroke-dasharray: 2 4; opacity: .55; }
 .rt :is(.rt-way, .rt-ride).is-later { stroke-width: 1.4px; opacity: .38; filter: none; }
 .rt-stn circle { stroke: var(--silk); stroke-width: .06px; fill: var(--scene-bg); }
+.rt-here circle { stroke: var(--silk); stroke-width: .07px; fill: var(--scene-bg); }
+.rt-here circle + circle { fill: var(--silk); stroke: none; }
+.rt-name { font-family: var(--font-body); font-size: .56px; dominant-baseline: middle; fill: var(--ink-strong); stroke: var(--scene-bg); stroke-width: .18px; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
 .rt-n { pointer-events: none; }
 .rt-n circle { fill: var(--silk); stroke: var(--scene-bg); stroke-width: .05px; }
 .rt-n text { font-family: var(--font-num); font-size: .38px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; fill: var(--scene-bg); }
@@ -3359,6 +3362,7 @@ button.mp-chip:is(:hover, :focus-visible) { border-color: var(--accent-line); ba
   .mp-find.mp-focus { flex-wrap: wrap; width: auto; max-width: none; padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); }
   .mp.is-full .mp-find.mp-focus { right: var(--sp-3); padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); }
   .mp-focus-t { flex-basis: 100%; min-height: calc(var(--ctl-sm) - var(--sp-1)); padding-right: calc(var(--ctl-sm) * (3 + var(--rt-n, 0)) + var(--sp-2)); }
+  .mp:has(.rn-mode) .mp-focus-t { padding-right: calc(var(--ctl-sm) * (4 + var(--rt-n, 0)) + var(--sp-2)); }   /* and «Your run» among the zoom's */
   .rt-what { display: none; }
   .mp-focus-t > span { overflow: visible; white-space: normal; }
   .mp-focus-dot { display: none; }

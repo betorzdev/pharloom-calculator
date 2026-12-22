@@ -1058,6 +1058,17 @@ caravan) is a dotted arc between two rings. The line names it, how many stops an
 wait (not on a phone), and ‹ › goes through the next five. The thread button again, «Return to
 the map», Esc or any switch end it; with nothing of the 100% left there is no button.
 
+**The way to one thing.** Every mark's card ends in «Way there»: a focus on that mark and what's on
+the way to it. The silk thread goes from Hornet to it as the route's does, and each station it rides
+stands on it with its name. What your save still has shut is gone round when there's another way;
+when there isn't, the thread is bright up to the first gate, lock, one-way wall or lever out of
+reach, whose mark stands there named, and faint after it. A wall to break, or a lever on your side,
+is marked and doesn't dim it. It knows what's shut from the game's own colliders (which gate or wall
+really parts a room) and the save; it doesn't know which abilities a jump asks for: the card's Needs
+say those. With no save (or with Hornet nowhere on the Map) it asks where you are: a tap on the map
+says it, another moves it, and it's remembered while the page is open. With no way at all (an island
+with no boat) the line says so. The route to 100% goes round what's shut too.
+
 Pharloom as the game's own map screen draws it for your game, piece by piece and by its own
 rules, taken from its files and its code, in a dim tone, with Hornet sitting at her bench, her feet
 where the bench's own feet are in the game's files (not on the game's bench pin, which it sets by
@@ -1717,7 +1728,7 @@ The visit counter is [Footworn](https://github.com/betorzdev/footworn) (`track()
 Cloudflare Worker in Western Europe. It sets no cookies, keeps no IP, and stores one row per visit
 with nothing that names you: the page, referrer host, browser and system families, screen width,
 language, country and the site's events (`screen` with `view` and `lang`, `lang`, `error` with
-`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `route` with `from` (the route to 100% opened: `map`, the thread in the Map's tools; `progress`, the pin beside «Nearest first»), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs), `tabs` (the stop at the end of a phone's tabs, from 21 December 2026; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
+`part`, `msg` (the first 64 characters of what went wrong) and `at` (the script and line), `sister` with `to` (the other site's id), `sea` with `at` (Sea of Sorrow's link pressed: `header`, the line under the title; `home`, the front page's band), `way` with `layer` and `save` (the way to a mark opened from its card: which kind, and 1 with a save), `route` with `from` (the route to 100% opened: `map`, the thread in the Map's tools; `progress`, the pin beside «Nearest first»), `support` with `at` (which donation link was clicked: `header`, `bar` (the plaque at the right of the tabs), `tabs` (the stop at the end of a phone's tabs, from 21 December 2026; `frame`, the flea on the screen's frame, until 12 December 2026), `ask` (the plaque under Your 100%), `footer`, `about` (the About block's answer) or `other`), `share` with `via` (how the site was sent: `sheet`, the phone's own; `copy`, `whatsapp`, `telegram`, `reddit` or `x`; until 14 December 2026, plain: the link copied), `github` with `at` (which of the repo's links: `header`, `footer` ("Code on GitHub"), `star`, `issue` or `other`), `import-bad` (a file refused) with `why` (`unreadable`, `notSave`, or `io` when the browser could not read it), `ext` (its extension, `none` without one) and `kind` (`user`, `restore`, `shared` or `other`; never the name), `phone-arrive` with `result` (`ok`: into an empty profile, `same`: its own profile
 again, `ask`: all four full and the question shown, `stale`: the computer's page is of another
 version, `bad`: the code can't be read, `old`: the browser can't inflate it) and `via` (`qr` or
 `link`, by the hash's `n=` or `g=`), `phone-pick` with `via` (a profile picked after `ask`, or

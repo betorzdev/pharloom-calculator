@@ -8,7 +8,7 @@
                                 on the map); stops: [{ id, places: [{ key, scene, x, y }] }];
                                 dist(a, b): how far, null with no way. → { legs: [{ stop, place }],
                                 none: [stop] } (none: no way there)
-     distances(lit, off)        dist by js/paths.js (off: the pieces the game's map takes off, js/rooms.js mapView) (the way Hornet walks, in the map's pixels, a ride
+     distances(lit, off, shut)  dist by js/paths.js (off: the pieces the game's map takes off, js/rooms.js mapView; shut: what the save has shut, js/paths.js from) (the way Hornet walks, in the map's pixels, a ride
                                 a fixed cost), and from(a), the ways from a place, kept for each place */
 (() => {
   'use strict';
@@ -21,12 +21,12 @@
   const GAIN = 20;   // map px a move has to save to be made (less is churn: a room's width is 50 to 300)
   const NONE = 1e9;
 
-  function distances(lit, off) {
+  function distances(lit, off, shut) {
     const froms = new Map(), byPlace = new WeakMap();
     const from = (a) => {
       if (byPlace.has(a)) return byPlace.get(a);
       const k = `${a.scene}|${a.x},${a.y}`;
-      if (!froms.has(k)) froms.set(k, P.from(a, lit, off));
+      if (!froms.has(k)) froms.set(k, P.from(a, lit, off, shut));
       byPlace.set(a, froms.get(k));
       return froms.get(k);
     };
