@@ -2340,6 +2340,15 @@ Slab's), which part no room. Also mended: a door drawn in a little house apart f
 ridden to, not walked (Yarnaby's; 26 rooms had such a pair). A route for any
 group came the same day (step 6r). Next: Your run through the doors.
 
+*Drops* (22 December 2026, fix/one-way-drops). Every walk went both ways, so a way climbed the shaft from
+Bilewater to the Whispering Vaults, a one-way drop. The game marks the walls Hornet can't cling to
+(NonSlider), so a sweep of the 590 scenes simulated her climb from door to door (floors, walls, water,
+updrafts, hooks and bounce pods, a jump of 10 units, then of 14 to leave out the near misses), and each room left was
+drawn and looked at: 14 lines in `js/paths.js` DROPS, under which there's no walk to over it. Eight are
+climbed by Silk Soar (`litOf`'s 'soar'), as its FSM has it: charged on the ground, straight up; six never.
+Not kept: doubtful ones (the Fort's Bay_Fort_06, where hooks may help). By hand: after a patch that
+redraws a room, its row is read again.
+
 *Nearest, by the way there* (22 December 2026, feat/nearest-by-way). The lists that go by nearness (Progress's
 «Nearest first» and its steps, the Journal's nearest place, a group's order on the Map, a reelbug's waters)
 counted rooms, a big one as much as a corridor: against the way finder, 10 to 20% of the pairs of things came the

@@ -122,10 +122,11 @@ test('a point is in the room its game has: before Act 3 the Cradle stands, after
   const top = { x: 1370, y: 330 };   // the top of the Cogwork Core's shaft, under the Cradle: two rooms drawn on top of each other
   assert.equal(P.sceneAt(top, free).scene, 'Cog_09');
   assert.equal(P.sceneAt(top, act3).scene, 'Cog_09_Destroyed');
-  // Standing, Cog_09 is a dead end: the Cradle is the lift's, from the foot of the Core. Fallen, it's straight up.
-  const lit = M.PINS.map((p) => p[0] + ' ' + p[3]);
+  // Standing, Cog_09 is a dead end: the Cradle is the lift's, from the foot of the Core. Fallen, it's straight up, by Silk Soar.
+  const lit = [...M.PINS.map((p) => p[0] + ' ' + p[3]), 'soar'];
   const up = P.from(P.sceneAt(top, act3), lit, act3).way(P.sceneAt({ x: 1370, y: 240 }, act3));
   assert.deepEqual(up.scenes, ['Cog_09_Destroyed', 'Song_Tower_Destroyed', 'Cradle_01_Destroyed']);
+  assert.equal(P.from(P.sceneAt(top, act3), [], act3).way(P.sceneAt({ x: 1370, y: 240 }, act3)), null, 'no way up without it');
   const lift = P.from(P.sceneAt(top, free), lit, free).way({ scene: 'Tube_Hub', x: 1420, y: 255 });
   assert.ok(lift.scenes.includes('Cog_Dancers') && lift.rides.length === 1, lift.scenes.join(' > '));
 });
@@ -151,6 +152,21 @@ test('the Abyss: in by the bell alone, out by the climb till Spell Seeker, then 
   assert.equal(steps('Dock_04', 'Abyss_06', escape), null);
   assert.ok(steps('Abyss_06', 'Dock_04', escape) > 0 && steps('Dock_04', 'Abyss_06', mended) > 0);
   for (const s of new Set(R.ABYSS.flatMap(([, a, b]) => [a, b]))) assert.equal(G[s].length, 1, s);
+});
+
+test('a drop is a way down, and up only by what climbs it (js/paths.js DROPS)', () => {
+  for (const [s, h, y] of P.DROPS) assert.ok(M.ROOMS[s] && G[s] && y > 0 && y < h, s);
+  const mid = (s) => { const r = M.ROOMS[s]; return { scene: s, x: r[0] + r[2] / 2, y: r[1] + r[3] / 2 }; };
+  const go = (a, b, lit) => { const w = P.from(mid(a), lit).way(mid(b)); return w && w.scenes.join(' > '); };
+  // The Whispering Vaults to Bilewater: up it, nothing climbs, Silk Soar neither.
+  assert.equal(go('Library_07', 'Shadow_20', []), 'Library_07 > Shadow_22 > Shadow_20');
+  for (const lit of [[], ['soar'], R.everyLit()]) assert.ok(!go('Shadow_20', 'Library_07', lit).includes('Shadow_22'));
+  // The shaft over Bone Bottom: up by the Wormways until Silk Soar.
+  assert.equal(go('Crawl_01', 'Bonetown', []), 'Crawl_01 > Aspid_01 > Bonetown');
+  assert.ok(go('Bonetown', 'Crawl_01', []).includes('Crawl_04'));
+  assert.equal(go('Bonetown', 'Crawl_01', ['soar']), 'Bonetown > Aspid_01 > Crawl_01');
+  assert.ok(R.litOf({ lit: [], arts: ['silk-soar'], quests: [] }).includes('soar'));
+  assert.ok(!R.litOf({ lit: [], arts: [], quests: [] }).includes('soar'));
 });
 
 test('every piece the Map draws is some room the way finder walks (the Slab shaft\'s middle, Slab_03b, was none)', () => {

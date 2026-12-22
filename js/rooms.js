@@ -138,18 +138,20 @@
     ['bell mended', 'Room_Diving_Bell_Abyss_Fixed', 'Room_Diving_Bell'],
   ];
   const CLIMB = ['climb', 'Abyss_09', 'Dock_06_Church'];
-  // What a game has open to travel by: its pins lit (savefile's lit) and its ways of the Abyss.
+  // What a game has open to travel by: its pins lit (savefile's lit), its ways of the Abyss, and 'soar',
+  // Silk Soar, for the shafts nothing else climbs (js/paths.js DROPS).
   function litOf(g) {
     if (!g) return [];
     const flower = !!g.everbloom, out = [...(g.lit || [])];
     if (flower) out.push('bell mended');
     else if (!(g.arts || []).includes('silk-soar')) out.push('bell down');
+    if ((g.arts || []).includes('silk-soar')) out.push('soar');
     if (!flower && !(g.quests || []).includes('Black Thread Pt4 Return')) out.push('climb');
     return out;
   }
   // Every one there is, for the way finder's nodes and its tool with no game. Not the ways only a part
   // of the story has: the bell mended and the climb shut, as the world stays.
-  const everyLit = () => [...M.PINS, ...SEA].map((p) => p[0] + ' ' + p[3]).concat(Object.values(BOAT).filter(Boolean), 'bell mended');
+  const everyLit = () => [...M.PINS, ...SEA].map((p) => p[0] + ' ' + p[3]).concat(Object.values(BOAT).filter(Boolean), 'bell mended', 'soar');
   /* The scene Hornet is in for a game: her bench's (respawnScene), but inside the Seaswimmer, whose
      own (Bay_Submersible) is on no map, the place it's moored at. By the game's rule (1.1.33339,
      read on 12-Dec-2026): GameMap.GetSceneName takes Bay_Submersible for the scene of the save's
