@@ -2315,6 +2315,13 @@ share of a way off the drawing under 1%, every drawn piece a room's). Left: the 
 on a phone, 1.5 s against 0.4 s before (only the next five legs need the fine way); Albert's audit
 of the 230 rooms; the Fort's Bay_Fort_08 to 13 crosses rock where the game joins them.
 
+*In and out of the Abyss* (22 December 2026, fix/abyss-ways). The ways went down the escape's shaft
+and up it for ever, and the diving bell joined nothing (its ride's scene is a variable, which
+`tools/extract-graph.py` leaves out). Read in the scenes' objects: the bell goes down until Silk Soar
+is had, then there's none below until the Everbloom, when it goes both ways; the shaft (Abyss_09) is
+climbed until Spell Seeker is done, when a wall of rubble shuts its foot, and never gone down (lava).
+`js/rooms.js` ABYSS, CLIMB and `litOf(g)`, which every count and way takes instead of the save's `lit`.
+
 The Flea Caravan is no transport (22 December 2026): its Spa is one scene with a door at each of the
 four stops, and the ways, the route and the counts of rooms went through it from a stop to another.
 The game's way out of it is the one Hornet came in by, and each move of the caravan happens once: a

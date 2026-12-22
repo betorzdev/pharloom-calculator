@@ -128,6 +128,29 @@ test('a point is in the room its game has: before Act 3 the Cradle stands, after
   assert.ok(lift.scenes.includes('Cog_Dancers') && lift.rides.length === 1, lift.scenes.join(' > '));
 });
 
+test('the Abyss: in by the bell alone, out by the climb till Spell Seeker, then by the mended bell', () => {
+  const act3 = R.mapView({ act: 3, mapFlags: ['act3MapUpdated'], mapped: [], mappedRead: true }).off;
+  const deep = P.sceneAt({ x: 1130, y: 1905 }, act3), docks = P.sceneAt({ x: 1400, y: 1590 }, act3);
+  const game = (o) => ({ lit: [], arts: ['silk-soar'], quests: [], everbloom: false, ...o });
+  const go = (a, b, g) => { const w = P.from(a, R.litOf(g), act3).way(b); return w && w.scenes; };
+  const first = game({ arts: [] }), escape = game({}), shut = game({ quests: ['Black Thread Pt4 Return'] });
+  const mended = game({ quests: ['Black Thread Pt4 Return'], everbloom: true });
+  assert.ok(go(docks, deep, first).includes('Room_Diving_Bell_Abyss'));
+  assert.ok(go(deep, docks, escape).includes('Abyss_09'));
+  assert.equal(go(docks, deep, escape), null, 'the bell is gone, and the shaft is no way down');
+  assert.equal(go(docks, deep, shut), null);
+  assert.equal(go(deep, docks, shut), null, 'rubble in the shaft');
+  for (const [a, b] of [[docks, deep], [deep, docks]]) {
+    const s = go(a, b, mended);
+    assert.ok(s.includes('Room_Diving_Bell_Abyss_Fixed') && !s.includes('Abyss_09'), s.join(' > '));
+  }
+  // The rooms counted agree (js/rooms.js walk), and a bell's room has one door, where its ride starts.
+  const steps = (a, b, g) => R.steps(a, b, null, R.walk(a, R.litOf(g)));
+  assert.equal(steps('Dock_04', 'Abyss_06', escape), null);
+  assert.ok(steps('Abyss_06', 'Dock_04', escape) > 0 && steps('Dock_04', 'Abyss_06', mended) > 0);
+  for (const s of new Set(R.ABYSS.flatMap(([, a, b]) => [a, b]))) assert.equal(G[s].length, 1, s);
+});
+
 test('every piece the Map draws is some room the way finder walks (the Slab shaft\'s middle, Slab_03b, was none)', () => {
   const used = new Set(Object.keys(G).map((sc) => R.roomOf(sc)).filter(Boolean).map((r) => R.roomPiece(r.scene).toLowerCase()));
   // Drawn for no scene (tools/gen-shapes.js names them): the Fort's shell, a bridge, Act 3's Cog_11_Destroyed.
