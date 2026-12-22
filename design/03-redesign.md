@@ -3568,4 +3568,5 @@ Built in `js/app-map.js` (`mapFocusWay`, `groupStops`, `groupOn`, `legendGroup`)
 Found building it: a creature of a gauntlet won or of another Act isn't in its room, so it waits; and 326 stops
 (the caches and the walls) took 1.8 s, so a route goes to the nearest 40 (`js/route.js` nearest).
 
-Asked for by Albert the same day, next: a list of one's own (things added from their cards), one more group.
+A list of one's own (things added from their cards, one more group) was drawn the same day with the game's map
+markers (`154-markers-variants.html`, not kept) and dropped by Albert: too confusing for who visits the site.
