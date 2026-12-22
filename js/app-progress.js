@@ -1490,7 +1490,7 @@
       </div>${w ? `<span class="pg-sort"><div class="seg pg-seg" role="group" aria-label="${esc(t('pgOrder'))}">
         <button type="button" data-act="pgSort" data-value="act" aria-pressed="${!prefs.pgNear}">${esc(t('pgByAct'))}</button>
         <button type="button" data-act="pgSort" data-value="near" aria-pressed="${!!prefs.pgNear}">${esc(t('pgNear'))}</button>
-      </div>${own && App.mapRouteCan && App.mapRouteCan() ? `<button type="button" class="pg-route" data-act="mapRoute" aria-label="${esc(t('mapRoute'))}" title="${esc(t('mapRoute'))}">${App.pin}</button>` : ''}</span>` : ''}` : '';
+      </div>${own && App.mapRouteCan && App.mapRouteCan(true) ? `<button type="button" class="pg-route" data-act="mapRoute" aria-label="${esc(t('mapRoute'))}" title="${esc(t('mapRoute'))}">${App.pin}</button>` : ''}</span>` : ''}` : '';
     const theirs = own ? Math.round((App.gameMeta() || {}).completion || 0) : null;
     // The figure alone (Albert: no label, no «it matches»); a line only when the game's figure differs.
     // In a ring that fills with it, as the Journal's Memento (design/20-progress-total-variants.html, A).
@@ -1610,7 +1610,7 @@
       if (b) b.focus({ preventScroll: true });
     },
     // A step's «See on the map»: the Map on what's left of it (js/app-map.js App.mapFocus).
-    pgFocus(node) { const f = FOCUS.get(node.dataset.value); if (f && f.keys.length) App.mapFocus(f.keys, f.name); },
+    pgFocus(node) { const f = FOCUS.get(node.dataset.value); if (f && f.keys.length) App.mapFocusWay(f.keys, f.name); },
     pgSays(node) {
       const q = document.getElementById(node.getAttribute('aria-controls'));
       if (!q) return;

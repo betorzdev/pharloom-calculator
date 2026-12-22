@@ -8,6 +8,8 @@
                                 on the map); stops: [{ id, places: [{ key, scene, x, y }] }];
                                 dist(a, b): how far, null with no way. → { legs: [{ stop, place }],
                                 none: [stop] } (none: no way there)
+     nearest(start, stops, dist)  → { stops, cut }: a long group's MOST nearest to where she is (cut: how
+                                many there are a way to, 0 when none is left out); those with no way stay in
      distances(lit, off, shut)  dist by js/paths.js (off: the pieces the game's map takes off, js/rooms.js mapView; shut: what the save has shut, js/paths.js from) (the way Hornet walks, in the map's pixels, a ride
                                 a fixed cost), and from(a), the ways from a place, kept for each place */
 (() => {
@@ -20,6 +22,7 @@
   const BUDGET = 200;   // ms Or-opt may take
   const GAIN = 20;   // map px a move has to save to be made (less is churn: a room's width is 50 to 300)
   const NONE = 1e9;
+  const MOST = 40;   // stops of a route (326 rosary caches and walls took 1.8 s on a desktop, and no one follows them)
 
   function distances(lit, off, shut) {
     const froms = new Map(), byPlace = new WeakMap();
@@ -32,6 +35,14 @@
     };
     const dist = (a, b) => from(a).len(b);
     return { from, dist };
+  }
+
+  function nearest(start, stops, dist, most = MOST) {
+    const far = new Map(stops.map((s) => [s, Math.min(...s.places.map((p) => dist(start, p) ?? NONE))]));
+    const some = stops.filter((s) => far.get(s) < NONE);
+    if (some.length <= most) return { stops, cut: 0 };
+    const kept = new Set([...some].sort((a, b) => far.get(a) - far.get(b)).slice(0, most));
+    return { stops: stops.filter((s) => kept.has(s) || far.get(s) >= NONE), cut: some.length };
   }
 
   function order(start, stops, dist, budget = BUDGET) {
@@ -83,6 +94,6 @@
     return { legs: r, none };
   }
 
-  SS.route = { NEXT, BUDGET, distances, order };
+  SS.route = { nearest, MOST, NEXT, BUDGET, distances, order };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.route;
 })();
