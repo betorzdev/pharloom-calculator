@@ -60,10 +60,11 @@
   function nearest(e, g) {
     const from = R.sceneIn(g);
     if (!from) return null;
-    if (!walked || walked.from !== from) walked = { from, w: R.walk(from, g.lit) };
+    const lit = R.litOf(g), k = [from, ...lit].join('|');
+    if (!walked || walked.k !== k) walked = { k, w: R.walk(from, lit) };
     let best = null;
     for (const [scene] of roomsOf(e)) {
-      const n = R.steps(from, scene, g.lit, walked.w);
+      const n = R.steps(from, scene, null, walked.w);
       if (n != null && (!best || n < best.n)) best = { n, place: placeOf(scene) };
     }
     return best;

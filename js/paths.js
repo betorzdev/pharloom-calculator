@@ -8,7 +8,7 @@
    to one thing, the run of a save).
      ready(done)          loads js/shapes.js once (a <script>, as over file://), then done(ok)
      from(a, lit, off)    the ways from point a ({ scene, x, y }, x and y in the map's pixels) for a
-                          save's lit (its open stations, js/savefile.js) and off (the pieces its map
+                          save's lit (what it has open to travel by, js/rooms.js litOf) and off (the pieces its map
                           takes off, js/rooms.js mapView: a room as it isn't in that game, the Cradle
                           fallen before Act 3 or standing after): → { len(b), way(b) }
                           len(b): how long the way to point b is, in the map's pixels (null: none);
@@ -436,7 +436,7 @@
   // The nodes and the doors' edges, the same for every game (the rides are a game's: from()).
   function net() {
     if (NET) return NET;
-    const nodes = [], at = new Map(), byScene = new Map(), out = [];
+    const nodes = [], at = new Map(), byScene = new Map(), out = [], climbs = [];
     const node = (scene, p) => {
       const id = `${scene}|${Math.round(p.x * 10)},${Math.round(p.y * 10)}`;
       if (at.has(id)) return at.get(id);
@@ -450,10 +450,19 @@
     };
     for (const [a, bs] of Object.entries(G)) {
       for (const b of bs) {
-        if (R.shut(a, b)) continue;
+        const climb = R.isClimb(a, b);
+        if (R.shut(a, b) && !climb) continue;
         const outs = DOORS[lower(a) + '>' + lower(b)] || [], ins = DOORS[lower(b) + '>' + lower(a)];
         const pairs = outs.length ? outs.map(([x, y]) => [{ x, y }, nearest(ins, { x, y })]) : ins ? [[null, nearest(ins, { x: ins[0][0], y: ins[0][1] })]] : [[null, null]];
         for (let [o, i] of pairs) {
+          /* The climb out of the Abyss, open by a game's key (js/rooms.js CLIMB), one way: its ends are
+             nodes for every game, its edge ridesOf's. The Map draws its long shaft shorter than it is,
+             the church by its foot: what isn't drawn, from the shaft's top to the church, is climbed too. */
+          if (climb) {
+            const foot = a === R.CLIMB[1] ? i : o, top = a === R.CLIMB[1] ? o : i, n = node(a, foot), m = node(b, foot);
+            if (a === R.CLIMB[1]) climbs.push([n, m, apart(foot, top)]);
+            continue;
+          }
           /* The two sides of a doorway far apart: the map draws the rooms elsewhere than the scenes meet
              (Abyss_09, the long shaft, has its door to Dock_06_Church at its top, the church drawn by its
              foot). One side drawn inside the other's room is where to cross; else it's a ride. */
@@ -484,12 +493,12 @@
     /* Every ride's ends are nodes, whether a game has them open or not (so the nodes, and the walks
        between them js/shapes.js keeps, are the same for every game): the stations' pins, and the
        sea's stops with every one lit, the Seaswimmer's and the Boatbug's (js/rooms.js seaRides). */
-    const all = [...M.PINS, ...(R.SEA || [])].map((p) => p[0] + ' ' + p[3]).concat(Object.values(R.BOAT || {}).filter(Boolean));
+    const all = R.everyLit();
     for (const [kind, list] of Object.entries(R.stationsOf(all))) for (const sc of list) { const p = stationAt(sc, kind); if (p) node(sc, p); }
     for (const lit of [all, all.filter((k) => k !== 'seaswimmer Bay_Submersible')]) {
       for (const [a, bs] of R.seaRides(lit)) for (const sc of [a, ...bs]) { const p = stationAt(sc); if (p) node(sc, p); }
     }
-    NET = { nodes, byScene, out, node };
+    NET = { nodes, byScene, out, node, climbs };
     return NET;
   }
   const RIDES = new Map();
@@ -514,6 +523,10 @@
       return next.flatMap((c) => on(c, seen));
     };
     for (const [a, bs] of sea) if (stationAt(a)) for (const b of bs) for (const c of on(b, new Set())) if (c !== a) ride(a, c);
+    // The Abyss's: its bells, each from its room's only door (they're on no map), and the climb.
+    const on1 = (k) => (lit || []).includes(k), add = (n, e) => list.set(n, [...(list.get(n) || []), e]);
+    for (const [k, a, b] of R.ABYSS) if (on1(k)) add(N.byScene.get(a)[0], [N.byScene.get(b)[0], RIDE, 1]);
+    if (on1(R.CLIMB[0])) for (const [n, m, c] of N.climbs) add(n, [m, c, 0]);
     RIDES.set(id, list);
     return list;
   }

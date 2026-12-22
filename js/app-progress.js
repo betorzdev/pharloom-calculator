@@ -1479,8 +1479,8 @@
     const g = own || (free ? freeView(free) : null);
     marking = !!free;
     const mine = own || (free ? { ...g, act: free.act, doubleJump: g.arts.includes('faydown-cloak') } : null);
-    const from = R.sceneIn(g), w = from ? R.walk(from, g.lit) : null;
-    away = (scene) => (w ? R.steps(from, scene, g.lit, w) : null);
+    const from = R.sceneIn(g), w = from ? R.walk(from, R.litOf(g)) : null;
+    away = (scene) => (w ? R.steps(from, scene, null, w) : null);
     cur = g;
     const all = things(g);
     const c = g ? CP.count(g) : null;
