@@ -2338,7 +2338,7 @@ author's 94 saves: of 58,329 things already had, none is behind something it say
 the abilities a jump asks for; doors the save keeps by a flag alone; locks on a doorway itself (the
 Slab's), which part no room. Also mended: a door drawn in a little house apart from its room was
 ridden to, not walked (Yarnaby's; 26 rooms had such a pair). A route for any
-group came the same day (step 6r). Next: a list of one's own, «nearest first» by real distance, Your run through the doors.
+group came the same day (step 6r). Next: «nearest first» by real distance, Your run through the doors.
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
