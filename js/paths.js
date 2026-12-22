@@ -590,6 +590,7 @@
       if (done[n] || c > cost[n]) continue;
       done[n] = 1;
       if (maze(N.nodes[n].scene) && !maze(A.scene)) continue;
+      if (R.deadEnd(N.nodes[n].scene, A.scene)) continue;   // the Flea Caravan's Spa: no way from a stop to another
       for (const [m, k] of N.out[n]) go(m, c + k, n);
       for (const [m, k] of hops.get(n) || []) go(m, c + k, n);
       for (const [m, k] of walks[n] || []) if (!done[m]) go(m, c + k, n);

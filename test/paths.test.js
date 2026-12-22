@@ -101,6 +101,20 @@ test('a ride breaks the way: two Bellway stations, both open', () => {
   assert.ok(w.len < P.RIDE + 70, `${w.len}: the ride, and a step down from each pin at most`);
 });
 
+test('the Flea Caravan is no transport: no way goes from one of its stops to another through its Spa', () => {
+  const lit = M.PINS.map((p) => p[0] + ' ' + p[3]), stops = ['Bone_10', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05'];
+  for (const open of [[], lit]) for (const a of stops) {
+    const F = P.from(pointIn(a), open), w = R.walk(a, open);
+    assert.ok(w.has('Room_Caravan_Spa'), `${a}: the Spa itself is still reached`);
+    for (const b of stops) if (b !== a) {
+      const way = F.way(pointIn(b));
+      assert.ok(!way || !way.scenes.includes('Room_Caravan_Spa'), `${a} to ${b}: ${way && way.scenes.join(' > ')}`);
+      assert.ok(!(R.path(a, b, open, w) || []).includes('Room_Caravan_Spa'), `${a} to ${b}, in rooms`);
+      if (open === lit) assert.ok(way, `${a} to ${b}: a way without the caravan`);
+    }
+  }
+});
+
 test('a point is in the room its game has: before Act 3 the Cradle stands, after it the fallen one', () => {
   const free = R.mapView(null).off, act3 = R.mapView({ act: 3, mapFlags: ['act3MapUpdated'], mapped: [], mappedRead: true }).off;
   const top = { x: 1370, y: 330 };   // the top of the Cogwork Core's shaft, under the Cradle: two rooms drawn on top of each other
