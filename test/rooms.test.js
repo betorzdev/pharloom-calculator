@@ -225,8 +225,9 @@ test('from every bench, on foot, the rest of Pharloom: the Cradle by the Cogwork
      The Dauntilus's, by its end: the escape, and the shore where the Seaswimmer waits. */
   const stops = [...M.PINS, ...R.SEA].filter((p) => p[0] === 'seaswimmer').map((p) => 'seaswimmer ' + p[3]);
   const sea = (s) => !R.roomOf(s) || (M.ZONES[R.roomOf(s).area] || {}).name;   // or on no map: the raft, the Seaswimmer…
+  // The Abyss's by the diving bell, mended: no door joins it to the rest (js/rooms.js ABYSS).
   // (Out on the open water she's between two islands, through no door the graph knows.)
-  assert.deepEqual(benches.filter((s) => s !== 'bay_open_sea' && !R.walk(s, sea(s) ? stops : []).has('Bonetown')), []);
+  assert.deepEqual(benches.filter((s) => s !== 'bay_open_sea' && !R.walk(s, sea(s) ? stops : ['bell mended']).has('Bonetown')), []);
 });
 
 test('the open sea: the Boatbug from the Bay and back, then the Seaswimmer from any stop to any other', () => {
@@ -347,8 +348,7 @@ test('every Journal entry has a place, the 33 the game makes at run time too, an
   for (const [k, how] of Object.entries(HOW)) assert.ok(['record', 'spawn', 'duel'].includes(how), `${k}: ${how}`);
   // Every one is reached from the first room with every station open, so "nearest" has an answer.
   // Sea of Sorrow's too, with the Seaswimmer: Captain Blueblood's by the voyage's end, at Hatchery Rock.
-  const lit = [...M.PINS, ...R.SEA].filter((p) => p[4] && p[0] !== 'bench').map((p) => p[0] + ' ' + p[3]);
-  const w = R.walk('Tut_01', lit);
+  const w = R.walk('Tut_01', R.everyLit());
   const off = Object.keys(HOW).filter((k) => !JR[k].some(([s]) => w.has(R.graphScene(s))));
   assert.deepEqual(off, []);
   // So is every placed one, a memory by the room it's entered from (its lower-case name too); the

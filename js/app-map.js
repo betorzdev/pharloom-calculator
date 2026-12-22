@@ -1715,8 +1715,8 @@
     let keys = f.keys;
     const from = R.sceneIn(own);
     if (from) {
-      const w = R.walk(from, own.lit), by = byKey();
-      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(from, m.scene, own.lit, w) : null; };
+      const lit = R.litOf(own), w = R.walk(from, lit), by = byKey();
+      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(from, m.scene, lit, w) : null; };
       keys = keys.map((k, n) => ({ k, n, d: d(k) })).sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.n - b.n).map((e) => e.k);
     }
     App.mapFocus(keys, f.name);
@@ -1794,7 +1794,7 @@
     const first = stops.find((s) => s.places.length);
     const here = start ? { scene: from, x: start.x, y: start.y } : first && first.places[0];
     if (!here) return null;
-    const D = RT.distances(own.lit, R.mapView(own).off, shutOf(list, own).ids), { legs, none } = RT.order(here, stops.filter((s) => s.places.length), D.dist);
+    const D = RT.distances(R.litOf(own), R.mapView(own).off, shutOf(list, own).ids), { legs, none } = RT.order(here, stops.filter((s) => s.places.length), D.dist);
     const t2 = performance.now();
     if (!legs.length) return null;
     let at = start ? here : null;

@@ -413,8 +413,9 @@ Abyss's dive, and every Bellway station. The Reelers' Raft and Hatchery Rock, wh
 entry is had, aren't on it either: named, with no pin. In a save, also the nearest one from your bench,
 and with no entry picked the pane lists what's missing closest, with the kills each still needs;
 tap one to read it. Nearness goes by the game's doors, the Cogwork Core's lift to the Cradle and
-the stations you've opened; Verdania, the Mist and the caravan by the ways the game decides as you
-go, and a memory (the Coral Tower's, the Hunter Queen's) from the room you enter it from. Only the
+the stations you've opened; Verdania and the Mist by the ways the game decides as you go (the Flea
+Caravan's moves are no way: each happens once), and a memory (the Coral Tower's,
+the Hunter Queen's) from the room you enter it from. Only the
 Red Memory, which isn't on the map, has no place and no distance.
 
 ### Reelbugs
@@ -1053,8 +1054,8 @@ between, and the stations your save has opened; the nearest first, then improved
 0.2 s), and the map is framed on Hornet and the next five, their marks numbered on their upper
 left, a white silk thread from her to each along that way: inside the rooms, never through a wall
 or across the rock between them. The rest of the
-route is a faint thread with numbered knots. A ride (a Bellway, a Ventrica station, the sea, the
-caravan) is a dotted arc between two rings. The line names it, how many stops and how many things
+route is a faint thread with numbered knots. A ride (a Bellway, a Ventrica station, the sea) is a
+dotted arc between two rings. The line names it, how many stops and how many things
 wait (not on a phone), and ‹ › goes through the next five. The thread button again, «Return to
 the map», Esc or any switch end it; with nothing of the 100% left there is no button.
 
@@ -1192,7 +1193,8 @@ own placement.
 a band under it to try the engine every way on the site is drawn by (`js/paths.js`): a click sets
 A, the next B, and the way between them is drawn as the route draws it (solid where Hornet walks,
 dotted for a ride or a stretch the Map doesn't draw), with its length, rooms, rides and the time it
-took. *Rides open* picks the game's (your save's stations and the Seaswimmer's stops), all or
+took. *Rides open* picks the game's (your save's stations, the Seaswimmer's stops, and the ways in and
+out of the Abyss: the diving bell, the escape's climb until Spell Seeker is done), all or
 none; with none found, the band says whether there would be one with every ride open. *Rooms'
 shapes* shows the cells the engine walks. A point lands in the version of a room your game has
 (Cog_09 before Act 3, Cog_09_Destroyed after). *Audit rooms* goes through the rooms whose doors

@@ -65,9 +65,9 @@
      the Lava Lure, one that waits once what it waits for is done, and of the equals the nearest to where she is (R.sceneIn). Worked out again when those change. */
   let memo = { k: '', m: new Map() };
   function watersOf(id) {
-    const g = App.game(), from = R.sceneIn(g), k = g ? [from, g.lit.length, hasLure('lava', g), RB.WATERS.map((w) => (w[6] && open(w[6], g) ? 1 : ''))].join('|') : '';
-    if (memo.k !== k) memo = { k, m: new Map(), w: from ? R.walk(from, g.lit) : null };
-    if (!memo.m.has(id)) memo.m.set(id, RB.watersOf(id, { lava: hasLure('lava', g), open: (x) => open(x, g), ...(memo.w && { away: (s) => R.steps(from, s, g.lit, memo.w) }) }));
+    const g = App.game(), from = R.sceneIn(g), k = g ? [from, R.litOf(g).join(), hasLure('lava', g), RB.WATERS.map((w) => (w[6] && open(w[6], g) ? 1 : ''))].join('|') : '';
+    if (memo.k !== k) memo = { k, m: new Map(), w: from ? R.walk(from, R.litOf(g)) : null };
+    if (!memo.m.has(id)) memo.m.set(id, RB.watersOf(id, { lava: hasLure('lava', g), open: (x) => open(x, g), ...(memo.w && { away: (s) => R.steps(from, s, null, memo.w) }) }));
     return memo.m.get(id);
   }
   const waterKey = (id, w) => `reelwater:${id}:${w.i}`;

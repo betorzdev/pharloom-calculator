@@ -101,6 +101,20 @@ test('a ride breaks the way: two Bellway stations, both open', () => {
   assert.ok(w.len < P.RIDE + 70, `${w.len}: the ride, and a step down from each pin at most`);
 });
 
+test('the Flea Caravan is no transport: no way goes from one of its stops to another through its Spa', () => {
+  const lit = M.PINS.map((p) => p[0] + ' ' + p[3]), stops = ['Bone_10', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05'];
+  for (const open of [[], lit]) for (const a of stops) {
+    const F = P.from(pointIn(a), open), w = R.walk(a, open);
+    assert.ok(w.has('Room_Caravan_Spa'), `${a}: the Spa itself is still reached`);
+    for (const b of stops) if (b !== a) {
+      const way = F.way(pointIn(b));
+      assert.ok(!way || !way.scenes.includes('Room_Caravan_Spa'), `${a} to ${b}: ${way && way.scenes.join(' > ')}`);
+      assert.ok(!(R.path(a, b, open, w) || []).includes('Room_Caravan_Spa'), `${a} to ${b}, in rooms`);
+      if (open === lit) assert.ok(way, `${a} to ${b}: a way without the caravan`);
+    }
+  }
+});
+
 test('a point is in the room its game has: before Act 3 the Cradle stands, after it the fallen one', () => {
   const free = R.mapView(null).off, act3 = R.mapView({ act: 3, mapFlags: ['act3MapUpdated'], mapped: [], mappedRead: true }).off;
   const top = { x: 1370, y: 330 };   // the top of the Cogwork Core's shaft, under the Cradle: two rooms drawn on top of each other
@@ -112,6 +126,29 @@ test('a point is in the room its game has: before Act 3 the Cradle stands, after
   assert.deepEqual(up.scenes, ['Cog_09_Destroyed', 'Song_Tower_Destroyed', 'Cradle_01_Destroyed']);
   const lift = P.from(P.sceneAt(top, free), lit, free).way({ scene: 'Tube_Hub', x: 1420, y: 255 });
   assert.ok(lift.scenes.includes('Cog_Dancers') && lift.rides.length === 1, lift.scenes.join(' > '));
+});
+
+test('the Abyss: in by the bell alone, out by the climb till Spell Seeker, then by the mended bell', () => {
+  const act3 = R.mapView({ act: 3, mapFlags: ['act3MapUpdated'], mapped: [], mappedRead: true }).off;
+  const deep = P.sceneAt({ x: 1130, y: 1905 }, act3), docks = P.sceneAt({ x: 1400, y: 1590 }, act3);
+  const game = (o) => ({ lit: [], arts: ['silk-soar'], quests: [], everbloom: false, ...o });
+  const go = (a, b, g) => { const w = P.from(a, R.litOf(g), act3).way(b); return w && w.scenes; };
+  const first = game({ arts: [] }), escape = game({}), shut = game({ quests: ['Black Thread Pt4 Return'] });
+  const mended = game({ quests: ['Black Thread Pt4 Return'], everbloom: true });
+  assert.ok(go(docks, deep, first).includes('Room_Diving_Bell_Abyss'));
+  assert.ok(go(deep, docks, escape).includes('Abyss_09'));
+  assert.equal(go(docks, deep, escape), null, 'the bell is gone, and the shaft is no way down');
+  assert.equal(go(docks, deep, shut), null);
+  assert.equal(go(deep, docks, shut), null, 'rubble in the shaft');
+  for (const [a, b] of [[docks, deep], [deep, docks]]) {
+    const s = go(a, b, mended);
+    assert.ok(s.includes('Room_Diving_Bell_Abyss_Fixed') && !s.includes('Abyss_09'), s.join(' > '));
+  }
+  // The rooms counted agree (js/rooms.js walk), and a bell's room has one door, where its ride starts.
+  const steps = (a, b, g) => R.steps(a, b, null, R.walk(a, R.litOf(g)));
+  assert.equal(steps('Dock_04', 'Abyss_06', escape), null);
+  assert.ok(steps('Abyss_06', 'Dock_04', escape) > 0 && steps('Dock_04', 'Abyss_06', mended) > 0);
+  for (const s of new Set(R.ABYSS.flatMap(([, a, b]) => [a, b]))) assert.equal(G[s].length, 1, s);
 });
 
 test('every piece the Map draws is some room the way finder walks (the Slab shaft\'s middle, Slab_03b, was none)', () => {
