@@ -41,10 +41,10 @@
   function keep() { try { sessionStorage.setItem(KEY, JSON.stringify(cur())); } catch (e) { /* no storage */ } }
   // The rides open: the game's (its lit), every one, or none.
   function lit() {
-    const s = cur(), M = SS.map, R = SS.rooms;
+    const s = cur(), R = SS.rooms;
     if (s.rides === 'none') return [];
-    if (s.rides === 'all' || !App.game || !App.game()) return [...M.PINS, ...(R.SEA || [])].map((p) => p[0] + ' ' + p[3]).concat(Object.values(R.BOAT || {}).filter(Boolean));
-    return App.game().lit || [];
+    if (s.rides === 'all' || !App.game || !App.game()) return R.everyLit();
+    return R.litOf(App.game());
   }
   // The pieces this game's map takes off (Free mode: the world before Act 3): which of a room's
   // versions a point is in, and the rooms a way can't go through.
@@ -62,8 +62,7 @@
     way = P.from(s.a, lit(), gone).way(s.b) || false;
     ms = performance.now() - t0;
     // None with this game's rides (the Seaswimmer not yet Hornet's, to the far islands): is there one with all of them?
-    const all = [...SS.map.PINS, ...(SS.rooms.SEA || [])].map((p) => p[0] + ' ' + p[3]).concat(Object.values(SS.rooms.BOAT || {}).filter(Boolean));
-    withAll = way === false && s.rides !== 'all' && !!P.from(s.a, all, gone).way(s.b);
+    withAll = way === false && s.rides !== 'all' && !!P.from(s.a, SS.rooms.everyLit(), gone).way(s.b);
   }
 
   /* ── The panel ── */

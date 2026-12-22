@@ -2711,7 +2711,7 @@ const STEPS = [], GOAL_ACT = {};
    `when` is one flag: tools/extract-reelbugs.py RISEN), so what lies under it and wasn't had by then is gone:
    the Far Fields' gauntlet leaves it at 241.8 of Bone_East_LavaChallenge, over the hidden chamber at 190 (14-Dec-2026).
    Not the climb out of the Abyss: its lava is only there coming in from the church above («Check Entry», top1),
-   and from below, by Abyss_13, the shaft is as it was. */
+   and from below, by Abyss_13, the shaft is as it was till Spell Seeker is done, when rubble shuts it (js/rooms.js ABYSS). */
 {
   const FROM_BELOW = new Set(['Abyss_09']);
   const { waters } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'kb', 'data', 'game', 'reelbugs.json'), 'utf8'));
