@@ -24,8 +24,15 @@ Out: scenes, in lower case → { size: [w, h], doors: [[to, x, y, closed, open]]
 in the scene's units; closed and open the parts, -1 for none near), moving: [[path, scripts]] (the
 moving pieces, by their top GameObject's path), open: the parts with the moving pieces gone, one cell
 a unit, rows from the top, each "label*count" runs joined by "," (-1 rock), for a point that isn't a
-door (a mark, a click) }. """
+door (a mark, a click), cuts: [[ids, x, y, rows]] (only where there are any) }.
+  · A cut is a moving piece the save keeps (a gate, a locked door, a wall to break) that parts the
+    room while it's shut: drawn alone over the fixed terrain, the free space it touches falls in two
+    parts or more of at least PART cells. ids: the names the save keeps it by, the PersistentBoolItem's
+    on it or its parents, or of what opens it (a lever, a lock: any script beside a PersistentBoolItem
+    that points at the piece). x, y its middle; rows as open's, the parts it leaves numbered from 0,
+    the rest of the room -1. """
 import json, math, os, struct, sys, warnings
+from multiprocessing import Pool
 import importlib.util
 
 import numpy as np
@@ -40,6 +47,8 @@ ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'kb', 'data', 'game', 'terrain.json')
 PICKUPS = os.path.join(ROOT, 'kb', 'data', 'game', 'pickups.json')
 CELL = 0.5    # units a cell (Hornet is about 1 wide and 2 tall)
+PART = 40     # cells a part a cut leaves has to have (10 square units: Hornet fits, and it's no crack)
+JOBS = 6      # scenes read at once (each takes up to 1 GB for a moment)
 SNAP = 4      # units a door may stand off the free cells (they sit past a room's edge)
 FIXED = {'NonSlider', 'Roof', 'DebugDrawColliderRuntime', 'NonBouncer', 'NonThunker', 'TinkEffect', 'TerrainMaterial',
          'SteepSlope', 'NonWalkable', 'CustomTag', 'PersonalObjectPool', 'SpriteRendererMaterialFix'}
@@ -48,6 +57,46 @@ SOLIDS = ('BoxCollider2D', 'PolygonCollider2D', 'EdgeCollider2D', 'CircleCollide
 spec = importlib.util.spec_from_file_location('extract_graph', os.path.join(HERE, 'extract-graph.py'))
 graph = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(graph)
+
+
+def rows_of(lab):
+    """Parts, a unit a cell: a unit takes the part most of its cells are in (rock if none), in runs."""
+    H, W = lab.shape
+    k = int(round(1 / CELL))
+    UW, UH = -(-W // k), -(-H // k)
+    pad = np.full((UH * k, UW * k), -1, np.int32)
+    pad[:H, :W] = lab
+    blocks = pad.reshape(UH, k, UW, k).transpose(0, 2, 1, 3).reshape(UH, UW, k * k)
+    rows = []
+    for y in range(UH):
+        runs, last, n = [], None, 0
+        for x in range(UW):
+            v = blocks[y, x]
+            v = v[v >= 0]
+            v = int(np.bincount(v).argmax()) if v.size else -1
+            if v == last:
+                n += 1
+            else:
+                if last is not None:
+                    runs.append(f'{last}*{n}' if n > 1 else str(last))
+                last, n = v, 1
+        runs.append(f'{last}*{n}' if n > 1 else str(last))
+        rows.append(','.join(runs))
+    return rows
+
+
+def pointers(v, out):
+    """Every object of the scene's own file a script points at."""
+    if isinstance(v, dict):
+        if v.get('m_FileID') == 0 and v.get('m_PathID') and len(v) == 2:
+            out.add(v['m_PathID'])
+        else:
+            for x in v.values():
+                pointers(x, out)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            pointers(x, out)
+    return out
 
 
 def scene_terrain(env, classes, tp_ids, size):
@@ -71,6 +120,7 @@ def scene_terrain(env, classes, tp_ids, size):
         go = t.m_GameObject.read()
         n = {'m': m, 'father': f if f in objs else 0, 'go': go, 'name': go.m_Name, 'active': bool(go.m_IsActive)}
         n['scripts'] = []
+        n['saved'] = []   # the names the save keeps it by
         for c in go.m_Component:
             p = c.component if hasattr(c, 'component') else c
             o = objs.get(p.path_id)
@@ -78,6 +128,10 @@ def scene_terrain(env, classes, tp_ids, size):
                 raw = o.get_raw_data()
                 if len(raw) >= 28:
                     n['scripts'].append(classes.get(struct.unpack_from('<q', raw, 20)[0], '?'))
+                    if n['scripts'][-1] == 'PersistentBoolItem':
+                        item = o.read_typetree().get('itemData') or {}
+                        if not item.get('IsSemiPersistent'):
+                            n['saved'].append(item.get('ID') or go.m_Name)
         cache[tid] = n
         return n
 
@@ -95,7 +149,27 @@ def scene_terrain(env, classes, tp_ids, size):
     moving = Image.new('L', (W, H), 0)
     P = lambda x, y: (x / CELL, (h - y) / CELL)
     app = lambda m, x, y: (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5])
+    def draw(dr, tn, d, m, ox, oy):
+        if tn == 'BoxCollider2D':
+            bw, bh = d.m_Size.x / 2, d.m_Size.y / 2
+            dr.polygon([P(*app(m, ox + sx * bw, oy + sy * bh)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=255)
+        elif tn == 'PolygonCollider2D':
+            for path in d.m_Points.m_Paths:
+                if len(path) > 2:
+                    dr.polygon([P(*app(m, ox + p.x, oy + p.y)) for p in path], fill=255)
+        elif tn == 'EdgeCollider2D':
+            pts = [app(m, ox + p.x, oy + p.y) for p in d.m_Points]
+            if len(pts) > 2 and math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < 0.01:
+                dr.polygon([P(*p) for p in pts], fill=255)
+            elif len(pts) > 1:
+                dr.line([P(*p) for p in pts], fill=255, width=max(1, int(round(2 * max(d.m_EdgeRadius, CELL / 2) / CELL))))
+        else:
+            c = app(m, ox, oy)
+            r = d.m_Radius * math.hypot(m[0], m[1])
+            dr.ellipse([P(c[0] - r, c[1] + r), P(c[0] + r, c[1] - r)], fill=255)
+
     pieces = {}
+    cutters = {}   # the nearest GameObject that does something → its chain, its own drawing
     for o in env.objects:
         tn = o.type.name
         if tn not in SOLIDS:
@@ -123,24 +197,12 @@ def scene_terrain(env, classes, tp_ids, size):
         top = busy[-1] if busy else None
         dr = ImageDraw.Draw(moving if top else fixed)
         m, ox, oy = chain[0]['m'], d.m_Offset.x, d.m_Offset.y
-        if tn == 'BoxCollider2D':
-            bw, bh = d.m_Size.x / 2, d.m_Size.y / 2
-            dr.polygon([P(*app(m, ox + sx * bw, oy + sy * bh)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))], fill=255)
-        elif tn == 'PolygonCollider2D':
-            for path in d.m_Points.m_Paths:
-                if len(path) > 2:
-                    dr.polygon([P(*app(m, ox + p.x, oy + p.y)) for p in path], fill=255)
-        elif tn == 'EdgeCollider2D':
-            pts = [app(m, ox + p.x, oy + p.y) for p in d.m_Points]
-            if len(pts) > 2 and math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < 0.01:
-                dr.polygon([P(*p) for p in pts], fill=255)
-            elif len(pts) > 1:
-                dr.line([P(*p) for p in pts], fill=255, width=max(1, int(round(2 * max(d.m_EdgeRadius, CELL / 2) / CELL))))
-        else:
-            c = app(m, ox, oy)
-            r = d.m_Radius * math.hypot(m[0], m[1])
-            dr.ellipse([P(c[0] - r, c[1] + r), P(c[0] + r, c[1] - r)], fill=255)
+        draw(dr, tn, d, m, ox, oy)
         if top:
+            k = id(busy[0])
+            if k not in cutters:
+                cutters[k] = {'chain': chain[chain.index(busy[0]):], 'all': chain, 'mask': Image.new('L', (W, H), 0)}
+            draw(ImageDraw.Draw(cutters[k]['mask']), tn, d, m, ox, oy)
             path = '/'.join(x['name'] for x in reversed(chain[chain.index(top):]))
             pieces.setdefault(path, set()).update(s for s in top['scripts'] if s not in FIXED)
     solid_fixed = np.array(fixed) > 0
@@ -164,6 +226,55 @@ def scene_terrain(env, classes, tp_ids, size):
                         bd, best = dd, int(lab[Y, X])
         return best
 
+    # What opens each GameObject: the save's names of the objects whose scripts point at it.
+    opens = {}
+    for o in env.objects:
+        if o.type.name not in ('Transform', 'RectTransform'):
+            continue
+        n = node(o.path_id)
+        if not n['saved']:
+            continue
+        for c in n['go'].m_Component:
+            p = c.component if hasattr(c, 'component') else c
+            s = objs.get(p.path_id)
+            if s is None or s.type.name != 'MonoBehaviour':
+                continue
+            try:
+                refs = pointers(s.read_typetree(), set())
+            except Exception:
+                continue
+            for pid in refs:
+                t = objs.get(pid)
+                if t is None or t.type.name not in ('GameObject', 'MonoBehaviour', 'Transform'):
+                    continue
+                gid = pid if t.type.name == 'GameObject' else t.read().m_GameObject.path_id
+                if gid != n['go'].object_reader.path_id:
+                    opens.setdefault(gid, set()).update(n['saved'])
+
+    cuts = []
+    for cut in cutters.values():
+        ids = set()
+        for x in cut['all']:
+            ids.update(x['saved'])
+            ids.update(opens.get(x['go'].object_reader.path_id, ()))
+        if not ids:
+            continue
+        mask = np.array(cut['mask']) > 0
+        only = mask & ~solid_fixed
+        if not only.any():
+            continue
+        lab, _ = ndimage.label(~(solid_fixed | mask))
+        ring = ndimage.binary_dilation(only, iterations=2) & (lab > 0)
+        parts_by = [int(v) for v in np.unique(lab[ring]) if (lab == v).sum() >= PART]
+        if len(parts_by) < 2:
+            continue
+        remap = np.full(lab.max() + 1, -1, np.int32)
+        for n, v in enumerate(parts_by):
+            remap[v] = n
+        ys, xs = np.nonzero(only)
+        cuts.append([sorted(ids), round(float(xs.mean() + 0.5) * CELL, 1), round(h - float(ys.mean() + 0.5) * CELL, 1), rows_of(remap[lab])])
+    cuts.sort(key=lambda c: (c[0], c[1], c[2]))
+
     doors = []
     for o in env.objects:
         if o.type.name != 'MonoBehaviour':
@@ -180,28 +291,24 @@ def scene_terrain(env, classes, tp_ids, size):
             continue
         doors.append([to, round(xy[0], 2), round(xy[1], 2), part_at(lab_closed, *xy), part_at(lab_open, *xy)])
     doors.sort()
-    # The open parts a unit a cell: a unit takes the part most of its cells are in (rock if none).
-    k = int(round(1 / CELL))
-    UW, UH = -(-W // k), -(-H // k)
-    pad = np.full((UH * k, UW * k), -1, np.int32)
-    pad[:H, :W] = lab_open
-    blocks = pad.reshape(UH, k, UW, k).transpose(0, 2, 1, 3).reshape(UH, UW, k * k)
-    rows = []
-    for y in range(UH):
-        runs, last, n = [], None, 0
-        for x in range(UW):
-            v = blocks[y, x]
-            v = v[v >= 0]
-            v = int(np.bincount(v).argmax()) if v.size else -1
-            if v == last:
-                n += 1
-            else:
-                if last is not None:
-                    runs.append(f'{last}*{n}' if n > 1 else str(last))
-                last, n = v, 1
-        runs.append(f'{last}*{n}' if n > 1 else str(last))
-        rows.append(','.join(runs))
-    return {'size': [w, h], 'doors': doors, 'moving': sorted([p, sorted(s)] for p, s in pieces.items()), 'open': rows}
+    out = {'size': [w, h], 'doors': doors, 'moving': sorted([p, sorted(s)] for p, s in pieces.items()), 'open': rows_of(lab_open)}
+    if cuts:
+        out['cuts'] = cuts
+    return out
+
+
+def init(scenes, classes, tp_ids, sizes):
+    global CTX
+    CTX = (scenes, classes, tp_ids, sizes)
+
+
+def one(name):
+    scenes, classes, tp_ids, sizes = CTX
+    size = sizes.get(name)
+    if not size or not size[0] or not size[1]:
+        return name, None
+    t = scene_terrain(UnityPy.load(os.path.join(scenes, name + '.bundle')), classes, tp_ids, size)
+    return name, t if t['doors'] else None
 
 
 def main(game, only):
@@ -215,19 +322,15 @@ def main(game, only):
     if only:
         names = [n for n in names if n in {s.lower() for s in only}]
     out = {}
-    for i, name in enumerate(names):
-        size = sizes.get(name)
-        if not size or not size[0] or not size[1]:
-            continue
-        t = scene_terrain(UnityPy.load(os.path.join(scenes, name + '.bundle')), classes, tp_ids, size)
-        if not t['doors']:
-            continue
-        out[name] = t
-        if only:
-            print(name, json.dumps(t, indent=1))
-        elif i % 50 == 0:
-            print(f'{i}/{len(names)} {name}', file=sys.stderr, flush=True)
+    with Pool(min(JOBS, os.cpu_count() or 1), init, (scenes, classes, tp_ids, sizes), maxtasksperchild=40) as pool:
+        for i, (name, t) in enumerate(pool.imap_unordered(one, names)):
+            if t:
+                out[name] = t
+            if i % 100 == 0:
+                print(f'{i}/{len(names)}', file=sys.stderr, flush=True)
     if only:
+        for name in sorted(out):
+            print(name, json.dumps(out[name], indent=1))
         return
     with open(OUT, 'w') as fh:
         fh.write('{"scenes": {\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v, separators=(",", ":"))}' for k, v in sorted(out.items())) + '\n}}\n')

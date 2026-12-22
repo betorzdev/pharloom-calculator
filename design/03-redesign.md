@@ -73,6 +73,7 @@ the work up reads it first, then the step it's on.
 | 6n | The detail cards, a reelbug's and a Journal entry's: a small screen framed as its tab with its name on the plaque, the picture never larger than its own pixels and beside where it stands, the guide under it | **Built** (15 Dec; first round, 142, set aside: a reelbug's picture blown up twice blurred; second round Albert chose 1A, 2A, 3A, 4A, 5A) | `142-detail-cards-variants.html`, `142b` (drawn, not kept) |
 | 5a | Free mode gets an Act: a box on every road step, main objective and wish; the Act from what's marked, the Map on it | **Built** (15 Dec; Albert chose 1A, 2A, 3A, 4A, 5A, 6A) | `144-free-act-variants.html` (drawn, not kept) |
 | 6o | The Linecaster's three lures: which one each reelbug bites, the one the save has on, a water's card by lure, the Map's Reelbugs switch by lure | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A) | `147-lures-variants.html` (drawn, not kept) |
+| 6q | The way to one mark, from its card: the thread, the stations, what's shut, with no save | **Built** (22 Dec; Albert chose 1 A, 2 A, 3 A, 4 A, 5 B) | `152-way-to-variants.html` (drawn, not kept) |
 | 5b | The game's achievements in Progress: where they live, the list, the secret ones, Speed Completion's 30 hours, shared.dat | **Built** (21 Dec; Albert chose 1A, 2A, 3A, 4A, 5A) | `149-achievements-variants.html` (drawn, not kept; the research in [`149-achievements-study.md`](149-achievements-study.md)) |
 
 ## Step 1 · The shell
@@ -3542,3 +3543,14 @@ each draw, until the main menu: over a while 40 of the 60 move 5 points or more 
 to 43) and four best waters change. Albert chose the real share: `tools/gen-reelbugs.js` plays the game's draw
 (`longRun`, 500,000 draws, a fixed seed) and `chance` reads it. And the three one-offs in lava said the Lifeblood
 Lure loses them, when in lava it burns before any draw.
+
+## Step 6q · The way to a mark
+
+`152-way-to-variants.html`, the real Map with two of Albert's saves and none: 1 · the button, **A** «Way there» in
+the card's foot, B round in its head, C none, a faint thread as the card opens; 2 · the other marks, **A** only
+the way's, B the map dimmed; 3 · the rides, **A** the stations on the thread, named, B dotted as the route, C listed
+in the line; 4 · what's shut, **A** bright up to it and faint after, B every shut thing marked, C a count in the line;
+5 · with no save, A from the nearest station, **B** it asks where you are. Albert chose B in 5, A in the rest.
+
+Built in `js/app-map.js` (`wayOf`, `wayTo`, `drawWay`) as a focus. One thing the page didn't tell apart: a wall she
+can break, or a lever on her side, is marked but doesn't dim the thread, as she goes through it now.

@@ -124,25 +124,39 @@ function main() {
   // Grand Library's, Library_11) is one: the lift is a moving piece, gone from the open terrain, but
   // it carries Hornet between the parts it leaves (js/way-fixes.js's apart, by the audit, where not).
   const LIFT = /lift|elevator/i;
+  // A row of the terrain's parts, only those kept (all of them with none given), as js/shapes.js has it.
+  const partRuns = (row, keep) => {
+    const vals = [], runs = [];
+    for (const run of row.split(',')) { const [v, n = '1'] = run.split('*'); for (let i = 0; i < +n; i++) vals.push(Array.isArray(keep) ? keep.indexOf(+v) : +v); }
+    for (let i = 0; i < vals.length;) {
+      let j = i;
+      while (j < vals.length && vals[j] === vals[i]) j++;
+      runs.push((vals[i] < 0 ? '' : vals[i].toString(36)) + (j - i > 1 ? '*' + (j - i).toString(36) : ''));
+      i = j;
+    }
+    while (runs.length && /^(\*|$)/.test(runs[runs.length - 1])) runs.pop();
+    return runs.join('.');
+  };
   const zones = {}, terrain = JSON.parse(fs.readFileSync(TERRAIN, 'utf8')).scenes;
   for (const [scene, t] of Object.entries(terrain).sort(([a], [b]) => (a < b ? -1 : 1))) {
     const keep = [...new Set(t.doors.map((x) => x[4]).filter((v) => v >= 0))];
     if (keep.length < 2 || t.moving.some(([p, scripts]) => LIFT.test(p) || scripts.some((x) => LIFT.test(x)))) continue;
-    const rows = t.open.map((row) => {
-      const vals = [];
-      for (const run of row.split(',')) { const [v, n = '1'] = run.split('*'); for (let i = 0; i < +n; i++) vals.push(keep.indexOf(+v)); }
-      const runs = [];
-      for (let i = 0; i < vals.length;) {
-        let j = i;
-        while (j < vals.length && vals[j] === vals[i]) j++;
-        runs.push((vals[i] < 0 ? '' : vals[i].toString(36)) + (j - i > 1 ? '*' + (j - i).toString(36) : ''));
-        i = j;
-      }
-      while (runs.length && /^(\*|$)/.test(runs[runs.length - 1])) runs.pop();
-      return runs.join('.');
-    });
+    const rows = t.open.map((row) => partRuns(row, keep));
     zones[scene] = [t.size[0], t.size[1], rows.join('|')];
   }
+  /* What parts a room while it's shut: the terrain's cuts the site has a mark for (js/spots.js EXTRAS,
+     by the save's name for it), so a game says whether each is still shut. Its parts as zones'. */
+  const KINDS = new Set(['wall', 'lever', 'plate', 'gate', 'lock', 'shortcut', 'silkwall']), saved = new Set();
+  const bools = (c) => (!Array.isArray(c) ? [] : c[0] === 'bool' ? [c] : c[0] === 'any' ? c.slice(1).flatMap(bools) : []);
+  for (const x of require('../js/spots.js').EXTRAS) if (KINDS.has(x[0])) for (const b of bools(x[2])) saved.add(b[1].toLowerCase() + '|' + b[2]);
+  const cuts = {};
+  for (const [scene, t] of Object.entries(terrain).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    for (const [ids, x, y, rows] of t.cuts || []) {
+      const known = ids.filter((id) => saved.has(scene + '|' + id));
+      if (known.length) (cuts[scene] = cuts[scene] || []).push([known, x, y, t.size[0], t.size[1], rows.map(partRuns).join('|')]);
+    }
+  }
+  const cbody = Object.entries(cuts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n');
   const zbody = Object.entries(zones).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n');
   // The walks between each room's nodes, by the way finder itself over the cells just made.
   for (const f of ['map', 'graph', 'rooms', 'doors']) require(`../js/${f}.js`);
@@ -180,6 +194,9 @@ function main() {
    lower case → [w, h, rows]: the game's terrain in parts (a unit a cell, rows from the top joined by
    '|', each its runs "part*count" in base 36 joined by '.', '' for rock), where its doors aren't all
    in one; a way doesn't walk between two parts.
+   cuts: the scene in lower case → [[ids, x, y, w, h, rows]]: what parts it while it's shut (a gate, a
+   wall to break), by the names the save has for it (js/spots.js EXTRAS' checks); x, y its middle in
+   the scene's units, w and h the scene's size, rows the parts it leaves, as zones'.
    walks: a scene (as js/graph.js names it) → [its nodes (js/paths.js: doors' sides, stations' pins)
    as "x,y" in tenths of a map px joined by ' '; what walking between each two costs (i < j, in
    order), whole map px in base 36 joined by '.', '-' where the room's walls part them].
@@ -191,6 +208,8 @@ function main() {
 ${body}
   }, zones: {
 ${zbody}
+  }, cuts: {
+${cbody}
   }, walks: {
 ${wbody}
   } };

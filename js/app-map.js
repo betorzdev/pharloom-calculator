@@ -1137,7 +1137,7 @@
      (a reelbug's waters, js/app-reelbugs.js); `m.others` how many more you lack there (a water's; never
      `more`, which is an extra's own data). */
   const pinSvg = (m, p, title, cls) => `<g class="mp-mk is-${m.layer}${cls}${m.lit ? ' is-lit' : ''}${m.off ? ' is-off' : ''}${m.fix ? ' is-fixed' : ''}${m.hidden ? ' is-hidden' : ''}${sel(m.key)}" style="--px:${n2(p.x)}px;--py:${n2(p.y)}px;--ox:${n2(p.ox || 0)}px;--oy:${n2(p.oy || 0)}px"
-        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? COUNT_DISC(num(m.n)) : m.others && !cls.includes(' is-had') ? COUNT_DISC('+' + num(m.others)) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${routeNum(m.key)}${ringOf(m.key)}</g>`;
+        data-mk="${esc(m.key)}" role="button" tabindex="0" aria-label="${esc(title)}"><title>${esc(title)}</title>${m.size ? `<g class="mp-sized" transform="scale(${n2(m.size)})">` : ''}<circle r="0.5"/><circle class="mp-plate" r="0.47"/>${artOf(m)}${m.size ? '</g>' : ''}${m.tag ? `<text class="mp-tag" y="${n2((m.size || 1) / 2 + 0.34)}">${esc(m.tag)}</text>` : ''}${m.giver ? GIVER_DISC : m.fished ? HOOK_DISC : ''}${m.foes ? COUNT_DISC(num(m.n)) : m.others && !cls.includes(' is-had') ? COUNT_DISC('+' + num(m.others)) : ''}${cls.includes(' is-had') ? HAD_TICK : cls.includes(' is-lost') ? LOST_CROSS : ''}${routeNum(m.key) + wayName(m.key)}${ringOf(m.key)}</g>`;
   // A had mark's tick (design/77, 3 A): a small disc on its upper right, the site's tick in --good (css .mp-tick).
   // One shape in the mark's units, drawn round a point (TICK_AT); the card's seal draws it centred (design/120, 1 A).
   const TICK_AT = (x, y) => `<circle${x || y ? ` cx="${n2(x)}" cy="${n2(y)}"` : ''} r="0.22"/><path d="M${n2(x - 0.11)} ${n2(y)} L${n2(x - 0.03)} ${n2(y + 0.08)} L${n2(x + 0.12)} ${n2(y - 0.09)}"/>`;
@@ -1457,6 +1457,7 @@
     delete prefs.mapAct; delete prefs.mapReach;   // the two filters' choices, from before they went: gone with the next save of the prefs
     // The route worked out again for another game (a save read again, another slot, the language).
     if (focusSet && focusSet.route && focusSet.route.list !== all().list) { const r = routeNow(); focusSet = r ? { ...focusSet, keys: r.legs.slice(0, RT.NEXT).map((l) => l.key), name: t('mapRoute'), i: 0, fit: true, route: r } : null; }
+    if (focusSet && focusSet.way && focusSet.way.list !== all().list) { const w = wayOf(focusSet.way.key); focusSet = w && { ...wayFocus(w), fit: false }; }
     const { list, g, own } = all();
     // «Your run» (js/app-run.js): the map as the game drew it at a moment of the run, with no marks.
     const runG = own && App.runMap ? App.runMap(own) : null, mapG = runG || own;
@@ -1566,7 +1567,7 @@
           <canvas class="mp-canvas" aria-hidden="true"></canvas>
           <div class="mp-move"><svg class="mp-svg" viewBox="${viewBox}" role="img" aria-label="${esc(t('mapAlt'))}">
             <defs><radialGradient id="mp-plate"><stop offset="0"/><stop offset="0.6"/><stop offset="1"/></radialGradient></defs>
-            <g class="mp-names">${namesHtml}</g>${focusSet && focusSet.route ? '<g class="rt" aria-hidden="true"></g>' : ''}<g class="mp-marks">${marksHtml}</g>
+            <g class="mp-names">${namesHtml}</g>${focusSet && (focusSet.route || focusSet.way) ? '<g class="rt" aria-hidden="true"></g>' : ''}<g class="mp-marks">${marksHtml}</g>
           </svg>${hornet}</div>
         </div>
         ${search}${tools}
@@ -1582,7 +1583,7 @@
     // The view as it was, once the screen shows; or the thing another screen asked for.
     requestAnimationFrame(() => {
       applyView();
-      if (focusSet && focusSet.fit) { focusSet.fit = false; fitTo(focusSet.keys, focusSet.route ? [focusSet.route.start].filter(Boolean) : []); ringOn(focusSet.i < 0 ? focusSet.keys : [focusSet.keys[0]]); tidyTags(); }
+      if (focusSet && focusSet.fit) { focusSet.fit = false; fitTo(focusSet.keys, focusSet.route ? [focusSet.route.start].filter(Boolean) : focusSet.way ? focusSet.way.pts : []); ringOn(focusSet.i < 0 ? focusSet.keys : [focusSet.keys[0]]); tidyTags(); }
       if (pending) { const k = pending; pending = ''; focusOn(k); }
     });
   };
@@ -1793,7 +1794,7 @@
     const first = stops.find((s) => s.places.length);
     const here = start ? { scene: from, x: start.x, y: start.y } : first && first.places[0];
     if (!here) return null;
-    const D = RT.distances(R.litOf(own), R.mapView(own).off), { legs, none } = RT.order(here, stops.filter((s) => s.places.length), D.dist);
+    const D = RT.distances(R.litOf(own), R.mapView(own).off, shutOf(list, own).ids), { legs, none } = RT.order(here, stops.filter((s) => s.places.length), D.dist);
     const t2 = performance.now();
     if (!legs.length) return null;
     let at = start ? here : null;
@@ -1860,24 +1861,145 @@
     const stamp = pts.map((p) => `${n2(p.x)},${n2(p.y)}`).join(' ');
     if (gr._stamp === stamp) return;
     gr._stamp = stamp;
-    const arc = (a, b) => {
-      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
-      return `M${n2(a.x)},${n2(a.y)} Q${n2(mx - dy * 0.2)},${n2(my + dx * 0.2)} ${n2(b.x)},${n2(b.y)}`;
-    };
-    const ring = (p) => `<g class="rt-stn" style="transform:translate(${n2(p.x)}px,${n2(p.y)}px) scale(var(--k,1))"><circle r="0.16"/></g>`;
     let ways = '', rides = '', rings = '', knots = '';
     r.legs.forEach((l, i) => {
       const later = i >= RT.NEXT ? ' is-later' : '', from = i ? pts[i - 1] : r.start, to = pts[i];
       // Its ends where the marks are drawn (the way was worked out from their points).
       const at = (p) => (p === l.from ? from : p === l.to ? to : p);
       for (const run of l.way.runs) ways += `<path class="rt-way${later}" d="${PT.svg(run.map(at))}"/>`;
-      for (const [a, b] of l.way.rides) { rides += `<path class="rt-ride${later}" d="${arc(at(a), at(b))}"/>`; rings += (a === l.from ? '' : ring(at(a))) + (b === l.to ? '' : ring(at(b))); }
+      for (const [a, b] of l.way.rides) { rides += `<path class="rt-ride${later}" d="${arcOf(at(a), at(b))}"/>`; rings += (a === l.from ? '' : stnRing(at(a))) + (b === l.to ? '' : stnRing(at(b))); }
       if (later) knots += `<g class="rt-n rt-knot" style="transform:translate(${n2(to.x)}px,${n2(to.y)}px) scale(var(--k,1))"><circle r="0.24"/><text y="0.015">${num(i + 1)}</text></g>`;
     });
     gr.innerHTML = rides + ways + rings + knots;
   }
+  /* ── The way to a mark (step 6q, design/152; Albert's picks: 1 A, 2 A, 3 A, 4 A, 5 B) ──
+     A focus on one mark and what's on the way to it: the silk thread from Hornet (js/paths.js) with
+     the stations it rides, named, and what the save still has shut. The engine goes round what's
+     shut if it can; where it can't, the thread is bright up to the first shut thing and faint after.
+     A wall she breaks as she goes, or a lever on her side, stands on the thread without dimming it.
+     With no save it asks where you are, and a tap on the map says it (again, to move it). */
+  let hereIs = null;   // where you said you are, with no save: { scene, x, y }, while the page is open
+  const canWay = (m) => !!PT && !!m.scene && !!SS.graph[R.graphScene(m.scene)] && Number.isFinite(markPlace(m).x);
+  const SHUT_LAYERS = new Set(['wall', 'shortcut', 'gate', 'lock', 'lever', 'silkwall']);
+  const boolsOf = (c) => (!Array.isArray(c) ? [] : c[0] === 'bool' ? [c] : c[0] === 'any' ? c.slice(1).flatMap(boolsOf) : []);
+  // What the save still has shut, as js/paths.js from() asks for it, and the mark of each.
+  let shutMemo = null;
+  function shutOf(list, own) {
+    if (shutMemo && shutMemo.list === list) return shutMemo;
+    const ids = new Map(), marks = new Map(), silk = !!own && (own.skills || []).includes('silkspear');
+    if (own) for (const m of list) {
+      if (!SHUT_LAYERS.has(m.layer) || m.got || m.lost || !m.key.startsWith('extra:')) continue;
+      const x = SP.EXTRAS[+m.key.slice(6)], p = markPlace(m);
+      const act = m.layer === 'wall' || (m.layer === 'silkwall' && silk) ? 'break' : m.layer === 'lever' ? 'pull' : 'shut';
+      for (const [, scene, id] of boolsOf(x && x[2])) { const k = lower(scene) + '|' + id; ids.set(k, { act, x: p.x, y: p.y }); marks.set(k, m.key); }
+    }
+    shutMemo = { list, ids, marks };
+    return shutMemo;
+  }
+  const STATION = new Set(['bellway', 'ventrica', 'seaswimmer', 'caravan']);
+  // A station's name on the thread: its own, a Bellway's its area's (the Grand Bellway's is its Ventrica's).
+  function stationName(m, list) {
+    if (m.layer !== 'bellway') return m.name;
+    const twin = list.find((x) => x.layer === 'ventrica' && x.scene === m.scene);
+    return twin ? twin.name : areaName(R.areaOf(m.scene)) || m.name;
+  }
+  function wayOf(key) {
+    const { list, own } = all(), m = byKey().get(key);
+    if (!m) return null;
+    const from = own && R.sceneIn(own), at = from && (R.restPoint(own, R.pinsOn(own)) || R.roomOf(from));
+    const start = at ? { scene: from, x: at.x, y: at.y } : hereIs, out = { list, key, name: m.name, free: !at, start, pts: [], keys: [key], tags: new Map() };
+    if (!start) return { ...out, ask: true };
+    const shut = shutOf(list, own), off = R.mapView(own).off, w = PT.from(start, R.litOf(own), off, shut.ids).way({ scene: m.scene, ...markPlace(m) });
+    if (!w) return { ...out, none: true, pts: [start] };
+    out.pts = [start, ...w.runs.flat(), ...w.rides.flat()];
+    // The stations of each ride: both its ends' marks, of one kind (a doorway drawn apart has none).
+    for (const [a, b] of w.rides) {
+      const near = (p, layer) => list.filter((x) => x.layer === layer && x.scene && R.graphScene(x.scene) === p.scene).sort((x, y) => apart(markPlace(x), p) - apart(markPlace(y), p))[0];
+      for (const layer of STATION) {
+        const x = near(a, layer), y = near(b, layer);
+        if (!x || !y || x === y) continue;
+        for (const k of [x, y]) { out.tags.set(k.key, { name: stationName(k, list) }); out.keys.push(k.key); }
+        break;
+      }
+    }
+    // What's shut on it, up to the first she can't open; past it, faint.
+    for (const s of w.stops) {
+      const k = shut.marks.get(s.id), sm = k && byKey().get(k);
+      if (sm && k !== key) { out.tags.set(k, { name: sm.name }); out.keys.push(k); }
+      if (!s.open) { out.shut = s; break; }
+    }
+    // Two of a name side by side say it once; one with another at its right says it on its left.
+    const tags = [...out.tags].map(([k, tag]) => ({ k, tag, p: markPlace(byKey().get(k)) }));
+    for (const x of tags) for (const y of tags) {
+      if (x === y || apart(x.p, y.p) > 60 || x.p.x > y.p.x || (x.p.x === y.p.x && x.k > y.k)) continue;
+      x.tag.left = true;
+      if (x.tag.name === y.tag.name) y.tag.name = '';
+    }
+    const goal = markPlace(m);
+    for (const x of tags) if (apart(x.p, goal) < 60 && x.p.x <= goal.x) x.tag.left = true;
+    return { ...out, keys: [...new Set(out.keys)], w };
+  }
+  const apart = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const wayFocus = (w) => ({ keys: w.keys, name: t(w.ask ? 'mapWayAsk' : w.none ? 'mapWayNone' : 'mapWayTo', { name: w.name }), area: '', i: 0, fit: true, way: w });
+  function wayTo(key) {
+    const w = wayOf(key);
+    if (!w) return;
+    if (App.runOff) App.runOff();
+    focusSet = wayFocus(w);
+    pick1('');
+    pending = '';
+    if (prefs.view === 'map') render(); else App.go('map');
+  }
+  // With no save, a tap on the map says where you are.
+  function wayTap(e) {
+    if (!focusSet || !focusSet.way || !focusSet.way.free || picked) return false;
+    const [x, y] = toMap(e.clientX, e.clientY), at = PT.sceneAt({ x, y }, R.mapView(all().own).off);
+    if (!at) return false;
+    hereIs = at;
+    wayTo(focusSet.way.key);
+    return true;
+  }
+  // A name beside its mark, inside the mark's own <g>, so it follows it.
+  const wayName = (key) => {
+    const x = focusSet && focusSet.way && focusSet.way.tags.get(key);
+    return x && x.name ? `<text class="rt-name" x="${x.left ? -0.68 : 0.68}" y="0.02"${x.left ? ' text-anchor="end"' : ''}${NT} aria-hidden="true">${esc(x.name)}</text>` : '';
+  };
+  function drawWay(m) {
+    const gr = m.querySelector(':scope > .rt'), f = focusSet && focusSet.way;
+    if (!gr || !f || gr._way === f) return;
+    gr._way = f;
+    if (!f.start || !f.w) { gr.innerHTML = f.start && f.free ? hereMark(f.start) : ''; return; }
+    const { runs, rides } = f.w;
+    // Where the first shut thing is on the thread: the run's nearest point to it.
+    let cut = null;
+    if (f.shut) runs.forEach((run, i) => { for (let j = 1; j < run.length; j++) {
+      const a = run[j - 1], b = run[j], dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy, k = l ? Math.max(0, Math.min(1, ((f.shut.x - a.x) * dx + (f.shut.y - a.y) * dy) / l)) : 0;
+      const p = { x: a.x + k * dx, y: a.y + k * dy }, d = apart(p, f.shut);
+      if (!cut || d < cut.d) cut = { d, i, j, p };
+    } });
+    const line = (pts, later) => (pts.length > 1 ? `<path class="rt-way${later ? ' is-later' : ''}" d="${PT.svg(pts)}"/>` : '');
+    let ways = '', dots = '', rings = '';
+    runs.forEach((run, i) => {
+      if (cut && i === cut.i) ways += line([...run.slice(0, cut.j), cut.p], false) + line([cut.p, ...run.slice(cut.j)], true);
+      else ways += line(run, !!cut && i > cut.i);
+    });
+    // A ride is past the cut when the run it leaves from is.
+    const past = (p) => !!cut && runs.some((run, i) => i >= cut.i && apart(run[run.length - 1], p) < 0.5);
+    for (const [a, b] of rides) {
+      dots += `<path class="rt-ride${past(a) ? ' is-later' : ''}" d="${arcOf(a, b)}"/>`;
+      rings += stnRing(a) + stnRing(b);
+    }
+    gr.innerHTML = dots + ways + rings + (f.free ? hereMark(f.start) : '');
+  }
+  const hereMark = (p) => `<g class="rt-here" style="transform:translate(${n2(p.x)}px,${n2(p.y)}px) scale(var(--k,1))"><circle r="0.34"/><circle r="0.14"/></g>`;
+  const stnRing = (p) => `<g class="rt-stn" style="transform:translate(${n2(p.x)}px,${n2(p.y)}px) scale(var(--k,1))"><circle r="0.16"/></g>`;
+  // A ride's arc, dotted.
+  const arcOf = (a, b) => {
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
+    return `M${n2(a.x)},${n2(a.y)} Q${n2(mx - dy * 0.2)},${n2(my + dx * 0.2)} ${n2(b.x)},${n2(b.y)}`;
+  };
   function focusBar() {
-    const f = focusSet, n = f.keys.length;
+    const f = focusSet, n = f.way ? 1 : f.keys.length;
     const b = (dir, label, glyph) => `<button type="button" class="mp-focus-go" data-act="mapFocusStep" data-value="${dir}" aria-label="${esc(label)}" title="${esc(label)}">${glyph}</button>`;
     // One thing (App.mapShow) has nothing to go through: its name and the way out. The way out
     // says what it does (design/96, 1 A): a labelled button at the line's end, under the name on a phone.
@@ -1886,7 +2008,7 @@
     const area = f.area ? `<span class="mp-focus-a"><span class="mp-focus-dot"> · </span>${esc(f.area)}</span>` : '';
     // The route's: its thread, and how many stops and how many things wait.
     const what = f.route ? `<span class="rt-what">${esc(t(f.route.legs.length === 1 ? 'mapRouteStop' : 'mapRouteStops', { n: num(f.route.legs.length) }))}${f.route.waiting ? ' · ' + esc(t('mapRouteWait', { n: num(f.route.waiting) })) : ''}</span>` : '';
-    return `<div class="mp-find mp-focus${n < 2 ? ' is-one' : ''}" role="group" aria-label="${esc([f.name, f.area].filter(Boolean).join(' · '))}"><span class="mp-focus-t">${f.route ? THREAD : App.pin}<span>${esc(f.name)}${area}</span></span>
+    return `<div class="mp-find mp-focus${n < 2 ? ' is-one' : ''}" role="group" aria-label="${esc([f.name, f.area].filter(Boolean).join(' · '))}"><span class="mp-focus-t">${f.route || f.way ? THREAD : App.pin}<span>${esc(f.name)}${area}</span></span>
         ${what}${n < 2 ? '' : `${b(-1, t('mapFocusPrev'), '‹')}<span class="mp-focus-n">${esc(t('mapFocusOf', { i: f.i < 0 ? '–' : num(f.i + 1), n: num(n) }))}</span>${b(1, t('mapFocusNext'), '›')}`}
         <button type="button" class="mp-focus-x" data-act="mapFocusOff">${esc(t('mapFocusOff'))}</button></div>`;
   }
@@ -2093,6 +2215,7 @@
     composeMap(r);
     for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
     drawRoute(m);
+    drawWay(m);
     paintCard();
   }
   /* The pins' size on screen: about 22 px with the whole map (18 on a phone), up to a quarter more
@@ -2129,6 +2252,7 @@
     d.x = vb.x; d.y = vb.y; d.w = vb.w;
     for (const el of v.querySelectorAll('.mp-hornet')) placeOver(el, r);
     drawRoute(m);
+    drawWay(m);
   }
   /* The marks' figures (m.tag): of those that meet, or would cover another mark, the first in the
      focus's order stays; closer up there's room for the rest. Once a frame, once the view has settled. */
@@ -2868,6 +2992,8 @@
     if (App.reelPrize) card.acts += App.reelPrize(key, own);
     const sc = App.reelScratch && App.reelScratch(key, own, state);
     if (sc) { card.states = sc.states; card.acts += sc.acts; }
+    // The way to it (step 6q): from Hornet, or from where you say you are.
+    if (canWay(m) && !(focusSet && focusSet.way && focusSet.way.key === key)) card.acts += ab(THREAD, t('mapWayGo'), t('mapWayTo', { name: m.name }), 'mapWay', key);
     return cardShell(card);
   }
   // What an area's card waits for: js/requires.js AREAS, when the build carries it.
@@ -2986,6 +3112,7 @@
     if (!v || e.target.closest('.mp-card-wrap')) return;
     if (moved) { moved = false; return; }
     const mk = e.target.closest('[data-mk]');
+    if (!mk && wayTap(e)) return;
     pick1(mk && mk.dataset.mk !== picked ? mk.dataset.mk : '');
   });
   document.addEventListener('keydown', (e) => {
@@ -3167,6 +3294,13 @@
     // Another screen's "on the map" button.
     mapShow(node) { App.mapShow(node.dataset.value); },
     mapFocusGroup(node) { focusGroup(node.dataset.value); },
+    // The way to a mark, from its card.
+    mapWay(node) {
+      const m = byKey().get(node.dataset.value);
+      if (!m || !canWay(m)) return;
+      App.track('way', { layer: m.layer, save: all().own ? 1 : 0 });
+      PT.ready(() => wayTo(m.key));
+    },
     // The route to 100%: on, or off when it's on (the Map's thread button pressed again).
     mapRoute(node) {
       if (focusSet && focusSet.route && prefs.view === 'map') { actions.mapFocusOff(); return; }

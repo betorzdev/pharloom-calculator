@@ -1156,6 +1156,11 @@
     mapRouteStop:   { es: '1 parada', en: '1 stop' },
     mapRouteStops:  { es: '{n} paradas', en: '{n} stops' },
     mapRouteWait:   { es: '{n} en espera', en: '{n} waiting' },
+    /* The way to one mark, from its card (js/app-map.js wayTo, step 6q). */
+    mapWayGo:       { es: 'Cómo llegar', en: 'Way there' },
+    mapWayTo:       { es: 'Cómo llegar: {name}', en: 'Way to {name}' },
+    mapWayAsk:      { es: 'Marca en el mapa dónde estás', en: 'Mark on the map where you are' },
+    mapWayNone:     { es: 'Aún no hay camino: {name}', en: 'No way there yet: {name}' },
     /* What posts a required wish later than the rest (its playerData test in js/quests.js CHAIN when,
        and the wiki's prerequisites for what sets it; checked on the author's saves). */
     roadOpensShakra:{ es: 'sale con todos los mapas de {npc}, la {art} y dos melodías o {foe} derrotado', en: 'posted with all of {npc}\'s maps, the {art}, and two melodies or {foe} defeated' },

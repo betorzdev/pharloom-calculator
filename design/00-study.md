@@ -2327,6 +2327,19 @@ four stops, and the ways, the route and the counts of rooms went through it from
 The game's way out of it is the one Hornet came in by, and each move of the caravan happens once: a
 way may end in the Spa, never cross it (`js/rooms.js` deadEnd).
 
+**The way to a mark, and what's shut** (22 December 2026, feat/way-to-a-mark; 1.1.33404's files). Every
+card's «Way there» asks the way finder for the way from Hornet to it (step 6q). Being near the thread
+doesn't make a gate be in the way (Wisp Thicket's plank walls aren't), so `tools/extract-terrain.py`
+now draws each moving piece the save keeps alone over the fixed terrain and keeps those that part the
+room (`cuts`, 319; the save's name of the piece, or of the lever or lock whose script points at it);
+`tools/gen-shapes.js` keeps the ones the site has a mark for (`js/shapes.js` cuts, 211 marks), and
+`js/paths.js` from() makes going through one still shut dearer than any way round. Checked on the
+author's 94 saves: of 58,329 things already had, none is behind something it says is shut. Not known:
+the abilities a jump asks for; doors the save keeps by a flag alone; locks on a doorway itself (the
+Slab's), which part no room. Also mended: a door drawn in a little house apart from its room was
+ridden to, not walked (Yarnaby's; 26 rooms had such a pair). Next, in Albert's order: a route for any
+group, «nearest first» by real distance, Your run through the doors.
+
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about
 two weeks of September 2026).
