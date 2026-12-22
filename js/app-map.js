@@ -2465,7 +2465,11 @@
       const offers = cat !== 'task' && cat !== 'boss' ? quests : [];
       const lists = [(RQ.AREAS || {})[area], (RQ.MARKS || {})[key] || (RQ.MARKS || {})[base] || (m.chk && (RQ.MARKS || {})[m.chk]), ...quests.map((q) => (RQ.WISHES || {})[q]),
         ...offers.map((q) => ((RQ.ASKS || {})[q] || []).map((r) => ({ ...r, tpl: 'mapNeedBring' })))];
+      // Of two Acts (the area's and the thing's own) only the later: Act 3 has Act 2 behind it.
+      const actOfReq = (r) => (r.kind === 'act' && !r.alt ? Number((/^ACT_(\d)/.exec((r.name || {}).key) || [])[1]) || 0 : 0);
+      const lastAct = Math.max(0, ...lists.flatMap((l) => (l || []).map(actOfReq)));
       lists.forEach((l, li) => (l || []).forEach((r) => {
+        if (actOfReq(r) && actOfReq(r) < lastAct) return;
         const name = r.name && typeof r.name === 'object' ? pick(r.name) : String(r.name || '');
         if (!name) return;
         const tos = String(r.to || '').split(',').filter(has);

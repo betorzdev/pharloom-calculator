@@ -1350,25 +1350,33 @@ for (const x of EXTRAS) {
    Core…), or its room is one only Act 3 has. Those rooms: the map's Act 3 pieces (js/map.js
    PIECES act3: the Cradle, Cogwork Core and Ventrica hub destroyed), the rooms the game's doors
    reach only through them (js/graph.js from Tut_01, the game's first room: the Border Caves and the
-   Nameless Town above), and the areas the game opens only in Act 3 (ACT3_AREAS). A mark with an
+   Nameless Town above) or through a door only Act 3 opens (tools/room-gates.js: the Silk Soar's, as
+   Brightvein's), and the areas the game opens only in Act 3 (ACT3_AREAS). A mark with an
    Act below 3 in such a place stops the run: its Act needs reading. */
 const ACT3_AREAS = {
   ABYSS: 'wiki The Abyss: the diving bell takes the Diving Bell Key, Ballow\'s during «The Dark Below», in Act 3',
   GROVE: 'wiki Verdania: its entrance in Craw Lake opens upon reaching Act 3',
 };
+const GATES = require('./room-gates.js');
+for (const [a, b, act, needs] of GATES.GATES) {
+  if (!(GATES.doors(SS.graph).get(a.toLowerCase()) || new Set()).has(b.toLowerCase())) fail(`room-gates: js/graph.js has no door ${a} ↔ ${b} any more`);
+  if (needs.includes('art:silk-soar') && act !== 3) fail(`room-gates: ${a} ↔ ${b} asks the Silk Soar, Act 3's, and says Act ${act}`);
+}
 const ACT3_ROOMS = (() => {
   const low = (s) => String(s).toLowerCase();
   const G = SS.graph, M = SS.map;
   const late = new Set(M.PIECES.filter((e) => e.act3).map((e) => low(e.s)));
   const isLate = (s) => late.has(low((R.roomOf(s) || {}).scene || s)) || /_destroyed/.test(low(s));
-  const adj = new Map();
-  const link = (a, b) => { if (!adj.has(a)) adj.set(a, new Set()); adj.get(a).add(b); };
-  for (const [a, bs] of Object.entries(G)) for (const b of bs) { link(low(a), low(b)); link(low(b), low(a)); }
+  const adj = GATES.doors(G);
   if (!adj.has('tut_01')) fail('Tut_01 has no doors in js/graph.js: ACT3_ROOMS needs reading again');
-  const reached = new Set(['tut_01']), todo = ['tut_01'];
-  while (todo.length) for (const n of adj.get(todo.pop()) || []) if (!reached.has(n) && !isLate(n)) { reached.add(n); todo.push(n); }
+  const reached = GATES.reached(adj, GATES.GATES.filter((g) => g[2] === 3), isLate);
   const out = new Set([...adj.keys()].filter((s) => !reached.has(s)));
   for (const s of late) out.add(s);
+  // Scenes of their own no door leads to, Act 3's too: the camp's bench in the Marrow (Bone_10's, under its
+  // «Black Thread World»), Khann's memory (the Elegy of the Deep) and the Festival of the Flea (its wishes).
+  for (const s of ['bone_10_act3_bench', 'memory_coral_tower', 'shellwood_11b_memory', 'aqueduct_05_festival']) out.add(s);
+  // The parts of those rooms the map has apart (Bone_East_27_top, with its bench).
+  for (const s of Object.keys(M.ROOMS)) if (!adj.has(low(s)) && out.has(GATES.roomOfPart(s, adj))) out.add(low(s));
   return out;
 })();
 const act3Only = (scene) => !!scene && (ACT3_ROOMS.has(String(scene).toLowerCase()) || ACT3_ROOMS.has(String((R.roomOf(scene) || {}).scene).toLowerCase())
@@ -2841,6 +2849,7 @@ const ACT2_DOORS = [
   ['Shadow_01', 'Aqueduct_04', 'wiki Putrified Ducts: the Bilewater way is opened from within, «the rest ... through the Memorium entrance»'],
   ['Shadow_23', 'Bay_04', 'the one-way wall breaks from the Bay\'s side alone (its bool, bay04_brokeReturnWall, is the one Bay_04 sets: read in both scenes, 12-Dec-2026)'],
   ['Room_Caravan_Spa', 'aqueduct_05_caravan', 'the Flea Caravan settles in Fleatopia only once Hornet has seen it (js/acts.js)'],
+  ...GATES.GATES.filter((g) => g[2] === 2).map(([a, b, , , why]) => [a, b, why]),
 ];
 const ROOM_ACT = {}, AREA_ACT = {};
 {
