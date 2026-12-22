@@ -2022,6 +2022,15 @@ code answering each option, three real saves and Free mode, 1440 and 390; kept o
    Bilewater, each with its source); Act 2 the rest. 308 / 189 / 46 rooms; every mark then has one
    (1,111 / 757 / 198 in Free mode). A mark goes by the later of its own and its room's. Its card
    still says its own Act only. B was showing them under every Act.
+   **22 December 2026** (issue #343: Brightvein's marks said Act 2 and the Clawline): the doors later
+   things open are one table now, `tools/room-gates.js`, each with its Act, what it asks and its
+   source. A room past one takes its Act (ROOM_ACT) and its marks ask what it asks (js/requires.js).
+   Silk Soar's doors, the Ruined Chapel's closed part, the Court of Craws, the diving bell, the Skull
+   Cave, Lugoli's kitchen, the lowest Docks and three rooms of the Slab: 85 marks are later than they
+   said, none earlier. Checked against 94 saves. Of two Acts a card shows the later alone. Not
+   settled, for want of a source, and left as they were: the upper Bilewater (the wiki says the
+   Faydown Cloak, not from which door), Greymoor_17, Shadow_14, Hang_14, Hang_15 and Cog_10 (seen only
+   in saves with the Silk Soar), and the Worried Pilgrim (the wiki says Act 3, the game's data sooner).
 3. **The site's chooser** (`.seg sm`, the diamonds), labelled «Up to / Hasta», first of the legend's
    options; on a phone a line of its own. «Act 1 / Acto 1» is ACT_1_SUPER (`saveAct`), «All /
    Todos» the site's own. B was a boxed line on the map under the zoom, C a select.

@@ -61,6 +61,7 @@ const { names } = require('./names.js');
 const { write } = require('./emit.js');
 const W = require('./wiki.js');
 const { markKeys } = require('./mark-keys.js');
+const GATES = require('./room-gates.js');
 
 const fail = (m) => { console.error('gen-requires: ' + m); process.exit(1); };
 const lower = (s) => String(s || '').toLowerCase();
@@ -655,10 +656,16 @@ function areaReqs(area) {
   const derived = deriveMarks();
   // node tools/gen-requires.js --derived: what's derived per mark and wish, to read HAND against.
   if (process.argv[2] === '--derived') { console.log(JSON.stringify({ marks: derived, wishes: deriveWishes() })); return; }
+  // What its room asks (tools/room-gates.js), and Act 3 with a Silk Soar nothing else stands in for.
+  const NEEDS_OF = GATES.roomNeeds(globalThis.SS.graph), DOORS = GATES.doors(globalThis.SS.graph);
+  for (const [key, m] of MARKS_ALL) {
+    for (const ref of (m.scene && NEEDS_OF[GATES.roomOfPart(m.scene, DOORS)]) || []) (derived[key] = derived[key] || []).push({ ref, why: 'its room' });
+    if (!(m.act >= 3) && (derived[key] || []).some((x) => x.ref === 'art:silk-soar')) derived[key].unshift({ ref: 'act:3', why: 'the Silk Soar' });
+  }
   // Each mark's own Act, when it's later than its area's (tools/mark-keys.js, js/spots.js AREA_ACT, ROOM_ACT).
   for (const [key, m] of MARKS_ALL) {
     const area = m.scene ? R.areaOf(m.scene) : null;
-    const act = m.act || (m.scene && (SP.ROOM_ACT || {})[lowerScene(m.scene)]) || 1;
+    const act = m.act || (m.scene && ((SP.ROOM_ACT || {})[lower(m.scene)] || (SP.ROOM_ACT || {})[lowerScene(m.scene)])) || 1;
     if (act > (((SP.AREA_ACT || {})[area]) || 1)) (derived[key] = derived[key] || []).unshift({ ref: 'act:' + act, why: 'its Act' });
   }
   let dropped = 0;
@@ -1114,6 +1121,13 @@ const HAND = {
   'extra:6': ['key:apostate'],
   // Choral Commandment: Choral_Commandment.wiki row 4 (Silk Soar or a precise jump with Faydown Cloak); tools/gen-spots.js EXTRA_ACT; Choral_Commandment.wiki row 4
   'extra:9': ['art:silk-soar|a', 'art:faydown-cloak|b'],
+  // The wall and the hidden corner of the same room (Whiteward.wiki: the Silk Siphon's, reached that way alone)
+  'extra:747': ['art:silk-soar|a', 'art:faydown-cloak|b'],
+  'extra:1416': ['art:silk-soar|a', 'art:faydown-cloak|b'],
+  // The hidden corner of the Unravelled's pit: its boss's key (The_Unravelled.wiki Location)
+  'extra:1413': ['key:surgeon'],
+  // Passing of the Age's tablet over the Pale Lake: Putrified_Ducts.wiki ("can use Silk Soar to access a secret area"); Passing_of_the_Age_(Wish).wiki
+  'giver:aqueduct_05': ['art:silk-soar'],
   // Choral Commandment: js/spots.js EXTRAS[10] more { shop: jubilana, price 180, after: Save City Merchant Bridge }; Choral_Commandment.wiki row 3
   'extra:10': ['wish:Save City Merchant Bridge'],
   // Rune Harp: Rune_Harp.wiki row 1 (requires Needolin)
