@@ -2073,6 +2073,7 @@
       steelSoul: 'Стальная душа',   // MODE_STEEL
       completion: 'Завершение',   // COMPLETION
       rosaries: 'Бусины',   // INV_NAME_COIN
+      premiumBuy: 'Купить',   // CTRL_BUY
       cancel: 'Отменить',   // CTRL_CANCEL
       impAuto: 'Автосохранения',   // RESTORE_SAVE_SELECTION_TITLE
       homeJournal: 'Журнал',   // PANE_JOURNAL

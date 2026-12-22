@@ -14,7 +14,7 @@
     ['js/changes.js', 'changes'], ['js/hero.js', 'hero'], ['js/crest-slots.js', 'crestSlots'], ['js/engine.js', 'engine'],
     ['js/codec.js', 'codec'], ['js/saves.js', 'saves'], ['js/quests.js', 'quests'], ['js/acts.js', 'acts'], ['js/how.js', 'how'], ['js/spots.js', 'spots'],
     ['js/people.js', 'people'], ['js/requires.js', 'requires'], ['js/reelbugs.js', 'reelbugs'], ['js/achievements.js', 'achievements'], ['js/feats.js', 'feats'], ['js/map-fixes.js', 'mapFixes'], ['js/mark-fit.js', 'markFit'],
-    ['js/savefile.js', 'savefile'], ['js/story.js', 'story'], ['js/live.js', 'live'], ['js/handoff.js', 'handoff'], ['js/app.js', 'app'],
+    ['js/savefile.js', 'savefile'], ['js/story.js', 'story'], ['js/live.js', 'live'], ['js/handoff.js', 'handoff'], ['js/premium.js', 'premium'], ['js/app.js', 'app'], ['js/app-premium.js', 'app.premium'],
     ['js/app-saves.js', 'app.activeSlot'], ['js/app-home.js', 'app.screens.home'], ['js/app-game.js', 'app.screens.game'],
     ['js/app-progress.js', 'app.freeMark'], ['js/app-feats.js', 'app.featsPanel'], ['js/app-tools.js', 'app.adoptBuild'], ['js/app-journal.js', 'app.screens.journal'],
     ['js/app-map.js', 'app.mapHas'], ['js/app-run.js', 'app.runMap'], ['js/app-reelbugs.js', 'app.reelMarks'], ['js/app-map-admin.js', 'app.mapFixes'], ['js/app-map-ways.js', 'app.waysOn'],

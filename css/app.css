@@ -454,6 +454,9 @@ html { scroll-padding-block-start: calc(var(--sticky-h) + var(--sp-3)); }
 /* Its last row: the code, privacy and the legal notice; one opened takes the whole row, under them. */
 .colophon-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1) var(--sp-4); }
 .colophon-row details[open] { flex-basis: 100%; order: 1; }
+/* «Your key» (js/app-premium.js footLink), only once a paid key is kept here: a link in the row. */
+.colophon .colophon-key { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); font-size: inherit; }
+.colophon .colophon-key:hover { color: var(--accent-ink); }
 .colophon .gh { display: inline-flex; align-items: center; gap: var(--sp-1); text-decoration: none; }
 .colophon .gh span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-line); }
 /* The privacy notice, folded: its summary responds to the finger, so it takes the links' accent; open,
@@ -1214,6 +1217,93 @@ kbd {
 .ho-ask-acts { display: flex; justify-content: center; margin: 0; }
 /* Free mode's question: no list above, its two answers side by side. */
 .ho-ask-acts.is-two { flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-4); }
+/* The paid extras (js/app-premium.js; design/150: 1 A, 2 B, 3 B, 5 A, 6 A). A locked button keeps
+   its look, a small round lock on its icon's corner; the free try is a tag by it; the plate is the
+   centred pause-menu dialog above, with the three extras as tiles, the one asked for lit as the
+   game selects (white on grey, no hue). */
+.pm-padlock { display: block; width: 100%; height: 100%; }
+.pm-badge {
+  position: absolute; top: calc(var(--sp-2) * -1); left: calc(var(--sp-2) * -1); display: grid; place-items: center;
+  width: calc(var(--sp-4) - 1px); height: calc(var(--sp-4) - 1px); border-radius: 50%; background: var(--scene-bg); border: 1px solid var(--line-ctl);
+  color: var(--ink-strong); pointer-events: none;
+}
+.pm-badge .pm-padlock { width: var(--sp-2); height: calc(var(--sp-2) + 1px); }
+.pm-ico { position: relative; display: inline-grid; flex: none; }
+.ho-btn { position: relative; }
+.ho-btn .pm-badge { top: calc(var(--sp-3) * -1); left: auto; right: calc(var(--sp-3) * -1); }
+.imp-bench-flow { position: relative; }
+.imp-bench-flow .pm-badge { top: auto; bottom: calc(var(--sp-4) * -1); left: 50%; transform: translateX(-50%); }
+.imp-sync-v { position: relative; }
+.imp-sync-v .pm-badge { position: static; margin-left: var(--sp-2); }
+.pm-try { margin-left: var(--sp-2); vertical-align: 1px; }
+.save-act .pm-try { letter-spacing: var(--track-label); }
+.imp-bench-try { margin: 0; }
+.mh-live .pm-left { color: var(--muted); font-weight: 400; }
+.mh-live.is-locked .pm-padlock { width: var(--sp-2); height: calc(var(--sp-2) + 1px); }
+.mh-save-short .pm-count { display: none; }
+.pm-plate { display: grid; justify-items: center; gap: var(--sp-4); }
+.pm-plate:not([open]) { display: none; }
+.pm-plate.ho-dialog { width: min(calc(100vw - var(--sp-6)), calc(var(--sp-16) * 7)); max-height: calc(100dvh - var(--sp-4)); overflow: auto; }
+.pm-body { display: grid; justify-items: center; gap: var(--sp-4); width: 100%; }
+.pm-plate .ho-close { position: absolute; top: var(--sp-2); right: var(--sp-2); }
+.pm-h { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-strong); text-align: center; }
+.pm-three { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pm-tile { display: grid; justify-items: center; align-content: start; gap: var(--sp-2); padding: var(--sp-3) var(--sp-2); border: 1px solid var(--line-row); color: var(--muted); text-align: center; }
+.pm-tile b { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xs); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--ink-2); line-height: 1.3; }
+.pm-tile span { font-size: var(--fs-xs); line-height: 1.35; }
+.pm-tile.is-on { border-color: var(--ink-2); background: var(--picked); color: var(--ink-2); }
+.pm-tile.is-on b { color: var(--ink-strong); }
+.pm-art { display: grid; place-items: center; height: var(--sp-16); color: var(--ink-2); }
+.pm-tile.is-on .pm-art { color: var(--ink-strong); }
+.pm-art .imp-rest { position: relative; display: block; width: calc(var(--sp-16) - 2px); height: var(--sp-16); }
+.pm-art .imp-rest img { position: absolute; }
+.pm-also { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); width: 100%; margin: 0; padding: var(--sp-2) var(--sp-3); border: 1px solid transparent; font-size: var(--fs-xs); color: var(--muted); }
+.pm-also .ho-glyph { flex: none; width: var(--sp-4); height: var(--sp-4); }
+.pm-also.is-on { border-color: var(--ink-2); background: var(--picked); color: var(--ink-strong); }
+.pm-art-marks { display: grid; grid-template-columns: repeat(4, var(--sp-3)); gap: var(--sp-2); }
+.pm-art-marks i { width: var(--sp-3); height: var(--sp-3); transform: rotate(45deg) scale(0.8); border: 1px solid currentColor; }
+.pm-art-marks i.is-on { background: currentColor; }
+.pm-price { display: flex; align-items: baseline; justify-content: center; gap: var(--sp-2); margin: 0; }
+.pm-price b { font-family: var(--font-num); font-size: var(--fs-2xl); font-weight: 600; color: var(--ink-strong); }
+.pm-price span { font-size: var(--fs-xs); color: var(--muted); }
+.pm-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3) var(--sp-8); margin: 0; }
+.pm-acts .text-btn { font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-ctl); }
+.pm-acts a.btn { text-decoration: none; }
+.pm-key { display: grid; gap: var(--sp-2); width: 100%; margin: 0; }
+.pm-key-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2) var(--sp-4); }
+.pm-key input {
+  flex: 1 1 calc(var(--sp-16) * 4); min-width: 0; min-height: var(--ctl); padding: 0 var(--sp-3); background: var(--well); border: 1px solid var(--well-line);
+  color: var(--ink-strong); font-family: var(--font-num); font-size: var(--fs-sm);
+}
+.pm-key input::placeholder { color: var(--ink-idle); }
+.pm-key input:focus-visible { outline: none; border-color: var(--accent-line); }
+.pm-key.is-bad input { border-color: var(--bad); }
+.pm-key .btn { flex: none; }
+.pm-key-msg { margin: 0; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); }
+.pm-key.is-bad .pm-key-msg { color: var(--bad); }
+.pm-ok { display: grid; justify-items: center; gap: var(--sp-2); text-align: center; }
+.pm-ok-mark { display: grid; place-items: center; width: calc(var(--sp-12) - var(--sp-1)); height: calc(var(--sp-12) - var(--sp-1)); transform: rotate(45deg); border: 1px solid var(--ink-strong); background: var(--picked); }
+.pm-ok-mark svg { width: calc(var(--sp-4) + var(--sp-half)); transform: rotate(-45deg); color: var(--ink-strong); }
+.pm-ok .pm-h { margin-top: var(--sp-2); }
+.pm-ok p { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.pm-spin { width: var(--sp-3); height: var(--sp-3); border: 1.5px solid var(--line-ctl); border-top-color: var(--ink-strong); border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pm-spin { animation: pm-spin 0.9s linear infinite; }
+}
+@keyframes pm-spin { to { transform: rotate(360deg); } }
+@media (max-width: 779px) {
+  .mh-save-short:has(.pm-count) { position: relative; }
+  .mh-save-short .pm-count { display: block; position: absolute; top: calc(100% + 2px); right: 0; white-space: nowrap; color: var(--ink-2); }
+}
+@media (max-width: 539px) {
+  .pm-three { grid-template-columns: 1fr; }
+  .pm-tile { grid-template-columns: var(--sp-16) minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; gap: 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); }
+  .pm-tile .pm-art { grid-row: span 2; height: var(--sp-12); width: var(--sp-16); }
+  .pm-tile .pm-art .imp-rest { width: calc(var(--sp-12) - 2px); height: var(--sp-12); }
+  .pm-tile   .pm-tile   .pm-tile .pm-art-marks { grid-template-columns: repeat(4, var(--sp-2)); gap: var(--sp-1); }
+  .pm-tile .pm-art-marks i { width: var(--sp-2); height: var(--sp-2); }
+  .pm-plate, .pm-body { gap: var(--sp-3); }
+}
 @media (max-width: 699px) {
   .ho-btn, .save-act.is-phone { display: none; }
   /* The header's profile is the figure and a short word there: the phone sits by Hornet, taking no width. */
