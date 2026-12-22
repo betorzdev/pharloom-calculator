@@ -146,6 +146,12 @@ npm test                       # node --test, no dependencies
 
 Combat (the damage calculator and the bosses' pages) is hidden for now; the code is still there.
 
+**Publishing** is the one place with a build: `npm install` once (esbuild), then
+`npm run publish-site -- --out <dir>` writes the live site, minified and with versioned script URLs,
+into a new folder, and `--push <git remote>` sends only that folder to the public deploy repo.
+Nothing is published without `--push`. The source stays as it is above. Steps and checklist:
+[`docs/publishing.md`](docs/publishing.md).
+
 Following a save live needs Chrome or Edge on a computer (the File System Access API); importing
 it once works anywhere. On Linux, Chrome won't open the game's save folder (`~/.config`), so
 there the save is imported, not followed.
@@ -169,6 +175,7 @@ npm run admin                  # the Map's admin mode: place a mark right, saved
 npm run check-pack -- <folder> # the site against a folder of real saves: the 100% must match
 npm run clean-map              # the whole Map with no marks, map/pharloom-map.png (needs Chrome)
 npm run drive -- --save <.dat> # any screen in headless Chrome with a real save, screenshotted
+npm run publish-site -- --out <dir>  # the site as it is served, minified, in a folder (docs/publishing.md)
 npm run perf -- tabs --state <.dat>  # how long the load and each change of tab take (tools/perf.js)
 npm run trailer -- --before <save> --after <save>  # the announcement video (tools/trailer/make.js)
 ```
@@ -208,6 +215,7 @@ What's read from the installed game (each script's header says how):
 |---|---|
 | [`docs/guide.md`](docs/guide.md) | Every screen in detail, the files, the numbers, the languages and privacy |
 | [`design/`](design/README.md) | The study and the plan ([`00-study.md`](design/00-study.md)), the game's visual language, measured, and the UI review |
+| [`docs/publishing.md`](docs/publishing.md) | How the site is built for publishing, and the maintainer's checklist for closing the source |
 | [`kb/`](kb/README.md) | The wiki's wikitext and the game's text the site's data is generated from |
 | [`CLAUDE.md`](CLAUDE.md) | The rules for working on the code and the translations |
 
@@ -222,8 +230,9 @@ names are © Team Cherry.
 
 Data from [hollowknight.wiki](https://hollowknight.wiki/) (CC BY-SA 3.0); game texts from
 [stradivari96/silksong-translator](https://github.com/stradivari96/silksong-translator);
-fonts under the [SIL OFL 1.1](assets/fonts/OFL.txt). The code is [MIT](LICENSE): the licence
-covers the code only, not the game's assets, the wiki's content or the fonts, which keep their
+fonts under the [SIL OFL 1.1](assets/fonts/OFL.txt). The code up to the tag `mit-final` is
+[MIT](LICENSE); what comes after is all rights reserved (see [LICENSE](LICENSE)). The licences
+cover the code only, not the game's assets, the wiki's content or the fonts, which keep their
 own. The details are in the [guide](docs/guide.md#credits-and-licences).
 
 No cookies: your games stay in your browser, and the visit counter

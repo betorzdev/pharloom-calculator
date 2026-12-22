@@ -20,6 +20,10 @@
      --lang <list>   en, es, pt, ru (js/i18n.js LANGS; default en,es)
      --out <dir>     where the PNGs go (default a new temp dir, printed; never the repo)
      --port <n>      Chrome's private debug port (default 9446; 9333 is refused, it's Albert's)
+     --site <dir>    the folder whose index.html is opened (default the repo): a folder built by
+                     `npm run publish-site` (tools/publish.js) is checked the same way as the source
+     --http          serve that folder from a throwaway local server (127.0.0.1, any free port) and
+                     open it over http instead of file://; the server stops with the run
      --wait <ms>     how long a screen settles before it's shot (default 1500; the Map 3500)
      --eval <js>     an expression run in the page before the shot (a click, say); its value is printed
      --scale <n>     device pixels per CSS pixel (default 1), for a sharper shot
@@ -36,6 +40,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const http = require('http');
 const { spawn, spawnSync } = require('child_process');
 const F = require('../js/savefile.js');
 const S = require('../js/saves.js');
@@ -46,7 +51,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function usage(msg) {
   if (msg) console.error(msg);
-  console.error('usage: npm run drive -- [--save <.dat>] [--prev <.dat>] [--view home,map] [--width 1440,390] [--lang en,es] [--out <dir>] [--port 9446] [--wait ms] [--scale 1] [--eval <js>] [--verbose]');
+  console.error('usage: npm run drive -- [--save <.dat>] [--prev <.dat>] [--view home,map] [--width 1440,390] [--lang en,es] [--out <dir>] [--port 9446] [--site <dir>] [--http] [--wait ms] [--scale 1] [--eval <js>] [--verbose]');
   process.exit(2);
 }
 
@@ -56,7 +61,8 @@ for (let i = 0; i < args.length; i++) {
   const m = /^--([a-z]+)$/.exec(args[i]);
   if (!m) usage('unknown argument: ' + args[i]);
   if (m[1] === 'verbose') { opt.verbose = true; continue; }
-  if (!['save', 'prev', 'slot', 'view', 'width', 'lang', 'out', 'port', 'wait', 'scale', 'eval'].includes(m[1])) usage('unknown option: ' + args[i]);
+  if (m[1] === 'http') { opt.http = true; continue; }
+  if (!['save', 'prev', 'slot', 'view', 'width', 'lang', 'out', 'port', 'wait', 'scale', 'eval', 'site'].includes(m[1])) usage('unknown option: ' + args[i]);
   if (i + 1 >= args.length) usage('missing value for ' + args[i]);
   opt[m[1]] = args[++i];
 }
@@ -73,6 +79,25 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) usage('--port takes 
 if (port === 9333) usage('port 9333 is Albert\'s other sessions: pick another one');
 if (!(Number(opt.scale) >= 1 && Number(opt.scale) <= 4)) usage('--scale takes 1 to 4');
 if (opt.wait && !(Number(opt.wait) >= 0)) usage('--wait takes milliseconds');
+const SITE = opt.site ? path.resolve(opt.site) : ROOT;
+if (!fs.existsSync(path.join(SITE, 'index.html'))) usage('no index.html in ' + SITE);
+
+// --http: a plain static server for the folder (what GitHub Pages serves, minus its headers).
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
+function serveSite() {
+  return new Promise((ok) => {
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+      let f = path.join(SITE, p);
+      if (!f.startsWith(SITE)) { res.writeHead(403); return res.end(); }
+      if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+      if (!fs.existsSync(f)) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' });
+      fs.createReadStream(f).pipe(res);
+    });
+    srv.listen(0, '127.0.0.1', () => ok(srv));
+  });
+}
 
 // The seed: the keys the site's own import leaves in localStorage.
 function readSave(file) {
@@ -175,10 +200,13 @@ async function main() {
   }
   if (!ver) { console.error(`Chrome did not answer on port ${port} (is it taken?)`); cleanup(); process.exit(1); }
   const c = await connect(ver.webSocketDebuggerUrl);
+  const srv = opt.http ? await serveSite() : null;
+  if (srv) process.on('exit', () => srv.close());
+  const origin = srv ? `http://127.0.0.1:${srv.address().port}` : `file://${SITE}`;
 
   const tag = opt.slot ? 'slot-' + path.basename(opt.slot).replace(/\.json$/, '') : opt.save ? path.basename(opt.save).replace(/\.dat$/, '') : 'free';
   const seedJs = `try { localStorage.clear(); const s = ${JSON.stringify(seed)}; for (const k in s) localStorage.setItem(k, s[k]); } catch (e) {}`;
-  console.log(`# ${opt.slot ? 'slot ' + opt.slot : opt.save ? 'save ' + opt.save + (opt.prev ? ' (prev ' + opt.prev + ')' : '') : 'Free mode'}, screenshots in ${out}`);
+  console.log(`# ${opt.slot ? 'slot ' + opt.slot : opt.save ? 'save ' + opt.save + (opt.prev ? ' (prev ' + opt.prev + ')' : '') : 'Free mode'}, ${origin}, screenshots in ${out}`);
   console.log('view\twidth\tlang\terrors\tscreenshot');
   let failed = 0;
 
@@ -204,7 +232,7 @@ async function main() {
           for (const dom of ['Runtime', 'Log', 'Page']) await c.send(dom + '.enable', {}, sessionId);
           await c.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: Number(opt.scale), mobile: w < 700 }, sessionId);
           await c.send('Page.addScriptToEvaluateOnNewDocument', { source: seedJs }, sessionId);
-          const nav = await c.send('Page.navigate', { url: `file://${ROOT}/index.html#lang=${lang}&view=${view}` }, sessionId);
+          const nav = await c.send('Page.navigate', { url: `${origin}/index.html#lang=${lang}&view=${view}` }, sessionId);
           if (nav.errorText) throw new Error('navigation failed: ' + nav.errorText);
           for (let i = 0; i < 100 && !loaded; i++) await sleep(100);
           if (!loaded) throw new Error('page did not finish loading in 10 s');
@@ -235,6 +263,7 @@ async function main() {
     }
   }
   c.close();
+  if (srv) srv.close();
   cleanup();
   if (failed) console.error(`${failed} screen(s) with console errors or not loaded (run with --verbose for the messages)`);
   process.exit(failed ? 1 : 0);
