@@ -76,11 +76,15 @@
   /* ── A room's grid ── */
   /* A scene's room on the map: its box in js/map.js, else (a box of no size, as the game's map gives
      some scenes it draws: Under_13) the bounds of its drawing. */
+  const BOXES = new Map();
   const box = (scene) => {
     const r = R.roomOf(scene), b = r && M.ROOMS[r.scene];
     if (!b || (b[2] && b[3])) return b || null;
+    const kept = SS.walks && SS.walks.boxes && SS.walks.boxes[scene];   // so the nodes don't ask for the rooms' shapes
+    if (kept) return kept;
     const g = room(scene);
-    return g ? [g.cx * g.C, g.cy * g.C, g.cw * g.C, g.ch * g.C] : b;
+    if (g) BOXES.set(scene, [g.cx * g.C, g.cy * g.C, g.cw * g.C, g.ch * g.C]);
+    return g ? BOXES.get(scene) : b;
   };
   // An interior is filed under the room it's entered from (js/rooms.js ENTRANCE): that room's shape isn't its own.
   const INSIDE = new Set(Object.keys(R.ENTRANCE).map(lower));
@@ -421,13 +425,14 @@
   const linked = (scene, p, q) => { const a = zoneAt(scene, p), b = a === null ? null : zoneAt(scene, q); return a === null || b === null || a === b; };
 
   /* What a walk in a room between two points costs: its way through the cells, else the straight
-     line. Between two of a room's nodes it's in js/shapes.js already (walks: tools/gen-shapes.js
+     line. Between two of a room's nodes it's in js/walks.js already (tools/gen-shapes.js
      works them out, as a phone would take a second or two to). */
+  const WT = () => (SS.walks && SS.walks.walks) || {};
   const costs = new Map(), tables = new Map();
   const ptKey = (p) => Math.round(p.x * 10) + ',' + Math.round(p.y * 10);
   function table(scene) {
     if (tables.has(scene)) return tables.get(scene);
-    const S = shapes(), row = S && S.walks && S.walks[scene];
+    const row = shapes() && WT()[scene];
     let t = null;
     if (row) {
       const pts = row[0].split(' '), cs = row[1].split('.');
@@ -478,15 +483,20 @@
   /* The floor under a station's pin, where Hornet stands to ride: the game sets its pins by hand,
      in the air (Bellhart's Bellway 20 px up). Down from the pin through the room's inside to its
      last cell, within FLOOR px; the pin itself where the room isn't drawn under it. */
-  const FLOOR = 60;
+  const FLOOR = 60, FLOORS = new Map();
   function floorUnder(scene, p) {
+    // Worked out already (js/walks.js floors: where it isn't the pin), so the nodes don't ask for the rooms' shapes.
+    const id = scene + '|' + ptKey(p), kept = SS.walks && SS.walks.floors;
+    if (kept) return { x: p.x, y: kept[id] === undefined ? p.y : kept[id] };
     const g = room(scene), i = g ? snap(g, p) : -1;
     if (i < 0) return { x: p.x, y: p.y };
     const x = i % g.cw, inside = (y) => { const d = g.dear[y * g.cw + x]; return d > 0 && d < EDGE; };
     let y = (i - x) / g.cw;
     const y0 = y;
     while (y + 1 < g.ch && y - y0 < FLOOR && inside(y + 1)) y++;
-    return { x: p.x, y: (g.cy + y + 0.5) * g.C };
+    const floor = (g.cy + y + 0.5) * g.C;
+    FLOORS.set(id, floor);
+    return { x: p.x, y: floor };
   }
   function edgeMid(a, b) {
     const A = box(a), B = box(b);
@@ -607,9 +617,9 @@
     if (WALKS) return WALKS;
     const N = net();
     WALKS = N.nodes.map(() => []);
-    const S = shapes(), table = (S && S.walks) || {};
+    const table = shapes() ? WT() : {};
     for (const [scene, list] of N.byScene) {
-      // The room's walks as js/shapes.js has them, by place in the list, when its nodes are the same
+      // The room's walks as js/walks.js has them, by place in the list, when its nodes are the same
       // and js/way-fixes.js says nothing of the room.
       const F = FIXES(), mended = (F.apart && F.apart[scene]) || (F.joined && F.joined[scene]);
       const row = !mended && table[scene], cs = row && row[0] === list.map((n) => ptKey(N.nodes[n])).join(' ') ? row[1].split('.') : null;
@@ -645,25 +655,33 @@
      solved, Dust_Maze_08_completed, is Sinner's Road's. */
   const MAZE = new Map();
   const maze = (scene) => { if (!MAZE.has(scene)) { const r = R.roomOf(scene); MAZE.set(scene, !!r && r.area === 'Dust Maze'); } return MAZE.get(scene); };
-  function from(a, lit, off, shut) {
-    const A = { scene: R.graphScene(a.scene), x: a.x, y: a.y };
-    const N = net(), hops = ridesOf(lit), walks = walksOut(), n0 = N.nodes.length;
+  /* From the nodes of a scene (seeds: [[node, cost]]) to every node, cheapest first: { cost, prev } by
+     node (Infinity, -1). walks: each node's to the others of its room; more(n, m): what a walk costs besides. */
+  function spread(start, seeds, lit, off, walks, more = () => 0) {
+    const N = net(), hops = ridesOf(lit), n0 = N.nodes.length;
     const cost = new Float64Array(n0).fill(Infinity), prev = new Int32Array(n0).fill(-1), done = new Uint8Array(n0), q = heap();
     // The rooms this game hasn't (the other version of a room drawn twice): no way through them.
     const gone = new Uint8Array(n0);
     if (off && off.size) N.nodes.forEach((n, k) => { if (isOff(n.scene, off)) gone[k] = 1; });
     const go = (n, c, p) => { if (!gone[n] && c < cost[n]) { cost[n] = c; prev[n] = p; q.push(n, c); } };
-    for (const [n, k] of pointWalks(A.scene, A)) go(n, k + toll(A.scene, A, N.nodes[n], shut), -1);
+    for (const [n, k] of seeds) go(n, k, -1);
     while (q.size) {
       const [n, c] = q.pop();
       if (done[n] || c > cost[n]) continue;
       done[n] = 1;
-      if (maze(N.nodes[n].scene) && !maze(A.scene)) continue;
-      if (R.deadEnd(N.nodes[n].scene, A.scene)) continue;   // the Flea Caravan's Spa: no way from a stop to another
+      if (maze(N.nodes[n].scene) && !maze(start)) continue;
+      if (R.deadEnd(N.nodes[n].scene, start)) continue;   // the Flea Caravan's Spa: no way from a stop to another
       for (const [m, k] of N.out[n]) go(m, c + k, n);
       for (const [m, k] of hops.get(n) || []) go(m, c + k, n);
-      for (const [m, k] of walks[n] || []) if (!done[m]) go(m, c + k + toll(N.nodes[n].scene, N.nodes[n], N.nodes[m], shut), n);
+      for (const [m, k] of walks[n] || []) if (!done[m]) go(m, c + k + more(n, m), n);
     }
+    return { cost, prev };
+  }
+  function from(a, lit, off, shut) {
+    const A = { scene: R.graphScene(a.scene), x: a.x, y: a.y };
+    const N = net(), hops = ridesOf(lit);
+    const { cost, prev } = spread(A.scene, pointWalks(A.scene, A).map(([n, k]) => [n, k + toll(A.scene, A, N.nodes[n], shut)]), lit, off, walksOut(),
+      (n, m) => toll(N.nodes[n].scene, N.nodes[n], N.nodes[m], shut));
     // The best node of b's room to walk to b from, and what it all costs.
     const end = (b) => {
       let B = SCENE_OF.get(b);
@@ -849,6 +867,67 @@
     return out;
   }
 
+  /* ── What's nearest ── */
+  /* How far things are from Hornet, for the lists that go by it: as from().len, without the rooms'
+     shapes (js/shapes.js is loaded only for a way): between doors by js/walks.js, from her point and
+     to a thing's in a straight line, and nothing of what's shut. farFrom(g) → null (nowhere to go
+     from) or (scene, p) → map px, null with no way; p: the thing's point, or none: the room's
+     nearest door. Kept for the last game asked. */
+  let LIGHT = null, nearMemo = { k: '', f: null };
+  function lightWalks() {
+    if (LIGHT) return LIGHT;
+    const N = net(), T = WT();
+    LIGHT = N.nodes.map(() => []);
+    for (const [scene, list] of N.byScene) {
+      const row = T[scene], cs = row && row[0] === list.map((n) => ptKey(N.nodes[n])).join(' ') ? row[1].split('.') : null;
+      let k = 0;
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+        const a = list[i], b = list[j], v = cs && cs[k++], f = fixed(scene, N.nodes[a], N.nodes[b]);
+        if (f === false || (v === '-' && !f)) continue;
+        const c = v && v !== '-' ? parseInt(v, 36) : apart(N.nodes[a], N.nodes[b]);
+        LIGHT[a].push([b, c]);
+        LIGHT[b].push([a, c]);
+      }
+    }
+    return LIGHT;
+  }
+  let lastGame = null;   // [the game, how it stood, its answer]: asked once a mark, answered without working its key out
+  function farFrom(g) {
+    if (!g) return null;
+    const n = [JSON.stringify(g.bench), (g.lit || []).length, (g.arts || []).length, (g.quests || []).length].join();
+    if (lastGame && lastGame[0] === g && lastGame[1] === n) return lastGame[2];
+    const f = farOf(g);
+    lastGame = [g, n, f];
+    return f;
+  }
+  function farOf(g) {
+    const from = g && R.sceneIn(g), at = from && (R.restPoint(g, R.pinsOn(g)) || R.roomOf(from)), scene = from && R.graphScene(from);
+    if (!scene || !G[scene]) return null;
+    const lit = R.litOf(g), off = R.mapView(g).off, k = [scene, at ? at.x + ',' + at.y : '', lit.join(), [...(off || [])].join()].join('|');
+    if (nearMemo.k === k) return nearMemo.f;
+    const N = net(), straight = (n) => (at ? apart(at, N.nodes[n]) : 0);
+    const go = (start, seeds) => spread(start, seeds, lit, off, lightWalks()).cost, nodesOf = (sc) => N.byScene.get(sc) || [];
+    let cost = go(scene, nodesOf(scene).map((n) => [n, straight(n)]));
+    /* In a room the Map draws nowhere, or not in this game (Act 3's waking, Tut_05; the last shore), nothing
+       leads out of it on the map: from the first rooms its doors lead to that do. */
+    const out = (c) => c.some((x, n) => x < Infinity && N.nodes[n].scene !== scene);
+    if (!out(cost)) {
+      for (const [sc] of [...R.walk(from, lit)].sort((a, b) => a[1].steps - b[1].steps)) {
+        const c = sc === scene ? cost : go(sc, nodesOf(sc).map((n) => [n, 0]));
+        if (c.some((x, n) => x < Infinity && N.nodes[n].scene !== sc)) { cost = c; break; }
+      }
+    }
+    const f = (to, p) => {
+      const s = R.graphScene(to), pt = p && Number.isFinite(p.x) ? p : null;
+      if (!s) return null;
+      let best = s === scene ? (pt && at ? apart(at, pt) : 0) : Infinity;
+      for (const n of N.byScene.get(s) || []) best = Math.min(best, cost[n] + (pt ? apart(pt, N.nodes[n]) : 0));
+      return best < Infinity ? best : null;
+    };
+    nearMemo = { k, f };
+    return f;
+  }
+
   // The room drawn at a point: the graph's scenes with a shape, the one whose cell is open there, else the nearest open cell.
   function sceneAt(p, off) {
     let best = null;
@@ -865,8 +944,8 @@
   }
 
   // After js/way-fixes.js changes (the audit), the walks are worked out again.
-  function mended() { WALKS = null; costs.clear(); POINTS.clear(); BY_POINT = new WeakMap(); }
+  function mended() { WALKS = null; LIGHT = null; nearMemo = { k: '', f: null }; lastGame = null; costs.clear(); POINTS.clear(); BY_POINT = new WeakMap(); }
 
-  SS.paths = { FAR, RIDE, ready, from, svg, room, inside, sceneAt, walks, zoneAt, SHUT, doorName, mended, net: () => net() };
+  SS.paths = { FAR, RIDE, ready, from, farFrom, svg, room, inside, sceneAt, walks, zoneAt, floors: () => Object.fromEntries([...FLOORS].sort(([a], [b]) => (a < b ? -1 : 1))), SHUT, doorName, mended, boxes: () => Object.fromEntries([...BOXES].sort(([a], [b]) => (a < b ? -1 : 1))), net: () => net() };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.paths;
 })();

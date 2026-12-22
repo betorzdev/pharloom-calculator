@@ -13,6 +13,7 @@ const G = require('../js/graph.js');
 const R = require('../js/rooms.js');
 require('../js/doors.js');
 const S = require('../js/shapes.js');
+const WK = require('../js/walks.js');
 const P = require('../js/paths.js');
 
 const scenes = Object.keys(G).filter((s) => P.room(s));
@@ -40,7 +41,7 @@ const isDrawn = (p) => {
 
 test('every room the graph knows that the Map draws has a shape, and every one of its walks', () => {
   assert.ok(scenes.length > 450, `${scenes.length} rooms with a shape`);
-  for (const [scene, [pts, cs]] of Object.entries(S.walks)) {
+  for (const [scene, [pts, cs]] of Object.entries(WK.walks)) {
     const n = pts.split(' ').length;
     assert.equal(cs.split('.').length, (n * (n - 1)) / 2, `${scene}: a cost for each pair of its ${n} nodes`);
   }
@@ -53,6 +54,7 @@ test('js/shapes.js is what tools/gen-shapes.js makes of the map as it stands', (
   try {
     execFileSync('node', [path.join(__dirname, '..', 'tools', 'gen-shapes.js'), '--out', path.join(tmp, 'shapes.js')]);
     assert.ok(fs.readFileSync(path.join(tmp, 'shapes.js'), 'utf8') === was, 'npm run data: js/shapes.js is stale');
+    assert.ok(fs.readFileSync(path.join(tmp, 'walks.js'), 'utf8') === fs.readFileSync(path.join(__dirname, '..', 'js', 'walks.js'), 'utf8'), 'npm run data: js/walks.js is stale');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
@@ -200,4 +202,41 @@ test('what a save has shut: gone round if there is a way, else the way says wher
 
 test('a door drawn in a little house apart from its room is walked to (Yarnaby\'s, in Wisp_03)', () => {
   assert.ok(P.inside('Wisp_03', { x: 1283.1, y: 1135.5 }, { x: 1398.3, y: 1132.7 }));
+});
+
+test('the doors and stations are the same without the rooms\' shapes, by js/walks.js alone', () => {
+  const { execFileSync } = require('child_process');
+  const nodes = (pre) => execFileSync('node', ['-e', `${pre}; const P = require('./js/paths.js'); process.stdout.write(JSON.stringify([P.net().nodes, P.net().out]))`],
+    { cwd: path.join(__dirname, '..'), maxBuffer: 1e8 }).toString();
+  const none = "require('./js/walks.js'); globalThis.SS.shapes = { C: 1, rooms: {}, zones: {}, cuts: {} }";
+  assert.ok(nodes(none) === nodes("require('./js/shapes.js')"), 'js/walks.js floors and boxes say what the shapes do');
+  assert.ok(Object.keys(WK.walks).length > 400);
+});
+
+test('what is nearest goes by the way there, near enough to the real one', () => {
+  const SP = require('../js/spots.js'), lit = M.PINS.filter((p) => p[0] === 'bellway').map((p) => p[0] + ' ' + p[3]);
+  for (const bench of ['Belltown', 'Greymoor_08', 'Bone_04']) {
+    const g = { bench, lit, arts: [], quests: [], visited: [], maps: [] };
+    const from = R.sceneIn(g), at = R.restPoint(g, R.pinsOn(g)) || R.roomOf(from), far = P.farFrom(g);
+    const real = P.from({ scene: from, x: at.x, y: at.y }, R.litOf(g), R.mapView(g).off);
+    const things = [];
+    SP.EXTRAS.forEach((x, i) => {
+      const p = SP.XY['extra:' + i];
+      if (!p || !x[3]) return;
+      const b = { scene: x[3], x: p[0], y: p[1] }, l = real.len(b), n = far(b.scene, b);
+      assert.equal(n == null, l == null, `${x[3]}: a way in one, none in the other`);
+      if (l != null) things.push([l, n]);
+    });
+    assert.ok(things.length > 300, bench);
+    let wrong = 0, all = 0;
+    for (let i = 0; i < things.length; i += 3) for (let j = i + 3; j < things.length; j += 3) { all++; if ((things[i][0] < things[j][0]) !== (things[i][1] < things[j][1])) wrong++; }
+    assert.ok(wrong / all < 0.08, `${bench}: ${(100 * wrong / all).toFixed(1)}% of the pairs the other way round`);
+  }
+});
+
+test('from a room the Map draws nowhere, what is nearest still goes by its doors', () => {
+  const lit = M.PINS.filter((p) => p[0] === 'bellway').map((p) => p[0] + ' ' + p[3]);
+  const far = P.farFrom({ bench: 'Tut_05', lit, arts: [], quests: [], visited: [], maps: [] });
+  assert.ok(far('Tut_04') < far('Belltown'));
+  assert.ok(scenes.filter((s) => far(s) != null).length > 400);
 });
