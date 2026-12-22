@@ -3515,6 +3515,18 @@ img.mp-fit { transform: translate(calc(var(--fx) * 100%), calc(var(--fy) * 100%)
 .mp-adm-ways line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 .mp-adm-ways circle { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .mp-mk.is-hidden { opacity: 0.35; }
+/* The way finder's test (js/app-map-ways.js, #view=map&ways=1). */
+.mp-wf-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.mp-svg.is-ways .mp-marks { opacity: .3; }
+.mp-wf-cells { fill: var(--silk); fill-opacity: .14; stroke: none; }
+.mp-wf-audit { align-items: flex-start; }
+.mp-wf-list { margin: 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--muted); max-height: 9rem; overflow-y: auto; }
+.mp-wf-doors { border-collapse: collapse; font-size: var(--fs-xs); }
+.mp-wf-doors th { padding: 0 var(--sp-1); font-weight: normal; text-align: left; white-space: nowrap; }
+.mp-wf-doors td { padding: 1px; }
+.mp-wf-pair { min-width: 1.75rem; min-height: 1.5rem; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.mp-wf-pair.is-pending { border-color: var(--accent); color: var(--accent); }
+.mp-wf-door circle { fill: var(--accent); }
 .mp-adm-strike { stroke: var(--ink-strong); stroke-width: 0.09; stroke-linecap: round; }
 /* What's missing closest to your bench: a short list under the map. */
 .mp-near-list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-1); }

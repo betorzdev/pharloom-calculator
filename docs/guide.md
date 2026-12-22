@@ -1047,10 +1047,12 @@ needle and its thread, and Progress has the same round pin beside «Nearest firs
 route, a focus of its own. Its stops are what the switches and the Act show of the 100% that can be
 had now, plus the first step of what waits on something (the Wishwall or the person a wish is taken
 from once nothing else holds it back, the errand of one already taken, the boss, the key); what
-has no way there yet (an island with no boat) waits. They're ordered from Hornet, in rooms through
-the game's doors and the stations your save has opened (the nearest first, then improved, in at
-most 0.2 s), and the map is framed on Hornet and the next five, their marks numbered on their
-upper left, a white silk thread from her to each through the doors the way takes. The rest of the
+has no way there yet (an island with no boat) waits. They're ordered from Hornet by the way she
+walks (inside the rooms as the Map draws them, through the doors the game's terrain lets her go
+between, and the stations your save has opened; the nearest first, then improved, in at most
+0.2 s), and the map is framed on Hornet and the next five, their marks numbered on their upper
+left, a white silk thread from her to each along that way: inside the rooms, never through a wall
+or across the rock between them. The rest of the
 route is a faint thread with numbered knots. A ride (a Bellway, a Ventrica station, the sea, the
 caravan) is a dotted arc between two rings. The line names it, how many stops and how many things
 wait (not on a phone), and ‹ › goes through the next five. The thread button again, «Return to
@@ -1174,6 +1176,21 @@ written; redo it in the admin mode and run again. Every fix stores its mark's ro
 says, with the mark now at that key, when one names a mark the data no longer has there. The file
 holds no fix since 13 October 2026: Albert dropped them all once the marks followed the game's
 own placement.
+
+**For the maintainer, the way finder** (`#view=map&ways=1`, nothing a visitor sees). The Map with
+a band under it to try the engine every way on the site is drawn by (`js/paths.js`): a click sets
+A, the next B, and the way between them is drawn as the route draws it (solid where Hornet walks,
+dotted for a ride or a stretch the Map doesn't draw), with its length, rooms, rides and the time it
+took. *Rides open* picks the game's (your save's stations and the Seaswimmer's stops), all or
+none; with none found, the band says whether there would be one with every ride open. *Rooms'
+shapes* shows the cells the engine walks. A point lands in the version of a room your game has
+(Cog_09 before Act 3, Cog_09_Destroyed after). *Audit rooms* goes through the rooms whose doors
+the game's terrain splits, or a moving piece (a lever's gate, a lift) changes, one at a time,
+framed: its doors numbered on the map, a table of which pairs a way joins (✓, ✗; * when a piece
+decides it), and its moving pieces. A pair is turned by a tap and *Looks right* marks the room
+seen; *Save* (through `npm run admin`) writes `js/way-fixes.js`, or *Copy* without the server. A
+door there is named by the scene it leads to (and its point, when a room has two to the same
+one), so the file needs no following; `npm test` says when a name no longer names a door.
 
 ### Progress
 

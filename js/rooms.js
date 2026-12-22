@@ -169,6 +169,14 @@
     }
     return by;
   }
+  // Every ride a save has: scene → the scenes it rides to (the open stations of its kind, the sea's).
+  function rides(lit) {
+    const ride = seaRides(lit);
+    for (const list of Object.values(stationsOf(lit))) for (const a of list) ride.set(a, [...(ride.get(a) || []), ...list.filter((b) => b !== a)]);
+    return ride;
+  }
+  // A way the game shuts (a one-way ride's way back).
+  const shut = (a, b) => SEA_SHUT[a] === b;
   /* Breadth first from a scene: every scene reached, with how many rooms away and the one before
      it on the way. One room per door or per station ride, whatever its size: a count of rooms, not
      a distance. */
@@ -176,9 +184,7 @@
     const start = graphScene(from);
     const seen = new Map();
     if (!start) return seen;
-    const st = stationsOf(lit);
-    const ride = seaRides(lit);
-    for (const list of Object.values(st)) for (const a of list) ride.set(a, [...(ride.get(a) || []), ...list.filter((b) => b !== a)]);
+    const ride = rides(lit);
     seen.set(start, { steps: 0, prev: null });
     const q = [start];
     while (q.length) {
@@ -420,6 +426,6 @@
     return best && { x: best.x, y: best.y };
   }
 
-  SS.rooms = { ENTRANCE, MOORINGS, sceneIn, mapScene, placeOf, roomOf, roomPiece, mapPoint, sceneOf, graphScene, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT, PLACES };
+  SS.rooms = { ENTRANCE, MOORINGS, sceneIn, mapScene, placeOf, roomOf, roomPiece, mapPoint, sceneOf, graphScene, rides, stationsOf, seaRides, shut, walk, steps, path, areaOf, mapVars, rule, mapView, pinsOn, restPoint, benchSeat, SEA, BOAT, PLACES };
   if (typeof module !== 'undefined' && module.exports) module.exports = SS.rooms;
 })();
