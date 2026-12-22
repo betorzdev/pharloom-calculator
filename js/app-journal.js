@@ -22,8 +22,8 @@
    scenes whose objects name or spawn them; an arena off the map (Lost Lace's, the Bell Eater's)
    as the scenes that load it. Named by area; the Border Caves, which the site's areas don't
    have, by the game's name, and the Bell Eater by the Bellways it's met from; with no scene, a
-   boss by its wiki infobox (js/enemies.js BOSSES). In a save, the nearest place from your bench in
-   rooms (js/rooms.js), and on top, what's missing closest.
+   boss by its wiki infobox (js/enemies.js BOSSES). In a save, the nearest place from Hornet by the
+   way there (js/paths.js farFrom), and on top, what's missing closest.
    Shares SS.app with js/app.js (see there). */
 (() => {
   'use strict';
@@ -55,16 +55,14 @@
     const info = foe && EN.BOSSES[foe.page];
     return info && info.where ? info.where.map((w) => pick(w)) : [];
   }
-  // The nearest place it's in from your bench: { place, n } or null.
-  let walked = null;
+  // The nearest place it's in from Hornet, by the way there (js/paths.js farFrom): { place, n } or null.
   function nearest(e, g) {
     const from = R.sceneIn(g);
     if (!from) return null;
-    const lit = R.litOf(g), k = [from, ...lit].join('|');
-    if (!walked || walked.k !== k) walked = { k, w: R.walk(from, lit) };
+    const far = SS.paths.farFrom(g);
     let best = null;
-    for (const [scene] of roomsOf(e)) {
-      const n = R.steps(from, scene, null, walked.w);
+    if (far) for (const [scene] of roomsOf(e)) {
+      const n = far(scene);
       if (n != null && (!best || n < best.n)) best = { n, place: placeOf(scene) };
     }
     return best;

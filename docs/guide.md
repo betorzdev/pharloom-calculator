@@ -1450,8 +1450,9 @@ the page doesn't spell out: the Curveclaw handed over to a Skarr loses its point
 Curvesickle; and the Silkshot's first repair closes the other two versions. Masks and spools count whole: four
 shards or two fragments are 1%.
 
-"Nearest first" orders the missing things by rooms from your bench, the ones with no room after;
-the wishes, in the road and in Tasks, by the rooms to where they're taken. The round pin beside it opens the Map's
+"Nearest first" orders the missing things by how far the way to them is from where Hornet is (through the
+rooms, their doors and the stations your save has opened, a big room counting for its size), the ones with no room after;
+the wishes, in the road and in Tasks, by the way to where they're taken. The round pin beside it opens the Map's
 route to 100% (above, in the Map).
 
 Then **other collectibles**, under a title with the masthead's filigree. They don't count for

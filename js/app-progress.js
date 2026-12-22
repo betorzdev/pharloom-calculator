@@ -37,12 +37,14 @@
     return same.length > 1 ? `${name} ${num(same.indexOf(g) + 1)}` : name;
   };
   const R = SS.rooms;
-  /* How far a missing piece is from your bench, in rooms (js/rooms.js: the game's doors and the
-     stations you've opened), for the pieces the save keeps in a room; set per render. */
+  /* How far a missing piece is from Hornet, by the way there (js/paths.js farFrom: the rooms, their
+     doors and the stations you've opened), for the pieces with a room; set per render. awayMark: a
+     mark of the Map's, at its own place in the room. */
   let away = () => null;
-  /* Nearest first, when chosen: the missing rows by rooms from the bench, the ones with no room
+  const awayMark = (m) => (!m || !m.scene ? null : away(m.scene, App.markFar ? m : null));
+  /* Nearest first, when chosen: the missing rows by the way from Hornet, the ones with no room
      (a wish, an ability) after them in their own order. */
-  const dist = (x) => { const scene = !x.got && (x.scene || spotScene(x.mark)); return scene ? away(scene) : null; };
+  const dist = (x) => { const scene = !x.got && (x.scene || spotScene(x.mark)); return scene ? away(scene, onMapNow().get(x.mark)) : null; };
   const nearFirst = (rows) => (!prefs.pgNear ? rows
     : rows.map((x, i) => ({ x, i, d: dist(x) })).sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.i - b.i).map((e) => e.x));
 
@@ -559,7 +561,7 @@
   function taskPin(g) {
     const marks = onMapNow();
     const own = App.game(), done = new Set(own ? own.quests : []), taken = new Set((own && own.taken) || []);
-    const rooms = (k) => (marks.get(k).scene ? away(marks.get(k).scene) : null);
+    const rooms = (k) => awayMark(marks.get(k));
     return (w, i) => {
       const q = wishQuest(w), at = q ? wishFrom(q, done, taken) : null, from = at && at.mark;
       const giver = from && marks.has(from) ? [from] : [];
@@ -873,7 +875,7 @@
   // A step's marks as a focus of their own, nearest first (pgFocus): a wish's row's, on Tasks or the road.
   function stepFocusOf(i, s, k, onMap = onMapNow()) {
     const id = 'step:' + i + ':' + k;
-    FOCUS.set(id, { keys: s.keys.map((key, n) => ({ k: key, n, d: onMap.get(key) && onMap.get(key).scene ? away(onMap.get(key).scene) : null }))
+    FOCUS.set(id, { keys: s.keys.map((key, n) => ({ k: key, n, d: awayMark(onMap.get(key)) }))
       .sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.n - b.n).map((e) => e.k), name: s.text });
     return id;
   }
@@ -986,9 +988,9 @@
     /* A step of several things: what's next of it with a place on the Map, each wish where it
        stands now, as its row's pin (rowKeys): the union of their marks, one focus. */
     const keys = of ? of() : todo(r, s, parts(r, s, g)).flatMap((x) => (x.opts ? x.opts : [x])).flatMap(rowKeys);
-    // The nearest to the bench first, in rooms (each mark's room on the Map), the rest as they come.
+    // The nearest to Hornet first, by the way there, the rest as they come.
     const marks = App.mapApi ? App.mapApi.list() : [];
-    const roomsAway = (k) => { const m = marks.find((x) => x.key === k); return m && m.scene ? away(m.scene) : null; };
+    const roomsAway = (k) => awayMark(marks.find((x) => x.key === k));
     return [...new Set(keys)].filter((k) => k && App.mapHas && App.mapHas(k)).map((k, i) => ({ k, i, d: roomsAway(k) }))
       .sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.i - b.i).map((e) => e.k);
   }
@@ -1479,8 +1481,8 @@
     const g = own || (free ? freeView(free) : null);
     marking = !!free;
     const mine = own || (free ? { ...g, act: free.act, doubleJump: g.arts.includes('faydown-cloak') } : null);
-    const from = R.sceneIn(g), w = from ? R.walk(from, R.litOf(g)) : null;
-    away = (scene) => (w ? R.steps(from, scene, null, w) : null);
+    const w = SS.paths.farFrom(g);
+    away = (scene, m) => (!w ? null : m ? App.markFar(m, g) : w(scene));
     cur = g;
     const all = things(g);
     const c = g ? CP.count(g) : null;

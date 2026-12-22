@@ -2338,7 +2338,16 @@ author's 94 saves: of 58,329 things already had, none is behind something it say
 the abilities a jump asks for; doors the save keeps by a flag alone; locks on a doorway itself (the
 Slab's), which part no room. Also mended: a door drawn in a little house apart from its room was
 ridden to, not walked (Yarnaby's; 26 rooms had such a pair). A route for any
-group came the same day (step 6r). Next: «nearest first» by real distance, Your run through the doors.
+group came the same day (step 6r). Next: Your run through the doors.
+
+*Nearest, by the way there* (22 December 2026, feat/nearest-by-way). The lists that go by nearness (Progress's
+«Nearest first» and its steps, the Journal's nearest place, a group's order on the Map, a reelbug's waters)
+counted rooms, a big one as much as a corridor: against the way finder, 10 to 20% of the pairs of things came the
+wrong way round. `js/paths.js` farFrom(g) goes by the way finder's own graph without the rooms' shapes (176 KB
+gzipped, still loaded only for a way): what walking between two doors costs is `js/walks.js` (15 KB gzipped, split
+from `js/shapes.js`, with the floors and the box its nodes need), and in the first and the last room a straight
+line. 1 to 7% now. It doesn't know what's shut. From a room the Map draws nowhere (Act 3's waking) it goes by the
+first drawn room its doors lead to. The Mist's inner rooms have no way, as in the way finder: last.
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about

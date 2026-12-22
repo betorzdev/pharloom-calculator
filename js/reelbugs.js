@@ -31,7 +31,7 @@
                         group, waits, chance, area }]. Lava waits for the Lava Lure (lava: the game has it)
                         while there's water to be had, and one that waits for something (open(waits): the
                         game has it) goes after the rest; then the likeliest, its own place's, the fewest
-                        rooms away (away(scene), with a save), and the widest */
+                        way there (away(scene, its point), with a save), and the widest */
 (() => {
   'use strict';
   const SS = globalThis.SS || (globalThis.SS = {});
@@ -1787,7 +1787,7 @@
     const home = PLACES[BY_ID.get(id).place].areas;
     const xs = WATERS.map(([scene, x, y, kind, group, w, waits], i) => ({ i, scene, x, y, kind, group, w, waits, chance: chance(id, group), area: SS.rooms.areaOf(scene) })).filter((w) => w.chance > 0);
     const dry = !lava && xs.some((w) => w.kind === 'water'), ok = (w) => !dry || w.kind === 'water';
-    const rank = new Map(xs.map((w) => [w, [ok(w) ? 0 : 1, !w.waits || open(w.waits) ? 0 : 1, -Math.round(w.chance * 100), home.includes(w.area) ? 0 : 1, away(w.scene) ?? Infinity, -w.w]]));
+    const rank = new Map(xs.map((w) => [w, [ok(w) ? 0 : 1, !w.waits || open(w.waits) ? 0 : 1, -Math.round(w.chance * 100), home.includes(w.area) ? 0 : 1, away(w.scene, w) ?? Infinity, -w.w]]));
     return xs.sort((a, b) => { const p = rank.get(a), q = rank.get(b), n = p.findIndex((x, k) => x !== q[k]); return n < 0 ? 0 : p[n] - q[n]; });
   }
 

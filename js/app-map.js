@@ -1709,14 +1709,15 @@
     const label = t('mapOnMap');
     return `<button type="button" class="map-group${cls ? ' ' + cls : ''}" data-act="mapFocusGroup" data-value="${esc(id)}" aria-label="${esc(name + ': ' + label)}" title="${esc(label)}">${App.pin}</button>`;
   };
+  // How far a mark is from Hornet in a game, by the way there (js/paths.js farFrom); null with none.
+  App.markFar = (m, g) => { const far = m && m.scene && PT ? PT.farFrom(g) : null; return far ? far(m.scene, markPlace(m)) : null; };
   function focusGroup(id) {
     const f = groupFocus.get(id), own = App.game();
     if (!f) return;
     let keys = f.keys;
     const from = R.sceneIn(own);
     if (from) {
-      const lit = R.litOf(own), w = R.walk(from, lit), by = byKey();
-      const d = (k) => { const m = by.get(k); return m && m.scene ? R.steps(from, m.scene, lit, w) : null; };
+      const by = byKey(), d = (k) => App.markFar(by.get(k), own);
       keys = keys.map((k, n) => ({ k, n, d: d(k) })).sort((a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) || a.n - b.n).map((e) => e.k);
     }
     App.mapFocusWay(keys, f.name);

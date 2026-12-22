@@ -66,8 +66,8 @@
   let memo = { k: '', m: new Map() };
   function watersOf(id) {
     const g = App.game(), from = R.sceneIn(g), k = g ? [from, R.litOf(g).join(), hasLure('lava', g), RB.WATERS.map((w) => (w[6] && open(w[6], g) ? 1 : ''))].join('|') : '';
-    if (memo.k !== k) memo = { k, m: new Map(), w: from ? R.walk(from, R.litOf(g)) : null };
-    if (!memo.m.has(id)) memo.m.set(id, RB.watersOf(id, { lava: hasLure('lava', g), open: (x) => open(x, g), ...(memo.w && { away: (s) => R.steps(from, s, null, memo.w) }) }));
+    if (memo.k !== k) memo = { k, m: new Map(), w: g ? SS.paths.farFrom(g) : null };
+    if (!memo.m.has(id)) memo.m.set(id, RB.watersOf(id, { lava: hasLure('lava', g), open: (x) => open(x, g), ...(memo.w && { away: memo.w }) }));
     return memo.m.get(id);
   }
   const waterKey = (id, w) => `reelwater:${id}:${w.i}`;
