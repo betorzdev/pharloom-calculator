@@ -2338,7 +2338,11 @@ author's 94 saves: of 58,329 things already had, none is behind something it say
 the abilities a jump asks for; doors the save keeps by a flag alone; locks on a doorway itself (the
 Slab's), which part no room. Also mended: a door drawn in a little house apart from its room was
 ridden to, not walked (Yarnaby's; 26 rooms had such a pair). A route for any
-group came the same day (step 6r). Next: Your run through the doors.
+group came the same day (step 6r). *Your run through the doors* (22 December 2026, feat/run-thread). The run's thread went straight from one room's
+middle to the next's; it goes by their doors now (`js/paths.js` along, `js/app-run.js` weave), worked out 10 ms at a
+time once the shapes are in. Outside the rooms went 26% of it over 94 saves, 2% now: the boat's crossings, the
+Mist's maze and rooms the Map draws no piece of stay straight. It's the likely way between two rooms, not a record:
+the save keeps only the order they were first walked into.
 
 *Nearest, by the way there* (22 December 2026, feat/nearest-by-way). The lists that go by nearness (Progress's
 «Nearest first» and its steps, the Journal's nearest place, a group's order on the Map, a reelbug's waters)

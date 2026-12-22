@@ -1153,8 +1153,9 @@ givers, the bosses' arenas, the scripts that give an ability.
 turns the Map into the story of that game: the marks and the legend step aside, the map is only
 what the game draws, and a silk thread runs through every room in the order Hornet first walked
 into it (the save keeps that order: `scenesVisited` and `scenesMapped` only grow at the end), from
-room to room through the doors between them, through rooms she already knew when the next one is
-a few away, and broken where she travelled (a Bellway, a ride). Under the map, in the legend's place, a
+room to room through the doors between them, inside the rooms and round their walls as she'd walk it (straight
+for the second their shapes take to load, and where the map has no door), through rooms she already knew
+when the next one is a few away, and broken where she travelled (a Bellway, a ride). Under the map, in the legend's place, a
 track: with the save alone, the rooms from the first to the last with a play button (twenty-four
 seconds) and the ask to add the game's **Auto Saves** («Guardados automáticos»), the
 `restoreData#.dat` files in the save's `Restore_Points#` folder beside it (the number is the

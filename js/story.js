@@ -230,7 +230,8 @@
   /* How she went from each room to the next in the order: through a door (1), through rooms she
      already knew (their points, up to four between), or a jump (0: a Bellway, a ride, a respawn),
      where the thread breaks. From js/graph.js, both ways (a drop is one way, a climb back isn't
-     always). Each room with its point on the map, or null if it's on none. */
+     always). Each room with its point on the map, or null if it's on none, and the rooms walked from the
+     one before to it, both in (for its line through the doors: js/app-run.js weave). */
   function links(order) {
     const low = new Map(Object.keys(G).map((k) => [k.toLowerCase(), k]));
     const back = new Map();
@@ -241,10 +242,12 @@
       return near.get(s);
     };
     const xy = (s) => { const r = R.roomOf(s); return r ? [Math.round(r.x), Math.round(r.y)] : null; };
+    const name = (k) => low.get(k) || k;
     const key = (s) => String(R.graphScene(s) || s).toLowerCase();
     function way(a0, b0) {
       const a = key(a0), b = key(b0);
-      if (a === b || nb(a).has(b)) return 1;
+      if (a === b) return [1, null];
+      if (nb(a).has(b)) return [1, [name(a), name(b)]];
       const prev = new Map([[a, null]]), q = [[a, 0]];
       while (q.length) {
         const [x, d] = q.shift();
@@ -255,23 +258,25 @@
           if (y === b) {
             const out = [];
             for (let z = prev.get(y); z && z !== a; z = prev.get(z)) out.unshift(z);
-            return out.map((z) => xy(low.get(z) || z)).filter(Boolean);
+            return [out.map((z) => xy(name(z))).filter(Boolean), [a, ...out, b].map(name)];
           }
           q.push([y, d + 1]);
         }
       }
-      return 0;
+      return [0, null];
     }
-    return order.map((s, j) => [xy(s), j ? way(order[j - 1], s) : 0]);
+    return order.map((s, j) => [xy(s), ...(j ? way(order[j - 1], s) : [0, null])]);
   }
   /* The thread's path through the rooms from..to (indices in links()): a ride longer than this
-     (the Seaswimmer, a lift across an area) draws none, as a jump. */
+     (the Seaswimmer, a lift across an area) draws none, as a jump. With a room's line (its fourth, from
+     the point of the one before to its own), the thread goes by it. */
   const RIDE = 520;
   function path(rooms, from, to) {
     let d = '', last = null;
     for (let j = Math.max(0, from - 1); j < Math.min(to, rooms.length); j++) {
-      const [p, link] = rooms[j];
+      const [p, link, , line] = rooms[j];
       if (!p) { last = null; continue; }
+      if (last && line) { d += line; last = p; continue; }
       const pts = last && link ? [...(Array.isArray(link) ? link : []), p] : [];
       if (pts.length && pts.every((v, n) => Math.hypot(v[0] - (n ? pts[n - 1][0] : last[0]), v[1] - (n ? pts[n - 1][1] : last[1])) < RIDE)) d += pts.map((v) => `L${v[0]} ${v[1]}`).join('');
       else d += `M${p[0]} ${p[1]}`;
