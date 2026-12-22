@@ -1126,6 +1126,13 @@
         check: 136,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
     ],
     'piece:17': [
       {
@@ -1468,6 +1475,13 @@
         check: 155,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
     ],
     'boss:lost-garmond': [
       {
@@ -1591,6 +1605,13 @@
         name: { es: 'Gurr el Proscrito', en: 'Gurr the Outcast', key: 'NAME_BONE_HUNTER_TRAPPER' },
         to: 'boss:gurr-the-outcast',
         check: 161,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
         alt: null,
       },
     ],
@@ -1864,6 +1885,13 @@
         },
         to: 'boss:disgraced-chef-lugoli',
         check: 169,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Capa de fayforno', en: 'Faydown Cloak', key: 'INV_NAME_DRESS_DJ' },
+        to: 'arts:faydown-cloak',
+        check: 5,
         alt: null,
       },
     ],
@@ -2498,6 +2526,13 @@
         check: 65,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
     ],
     'task:89': [
       {
@@ -2727,6 +2762,13 @@
         name: { es: 'Señor Seta', en: 'Mister Mushroom', key: 'MR_MUSHROOM_SUPER+MR_MUSHROOM_MAIN' },
         to: 'task:105',
         check: 195,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
         alt: null,
       },
     ],
@@ -3854,6 +3896,13 @@
         check: 221,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
     ],
     'piece:115': [
       {
@@ -3888,6 +3937,13 @@
         },
         to: 'boss:skarrsinger-karmelita',
         check: 223,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
         alt: null,
       },
     ],
@@ -5108,6 +5164,13 @@
         check: 242,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
     ],
     'boss:skarrsinger-karmelita': [
       {
@@ -5299,6 +5362,63 @@
         alt: 'b',
       },
     ],
+    'extra:747': [
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: 'a',
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Capa de fayforno', en: 'Faydown Cloak', key: 'INV_NAME_DRESS_DJ' },
+        to: 'arts:faydown-cloak',
+        check: 5,
+        alt: 'b',
+      },
+    ],
+    'extra:1416': [
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: 'a',
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Capa de fayforno', en: 'Faydown Cloak', key: 'INV_NAME_DRESS_DJ' },
+        to: 'arts:faydown-cloak',
+        check: 5,
+        alt: 'b',
+      },
+    ],
+    'extra:1413': [
+      {
+        kind: 'key',
+        name: { es: 'Llave del cirujano', en: 'Surgeon\'s Key', key: 'INV_NAME_WARD_BOSS_KEY' },
+        to: 'extra:1061',
+        check: 150,
+        alt: null,
+      },
+    ],
+    'giver:aqueduct_05': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
     'extra:10': [
       {
         kind: 'wish',
@@ -5404,6 +5524,13 @@
         check: 256,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
     ],
     'extra:38': [
       {
@@ -5452,6 +5579,13 @@
         check: 258,
         alt: null,
       },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
+        alt: null,
+      },
     ],
     'extra:42': [
       {
@@ -5477,6 +5611,13 @@
         name: { es: 'Siempreviva', en: 'Everbloom', key: 'INV_NAME_WHITE_FLOWER' },
         to: 'everbloom',
         check: 250,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
         alt: null,
       },
     ],
@@ -5762,10 +5903,24 @@
     ],
     'extra:1430': [
       {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
         kind: 'boss',
         name: { es: 'Padre Cuervón', en: 'Crawfather', key: 'NAME_CRAWFATHER' },
         to: 'boss:crawfather',
         check: 258,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
         alt: null,
       },
     ],
@@ -6276,6 +6431,13 @@
         check: 272,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
     ],
     'npc:bb-pilgrim-horned:bonetown': [
       {
@@ -6375,6 +6537,13 @@
       },
     ],
     'npc:enclave-pilgrim-large-act3:song_enclave': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
       {
         kind: 'ability',
         name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
@@ -6498,6 +6667,13 @@
     ],
     'npc:flea-lech:aqueduct_05_festival': [
       {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
         kind: 'wish',
         name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
         to: 'board:belltown',
@@ -6570,6 +6746,13 @@
       },
     ],
     'npc:flea-tracker:aqueduct_05_festival': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
       {
         kind: 'wish',
         name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
@@ -6769,6 +6952,13 @@
         check: 288,
         alt: null,
       },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
     ],
     'npc:gilly:bone_east_04c': [
       {
@@ -6792,6 +6982,13 @@
         name: { es: 'Gilly', en: 'Gilly', key: 'GILLY_MAIN' },
         to: 'npc:gilly:bone_east_18',
         check: 289,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
         alt: null,
       },
     ],
@@ -7075,6 +7272,13 @@
     ],
     'npc:seth-npc:aqueduct_05_festival': [
       {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
         kind: 'wish',
         name: { es: 'Éxtasis del fin', en: 'Ecstasy of the End', key: 'QUEST_FLEAGAMES_TITLE' },
         to: 'person:mooshka',
@@ -7327,6 +7531,1341 @@
         alt: null,
       },
     ],
+    'pin:39': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'pin:65': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave de campana de buceo', en: 'Diving Bell Key', key: 'INV_NAME_DOCK_KEY' },
+        to: 'extra:1428',
+        check: 13,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'pin:79': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'boss:shrine-guardian-seth': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'giver:sprintmaster_cave': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'npc:gilly:bone_east_18': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:28': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:77': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:88': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:210': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:211': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:212': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:270': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
+        alt: null,
+      },
+    ],
+    'extra:271': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
+        alt: null,
+      },
+    ],
+    'extra:272': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
+        alt: null,
+      },
+    ],
+    'extra:275': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:276': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:277': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:278': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:317': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:362': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:363': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:364': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:365': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:366': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:367': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:368': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:426': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:427': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:446': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:447': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:463': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:544': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:545': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:546': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:547': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:634': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:635': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:636': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:637': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:638': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:670': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:671': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
+        alt: null,
+      },
+    ],
+    'extra:711': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:712': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:713': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:714': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:715': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:716': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:743': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:744': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:745': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:786': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:787': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:803': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:804': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:805': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:809': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Capa de fayforno', en: 'Faydown Cloak', key: 'INV_NAME_DRESS_DJ' },
+        to: 'arts:faydown-cloak',
+        check: 5,
+        alt: null,
+      },
+    ],
+    'extra:891': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:892': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:893': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:894': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:907': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:988': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:1036': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1051': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1059': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'wish',
+        name: { es: 'La madre que se lamenta', en: 'The Wailing Mother', key: 'QUEST_BROODMOTHER_TITLE' },
+        to: 'board:song_enclave',
+        check: 153,
+        alt: null,
+      },
+    ],
+    'extra:1179': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:1265': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1266': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1268': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1269': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:1300': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:1301': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:1308': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Capa de fayforno', en: 'Faydown Cloak', key: 'INV_NAME_DRESS_DJ' },
+        to: 'arts:faydown-cloak',
+        check: 5,
+        alt: null,
+      },
+    ],
+    'extra:1345': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1348': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Citación cuervona', en: 'Craw Summons', key: 'INV_NAME_CRAW_SUMMONS' },
+        to: null,
+        check: 247,
+        alt: null,
+      },
+    ],
+    'extra:1360': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1370': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        to: null,
+        check: 3,
+        alt: null,
+      },
+      {
+        kind: 'key',
+        name: { es: 'Llave del Apóstata', en: 'Key of Apostate', key: 'INV_NAME_SLAB_KEY_C' },
+        to: 'extra:1058',
+        check: 133,
+        alt: null,
+      },
+    ],
+    'extra:1410': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1428': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Garra elongada', en: 'Clawline', key: 'INV_NAME_SKILL_HARPOON' },
+        to: 'arts:clawline',
+        check: 4,
+        alt: null,
+      },
+    ],
+    'extra:1433': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
+    'extra:1434': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+      {
+        kind: 'ability',
+        name: { es: 'Vuelo sedeño', en: 'Silk Soar', key: 'INV_NAME_SKILL_ASCENT' },
+        to: 'arts:silk-soar',
+        check: 69,
+        alt: null,
+      },
+    ],
     'piece:9': [
       {
         kind: 'act',
@@ -7355,6 +8894,24 @@
       },
     ],
     'tools:weighted-belt:found': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'pin:35': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'pin:83': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -7435,15 +8992,6 @@
         alt: null,
       },
     ],
-    'boss:shrine-guardian-seth': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
     'boss:moss-mother-act-3-moss-grotto': [
       {
         kind: 'act',
@@ -7459,24 +9007,6 @@
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
         to: null,
         check: 3,
-        alt: null,
-      },
-    ],
-    'giver:aqueduct_05': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'giver:sprintmaster_cave': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
         alt: null,
       },
     ],
@@ -7624,15 +9154,6 @@
         alt: null,
       },
     ],
-    'npc:gilly:bone_east_18': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
     'npc:huntress-runt:room_huntress': [
       {
         kind: 'act',
@@ -7651,7 +9172,7 @@
         alt: null,
       },
     ],
-    'extra:23:found': [
+    'npc:snail-shamans:tut_04': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -7660,12 +9181,12 @@
         alt: null,
       },
     ],
-    'extra:28': [
+    'extra:23:found': [
       {
         kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
         to: null,
-        check: 3,
+        check: 12,
         alt: null,
       },
     ],
@@ -7795,15 +9316,6 @@
         alt: null,
       },
     ],
-    'extra:77': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
     'extra:78': [
       {
         kind: 'act',
@@ -7886,15 +9398,6 @@
       },
     ],
     'extra:87': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
-        alt: null,
-      },
-    ],
-    'extra:88': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8092,12 +9595,12 @@
         alt: null,
       },
     ],
-    'extra:463': [
+    'extra:156': [
       {
         kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
         to: null,
-        check: 3,
+        check: 12,
         alt: null,
       },
     ],
@@ -8191,48 +9694,12 @@
         alt: null,
       },
     ],
-    'extra:743': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-    ],
-    'extra:744': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-    ],
-    'extra:745': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-    ],
     'extra:843': [
       {
         kind: 'act',
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
         to: null,
         check: 3,
-        alt: null,
-      },
-    ],
-    'extra:907': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
         alt: null,
       },
     ],
@@ -8353,16 +9820,25 @@
         alt: null,
       },
     ],
-    'extra:1360': [
+    'extra:1337': [
       {
         kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
         to: null,
-        check: 3,
+        check: 12,
         alt: null,
       },
     ],
     'extra:1389': [
+      {
+        kind: 'act',
+        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
+        to: null,
+        check: 12,
+        alt: null,
+      },
+    ],
+    'extra:1393': [
       {
         kind: 'act',
         name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
@@ -8377,24 +9853,6 @@
         name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
         to: null,
         check: 3,
-        alt: null,
-      },
-    ],
-    'extra:1410': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 2', en: 'ACT 2', key: 'ACT_2_SUPER' },
-        to: null,
-        check: 3,
-        alt: null,
-      },
-    ],
-    'extra:1428': [
-      {
-        kind: 'act',
-        name: { es: 'ACTO 3', en: 'ACT 3', key: 'ACT_3_SUPER' },
-        to: null,
-        check: 12,
         alt: null,
       },
     ],
