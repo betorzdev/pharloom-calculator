@@ -52,7 +52,7 @@ sizes, `npm run data` and `npm run pages`, in the order their inputs ask for
 installed (Steam's folder is found by itself; else `--game=<dir>`) and a Python with UnityPy:
 
 ```sh
-uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy Pillow dnfile dncil pycryptodome
+uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy scipy Pillow dnfile dncil pycryptodome
 npm run refresh                          # about an hour; --python=<file> for another venv
 ```
 

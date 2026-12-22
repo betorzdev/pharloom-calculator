@@ -1724,10 +1724,11 @@
      A focus (the Map's own): what of the 100% the legend and the Act let through can be had now,
      and the first step of what waits (the Wishwall or the person a wish is taken from, the boss,
      the key), ordered from Hornet's point by js/route.js: the next NEXT with their marks, numbered,
-     a silk thread through the doors the way takes; the rest a faint thread with numbered knots.
+     a silk thread along the way Hornet would take (js/paths.js: through the doors, inside each room
+     as the Map draws it); the rest a faint thread with numbered knots.
      What has no way there yet (an island with no boat) waits. On from the thread in the Map's
      tools and Progress's round pin beside «Nearest first»; with nothing of the 100% left, neither. */
-  const RT = SS.route, RQS = (SS.requires || {}).WISHES || {};
+  const RT = SS.route, PT = SS.paths, RQS = (SS.requires || {}).WISHES || {};
   // A wish that can be taken now: not this game's to miss, the wishes it waits for done, and what
   // js/requires.js says it waits for met (as the cards check it: by the save's own flag).
   function wishOpen(q, g, own) {
@@ -1742,13 +1743,18 @@
     const on = new Set(layersOn()), act = actShown(own);
     return list.filter((m) => HUNDRED.includes(m.layer) && on.has(m.layer) && left(m) && m.scene && passes(m, g, own, act));
   };
+  // Where a mark is on the map, for the way to it: its fixed point, else its own, else its room's middle.
+  function markPlace(m) {
+    const q = m.fix || pointOf(m) || R.roomOf(m.scene);
+    return q ? { x: q.x, y: q.y } : {};
+  }
   function routeStops(list, g, own) {
     const by = byKey(), stops = new Map(), wait = [];
     for (const m of routeMarks(list, g, own)) {
       const id = m.chk || m.key, s = stops.get(id) || { id, places: [], wait: [] };
       stops.set(id, s);
       const needs = needsOf(m.key, own).filter((n) => !n.met);
-      (needs.length ? s.wait : s.places).push({ key: m.key, scene: m.scene, needs });
+      (needs.length ? s.wait : s.places).push({ key: m.key, scene: m.scene, needs, ...markPlace(m) });
     }
     for (const s of stops.values()) if (!s.places.length) { wait.push(s); stops.delete(s.id); }
     // A waiting thing's first step: where what it waits for is had or done, a mark that can be had now.
@@ -1766,7 +1772,7 @@
         } else ks = String(n.to || '').split(',').map(can).filter(Boolean).slice(0, 1);
         if (!ks.length) continue;
         const id = 'u:' + ks.join(',');
-        if (!stops.has(id) && !firsts.has(id)) firsts.set(id, { id, places: ks.map((k) => ({ key: k, scene: by.get(k).scene })) });
+        if (!stops.has(id) && !firsts.has(id)) firsts.set(id, { id, places: ks.map((k) => ({ key: k, scene: by.get(k).scene, ...markPlace(by.get(k)) })) });
       }
     }
     // A first step that is a stop already (a boss that is both) goes once.
@@ -1779,20 +1785,32 @@
     // From Hornet as the Map draws her; where it draws her nowhere (Act 3's waking, Tut_05), from her
     // scene's room, else from the first stop.
     const from = own && R.sceneIn(own), start = own && (R.restPoint(own, R.pinsOn(own)) || R.roomOf(from));
-    if (!RT || !from) return null;
+    if (!RT || !PT || !from) return null;
     const t0 = performance.now();
     const { stops, waiting } = routeStops(list, g, own);
+    for (const s of stops) s.places = s.places.filter((p) => Number.isFinite(p.x));
     const t1 = performance.now();
-    const D = RT.distances(own.lit), { legs, none } = RT.order(from, stops, D.dist);
+    const first = stops.find((s) => s.places.length);
+    const here = start ? { scene: from, x: start.x, y: start.y } : first && first.places[0];
+    if (!here) return null;
+    const D = RT.distances(own.lit, R.mapView(own).off), { legs, none } = RT.order(here, stops.filter((s) => s.places.length), D.dist);
     const t2 = performance.now();
     if (!legs.length) return null;
-    let at = from, pt = start ? { x: start.x, y: start.y } : null;
+    let at = start ? here : null;
     const out = legs.map(({ place }) => {
-      const m = byKey().get(place.key), q = m.fix || pointOf(m) || R.roomOf(place.scene) || pt, p = q && { x: q.x, y: q.y };
-      const leg = { key: place.key, from: pt, to: p, way: pt && p ? RT.ways(pt, p, R.path(at, place.scene, own.lit, D.from(at))) : { runs: [], rides: [] } };
-      at = place.scene; pt = leg.to;
+      const to = { x: place.x, y: place.y };
+      const leg = { key: place.key, from: at && { x: at.x, y: at.y }, to, way: { runs: [], rides: [] } };
+      const w = at && D.from(at).way(place);
+      if (w) {
+        // The way's ends are the leg's own points, so the Map can move them where the marks are drawn.
+        const same = (p, q) => p.x === q.x && p.y === q.y;
+        w.runs.forEach((r) => { if (same(r[0], at)) r[0] = leg.from; if (same(r[r.length - 1], place)) r[r.length - 1] = to; });
+        w.rides.forEach((r) => { if (same(r[0], at)) r[0] = leg.from; if (same(r[1], place)) r[1] = to; });
+        leg.way = w;
+      }
+      at = place;
       return leg;
-    }).filter((l) => l.to);
+    });
     if (!out.length) return null;
     // ms: how long its stops, order and ways took (for a check in the browser, App.mapApi.route()).
     return { list, legs: out, waiting: waiting + none.length, start: start && { x: start.x, y: start.y }, ms: [t1 - t0, t2 - t1, performance.now() - t2].map(Math.round) };
@@ -1808,7 +1826,12 @@
     return routeMemo.r;
   }
   App.mapRouteCan = () => { const { list, g, own } = all(); return !!RT && !!own && routeMarks(list, g, own).length > 0; };
+  // The way finder's rooms (js/shapes.js) come in at the first click; meanwhile the button waits.
   function routeOn() {
+    if (!PT) return;
+    PT.ready(() => routeNow1());
+  }
+  function routeNow1() {
     const r = routeNow();
     if (!r) { const { list, g, own } = all(); App.mapFocus(own ? routeMarks(list, g, own).map((m) => m.key) : [], t('mapRoute')); return; }
     if (App.runOff) App.runOff();   // the route needs its marks: out of «Your run», as focusMarks does
@@ -1847,7 +1870,7 @@
       const later = i >= RT.NEXT ? ' is-later' : '', from = i ? pts[i - 1] : r.start, to = pts[i];
       // Its ends where the marks are drawn (the way was worked out from their points).
       const at = (p) => (p === l.from ? from : p === l.to ? to : p);
-      for (const run of l.way.runs) ways += `<path class="rt-way${later}" d="${RT.curve(run.map(at))}"/>`;
+      for (const run of l.way.runs) ways += `<path class="rt-way${later}" d="${PT.svg(run.map(at))}"/>`;
       for (const [a, b] of l.way.rides) { rides += `<path class="rt-ride${later}" d="${arc(at(a), at(b))}"/>`; rings += (a === l.from ? '' : ring(at(a))) + (b === l.to ? '' : ring(at(b))); }
       if (later) knots += `<g class="rt-n rt-knot" style="transform:translate(${n2(to.x)}px,${n2(to.y)}px) scale(var(--k,1))"><circle r="0.24"/><text y="0.015">${num(i + 1)}</text></g>`;
     });
@@ -3190,5 +3213,7 @@
   App.mapApi = { LAYER, LAYERS, OWN_ONLY, layersOn, pointOf, toMap, nodes, focusOn, needsOf, pick: pick1, picked: () => picked, list: () => all().list, byKey, placed: () => placed, route: () => focusSet && focusSet.route,
     view: () => vb, dirty: () => { cache = null; }, moveMark, bookOf: bookOfFoe,
     // The view moved to a point at the zoom it has (js/app-run.js follows the run on a phone).
-    centre: (x, y) => { if (!vb) return; vb = { ...vb, x: x - vb.w / 2, y: y - vb.h / 2 }; applyView(); } };
+    centre: (x, y) => { if (!vb) return; vb = { ...vb, x: x - vb.w / 2, y: y - vb.h / 2 }; applyView(); },
+    // The view on a box of the map, with room around it (the ways tool's audit, a room at a time).
+    frame: (x, y, w, h) => { if (!vb) return; const k = Math.max(w / vb.w, h / vb.h) * 1.5; vb = { x: x + w / 2 - vb.w * k / 2, y: y + h / 2 - vb.h * k / 2, w: vb.w * k, h: vb.h * k }; applyView(); } };
 })();

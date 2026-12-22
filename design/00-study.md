@@ -2289,10 +2289,36 @@ errand; the boss, the key, the person), from Hornet's point. `js/route.js`: gree
 stations and the sea one each. The thread goes through the doors: `tools/extract-graph.py` now also
 writes `js/doors.js`, each TransitionPoint placed as `mapPoint` places a point (1,510 of 1,607, the
 rest in scenes the map doesn't draw or well past their room: the sea's triggers). A ride, or a
-doorway whose two sides the map draws apart (the caravan), is a dotted arc between two rings. The
+doorway whose two sides the map draws apart, is a dotted arc between two rings. The
 next five are numbered on their marks and framed with Hornet; the rest a faint thread with knots.
 Swept over the author's 94 saves with the real page (the study's §9): 92 routes, no error, no leg
 without a way, the longest straight piece 339 px (in the open sea), worked out in 133 ms at worst.
+
+**The way finder** (22 December 2026, fix/route-follows-rooms; 1.1.33339). The route's thread cut
+through walls: it joined door points with straight lines. `js/paths.js` is an engine any feature
+can ask for the way from a point to another (the route; later the way to a thing, your run):
+Dijkstra over the doors' sides, the stations' and the sea stops' points, and inside a room A* over
+its cells as the Map draws it (`tools/gen-shapes.js`, from `kb/data/game/map-drawn.json`'s fill:
+1 px cells, a drawn line dear to cross). Which doors of a room Hornet can walk between comes from
+the game's own colliders (`tools/extract-terrain.py`, `kb/data/game/terrain.json`: layer 8, the
+pieces that move, open or break left out; a lift joins the parts it carries Hornet between), and
+Albert's audit corrects it room by room (`js/way-fixes.js`, `#view=map&ways=1`). The rooms' walks
+are worked out once by the generator (`js/shapes.js`, 508 KB, ~135 KB gzipped). Rules found on the
+way: a piece named for no scene (Slab_03b, the Slab shaft's middle; 18 of them) joins the room its
+name leads to; two scenes with one box are versions of one room (Clover_01b); a stop the Map
+doesn't draw is ridden through (the Dauntilus's escape); a door point the game puts in the rock is
+dear to walk to and is left out of the drawing when going round it would leave the drawing more;
+a station's point is the floor under its pin; a room's little houses are walked past, not over. A
+point lands in the version of a room its game has (the Act 3 Cradle). Checked by sweeps of
+thousands of random ways over six zones of the map, by agents and by hand, and `npm test` (the
+share of a way off the drawing under 1%, every drawn piece a room's). Left: the route's first draw
+on a phone, 1.5 s against 0.4 s before (only the next five legs need the fine way); Albert's audit
+of the 230 rooms; the Fort's Bay_Fort_08 to 13 crosses rock where the game joins them.
+
+The Flea Caravan is no transport (22 December 2026): its Spa is one scene with a door at each of the
+four stops, and the ways, the route and the counts of rooms went through it from a stop to another.
+The game's way out of it is the one Hornet came in by, and each move of the caravan happens once: a
+way may end in the Spa, never cross it (`js/rooms.js` deadEnd).
 
 In the order that gets something publishable soonest, with the days this site's history
 suggests (it went from the first commit to the live tracker, the map and the Journal in about

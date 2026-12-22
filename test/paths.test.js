@@ -1,0 +1,154 @@
+/* test/paths.test.js: the way finder (js/paths.js) and the rooms' shapes it walks (js/shapes.js,
+   tools/gen-shapes.js). A way starts and ends where it's asked to, keeps inside the rooms the Map
+   draws (a wall crossed is what this was made against: design/00-study.md §9), breaks at a ride,
+   and is found fast enough for a click; the shapes are the generator's output as it stands. */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+
+const M = require('../js/map.js');
+const G = require('../js/graph.js');
+const R = require('../js/rooms.js');
+require('../js/doors.js');
+const S = require('../js/shapes.js');
+const P = require('../js/paths.js');
+
+const scenes = Object.keys(G).filter((s) => P.room(s));
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// A point in a room, in one of its open cells, the same each run.
+function pointIn(s) {
+  const g = P.room(s);
+  for (;;) {
+    const i = Math.floor(rnd() * g.open.length);
+    if (g.open[i]) return { scene: s, x: (g.cx + (i % g.cw) + 0.5) * g.C, y: (g.cy + Math.floor(i / g.cw) + 0.5) * g.C };
+  }
+}
+// Every room's open cells on one grid: is a point of the map drawn (within a cell)?
+const C = S.C, W = Math.ceil(M.W / C) + 2, H = Math.ceil(M.H / C) + 2, drawn = new Uint8Array(W * H);
+for (const s of scenes) {
+  const g = P.room(s);
+  for (let i = 0; i < g.open.length; i++) if (g.open[i]) drawn[(g.cy + Math.floor(i / g.cw)) * W + g.cx + (i % g.cw)] = 1;
+}
+const isDrawn = (p) => {
+  const x = Math.floor(p.x / C), y = Math.floor(p.y / C);
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (drawn[(y + dy) * W + x + dx]) return true;
+  return false;
+};
+
+test('every room the graph knows that the Map draws has a shape, and every one of its walks', () => {
+  assert.ok(scenes.length > 450, `${scenes.length} rooms with a shape`);
+  for (const [scene, [pts, cs]] of Object.entries(S.walks)) {
+    const n = pts.split(' ').length;
+    assert.equal(cs.split('.').length, (n * (n - 1)) / 2, `${scene}: a cost for each pair of its ${n} nodes`);
+  }
+});
+
+test('js/shapes.js is what tools/gen-shapes.js makes of the map as it stands', () => {
+  const was = fs.readFileSync(path.join(__dirname, '..', 'js', 'shapes.js'), 'utf8');
+  const { execFileSync } = require('child_process');
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'shapes-'));
+  try {
+    execFileSync('node', [path.join(__dirname, '..', 'tools', 'gen-shapes.js'), '--out', path.join(tmp, 'shapes.js')]);
+    assert.ok(fs.readFileSync(path.join(tmp, 'shapes.js'), 'utf8') === was, 'npm run data: js/shapes.js is stale');
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('a way runs from its start to its end and keeps inside the rooms the Map draws', () => {
+  let ways = 0, px = 0, off = 0;
+  const t0 = Date.now();
+  for (let k = 0; k < 40; k++) {
+    const a = pointIn(scenes[Math.floor(rnd() * scenes.length)]), F = P.from(a, []);
+    for (let j = 0; j < 5; j++) {
+      const b = pointIn(scenes[Math.floor(rnd() * scenes.length)]), w = F.way(b);
+      if (!w) { assert.equal(F.len(b), null); continue; }
+      ways++;
+      assert.ok(w.len >= 0 && w.len === F.len(b));
+      // Its first run, or its first ride when it starts with one (a stretch its room's drawing has a gap in).
+      const starts = [w.runs.length && w.runs[0][0], w.rides.length && w.rides[0][0]].filter(Boolean);
+      assert.ok(starts.some((p) => p.x === a.x && p.y === a.y), 'it starts at a');
+      const ends = [w.runs.length && w.runs.at(-1).at(-1), w.rides.length && w.rides.at(-1)[1]].filter(Boolean);
+      assert.ok(ends.some((p) => p.x === b.x && p.y === b.y), 'it ends at b');
+      for (const run of w.runs) {
+        assert.ok(P.svg(run).startsWith('M'), 'an SVG path');
+        for (let i = 1; i < run.length; i++) {
+          const p = run[i - 1], q = run[i], L = Math.hypot(q.x - p.x, q.y - p.y);
+          for (let s = 0; s <= L; s++) { px++; if (!isDrawn({ x: p.x + ((q.x - p.x) * s) / (L || 1), y: p.y + ((q.y - p.y) * s) / (L || 1) })) off++; }
+        }
+      }
+    }
+  }
+  // Fewer than half of the pairs have no way with nothing lit (no station, no sea): a part of a room
+  // the terrain closes off, a one-way drop. 152 of 200 on 22-Dec-2026.
+  assert.ok(ways > 100, `${ways} ways found`);
+  // 0.26% on 22-Dec-2026: a door the game places a little outside its room's drawing, crossed in a
+  // short line (a stretch the drawing doesn't join, the Abyss's shaft, is dotted: a ride, not a run).
+  assert.ok(off / px < 0.01, `${off} of ${px} px off the Map's rooms`);
+  assert.ok((Date.now() - t0) / 40 < 150, `${Math.round((Date.now() - t0) / 40)} ms a start`);
+});
+
+test('a ride breaks the way: two Bellway stations, both open', () => {
+  const bells = M.PINS.filter((p) => p[0] === 'bellway' && p[4]).slice(0, 2);
+  assert.equal(bells.length, 2);
+  const lit = bells.map((p) => 'bellway ' + p[3]);
+  const [a, b] = bells.map((p) => ({ scene: R.graphScene(p[3]), x: p[1], y: p[2] }));
+  const w = P.from(a, lit).way(b);
+  assert.ok(w, 'a way');
+  assert.equal(w.rides.length, 1, 'one ride');
+  // The ride, and at each end the step between the pin and the floor under it, where the station is (Bellhart's 24 px).
+  assert.ok(w.len < P.RIDE + 70, `${w.len}: the ride, and a step down from each pin at most`);
+});
+
+test('the Flea Caravan is no transport: no way goes from one of its stops to another through its Spa', () => {
+  const lit = M.PINS.map((p) => p[0] + ' ' + p[3]), stops = ['Bone_10', 'Greymoor_08', 'Coral_Judge_Arena', 'Aqueduct_05'];
+  for (const open of [[], lit]) for (const a of stops) {
+    const F = P.from(pointIn(a), open), w = R.walk(a, open);
+    assert.ok(w.has('Room_Caravan_Spa'), `${a}: the Spa itself is still reached`);
+    for (const b of stops) if (b !== a) {
+      const way = F.way(pointIn(b));
+      assert.ok(!way || !way.scenes.includes('Room_Caravan_Spa'), `${a} to ${b}: ${way && way.scenes.join(' > ')}`);
+      assert.ok(!(R.path(a, b, open, w) || []).includes('Room_Caravan_Spa'), `${a} to ${b}, in rooms`);
+      if (open === lit) assert.ok(way, `${a} to ${b}: a way without the caravan`);
+    }
+  }
+});
+
+test('a point is in the room its game has: before Act 3 the Cradle stands, after it the fallen one', () => {
+  const free = R.mapView(null).off, act3 = R.mapView({ act: 3, mapFlags: ['act3MapUpdated'], mapped: [], mappedRead: true }).off;
+  const top = { x: 1370, y: 330 };   // the top of the Cogwork Core's shaft, under the Cradle: two rooms drawn on top of each other
+  assert.equal(P.sceneAt(top, free).scene, 'Cog_09');
+  assert.equal(P.sceneAt(top, act3).scene, 'Cog_09_Destroyed');
+  // Standing, Cog_09 is a dead end: the Cradle is the lift's, from the foot of the Core. Fallen, it's straight up.
+  const lit = M.PINS.map((p) => p[0] + ' ' + p[3]);
+  const up = P.from(P.sceneAt(top, act3), lit, act3).way(P.sceneAt({ x: 1370, y: 240 }, act3));
+  assert.deepEqual(up.scenes, ['Cog_09_Destroyed', 'Song_Tower_Destroyed', 'Cradle_01_Destroyed']);
+  const lift = P.from(P.sceneAt(top, free), lit, free).way({ scene: 'Tube_Hub', x: 1420, y: 255 });
+  assert.ok(lift.scenes.includes('Cog_Dancers') && lift.rides.length === 1, lift.scenes.join(' > '));
+});
+
+test('every piece the Map draws is some room the way finder walks (the Slab shaft\'s middle, Slab_03b, was none)', () => {
+  const used = new Set(Object.keys(G).map((sc) => R.roomOf(sc)).filter(Boolean).map((r) => R.roomPiece(r.scene).toLowerCase()));
+  // Drawn for no scene (tools/gen-shapes.js names them): the Fort's shell, a bridge, Act 3's Cog_11_Destroyed.
+  const none = new Set(['bay_fort_16', 'bay_fort_edge', 'bay_fort_top_left', 'bay_fort_top_right', 'cog_11_destroyed', 'enclave_bridge_left']);
+  assert.deepEqual(Object.keys(S.rooms).filter((k) => !used.has(k)), [], 'shapes kept for no room');
+  const lost = M.PIECES.map((e) => R.roomPiece(e.s).toLowerCase()).filter((k) => !used.has(k) && !none.has(k));
+  const named = (k) => [...used].some((u) => k.replace(/\s+/g, '').startsWith(u) || k.replace(/_destroyed/, '').startsWith(u));
+  assert.deepEqual([...new Set(lost.filter((k) => !named(k)))], [], 'pieces whose room the generator can\'t find');
+});
+
+test('every door js/way-fixes.js names is still a door of its room', () => {
+  const { FIXES } = require('../js/way-fixes.js'), D = require('../js/doors.js');
+  const named = (scene) => new Set((G[scene] || []).flatMap((b) => {
+    const pts = D[scene.toLowerCase() + '>' + b.toLowerCase()] || [];
+    return pts.length > 1 ? pts.map(([x, y]) => `${b}@${Math.round(x)},${Math.round(y)}`) : [b];
+  }));
+  const stale = [];
+  for (const kind of ['apart', 'joined']) for (const [scene, pairs] of Object.entries(FIXES[kind] || {})) {
+    const doors = named(scene);
+    for (const pair of pairs) for (const d of pair) if (!doors.has(d)) stale.push(`${kind} ${scene}: ${d}`);
+  }
+  for (const scene of Object.keys(FIXES.seen || {})) if (!G[scene]) stale.push(`seen ${scene}`);
+  assert.deepEqual(stale, [], 'js/way-fixes.js names a door its room no longer has: look at the room again in the audit');
+});
