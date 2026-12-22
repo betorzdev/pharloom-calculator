@@ -7,6 +7,8 @@
      POST /__admin/map-fixes  { moved, hidden } → checked (check()), written into
                               js/map-fixes.js (its FIXES, by its own format(); the header kept)
                               → { ok: true, n }
+     POST /__admin/way-fixes  { apart, joined, seen } → checked (checkWays()), written into
+                              js/way-fixes.js (its FIXES, by its own format()) → { ok: true, n }
    Nothing else: no listing, no paths outside the repo, no other writes. No dependencies.
    js/map-fixes.js is also rewritten by tools/follow-fixes.js (called by the generators) when a list
    a fix is keyed by shifts; it shares withFixes() with this server.
@@ -30,6 +32,8 @@ const D = require('../js/data.js');
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT || 8788);   // the sibling's takes 8787
 const FIXES_FILE = path.join(ROOT, 'js', 'map-fixes.js');
+const WAYS_FILE = path.join(ROOT, 'js', 'way-fixes.js');
+const WF = require('../js/way-fixes.js');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
@@ -95,6 +99,20 @@ function check(f) {
 // (tools/follow-fixes.js writes it the same way when a generator shifts a list).
 const withFixes = (text, fixes) => FF.withFixes(text, fixes, MF);
 
+// js/way-fixes.js's shape: scenes of js/graph.js, each with pairs of door names (strings).
+function checkWays(f) {
+  const G = require('../js/graph.js');
+  if (!f || typeof f !== 'object') return 'not an object';
+  for (const k of ['apart', 'joined']) {
+    for (const [scene, pairs] of Object.entries(f[k] || {})) {
+      if (!G[scene]) return `${k}: no scene ${scene}`;
+      if (!Array.isArray(pairs) || !pairs.every((p) => Array.isArray(p) && p.length === 2 && p.every((s) => typeof s === 'string' && s.length < 80))) return `${k}.${scene}: not pairs of doors`;
+    }
+  }
+  for (const [scene, v] of Object.entries(f.seen || {})) if (!G[scene] || v !== true) return `seen: ${scene}`;
+  return null;
+}
+
 const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
 function serveFile(req, res) {
   const url = new URL(req.url, 'http://localhost');
@@ -128,6 +146,23 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (req.method === 'POST' && req.url === '/__admin/way-fixes') {
+    let data = '';
+    req.on('data', (c) => { data += c; if (data.length > 2e6) req.destroy(); });
+    req.on('end', () => {
+      let fixes;
+      try { fixes = JSON.parse(data); } catch { return json(res, 400, { error: 'not JSON' }); }
+      const err = checkWays(fixes);
+      if (err) return json(res, 400, { error: err });
+      try {
+        fs.writeFileSync(WAYS_FILE, FF.withFixes(fs.readFileSync(WAYS_FILE, 'utf8'), fixes, WF));
+      } catch (e) { return json(res, 500, { error: e.message }); }
+      const n = ['apart', 'joined', 'seen'].reduce((k, x) => k + Object.keys(fixes[x] || {}).length, 0);
+      console.log(`js/way-fixes.js written: ${n} room${n === 1 ? '' : 's'}`);
+      return json(res, 200, { ok: true, n });
+    });
+    return;
+  }
   if (req.method !== 'GET') return json(res, 405, { error: 'method' });
   serveFile(req, res);
 });
@@ -138,4 +173,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { places, check, withFixes };
+module.exports = { places, check, withFixes, checkWays };

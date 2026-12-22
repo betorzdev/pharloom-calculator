@@ -13,7 +13,7 @@
      --game=<dir>      the game's folder, the one with "Hollow Knight Silksong_Data" (SILKSONG_GAME);
                        by default Steam's, if it's there
      --python=<file>   a Python with UnityPy and the rest (UNITYPY_PYTHON; default /tmp/unitypy/bin/python):
-                         uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy Pillow dnfile dncil pycryptodome
+                         uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy scipy Pillow dnfile dncil pycryptodome
      --text=pin|game   where the game's text dump comes from: pin (default) the translator's commit
                        pinned in tools/game-text.js, downloaded if missing; game, tools/extract-text.py
                        from the installed game (plan B, when the translator hasn't the patch yet)
@@ -74,6 +74,8 @@ const STEPS = [
   { id: 'map', game: true, reads: 'the map bundle, pickups.json, js/map-fixes.js', writes: 'js/map.js, assets/map/pieces*.webp, door.webp, kb/data/game/map-drawn.json',
     run: () => [py('tools/extract-map.py'), { cmd: PY, args: ['tools/door-map.py'] }, { cmd: PY, args: ['tools/map-drawn.py'] }] },
   { id: 'graph', game: true, reads: 'every scene, js/map.js, pickups.json', writes: 'js/graph.js, js/doors.js', run: () => [py('tools/extract-graph.py')] },
+  { id: 'terrain', game: true, reads: 'every scene, pickups.json', writes: 'kb/data/game/terrain.json: what gen-shapes reads (the way finder, js/paths.js)',
+    run: () => [py('tools/extract-terrain.py')] },
   { id: 'journal-rooms', game: true, reads: 'every scene, js/enemies.js, journal.js, map.js, rooms.js, graph.js',
     writes: 'js/journal-rooms.js', run: () => [py('tools/extract-journal-rooms.py', cache('journal-rooms'))] },
   { id: 'quests', game: true, reads: 'the quest bundles, the dump, js/graph.js, map.js', writes: 'js/quests.js',
@@ -142,11 +144,11 @@ if (needsGame) {
   GAME = path.resolve(GAME.replace(/^~/, os.homedir()));
   if (!fs.existsSync(path.join(GAME, 'Hollow Knight Silksong_Data'))) die(`no "Hollow Knight Silksong_Data" in ${GAME}: --game is the game's own folder`);
   if (!fs.existsSync(PY)) die(`no Python at ${PY}: make one with UnityPy (or pass --python=<file>, UNITYPY_PYTHON):\n`
-    + '  uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy Pillow dnfile dncil pycryptodome');
-  const mods = ['UnityPy', 'numpy', 'PIL', 'dnfile', 'dncil', ...(TEXT === 'game' ? ['Crypto'] : [])];
+    + '  uv venv /tmp/unitypy && uv pip install --python /tmp/unitypy/bin/python UnityPy numpy scipy Pillow dnfile dncil pycryptodome');
+  const mods = ['UnityPy', 'numpy', 'scipy', 'PIL', 'dnfile', 'dncil', ...(TEXT === 'game' ? ['Crypto'] : [])];
   const r = pyRun(`import ${mods.join(', ')}`);
   if (r.status) die(`${PY} lacks a module the extractors need:\n${r.stderr.trim().split('\n').pop()}\n`
-    + `  uv pip install --python ${PY} UnityPy numpy Pillow dnfile dncil pycryptodome`);
+    + `  uv pip install --python ${PY} UnityPy numpy scipy Pillow dnfile dncil pycryptodome`);
   // The game's own version, as the extractors write it (tools/extract-pickups.py game_patch).
   const v = pyRun('import importlib.util as u, sys; sys.path.insert(0, "tools"); s = u.spec_from_file_location("p", "tools/extract-pickups.py"); '
     + `m = u.module_from_spec(s); s.loader.exec_module(m); print(m.game_patch(${JSON.stringify(GAME)}))`);

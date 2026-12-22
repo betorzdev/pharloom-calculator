@@ -35,8 +35,9 @@ And where each door is, into js/doors.js (design/151-route-study.md, for the Map
 TransitionPoint's position in its scene (its Transform and its parents', their scale; no door is
 rotated), placed on the map as js/rooms.js mapPoint places a point: the scene's own room in js/map.js,
 its size from kb/data/game/pickups.json (tools/extract-pickups.py). "from>to" in lower case → the
-points of from's doors to to, in the map's pixels. A door in a scene the map doesn't draw (an
-interior) has no point. The two sides of a doorway land a couple of pixels apart (median 2.1 px on
+points of from's doors to to, in the map's pixels; a door whose scene the game decides at run time
+(a DoorTargetCondition, a PlayerDataTestResponse) is one at each of the scenes it may lead to. A
+door in a scene the map doesn't draw (an interior) has no point. The two sides of a doorway land a couple of pixels apart (median 2.1 px on
 21-Dec-2026). """
 import json, os, re, struct, sys
 import UnityPy
@@ -165,6 +166,13 @@ def main(game):
         for go in dyn:
             if go in cond:
                 to.update(cond[go])
+                # Where it is, for each scene it may lead to (js/doors.js): a door the game decides
+                # at run time is still a door (Shadow_04's to Dust_09 or the Mist).
+                xy = world_xy(objs, go)
+                if xy:
+                    for t in cond[go]:
+                        if t.lower() != name:
+                            doors.setdefault(name, []).append((t.lower(), xy))
             elif name not in mazes:
                 back.add(name)
         if dyn and name in mazes and not any(go in cond for go in dyn):

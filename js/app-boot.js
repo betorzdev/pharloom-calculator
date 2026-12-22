@@ -10,14 +10,14 @@
   const PARTS = [
     ['js/i18n.js', 'i18n'], ['js/data.js', 'data'], ['js/journal.js', 'journal'], ['js/journal-rooms.js', 'journalRooms'],
     ['js/enemies.js', 'enemies'], ['js/gauntlets.js', 'gauntlets'], ['js/collectibles.js', 'collectibles'], ['js/map.js', 'map'], ['js/graph.js', 'graph'],
-    ['js/rooms.js', 'rooms'], ['js/doors.js', 'doors'], ['js/route.js', 'route'], ['js/map-paint.js', 'mapPaint'], ['js/benches.js', 'benches'], ['js/completion.js', 'completion'],
+    ['js/rooms.js', 'rooms'], ['js/doors.js', 'doors'], ['js/way-fixes.js', 'wayFixes'], ['js/paths.js', 'paths'], ['js/route.js', 'route'], ['js/map-paint.js', 'mapPaint'], ['js/benches.js', 'benches'], ['js/completion.js', 'completion'],
     ['js/changes.js', 'changes'], ['js/hero.js', 'hero'], ['js/crest-slots.js', 'crestSlots'], ['js/engine.js', 'engine'],
     ['js/codec.js', 'codec'], ['js/saves.js', 'saves'], ['js/quests.js', 'quests'], ['js/acts.js', 'acts'], ['js/how.js', 'how'], ['js/spots.js', 'spots'],
     ['js/people.js', 'people'], ['js/requires.js', 'requires'], ['js/reelbugs.js', 'reelbugs'], ['js/achievements.js', 'achievements'], ['js/feats.js', 'feats'], ['js/map-fixes.js', 'mapFixes'], ['js/mark-fit.js', 'markFit'],
     ['js/savefile.js', 'savefile'], ['js/story.js', 'story'], ['js/live.js', 'live'], ['js/handoff.js', 'handoff'], ['js/app.js', 'app'],
     ['js/app-saves.js', 'app.activeSlot'], ['js/app-home.js', 'app.screens.home'], ['js/app-game.js', 'app.screens.game'],
     ['js/app-progress.js', 'app.freeMark'], ['js/app-feats.js', 'app.featsPanel'], ['js/app-tools.js', 'app.adoptBuild'], ['js/app-journal.js', 'app.screens.journal'],
-    ['js/app-map.js', 'app.mapHas'], ['js/app-run.js', 'app.runMap'], ['js/app-reelbugs.js', 'app.reelMarks'], ['js/app-map-admin.js', 'app.mapFixes'],
+    ['js/app-map.js', 'app.mapHas'], ['js/app-run.js', 'app.runMap'], ['js/app-reelbugs.js', 'app.reelMarks'], ['js/app-map-admin.js', 'app.mapFixes'], ['js/app-map-ways.js', 'app.waysOn'],
     ['js/app-hornet.js', 'app.hornet'], ['js/knight-moves.js', 'KNIGHT'], ['js/app-sister.js', 'app.sister'],
     ['js/app-handoff.js', 'app.handoffMark'],
   ];
@@ -52,6 +52,7 @@
   prefs.view = urlHash.view || PAGE_VIEW || prefs.view;
   App.build = urlHash.build;
   App.admin = urlHash.admin;   // #…&admin=1: the Map's admin mode (js/app-map-admin.js)
+  App.ways = urlHash.ways;     // #…&ways=1: the Map's way finder test (js/app-map-ways.js)
   I.setLang(fromUrl || prefs.lang);
   prefs.lang = I.current;
   if (fromUrl) prefs.langChosen = true;   // a link with a language counts as choosing it
